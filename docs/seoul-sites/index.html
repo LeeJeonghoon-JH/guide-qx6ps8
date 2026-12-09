@@ -1,0 +1,1217 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>서울 주요 관광지 해설 자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;900&display=swap">
+<style>
+/* 배치: 위에 관광지 고르는 줄, 아래에 한 곳씩 읽는 한 단 문서. 사진은 해당 설명 바로 아래에 놓는다. */
+:root{
+  --bg:#F2F5F4; --surface:#FFFFFF; --ink:#17211F; --muted:#55645F; --line:#D3DCD8;
+  --accent:#234A7C; --green:#2C6B5B; --warn:#B4412A; --warn-bg:#FAE9E3; --note-bg:#E4EEEA;
+  --display:"Noto Serif KR","Nanum Myeongjo","Batang",serif;
+  --body:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10171A; --surface:#182226; --ink:#E5ECE9; --muted:#9AAAA4; --line:#2C3B3F;
+    --accent:#8FB6E8; --green:#7DC6AF; --warn:#F08A6E; --warn-bg:#39211B; --note-bg:#1A2C29;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10171A; --surface:#182226; --ink:#E5ECE9; --muted:#9AAAA4; --line:#2C3B3F;
+  --accent:#8FB6E8; --green:#7DC6AF; --warn:#F08A6E; --warn-bg:#39211B; --note-bg:#1A2C29;
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:47rem;margin:0 auto;padding-block:2.5rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:2rem}
+header{display:flex;flex-direction:column;gap:.9rem}
+.kicker{font-size:.8rem;letter-spacing:.14em;color:var(--green);font-weight:600;margin:0}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(1.8rem,5.5vw,2.5rem);line-height:1.25;margin:0;text-wrap:balance}
+.lede{margin:0;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:.4rem .5rem;border-block:3px double var(--line);padding-block:.9rem}
+nav a{font-size:.9rem;color:var(--accent);text-decoration:none;border:1px solid var(--line);background:var(--surface);padding:.25rem .75rem;border-radius:2px}
+nav a:hover{border-color:var(--accent)}
+nav a[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+article{display:flex;flex-direction:column;gap:1.05rem;padding-bottom:2.5rem;border-bottom:1px solid var(--line)}
+.js article{display:none;border-bottom:0;padding-bottom:0}
+.js article.on{display:flex}
+h2{font-family:var(--display);font-weight:900;font-size:1.8rem;line-height:1.3;margin:0}
+.tag{margin:0;color:var(--green);font-weight:600}
+h3{font-family:var(--display);font-size:1.25rem;font-weight:900;margin:1.1rem 0 0;padding-top:1rem;border-top:1px solid var(--line)}
+h4{font-size:1.02rem;font-weight:700;margin:.5rem 0 0;color:var(--accent)}
+p{margin:0}
+ul,ol{margin:0;padding-left:1.25rem;display:flex;flex-direction:column;gap:.35rem}
+.facts{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:.3rem 1rem;margin:0;background:var(--surface);border:1px solid var(--line);padding:1rem 1.1rem;font-size:.94rem}
+.facts dt{color:var(--muted);font-weight:600}
+.facts dd{margin:0}
+.tl{list-style:none;padding:0;gap:.5rem}
+.tl li{display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:.9rem}
+.tl b{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:700}
+.key{background:var(--note-bg);padding:1rem 1.1rem;border-radius:2px;display:flex;flex-direction:column;gap:.45rem}
+.key strong{color:var(--green)}
+.tip{background:var(--warn-bg);padding:1rem 1.1rem;border-radius:2px;display:flex;flex-direction:column;gap:.45rem}
+.tip>b{color:var(--warn)}
+.chk{display:inline-block;font-size:.7rem;font-weight:700;line-height:1;color:var(--warn);border:1px solid var(--warn);padding:.2rem .35rem;border-radius:2px;vertical-align:.12em;margin-left:.2rem;white-space:nowrap}
+.terms{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.3rem 1.5rem;font-size:.93rem}
+.terms li{display:flex;gap:.5rem;justify-content:space-between;border-bottom:1px dotted var(--line);padding-bottom:.2rem;min-width:0}
+.terms span{color:var(--muted);text-align:right}
+figure{margin:.3rem 0 .4rem;display:flex;flex-direction:column;gap:.4rem}
+figure img{display:block;width:100%;height:auto;max-width:100%;background:var(--line)}
+figure.tall img{max-width:21rem}
+figcaption{font-size:.82rem;color:var(--muted);line-height:1.5}
+figcaption b{color:var(--ink);font-weight:600}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:1.25rem}
+</style>
+<style>.site-home{max-width:52rem;margin:0 auto;padding:14px 16px 0;font-size:.875rem}.site-home a{color:var(--accent,#1b3fa8);text-decoration:none}@media print{.site-home{display:none}}</style>
+<div class="site-home"><a href="../">← 교육자료 목록</a></div>
+
+
+<div class="wrap">
+<header>
+  <p class="kicker">부산 가이드를 위한 서울 인수인계 · 관광지별 상세편</p>
+  <h1>서울 주요 관광지 해설 자료</h1>
+  <p class="lede">한 곳씩 깊게 정리했습니다. 개요, 시대순 역사, 걷는 순서대로 본 공간, 현장 요령, 영어 용어 순서예요. 운영 시간과 요금, 버스 운영은 <a href="../seoul-notes/">서울 가이드 현장 노트</a>에 따로 있습니다.</p>
+</header>
+
+<nav aria-label="관광지 선택">
+  <a href="#gyeongbokgung">경복궁</a>
+  <a href="#changdeokgung">창덕궁</a>
+  <a href="#deoksugung">덕수궁</a>
+  <a href="#jongmyo">종묘</a>
+  <a href="#bukchon">북촌 한옥마을</a>
+  <a href="#gwanghwamun">광화문광장·청계천</a>
+  <a href="#namsan">남산·N서울타워</a>
+  <a href="#museum">국립중앙박물관</a>
+  <a href="#dmz">DMZ</a>
+</nav>
+
+<!-- ───────── 경복궁 ───────── -->
+<article id="gyeongbokgung">
+  <h2>경복궁</h2>
+  <p class="tag">조선의 첫 궁궐. 두 번 사라졌고 지금도 되살리는 중인 궁</p>
+  <dl class="facts">
+    <dt>위치</dt><dd>서울 종로구 사직로 161. 북악산 아래, 광화문광장 북쪽 끝</dd>
+    <dt>창건</dt><dd>1395년 (태조 4년)</dd>
+    <dt>성격</dt><dd>조선의 법궁, 곧 으뜸 궁궐</dd>
+    <dt>규모</dt><dd>약 43만㎡. 고종 때 다시 지었을 때 건물 500여 동</dd>
+    <dt>지정</dt><dd>사적. 근정전과 경회루는 국보</dd>
+  </dl>
+  <div class="key">
+    <p><strong>이것만은 말하세요.</strong></p>
+    <ul>
+      <li>1395년에 지은 조선의 첫 궁이고, 이름은 "큰 복을 누린다"는 뜻입니다.</li>
+      <li>1592년 임진왜란 때 불타 273년 동안 빈터였고, 1867년에 다시 지었습니다.</li>
+      <li>일제강점기에 건물의 90% 이상이 헐렸습니다. 지금 보는 건물 상당수는 1990년 이후 복원한 것이고 복원은 2045년까지 이어집니다.</li>
+    </ul>
+  </div>
+  <figure data-photo="gbg-overview" hidden></figure>
+
+  <h3>역사</h3>
+  <ol class="tl">
+    <li><b>1392~1395</b><span>태조 이성계가 조선을 세우고 1394년 한양으로 수도를 옮겼습니다. 이듬해 궁을 완공했고, 개국공신 정도전이 『시경』의 구절에서 '경복(景福)'이라는 이름을 지었습니다. 근정전, 사정전 같은 전각 이름도 정도전이 붙였습니다.</span></li>
+    <li><b>15세기</b><span>태종이 1412년 경회루를 크게 다시 지었고, 세종은 궁 안 집현전에서 학자들과 한글을 만들었습니다.</span></li>
+    <li><b>1592</b><span>임진왜란으로 선조가 피란한 뒤 궁이 모두 불탔습니다. 누가 불을 질렀는지는 기록이 엇갈립니다. 손님이 물으면 "기록마다 다르다"고 답하면 됩니다.</span></li>
+    <li><b>1592~1865</b><span>273년 동안 폐허였습니다. 전쟁 뒤 왕들은 창덕궁을 다시 지어 살았습니다.</span></li>
+    <li><b>1865~1868</b><span>고종의 아버지 흥선대원군이 왕실의 권위를 세우려고 궁을 다시 지었습니다. 7,200여 칸 규모였고, 공사비를 대려고 찍은 당백전 때문에 물가가 크게 올랐습니다.</span></li>
+    <li><b>1895~1896</b><span>건청궁에서 일본 세력이 명성황후를 시해했습니다(을미사변). 고종은 이듬해 러시아공사관으로 몸을 피했고 경복궁으로 돌아오지 않았습니다.</span></li>
+    <li><b>1910~1945</b><span>일제가 전각을 헐어 팔았고, 1915년 박람회(조선물산공진회)를 열며 대거 철거했습니다. 1926년에는 근정전 바로 앞에 조선총독부 청사를 세워 궁을 가렸습니다. 광화문은 동쪽으로 옮겨졌습니다. 해방 무렵 남은 건물은 36동 정도였습니다.</span></li>
+    <li><b>1950~1968</b><span>한국전쟁 때 광화문 문루가 불탔고, 1968년 콘크리트로 다시 세웠지만 위치와 방향이 원래와 달랐습니다.</span></li>
+    <li><b>1990~현재</b><span>복원 사업이 시작됐습니다. 1995년부터 총독부 청사를 철거했고, 2010년 광화문을 나무로 제자리에 다시 지었습니다. 2023년에는 광화문 앞 월대와 현판을 복원했습니다.</span></li>
+  </ol>
+
+  <h3>걷는 순서대로 본 공간</h3>
+  <h4>광화문과 월대</h4>
+  <p>궁의 정문입니다. 문이 세 칸인데 가운데는 임금만 지나갔습니다. 문 앞 넓은 돌 기단이 월대로, 임금이 백성을 만나던 자리입니다. 일제가 전찻길을 놓으며 묻었던 것을 발굴해 2023년에 되살렸습니다. 양옆의 돌짐승은 해치입니다. 옳고 그름을 가린다는 상상의 동물이고 서울시의 상징이기도 합니다.</p>
+  <figure data-photo="gbg-gwanghwamun" hidden></figure>
+
+  <h4>흥례문과 영제교</h4>
+  <p>표를 사는 곳이 흥례문 앞 광장이고 수문장 교대의식도 여기서 열립니다. 문을 지나면 작은 물길과 돌다리 영제교가 나옵니다. 궁에 들어가기 전에 마음을 씻는다는 뜻의 물길입니다. 다리 옆 축대에서 물길을 노려보는 돌짐승 네 마리를 찾아보게 하세요. 한 마리는 혀를 내밀고 있어서 손님들이 좋아합니다.</p>
+
+  <h4>근정전 (국보)</h4>
+  <p>궁의 중심 건물로 즉위식, 신하들의 조회, 외국 사신 접견이 열린 곳입니다. '근정(勤政)'은 부지런히 정치하라는 뜻입니다.</p>
+  <ul>
+    <li><strong>마당의 품계석:</strong> 정1품부터 종9품까지 벼슬 등급을 새긴 돌입니다. 동쪽에 문관, 서쪽에 무관이 섰습니다. 두 줄을 합쳐 부른 말이 '양반'입니다.</li>
+    <li><strong>바닥의 박석:</strong> 일부러 울퉁불퉁하게 깔았습니다. 햇빛이 반사돼 눈이 부시는 것을 막고, 가죽신이 미끄러지지 않게 하고, 비가 오면 물이 골고루 빠집니다.</li>
+    <li><strong>어좌와 일월오봉도:</strong> 임금 자리 뒤의 그림입니다. 해와 달, 다섯 봉우리, 소나무와 물결을 그렸고 임금이 앉아야 그림이 완성된다고 설명합니다. 만 원 지폐 세종대왕 뒤에도 있습니다.</li>
+    <li><strong>천장의 용:</strong> 황금빛 용 두 마리가 있고 발톱이 일곱 개입니다.</li>
+    <li><strong>드므:</strong> 모서리의 큰 무쇠 그릇입니다. 물을 담아두면 불귀신이 물에 비친 제 얼굴을 보고 놀라 달아난다고 믿었습니다. 실제로는 방화수 역할입니다.</li>
+  </ul>
+  <figure data-photo="gbg-geunjeongjeon" hidden></figure>
+  <figure data-photo="gbg-throne" hidden></figure>
+
+  <h4>사정전</h4>
+  <p>임금이 날마다 신하들과 회의하던 집무실입니다. '사정(思政)'은 깊이 생각하고 정치하라는 뜻입니다. 근정전이 의식의 공간이라면 여기는 일터입니다.</p>
+
+  <h4>경회루 (국보)</h4>
+  <p>연못 위에 세운 2층 누각으로 나라의 잔치와 외국 사신 접대에 썼습니다. 돌기둥이 48개인데 바깥쪽 24개는 네모나고 안쪽 24개는 둥급니다. 하늘은 둥글고 땅은 네모나다는 옛 생각을 담았습니다. 우리나라에서 가장 큰 누각입니다.</p>
+  <figure data-photo="gbg-gyeonghoeru" hidden></figure>
+
+  <h4>강녕전과 교태전</h4>
+  <p>강녕전은 임금, 교태전은 왕비의 침전입니다. 두 건물 모두 지붕 꼭대기의 용마루가 없습니다. 임금이 곧 용이라 그 위에 또 용을 올리지 않았다는 설명이 널리 쓰입니다. 원래 건물은 1920년에 헐려 창덕궁을 고쳐 짓는 재목으로 쓰였고, 지금 건물은 1995년에 복원했습니다.</p>
+  <p>교태전 뒤 아미산은 꼭 들르세요. 경회루 연못을 파낸 흙으로 쌓은 계단식 꽃밭이고, 육각형 굴뚝 네 개에 덩굴과 학, 박쥐 같은 무늬를 새겼습니다. 굴뚝이 보물로 지정된 드문 사례입니다.</p>
+  <figure data-photo="gbg-amisan" hidden></figure>
+
+  <h4>향원정과 건청궁</h4>
+  <p>궁의 가장 안쪽입니다. 향원정은 연못 한가운데 선 육각 정자이고, 그 북쪽 건청궁은 고종이 개인 돈으로 지은 '궁 안의 집'입니다. 단청을 칠하지 않은 양반집 모양입니다. 1887년 이곳에서 우리나라 첫 전등이 켜졌습니다. 발전기를 연못 물로 식혔고, 불이 자주 꺼졌다 켜졌다 해서 '건달불'이라는 별명이 붙었습니다. 1895년 명성황후가 시해된 곳도 여기입니다.</p>
+  <figure data-photo="gbg-hyangwonjeong" hidden></figure>
+
+  <h3>현장 요령</h3>
+  <ul>
+    <li>표준 동선은 근정전, 사정전, 강녕전, 교태전과 아미산, 경회루입니다. 70분이면 됩니다. 향원정과 건청궁까지 가면 100분입니다.</li>
+    <li>처마 끝 추녀마루에 줄지어 앉은 작은 인형이 잡상입니다. 『서유기』의 삼장법사, 손오공, 저팔계라고 설명하면 아시아권 손님이 바로 알아봅니다. 건물이 중요할수록 숫자가 많고, 경회루가 11개로 가장 많습니다.</li>
+    <li>"건물이 왜 다 단층이냐"는 질문에는 온돌을 답하세요. 바닥에 불을 때는 난방이라 2층을 올리기 어렵습니다.</li>
+    <li>궁 안에 박물관이 두 곳 있습니다. 서남쪽 국립고궁박물관, 동북쪽 국립민속박물관. 둘 다 무료이고 한파 때 대피처로 좋습니다.</li>
+  </ul>
+
+  <h3>영어 용어</h3>
+  <ul class="terms">
+    <li>법궁<span>main royal palace</span></li>
+    <li>정전<span>throne hall</span></li>
+    <li>편전<span>council hall</span></li>
+    <li>침전<span>royal living quarters</span></li>
+    <li>월대<span>ceremonial stone platform</span></li>
+    <li>품계석<span>rank stones</span></li>
+    <li>일월오봉도<span>Sun, Moon and Five Peaks screen</span></li>
+    <li>단청<span>traditional multicolored paintwork</span></li>
+    <li>잡상<span>roof figurines</span></li>
+    <li>중건<span>reconstruction</span></li>
+    <li>복원<span>restoration</span></li>
+    <li>을미사변<span>assassination of Empress Myeongseong</span></li>
+    <li>조선총독부<span>Japanese Government-General</span></li>
+    <li>수문장 교대의식<span>Royal Guard Changing Ceremony</span></li>
+  </ul>
+</article>
+
+<!-- ───────── 창덕궁 ───────── -->
+<article id="changdeokgung">
+  <h2>창덕궁</h2>
+  <p class="tag">산자락을 따라 지은 궁. 조선 임금이 가장 오래 산 집</p>
+  <dl class="facts">
+    <dt>위치</dt><dd>서울 종로구 율곡로 99. 경복궁 동쪽, 걸어서 15분</dd>
+    <dt>창건</dt><dd>1405년 (태종 5년)</dd>
+    <dt>성격</dt><dd>처음에는 별궁(이궁). 임진왜란 뒤 사실상의 으뜸 궁궐</dd>
+    <dt>규모</dt><dd>약 55만㎡. 후원이 전체의 60%</dd>
+    <dt>지정</dt><dd>1997년 유네스코 세계유산. 인정전은 국보</dd>
+  </dl>
+  <div class="key">
+    <p><strong>이것만은 말하세요.</strong></p>
+    <ul>
+      <li>경복궁은 평지에 일직선으로 지었고, 창덕궁은 산의 생김새를 따라 건물을 앉혔습니다. 유네스코가 세계유산으로 올린 이유가 이 점입니다.</li>
+      <li>임진왜란 뒤 경복궁보다 먼저 다시 지어 1868년까지 임금이 살았습니다.</li>
+      <li>조선의 마지막 임금 순종이 여기서 세상을 떠났고, 마지막 황실 가족은 1989년까지 낙선재에 살았습니다.</li>
+    </ul>
+  </div>
+  <figure data-photo="cdg-overview" hidden></figure>
+
+  <h3>역사</h3>
+  <ol class="tl">
+    <li><b>1405</b><span>태종이 경복궁 동쪽에 두 번째 궁을 지었습니다. 왕자들끼리 피를 흘린 경복궁을 꺼렸다는 해석이 있습니다.</span></li>
+    <li><b>1592</b><span>임진왜란 때 경복궁과 함께 불탔습니다.</span></li>
+    <li><b>1610</b><span>광해군이 창덕궁을 먼저 다시 지었습니다. 이때부터 1868년까지 약 260년 동안 임금이 머문 중심 궁궐이었습니다.</span></li>
+    <li><b>1776</b><span>정조가 즉위하자마자 후원에 규장각을 세웠습니다. 왕실 도서관이자 젊은 학자를 키우는 연구소였습니다.</span></li>
+    <li><b>1910</b><span>대조전 옆 흥복헌에서 마지막 어전회의가 열려 한일병합이 결정됐습니다.</span></li>
+    <li><b>1917~1920</b><span>큰불로 침전 일대가 타자, 경복궁의 강녕전과 교태전을 헐어다 다시 지었습니다. 이때 내부에 서양식 가구와 전등, 유리창이 들어갔습니다.</span></li>
+    <li><b>1926</b><span>순종이 대조전에서 세상을 떠났습니다.</span></li>
+    <li><b>1989</b><span>낙선재에 살던 영친왕비 이방자 여사와 덕혜옹주가 같은 해에 세상을 떠났습니다.</span></li>
+    <li><b>1997</b><span>유네스코 세계유산에 올랐습니다.</span></li>
+  </ol>
+
+  <h3>걷는 순서대로 본 공간</h3>
+  <h4>돈화문과 금천교</h4>
+  <p>돈화문은 1609년에 다시 지은 문으로, 남아 있는 궁궐 정문 가운데 가장 오래됐습니다. 경복궁과 달리 정문이 궁의 한쪽 모서리에 있습니다. 문을 지나 오른쪽으로 꺾어야 금천교가 나오고, 다시 왼쪽으로 꺾어야 인정전이 나옵니다. 길이 꺾인다는 점을 걸으면서 짚어주세요. 금천교는 1411년에 놓은 돌다리로 서울에서 가장 오래된 다리입니다.</p>
+  <figure data-photo="cdg-donhwamun" hidden></figure>
+
+  <h4>인정전 (국보)</h4>
+  <p>창덕궁의 정전입니다. 안을 들여다보게 하세요. 전등과 커튼, 마룻바닥이 보입니다. 1908년에 서양식으로 고친 흔적입니다. 지붕 용마루에는 꽃무늬 다섯 개가 박혀 있습니다. 대한제국 황실의 문장인 오얏꽃(자두꽃)입니다. 경복궁에는 없는 것이라 두 궁을 다 가는 팀에게 좋은 비교 거리입니다.</p>
+  <figure data-photo="cdg-injeongjeon" hidden></figure>
+
+  <h4>선정전, 희정당, 대조전</h4>
+  <ul>
+    <li><strong>선정전:</strong> 임금의 집무실. 궁궐 건물 가운데 유일하게 청기와 지붕이 남아 있습니다.</li>
+    <li><strong>희정당:</strong> 앞쪽 현관이 툭 튀어나와 있습니다. 순종이 타던 자동차가 서던 자리입니다.</li>
+    <li><strong>대조전:</strong> 왕비의 침전. 용마루가 없는 지붕입니다. 순종이 숨을 거둔 곳입니다.</li>
+  </ul>
+
+  <h4>낙선재</h4>
+  <p>1847년 헌종이 사랑하는 후궁을 위해 지은 집입니다. 단청이 없어 양반집처럼 소박합니다. 창살 무늬가 방마다 다르니 가까이서 보게 하세요. 마지막 황실 가족이 1989년까지 살았다는 이야기를 여기서 합니다.</p>
+  <figure data-photo="cdg-nakseonjae" hidden></figure>
+
+  <h4>후원</h4>
+  <p>궁 뒤쪽 숲과 연못, 정자로 이루어진 임금의 정원입니다. 일제강점기에 널리 쓰인 '비원(秘苑)'이라는 이름 때문에 영어로는 지금도 Secret Garden이라고 부릅니다. 예약한 회차에 해설사와 함께 들어갑니다.</p>
+  <ul>
+    <li><strong>부용지:</strong> 네모난 연못에 둥근 섬. 하늘은 둥글고 땅은 네모나다는 생각입니다. 연못에 두 다리를 담근 정자가 부용정입니다.</li>
+    <li><strong>주합루와 어수문:</strong> 2층 건물 주합루의 1층이 정조의 규장각이었습니다. 올라가는 문 이름 '어수(魚水)'는 물고기와 물, 곧 임금과 신하의 사이를 뜻합니다.</li>
+    <li><strong>영화당:</strong> 임금이 직접 과거 시험을 보던 곳.</li>
+    <li><strong>연경당:</strong> 궁 안에 지은 양반집. 임금이 사대부의 생활을 겪어보려 했다고 전합니다.</li>
+    <li><strong>옥류천:</strong> 가장 깊은 곳. 바위에 홈을 파 물을 돌리고 술잔을 띄웠습니다. 초가지붕 정자 청의정 앞 논에서 임금이 해마다 벼를 심었습니다.</li>
+  </ul>
+  <figure data-photo="cdg-huwon" hidden></figure>
+
+  <h3>현장 요령</h3>
+  <ul>
+    <li>전각만 보면 60분, 후원까지 150분입니다. 후원은 오르막과 흙길이 있어 걷기 힘든 손님에게는 미리 알려야 합니다.</li>
+    <li>경복궁을 먼저 본 팀이면 "무엇이 다른지 찾아보라"고 과제를 주세요. 꺾이는 길, 오얏꽃, 청기와, 숲. 손님이 스스로 찾으면 기억에 남습니다.</li>
+    <li>가을 단풍과 봄 매화 철에는 후원 표가 가장 빨리 마감됩니다. 겨울에는 표가 남는 편입니다.</li>
+    <li>동쪽 담 너머가 창경궁입니다. 안에서 이어지는 문(함양문)이 있어 표를 따로 사면 넘어갈 수 있습니다.</li>
+  </ul>
+
+  <h3>영어 용어</h3>
+  <ul class="terms">
+    <li>이궁<span>secondary palace</span></li>
+    <li>후원<span>Rear Garden (Secret Garden)</span></li>
+    <li>세계유산<span>UNESCO World Heritage Site</span></li>
+    <li>지형<span>topography</span></li>
+    <li>규장각<span>royal library (Kyujanggak)</span></li>
+    <li>정자<span>pavilion</span></li>
+    <li>연못<span>lotus pond</span></li>
+    <li>오얏꽃 문장<span>plum blossom imperial emblem</span></li>
+    <li>청기와<span>blue-glazed roof tiles</span></li>
+    <li>황실 가족<span>imperial family</span></li>
+    <li>후궁<span>royal concubine</span></li>
+    <li>과거 시험<span>state civil service examination</span></li>
+  </ul>
+</article>
+
+<!-- ───────── 덕수궁 ───────── -->
+<article id="deoksugung">
+  <h2>덕수궁</h2>
+  <p class="tag">대한제국의 황궁. 전통 전각과 서양식 석조 건물이 한 마당에 선 곳</p>
+  <dl class="facts">
+    <dt>위치</dt><dd>서울 중구 세종대로 99. 서울시청 맞은편</dd>
+    <dt>옛 이름</dt><dd>경운궁. 1907년부터 덕수궁</dd>
+    <dt>성격</dt><dd>대한제국(1897~1910)의 황궁</dd>
+    <dt>규모</dt><dd>약 6만㎡. 전성기의 3분의 1 정도만 남음</dd>
+    <dt>지정</dt><dd>사적. 중화전과 함녕전은 보물</dd>
+  </dl>
+  <div class="key">
+    <p><strong>이것만은 말하세요.</strong></p>
+    <ul>
+      <li>1897년 고종이 이곳에서 대한제국을 선포하고 황제가 됐습니다. 조선이 근대 국가로 바뀌려던 13년의 무대입니다.</li>
+      <li>외국 공사관이 모여 있던 정동 한가운데 있습니다. 강대국 사이에서 버티려던 선택이었습니다.</li>
+      <li>1905년 을사늑약, 1907년 고종의 강제 퇴위, 1919년 고종의 죽음과 3·1운동이 모두 이 궁과 이어집니다.</li>
+    </ul>
+  </div>
+  <figure data-photo="dsg-overview" hidden></figure>
+
+  <h3>역사</h3>
+  <ol class="tl">
+    <li><b>1593</b><span>임진왜란으로 궁이 모두 불타자, 피란에서 돌아온 선조가 왕족의 집이던 이곳을 임시 궁으로 썼습니다.</span></li>
+    <li><b>1611</b><span>광해군이 '경운궁'이라는 이름을 붙였습니다. 뒤에 광해군은 새어머니 인목대비를 이곳에 가두었고, 1623년 인조가 이곳 즉조당에서 왕위에 올랐습니다.</span></li>
+    <li><b>1623~1896</b><span>270여 년 동안 거의 비어 있었습니다.</span></li>
+    <li><b>1896~1897</b><span>명성황후 시해 뒤 러시아공사관으로 피한 고종이 1년 만에 경복궁이 아닌 이곳으로 돌아왔습니다. 그해 10월 황제 즉위식을 올리고 나라 이름을 대한제국으로 바꿨습니다.</span></li>
+    <li><b>1904</b><span>큰불로 중심 전각 대부분이 탔고 서둘러 다시 지었습니다.</span></li>
+    <li><b>1905</b><span>궁 서쪽 중명전에서 일본이 군대를 앞세워 을사늑약을 맺게 했습니다. 대한제국은 외교권을 잃었습니다.</span></li>
+    <li><b>1907</b><span>고종이 네덜란드 헤이그 평화회의에 몰래 특사를 보낸 일로 강제로 물러났습니다. 아들 순종은 창덕궁으로 옮겼고, 남은 고종의 장수를 빈다는 뜻에서 궁 이름이 덕수궁으로 바뀌었습니다.</span></li>
+    <li><b>1910</b><span>석조전이 완공된 해에 나라를 잃었습니다.</span></li>
+    <li><b>1919</b><span>1월 21일 고종이 함녕전에서 갑자기 세상을 떠났습니다. 독살 소문이 퍼졌고 장례에 맞춰 3·1운동이 일어났습니다.</span></li>
+    <li><b>1933 이후</b><span>일제가 궁을 공원으로 만들며 땅을 잘라 팔았습니다. 해방 뒤 1946년 석조전에서 미국과 소련의 회의가 열렸습니다.</span></li>
+  </ol>
+
+  <h3>걷는 순서대로 본 공간</h3>
+  <h4>대한문</h4>
+  <p>정문입니다. 수문장 교대의식이 문 앞에서 열립니다. 도로를 넓히면서 문이 여러 번 뒤로 물러나 지금 자리에 섰습니다.</p>
+  <figure data-photo="dsg-daehanmun" hidden></figure>
+
+  <h4>중화전 (보물)</h4>
+  <p>황제의 정전입니다. 경복궁 근정전과 견주어 보게 하세요. 창호가 황제의 색인 노란색이고, 계단 가운데 돌에 봉황이 아닌 용을 새겼습니다. 원래 2층 지붕이었는데 1904년 불탄 뒤 돈이 모자라 단층으로 다시 지었습니다.</p>
+  <figure data-photo="dsg-junghwajeon" hidden></figure>
+
+  <h4>석어당, 즉조당, 함녕전</h4>
+  <ul>
+    <li><strong>석어당:</strong> 단청이 없는 2층 목조 건물. 선조가 머물던 곳이라 '옛 임금의 집'이라는 뜻입니다.</li>
+    <li><strong>즉조당:</strong> 인조가 즉위한 곳.</li>
+    <li><strong>함녕전:</strong> 고종의 침전이자 세상을 떠난 곳입니다.</li>
+  </ul>
+
+  <h4>정관헌</h4>
+  <p>1900년 무렵 지은 서양식 정자입니다. 기둥은 로마네스크풍인데 난간에는 사슴과 박쥐, 소나무 같은 전통 무늬가 있습니다. 고종이 커피를 즐긴 곳으로 알려져 있습니다. 고종은 우리 역사에서 커피 애호가로 기록된 첫 임금입니다.</p>
+  <figure data-photo="dsg-jeonggwanheon" hidden></figure>
+
+  <h4>석조전</h4>
+  <p>영국인 건축가가 설계해 1910년에 완공한 3층 석조 건물입니다. 그리스 신전 같은 기둥이 늘어선 신고전주의 양식입니다. 지금은 대한제국역사관으로, 황제의 침실과 응접실을 되살려 놓았습니다. 안쪽 관람은 예약 해설로 운영합니다. 옆의 서관은 국립현대미술관 덕수궁관입니다. 앞마당의 분수 정원은 우리나라 첫 서양식 정원입니다.</p>
+  <figure data-photo="dsg-seokjojeon" hidden></figure>
+
+  <h4>궁 밖: 돌담길, 중명전, 고종의 길</h4>
+  <ul>
+    <li><strong>덕수궁 돌담길:</strong> "연인이 걸으면 헤어진다"는 속설로 유명합니다. 예전에 길 끝에 가정법원이 있어 이혼하러 가는 길이었다는 데서 나온 말입니다.</li>
+    <li><strong>중명전:</strong> 을사늑약이 맺어진 붉은 벽돌 건물. 원래 궁 안이었는데 지금은 담 밖 골목 안에 있습니다. 무료입니다.</li>
+    <li><strong>고종의 길과 옛 러시아공사관:</strong> 고종이 피신했던 길 120m를 2018년에 열었습니다. 언덕 위에 공사관의 흰 탑만 남아 있습니다.</li>
+  </ul>
+
+  <h3>현장 요령</h3>
+  <ul>
+    <li>궁 안 45분, 돌담길과 정동까지 90분입니다. 밤 9시까지 열어서 겨울 오후와 저녁에 넣기 좋습니다.</li>
+    <li>화요일에 경복궁이 쉬면 덕수궁, 돌담길, 정동, 시청 앞 광장으로 반나절 코스를 짤 수 있습니다.</li>
+    <li>이야기가 무겁습니다. 나라를 잃는 과정이라 한국 손님은 숙연해지고 일본 손님은 불편해할 수 있어요. 평가하지 말고 날짜와 사실만 말하면 됩니다.</li>
+    <li>서울시청 서소문청사 13층 전망대에서 궁 전체를 내려다볼 수 있습니다. 무료입니다. <span class="chk">확인</span></li>
+  </ul>
+
+  <h3>영어 용어</h3>
+  <ul class="terms">
+    <li>대한제국<span>Korean Empire (1897–1910)</span></li>
+    <li>황궁<span>imperial palace</span></li>
+    <li>황제<span>emperor</span></li>
+    <li>을사늑약<span>Protectorate Treaty of 1905</span></li>
+    <li>강제 퇴위<span>forced abdication</span></li>
+    <li>3·1운동<span>March 1st Independence Movement</span></li>
+    <li>러시아공사관<span>Russian legation</span></li>
+    <li>신고전주의<span>neoclassical style</span></li>
+    <li>돌담길<span>stone-wall road</span></li>
+    <li>헤이그 특사<span>secret envoys to The Hague</span></li>
+    <li>외교권<span>diplomatic sovereignty</span></li>
+    <li>한일병합<span>Japan's annexation of Korea</span></li>
+  </ul>
+</article>
+
+<!-- ───────── 종묘 ───────── -->
+<article id="jongmyo">
+  <h2>종묘</h2>
+  <p class="tag">조선 왕과 왕비의 혼을 모신 사당. 600년 동안 제사가 끊기지 않은 곳</p>
+  <dl class="facts">
+    <dt>위치</dt><dd>서울 종로구 종로 157. 창덕궁과 창경궁 남쪽</dd>
+    <dt>창건</dt><dd>1395년. 경복궁보다 먼저 완공</dd>
+    <dt>성격</dt><dd>왕실 사당. 무덤이 아님</dd>
+    <dt>지정</dt><dd>1995년 유네스코 세계유산. 정전은 국보</dd>
+    <dt>무형유산</dt><dd>종묘제례와 종묘제례악, 2001년 유네스코 등재</dd>
+  </dl>
+  <div class="key">
+    <p><strong>이것만은 말하세요.</strong></p>
+    <ul>
+      <li>여기에는 시신이 없습니다. 유교에서는 사람이 죽으면 혼은 하늘로, 몸은 땅으로 간다고 봅니다. 몸은 왕릉에, 혼이 깃든 나무패(신주)는 종묘에 모셨습니다.</li>
+      <li>수도를 옮기고 가장 먼저 지은 건물입니다. 조상을 모시는 일이 나라의 뿌리였기 때문입니다.</li>
+      <li>정전은 길이 101m로 우리나라에서 가장 긴 목조 건물입니다. 장식이 거의 없는 것이 특징입니다.</li>
+    </ul>
+  </div>
+  <figure data-photo="jm-jeongjeon" hidden></figure>
+
+  <h3>역사</h3>
+  <ol class="tl">
+    <li><b>1394~1395</b><span>한양으로 수도를 옮기며 궁의 왼쪽(동쪽)에 종묘, 오른쪽(서쪽)에 땅과 곡식의 신을 모시는 사직단을 두었습니다. 중국 옛 책에 나오는 도성의 원칙입니다.</span></li>
+    <li><b>1421</b><span>모실 임금이 늘어 자리가 모자라자 세종이 별도의 사당 영녕전을 지었습니다.</span></li>
+    <li><b>1592</b><span>임진왜란 때 불탔습니다. 임금은 피란길에도 신주를 챙겨 갔습니다.</span></li>
+    <li><b>1608</b><span>전쟁 뒤 궁보다 먼저 종묘를 다시 지었습니다.</span></li>
+    <li><b>18~19세기</b><span>임금이 늘 때마다 정전을 옆으로 이어 붙였습니다. 처음 7칸이던 건물이 19칸이 됐습니다. 건물이 유난히 긴 이유입니다.</span></li>
+    <li><b>1932</b><span>일제가 창경궁과 종묘 사이에 도로를 내 둘을 끊었습니다. 2022년 도로를 지하로 넣고 다시 이었습니다.</span></li>
+    <li><b>1995, 2001</b><span>건물은 세계유산, 제사와 음악은 인류무형유산에 올랐습니다.</span></li>
+    <li><b>2020~2025</b><span>정전을 5년 동안 크게 수리했고 2025년 봄 신주를 다시 모셨습니다.</span></li>
+  </ol>
+
+  <h3>걷는 순서대로 본 공간</h3>
+  <h4>세 갈래 돌길</h4>
+  <p>정문을 들어서면 거친 돌을 깐 길이 세 줄로 이어집니다. 가운데 약간 높은 길은 혼령이 다니는 길입니다. 동쪽은 임금, 서쪽은 세자의 길입니다. 손님에게 가운데 길은 밟지 않도록 안내하세요. 길이 거친 것은 천천히, 조심해서 걸으라는 뜻입니다.</p>
+  <figure data-photo="jm-path" hidden></figure>
+
+  <h4>정전 (국보)</h4>
+  <p>19개 방에 임금 19명과 왕비 30명, 모두 49위의 신주를 모셨습니다. 공이 큰 임금만 여기 남습니다. 앞마당의 넓은 돌 기단(월대)은 가로 109m, 세로 69m입니다. 붉은 기둥이 끝없이 되풀이되고 지붕 선은 일직선입니다. 화려한 궁을 보고 온 손님에게 "왜 여기는 장식이 없을까"를 물어보세요. 죽은 이를 모시는 곳이라 색과 무늬를 아꼈습니다. 세계적인 건축가들이 서울에서 가장 인상 깊은 건물로 꼽는 곳입니다.</p>
+
+  <h4>영녕전</h4>
+  <p>정전에서 옮겨 온 임금과 왕비 34위를 16개 방에 모셨습니다. 가운데 네 칸만 지붕이 높습니다. 태조의 4대 조상을 모신 자리입니다.</p>
+  <figure data-photo="jm-yeongnyeongjeon" hidden></figure>
+
+  <h4>그 밖의 공간</h4>
+  <ul>
+    <li><strong>공신당:</strong> 임금을 도운 신하 83명의 신주. 임금과 같은 마당에 모시는 것이 큰 영예였습니다.</li>
+    <li><strong>재궁:</strong> 임금이 제사 전날 몸을 씻고 머물던 곳.</li>
+    <li><strong>공민왕 신당:</strong> 고려 임금의 초상을 모신 작은 집. 조선 왕실 사당에 앞 왕조의 임금이 있다는 점이 특이합니다.</li>
+  </ul>
+
+  <h4>제례와 음악</h4>
+  <p>해마다 5월 첫 일요일과 11월 첫 토요일에 종묘대제를 올립니다. 음악, 노래, 춤이 함께합니다. 음악은 세종이 만들고 그 아들 세조가 제사 음악으로 정했습니다. 여덟 줄 여덟 명, 64명이 추는 춤을 일무라고 합니다. 600년 넘게 같은 형식으로 이어진 왕실 제사는 세계에서 드뭅니다.</p>
+  <figure data-photo="jm-jerye" hidden></figure>
+
+  <h3>현장 요령</h3>
+  <ul>
+    <li>50~60분. 평일은 정해진 시각에 해설사와 함께 들어가고, 주말과 공휴일은 자유 관람입니다. 화요일에 쉽니다. <span class="chk">확인</span></li>
+    <li>연산군과 광해군의 신주는 없습니다. 쫓겨난 임금이라 종묘에 들지 못했습니다. "모든 왕이 다 있느냐"는 질문의 답입니다.</li>
+    <li>볼거리가 적다고 느끼는 손님이 있습니다. 들어가기 전에 "혼과 몸" 이야기를 해두면 빈 마당이 다르게 보입니다.</li>
+    <li>조용한 곳입니다. 큰 소리로 설명하지 말고 마당 가장자리에 모아 짧게 말하세요.</li>
+  </ul>
+
+  <h3>영어 용어</h3>
+  <ul class="terms">
+    <li>종묘<span>Royal Ancestral Shrine</span></li>
+    <li>신주<span>spirit tablet</span></li>
+    <li>정전<span>Main Hall (Jeongjeon)</span></li>
+    <li>영녕전<span>Hall of Eternal Peace</span></li>
+    <li>종묘제례<span>royal ancestral rite</span></li>
+    <li>제례악<span>ritual music</span></li>
+    <li>신로<span>spirit path</span></li>
+    <li>유교<span>Confucianism</span></li>
+    <li>효<span>filial piety</span></li>
+    <li>인류무형유산<span>Intangible Cultural Heritage of Humanity</span></li>
+    <li>왕릉<span>royal tomb</span></li>
+    <li>사직단<span>altar to the gods of earth and grain</span></li>
+  </ul>
+</article>
+
+<!-- ───────── 북촌 ───────── -->
+<article id="bukchon">
+  <h2>북촌 한옥마을</h2>
+  <p class="tag">두 궁 사이 언덕의 한옥 동네. 지금도 사람이 사는 곳</p>
+  <dl class="facts">
+    <dt>위치</dt><dd>경복궁과 창덕궁 사이. 가회동, 삼청동, 계동, 재동 일대</dd>
+    <dt>이름</dt><dd>청계천과 종로의 북쪽 마을이라 북촌</dd>
+    <dt>한옥</dt><dd>900채 안팎. 대부분 1920~30년대에 지은 집</dd>
+    <dt>제도</dt><dd>2024년 국내 첫 관광 특별관리지역 지정</dd>
+  </dl>
+  <div class="key">
+    <p><strong>이것만은 말하세요.</strong></p>
+    <ul>
+      <li>조선 시대에는 궁에 출근하는 높은 벼슬아치들이 살던 동네였습니다.</li>
+      <li>지금 보는 한옥은 조선 시대 집이 아닙니다. 1920~30년대에 큰 집터를 여러 필지로 나눠 지은 '도시형 한옥'입니다.</li>
+      <li>민속촌이 아니라 주거지입니다. 관광객이 너무 몰려 방문 시간을 제한하게 됐습니다.</li>
+    </ul>
+  </div>
+  <figure data-photo="bc-alley" hidden></figure>
+
+  <h3>역사</h3>
+  <ol class="tl">
+    <li><b>조선</b><span>두 궁 사이, 남쪽으로 기운 언덕이라 볕이 잘 들고 물이 잘 빠졌습니다. 왕족과 고위 관리들의 큰 집이 들어섰습니다. 반대로 남산 아래 남촌에는 가난한 선비들이 살았습니다.</span></li>
+    <li><b>1920~30년대</b><span>서울 인구가 늘어 집이 모자라자 주택 개발업자들이 큰 집터를 사서 작은 한옥 여러 채로 나눠 지었습니다. 대표 인물이 정세권입니다. 일본인 주거지가 북쪽으로 넓어지는 것을 막으려고 조선 사람이 살 한옥을 대량으로 공급했고, 번 돈으로 우리말 사전 편찬을 도왔습니다.</span></li>
+    <li><b>1970년대</b><span>강남 개발과 함께 이 동네 명문 고등학교들이 강남으로 옮겨 갔습니다. 옛 경기고등학교 자리가 지금의 정독도서관입니다.</span></li>
+    <li><b>1980~90년대</b><span>한옥 보존 규제에 주민이 반발했고, 규제를 풀자 한옥을 헐고 다세대주택을 짓는 일이 이어져 한옥이 크게 줄었습니다.</span></li>
+    <li><b>2001</b><span>서울시가 방향을 바꿨습니다. 막는 대신 수리비를 지원하고 한옥을 사들여 공공시설로 썼습니다.</span></li>
+    <li><b>2010년대</b><span>드라마와 SNS로 유명해지며 관광객이 몰렸고, 소음과 사생활 침해로 주민이 떠나기 시작했습니다.</span></li>
+    <li><b>2024~2025</b><span>관광진흥법에 따른 특별관리지역으로 지정했습니다. 2025년 3월부터 가장 붐비는 골목은 오전 10시부터 오후 5시까지만 관광객이 들어갈 수 있고, 어기면 과태료를 냅니다.</span></li>
+  </ol>
+
+  <h3>공간과 볼거리</h3>
+  <h4>가회동 골목 (북촌로11길)</h4>
+  <p>기와지붕이 양쪽으로 이어지고 멀리 남산 타워가 보이는 그 사진을 찍는 곳입니다. 방문 시간 제한 구역(레드존)이 바로 여기입니다. 언덕 위에서 내려다보는 방향과 아래에서 올려다보는 방향, 두 곳에서 사진을 찍습니다.</p>
+
+  <h4>도시형 한옥 읽는 법</h4>
+  <ul>
+    <li>집이 ㄷ자나 ㅁ자로 가운데 마당을 감쌉니다. 좁은 땅에서 햇빛과 사생활을 함께 얻는 방법입니다.</li>
+    <li>처마 끝에 함석 물받이, 문에 유리가 달려 있습니다. 전통 한옥에는 없던 근대 재료입니다.</li>
+    <li>골목 쪽 벽은 아래가 돌, 위가 벽돌이나 타일입니다. 집집마다 무늬가 다릅니다.</li>
+    <li>방바닥을 데우는 온돌과 여름에 쓰는 마루가 한 집에 함께 있습니다. 추운 겨울과 무더운 여름을 둘 다 견디는 구조입니다.</li>
+  </ul>
+  <figure data-photo="bc-hanok" hidden></figure>
+
+  <h4>들어가 볼 수 있는 곳</h4>
+  <ul>
+    <li><strong>북촌문화센터:</strong> 계동의 한옥. 무료이고 화장실이 있습니다. 마당에서 한옥 구조를 설명하기 좋습니다.</li>
+    <li><strong>백인제가옥:</strong> 1913년에 지은 큰 한옥. 붉은 벽돌과 유리창, 일본식 복도와 2층이 섞인 근대 상류층 집입니다. 무료, 월요일 휴관.</li>
+    <li><strong>정독도서관:</strong> 옛 경기고등학교. 봄 벚꽃이 유명하고 넓은 마당에 앉을 곳이 많습니다.</li>
+    <li><strong>재동 백송:</strong> 헌법재판소 안의 흰 소나무. 천연기념물이고 600살쯤 됐습니다.</li>
+  </ul>
+  <figure data-photo="bc-baekinje" hidden></figure>
+
+  <h3>현장 요령</h3>
+  <div class="tip">
+    <b>주민 사이에서 일한다는 점을 잊지 마세요.</b>
+    <ul>
+      <li>설명은 골목 들어가기 전 넓은 곳에서 끝냅니다. 골목 안에서는 말하지 않습니다.</li>
+      <li>대문 안을 들여다보거나 찍지 않게 하고, 계단과 대문 앞에 앉지 않게 하세요.</li>
+      <li>공중화장실이 드뭅니다. 북촌문화센터나 정독도서관에서 미리 다녀오게 하세요.</li>
+      <li>전세버스는 동네 안쪽으로 들어가지 못합니다. 지정 승하차장에서 내려 걷습니다. <span class="chk">확인</span></li>
+    </ul>
+  </div>
+  <ul>
+    <li>40~60분. 언덕과 계단이 있고 겨울에는 응달에 얼음이 남습니다.</li>
+    <li>한복을 빌려 입은 손님은 이곳과 경복궁을 묶으면 사진 만족도가 높습니다.</li>
+    <li>조용한 한옥 골목을 원하는 손님에게는 서촌(경복궁 서쪽)이나 익선동을 권할 수 있습니다.</li>
+  </ul>
+
+  <h3>영어 용어</h3>
+  <ul class="terms">
+    <li>한옥<span>hanok (traditional Korean house)</span></li>
+    <li>도시형 한옥<span>urban hanok</span></li>
+    <li>주거지<span>residential neighborhood</span></li>
+    <li>마당<span>courtyard</span></li>
+    <li>온돌<span>underfloor heating (ondol)</span></li>
+    <li>마루<span>wooden-floored hall</span></li>
+    <li>처마<span>eaves</span></li>
+    <li>양반<span>aristocrats (yangban)</span></li>
+    <li>과잉관광<span>overtourism</span></li>
+    <li>특별관리지역<span>special management area</span></li>
+    <li>방문 시간 제한<span>restricted visiting hours</span></li>
+    <li>과태료<span>fine</span></li>
+  </ul>
+</article>
+
+<!-- ───────── 광화문광장·청계천 ───────── -->
+<article id="gwanghwamun">
+  <h2>광화문광장과 청계천</h2>
+  <p class="tag">조선의 관청 거리에서 시민의 광장으로. 덮었다가 다시 연 물길</p>
+  <dl class="facts">
+    <dt>위치</dt><dd>광화문 앞에서 남쪽으로 약 550m. 청계천은 광장 남쪽 끝에서 동쪽으로</dd>
+    <dt>광장</dt><dd>2009년 개장, 2022년 넓혀 다시 개장</dd>
+    <dt>청계천</dt><dd>전체 10.8km. 2005년 도심 5.8km 구간 복원</dd>
+    <dt>동상</dt><dd>이순신 장군(1968), 세종대왕(2009)</dd>
+  </dl>
+  <div class="key">
+    <p><strong>이것만은 말하세요.</strong></p>
+    <ul>
+      <li>광장 자리는 조선 시대 나라의 여섯 부처가 늘어섰던 '육조거리'입니다. 600년 동안 나라의 중심 길이었습니다.</li>
+      <li>동상 두 개는 한국인이 가장 존경하는 두 사람입니다. 글자를 만든 임금과 나라를 지킨 장군.</li>
+      <li>청계천은 1960년대에 덮어 고가도로를 올렸다가 2005년에 걷어내고 물길을 되살렸습니다. 서울이 자동차 중심에서 사람 중심으로 바뀐 상징입니다.</li>
+    </ul>
+  </div>
+  <figure data-photo="ghm-square" hidden></figure>
+
+  <h3>광화문광장</h3>
+  <ol class="tl">
+    <li><b>조선</b><span>광화문 앞 넓은 길 양쪽에 의정부와 여섯 부처, 한성부 같은 관청이 늘어섰습니다.</span></li>
+    <li><b>일제강점기</b><span>관청이 헐리고 길이 넓어졌습니다. 광화문 뒤에는 총독부가 섰습니다.</span></li>
+    <li><b>1960~2000년대</b><span>왕복 16차로의 세종로였고, 동상은 차도 한가운데 섬처럼 서 있었습니다.</span></li>
+    <li><b>2009</b><span>가운데 차로를 걷어내고 광장을 열었습니다.</span></li>
+    <li><b>2022</b><span>서쪽 차로를 없애고 광장을 두 배로 넓혀 나무를 심었습니다. 공사 중 관청 터가 나와 일부를 유리 아래로 볼 수 있게 했습니다.</span></li>
+  </ol>
+
+  <h4>세종대왕 동상</h4>
+  <p>2009년 한글날에 세웠습니다. 조선의 네 번째 임금 세종(재위 1418~1450)은 1443년에 한글을 만들어 1446년에 널리 알렸습니다. 그전에는 한자를 빌려 썼고 백성 대부분은 글을 읽지 못했습니다. 한글은 만든 사람과 만든 때, 만든 원리가 기록으로 남은 드문 글자입니다. 동상 앞에는 세종 때 만든 해시계, 측우기, 천문 기구가 놓여 있습니다. 동상 뒤쪽 문으로 지하 전시관 '세종이야기'에 들어갈 수 있습니다.</p>
+  <figure data-photo="ghm-sejong" hidden></figure>
+
+  <h4>이순신 장군 동상</h4>
+  <p>1968년에 세웠고 기단을 합쳐 높이 17m입니다. 임진왜란(1592~1598) 때 수군을 이끌어 스물세 번 싸워 한 번도 지지 않았다고 전합니다. 동상 앞 분수는 그의 싸움을 기념해 '12·23 분수'라고 부릅니다. 열두 척으로 싸운 명량해전과 스물세 번의 승리입니다. 부산 가이드라면 1592년 부산포해전을 덧붙이세요. 일본군의 본거지이던 부산 앞바다를 직접 친 싸움입니다.</p>
+  <figure data-photo="ghm-yi" hidden></figure>
+
+  <h4>광장의 오늘</h4>
+  <p>큰 일이 있을 때 사람들이 모이는 곳입니다. 월드컵 거리 응원, 촛불집회, 새해맞이. 주말에는 집회로 길이 막히는 날이 많습니다. 손님이 집회를 보고 놀라면 "평화로운 집회가 한국 민주주의의 일상"이라고 답하면 됩니다. 어느 편인지는 말하지 않습니다.</p>
+
+  <h3>청계천</h3>
+  <ol class="tl">
+    <li><b>조선</b><span>도성 한가운데를 서쪽에서 동쪽으로 흐르는 물길이었습니다. 비만 오면 넘쳐 태종 때 바닥을 파고 둑을 쌓았고, 1760년 영조가 20만 명을 동원해 크게 준설했습니다. 빨래터이자 하수도였습니다.</span></li>
+    <li><b>1950년대</b><span>전쟁 뒤 피란민의 판잣집이 물길을 따라 빽빽이 들어섰습니다.</span></li>
+    <li><b>1958~1977</b><span>물길을 콘크리트로 덮고 그 위에 고가도로를 놓았습니다. 산업화 시대 서울의 자랑이었습니다.</span></li>
+    <li><b>2003~2005</b><span>낡은 고가도로와 덮개를 걷어내고 물길을 되살렸습니다. 2년 3개월이 걸렸습니다.</span></li>
+  </ol>
+  <figure data-photo="cgc-stream" hidden></figure>
+
+  <h4>걸으며 볼 것</h4>
+  <ul>
+    <li><strong>청계광장과 조형물 '스프링':</strong> 물길이 시작되는 곳. 소라 모양의 붉고 푸른 탑이 약속 장소로 쓰입니다.</li>
+    <li><strong>광통교:</strong> 조선 시대 돌다리. 다리 아래 축대에 무늬가 새겨진 돌이 거꾸로 박혀 있습니다. 태종이 미워하던 새어머니의 무덤 돌을 가져다 사람들이 밟는 다리에 썼다는 이야기가 전합니다.</li>
+    <li><strong>정조 행차 벽화:</strong> 1795년 정조가 어머니를 모시고 수원으로 간 행렬을 타일로 옮긴 긴 벽화입니다.</li>
+    <li><strong>전태일 다리:</strong> 동대문 쪽. 1970년 봉제 공장 노동자 전태일이 노동 환경을 고발하며 숨진 곳 가까이에 있습니다.</li>
+    <li><strong>남겨 둔 교각:</strong> 하류에 고가도로 기둥 세 개를 일부러 남겼습니다.</li>
+  </ul>
+
+  <h3>현장 요령</h3>
+  <ul>
+    <li>광장 30분, 청계광장에서 광통교까지 걸으면 20분 더. 경복궁과 붙여 쓰거나 저녁 산책으로 넣습니다.</li>
+    <li>물은 자연히 흐르는 것이 아니라 한강 물과 지하수를 펌프로 올려 흘립니다. 손님이 물으면 사실대로 답하세요. 복원이 인공적이라는 비판도 함께 소개하면 설명이 깊어집니다.</li>
+    <li>12월 저녁에는 등불 축제와 미디어 쇼가 열립니다. 사람에 밀려 팀이 흩어지기 쉬우니 다리 이름으로 집합 장소를 정하세요.</li>
+    <li>청계천을 따라 동쪽으로 가면 광장시장, 동대문, DDP로 이어집니다.</li>
+  </ul>
+
+  <h3>영어 용어</h3>
+  <ul class="terms">
+    <li>육조거리<span>Street of Six Ministries</span></li>
+    <li>동상<span>statue</span></li>
+    <li>한글<span>Hangeul, the Korean alphabet</span></li>
+    <li>창제<span>invention / creation</span></li>
+    <li>수군 장군<span>admiral</span></li>
+    <li>거북선<span>turtle ship</span></li>
+    <li>임진왜란<span>Japanese invasions of 1592–1598</span></li>
+    <li>하천 복원<span>stream restoration</span></li>
+    <li>고가도로<span>elevated highway</span></li>
+    <li>복개<span>covering over (a stream)</span></li>
+    <li>준설<span>dredging</span></li>
+    <li>등불 축제<span>lantern festival</span></li>
+    <li>집회<span>rally / demonstration</span></li>
+  </ul>
+</article>
+
+<!-- ───────── 남산 ───────── -->
+<article id="namsan">
+  <h2>남산과 N서울타워</h2>
+  <p class="tag">옛 도성의 남쪽 산. 서울을 한눈에 내려다보는 곳</p>
+  <dl class="facts">
+    <dt>남산</dt><dd>높이 약 270m. 옛 이름 목멱산</dd>
+    <dt>타워</dt><dd>탑 높이 236.7m. 꼭대기는 해발 약 480m</dd>
+    <dt>연혁</dt><dd>1975년 완공한 방송 송신탑. 1980년 일반 공개</dd>
+    <dt>오르는 법</dt><dd>케이블카, 순환버스, 걷기. 일반 차량은 통제</dd>
+  </dl>
+  <div class="key">
+    <p><strong>이것만은 말하세요.</strong></p>
+    <ul>
+      <li>남산은 조선 수도를 둘러싼 네 산 가운데 남쪽 산입니다. 꼭대기에 성벽과 봉수대가 남아 있습니다.</li>
+      <li>타워는 관광용으로 지은 것이 아니라 TV와 라디오 전파를 쏘는 탑입니다. 지금도 그 일을 합니다.</li>
+      <li>타워의 조명 색은 그날 서울의 공기 상태를 알려줍니다.</li>
+    </ul>
+  </div>
+  <figure data-photo="ns-tower" hidden></figure>
+
+  <h3>역사</h3>
+  <ol class="tl">
+    <li><b>조선</b><span>도성의 남쪽 산이라 남산이라 불렀습니다. 산등성이를 따라 한양도성 성벽을 쌓았고, 꼭대기에는 전국의 봉화가 마지막으로 모이는 봉수대가 있었습니다. 산신을 모신 사당 국사당도 있었습니다.</span></li>
+    <li><b>1910</b><span>산 북쪽 기슭의 일본 통감 관저에서 한일병합 조약이 맺어졌습니다. 그 터는 지금 '기억의 터'라는 공원입니다.</span></li>
+    <li><b>1925</b><span>일제가 산 중턱에 일본 신을 모시는 조선신궁을 세우고 국사당을 다른 산으로 쫓아냈습니다. 신궁은 해방 직후 헐렸고, 그 자리에 안중근 의사 기념관과 성벽 유적 전시관이 있습니다.</span></li>
+    <li><b>1962</b><span>우리나라 첫 케이블카가 놓였습니다.</span></li>
+    <li><b>1969~1980</b><span>방송국마다 따로 세우던 송신탑을 하나로 모으려고 타워를 지었습니다. 1975년에 완공했지만 보안 문제로 1980년에야 전망대를 열었습니다.</span></li>
+    <li><b>1990년대</b><span>'남산 제 모습 찾기'로 산을 가리던 외국인 아파트를 폭파해 헐고 숲을 되살렸습니다.</span></li>
+    <li><b>2005</b><span>타워를 새로 꾸미고 이름에 N을 붙였습니다. 같은 해부터 일반 차량이 정상에 오르지 못합니다.</span></li>
+  </ol>
+
+  <h3>공간과 볼거리</h3>
+  <h4>전망대</h4>
+  <p>사방이 유리입니다. 창마다 그 방향에 있는 세계 도시와 거리가 적혀 있어 손님이 자기 나라 도시를 찾습니다. 방향을 이렇게 잡아주세요.</p>
+  <ul>
+    <li><strong>북쪽:</strong> 바위산 북악산과 그 아래 경복궁, 뒤로 북한산. 옛 서울이 산에 안긴 모양을 여기서 설명합니다.</li>
+    <li><strong>남쪽:</strong> 한강과 다리들, 강 건너 강남. 1970년대 전까지 논밭이던 곳입니다.</li>
+    <li><strong>동쪽:</strong> 롯데월드타워.</li>
+    <li><strong>서쪽:</strong> 여의도. 맑은 날은 인천 앞바다까지 보입니다.</li>
+  </ul>
+  <figure data-photo="ns-view" hidden></figure>
+
+  <h4>조명 색</h4>
+  <p>해가 지면 타워 색이 그날의 미세먼지 등급을 보여줍니다. 파랑은 좋음, 초록은 보통, 노랑은 나쁨, 빨강은 매우 나쁨입니다. 아래 시내에서도 타워를 가리키며 쓸 수 있는 이야기입니다.</p>
+
+  <h4>사랑의 자물쇠</h4>
+  <p>전망대 아래 테라스의 난간과 나무 모양 구조물에 자물쇠 수만 개가 달려 있습니다. 2000년대 중반 연인들이 걸기 시작했고 드라마에 나오면서 명소가 됐습니다. 열쇠는 산 아래로 던지지 말고 수거함에 넣도록 안내하세요.</p>
+  <figure data-photo="ns-locks" hidden></figure>
+
+  <h4>봉수대와 팔각정</h4>
+  <p>타워 앞 광장에 있습니다. 봉수는 낮에는 연기, 밤에는 불로 국경의 소식을 서울까지 전하던 통신망입니다. 불 하나는 평온, 다섯은 전투 중이라는 뜻이었습니다. 부산에서 올린 불이 여러 봉수대를 거쳐 한나절이면 여기 닿았습니다. 부산 가이드가 쓰기 좋은 연결 고리입니다. 팔각정 자리가 옛 국사당 터입니다.</p>
+  <figure data-photo="ns-beacon" hidden></figure>
+
+  <h4>한양도성 남산 구간</h4>
+  <p>케이블카 승강장에서 정상까지 걷는 길 옆으로 성벽이 이어집니다. 돌 모양이 시대마다 다릅니다. 태조 때는 자연석, 세종 때는 다듬은 둥근 돌, 숙종 때는 반듯한 네모 돌입니다.</p>
+
+  <h3>현장 요령</h3>
+  <ul>
+    <li>시야가 전부입니다. 안개나 먼지가 심한 날은 올라가도 아무것도 보이지 않으니 대안을 준비하세요.</li>
+    <li>케이블카에서 내려도 타워까지 계단을 10분쯤 올라야 합니다. 걷기 힘든 손님에게 미리 알려주세요.</li>
+    <li>산 위는 시내보다 훨씬 춥고 바람이 셉니다. 겨울에는 광장 체류를 짧게 잡으세요.</li>
+    <li>산 아래 '남산 돈가스' 거리는 점심 장소로 자주 쓰입니다.</li>
+    <li>북쪽 기슭의 남산골한옥마을은 다른 장소입니다. 일정표에서 헷갈리지 마세요. 월요일에 쉽니다.</li>
+  </ul>
+
+  <h3>영어 용어</h3>
+  <ul class="terms">
+    <li>전망대<span>observatory / observation deck</span></li>
+    <li>송신탑<span>broadcasting tower</span></li>
+    <li>케이블카<span>cable car</span></li>
+    <li>봉수대<span>beacon fire station</span></li>
+    <li>한양도성<span>Seoul City Wall</span></li>
+    <li>사랑의 자물쇠<span>love locks</span></li>
+    <li>미세먼지<span>fine dust / air quality</span></li>
+    <li>신궁<span>Shinto shrine</span></li>
+    <li>산신<span>mountain spirit</span></li>
+    <li>해발<span>above sea level</span></li>
+    <li>순환버스<span>shuttle (loop) bus</span></li>
+    <li>일몰<span>sunset</span></li>
+  </ul>
+</article>
+
+<!-- ───────── 국립중앙박물관 ───────── -->
+<article id="museum">
+  <h2>국립중앙박물관</h2>
+  <p class="tag">한반도 70만 년을 한 건물에. 일곱 번 이사한 끝에 자리 잡은 나라의 박물관</p>
+  <dl class="facts">
+    <dt>위치</dt><dd>서울 용산구 서빙고로 137. 이촌역에서 지하 통로로 연결</dd>
+    <dt>개관</dt><dd>1945년 국립박물관으로 출발. 2005년 용산 개관</dd>
+    <dt>규모</dt><dd>건물 길이 404m. 소장품 약 44만 점, 전시 1만여 점</dd>
+    <dt>관람</dt><dd>상설전시 무료 <span class="chk">확인</span></dd>
+  </dl>
+  <div class="key">
+    <p><strong>이것만은 말하세요.</strong></p>
+    <ul>
+      <li>구석기부터 20세기 초까지 시대순으로 걸으며 볼 수 있습니다. 1층이 역사, 2층과 3층이 미술입니다.</li>
+      <li>이 땅은 100년 넘게 외국 군대가 쓰던 곳입니다. 일본군, 그다음 미군. 그 자리에 나라의 박물관을 세웠습니다.</li>
+      <li>다 보려면 하루가 모자랍니다. 다섯 점만 제대로 보는 것이 낫습니다.</li>
+    </ul>
+  </div>
+  <figure data-photo="nmk-building" hidden></figure>
+
+  <h3>역사</h3>
+  <ol class="tl">
+    <li><b>1909</b><span>창경궁에 왕실 박물관이 문을 열었습니다. 우리나라 첫 박물관입니다.</span></li>
+    <li><b>1915</b><span>일제가 경복궁 안에 총독부박물관을 세웠습니다.</span></li>
+    <li><b>1945</b><span>해방과 함께 그것을 넘겨받아 국립박물관으로 열었습니다.</span></li>
+    <li><b>1950~1953</b><span>한국전쟁이 나자 유물을 상자에 담아 부산으로 옮겼습니다. 박물관도 부산에서 임시로 문을 열었습니다. 부산 가이드가 꼭 써야 할 대목입니다.</span></li>
+    <li><b>1955~1996</b><span>덕수궁 석조전, 경복궁 안 새 건물, 옛 총독부 청사로 옮겨 다녔습니다. 총독부 청사를 헐면서 또 임시 건물로 나왔습니다.</span></li>
+    <li><b>2005</b><span>용산에 새 건물을 짓고 열었습니다. 미군 골프장이던 땅입니다.</span></li>
+    <li><b>2021</b><span>삼성 이건희 회장 유족이 2만 점이 넘는 문화유산을 기증했습니다. 같은 해 반가사유상 두 점만을 위한 방 '사유의 방'을 열었습니다.</span></li>
+    <li><b>2025</b><span>한국 전통 문화를 다룬 애니메이션과 박물관 상품의 인기로 관람객이 크게 늘어 한 해 600만 명을 넘었습니다.</span></li>
+  </ol>
+
+  <h3>건물</h3>
+  <p>긴 건물 가운데가 뚫려 있고 그 사이로 남산과 타워가 액자처럼 보입니다. 성벽을 본뜬 모양입니다. 뒤에 산, 앞에 물(거울못)을 둔 전통 배치를 따랐습니다. 들어가기 전 이 '열린 마당'의 계단에서 남산을 배경으로 단체 사진을 찍습니다.</p>
+
+  <h3>꼭 볼 유물</h3>
+  <h4>반가사유상 두 점 (국보) · 2층 사유의 방</h4>
+  <p>6세기 후반과 7세기 전반에 만든 금동 불상입니다. 한쪽 다리를 무릎에 올리고 손가락을 뺨에 댄 채 생각에 잠긴 모습입니다. 어둡고 넓은 방에 두 점만 놓았습니다. 설명은 방에 들어가기 전에 끝내고 안에서는 말없이 보게 하세요. 이 박물관에서 손님 반응이 가장 큰 곳입니다. 일본 교토 고류지의 목조 반가사유상과 닮아 일본 손님이 특히 관심을 보입니다.</p>
+  <figure data-photo="nmk-pensive" hidden></figure>
+
+  <h4>신라 금관과 금허리띠 (국보) · 1층 신라실</h4>
+  <p>5세기 경주의 큰 무덤 황남대총에서 나왔습니다. 나뭇가지와 사슴뿔 모양 장식에 굽은 옥을 달았습니다. 실제로 썼는지, 장례용인지는 학자마다 의견이 다릅니다. 신라는 '황금의 나라'로 불렸습니다.</p>
+  <figure data-photo="nmk-crown" hidden></figure>
+
+  <h4>경천사 십층석탑 (국보) · 1층 복도 끝</h4>
+  <p>1348년 고려 때 대리석으로 만든 13.5m 탑입니다. 1907년 일본 고위 관리가 몰래 일본으로 실어 갔고, 외국인 기자들이 신문에 알려 1918년에 돌아왔습니다. 대리석이 비에 약해 박물관 안에 세웠습니다. 3층 난간에서 내려다보는 자리도 좋습니다.</p>
+  <figure data-photo="nmk-pagoda" hidden></figure>
+
+  <h4>고려청자와 달항아리 · 3층 도자공예실</h4>
+  <p>고려청자의 비취색은 당시 중국에서도 으뜸으로 쳤습니다. 뚜껑에 구멍을 뚫고 토끼 세 마리가 받친 청자 향로를 찾아보세요. 조선의 달항아리는 흰 흙으로 위아래를 따로 빚어 붙여 완전히 둥글지 않습니다. 그 어긋남을 한국 미의 상징으로 봅니다.</p>
+  <figure data-photo="nmk-moonjar" hidden></figure>
+
+  <h4>외규장각 의궤 · 1층</h4>
+  <p>조선 왕실의 행사를 그림과 글로 기록한 책입니다. 1866년 프랑스군이 강화도에서 가져갔고 145년 만인 2011년에 돌아왔습니다. 프랑스 국립도서관에서 이 책을 찾아낸 한국인 사서의 이야기를 곁들이면 좋습니다.</p>
+
+  <h4>그 밖에</h4>
+  <ul>
+    <li><strong>빗살무늬토기:</strong> 신석기 시대. 바닥이 뾰족한 이유는 모래밭에 꽂아 썼기 때문입니다.</li>
+    <li><strong>손기정의 청동 투구:</strong> 1936년 베를린 올림픽 마라톤 우승자가 받은 고대 그리스 투구.</li>
+    <li><strong>실감 영상관:</strong> 옛 그림을 벽 전체에 움직이는 영상으로 보여줍니다. 앉아서 쉬기 좋습니다.</li>
+  </ul>
+
+  <h3>현장 요령</h3>
+  <ul>
+    <li>90분 코스: 1층 복도로 들어가 신라 금관, 경천사 탑, 2층 사유의 방, 3층 도자기 순서입니다.</li>
+    <li>사진은 찍을 수 있지만 플래시와 삼각대는 안 됩니다.</li>
+    <li>백제 금동대향로는 부여에, 석굴암은 경주에 있습니다. 여기서 찾는 손님이 많습니다.</li>
+    <li>박물관 상품 가게가 인기입니다. 쇼핑 시간을 20분 따로 주세요. 인기 상품은 오전에 다 팔립니다.</li>
+    <li>단체 예약과 전시실 안 해설 규정은 누리집에서 확인하세요. <span class="chk">확인</span></li>
+  </ul>
+
+  <h3>영어 용어</h3>
+  <ul class="terms">
+    <li>국립중앙박물관<span>National Museum of Korea</span></li>
+    <li>상설전시<span>permanent exhibition</span></li>
+    <li>국보<span>National Treasure</span></li>
+    <li>반가사유상<span>Pensive Bodhisattva</span></li>
+    <li>금관<span>gold crown</span></li>
+    <li>청자<span>celadon</span></li>
+    <li>백자 달항아리<span>white porcelain moon jar</span></li>
+    <li>석탑<span>stone pagoda</span></li>
+    <li>의궤<span>royal protocols (Uigwe)</span></li>
+    <li>반환<span>repatriation / return</span></li>
+    <li>기증<span>donation</span></li>
+    <li>삼국시대<span>Three Kingdoms period</span></li>
+    <li>고려<span>Goryeo dynasty (918–1392)</span></li>
+    <li>유물<span>artifact</span></li>
+  </ul>
+</article>
+
+<!-- ───────── DMZ ───────── -->
+<article id="dmz">
+  <h2>DMZ (파주)</h2>
+  <p class="tag">전쟁이 멈춘 자리. 서울에서 한 시간 거리의 경계</p>
+  <dl class="facts">
+    <dt>위치</dt><dd>경기도 파주시. 서울 도심에서 북서쪽으로 약 50km</dd>
+    <dt>성립</dt><dd>1953년 7월 27일 정전협정</dd>
+    <dt>규모</dt><dd>동서 약 248km, 폭 4km (군사분계선에서 남북으로 2km씩)</dd>
+    <dt>준비물</dt><dd>전원 여권 실물</dd>
+  </dl>
+  <div class="key">
+    <p><strong>이것만은 말하세요.</strong></p>
+    <ul>
+      <li>한국전쟁은 끝난 것이 아니라 멈춘 것입니다. 평화 조약이 아니라 정전협정으로 싸움만 멈췄습니다.</li>
+      <li>DMZ는 군대를 둘 수 없는 폭 4km의 띠입니다. 그 한가운데 선이 군사분계선입니다.</li>
+      <li>70년 넘게 사람이 들어가지 못해 세계에서 손꼽히는 야생의 땅이 됐습니다.</li>
+    </ul>
+  </div>
+  <figure data-photo="dmz-fence" hidden></figure>
+
+  <h3>역사</h3>
+  <ol class="tl">
+    <li><b>1945</b><span>일본이 항복하자 미국과 소련이 북위 38도선을 경계로 한반도를 나눠 맡았습니다.</span></li>
+    <li><b>1948</b><span>남과 북에 따로 정부가 섰습니다.</span></li>
+    <li><b>1950.6.25</b><span>북한군이 남쪽으로 쳐들어왔습니다. 사흘 만에 서울이 넘어갔고 한 달여 만에 부산 주변만 남았습니다.</span></li>
+    <li><b>1950.9</b><span>유엔군이 인천에 상륙해 서울을 되찾고 북쪽으로 올라갔습니다. 그러자 중국군이 들어와 다시 밀렸습니다.</span></li>
+    <li><b>1951~1953</b><span>지금의 경계 근처에서 2년 동안 밀고 밀리며 휴전 회담이 이어졌습니다.</span></li>
+    <li><b>1953.7.27</b><span>판문점에서 정전협정에 서명했습니다. 유엔군, 북한군, 중국군이 서명했고 한국은 하지 않았습니다.</span></li>
+    <li><b>1974~1990</b><span>북한이 판 땅굴 네 개가 차례로 발견됐습니다.</span></li>
+    <li><b>2000, 2018</b><span>남북 정상이 만났습니다. 끊긴 철도를 잇고 개성에 공단을 열었습니다.</span></li>
+    <li><b>2016 이후</b><span>개성공단이 닫혔고 관계가 다시 얼어붙었습니다. 2024년 북한은 남쪽으로 이어진 도로와 철길을 폭파했습니다.</span></li>
+  </ol>
+  <p>부산 가이드가 가진 이야기를 여기서 쓰세요. 부산은 전쟁 3년 가운데 1,023일 동안 임시 수도였고, 피란민 수십만 명이 몰려든 도시입니다. 유엔군 전사자가 잠든 세계 유일의 유엔 묘지도 부산에 있습니다. "전쟁이 시작된 선과 끝까지 버틴 도시"를 이으면 손님에게 전쟁 전체가 보입니다.</p>
+
+  <h3>방문지</h3>
+  <h4>임진각</h4>
+  <p>허가 없이 갈 수 있는 가장 북쪽입니다. 여기까지는 여권 검사가 없습니다.</p>
+  <ul>
+    <li><strong>망배단:</strong> 북쪽에 고향을 둔 사람들이 명절에 북을 향해 절하는 제단.</li>
+    <li><strong>자유의 다리:</strong> 1953년 포로 12,773명이 걸어서 돌아온 나무 다리. 끝이 철조망으로 막혀 있고 통일을 비는 리본이 빽빽합니다.</li>
+    <li><strong>녹슨 증기기관차:</strong> 전쟁 중 폭격을 맞고 DMZ 안에 반세기 넘게 서 있던 기관차. 총탄 자국이 천 개가 넘습니다.</li>
+  </ul>
+  <figure data-photo="dmz-imjingak" hidden></figure>
+
+  <h4>제3땅굴</h4>
+  <p>1978년에 발견했습니다. 길이 1,635m, 땅속 73m 깊이, 폭과 높이 각 2m입니다. 한 시간에 무장 병력 3만 명이 지날 수 있는 크기라고 설명합니다. 북한은 석탄 캐던 굴이라고 주장하며 벽에 석탄 가루를 칠해 두었습니다. 이 일대는 화강암이라 석탄이 나지 않습니다.</p>
+  <p>관람객은 비탈진 통로를 걸어 내려가 굴 안을 260m쯤 걷고, 콘크리트 차단벽의 작은 창으로 북쪽을 본 뒤 되돌아옵니다. 올라오는 길이 힘듭니다. 안전모를 쓰고, 소지품은 보관함에 넣고, 안에서는 사진을 찍지 못합니다.</p>
+  <figure data-photo="dmz-tunnel" hidden></figure>
+
+  <h4>도라전망대</h4>
+  <p>맑은 날 망원경으로 북한의 개성 시내, 문 닫은 개성공단, 그리고 두 마을의 깃대를 봅니다. 북쪽 선전 마을의 깃대가 160m, 남쪽 대성동 마을의 깃대가 약 100m입니다. 서로 더 높이 세우려던 경쟁의 결과입니다.</p>
+  <figure data-photo="dmz-dora" hidden></figure>
+
+  <h4>도라산역과 통일촌</h4>
+  <ul>
+    <li><strong>도라산역:</strong> 2002년 문을 연 남쪽 철도의 마지막 역. "남쪽의 마지막 역이 아니라 북쪽으로 가는 첫 번째 역"이라는 글귀가 있습니다. 평양까지 205km라는 표지판 앞이 사진 자리입니다. 일정에 따라 들르지 않기도 합니다.</li>
+    <li><strong>통일촌:</strong> 통제 구역 안에서 농사짓는 마을. 특산물 콩으로 만든 아이스크림과 초콜릿을 팝니다.</li>
+  </ul>
+
+  <h4>판문점 (JSA)</h4>
+  <p>남북 군인이 마주 서는 곳, 파란 회담장 건물이 있는 곳입니다. 일반 DMZ 투어와 다른 별도 견학이고 유엔군사령부가 관리합니다. 2023년 견학 중이던 미군 병사가 선을 넘어간 뒤로 중단과 재개를 되풀이하고 있습니다. 손님이 기대하고 있으면 일정에 포함됐는지부터 확인해 주세요. <span class="chk">확인</span></p>
+
+  <h3>현장 요령</h3>
+  <div class="tip">
+    <b>이곳은 관광지이기 전에 군사 지역입니다.</b>
+    <ul>
+      <li>여권 실물이 없으면 그 손님 한 명 때문에 버스 전체가 검문소에서 멈춥니다.</li>
+      <li>군인과 군 시설, 검문소는 찍지 못합니다. 찍어도 되는 곳을 가이드가 먼저 말해 주세요.</li>
+      <li>당일 군 사정으로 방문지가 닫힐 수 있습니다. 출발할 때 미리 말해 두세요.</li>
+    </ul>
+  </div>
+  <ul>
+    <li>북한에 대한 농담이나 평가는 삼가세요. 손님 가운데 실향민 가족이 있을 수 있습니다.</li>
+    <li>"통일을 원하느냐"는 질문을 자주 받습니다. 세대마다 생각이 다르다고 답하고 자기 의견은 짧게만 말하면 됩니다.</li>
+    <li>땅굴은 무릎, 심장, 폐소공포가 있는 손님에게 권하지 않습니다. 위에 전시관과 영상관이 있습니다.</li>
+    <li>겨울 임진강 바람은 서울보다 훨씬 찹니다. 맑은 겨울날이 전망대 시야는 가장 좋습니다.</li>
+  </ul>
+
+  <h3>영어 용어</h3>
+  <ul class="terms">
+    <li>비무장지대<span>Demilitarized Zone (DMZ)</span></li>
+    <li>군사분계선<span>Military Demarcation Line (MDL)</span></li>
+    <li>정전협정<span>Armistice Agreement</span></li>
+    <li>평화 조약<span>peace treaty</span></li>
+    <li>민간인 통제선<span>Civilian Control Line</span></li>
+    <li>공동경비구역<span>Joint Security Area (JSA)</span></li>
+    <li>남침용 땅굴<span>infiltration tunnel</span></li>
+    <li>검문소<span>checkpoint</span></li>
+    <li>이산가족<span>separated families</span></li>
+    <li>실향민<span>displaced people from the North</span></li>
+    <li>선전 마을<span>propaganda village</span></li>
+    <li>통일<span>reunification</span></li>
+    <li>포로<span>prisoner of war (POW)</span></li>
+    <li>피란민<span>war refugees</span></li>
+  </ul>
+</article>
+
+<footer>
+  <p id="credits-note">이 자료는 일반 지식으로 정리한 교육용 준비 자료입니다(2026년 12월 9일). 운영 방식처럼 바뀌는 내용에는 '확인' 표시를 했습니다. 동대문디자인플라자는 별도 자료로 만들고 있어 여기서는 뺐습니다.</p>
+  <p>사진은 Wikimedia Commons에서 가져왔고 사진마다 촬영자와 이용 조건을 적었습니다.</p>
+</footer>
+</div>
+
+<script>
+var PHOTOS = {
+"gbg-gwanghwamun": {
+"src": "img/gbg-gwanghwamun.jpg",
+"alt": "광화문과 2023년에 복원한 월대",
+"cap": "광화문과 2023년에 복원한 월대",
+"w": 1280,
+"h": 853,
+"credit": "*Youngjin, CC BY-SA 4.0 (Wikimedia Commons)"
+},
+"gbg-geunjeongjeon": {
+"src": "img/gbg-geunjeongjeon.jpg",
+"alt": "근정전",
+"cap": "근정전. 두 단의 돌 기단 위에 선 정전",
+"w": 1280,
+"h": 820,
+"credit": "Basile Morin, CC BY-SA 4.0 (Wikimedia Commons)"
+},
+"gbg-throne": {
+"src": "img/gbg-throne.jpg",
+"alt": "근정전 안의 어좌와 일월오봉도",
+"cap": "근정전 안의 어좌와 일월오봉도",
+"w": 1280,
+"h": 1179,
+"credit": "Spike, CC BY-SA 4.0 (Wikimedia Commons)"
+},
+"gbg-gyeonghoeru": {
+"src": "img/gbg-gyeonghoeru.jpg",
+"alt": "경회루",
+"cap": "경회루",
+"w": 1280,
+"h": 853,
+"credit": "Frank Schulenburg, CC BY-SA 4.0 (Wikimedia Commons)"
+},
+"gbg-hyangwonjeong": {
+"src": "img/gbg-hyangwonjeong.jpg",
+"alt": "향원정과 취향교",
+"cap": "향원정과 취향교",
+"w": 1280,
+"h": 853,
+"credit": "Basile Morin, CC BY-SA 4.0 (Wikimedia Commons)"
+},
+"cdg-donhwamun": {
+"src": "img/cdg-donhwamun.jpg",
+"alt": "창덕궁의 정문 돈화문",
+"cap": "창덕궁의 정문 돈화문",
+"w": 1280,
+"h": 697,
+"credit": "kallerna, CC BY-SA 4.0 (Wikimedia Commons)"
+},
+"cdg-injeongjeon": {
+"src": "img/cdg-injeongjeon.jpg",
+"alt": "인정전",
+"cap": "인정전",
+"w": 1280,
+"h": 853,
+"credit": "Bernard Gagnon, CC0 (Wikimedia Commons)"
+},
+"cdg-nakseonjae": {
+"src": "img/cdg-nakseonjae.jpg",
+"alt": "낙선재",
+"cap": "낙선재. 단청을 칠하지 않았습니다",
+"w": 1280,
+"h": 853,
+"credit": "Sadopaul, CC BY-SA 4.0 (Wikimedia Commons)"
+},
+"cdg-huwon": {
+"src": "img/cdg-huwon.jpg",
+"alt": "후원의 부용지",
+"cap": "후원의 부용지",
+"w": 1280,
+"h": 853,
+"credit": "lumoplank, CC0 (Wikimedia Commons)"
+},
+"dsg-daehanmun": {
+"src": "img/dsg-daehanmun.jpg",
+"alt": "대한문",
+"cap": "대한문",
+"w": 1280,
+"h": 853,
+"credit": "Youkseo, CC BY-SA 4.0 (Wikimedia Commons)"
+},
+"dsg-junghwajeon": {
+"src": "img/dsg-junghwajeon.jpg",
+"alt": "중화전과 뒤편 도심의 빌딩",
+"cap": "중화전과 뒤편 도심의 빌딩",
+"w": 1280,
+"h": 853,
+"credit": "Mobius6, CC BY 4.0 (Wikimedia Commons)"
+},
+"dsg-jeonggwanheon": {
+"src": "img/dsg-jeonggwanheon.jpg",
+"alt": "정관헌",
+"cap": "정관헌",
+"w": 1280,
+"h": 945,
+"credit": "Mobius6, CC BY 4.0 (Wikimedia Commons)"
+},
+"dsg-seokjojeon": {
+"src": "img/dsg-seokjojeon.jpg",
+"alt": "석조전과 분수 정원",
+"cap": "석조전과 분수 정원",
+"w": 1280,
+"h": 960,
+"credit": "Kimhs5400(블루시티), CC BY-SA 4.0 (Wikimedia Commons)"
+},
+"jm-jeongjeon": {
+"src": "img/jm-jeongjeon.jpg",
+"alt": "종묘 정전과 가운데로 난 돌길",
+"cap": "종묘 정전과 가운데로 난 돌길",
+"w": 1280,
+"h": 681,
+"credit": "Cultural Heritage Administration, KOGL Type 1 (Wikimedia Commons)"
+},
+"jm-path": {
+"src": "img/jm-path.jpg",
+"alt": "문 사이로 본 정전",
+"cap": "문 사이로 본 정전",
+"w": 1280,
+"h": 512,
+"credit": "문화재청, KOGL Type 1 (Wikimedia Commons)"
+},
+"jm-yeongnyeongjeon": {
+"src": "img/jm-yeongnyeongjeon.jpg",
+"alt": "영녕전",
+"cap": "영녕전. 가운데 네 칸의 지붕이 높습니다",
+"w": 1280,
+"h": 806,
+"credit": "Bgag, CC0 (Wikimedia Commons)"
+},
+"jm-jerye": {
+"src": "img/jm-jerye.jpg",
+"alt": "종묘제례악 연주 (국립국악원 공연)",
+"cap": "종묘제례악 연주 (국립국악원 공연)",
+"w": 1280,
+"h": 772,
+"credit": "Republic of Korea, CC BY-SA 2.0 (Wikimedia Commons)"
+},
+"bc-alley": {
+"src": "img/bc-alley.jpg",
+"alt": "해 질 무렵의 북촌로11길",
+"cap": "해 질 무렵의 북촌로11길",
+"w": 1280,
+"h": 853,
+"credit": "Basile Morin, CC BY-SA 4.0 (Wikimedia Commons)"
+},
+"bc-hanok": {
+"src": "img/bc-hanok.jpg",
+"alt": "비탈길의 도시형 한옥",
+"cap": "비탈길의 도시형 한옥",
+"w": 1280,
+"h": 960,
+"credit": "Basile Morin, CC BY-SA 4.0 (Wikimedia Commons)"
+},
+"bc-baekinje": {
+"src": "img/bc-baekinje.jpg",
+"alt": "백인제가옥 안마당",
+"cap": "백인제가옥 안마당",
+"w": 1280,
+"h": 960,
+"credit": "스피드웨권, CC BY-SA 4.0 (Wikimedia Commons)"
+},
+"ghm-square": {
+"src": "img/ghm-square.jpg",
+"alt": "2022년 넓혀 다시 연 광화문광장",
+"cap": "2022년 넓혀 다시 연 광화문광장",
+"w": 1280,
+"h": 685,
+"credit": "Republic of Korea, CC BY-SA 2.0 (Wikimedia Commons)"
+},
+"ghm-sejong": {
+"src": "img/ghm-sejong.jpg",
+"alt": "세종대왕 동상",
+"cap": "세종대왕 동상",
+"w": 1280,
+"h": 797,
+"credit": "Republic of Korea, CC BY-SA 2.0 (Wikimedia Commons)"
+},
+"ghm-yi": {
+"src": "img/ghm-yi.jpg",
+"alt": "이순신 장군 동상",
+"cap": "이순신 장군 동상. 뒤로 광화문과 북악산",
+"w": 1280,
+"h": 720,
+"credit": "Brücke-Osteuropa, CC0 (Wikimedia Commons)"
+},
+"cgc-stream": {
+"src": "img/cgc-stream.jpg",
+"alt": "청계천",
+"cap": "청계천",
+"w": 1280,
+"h": 853,
+"credit": "Basile Morin, CC BY-SA 4.0 (Wikimedia Commons)"
+},
+"ns-tower": {
+"src": "img/ns-tower.jpg",
+"alt": "남산과 N서울타워",
+"cap": "남산과 N서울타워",
+"w": 1280,
+"h": 960,
+"credit": "FLASHPACKER TRAVELGUIDE, CC BY-SA 2.0 (Wikimedia Commons)"
+},
+"ns-view": {
+"src": "img/ns-view.jpg",
+"alt": "남산에서 내려다본 서울",
+"cap": "남산에서 내려다본 서울",
+"w": 1280,
+"h": 696,
+"credit": "kallerna, CC BY-SA 4.0 (Wikimedia Commons)"
+},
+"ns-locks": {
+"src": "img/ns-locks.jpg",
+"alt": "사랑의 자물쇠",
+"cap": "사랑의 자물쇠",
+"w": 1280,
+"h": 719,
+"credit": "Col Ford and Natasha de Vere, CC BY 2.0 (Wikimedia Commons)"
+},
+"ns-beacon": {
+"src": "img/ns-beacon.jpg",
+"alt": "남산 봉수대",
+"cap": "남산 봉수대",
+"w": 1280,
+"h": 853,
+"credit": "Andrew Currie,CC BY 2.0 (Wikimedia Commons)"
+},
+"nmk-building": {
+"src": "img/nmk-building.jpg",
+"alt": "국립중앙박물관 열린 마당",
+"cap": "국립중앙박물관 열린 마당",
+"w": 1280,
+"h": 851,
+"credit": "Tristan Surtel, CC BY-SA 4.0 (Wikimedia Commons)"
+},
+"nmk-pensive": {
+"src": "img/nmk-pensive.jpg",
+"alt": "금동 반가사유상",
+"cap": "금동 반가사유상",
+"w": 840,
+"h": 1400,
+"credit": "국립중앙박물관(National Museum of Korea), KOGL Type 1 (Wikimedia Commons)"
+},
+"nmk-crown": {
+"src": "img/nmk-crown.jpg",
+"alt": "신라 금관",
+"cap": "신라 금관",
+"w": 933,
+"h": 1400,
+"credit": "Gary Todd, CC0 (Wikimedia Commons)"
+},
+"nmk-pagoda": {
+"src": "img/nmk-pagoda.jpg",
+"alt": "경천사 십층석탑",
+"cap": "경천사 십층석탑",
+"w": 931,
+"h": 1400,
+"credit": "Tristan Surtel, CC BY-SA 4.0 (Wikimedia Commons)"
+},
+"nmk-moonjar": {
+"src": "img/nmk-moonjar.jpg",
+"alt": "백자 달항아리",
+"cap": "백자 달항아리",
+"w": 1280,
+"h": 853,
+"credit": "National Museum of Korea, KOGL Type 1 (Wikimedia Commons)"
+},
+"dmz-imjingak": {
+"src": "img/dmz-imjingak.jpg",
+"alt": "임진각의 녹슨 증기기관차",
+"cap": "임진각의 녹슨 증기기관차",
+"w": 1280,
+"h": 960,
+"credit": "Dwxn, CC BY-SA 4.0 (Wikimedia Commons)"
+},
+"dmz-tunnel": {
+"src": "img/dmz-tunnel.jpg",
+"alt": "제3땅굴 앞 광장",
+"cap": "제3땅굴 앞 광장",
+"w": 1280,
+"h": 960,
+"credit": "Dwxn, CC BY-SA 4.0 (Wikimedia Commons)"
+},
+"dmz-dora": {
+"src": "img/dmz-dora.jpg",
+"alt": "도라전망대에서 본 북쪽",
+"cap": "도라전망대에서 본 북쪽",
+"w": 1280,
+"h": 960,
+"credit": "Dwxn, CC BY-SA 4.0 (Wikimedia Commons)"
+}
+};
+</script>
+<script>
+(function(){
+  document.documentElement.classList.add("js");
+  var arts=[].slice.call(document.querySelectorAll("article"));
+  var links=[].slice.call(document.querySelectorAll("nav a"));
+  function show(){
+    var id=(location.hash||"").replace("#","");
+    var target=document.getElementById(id);
+    if(!target||target.tagName!=="ARTICLE"){ target=arts[0]; id=target.id; }
+    arts.forEach(function(a){ a.classList.toggle("on",a===target); });
+    links.forEach(function(l){ l.setAttribute("aria-current", l.getAttribute("href")==="#"+id ? "true":"false"); });
+  }
+  window.addEventListener("hashchange",function(){ show(); window.scrollTo(0,0); });
+  show();
+  [].slice.call(document.querySelectorAll("figure[data-photo]")).forEach(function(f){
+    var p=PHOTOS[f.getAttribute("data-photo")];
+    if(!p) return;
+    var img=document.createElement("img");
+    img.src=p.src; img.alt=p.alt; img.loading="lazy";
+    if(p.w&&p.h){ img.width=p.w; img.height=p.h; if(p.h>p.w) f.classList.add("tall"); }
+    var cap=document.createElement("figcaption");
+    var b=document.createElement("b"); b.textContent=p.cap;
+    cap.appendChild(b);
+    cap.appendChild(document.createTextNode(" · 사진: "+p.credit));
+    f.appendChild(img); f.appendChild(cap); f.hidden=false;
+  });
+})();
+</script>

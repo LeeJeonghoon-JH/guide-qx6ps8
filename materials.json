@@ -1,0 +1,30 @@
+{
+  "title": "관광가이드 교육자료",
+  "lede": "관광 해설과 현장 준비 자료를 모아 둔 곳입니다.",
+  "materials": [
+    {
+      "slug": "seoul-notes",
+      "area": "서울",
+      "title": "서울 가이드 현장 노트",
+      "summary": "부산과 달라지는 것만 골랐습니다. 요일별 휴무표, 코스별 노트, 버스와 이동, 하루 일정, 출발 전 체크리스트.",
+      "source": "../서울가이드-현장노트.html"
+    },
+    {
+      "slug": "seoul-sites",
+      "area": "서울",
+      "title": "서울 주요 관광지 해설 자료",
+      "summary": "경복궁, 창덕궁, 덕수궁, 종묘, 북촌 한옥마을, 광화문광장과 청계천, 남산, 국립중앙박물관, DMZ. 곳마다 개요, 역사, 공간, 현장 요령, 영어 용어.",
+      "source": "../교육자료/seoul-sites/index.html",
+      "links": {
+        "https://claude.ai/artifact/UiwT7Ym57nEdMDTM4CtHJW": "../seoul-notes/"
+      }
+    },
+    {
+      "slug": "ddp",
+      "area": "서울",
+      "title": "동대문디자인플라자(DDP)",
+      "summary": "한양도성에서 경성운동장, 동대문운동장, DDP까지 600년. 연표, 설계 개념, 건설 기술, 발굴 유적, 영어 용어.",
+      "source": "../교육자료/ddp/ddp-guide.html"
+    }
+  ]
+}

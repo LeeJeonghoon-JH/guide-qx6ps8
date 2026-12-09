@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>서울 가이드 현장 노트</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 배치: 한 단 읽기 폭 문서. 맨 위 목차, 표는 각자 가로 스크롤, '확인' 딱지는 바뀌는 중인 정보에만 붙인다. */
+:root{
+  --bg:#F2F5F4; --surface:#FFFFFF; --ink:#17211F; --muted:#55645F; --line:#D3DCD8;
+  --accent:#234A7C; --green:#2C6B5B; --warn:#B4412A; --warn-bg:#FAE9E3; --note-bg:#E4EEEA; --closed:#C9452E; --closed-ink:#FFFFFF;
+  --display:"Noto Serif KR","Nanum Myeongjo","Batang",serif;
+  --body:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10171A; --surface:#182226; --ink:#E5ECE9; --muted:#9AAAA4; --line:#2C3B3F;
+    --accent:#8FB6E8; --green:#7DC6AF; --warn:#F08A6E; --warn-bg:#39211B; --note-bg:#1A2C29; --closed:#D9573F; --closed-ink:#10171A;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10171A; --surface:#182226; --ink:#E5ECE9; --muted:#9AAAA4; --line:#2C3B3F;
+  --accent:#8FB6E8; --green:#7DC6AF; --warn:#F08A6E; --warn-bg:#39211B; --note-bg:#1A2C29; --closed:#D9573F; --closed-ink:#10171A;
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:46rem;margin:0 auto;padding-block:2.5rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:2.75rem}
+header{display:flex;flex-direction:column;gap:.9rem;border-bottom:3px double var(--line);padding-bottom:1.75rem}
+.kicker{font-size:.8rem;letter-spacing:.14em;color:var(--green);font-weight:600;margin:0}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(1.9rem,6vw,2.7rem);line-height:1.25;margin:0;text-wrap:balance}
+.lede{margin:0;color:var(--muted);font-size:1.02rem}
+nav{display:flex;flex-wrap:wrap;gap:.4rem .5rem}
+nav a{font-size:.85rem;color:var(--accent);text-decoration:none;border:1px solid var(--line);background:var(--surface);padding:.2rem .7rem;border-radius:2px}
+nav a:hover,nav a:focus-visible{border-color:var(--accent)}
+a{color:var(--accent)}
+a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section{display:flex;flex-direction:column;gap:1rem}
+h2{font-family:var(--display);font-weight:900;font-size:1.5rem;line-height:1.35;margin:0;text-wrap:balance}
+h3{font-size:1.08rem;font-weight:700;margin:.6rem 0 0;color:var(--accent)}
+p{margin:0}
+ul,ol{margin:0;padding-left:1.25rem;display:flex;flex-direction:column;gap:.35rem}
+strong{font-weight:700}
+.chk{display:inline-block;font-size:.7rem;font-weight:700;line-height:1;color:var(--warn);border:1px solid var(--warn);padding:.2rem .35rem;border-radius:2px;vertical-align:.12em;margin-left:.2rem;white-space:nowrap}
+.note{background:var(--note-bg);padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.5rem;border-radius:2px}
+.alert{background:var(--warn-bg);padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.5rem;border-radius:2px}
+.alert b{color:var(--warn)}
+.en{font-size:.93rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:.5rem;margin-top:.2rem}
+.en span{font-weight:600;color:var(--green);margin-right:.4rem;font-size:.78rem;letter-spacing:.06em}
+.scroll{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{padding:.55rem .7rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+thead th{font-size:.8rem;color:var(--muted);font-weight:600;background:var(--note-bg);white-space:nowrap}
+.week th,.week td{text-align:center;white-space:nowrap}
+.week td:first-child,.week th:first-child{text-align:left;font-weight:600}
+.week td.x{background:var(--closed);color:var(--closed-ink);font-weight:700}
+.week td.o{color:var(--muted)}
+.spot{background:var(--surface);border:1px solid var(--line);padding:1.1rem 1.15rem;display:flex;flex-direction:column;gap:.65rem}
+.spot h3{margin:0;font-family:var(--display);font-size:1.2rem;color:var(--ink)}
+.meta{font-size:.85rem;color:var(--muted)}
+.day{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:.55rem 1rem;background:var(--surface);border:1px solid var(--line);padding:1.1rem 1.15rem}
+.day time{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.6rem}
+.nums div{background:var(--surface);border:1px solid var(--line);padding:.7rem .85rem;min-width:0}
+.nums b{display:block;font-family:var(--display);font-size:1.25rem;font-variant-numeric:tabular-nums}
+.nums span{font-size:.83rem;color:var(--muted)}
+.todo{list-style:none;padding:0;gap:.5rem}
+.todo label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.todo input{margin-top:.42rem;width:1rem;height:1rem;flex:none;accent-color:var(--green)}
+.src{font-size:.85rem;color:var(--muted)}
+.src li{overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding-top:1.25rem;font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<style>.site-home{max-width:52rem;margin:0 auto;padding:14px 16px 0;font-size:.875rem}.site-home a{color:var(--accent,#1b3fa8);text-decoration:none}@media print{.site-home{display:none}}</style>
+<div class="site-home"><a href="../">← 교육자료 목록</a></div>
+
+
+<div class="wrap">
+
+<header>
+  <p class="kicker">부산 가이드를 위한 서울 인수인계</p>
+  <h1>서울 가이드 현장 노트</h1>
+  <p class="lede">부산에서 하던 일과 서울에서 달라지는 것만 골라 적었어요. 해설 내용보다 휴무일, 버스, 시간 계산이 먼저입니다. 서울에서 초행 가이드가 실수하는 곳은 거의 다 거기예요.</p>
+  <nav aria-label="목차">
+    <a href="#diff">부산과 다른 점</a>
+    <a href="#week">휴무표</a>
+    <a href="#spots">코스별 노트</a>
+    <a href="#move">버스와 이동</a>
+    <a href="#day">하루 일정</a>
+    <a href="#story">해설 뼈대</a>
+    <a href="#qa">자주 받는 질문</a>
+    <a href="#rules">규정과 실무</a>
+    <a href="#winter">12월 서울</a>
+    <a href="#todo">체크리스트</a>
+    <a href="#flux">지금 바뀌는 중인 것</a>
+  </nav>
+  <div class="note">
+    <p><strong>이 자료 읽는 법.</strong> 2026년 12월 9일 기준입니다. <span class="chk">확인</span> 딱지가 붙은 내용은 올해 제도가 바뀌는 중이거나 제가 최신 공지를 끝까지 확인하지 못한 값이에요. 그 항목은 출발 전에 공식 누리집이나 전화로 한 번 더 보세요. 영어 예문은 영어 팀 기준으로 넣었으니, 다른 언어 팀이면 뜻만 가져가면 됩니다.</p>
+  </div>
+</header>
+
+<section id="diff">
+  <h2>서울이 부산과 다른 점</h2>
+  <p>자격증은 그대로 씁니다. 관광통역안내사는 국가자격이라 지역 구분이 없어요. 달라지는 건 현장 감각입니다.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>항목</th><th>부산에서 하던 방식</th><th>서울에서는</th></tr></thead>
+      <tbody>
+        <tr><td><strong>이야기 중심</strong></td><td>바다, 항구, 피란수도, 사찰</td><td>조선 왕조 500년, 일제강점기, 분단, 지금의 서울. 왕 이름과 연도 질문이 훨씬 많아요.</td></tr>
+        <tr><td><strong>휴무</strong></td><td>대부분 연중 개방</td><td>궁마다 쉬는 요일이 다릅니다. 요일을 틀리면 그날 일정이 통째로 무너져요.</td></tr>
+        <tr><td><strong>버스</strong></td><td>이동이 길고 주차는 비교적 수월</td><td>거리는 짧은데 정체와 정차가 문제입니다. 도심은 내려주고 바로 빠지는 방식이 기본이에요.</td></tr>
+        <tr><td><strong>걷는 양</strong></td><td>언덕과 계단</td><td>평지지만 궁 하나에 4천~6천 보. 바닥이 돌과 흙이라 구두는 힘듭니다.</td></tr>
+        <tr><td><strong>손님 상태</strong></td><td>여행 중간 일정</td><td>입국 첫날인 경우가 많아요. 시차로 졸리고, 환전과 유심 질문이 쏟아집니다.</td></tr>
+        <tr><td><strong>주민과의 거리</strong></td><td>감천문화마을 정도</td><td>북촌은 방문 시간을 법으로 제한하고 과태료를 물립니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>첫날 팀이면 버스에서 10분을 써서 생활 안내부터 하세요. 팁 문화가 없다는 것, 수돗물은 마실 수 있지만 대부분 생수를 산다는 것, 220V 둥근 2핀 콘센트, 교통카드와 편의점 충전, 식당에서 물과 반찬은 무료라는 것. 이 다섯 가지를 먼저 말해두면 하루 종일 같은 질문을 덜 받습니다.</p>
+</section>
+
+<section id="week">
+  <h2>요일별 휴무표</h2>
+  <p>일정표를 받으면 제일 먼저 요일을 대조하세요. <strong>경복궁과 종묘는 화요일, 나머지 궁은 월요일</strong>에 쉽니다. 여행사 일정표가 틀린 채로 내려오는 일도 있어요.</p>
+  <div class="scroll">
+    <table class="week">
+      <thead><tr><th>장소</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th><th>일</th></tr></thead>
+      <tbody>
+        <tr><td>경복궁</td><td class="o">○</td><td class="x">휴</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td></tr>
+        <tr><td>종묘</td><td class="o">○</td><td class="x">휴</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td></tr>
+        <tr><td>창덕궁</td><td class="x">휴</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td></tr>
+        <tr><td>창경궁</td><td class="x">휴</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td></tr>
+        <tr><td>덕수궁</td><td class="x">휴</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td></tr>
+        <tr><td>전쟁기념관</td><td class="x">휴</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td></tr>
+        <tr><td>파주 DMZ (제3땅굴·도라전망대)</td><td class="x">휴</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td></tr>
+        <tr><td>국립중앙박물관</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td></tr>
+        <tr><td>N서울타워</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li>쉬는 요일이 공휴일과 겹치면 그날은 열고 다음 평일에 쉽니다. 연휴 주간에는 꼭 공지를 보세요.</li>
+    <li>국립중앙박물관은 1월 1일, 설과 추석 당일, 4월과 11월 첫째 월요일에 쉽니다. <span class="chk">확인</span></li>
+    <li>광화문에서 큰 행사가 열리면 궁이 임시로 문을 닫기도 해요. 올해 3월 대형 공연 날에 경복궁이 휴궁한 일이 있었습니다.</li>
+  </ul>
+
+  <h3>12월 관람 시간</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>장소</th><th>관람 시간</th><th>입장 마감</th><th>현재 성인 요금</th></tr></thead>
+      <tbody>
+        <tr><td>경복궁</td><td>09:00~17:00</td><td>16:00</td><td>3,000원</td></tr>
+        <tr><td>창덕궁 (전각)</td><td>09:00~17:30</td><td>16:30</td><td>3,000원</td></tr>
+        <tr><td>창경궁</td><td>09:00~21:00</td><td>20:00</td><td>1,000원</td></tr>
+        <tr><td>덕수궁</td><td>09:00~21:00</td><td>20:00</td><td>1,000원</td></tr>
+        <tr><td>종묘</td><td>09:00~17:30</td><td>16:30</td><td>1,000원</td></tr>
+        <tr><td>국립중앙박물관</td><td>10:00~18:00, 수·토 21:00까지</td><td>폐관 30분 전</td><td>상설전 무료</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="meta">관람 시간은 제가 알고 있는 겨울철 값입니다. <span class="chk">확인</span> 요금은 올해 8월 보도 기준 현행 금액이에요. 한복을 입으면 궁은 무료입니다. 외국인은 연령별 무료 기준이 내국인과 다르니 매표소 요금표를 그대로 읽어주세요.</p>
+  <div class="alert">
+    <p><b>겨울에는 궁이 일찍 닫습니다.</b> 경복궁은 오후 4시에 입장이 끝나요. 부산에서 하던 대로 오후 늦게 궁을 넣으면 못 들어갑니다. 궁은 오전, 실내와 야경은 오후로 짜세요.</p>
+  </div>
+
+  <h3>수문장 교대의식</h3>
+  <ul>
+    <li><strong>경복궁 흥례문 광장:</strong> 10:00, 14:00. 20분쯤 걸립니다. 화요일에는 없어요.</li>
+    <li><strong>덕수궁 대한문 앞:</strong> 11:00, 14:00, 15:30. 월요일에는 없어요. <span class="chk">확인</span></li>
+    <li>한파, 눈, 비에는 취소하거나 줄여서 합니다. 12월에는 "날씨에 따라 못 볼 수 있다"고 미리 말해두세요. 못 보면 실망이 크고, 미리 들은 손님은 납득합니다.</li>
+    <li>의식이 끝나면 수문장과 사진 찍는 시간이 있어요. 10분을 따로 잡아두세요.</li>
+  </ul>
+</section>
+
+<section id="spots">
+  <h2>코스별 현장 노트</h2>
+
+  <div class="spot">
+    <h3>경복궁</h3>
+    <p class="meta">표준 70~90분 · 화요일 휴궁 · 서울 일정의 중심</p>
+    <p><strong>동선.</strong> 버스는 동쪽 경복궁 주차장에 댑니다. 흥례문 광장에서 표를 사고 영제교, 근정전, 사정전, 강녕전과 교태전, 경회루 순서로 돕니다. 시간이 남으면 향원정과 건청궁까지 올라가세요. 북촌이나 삼청동으로 이어지면 동쪽 국립민속박물관 문으로 나가는 게 가깝습니다.</p>
+    <p><strong>꼭 말할 것.</strong></p>
+    <ul>
+      <li>1395년 창건. 조선의 첫 번째 궁이고 이름은 정도전이 지었습니다.</li>
+      <li>1592년 임진왜란 때 불탔고 약 270년 동안 폐허였다가 1867년 고종 때 다시 지었습니다.</li>
+      <li>일제강점기에 전각 대부분이 헐렸고 근정전 앞에 조선총독부 청사가 섰습니다(1926년 완공, 1995년 철거 시작). 지금 보는 건물 상당수가 1990년대 이후 복원입니다. 이 대목에서 손님들이 가장 조용해져요.</li>
+      <li>근정전: 임금의 자리 뒤 일월오봉도, 마당의 품계석, 일부러 거칠게 깐 박석.</li>
+      <li>경회루: 연못 위 연회장. 가장 사진이 잘 나오는 곳이라 자유시간 10분을 여기서 주세요.</li>
+      <li>건청궁: 1887년 우리나라 첫 전등이 켜진 곳이고, 1895년 명성황후가 시해된 곳입니다.</li>
+      <li>광화문 앞 월대와 검은 바탕 금색 글씨 현판은 2023년에 복원했습니다.</li>
+    </ul>
+    <p><strong>현장 요령.</strong> 10시 교대의식을 넣으려면 9시 35분까지 주차장에 도착해야 합니다. 한복 입은 팀은 사진 시간이 두 배로 늘어나니 처음부터 20분을 더 잡으세요. 설명은 근정전 정면 인파 속에서 하지 말고 동쪽 행각 그늘로 빼서 하면 목소리가 닿습니다.</p>
+    <p class="en"><span>EN</span>Gyeongbokgung was built in 1395 as the main palace of the Joseon dynasty. It burned down in 1592 during the Japanese invasion and lay in ruins for about 270 years.</p>
+  </div>
+
+  <div class="spot">
+    <h3>창덕궁과 후원</h3>
+    <p class="meta">전각 60분, 후원 포함 150분 · 월요일 휴궁 · 1997년 유네스코 세계유산</p>
+    <ul>
+      <li>경복궁이 불탄 뒤 약 270년 동안 임금이 실제로 살며 일한 궁입니다. 경복궁이 일직선 배치라면 창덕궁은 산자락을 따라 건물을 앉혔어요. 두 궁의 차이를 이 한 문장으로 잡으세요.</li>
+      <li>후원은 별도 예매, 정해진 회차, 해설 동행 관람입니다. 인터넷 예매가 금방 마감돼요. 일정에 후원이 있으면 예매가 됐는지부터 여행사에 확인하세요. <span class="chk">확인</span></li>
+      <li>화요일에 경복궁이 쉬면 대체지는 창덕궁입니다. 반대로 월요일에는 창덕궁을 넣을 수 없어요.</li>
+    </ul>
+  </div>
+
+  <div class="spot">
+    <h3>북촌 한옥마을</h3>
+    <p class="meta">40~60분 · 사람이 사는 동네 · 시간 제한 있음</p>
+    <ul>
+      <li>북촌로11길 일대(레드존)는 <strong>오전 10시부터 오후 5시까지만</strong> 관광객이 들어갈 수 있고, 어기면 과태료가 나옵니다.</li>
+      <li>전세버스는 북촌로 안쪽으로 못 들어갑니다. 올해 1월부터 통행 제한을 시행한다고 보도됐어요. 지정 승하차장에 내려서 걸어 들어가는 일정으로 잡으세요. 승하차장 위치는 기사님, 여행사와 전날 맞추세요. <span class="chk">확인</span></li>
+      <li>해설은 골목에 들어가기 전에 끝냅니다. 안에서는 손짓으로만 안내하세요. 주민 민원이 들어오면 가이드 이름이 여행사로 갑니다.</li>
+      <li>겨울 골목은 그늘에 얼음이 남아요. 내리막에서 손님을 먼저 세우고 내려가세요.</li>
+    </ul>
+    <p class="en"><span>EN</span>People live in these houses. From this point on, we keep our voices down.</p>
+  </div>
+
+  <div class="spot">
+    <h3>광화문광장, 청계천, 덕수궁</h3>
+    <p class="meta">도보로 이어지는 구간 · 화요일 대체 코스로 좋음</p>
+    <ul>
+      <li>세종대왕 동상에서는 한글(1443년 창제, 1446년 반포), 이순신 장군 동상에서는 임진왜란을 말합니다. 이순신은 부산포해전(1592)이 있으니 부산 이야기를 그대로 꺼내 쓰세요.</li>
+      <li>청계천은 2005년에 고가도로를 걷어내고 복원한 물길입니다. 12월 저녁에는 등불 축제가 열려요.</li>
+      <li>덕수궁은 대한제국(1897)의 궁입니다. 서양식 석조전과 전통 전각이 한 마당에 있어서 "조선이 근대를 만난 자리"로 설명하면 쉽습니다. 밤 9시까지 열어서 겨울 오후 일정에 넣기 좋아요.</li>
+      <li>주말에는 광화문 일대 집회로 세종대로가 통제되는 날이 많습니다. 전날 교통 통제 정보를 보세요.</li>
+    </ul>
+    <p class="en"><span>EN</span>Admiral Yi Sun-sin never lost a battle at sea. One of them was fought off Busan, the city where I usually work.</p>
+  </div>
+
+  <div class="spot">
+    <h3>인사동, 익선동, 광장시장</h3>
+    <p class="meta">자유시간형 · 집합 장소가 전부</p>
+    <ul>
+      <li>설명할 건 적고 집합 관리가 일입니다. 집합 장소는 사진으로 찍어 단체방에 올리고, 시각은 "3시 20분"처럼 분 단위로 말하세요.</li>
+      <li>광장시장은 1905년에 문을 연 상설시장입니다. 빈대떡, 꼬마김밥, 육회가 대표예요. 주문 전에 가격표를 확인하고 카드가 되는지 물어보라고 미리 알려주세요. 가격 시비가 여러 번 기사화된 곳입니다.</li>
+      <li>채식, 할랄, 알레르기 손님은 시장에서 고르기 어렵습니다. 이런 손님이 있으면 근처 식당을 따로 알아두세요.</li>
+    </ul>
+  </div>
+
+  <div class="spot">
+    <h3>남산 N서울타워, 명동</h3>
+    <p class="meta">타워 60~90분 · 연중무휴 · 일몰 시각에 맞추기</p>
+    <ul>
+      <li>관광버스는 남산 위쪽 진입이 제한됩니다. 예장자락 환승주차장에 대고 순환버스로 올라가거나 케이블카를 탑니다. 어느 쪽으로 올라가는지 여행사에 미리 물어보세요. <span class="chk">확인</span></li>
+      <li>케이블카는 주말과 연말 저녁에 한 시간 넘게 기다리기도 합니다. 내려오는 줄도 길어요.</li>
+      <li>12월 일몰은 오후 5시 15분 전후입니다. 4시 30분쯤 올라가면 낮 풍경과 야경을 둘 다 봅니다.</li>
+      <li>명동 노점은 오후 늦게 열려요. 낮에 가면 손님이 기대한 풍경이 아닙니다.</li>
+    </ul>
+  </div>
+
+  <div class="spot">
+    <h3>국립중앙박물관</h3>
+    <p class="meta">90~120분 · 상설전 무료 · 한파와 눈 오는 날의 대안</p>
+    <ul>
+      <li>전부 보려 하지 말고 다섯 점만 정하세요. 사유의 방의 반가사유상 두 점, 신라 금관, 1층 복도 끝 경천사지 십층석탑, 달항아리, 외규장각 의궤.</li>
+      <li>백제 금동대향로는 여기 없습니다. 국립부여박물관에 있어요. 손님이 찾으면 당황하지 말고 그렇게 답하세요.</li>
+      <li>관람객이 크게 늘어서 주말에는 개관 전부터 줄을 섭니다. 단체는 사전 예약 대상인지, 전시실 안 해설은 수신기를 써야 하는지 누리집에서 확인하세요. <span class="chk">확인</span></li>
+      <li>유료 전환을 정부가 검토 중입니다. 손님에게 "무료"라고 안내하기 전에 그날 기준을 보세요. <span class="chk">확인</span></li>
+    </ul>
+  </div>
+
+  <div class="spot">
+    <h3>DMZ (파주)</h3>
+    <p class="meta">반나절~하루 · 월요일 휴무 · 여권 실물 필수</p>
+    <ul>
+      <li>보통 임진각, 제3땅굴, 도라전망대, 통일촌을 돕니다. 대부분 DMZ 전문 여행사 차량에 합류하는 방식이에요.</li>
+      <li><strong>전원 여권 실물.</strong> 사진이나 사본으로는 검문소를 통과하지 못합니다. 전날 저녁과 당일 호텔 로비에서 두 번 확인하세요.</li>
+      <li>제3땅굴은 1978년에 발견됐습니다. 경사가 급하고 천장이 낮아요. 무릎이나 심장이 안 좋은 손님, 폐소공포가 있는 손님은 위에서 기다리게 하세요. 안에서는 촬영 금지입니다.</li>
+      <li>군 사정으로 당일 취소되거나 방문지가 바뀝니다. 안개가 끼면 전망대에서 아무것도 안 보여요. 출발 전에 이 두 가지를 말해두세요.</li>
+      <li>판문점(JSA)은 별개 견학이고 운영이 자주 멈춥니다. 손님에게 먼저 약속하지 마세요. <span class="chk">확인</span></li>
+      <li>부산 유엔기념공원과 피란수도 이야기를 아는 건 큰 장점입니다. 전쟁의 시작(서울)과 끝까지 버틴 곳(부산)을 한 줄로 이으세요.</li>
+    </ul>
+    <p class="en"><span>EN</span>Please keep your passport with you all day. Without it, you cannot pass the checkpoint.</p>
+  </div>
+
+  <div class="spot">
+    <h3>강남, 성수, 홍대, 한강</h3>
+    <p class="meta">요즘 손님이 먼저 꺼내는 곳</p>
+    <ul>
+      <li><strong>코엑스 별마당도서관과 봉은사:</strong> 길 하나 사이입니다. 봉은사(794년 창건)에서는 범어사에서 하던 불교 설명을 그대로 쓰면 돼요.</li>
+      <li><strong>롯데월드타워:</strong> 123층, 555m. 전망대는 날씨가 흐리면 의미가 없으니 당일 시야를 보고 결정하세요.</li>
+      <li><strong>성수동:</strong> 공장 지대가 카페와 팝업 매장 거리로 바뀐 곳. 주말에는 걷기 어려울 만큼 붐빕니다.</li>
+      <li><strong>홍대:</strong> 저녁에 살아나는 거리예요. 오전에 가면 문 연 곳이 없습니다.</li>
+      <li><strong>한강공원:</strong> 손님이 드라마에서 본 "한강 라면"을 찾습니다. 겨울에는 강바람이 매서워서 20분이면 충분해요.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="move">
+  <h2>버스와 이동</h2>
+  <p>서울에서 가이드 평가는 해설보다 버스 타이밍에서 갈립니다. 기사님과 호흡을 맞추는 게 첫 번째 일이에요.</p>
+  <ul>
+    <li><strong>정차할 때마다 세 가지를 맞춥니다.</strong> 어디서 내리는지, 어디서 타는지, 몇 시에 타는지. 내린 곳에서 다시 타는 경우가 드뭅니다.</li>
+    <li><strong>도심 승하차 구간은 5분 정차입니다.</strong> 버스가 서기 전에 손님을 일으켜 세우고, 내리면 곧바로 인도 안쪽으로 모으세요. 차도 옆에서 인원을 세면 안 됩니다.</li>
+    <li><strong>픽업 5분 전에 기사님께 전화합니다.</strong> 버스가 먼저 와서 기다릴 수 없는 곳이 많아요. 손님이 다 모인 뒤에 부르는 게 순서입니다.</li>
+    <li><strong>걸어서 묶을 수 있는 구간은 걷습니다.</strong> 경복궁, 북촌, 인사동은 버스로 옮기는 것보다 걷는 게 빠릅니다.</li>
+    <li><strong>주차장은 앱으로 봅니다.</strong> '서울주차정보' 앱의 테마검색에 관광버스 항목이 있어요. 서울시 자료로 관광버스 주차장은 35곳 571면, 경복궁 주차장은 48면입니다.</li>
+  </ul>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>구간</th><th>평소</th><th>막힐 때</th></tr></thead>
+      <tbody>
+        <tr><td>인천공항 → 도심 호텔</td><td>60~80분</td><td>평일 출퇴근, 금요일 오후 2시간</td></tr>
+        <tr><td>김포공항 → 도심</td><td>40~50분</td><td>70분 이상</td></tr>
+        <tr><td>도심 → 강남 (코엑스)</td><td>30~40분</td><td>60분 이상. 한강 다리 위에서 멈춥니다</td></tr>
+        <tr><td>도심 → 파주 임진각</td><td>60~70분</td><td>주말 오전 90분</td></tr>
+        <tr><td>경복궁 → 명동</td><td>15분</td><td>집회 날은 우회해서 40분</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li>평일 오전 7시~9시 30분, 오후 5시 30분~8시는 어디든 막힙니다. 일정표의 이동 시간에 20분을 더해 계산하세요.</li>
+    <li>인천공항은 항공사마다 터미널이 다릅니다. 배웅하는 날은 전날 터미널을 다시 확인하세요. 잘못 내리면 터미널 사이 이동에 20분이 날아갑니다.</li>
+    <li>버스 없는 소규모 팀은 지하철이 가장 정확합니다. 기본요금은 교통카드 기준 1,550원이에요. <span class="chk">확인</span></li>
+  </ul>
+</section>
+
+<section id="day">
+  <h2>하루 일정 뼈대</h2>
+  <p>12월, 전세버스 단체, 화요일이 아닌 날 기준입니다. 이 뼈대를 외워두고 받은 일정표와 비교하면 무리한 구간이 바로 보여요.</p>
+  <div class="day">
+    <time>08:40</time><div>호텔 로비 집합. 인원, 복장(장갑, 모자), 쇼핑 환급용 여권 확인</div>
+    <time>09:10</time><div>출발. 버스에서 오늘 일정과 생활 안내</div>
+    <time>09:35</time><div>경복궁 주차장 하차. 화장실 먼저, 그다음 매표</div>
+    <time>10:00</time><div>수문장 교대의식</div>
+    <time>10:25</time><div>경복궁 관람. 근정전, 사정전, 강녕전과 교태전, 경회루</div>
+    <time>11:45</time><div>동쪽 문으로 나와 삼청동까지 걷기</div>
+    <time>12:00</time><div>점심. 단체는 예약 필수</div>
+    <time>13:10</time><div>북촌 한옥마을. 설명은 골목 입구에서 마치기</div>
+    <time>14:20</time><div>인사동 자유시간 40분</div>
+    <time>15:20</time><div>버스 픽업, 남산으로 이동</div>
+    <time>16:20</time><div>N서울타워. 일몰(17:15 전후)을 위에서 보기</div>
+    <time>17:50</time><div>명동 하차. 자유 쇼핑과 저녁</div>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>상황</th><th>바꾸는 법</th></tr></thead>
+      <tbody>
+        <tr><td><strong>화요일</strong></td><td>경복궁 대신 창덕궁 전각, 또는 덕수궁(11시 교대의식)과 정동길</td></tr>
+        <tr><td><strong>월요일</strong></td><td>경복궁은 그대로. 창덕궁, 덕수궁, 창경궁은 넣을 수 없음</td></tr>
+        <tr><td><strong>한파나 눈</strong></td><td>궁을 50분으로 줄이고 국립중앙박물관 90분 추가</td></tr>
+        <tr><td><strong>광화문 집회</strong></td><td>오전에 광화문 일대를 끝내고 오후는 강남이나 용산으로</td></tr>
+        <tr><td><strong>안개나 미세먼지</strong></td><td>남산 타워는 의미가 없으니 청계천 야경이나 덕수궁 야간 관람으로</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="story">
+  <h2>서울 해설의 뼈대</h2>
+  <p>부산에서는 장소마다 이야기가 따로 있죠. 서울은 하나의 긴 이야기를 장소마다 이어 붙입니다. 아래 다섯 줄기를 잡아두고, 가는 곳마다 어느 줄기인지만 짚으면 됩니다.</p>
+  <ol>
+    <li><strong>왜 여기가 수도인가.</strong> 1394년 조선이 한양으로 옮겼습니다. 북쪽에 산, 남쪽에 한강. 630년 넘게 수도예요.</li>
+    <li><strong>조선 500년과 유교.</strong> 1392년부터 1910년까지 왕 27명. 궁의 배치, 종묘, 품계석이 모두 유교 질서를 눈으로 보여줍니다.</li>
+    <li><strong>일제강점기와 복원.</strong> 1910~1945년. 궁이 헐리고 총독부가 섰고, 지금도 복원 중입니다.</li>
+    <li><strong>전쟁과 재건.</strong> 1950년 6월 서울은 사흘 만에 함락됐고 9월 28일에 되찾았습니다. 그 뒤 60년 만에 지금의 도시가 됐어요.</li>
+    <li><strong>지금의 서울.</strong> 아파트, 교육열, K팝과 드라마. 손님 질문의 절반은 여기서 나옵니다.</li>
+  </ol>
+
+  <h3>기억할 왕 다섯</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>왕</th><th>한 줄</th><th>말할 장소</th></tr></thead>
+      <tbody>
+        <tr><td>태조</td><td>1392년 조선 건국, 한양 천도</td><td>경복궁, 종묘</td></tr>
+        <tr><td>세종</td><td>한글을 만든 왕</td><td>광화문광장</td></tr>
+        <tr><td>선조</td><td>임진왜란 때 궁을 떠난 왕</td><td>경복궁, 이순신 동상</td></tr>
+        <tr><td>정조</td><td>학문과 개혁, 규장각</td><td>창덕궁 후원</td></tr>
+        <tr><td>고종</td><td>경복궁 중건, 대한제국 선포</td><td>경복궁 건청궁, 덕수궁</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>입에 붙여둘 숫자</h3>
+  <div class="nums">
+    <div><b>약 930만</b><span>서울 인구. 수도권은 약 2,600만으로 전국의 절반</span></div>
+    <div><b>605㎢</b><span>서울 면적. 자치구 25개</span></div>
+    <div><b>518년</b><span>조선 왕조. 왕 27명</span></div>
+    <div><b>18.6km</b><span>한양도성 둘레</span></div>
+    <div><b>1974년</b><span>지하철 1호선 개통</span></div>
+    <div><b>555m</b><span>롯데월드타워, 123층</span></div>
+  </div>
+
+  <h3>부산 지식을 서울에서 쓰는 법</h3>
+  <p>서울 가이드에게 없는 무기예요. 손님은 "이 가이드는 나라 전체를 안다"고 느낍니다.</p>
+  <ul>
+    <li><strong>한국전쟁:</strong> 서울이 사흘 만에 넘어간 뒤 부산이 1,023일 동안 임시수도였다는 이야기. 전쟁기념관과 DMZ에서 씁니다.</li>
+    <li><strong>이순신:</strong> 광화문 동상 앞에서 부산포해전.</li>
+    <li><strong>조선통신사:</strong> 한양을 떠나 부산에서 배를 타고 일본으로 갔습니다. 궁에서 외교 이야기가 나올 때 쓰세요.</li>
+    <li><strong>불교:</strong> 범어사 설명은 봉은사와 조계사에서 그대로 통합니다.</li>
+    <li><strong>두 도시 비교:</strong> "서울은 왕의 도시, 부산은 바다와 피란민의 도시." 손님이 두 곳을 다 가는 일정이면 첫날 이 문장을 던져두세요.</li>
+  </ul>
+</section>
+
+<section id="qa">
+  <h2>서울에서 자주 받는 질문</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>질문</th><th>답의 뼈대</th></tr></thead>
+      <tbody>
+        <tr><td>청와대에 들어갈 수 있나요?</td><td>2022년 5월에 개방했다가 2025년 8월 1일부터 관람을 멈췄습니다. 대통령 집무실이 청와대로 돌아갔어요. 재개 공지는 제가 찾지 못했습니다. 손님이 기대하고 왔으면 첫날 바로잡아 주세요. <span class="chk">확인</span></td></tr>
+        <tr><td>북한은 얼마나 가깝나요?</td><td>서울 도심에서 군사분계선까지 차로 한 시간 남짓입니다. 그런데도 일상이 평온한 이유를 묻는 손님이 많아요. 70년 넘게 이어진 휴전 상태에 익숙해졌다고 담담하게 답하면 됩니다.</td></tr>
+        <tr><td>궁에 한복 입은 사람은 누구예요?</td><td>대부분 대여점에서 빌려 입은 관광객입니다. 한복을 입으면 입장이 무료예요.</td></tr>
+        <tr><td>왕은 어디서 잤나요?</td><td>경복궁은 강녕전(왕), 교태전(왕비). 지붕에 용마루가 없는 건물이라고 짚어주면 손님이 직접 찾아봅니다.</td></tr>
+        <tr><td>왜 건물이 다 새것 같죠?</td><td>임진왜란과 일제강점기에 두 번 사라졌고, 지금 보는 건 복원이라고 그대로 말하세요. 숨기면 신뢰를 잃습니다.</td></tr>
+        <tr><td>아파트는 왜 이렇게 많아요?</td><td>전쟁 뒤 수십 년 만에 인구가 몰렸고, 좁은 땅에 빨리 집을 지어야 했습니다.</td></tr>
+        <tr><td>세금 환급은 어떻게 받나요?</td><td>환급 가맹점에서 여권 실물을 보여주면 계산대에서 바로 빼줍니다. 한 번에 100만 원 미만, 여행 중 합계 500만 원 이하일 때예요. 그보다 크면 공항에서 받습니다. <span class="chk">확인</span></td></tr>
+        <tr><td>대통령, 정치 이야기</td><td>사실과 날짜만 말하고 평가는 하지 마세요. 손님끼리 의견이 갈립니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>모르는 질문이 나오면 "확인해서 점심 때 알려드리겠다"고 하고 정말로 알려주세요. 서울은 손님이 휴대폰으로 바로 검색하는 도시라, 지어낸 답은 그 자리에서 들킵니다.</p>
+</section>
+
+<section id="rules">
+  <h2>규정과 실무</h2>
+  <ul>
+    <li><strong>자격증은 보이게 겁니다.</strong> 서울 도심, 특히 궁과 명동 주변은 무자격 가이드 단속이 잦아요. 패용이 의무입니다.</li>
+    <li><strong>궁 입장.</strong> 자격증을 달고 손님을 인솔하는 가이드는 무료 입장 대상으로 알고 있어요. 다만 관람 규정이 올해 2월에 개정됐으니 첫날 매표소에서 물어보세요. <span class="chk">확인</span></li>
+    <li><strong>궁 안에서는 확성기를 쓰지 않는다고 생각하세요.</strong> 15명이 넘으면 무선 수신기가 필요합니다. 여행사가 준비하는지 미리 묻고, 없으면 요청하세요.</li>
+    <li><strong>화장실은 들어가기 전에.</strong> 궁 안은 넓고 화장실이 드뭅니다. 주차장이나 매표소 근처에서 한 번 보내고 시작하세요.</li>
+    <li><strong>길 잃은 손님.</strong> 집합 장소는 입구가 아니라 다음에 버스를 타는 곳으로 정합니다. 궁은 들어간 문과 나가는 문이 다른 경우가 많아요.</li>
+    <li><strong>비상 연락.</strong> 관광통역안내전화 1330(24시간, 다국어), 경찰 112, 구급 119. 손님에게는 1330 하나만 알려주면 됩니다.</li>
+    <li><strong>쇼핑 일정.</strong> 여행사가 지정한 매장이 있으면 방문 순서와 체류 시간을 전날 받아두세요. 서울은 쇼핑 시간이 길어서 뒤 일정이 밀리는 일이 많습니다.</li>
+  </ul>
+</section>
+
+<section id="winter">
+  <h2>12월 서울</h2>
+  <ul>
+    <li><strong>부산 겨울 옷으로는 춥습니다.</strong> 서울은 부산보다 평균 5도쯤 낮고, 궁 마당은 바람을 막아줄 게 없어요. 가이드 본인도 발목까지 오는 신발, 장갑, 핫팩을 챙기세요. 두 시간을 서서 말해야 합니다.</li>
+    <li><strong>손님에게 전날 문자.</strong> "내일 야외 2시간, 영하권. 장갑과 모자 필수." 열대 지역에서 온 손님은 정말로 얇게 입고 나옵니다.</li>
+    <li><strong>해가 일찍 집니다.</strong> 5시 15분이면 어두워요. 사진이 중요한 곳은 3시 전에 끝내세요.</li>
+    <li><strong>눈 오는 날의 궁은 가장 예쁘고 가장 미끄럽습니다.</strong> 돌바닥과 계단에서 천천히 걷게 하세요.</li>
+    <li><strong>야외 설명은 3분씩.</strong> 추우면 아무도 듣지 않습니다. 긴 이야기는 버스 안에서 미리 하고, 현장에서는 "아까 말한 그 건물"만 짚으세요.</li>
+    <li><strong>연말 행사.</strong> 서울윈터페스티벌이 12월 11일부터 열립니다. 광화문광장 미디어 쇼와 청계천 등불 축제가 같은 날 시작해요. 개막식은 12일 오후 6시 광화문광장입니다. 저녁 광화문 일대는 차가 거의 움직이지 않으니 걸어서 이동하는 일정으로 잡으세요. <span class="chk">확인</span></li>
+    <li><strong>12월 31일.</strong> 보신각 타종 행사로 종로 일대가 저녁부터 통제됩니다. 그날 저녁 일정이 도심이면 버스를 포기하고 지하철로 움직이세요.</li>
+  </ul>
+</section>
+
+<section id="todo">
+  <h2>출발 전 체크리스트</h2>
+  <h3>일정표를 받은 날</h3>
+  <ul class="todo">
+    <li><label><input type="checkbox" id="c1"><span>날짜마다 요일을 적고 휴무표와 대조했다</span></label></li>
+    <li><label><input type="checkbox" id="c2"><span>궁 입장 시각이 겨울 입장 마감 전인지 확인했다</span></label></li>
+    <li><label><input type="checkbox" id="c3"><span>창덕궁 후원, DMZ, 식당 예약이 되어 있는지 여행사에 물었다</span></label></li>
+    <li><label><input type="checkbox" id="c4"><span>수신기를 누가 준비하는지 확인했다</span></label></li>
+    <li><label><input type="checkbox" id="c5"><span>손님 국적, 연령대, 식이 제한, 거동이 불편한 분이 있는지 받았다</span></label></li>
+  </ul>
+  <h3>전날</h3>
+  <ul class="todo">
+    <li><label><input type="checkbox" id="c6"><span>기사님과 통화해서 하차 지점과 픽업 지점을 하나씩 맞췄다</span></label></li>
+    <li><label><input type="checkbox" id="c7"><span>내일 날씨, 집회와 교통 통제, 방문지 공지를 봤다</span></label></li>
+    <li><label><input type="checkbox" id="c8"><span>'확인' 딱지가 붙은 항목 중 내 일정에 걸리는 것을 공식 누리집에서 다시 봤다</span></label></li>
+    <li><label><input type="checkbox" id="c9"><span>손님에게 집합 시각, 복장, 여권 안내를 보냈다</span></label></li>
+  </ul>
+  <h3>당일 아침</h3>
+  <ul class="todo">
+    <li><label><input type="checkbox" id="c10"><span>자격증, 깃발, 수신기, 핫팩, 보조 배터리</span></label></li>
+    <li><label><input type="checkbox" id="c11"><span>인원 확인. DMZ 가는 날은 여권 실물 확인</span></label></li>
+    <li><label><input type="checkbox" id="c12"><span>단체방에 오늘 집합 장소 사진을 올릴 준비</span></label></li>
+  </ul>
+  <p class="meta">체크한 내용은 이 기기 브라우저에만 저장됩니다.</p>
+</section>
+
+<section id="flux">
+  <h2>지금 바뀌는 중인 것</h2>
+  <p>2026년 12월 9일에 찾아본 결과입니다. 손님에게 숫자를 말하기 전에 이 표의 항목은 다시 확인하세요.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>항목</th><th>찾아본 내용</th><th>확인할 곳</th></tr></thead>
+      <tbody>
+        <tr><td><strong>궁·왕릉 관람료</strong></td><td>20년 만의 인상을 추진 중. 8월에는 "11월 기준 발표, 2027년 1월 시행"이었는데 10월 보도에서는 시기가 미정으로 바뀜. 현재는 경복궁·창덕궁 3,000원</td><td>국가유산청 궁능유적본부</td></tr>
+        <tr><td><strong>국립중앙박물관 유료화</strong></td><td>정부가 검토 중. 9월 보도로는 연말까지 관람료 정책을 정할 예정. 확정 발표는 찾지 못함</td><td>국립중앙박물관, 문화체육관광부</td></tr>
+        <tr><td><strong>청와대 관람</strong></td><td>2025년 8월 1일부터 중단. 재개 공지를 찾지 못함</td><td>청와대재단</td></tr>
+        <tr><td><strong>판문점(JSA) 견학</strong></td><td>운영이 제한적이고 중단이 잦음. 현재 상태를 확인하지 못함</td><td>통일부 판문점 견학 안내, 담당 여행사</td></tr>
+        <tr><td><strong>북촌 전세버스 통행 제한</strong></td><td>2025년 7월 시범 운영 뒤 2026년 1월 시행으로 보도. 승하차장 3곳을 마련했다는 기사가 있으나 정확한 위치와 과태료 금액은 확인하지 못함</td><td>종로구청</td></tr>
+        <tr><td><strong>중국 단체 무비자</strong></td><td>2025년 9월 29일 시작. 2027년 말까지 연장됐다는 글이 있으나 공식 발표로 확인하지 못함</td><td>법무부</td></tr>
+        <tr><td><strong>겨울 축제 일정</strong></td><td>서울윈터페스티벌 12월 11일 시작. 행사별 종료일은 자료마다 다름</td><td>서울시 축제 공식 누리집</td></tr>
+        <tr><td><strong>남산 접근</strong></td><td>관광버스 진입 제한과 예장자락 환승주차장(40면)은 2021년 자료. 최신 운영을 확인하지 못함</td><td>서울시 교통 누리집, 여행사</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="src">
+  <h2>찾아본 자료</h2>
+  <ul class="src">
+    <li><a href="https://v.daum.net/v/20260805160024288">경복궁·조선왕릉 관람료, 내년 1월부터 오른다 (2026.8)</a></li>
+    <li><a href="https://biz.sbs.co.kr/amp/article/20000339020">궁궐·왕릉 관람료 인상 '잠시 대기' (SBS Biz, 2026.10)</a></li>
+    <li><a href="https://www.newsis.com/view/NISX20260301_0003530708">공연일 궁궐 안전 긴급대응반 가동, 경복궁 등 휴궁 (뉴시스, 2026.3)</a></li>
+    <li><a href="https://zdnet.co.kr/view?no=20260923101248">국립중앙박물관 유료화 연구용역 관련 보도 (2026.9)</a></li>
+    <li><a href="https://www.newsis.com/view/NISX20260416_0003594269">국중박, 유료화 연구용역 진행 (뉴시스, 2026.4)</a></li>
+    <li><a href="https://magazine.hankyung.com/business/article/202507313827b">청와대 관람 8월 1일부터 임시 중단 (한경, 2025.7)</a></li>
+    <li><a href="https://mediahub.seoul.go.kr/archives/2012688">북촌 특별관리지역 방문시간 제한 안내 (서울시)</a></li>
+    <li><a href="https://m.go.seoul.co.kr/news/2025/11/28/20251128500106">차에서 내려 걷는 북촌, 전세버스 승하차장 3곳 (서울신문, 2025.11)</a></li>
+    <li><a href="https://news.seoul.go.kr/traffic/archives/1881">서울시 관광버스 주차장 현황 (서울시 교통, 2026.4 수정)</a></li>
+    <li><a href="https://news.seoul.go.kr/traffic/archives/505988">남산공원 관광버스 진입 제한과 환승주차장 (서울시 교통)</a></li>
+    <li><a href="https://mediahub.seoul.go.kr/archives/2020167">52일간의 서울윈터페스티벌 (서울시, 2026.12)</a></li>
+    <li><a href="https://www.hankyung.com/article/2026021894847">경복궁 수문장 교대의식 관련 기사 (한경, 2026.2)</a></li>
+    <li><a href="https://www.khan.co.kr/article/202510201123001">JSA 견학 일시 중단 보도 (경향신문, 2025.10)</a></li>
+    <li><a href="https://blog.namanecard.com/korea-vat-tax-refund-guide-2026-calculator-ko/">2026년 부가세 환급 요건 정리 (2026.8 확인 자료)</a></li>
+  </ul>
+</section>
+
+<footer>
+  <p>이 노트는 일반 지식과 2026년 12월 9일 웹 검색으로 만든 준비 자료입니다. 현장 운영 시간과 요금은 기관 공지가 우선합니다.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var KEY="seoul-guide-todo";
+  var boxes=document.querySelectorAll(".todo input[type=checkbox]");
+  var saved={};
+  try{ saved=JSON.parse(localStorage.getItem(KEY)||"{}")||{}; }catch(e){ saved={}; }
+  boxes.forEach(function(b){
+    if(saved[b.id]) b.checked=true;
+    b.addEventListener("change",function(){
+      saved[b.id]=b.checked;
+      try{ localStorage.setItem(KEY,JSON.stringify(saved)); }catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>
