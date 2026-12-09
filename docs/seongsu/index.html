@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="seongsu">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgf2vr0">
+<script src="../app/data.js?v=mxgf2vr0" defer></script>
+<script src="../app/app.js?v=mxgf2vr0" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>성수동·서울숲 해설 · 출장 전 공부용</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+.toc .toc-title { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; font-weight: 700; }
+h4 { font-family: var(--font-head); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; margin: 0.5rem 0 0; }
+.note h4 { margin: 0; }
+details { border-top: 1px solid var(--line); padding-block: 0.6rem; }
+details summary { cursor: pointer; font-weight: 700; }
+details p { margin-top: 0.5rem; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media print { details { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">성수동·서울숲</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="seongsu">
+  <div class="g-hero"><img src="img/ss-seoulforest-plaza.jpg" alt=""></div>
+  <h1 class="g-q long">1989년까지 말이 달리던 경마장 터는 어떻게 2005년에 꽃이 피는 숲이 되었을까요?</h1>
+  <p class="g-lede">머리 사진에서 꽃이 핀 풀밭과 나무를 보십시오. 지금은 시민이 산책하는 숲이지만, 이 땅은 1954년부터 1989년까지 말이 달리던 뚝섬 경마장 터입니다. 그 앞에는 정수장과 유원지가 있었고, 더 앞에는 조선의 말 목장이 있었습니다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>뚝섬은 섬이 아닙니다.</span></summary><p>조선 태조 때 둑(纛)이라는 큰 깃발이 떠내려와 제사를 지낸 데서 이름이 왔다고 전합니다. 한강과 중랑천 사이 삼각형 땅이고, 삼면이 강이라 섬처럼 보였다는 설도 있습니다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1954년부터 1989년까지 뚝섬은 경마장이었습니다.</span></summary><p>조선 때는 말 목장, 1908년에는 정수장, 1940년에는 유원지가 들어섰습니다. 2005년 6월 18일에 그 터가 서울숲이 되었습니다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1908년 뚝도수원지가 서울 수돗물의 출발점입니다.</span></summary><p>하루 12,500톤을 완속여과로 만들어 사대문 안과 용산에 보냈고, 1989년 서울시 유형문화재 제72호가 되었습니다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>성수동은 1950년대 후반부터 공장 동네였습니다.</span></summary><p>구두(수제화), 봉제, 금속, 인쇄 공장이 많았고, 지금의 카페와 팝업 공간은 그 공장 건물을 다시 쓴 것입니다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>2015년 성동구가 전국 최초로 젠트리피케이션 방지 조례를 만들었습니다.</span></summary><p>임대료가 급등한 동네에서 건물주, 임차인, 구청이 상생 협약을 맺도록 권하고 있습니다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 출장 전 공부용</p>
+  <h1>성수동·서울숲</h1>
+  <p class="lede">조선의 목장과 사냥터, 근대의 정수장과 경마장, 현대의 공장지대를 거쳐 공원과 팝업 거리가 된 한강변 동네</p>
+  <figure class="portrait">
+    <img src="img/ss-seoulforest-plaza.jpg" width="960" height="1279" alt="꽃이 핀 서울숲의 봄 풍경">
+    <figcaption>서울숲의 봄꽃
+      <span class="credit">사진: Rachel.zrq · CC0</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <p class="toc-title">차례</p>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인 필요</span> 표시는 자료마다 다르거나 방문 전에 현장·공식 안내로 다시 확인해야 하는 내용입니다. 근거는 9절에 있습니다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-1"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  
+  <p class="col">이 장을 다 읽으면 이 질문에 "목장, 정수장, 경마장, 공장, 공원, 상권"으로 땅의 쓰임이 바뀐 순서로 답할 수 있습니다. 답은 5절에서 직접 말해 봅니다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">성수동은 서울 성동구의 한강 북쪽 물가에 있는 동네입니다. 옛 이름은 뚝섬이고, 동쪽에서 온 한강과 북쪽에서 내려온 중랑천이 만나는 낮고 평평한 땅에 자리합니다. 조선 시대에는 말을 기르고 군대를 사열하던 땅이었고, 20세기에는 정수장, 유원지, 경마장, 공장이 차례로 들어섰습니다. 2005년에 경마장 자리에 서울숲이 열렸고, 2010년대부터는 낡은 공장과 창고를 고친 카페와 전시 공간이 모여 외국인 손님이 찾는 동네가 되었습니다.</p>
+  <p class="col">이 장의 목적은 한 동네의 이야기를 한 줄로 이어서 설명하는 것입니다. 같은 땅이 목장, 정수장, 경마장, 공장, 공원, 상권으로 바뀐 순서를 알면 손님이 "왜 여기에 공장 같은 건물이 이렇게 많습니까", "왜 공원이 이렇게 큽니까" 하고 물을 때 바로 답할 수 있습니다.</p>
+
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>서울특별시 성동구 성수동1가·2가. 서쪽으로 한강과 중랑천이 만나고, 남쪽은 한강 건너 강남(압구정·청담) 방향입니다.</td></tr>
+        <tr><th scope="row">옛 이름</th><td>뚝섬(纛島, 둑섬·둑도·뚝도). 살곶이벌(전관)이라고도 불렸습니다.</td></tr>
+        <tr><th scope="row">서울숲 개장</th><td>2005년 6월 18일. 조성비는 약 2,352억 원으로 알려져 있습니다.</td></tr>
+        <tr><th scope="row">서울숲 규모</th><td>약 35만 평(서울시 보도). 위키백과는 1,156,498㎡로 적지만 같은 문서 안에 다른 수치도 있어, 면적은 "약 35만 평" 정도로 말하는 편이 안전합니다. <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">대표 문화유산</th><td>살곶이다리(보물 제1738호, 2011년 지정), 뚝도수원지 제1정수장(서울시 유형문화재 제72호, 1989년 지정)</td></tr>
+        <tr><th scope="row">행정동 수</th><td>4개(성수1가제1동, 성수1가제2동, 성수2가제1동, 성수2가제3동). 2022년 7월 기준 합계 약 5.1㎢, 약 5만 5천 명이라고 위키백과 수치에서 계산됩니다. <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">가는 길</th><td>2호선 성수역·뚝섬역, 수인분당선 서울숲역. 서울숲은 뚝섬역과 서울숲역에서 모두 걸어갈 수 있습니다.</td></tr>
+        <tr><th scope="row">손님 유형</th><td>서울AI재단 분석(2026년 7월 발표)에서 서울숲·성수동은 미주 관광객 비중이 상대적으로 높은 로컬 명소로 분류되었습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-2"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">성수동은 같은 땅이 여섯 번 다른 쓰임을 얻은 동네입니다. 먼저 여섯 전환점을 보고, 연표와 시대별 이야기로 넘어갑니다. 한 주제를 깊게 다룬 이야기는 3절에 있습니다.</p>
+
+  <h3 id="s2-1">전환점</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">전환점</th><th scope="col">무엇이</th><th scope="col">왜</th><th scope="col">지금 남은 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">조선 목장과 사냥터</th><td>뚝섬이 말을 기르고 군대를 사열하는 땅이 됨</td><td>서울 동쪽의 낮고 넓은 물가 평야였음</td><td>뚝섬, 살곶이벌 같은 지명과 살곶이다리(보물 제1738호)</td></tr>
+        <tr><th scope="row">1908 뚝도수원지</th><td>한국 최초의 정수장이 세워짐</td><td>1903년 상수도 부설 특허, 한강 물이 가까움</td><td>서울시 유형문화재 제72호 제1정수장, 수도박물관</td></tr>
+        <tr><th scope="row">1954~1989 경마장</th><td>뚝섬에 서울경마장이 열리고 1989년에 과천으로 옮김</td><td>1940년 유원지로 놀이 공간이 된 한강변을 경마장으로 씀</td><td>서울숲이 들어선 넓은 터</td></tr>
+        <tr><th scope="row">1950년대 후반~ 공업지대</th><td>중소 공장이 모여 구두, 봉제, 인쇄, 금속 동네가 됨</td><td>낮고 평평한 땅과 도심과의 가까움, 준공업지역 지정</td><td>낡은 공장 건물, 수제화 매장</td></tr>
+        <tr><th scope="row">2005 서울숲</th><td>경마장 터가 공원으로 열림</td><td>1995년 뚝섬 지구 개발 계획에서 공원으로 방향이 잡힘</td><td>문화예술공원, 생태숲, 습지생태원, 옛 정수장 시설을 쓴 체험학습원</td></tr>
+        <tr><th scope="row">2010년대 중반~ 성수동 붐</th><td>공장과 창고를 고친 카페·팝업 공간이 모임</td><td>서울숲 개장, 빈 공장, 대림창고 같은 사례</td><td>재생 건물, 젠트리피케이션 방지 조례, 외국인 방문객 증가</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-2">연표</h3>
+  <p class="col"><span class="tag">줄기</span>는 해설의 줄기로 삼을 사건입니다. 조선부터 현재까지 한 표로 이어서 봅니다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">조선</th></tr>
+        <tr><td class="year">태조 때</td><td>뚝섬에 독제소(纛祭所)를 두고 봄·가을로 제사를 지냈다고 전합니다. 이것이 지명 뚝섬(둑도)의 유래입니다. 살곶이목장도 이 무렵 설치되었다고 합니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1420</td><td>세종 2년. 태종이 낙천정을 자주 찾는 길에 임금의 행차가 잦아 살곶이다리 공사를 시작했습니다. 이어 태종이 승하하고 공사가 멈추었습니다.</td></tr>
+        <tr><td class="year">1483</td><td>성종 때 백성의 통행이 늘어 공사를 다시 하여 완공했습니다. 자료에 따라 성종 13년(1482)으로도 적습니다.</td></tr>
+        <tr class="era colonial"><th colspan="2" scope="colgroup">대한제국과 일제강점기</th></tr>
+        <tr><td class="year">1903</td><td>고종이 미국인 콜브란과 보스트윅에게 상수도 부설 특허를 주었습니다.</td></tr>
+        <tr><td class="year">1908</td><td>9월 1일 뚝도수원지 제1정수장이 준공되어 서울 근대 상수도가 시작되었습니다. 하루 12,500톤을 완속여과 방식으로 만들어 사대문 안과 용산에 보냈습니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1911~1914</td><td>행정구역 개편으로 뚝도1계·2계가 편성되고, 1914년 고양군 뚝도면 서뚝도리·동뚝도리가 되었습니다.</td></tr>
+        <tr><td class="year">1940</td><td>뚝섬유원지가 조성되었습니다.</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">광복 이후, 산업화 시기</th></tr>
+        <tr><td class="year">1949</td><td>서울 성동구에 편입되었습니다. 이듬해 성수동1가·2가가 나뉘었습니다.</td></tr>
+        <tr><td class="year">1950년대 후반</td><td>중소 공장이 모여들며 도시화가 빨라졌습니다.</td></tr>
+        <tr><td class="year">1954</td><td>뚝섬에 서울경마장(뚝섬 경마장)이 문을 열었습니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1960년대</td><td>성수동이 공업지대로 자리를 잡고, 동쪽 자양동·구의동에는 주택단지가 들어섰습니다.</td></tr>
+        <tr><td class="year">1973~1985</td><td>행정동이 여러 차례 나뉘어 지금의 4개 행정동이 되었습니다.</td></tr>
+        <tr><td class="year">1986</td><td>뚝섬 일대가 체육공원으로 바뀌었다고 합니다.</td></tr>
+        <tr><td class="year">1989</td><td>경마장이 과천으로 옮겨 가면서 뚝섬 경마장이 닫혔습니다. 같은 해 뚝도수원지가 서울시 유형문화재 제72호로 지정되었습니다.</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">1990년대 이후, 재개발과 공원</th></tr>
+        <tr><td class="year">1990년대</td><td>구두 제조사와 하청 업체가 성수동에 모여 수제화 집적지가 되었습니다. IMF 외환위기 이후 더 많은 업체가 옮겨 왔다고 합니다.</td></tr>
+        <tr><td class="year">1995</td><td>뚝섬 지구 개발 계획이 발표되었습니다.</td></tr>
+        <tr><td class="year">2003</td><td>1월 조성 방침을 세우고, 12월 18일 서울숲 조성 공사를 시작했습니다.</td></tr>
+        <tr><td class="year">2005</td><td>6월 18일 서울숲이 개장했습니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2008</td><td>뚝도수원지 일부가 수도박물관으로 문을 열었습니다.</td></tr>
+        <tr><td class="year">2011</td><td>살곶이다리가 보물 제1738호로 지정되었습니다(12월 23일). 같은 해 대림창고가 문화 행사 공간으로 쓰이기 시작했다고 전해집니다.</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">2010년대 중반 이후, 성수동 붐</th></tr>
+        <tr><td class="year">2015</td><td>성동구가 젠트리피케이션 방지 정책과 조례를 도입했습니다. 12월에 건물주·임차인·구청 상생 협약이 맺어졌습니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2016</td><td>하반기부터 카페 어니언 등 공장 개조 카페가 큰 인기를 끌었습니다.</td></tr>
+        <tr><td class="year">2023</td><td>2월 정책 2.0 발표. 8월 지속가능발전구역을 성수동 대부분으로 넓히는 계획이 알려졌습니다(기존의 8.6배).</td></tr>
+        <tr><td class="year">2025</td><td>성동구가 성수 타운매니지먼트를 출범시켰고, 외국인 방문객이 크게 늘었습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-3">시대별 이야기</h3>
+  <p class="col"><strong>조선.</strong> 뚝섬은 서울 동쪽의 말 목장이고 군대를 사열하던 열무장이었습니다. 장안평, 마장동, 자양동 한강변의 국가 목장과 같은 계통이어서, 서울 동쪽 지명에 말이 많은 까닭이 여기서 풀립니다. 임금이 활을 쏘던 살곶이벌이라는 이름과 태조의 둑기 제사 이야기가 이 시기에 붙었고, 세종 때 시작해 성종 때 완공한 살곶이다리가 한양과 동남쪽 지방을 이었습니다. 이 땅에는 오랫동안 큰 마을 대신 목장과 훈련장이 있었습니다. 낮은 범람원이라 홍수가 잦아 마을이 들어서기 어려웠기 때문입니다.</p>
+  <p class="col"><strong>근대.</strong> 1903년 고종이 상수도 부설 특허를 주었고, 1908년 정수장이 서울 수돗물을 처음 만들었습니다. 1940년 유원지, 1954년 경마장이 이어집니다. 한강변 땅이 도시에 필요한 시설을 받아들이는 자리가 된 시기입니다. 행정구역도 이때 뚝도면으로 편성되었다가 1949년 성동구에 들어왔고, 이듬해 성수동1가·2가로 나뉘었습니다.</p>
+  <p class="col"><strong>산업화.</strong> 1950년대 후반부터 중소 공장이 모여 성수동은 공업지대가 됩니다. 서쪽 성수동은 공장, 동쪽 자양동·구의동은 주택단지가 된 것이 서울 동부 도시화의 대표 사례입니다. 1990년대에는 구두 공장이 모여 수제화 동네로 알려지고, IMF 외환위기 이후 땅값이 싼 성수동으로 더 많은 업체가 옮겨 옵니다.</p>
+  <p class="col"><strong>공원과 상권.</strong> 1989년 경마장이 닫히고 1995년 개발 계획을 거쳐 2005년 서울숲이 열립니다. 2008년에는 뚝도수원지 일부가 수도박물관이 되고, 2010년대에는 빈 공장이 카페와 전시 공간으로 바뀝니다. 임대료가 오르자 성동구가 2015년 조례로 대응하고, 2025년에는 성수 타운매니지먼트가 출범합니다. 이 순서가 해설 전체의 줄기입니다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-3"><span class="num">3</span>깊이 읽기</h2>
+  <p class="col">2절의 줄기를 주제별로 깊게 읽는 절입니다. 손님이 한 대목을 더 물을 때 꺼내 쓰시기 바랍니다.</p>
+
+  <h3 id="s3-1">이름과 뚝섬</h3>
+  <h4>뚝섬 <span class="han">纛島</span></h4>
+  <p class="col">뚝섬은 한국민족문화대백과가 설명하는 지명입니다. 조선 태조 때 큰 둑기(纛旗, 군대의 큰 깃발)가 강물을 따라 이곳으로 떠내려왔고, 나라에서 독제소를 두어 봄과 가을에 제사를 지낸 것이 지명이 되었다고 합니다. 그래서 둑섬, 둑도, 뚝도, 한자로는 독도(纛島)라고 적었습니다.</p>
+  <p class="col">이름과 달리 이곳은 섬이 아닙니다. 서울시 자료는 삼면이 강으로 둘러싸여 섬처럼 보여 붙은 이름이라는 설도 함께 소개합니다. 어느 쪽이든 손님에게는 "한강과 중랑천이 만나는 낮은 땅이라 섬처럼 보였고, 군대 깃발에 제사를 지내던 곳"이라고 둘을 같이 말하면 됩니다. 다만 둑기 이야기는 "~라고 전한다"로 말하는 것이 맞습니다.</p>
+  <h4>성수동이라는 이름 <span class="han">聖水洞</span></h4>
+  <p class="col">뚝섬은 지역의 큰 이름이고, 지금의 행정 이름은 성수동입니다. 위키백과에는 옛 정자 성덕정과 뚝도수원지의 머리글자를 땄다는 설과, 한강 물가 마을이라 한강물을 식수로 썼다는 데서 왔다는 설이 함께 실려 있습니다. 하나로 정리된 설명이 아니므로 "유래는 여러 설이 있습니다"라고 말하시기 바랍니다. <span class="tag">확인 필요</span></p>
+  <p class="col">행정구역 이름으로는 1911년에 뚝도1계·2계가 만들어졌고, 1914년에 고양군 뚝도면 서뚝도리·동뚝도리가 되었습니다. 1949년 서울 성동구에 들어온 뒤 1950년에 서뚝도리가 성수동1가, 동뚝도리가 성수동2가로 바뀌었습니다.</p>
+  <figure>
+    <img src="img/ss-ddukseom-hangang-park.jpg" width="960" height="640" alt="한강변의 뚝섬한강공원">
+    <figcaption>뚝섬한강공원 (2026년)
+      <span class="credit">사진: Motoko C. K. · CC BY 4.0</span></figcaption>
+  </figure>
+
+  <h3 id="s3-2">조선의 살곶이벌</h3>
+  <h4>말을 기르고 군대를 사열한 땅</h4>
+  <p class="col">조선 초부터 뚝섬은 서울 동쪽의 중요한 말 목장이었습니다. 장안평(지금의 동대문구 장안동)과 함께 나라 말(관마)을 기르는 목장이었고, 군대를 사열하고 훈련하던 열무장이기도 했습니다. 서울시 자료는 군사의 무예 훈련을 사열하던 성덕정이라는 정자가 있었다고 전합니다. 암말을 풀어 길렀기 때문에 자마장이라는 지명이 남았다고 합니다. 성동구의 마장동, 자양동 한강변 평야에 있던 양마장도 같은 국가 목장 계통입니다. 제주에서 건너온 말을 방목해 군사용과 행정용 말을 공급했다고 서울시가 소개합니다.</p>
+  <p class="col">이 이야기를 하면 서울 동쪽 지명에 말이 많은 까닭이 풀립니다. 마장동(馬場洞)이 대표적입니다. 다만 다른 동네 이름의 유래는 자료마다 달라서, 이 자료에서 확인한 범위는 뚝섬, 장안평, 마장동, 자양동 한강변의 국가 목장까지입니다. <span class="tag">확인 필요</span></p>
+  <h4>살곶이 이름의 두 이야기 <span class="han">箭串</span></h4>
+  <p class="col">살곶이벌(전관, 箭串)은 임금이 활을 쏘아 보던 곳이라고 설명됩니다. 이름 유래는 두 가지가 전해집니다.</p>
+  <ul class="col">
+    <li><strong>태조가 꿩을 맞혔다는 이야기:</strong> 태조 이성계가 응봉 근처에서 활로 꿩을 잡았고, 꿩이 떨어진 개천 건너 들판을 살곶이벌이라 불렀다는 이야기입니다.</li>
+    <li><strong>태조와 태종의 화살 이야기:</strong> 태종이 왕위에 오른 뒤 함흥에 머물던 태조가 신하들의 청으로 돌아오는 길에 중랑천에서 태종을 맞았고, 이때 태조가 쏜 화살이 빗나가 땅에 꽂혔다는 이야기입니다. 이 일로 화살꽂이가 살꽂이를 거쳐 살곶이가 되었다고 합니다.</li>
+  </ul>
+  <p class="col">두 이야기는 역사 기록으로 확인된 것이 아니라 전해 오는 이야기입니다. 부자 사이의 갈등이 얽힌 이야기라서 손님이 좋아하지만, 사실처럼 단정하지 않고 "이렇게 전합니다"라고 소개하는 것이 좋습니다.</p>
+
+  <h3 id="s3-3">살곶이다리</h3>
+  <p class="col">살곶이다리(전곶교)는 서울 성동구 사근동 102번지 일대 중랑천에 놓인 조선 시대 돌다리입니다. 한양과 동남쪽 지방(경기 동부, 강원, 경상 방면)을 잇는 길목에 있었고, 2011년 12월 23일 보물 제1738호로 지정되었습니다. 원래는 사적 제160호였던 것을 보물로 바꾼 것으로 문화유산 정보가 설명합니다.</p>
+  <h4>짓는 데 60여 년이 걸린 다리</h4>
+  <p class="col">세종 2년(1420) 공사가 시작되었으나 곧 태종이 승하했고, 행차가 줄고 다른 공사가 겹쳐 공사가 멈추었습니다. 이후 백성이 이 길을 많이 쓰자 성종 때 다시 공사해 1483년에 완공했다고 정리됩니다. 완공 연도를 1482년으로 쓰는 자료도 있어, 손님에게는 "성종 때인 1480년대 초"라고 하면 됩니다.</p>
+  <h4>구조와 규모</h4>
+  <ul class="col">
+    <li><strong>길이와 폭:</strong> 자료마다 조금 다릅니다. 서울시 자료는 약 76~78m, 폭 약 6m로 적습니다. 1994년 신문 기사는 길이 75.75m, 폭 5.95m로 기록했습니다. 손님에게는 "약 76m 안팎"이라고 하시기 바랍니다. <span class="tag">확인 필요</span></li>
+    <li><strong>교각:</strong> 마름모 모양의 돌기둥을 세워 물의 저항을 줄였습니다. 서울시 자료 중 한 곳은 가로 4열, 세로 16열로 총 64개라고 하고, 다른 자료는 세로 22열이라고 합니다. 기둥 수는 단정하지 않는 것이 좋습니다. <span class="tag">확인 필요</span></li>
+    <li><strong>난간:</strong> 돌난간이 없습니다. 평평한 상판 위로 장대석을 얹은 단순한 구조입니다.</li>
+    <li><strong>이층다리:</strong> 기둥 사이에 포석을 깔아 기초를 다져서, 물이 줄면 아래 돌이 드러나 이층다리처럼 보여 그렇게 불렀다고 합니다.</li>
+    <li><strong>제반교(濟盤橋):</strong> 성종이 다리가 반석처럼 평평하고 튼튼하다 하여 붙인 이름이라고 전합니다. 한자를 濟磐橋로 적는 자료도 있습니다.</li>
+    <li><strong>조선 시대에 지은 가장 긴 돌다리:</strong> 여러 서울시 자료가 이렇게 소개합니다.</li>
+  </ul>
+  <h4>그 뒤의 모습</h4>
+  <p class="col">흥선대원군이 경복궁을 다시 지을 때 돌이 모자라 이 다리의 일부를 가져다 썼다고 전하지만, 이를 뒷받침하는 문헌 기록은 없다고 서울시 자료가 밝힙니다. 일제강점기에는 콘크리트를 덧바른 일이 있었고, 1920년대 홍수에 일부가 떠내려갔다고 합니다. 1972년 서울시가 무너진 부분을 원래 모습대로 복원했고, 2009년 발굴 조사를 거쳐 2011년에 보물이 되었습니다. 지금은 훼손된 중간 부분에 콘크리트 보수 흔적이 있고, 보존을 위해 차량과 오토바이는 다닐 수 없습니다.</p>
+  <p class="col">성수동 쪽은 현대식 콘크리트 다리로 이어져 있고, 원래 돌다리는 한양대학교 쪽에 남아 있다고 서울시가 설명합니다. 손님을 모시고 가려면 서울숲에서 걸어서 갈 수 있는지, 지금 보행 동선이 어떤지 현장에서 확인하시기 바랍니다. <span class="tag">확인 필요</span></p>
+
+  <h3 id="s3-4">근대의 뚝섬: 정수장, 유원지, 경마장</h3>
+  <h4>서울 수돗물의 출발점, 뚝도수원지</h4>
+  <p class="col">1908년 9월 1일 뚝도수원지 제1정수장이 준공되었습니다. 고종이 1903년 미국인 콜브란과 보스트윅에게 상수도 부설 특허를 주면서 시작된 사업입니다. 한강의 자갈과 모래로 거르는 완속여과 방식이었고, 하루 12,500톤을 사대문 안과 용산 일대에 공급했습니다. 이 시설은 한국 최초의 정수장입니다.</p>
+  <p class="col">붉은 벽돌과 화강석 현관, 반원 아치 창이 있는 르네상스풍 근대 건물로, 1989년 9월 11일 완속여과지와 함께 서울시 유형문화재 제72호가 되었습니다. 2008년 수돗물 공급 100주년에 맞춰 일부가 수도박물관으로 열렸고, 지금도 일부는 뚝도아리수정수센터로 24시간 수돗물을 만듭니다. 완속여과지 가동 종료 시점은 자료마다 1990년 전후로 조금 다릅니다. <span class="tag">확인 필요</span></p>
+    <h4>유원지와 경마장</h4>
+  <p class="col">1940년 한강변에 뚝섬유원지가 조성되었습니다. 하항(강의 항구) 구실을 잃은 한강변이 놀이 공간으로 바뀐 것이라고 백과사전이 설명합니다. 1954년에는 한국마사회가 서울경마장을 뚝섬에 설치했습니다. 서울시 자료는 신설동에서 뚝섬으로 옮긴 것으로 소개합니다. 조랑말(제주마)로 경마를 운영했고, 1989년 8월 과천으로 경마장이 이전하면서 닫혔습니다.</p>
+  <p class="col">경마장 한편에 골프장이 있었다는 설명도 있습니다. 서울시 자료에는 1968년 경마장 안에 골프장이 들어섰고 1994년에 닫혀 뚝섬 가족공원으로 바뀌었다는 내용이 나옵니다. 자료마다 연도와 위치가 달라 손님에게는 "경마장과 골프장이 있던 땅"이라고만 하시기 바랍니다. <span class="tag">확인 필요</span></p>
+  <p class="col">이후 1986년에는 체육공원이 만들어졌고, 2002년 월드컵을 앞두고 뚝섬돔구장 건설이 추진되었다가 축구계의 반대와 외환위기 이후의 건설비 문제로 무산되었다고 합니다. 그 뒤 1995년 뚝섬 지구 개발 계획이 나와, 이 땅을 공원으로 하는 방향이 잡혔습니다.</p>
+
+  <h3 id="s3-5">공업지대 성수동</h3>
+  <h4>왜 공장이 모였나</h4>
+  <p class="col">백과사전은 뚝섬이 1950년대 후반부터 중소 공장이 모이면서 빠르게 도시화되었다고 설명합니다. 한강변의 낮고 평평한 땅이라 큰 건물을 짓기 쉬웠고, 도심과 가까워 원자재와 물건을 나르기에도 알맞았습니다. 서쪽 성수동은 공업지대가 되고, 동쪽 자양동·구의동은 주택단지가 된 것을 서울 동부 교외 도시화의 대표 사례로 꼽습니다.</p>
+  <p class="col">서울시 자료에는 1960년대 이후 봉제, 수제화, 금속, IT 등 업종이 성수동 산업을 이끌었고 준공업지역이 약 80%에 이른다는 내용이 있습니다. 한 부동산 자료는 1963년 문구 회사 모나미가 마포에서 성수동으로 옮겨 오며 공업지역으로 성장했다고 설명합니다. 이 연도는 보조 자료에서만 확인했습니다. <span class="tag">확인 필요</span></p>
+  <h4>준공업지역이란</h4>
+  <p class="col">준공업지역은 경공업과 주거, 상업이 함께 있을 수 있도록 지정한 도시계획 용도지역입니다. 성수동의 오래된 공장 건물이 지금까지 많이 남아 있는 것도 이 지역 성격 때문입니다. 서울시는 2026년 9월 3일 고시로 성수 준공업지역 지구단위계획을 결정했고, 기존의 성수 IT산업·유통개발진흥지구를 준공업지역 전체로 넓혔습니다. IT·문화·콘텐츠 같은 권장 업종이 들어오면 용적률과 최고 높이를 최대 1.2배까지 완화하는 내용이 포함됩니다. <span class="tag">확인 필요</span></p>
+  <p class="col">인쇄 업종은 이 조사에서 공식 통계를 찾지 못했습니다. 손님에게는 "구두, 봉제, 금속, 인쇄 같은 소규모 제조업이 모여 있던 동네"라고 소개하되 업체 수는 말하지 않는 것이 안전합니다. <span class="tag">확인 필요</span></p>
+  <figure>
+    <img src="img/ss-seongsu-factory-street.jpg" width="960" height="720" alt="벽화가 그려진 성수동 거리">
+    <figcaption>벽화가 그려진 성수동 거리
+      <span class="credit">사진: CartoonChess · CC BY-SA 4.0</span></figcaption>
+  </figure>
+
+  <h3 id="s3-6">수제화 거리</h3>
+  <h4>염천교에서 성수동으로</h4>
+  <p class="col">서울시 기사에 따르면 서울 수제화는 1960년대 염천교 일대 구두 골목에서 시작되었고, 1980년대에는 명동으로 중심이 옮겨 양복점과 구둣가게가 늘었습니다. 1990년대 이후에는 금강제화, 에스콰이아, 엘칸토의 생산 공장이 있던 성수동으로 옮겨 오며 집적지가 되었습니다. IMF 외환위기 이후 땅값이 비교적 싼 성수동으로 더 많은 업체가 모였다고 설명하는 신문 기사도 있습니다.</p>
+  <h4>규모와 오늘</h4>
+  <p class="col">2018년 서울시 기사는 수제화 완제품 업체 350여 개와 부자재 업체 100여 개가 있고, 국내 수제화 제조업체의 70% 이상이 모여 있다고 소개했습니다. 반면 2020년 이후 기사들은 카페와 음식점이 늘며 수제화 매장이 줄었고, 종사자 40~60대가 90%를 차지해 고령화가 심각하다고 전합니다. 숫자가 시기마다 다르므로 손님에게는 "한때 1,000여 곳이라고도 하던 구두 관련 업체가 지금은 크게 줄었다" 정도로 말하고 숫자는 연도를 붙이시기 바랍니다. <span class="tag">확인 필요</span></p>
+  <p class="col">2호선 성수역 1번 출구 부근에 공동 판매장 SSST(성수 수제화타운 공동매장)가 있습니다. 2011년에 설립되어 7개월 만에 매출 5억 원을 올렸다고 2018년 기사가 전합니다. 서울시는 성수수제화 희망플랫폼, 수제화 아카데미 등으로 장인 육성과 판로를 지원합니다. 이탈리아 제화학교 강사가 성수동 수제화의 가능성을 높이 평가했다는 이야기도 나옵니다.</p>
+  <p class="col">손님에게는 "맞춤 구두를 장인에게 주문할 수 있는 동네"라는 점이 재미있습니다. 주문 제작은 발 치수를 재고 며칠에서 몇 주가 걸리므로, 짧은 일정의 손님에게는 현실적이지 않을 수 있습니다. 가격·제작 기간은 매장마다 다르니 미리 확인하시기 바랍니다. <span class="tag">확인 필요</span></p>
+
+  <h3 id="s3-7">서울숲의 탄생</h3>
+  <h4>왜 공원이 되었나</h4>
+  <p class="col">경마장이 떠난 뒤 이 땅은 체육공원 등으로 쓰였지만, 1995년 뚝섬 지구 개발 계획에 이어 2003년 1월 조성 방침이 서고 12월 18일 공사가 시작되었습니다. 서울시는 처음부터 "공원" 대신 "숲"이라는 개념으로 설계했다고 설명합니다. 사람을 위한 시설보다 동식물을 위한 배려를 앞세웠고, 북한산, 종묘, 중랑천, 한강을 잇는 도심 녹지축의 일부로 보았습니다. 2004년 서울시 기사는 청계천 복원과 연결하는 그림도 소개합니다.</p>
+  <p class="col">2005년 6월 18일에 개장했고, 조성에 약 2,352억 원이 들었습니다. 서울시 기사는 여의도공원의 약 5배 규모라고 소개했습니다. 백과사전은 하루 평균 이용객이 약 5만 명이라고 기록했는데, 연도 기준이 불분명하니 손님에게는 "주말에 많은 시민이 찾는 공원" 정도로 말씀하시기 바랍니다. <span class="tag">확인 필요</span></p>
+  <h4>구역 구성</h4>
+  <p class="col">서울숲은 테마 구역으로 나뉩니다. 자료마다 4개 또는 5개로 적는데, 2004년 서울시 기사는 5개로 설명하며 한강수변공원을 포함합니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">구역</th><th scope="col">성격</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1</th><td>문화예술공원(약 22만㎡)</td><td>서울숲광장, 야외무대, 열린 아틀리에. 가장 많은 사람이 모이는 중심부입니다.</td></tr>
+        <tr><th scope="row">2</th><td>자연생태숲(약 16만㎡)</td><td>야생동물 서식지. 사람의 출입을 제한하고 보행육교에서 관찰합니다. 공원 안 사슴 방사장은 운영 여부를 현장에서 확인하시기 바랍니다. <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">3</th><td>자연체험학습원(약 8만 5천㎡)</td><td>옛 정수장 시설을 재활용한 갤러리 정원, 온실, 야생초 화원이 있습니다.</td></tr>
+        <tr><th scope="row">4</th><td>습지생태원(약 7만㎡)</td><td>조류 관찰대, 환경놀이터, 습지 초화원, 정수식물원이 있습니다.</td></tr>
+        <tr><th scope="row">5</th><td>한강수변공원(약 6.6만㎡)</td><td>한강변 휴식 공간. 자전거도로가 있어 한강 자전거길과 이어집니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">구역 면적을 모두 더하면 약 56만㎡이고, 공원 전체 면적으로 소개되는 수치와 맞지 않습니다. 위키백과 자체에도 다른 수치가 나오므로, 구역 면적은 대략의 규모로만 쓰시기 바랍니다. <span class="tag">확인 필요</span></p>
+  <h4>옛 땅의 흔적</h4>
+  <p class="col">서울숲을 걸으면서 이 땅이 경마장이었다는 점을 손님에게 알려 주면 좋은 재료가 있습니다. 옛 정수장 시설을 다시 쓴 체험학습원은 뚝도수원지와 이어집니다. 2004년 서울시 기사는 생태숲에 지하 생태통로를 두고, 500톤 규모의 우수저류조, 태양열과 지열 시스템, 옥상 조경을 갖춘다고 설명합니다. 이것은 개장 전 계획 기사이므로 현재 시설과 같은지는 확인이 필요합니다. <span class="tag">확인 필요</span></p>
+
+  <h3 id="s3-8">한강과 중랑천이 만나는 곳</h3>
+  <p class="col">성수동의 지형 이야기는 한강과 중랑천이 만나는 합류부를 알면 쉽습니다. 동쪽에서 온 한강이 이 지역을 감싸고 서쪽으로 흐르며, 북쪽에서 내려온 중랑천이 뚝섬 서쪽에서 본류와 만납니다. 낮고 평탄한 범람원이라 홍수 피해가 잦았다고 백과사전이 설명합니다. 그래서 오랫동안 큰 마을이나 도시를 이루기 어려웠고, 대신 목장, 군사 훈련장, 유원지, 정수장 같은 땅 쓰임이 이어졌습니다.</p>
+  <p class="col">지금은 뚝섬한강공원이 있어 한강을 직접 볼 수 있습니다. 영동대교에서 잠실대교 사이 구간에 음악분수, 수영장, 자연형 호안이 있다고 백과사전이 소개합니다. 시설은 바뀌기 쉬우니 현장에서 확인하시기 바랍니다. <span class="tag">확인 필요</span></p>
+  <p class="col">서울숲의 정수장 이야기도 같은 지형에서 나옵니다. 한강 물이 가까워 수원지가 이곳에 세워졌습니다. 손님에게는 "서울 수돗물이 처음 만들어진 곳이 한강과 중랑천이 만나는 이 동네"라고 이어서 말하면 좋습니다.</p>
+  <figure>
+    <img src="img/ss-jungnangcheon-hangang-confluence.jpg" width="960" height="540" alt="한내교에서 내려다본 중랑천">
+    <figcaption>한내교에서 본 중랑천
+      <span class="credit">사진: Ox1997cow · CC BY-SA 3.0</span></figcaption>
+  </figure>
+
+  <h3 id="s3-9">공장이 카페가 된 과정</h3>
+  <h4>2010년대의 변화</h4>
+  <p class="col">2000년대에 접어들어 수제화 시장이 어려워지고 공장이 비기 시작했습니다. 2005년 서울숲이 열린 것이 큰 전환점이었고, 서울시 기사는 성수동이 2011년 무렵 옛 공장을 고친 복합 문화 공간 대림창고가 알려지며 "문화 소비 공간"으로 바뀌기 시작했다고 정리합니다. 다만 대림창고가 정미소로 시작해 1990년대부터 창고로 쓰였다는 설명이 있는 만큼, 이 건물을 "공장"이라고 말할 때는 "정미소를 쓰던 창고" 정도로 부르는 편이 정확합니다.</p>
+  <p class="col">2016년 하반기에는 카페 어니언이 열기를 이어 갔다고 합니다. 1970년대에 지은 건물을 고친 카페로, 자료에 따라 "금속 공장"이라는 설명도 있어 원래 용도는 단정하지 않는 것이 좋습니다. 서울시 건축문화투어 기사는 금속 부품 공장을 갤러리로, 봉제 공장을 루프탑 카페로 바꾼 사례를 소개합니다.</p>
+  <h4>고치는 방식</h4>
+  <p class="col">성수동의 재생은 낡은 건물을 허물고 새로 짓기보다 기존 벽돌, 철골, 높은 천장을 그대로 두고 브랜드의 개성을 더하는 방식입니다. 그래서 창고와 공장 부지가 카페, 갤러리, 편집숍, 팝업스토어가 결합한 공간이 되었습니다. 이 점이 "서울의 브루클린"이라는 별명이 붙은 이유로 설명됩니다. 서울시 기사에는 컨테이너 200개로 만든 팝업 쇼핑 공간 커먼 그라운드, 성수역 고가 아래 수제화 매장, 지하철역을 구두박물관처럼 꾸민 슈스팟도 소개됩니다.</p>
+  <p class="col">이 대목에서 손님에게 알릴 점은 건물 하나하나가 서울 산업사의 증거라는 것입니다. 가게를 광고하듯 나열하지 말고, "옆에 있는 붉은 벽돌 건물은 정미소였습니다"처럼 건물의 옛 용도를 알려 주면 설명이 살아납니다.</p>
+
+  <h3 id="s3-10">젠트리피케이션과 성동구의 대응</h3>
+  <p class="col">젠트리피케이션(gentrification)은 인기가 오른 동네의 임대료가 올라 기존 상인과 주민이 밀려나는 현상을 말합니다. 아래는 사실과 숫자만 정리한 것입니다.</p>
+  <ul class="col">
+    <li><strong>2015년:</strong> 성동구가 전국 최초로 젠트리피케이션 방지 정책을 도입했습니다. 지역공동체 상호협력 및 지속가능발전구역 지정에 관한 조례를 제정하고 전담 조직을 만들었으며, 서울숲길·방송대길·상원길 일대를 처음 지정했습니다. 같은 해 12월 건물주, 임차인, 구청이 상생을 약속하는 자율 협약을 맺었습니다.</li>
+    <li><strong>2023년 2월:</strong> "젠트리피케이션 방지 정책 2.0"을 발표했습니다.</li>
+    <li><strong>2023년 8월:</strong> 구역을 성수동 대부분으로 넓히는 계획이 보도되었습니다. 면적은 기존의 8.6배이고, 성수전략정비구역과 입주 예정 아파트 단지는 제외됩니다.</li>
+    <li><strong>관리 수단:</strong> 대기업과 프랜차이즈 가맹점의 신규 입점을 제한하는 구역을 설정하고, 건물을 새로 짓거나 늘릴 때 임대료 안정 협약을 맺으면 용적률을 완화합니다. 상생 협약은 법적 구속력이 없는 자율 협약입니다.</li>
+    <li><strong>숫자:</strong> 2022년 서울 자치구 중 성동구의 임대료 상승률이 가장 높았고, 성수동은 2020년 대비 42% 올랐다고 합니다. 2021년 연구 용역에서 상생 협약 체결 업체의 평균 영업 기간은 79개월, 미체결 업체는 52개월이었습니다.</li>
+    <li><strong>2025년:</strong> 지역 기업 50여 곳과 주민 200여 명이 모여 "성수 타운매니지먼트" 출범식을 열었다고 보도되었습니다.</li>
+  </ul>
+  <p class="col">이 문제는 평가가 갈리는 주제입니다. 손님이 물으면 어느 쪽이 맞다고 말하지 말고, "구청이 2015년에 조례를 만들어 임대료 안정 협약을 권하고 있고, 효과에 대한 논의가 계속되고 있다"는 정도로 사실만 전하시기 바랍니다.</p>
+
+  <h3 id="s3-11">외국인 손님은 왜 성수동에 오는가</h3>
+  <p class="col">서울AI재단은 2025년 외국인 유동인구 자료로 서울 주요 명소 16곳을 분석해 2026년 7월 22일 발표했습니다. 이 분석에서 서울숲·성수동 같은 로컬 명소는 미주 관광객 비중이 상대적으로 높았고, 서울숲은 구글맵 리뷰의 AI 감성 분석에서 긍정 비율 79.9%로 가장 높은 점수를 받았습니다. 반면 경복궁·북촌 같은 역사 관광지는 동남아, 북촌은 유럽 비중이 높고, 명동·남대문·광장시장은 일본과 중국 비중이 높았습니다. 정확한 국적별 비율은 기사에 나오지 않습니다.</p>
+  <p class="col">다른 자료로는 서울시 외국인 방문객 통계를 다룬 보도가 있습니다. 한 신문은 성수동의 시간당 외국인 방문객이 2017년 평균 93명에서 2025년 2,257명으로 약 24배 늘었다고 보도했습니다. 이유로는 K콘텐츠 확산으로 서울 시민의 일상을 경험하려는 수요가 늘었고, 유튜브 등으로 여행 트렌드가 전통 명소에서 생활 체험으로 옮겨 갔다는 분석이 소개됩니다. 외국인 방문객의 국적 정보는 이 기사에 없습니다.</p>
+  <h4>미주 손님에게 맞는 설명 포인트</h4>
+  <p class="col">미주 손님이 특히 이곳을 찾는 이유를 명확히 밝힌 공식 자료는 찾지 못했습니다. 가이드가 현장에서 쓸 수 있는 설명 재료는 아래와 같고, 자료로 확인된 이유는 아닌 현장 설명의 방향입니다. <span class="tag">확인 필요</span></p>
+  <ul class="col">
+    <li>대형 공원과 산책로가 있어 도심에서 걷는 시간이 편하다는 점은 서울숲 이용 후기에서 자주 나옵니다.</li>
+    <li>공장 건물을 고친 공간은 "산업 유산 재활용"이라는 이야기로 설명하기 좋습니다. 뉴욕 브루클린 이야기를 곁들이면 이해가 빠릅니다.</li>
+    <li>수제화 장인이 있는 거리는 "만드는 사람이 보이는 쇼핑"이라 흥미를 끕니다.</li>
+    <li>한강과 가깝고, 궁궐 같은 전통 명소와 다른 서울의 일상을 보여 줍니다.</li>
+  </ul>
+  <figure>
+    <img src="img/ss-seongsu-street-cafe.jpg" width="960" height="720" alt="성수동의 카페가 늘어선 거리">
+    <figcaption>성수동의 카페 거리
+      <span class="credit">사진: CartoonChess · CC BY-SA 4.0</span></figcaption>
+  </figure>
+
+  <h3 id="s3-12">한눈에 비교</h3>
+  <h4>성수동 땅 쓰임의 변화</h4>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">조선~개항기</th><th scope="col">1908~1989</th><th scope="col">1990년대~2005</th><th scope="col">2010년대~현재</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">주된 쓰임</th><td>목장, 군사 훈련장, 사냥터, 하항</td><td>정수장, 유원지, 경마장, 공장</td><td>공장 집적, 수제화, 공원 조성</td><td>공원, 공장 재생 카페·팝업, 첨단 산업 유치</td></tr>
+        <tr><th scope="row">대표 장소</th><td>살곶이벌, 살곶이다리</td><td>뚝도수원지, 뚝섬 경마장</td><td>수제화 거리, 서울숲 공사</td><td>서울숲, 대림창고, 성수역 일대</td></tr>
+        <tr><th scope="row">사람</th><td>왕과 군사, 목동</td><td>공장 노동자, 시민</td><td>제화 장인, 공원 방문객</td><td>젊은 방문객, 외국인 손님</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h4>서울숲과 다른 서울 공원</h4>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">서울숲</th><th scope="col">남산</th><th scope="col">경복궁</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">성격</th><td>경마장 터를 바꾼 현대 도시 공원</td><td>한양도성과 이어지는 산 공원</td><td>조선 정궁</td></tr>
+        <tr><th scope="row">핵심 이야기</th><td>땅의 쓰임이 바뀐 역사, 생태 숲</td><td>도성 성곽과 전망</td><td>왕조의 의례와 건축</td></tr>
+        <tr><th scope="row">연결 장</th><td>이 장</td><td>남산 장</td><td>경복궁 장</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-4"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">성수동은 한 자리에 서서 보는 관광지보다 걸으며 보는 동네입니다. 원고는 수제화 거리(성수역), 공장 재생 거리, 서울숲(서울숲역 또는 뚝섬역)을 하나로 묶으면 하루 일정이 된다고 합니다. 아래 여덟 지점은 그 흐름에 맞춘 가정의 순서이고, 실제 동선과 거리는 현장 답사로 확인합니다. <span class="tag">확인 필요</span> 지점마다 "보이는 것", "앞 절과 이어지는 이야기", "다음 자리로 옮기며 할 말"을 적었습니다.</p>
+
+  <h3 id="s4-1">① 성수역 일대의 수제화 거리 <span class="han">Handmade Shoe Street</span></h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 2호선 성수역 1번 출구 부근의 공동 판매장 SSST와 구두 매장들.</li>
+    <li><strong>앞 절과 이어지는 이야기:</strong> 서울 수제화는 1960년대 염천교 구두 골목에서 시작해 1990년대 이후 성수동에 모였습니다(3절 수제화 거리). 숫자는 연도를 붙여 말하고, 업체 수가 줄었다는 점도 함께 전합니다.</li>
+    <li><strong>다음 자리로 옮기며 할 말:</strong> "구두를 만들던 공장들이 있던 건물이 지금은 어떻게 쓰이는지, 다음 골목에서 보겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-2">② 공장 재생 거리 <span class="han">Factory Reuse Streets</span></h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 붉은 벽돌과 철골, 높은 천장을 그대로 둔 카페·갤러리·팝업 공간, 벽에 그려진 그림.</li>
+    <li><strong>앞 절과 이어지는 이야기:</strong> 이 동네는 1950년대 후반부터 준공업지역으로 공장이 모인 곳이라 건물이 남아 있습니다(3절 공업지대 성수동). 가게를 소개하지 말고 "옆의 붉은 벽돌 건물은 정미소였다"처럼 옛 용도를 알려 줍니다. 대림창고와 카페 어니언의 원래 용도는 자료마다 달라 단정하지 않습니다(3절 공장이 카페가 된 과정).</li>
+    <li><strong>다음 자리로 옮기며 할 말:</strong> "이 건물들이 공장이던 시절, 서울 시민이 마신 물을 처음 만든 곳도 이 동네였습니다. 그 건물을 보러 가겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-3">③ 뚝도수원지 제1정수장 <span class="han">Ttukdo Waterworks</span></h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 붉은 벽돌, 화강석 현관, 반원 아치 창의 르네상스풍 건물. 일부는 수도박물관으로 열려 있습니다. 위치와 걸어서 가는 길은 현장에서 확인합니다. <span class="tag">확인 필요</span></li>
+    <li><strong>앞 절과 이어지는 이야기:</strong> 1908년 9월 1일 준공, 하루 12,500톤을 사대문 안과 용산에 보낸 한국 최초의 정수장입니다. 1989년 서울시 유형문화재 제72호가 되었습니다(2절 연표, 3절 근대의 뚝섬).</li>
+    <li><strong>다음 자리로 옮기며 할 말:</strong> "한강 물이 가까워서 이곳에 수원지가 섰습니다. 이제 물 대신 말이 달리던 땅으로 가 보겠습니다. 지금은 숲입니다."</li>
+  </ul>
+
+  <h3 id="s4-4">④ 서울숲 문화예술공원 <span class="han">Seoul Forest, Cultural Park</span></h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 서울숲광장, 야외무대, 열린 아틀리에. 가장 많은 사람이 모이는 중심부입니다. 머리 사진 같은 꽃밭도 이 근처에서 찾을 수 있는지 현장에서 확인합니다. <span class="tag">확인 필요</span></li>
+    <li><strong>앞 절과 이어지는 이야기:</strong> 이 터는 조선의 목장이었고, 1954~1989년 경마장이었으며, 2005년 6월 18일 개장했습니다. 1절의 질문에 답하는 지점이므로 여기서 3분 해설의 핵심을 말합니다(2절 전환점).</li>
+    <li><strong>다음 자리로 옮기며 할 말:</strong> "서울시는 처음부터 공원보다 숲을 목표로 설계했습니다. 그 흔적이 남은 곳으로 이동하겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 자연체험학습원 <span class="han">Nature Experience Center</span></h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 옛 정수장 시설을 재활용한 갤러리 정원, 온실, 야생초 화원.</li>
+    <li><strong>앞 절과 이어지는 이야기:</strong> 정수장 이야기가 공원으로 이어지는 자리입니다. 옛 시설을 지우지 않고 다시 쓴다는 점이 성수동의 공장 재생과 같은 방식입니다(3절 서울숲의 탄생).</li>
+    <li><strong>다음 자리로 옮기며 할 말:</strong> "사람을 위한 시설보다 동식물을 먼저 생각한 구역이 이어집니다."</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 자연생태숲과 습지생태원 <span class="han">Ecological Forest and Wetland</span></h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 사람의 출입을 제한한 야생동물 서식지, 보행육교, 조류 관찰대, 습지 초화원, 정수식물원. 사슴 방사장은 운영 여부를 확인합니다. <span class="tag">확인 필요</span></li>
+    <li><strong>앞 절과 이어지는 이야기:</strong> 북한산, 종묘, 중랑천, 한강을 잇는 도심 녹지축의 일부로 설계했다는 설명을 전합니다(3절 서울숲의 탄생). 2004년 계획 기사에 나오는 시설은 현재와 같은지 확인이 필요합니다. <span class="tag">확인 필요</span></li>
+    <li><strong>다음 자리로 옮기며 할 말:</strong> "이 숲의 서쪽과 남쪽에는 한강과 중랑천이 있습니다. 두 물이 만나는 곳을 보러 가겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 뚝섬한강공원과 합류부 <span class="han">Ttukseom Hangang Park</span></h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 한강, 영동대교에서 잠실대교 사이 구간의 음악분수, 수영장, 자연형 호안, 자전거길. 시설은 현장에서 확인합니다. <span class="tag">확인 필요</span> 중랑천이 본류와 만나는 모습도 이 일대에서 짚어 줍니다.</li>
+    <li><strong>앞 절과 이어지는 이야기:</strong> 한강과 중랑천 사이 삼각형 땅이라 섬처럼 보여 뚝섬이라는 이름이 붙었다는 설, 낮은 범람원이라 목장과 훈련장, 정수장이 들어섰다는 설명(3절 이름과 뚝섬, 한강과 중랑천이 만나는 곳).</li>
+    <li><strong>다음 자리로 옮기며 할 말:</strong> "여기서 상류 쪽으로 중랑천을 따라가면 조선 시대 돌다리가 있습니다. 시간이 되면 보고, 아니면 말로만 소개하겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-8">⑧ 살곶이다리 <span class="han">Salgoji Bridge</span> (보물, 선택)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 중랑천에 놓인 조선 시대 돌다리. 마름모 돌기둥과 난간 없는 평평한 상판, 콘크리트 보수 흔적. 차량은 다닐 수 없습니다.</li>
+    <li><strong>앞 절과 이어지는 이야기:</strong> 1420년 시작해 1483년경 완공한 조선에서 가장 긴 돌다리입니다. 살곶이 이름의 두 이야기는 "전해 온다"로 말합니다(3절 조선의 살곶이벌, 살곶이다리).</li>
+    <li><strong>마무리 할 말:</strong> "조선의 말 목장이던 땅이 정수장, 경마장, 공장, 공원, 상권으로 바뀌어 왔습니다. 그 순서를 오늘 걸으며 보셨습니다." 서울숲에서 걸어서 갈 수 있는지와 지금의 보행 동선은 현장에서 확인합니다. <span class="tag">확인 필요</span></li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-5"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 "1989년까지 말이 달리던 경마장 터는 어떻게 2005년에 꽃이 피는 숲이 되었을까요?"에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 봅니다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>뚝섬은 조선 때 말 목장이었고, 1908년 정수장, 1940년 유원지를 거쳐 1954년 경마장이 되었습니다. 1989년 경마장이 과천으로 옮겨 가자 체육공원 등으로 쓰였고, 1995년 뚝섬 지구 개발 계획에서 공원으로 방향이 잡혔습니다. 2003년 12월 18일 공사를 시작해 2005년 6월 18일 서울숲을 열었고, 서울시는 처음부터 공원보다 숲을 목표로 설계했습니다. 옛 정수장 시설은 체험학습원으로 다시 썼습니다. (근거: 2절 연표, 3절 근대의 뚝섬, 3절 서울숲의 탄생)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>"지금 보시는 이 숲은 1989년까지 말이 달리던 경마장이었습니다. 이 동네의 옛 이름은 뚝섬이고, 섬이 아니라 한강과 중랑천 사이의 땅입니다. 조선 때는 말 목장, 근대에는 정수장과 경마장, 그다음에는 공장이 있었고, 2005년에 공원이 되었습니다. 오늘은 그 땅이 어떻게 바뀌어 왔는지, 지금의 공장 카페 거리까지 이어서 걸어 보겠습니다."</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어집니다.</p>
+  <div class="terms-box col">
+    <p>"성수동의 옛 이름은 뚝섬입니다. 조선 태조 때 큰 군대 깃발이 떠내려와 제사를 지낸 데서 왔다고 전합니다. 이름과 달리 섬은 아니고, 한강과 중랑천이 만나는 낮은 땅입니다. <span class="tag">줄일 때 생략</span> 삼면이 강이라 섬처럼 보였다는 설도 있습니다.</p>
+    <p>조선 시대에 이곳은 서울 동쪽의 말 목장이었고 군대를 사열하던 땅이었습니다. <span class="tag">줄일 때 생략</span> 임금이 활을 쏘던 살곶이벌이라는 이름과, 중랑천의 살곶이다리 이야기도 이 시기의 것입니다.</p>
+    <p>1908년에는 한국 최초의 정수장 뚝도수원지가 문을 열어 서울 수돗물을 처음 만들었습니다. 1940년에는 유원지, 1954년부터 1989년까지는 경마장이 있었습니다. <span class="tag">줄일 때 생략</span> 지금도 그 정수장 건물 일부가 수도박물관으로 남아 있습니다.</p>
+    <p>한편 1950년대 후반부터 중소 공장이 모여 성수동은 구두, 봉제, 금속, 인쇄 공장의 동네가 되었습니다. 1990년대에는 구두 공장이 모인 수제화 동네로 알려졌습니다.</p>
+    <p>1989년에 경마장이 떠난 뒤 이 땅은 2005년 6월 18일 서울숲이 되었습니다. 그리고 2010년대에 빈 공장과 창고가 카페와 전시 공간으로 바뀌며 외국인 손님이 찾는 동네가 되었습니다. <span class="tag">줄일 때 생략</span> 임대료가 오르자 성동구는 2015년에 전국 최초로 젠트리피케이션 방지 조례를 만들었습니다.</p>
+    <p>이제 이 순서대로, 정수장에서 숲까지 걸어 보겠습니다. 옆의 붉은 벽돌 건물이 무엇이었는지 하나씩 말씀드리겠습니다."</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답의 뼈대</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">왜 이름이 뚝섬입니까. 섬입니까?</th><td>섬이 아닙니다. 한강과 중랑천 사이 땅이 섬처럼 보였고, 태조 때 둑기에 제사를 지낸 데서 왔다고 전합니다.</td><td>3절 이름과 뚝섬</td></tr>
+        <tr><th scope="row">└ 꼬리: 그 이야기는 사실입니까?</th><td>"~라고 전합니다"로 말합니다. 서울시 자료는 삼면이 강이라 섬처럼 보였다는 설도 함께 소개합니다.</td><td>3절 이름과 뚝섬</td></tr>
+        <tr><th scope="row">서울숲은 원래 무엇이었습니까?</th><td>조선 때는 말 목장, 근대에는 정수장과 유원지, 1954~1989년 경마장이었고 2005년에 공원이 되었습니다.</td><td>2절 전환점, 3절 근대의 뚝섬</td></tr>
+        <tr><th scope="row">└ 꼬리: 경마장은 왜 사라졌습니까?</th><td>1989년 8월 과천으로 이전하면서 닫혔습니다.</td><td>3절 근대의 뚝섬</td></tr>
+        <tr><th scope="row">서울숲은 얼마나 큽니까?</th><td>서울시 보도는 약 35만 평이라고 합니다. 여의도공원의 약 5배로 소개되었습니다.</td><td>1절 개요, 3절 서울숲의 탄생</td></tr>
+        <tr><th scope="row">└ 꼬리: 정확한 면적은요?</th><td>자료마다 수치가 달라 "약 35만 평"으로 말합니다. 구역별 면적을 더한 값도 전체와 맞지 않습니다.</td><td>3절 서울숲의 탄생</td></tr>
+        <tr><th scope="row">왜 공장 건물이 이렇게 많습니까?</th><td>1950년대 후반부터 중소 공장이 모인 준공업지역입니다. 지금 카페와 갤러리는 그 건물을 다시 쓴 것입니다.</td><td>3절 공업지대 성수동</td></tr>
+        <tr><th scope="row">└ 꼬리: 대림창고는 공장이었습니까?</th><td>정미소로 시작해 1990년대부터 창고로 쓰였다는 설명이 있어 "정미소를 쓰던 창고"로 말합니다.</td><td>3절 공장이 카페가 된 과정</td></tr>
+        <tr><th scope="row">수제화가 유명하다는데 지금도 만듭니까?</th><td>한때 수제화 업체가 크게 모였고 지금은 줄었지만, 성수역 주변에 공동 판매장과 장인 매장이 남아 있습니다.</td><td>3절 수제화 거리</td></tr>
+        <tr><th scope="row">└ 꼬리: 구두를 맞추려면 얼마나 걸립니까?</th><td>며칠에서 몇 주가 걸리고 가격은 매장마다 다릅니다. 짧은 일정의 손님에게는 현실적이지 않을 수 있습니다.</td><td>3절 수제화 거리</td></tr>
+        <tr><th scope="row">살곶이다리는 얼마나 오래되었습니까?</th><td>세종 때 시작해 성종 때인 1483년경에 완공한 조선의 돌다리입니다. 보물 제1738호입니다.</td><td>3절 살곶이다리</td></tr>
+        <tr><th scope="row">왜 이 동네에 사람이 많이 옵니까?</th><td>공장 재생 공간과 팝업 행사, 공원이 가까이 있기 때문입니다. 서울AI재단은 미주 손님 비중이 높은 곳으로 분류했습니다.</td><td>3절 외국인 손님은 왜 성수동에 오는가</td></tr>
+        <tr><th scope="row">젠트리피케이션이 무엇입니까?</th><td>인기가 오르며 임대료가 올라 기존 상인이 밀려나는 현상입니다. 성동구는 2015년 조례를 만들어 대응해 왔습니다.</td><td>3절 젠트리피케이션과 성동구의 대응</td></tr>
+        <tr><th scope="row">└ 꼬리: 효과가 있었습니까?</th><td>평가가 갈립니다. 사실만 전합니다. 협약 체결 업체의 평균 영업 기간은 79개월, 미체결 업체는 52개월이라는 2021년 연구 용역 수치가 있습니다.</td><td>3절 젠트리피케이션과 성동구의 대응</td></tr>
+        <tr><th scope="row">서울숲에 동물이 있습니까?</th><td>생태숲에서 야생동물과 새를 볼 수 있도록 설계되었지만 현재 어떤 동물이 있는지는 현장에서 확인하시기 바랍니다.</td><td>3절 서울숲의 탄생</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-5">부산과 잇는 이야기</h3>
+  <p class="col">부산 가이드라면 손님에게 부산의 비슷한 장면을 이어서 말할 수 있습니다. 아래는 확인된 사실이 아니고 이야기를 연결하는 제안입니다.</p>
+  <ul class="col">
+    <li><strong>공장·창고 재생:</strong> 성수동의 정미소와 공장 재생은 부산의 옛 창고·공장 건물이 문화 공간으로 바뀐 사례와 나란히 설명할 수 있습니다. 부산 쪽 사례의 이름과 사실은 다른 자료에서 따로 확인하시기 바랍니다. <span class="tag">확인 필요</span></li>
+    <li><strong>도심 공원:</strong> 서울숲이 경마장 터를 공원으로 만든 이야기는 부산에서 군 시설이나 산업 시설 터가 공원이 된 사례와 비교할 수 있습니다. <span class="tag">확인 필요</span></li>
+    <li><strong>구두와 신발:</strong> 부산은 신발 산업의 도시로 알려져 있습니다. 서울 성수동은 수제 구두, 부산은 신발 제조라는 식의 구분은 가능하지만, 정확한 연도와 규모는 이 자료의 범위 밖이어서 따로 확인이 필요합니다. <span class="tag">확인 필요</span></li>
+  </ul>
+</section>
+
+<section id="s6">
+  <h2 id="h2-6"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">원고에 시간 배분은 없습니다. 아래는 공부용 가정이고, 시간은 현장에서 다시 잽니다. 예정 150분 코스를 가정하고, 일정이 밀려 130분만 남은 경우를 함께 준비합니다. <span class="tag">확인 필요</span></p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">예정 150분(가정)</th><th scope="col">20분 단축, 130분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤→⑥→⑦. 관심에 따라 ⑧ 살곶이다리를 더함</td><td>①→②→④→⑥→⑦. ③ 뚝도수원지는 말로만, ⑤는 지나가며</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>④ 서울숲 문화예술공원에서 전체 해설</td><td>④에서 '줄일 때 생략'을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음). 시간이 남으면 살곶이 이름의 두 이야기를 ⑦에서</td><td>살곶이다리의 구조와 규모, 성수동 이름의 여러 설, 골프장과 돔구장 이야기, 서울숲 구역별 면적, 젠트리피케이션 숫자</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">고를 이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">역사·유산</th><td>③ ⑧</td><td>한국 최초의 정수장, 조선 최장 돌다리, 살곶이 이름의 두 이야기(전해 오는 것으로)</td></tr>
+        <tr><th scope="row">공장 재생·건축</th><td>② ③</td><td>붉은 벽돌 건물의 옛 용도(정미소, 금속 공장, 봉제 공장), 고치는 방식, 서울의 브루클린</td></tr>
+        <tr><th scope="row">수공예·쇼핑</th><td>①</td><td>수제화 집적지의 역사, 공동 판매장, 맞춤 제작은 시간이 걸린다는 점</td></tr>
+        <tr><th scope="row">자연·산책</th><td>④ ⑤ ⑥</td><td>경마장 터가 숲이 된 과정, 옛 정수장 시설의 재활용, 도심 녹지축</td></tr>
+        <tr><th scope="row">미주 손님</th><td>② ④</td><td>산업 유산 재활용, 대형 공원과 산책로, 만드는 사람이 보이는 쇼핑(자료로 확인된 이유는 아님)</td></tr>
+        <tr><th scope="row">도시 문제에 관심</th><td>②</td><td>젠트리피케이션과 성동구의 2015년 조례. 평가 없이 사실만</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">현장 요령</h3>
+  <div class="terms-box col">
+    <p><strong>동선과 시간</strong></p>
+    <ul>
+      <li>성수동은 한 곳을 보고 끝나는 관광지가 아니고 걸으며 보는 동네입니다. 수제화 거리(성수역), 공장 재생 거리, 서울숲(서울숲역 또는 뚝섬역)을 하나로 묶으면 하루 일정이 됩니다.</li>
+      <li>서울숲 안은 넓어서 걷는 거리가 깁니다. 손님의 체력에 맞게 구역을 골라 주시기 바랍니다.</li>
+      <li>성수동 거리는 팝업 행사가 많은 주말과 낮 시간에 혼잡합니다. 집합 장소는 출구 번호와 건물 기준으로 정하시기 바랍니다.</li>
+      <li>팝업스토어와 카페는 사전 예약이나 대기가 필요한 곳이 있어, 방문 직전에 확인하시기 바랍니다. <span class="tag">확인 필요</span></li>
+    </ul>
+  </div>
+  <div class="terms-box col">
+    <p><strong>설명할 때 주의할 점</strong></p>
+    <ul>
+      <li>살곶이 이름과 둑기 유래는 전해 오는 이야기입니다. 사실처럼 단정하지 마시기 바랍니다.</li>
+      <li>대림창고, 카페 어니언의 원래 용도는 자료마다 설명이 갈립니다. 건물 이름보다 "옛 정미소·공장을 고쳤다"는 흐름을 중심으로 말씀하시기 바랍니다.</li>
+      <li>특정 가게를 추천하는 말투는 피하고, 건물의 역사와 재생 방식을 중심으로 설명하시기 바랍니다.</li>
+      <li>성수동의 임대료·젠트리피케이션 문제는 평가를 덧붙이지 말고 사실과 날짜만 말씀하시기 바랍니다.</li>
+    </ul>
+  </div>
+
+  <h3 id="s6-4">현장 실무</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">상태</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">단체 버스 하차·주차</th><td>하차 위치와 주차 가능 여부. 원고에 정보가 없습니다.</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">대기·재집결</th><td>원고는 집합 장소를 출구 번호와 건물 기준으로 정하라고 합니다. 후보는 2호선 성수역 1번 출구 부근, 서울숲역 또는 뚝섬역 출구입니다. 찾기 쉬운 곳을 사진으로 보여 줍니다.</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">우천·혼잡 대안</th><td>비가 오면 서울숲 야외 일정을 줄이고 공장 재생 거리의 실내 공간과 수도박물관을 후보로 둡니다(수도박물관 운영은 확인 필요). 팝업 행사가 많은 주말과 낮에는 이동 시간을 넉넉히 잡습니다.</td><td><span class="tag">확인 필요</span> 운영 여부</td></tr>
+        <tr><th scope="row">화장실·식사</th><td>서울숲과 거리의 화장실 위치, 단체 식사 가능한 곳. 원고에 정보가 없습니다.</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-5">운영시간·휴무·요금·예약</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">서울숲 운영시간·휴무</th><td>원고에 정보가 없습니다. <span class="tag">확인 필요</span></td><td>서울시 공식 안내, 현장</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">서울숲 요금</th><td>원고에 정보가 없습니다. <span class="tag">확인 필요</span></td><td>서울시 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">수도박물관</th><td>2008년에 열었습니다. 운영시간·휴무·요금은 원고에 없습니다. <span class="tag">확인 필요</span></td><td>서울시 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">살곶이다리 개방</th><td>차량과 오토바이는 다닐 수 없습니다. 서울숲에서의 보행 동선은 <span class="tag">확인 필요</span></td><td>현장, 서울시 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">카페·팝업스토어 예약</th><td>사전 예약이나 대기가 필요한 곳이 있습니다. <span class="tag">확인 필요</span></td><td>각 매장 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">수제화 맞춤 제작</th><td>가격과 제작 기간은 매장마다 다릅니다. <span class="tag">확인 필요</span></td><td>각 매장</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">뚝섬한강공원·사슴 방사장</th><td>시설과 운영 여부는 바뀔 수 있습니다. <span class="tag">확인 필요</span></td><td>서울시 공식 안내, 현장</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-7"><span class="num">7</span>영어 용어</h2>
+  <h3 id="s7-1">지명과 지형</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>성수동</td><td>Seongsu-dong</td></tr>
+        <tr><td>서울숲</td><td>Seoul Forest</td></tr>
+        <tr><td>뚝섬</td><td>Ttukseom (the name is said to come from a ritual banner, not an island)</td></tr>
+        <tr><td>살곶이벌</td><td>Salgoji field (Arrow-landing field)</td></tr>
+        <tr><td>살곶이다리</td><td>Salgoji Bridge</td></tr>
+        <tr><td>한강</td><td>Han River</td></tr>
+        <tr><td>중랑천</td><td>Jungnangcheon Stream</td></tr>
+        <tr><td>합류부</td><td>confluence</td></tr>
+        <tr><td>범람원</td><td>floodplain</td></tr>
+        <tr><td>한강공원</td><td>Hangang Park (riverside park)</td></tr>
+        <tr><td>목장</td><td>government stud farm, pasture</td></tr>
+        <tr><td>사냥터</td><td>royal hunting ground</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-2">역사와 문화유산</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>조선 시대</td><td>Joseon Dynasty</td></tr>
+        <tr><td>세종 / 성종</td><td>King Sejong / King Seongjong</td></tr>
+        <tr><td>돌다리</td><td>stone bridge</td></tr>
+        <tr><td>교각</td><td>bridge pier</td></tr>
+        <tr><td>보물</td><td>Treasure (Korean national designation)</td></tr>
+        <tr><td>유형문화재</td><td>tangible cultural heritage (city-designated)</td></tr>
+        <tr><td>둑기</td><td>ritual military banner</td></tr>
+        <tr><td>정수장</td><td>water purification plant</td></tr>
+        <tr><td>완속여과</td><td>slow sand filtration</td></tr>
+        <tr><td>수도박물관</td><td>Waterworks Museum</td></tr>
+        <tr><td>경마장</td><td>racecourse</td></tr>
+        <tr><td>유원지</td><td>amusement park, leisure ground</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-3">산업과 상권, 공원</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>준공업지역</td><td>semi-industrial zone</td></tr>
+        <tr><td>수제화</td><td>handmade shoes</td></tr>
+        <tr><td>구두 장인</td><td>shoemaking master craftsman</td></tr>
+        <tr><td>공동 판매장</td><td>joint showroom, cooperative store</td></tr>
+        <tr><td>봉제 공장</td><td>sewing factory</td></tr>
+        <tr><td>정미소</td><td>rice mill</td></tr>
+        <tr><td>공장 재생</td><td>adaptive reuse of factories</td></tr>
+        <tr><td>팝업스토어</td><td>pop-up store</td></tr>
+        <tr><td>젠트리피케이션</td><td>gentrification</td></tr>
+        <tr><td>임대료 안정</td><td>rent stabilization</td></tr>
+        <tr><td>상생 협약</td><td>win-win agreement (landlord-tenant)</td></tr>
+        <tr><td>지속가능발전구역</td><td>sustainable development zone</td></tr>
+        <tr><td>지구단위계획</td><td>district unit plan</td></tr>
+        <tr><td>생태숲</td><td>ecological forest</td></tr>
+        <tr><td>습지생태원</td><td>wetland ecology garden</td></tr>
+        <tr><td>도심 녹지축</td><td>urban green corridor</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-8"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 봅니다.</p>
+  <details class="col">
+    <summary>1. 뚝섬이라는 이름은 어디서 왔다고 전하며, 왜 섬이 아닌가요?</summary>
+    <p>조선 태조 때 큰 둑기가 떠내려와 독제소를 두고 제사를 지낸 데서 왔다고 전합니다. 한강과 중랑천 사이 낮은 땅이라 삼면이 강으로 둘러싸여 섬처럼 보였다는 설도 있습니다. 실제 섬은 아닙니다. (근거: 3절 이름과 뚝섬)</p>
+  </details>
+  <details class="col">
+    <summary>2. 서울숲 터의 쓰임을 순서대로 말하면?</summary>
+    <p>조선의 말 목장과 열무장, 1908년 뚝도수원지, 1940년 뚝섬유원지, 1954~1989년 경마장, 1986년 체육공원, 2005년 서울숲입니다. (근거: 2절 연표, 3절 근대의 뚝섬)</p>
+  </details>
+  <details class="col">
+    <summary>3. 뚝도수원지 제1정수장은 언제 무엇을 시작했고 어떤 문화유산인가요?</summary>
+    <p>1908년 9월 1일 준공해 서울 근대 상수도를 시작했고, 하루 12,500톤을 완속여과로 만들어 사대문 안과 용산에 보냈습니다. 1989년 서울시 유형문화재 제72호가 되었고, 2008년 일부가 수도박물관으로 열렸습니다. (근거: 2절 연표, 3절 근대의 뚝섬)</p>
+  </details>
+  <details class="col">
+    <summary>4. 살곶이다리의 지정 번호와 완공 시기, 이름 유래를 말해 보세요.</summary>
+    <p>보물 제1738호(2011년 12월 23일 지정)이고, 세종 2년 1420년 공사를 시작해 성종 때 1483년경 완공했습니다. 살곶이 이름은 태조가 꿩을 맞혔다는 이야기와 태조와 태종의 화살 이야기가 전해지며 둘 다 기록으로 확인된 것은 아닙니다. (근거: 3절 조선의 살곶이벌, 살곶이다리)</p>
+  </details>
+  <details class="col">
+    <summary>5. 성수동에 공장이 모인 까닭은?</summary>
+    <p>한강변의 낮고 평평한 땅이라 큰 건물을 짓기 쉬웠고 도심과 가까워 원자재와 물건을 나르기에 알맞았습니다. 1950년대 후반부터 중소 공장이 모였고 지금도 준공업지역이 남아 있습니다. (근거: 3절 공업지대 성수동)</p>
+  </details>
+  <details class="col">
+    <summary>6. 수제화 업체 수를 말할 때 왜 연도를 붙여야 하나요?</summary>
+    <p>2018년 서울시 기사는 완제품 업체 350여 개, 부자재 업체 100여 개를 소개했지만, 2020년 이후 기사들은 카페와 음식점이 늘며 매장이 줄고 종사자가 고령화했다고 전합니다. 숫자가 시기마다 달라서 연도와 함께 말합니다. (근거: 3절 수제화 거리)</p>
+  </details>
+  <details class="col">
+    <summary>7. 서울숲은 어떤 구상으로 설계되었고 옛 땅의 흔적은 어디에 남았나요?</summary>
+    <p>처음부터 공원보다 숲으로 설계했고, 북한산, 종묘, 중랑천, 한강을 잇는 도심 녹지축의 일부로 보았습니다. 옛 정수장 시설은 자연체험학습원의 갤러리 정원과 온실로 다시 쓰였습니다. (근거: 3절 서울숲의 탄생, 4절 ⑤)</p>
+  </details>
+  <details class="col">
+    <summary>8. 성동구의 젠트리피케이션 대응에서 2015년과 2023년에 있었던 일은?</summary>
+    <p>2015년 전국 최초로 방지 정책과 조례를 도입하고 12월에 건물주·임차인·구청이 자율 상생 협약을 맺었습니다. 2023년 2월 정책 2.0을 발표했고 8월 지속가능발전구역을 성수동 대부분으로 넓히는 계획(기존의 8.6배)이 보도되었습니다. (근거: 2절 연표, 3절 젠트리피케이션과 성동구의 대응)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-9"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">원고의 출처</h3>
+  <p class="col">본문은 「서울 주요 관광지 해설 자료」의 성수동·서울숲 원고를 바탕으로 합니다. 1절의 여는 질문과 외울 것, 2절의 전환점과 시대별 이야기, 4절의 정차 지점과 '다음 자리로', 5절의 30초 도입·3분 해설·꼬리 질문, 6절의 일정 가정과 실무 표, 8절은 공부용으로 원고의 사실만 써서 새로 썼습니다.</p>
+
+  <h3 id="s9-2">참고 자료</h3>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>뚝섬 지명 유래, 조선 목장·열무장, 근현대 변천, 서울숲 개요</td><td><a href="https://encykorea.aks.ac.kr/Article/E0017219">한국민족문화대백과사전, 뚝섬</a></td></tr>
+        <tr><td>살곶이다리 건설 과정, 구조, 이름 유래, 복원 이력</td><td><a href="https://mediahub.seoul.go.kr/archives/178571">서울시 미디어허브, 조선시대 가장 긴 돌다리의 전설</a></td></tr>
+        <tr><td>살곶이 이름 이야기, 보물 지정, 1972년 복원</td><td><a href="https://mediahub.seoul.go.kr/archives/1006231">서울시 미디어허브, 슬픈 화살이 꽂힌 조선의 살곶이 다리</a></td></tr>
+        <tr><td>뚝섬 말 목장과 성덕정, 지명 유래</td><td><a href="https://mediahub.seoul.go.kr/archives/2016756">서울시 미디어허브, 서울 지명에 숨어 있는 말 이야기</a></td></tr>
+        <tr><td>뚝도수원지 1908년 준공, 유형문화재 제72호, 수도박물관</td><td><a href="https://mediahub.seoul.go.kr/archives/181543">서울시 미디어허브, 뚝섬역에 가면 특별한 것이 있다?</a></td></tr>
+        <tr><td>서울숲 조성 배경, 구역 구성, 정수장 시설 재활용 (2004년 12월 보도)</td><td><a href="https://mediahub.seoul.go.kr/archives/147141">서울시 미디어허브, 내년 4월 개장 앞둔 서울숲 마무리 공사 한창</a></td></tr>
+        <tr><td>서울숲 개장일, 구역 면적, 이전 연혁, 조성비</td><td><a href="https://ko.wikipedia.org/wiki/서울숲">위키백과, 서울숲 (보조 자료, 면적 수치는 확인 필요)</a></td></tr>
+        <tr><td>성수동 행정 연혁, 지명 설, 행정동 면적과 인구</td><td><a href="https://ko.wikipedia.org/wiki/성수동">위키백과, 성수동 (보조 자료)</a></td></tr>
+        <tr><td>수제화 거리 역사, 업체 수, SSST, 공장 개조 카페</td><td><a href="https://mediahub.seoul.go.kr/archives/1193254">서울시 미디어허브, 성수동에 패션피플 모이는 까닭</a></td></tr>
+        <tr><td>대림창고, 어니언 등 공간 재생 사례</td><td><a href="https://mediahub.seoul.go.kr/archives/2013658">서울시 미디어허브, 서울의 브루클린 성수동의 매력</a></td></tr>
+        <tr><td>건축문화투어로 본 공장 개조 건물</td><td><a href="https://mediahub.seoul.go.kr/archives/1110768">서울시 미디어허브, 힙한 동네 성수동 건축문화투어</a></td></tr>
+        <tr><td>젠트리피케이션 방지 조례, 지속가능발전구역 확대, 임대료 수치</td><td><a href="https://view.asiae.co.kr/article/2023080106323487215">아시아경제, 성동구 성수동 일대 지속가능발전구역 대폭 확대 지정 (2023년 8월 1일)</a></td></tr>
+        <tr><td>서울 외국인 유동인구 분석, 미주 관광객 비중, 서울숲 감성 분석</td><td><a href="https://www.newsis.com/view/NISX20260721_0003717515">뉴시스, 서울 찾은 외국인 관광객 DDP·홍대·낙산공원·광장시장 몰렸다</a></td></tr>
+        <tr><td>성수동 외국인 시간당 방문객 증가 (2017년 93명, 2025년 2,257명)</td><td><a href="https://v.daum.net/v/1oiYRpcnTO">다음 뉴스, 서울 찾는 외국인 관광객 명동·남산 대신 성수·한강으로</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-3">운영 정보</h3>
+  <p class="col">운영 정보 확인일: 2026-12-10. 6절의 운영시간·휴무·요금·예약은 원고에 있는 것만 적었고, 원고에 없거나 자주 바뀌는 것은 '확인 필요'로 두었습니다. 방문 전에 서울시와 각 시설의 공식 안내로 다시 확인합니다.</p>
+
+  <h3 id="s9-4">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 작가와 조건을 표시합니다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">작가</th><th scope="col">이용조건</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><td>서울숲의 봄꽃</td><td>Rachel.zrq</td><td>CC0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>뚝섬한강공원 (2026년)</td><td>Motoko C. K.</td><td>CC BY 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>벽화가 그려진 성수동 거리</td><td>CartoonChess</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>한내교에서 본 중랑천</td><td>Ox1997cow</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>성수동의 카페 거리</td><td>CartoonChess</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 성수동·서울숲</footer>
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
+</body>
+</html>

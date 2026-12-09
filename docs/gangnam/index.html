@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="gangnam">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgf2vr0">
+<script src="../app/data.js?v=mxgf2vr0" defer></script>
+<script src="../app/app.js?v=mxgf2vr0" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>코엑스와 강남 해설 · 출장 전 공부용</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+.toc .toc-title { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; font-weight: 700; }
+h4 { font-family: var(--font-head); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; margin: 0.5rem 0 0; }
+.note h4 { margin: 0; }
+details { border-top: 1px solid var(--line); padding-block: 0.6rem; }
+details summary { cursor: pointer; font-weight: 700; }
+details p { margin-top: 0.5rem; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media print { details { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">코엑스와 강남</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="gangnam">
+  <div class="g-hero"><img src="img/gn-teheran-ro.jpg" alt=""></div>
+  <h1 class="g-q long">논밭과 과수원이던 한강 남쪽 땅은 어떻게 50년 만에 테헤란로와 코엑스가 선 도시가 되었고, 그 한복판에 왜 왕릉과 천 년 된 절이 남아 있을까요?</h1>
+  <p class="g-lede">머리 사진에서 넓게 열린 교차로와 그 양쪽으로 이어진 고층 건물을 보십시오. 테헤란로와 영동대로가 만나는 자리입니다. 지금은 한국 업무 지구의 한복판이지만, 1960년대 말까지는 논밭과 과수원이던 땅입니다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>강남은 1970년 전후에 정부가 계획해서 만든 도시입니다.</span></summary><p>1969년 제3한강교(한남대교)와 1970년 경부고속도로가 시작점이었고, 1975년 강남구가 생겼습니다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>코엑스는 1979년 한국종합전시장으로 시작했습니다.</span></summary><p>1988 올림픽, 2000 ASEM, 2010 G20을 치른 국제 행사장이고, 2017년 개관한 별마당도서관이 지금의 얼굴입니다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>선정릉과 봉은사는 한 짝입니다.</span></summary><p>봉은사는 1498년 선릉을 지키는 능침사로 다시 세워진 절입니다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>2009년 선정릉이 세계유산이 되었습니다.</span></summary><p>조선왕릉 40기의 하나이고, 도심 한복판이라 걸어서 갈 수 있다는 점이 특별합니다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>2012년 7월 15일 「강남스타일」이 공개되었습니다.</span></summary><p>12월 유튜브 조회수 10억 건을 넘기며 외국인이 서울에서 강남을 먼저 떠올리게 했습니다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 출장 전 공부용</p>
+  <h1>코엑스와 강남</h1>
+  <p class="lede">한강 남쪽의 배추밭이 1970년대 계획 도시가 되고, 코엑스와 테헤란로의 업무 지구, 선정릉과 봉은사의 조선 왕실 이야기, 강남스타일의 한류까지 한자리에서 만나는 곳입니다.</p>
+  <figure>
+    <img src="img/gn-teheran-ro.jpg" width="960" height="702" alt="테헤란로와 영동대로가 만나는 넓은 교차로와 양쪽의 고층 건물">
+    <figcaption>테헤란로와 영동대로 교차로. 폭이 넓은 대로를 따라 고층 건물이 이어집니다.
+      <span class="credit">사진: kallerna · CC BY-SA 4.0</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <p class="toc-title">차례</p>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인 필요</span> 표시는 자료마다 다르거나 방문 전에 공식 안내로 다시 확인해야 하는 내용입니다. 근거는 9절에 있습니다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-1"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  
+  <p class="col">이 장을 다 읽으면 이 질문에 "정부가 계획해서 만든 새 도시, 그리고 그 자리에 먼저 있던 능과 절"이라는 두 줄기로 답할 수 있습니다. 답은 5절에서 직접 말해 봅니다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">강남은 지도에서 보면 한강 남쪽 넓은 땅을 가리킵니다. 하지만 외국인 손님에게 강남은 한국의 현대 도시 모습을 한 번에 보여 주는 곳입니다. 1960년대 말까지 논밭과 과수원이던 땅에 도로, 아파트, 학교, 지하철이 계획에 따라 들어섰고, 50년 사이에 업무, 쇼핑, 전시, 한류 산업이 모인 중심지가 되었습니다.</p>
+  <p class="col">같은 동네에 조선 왕릉과 천 년 된 절이 있다는 점이 이곳 해설의 재미입니다. 유리 빌딩 사이에 성종의 능 선릉과 중종의 능 정릉이 있고, 코엑스 바로 맞은편에 신라 때 창건된 봉은사가 있습니다. 서울AI재단이 분석한 2025년 외국인 유동인구 통계에서 삼성역·코엑스 일대는 일평균 46,813명, 강남역은 41,210명으로 명동 다음으로 많은 곳에 들었습니다(뉴시스 2026-07-22 보도).</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>서울 강남구 삼성동·역삼동·논현동 일대. 지하철 2호선 삼성역, 선릉역, 역삼역, 강남역, 9호선 봉은사역이 중심입니다.</td></tr>
+        <tr><th scope="row">행정 연혁</th><td>1963년 경기도 광주군에서 서울로 편입, 1975년 10월 1일 강남구 신설. 1979년 강동구, 1988년 서초구·송파구가 갈라져 나갔습니다.</td></tr>
+        <tr><th scope="row">코엑스</th><td>1979년 한국종합전시장으로 개관. 1988년 올림픽 직전에 한국종합무역센터(트레이드타워)가 들어섰습니다.</td></tr>
+        <tr><th scope="row">봉은사</th><td>신라 794년 견성사로 창건. 1498년 정현왕후가 크게 중창하고 봉은사로 고쳤다고 전합니다. 주소는 봉은사로 531.</td></tr>
+        <tr><th scope="row">선정릉</th><td>성종과 정현왕후의 선릉, 중종의 정릉. 1970년 5월 26일 사적 지정, 2009년 6월 조선왕릉 40기의 하나로 유네스코 세계유산 등재.</td></tr>
+        <tr><th scope="row">한류</th><td>2012년 싸이의 「강남스타일」, 압구정 로데오와 청담동의 K-스타로드(강남돌 조형물).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-2"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">강남은 같은 땅에서 세 번 성격이 바뀌었습니다. 조선의 능역과 절, 농촌, 계획 도시입니다. 먼저 여섯 전환점을 보고, 연표와 시대별 이야기로 넘어갑니다. 개발 배경과 지명, 학군처럼 길게 풀 이야기는 3절에 있습니다.</p>
+
+  <h3 id="s2-1">전환점</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">전환점</th><th scope="col">무엇이</th><th scope="col">왜</th><th scope="col">지금 남은 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1495~1498 능과 절</th><td>선릉이 조성되고 견성사가 능을 지키는 봉은사로 중창됨</td><td>왕릉을 지키고 명복을 빌 능침사가 필요했음</td><td>선정릉(2009 세계유산), 천 년 고찰 봉은사</td></tr>
+        <tr><th scope="row">1963 서울 편입</th><td>경기도 광주군 땅이 서울이 됨</td><td>서울이 넓어지면서 한강 남쪽이 들어옴</td><td>말죽거리, 압구정 같은 옛 지명</td></tr>
+        <tr><th scope="row">1969~1970 다리와 고속도로</th><td>한남대교와 경부고속도로가 열리고 한강 남쪽 개발이 본격화됨</td><td>고속도로와 연결할 땅이 필요했고, 방법이 토지구획정리사업이었음</td><td>격자형 대로와 블록</td></tr>
+        <tr><th scope="row">1975~1977 강남의 탄생</th><td>강남구 개청, 아파트 지구 지정, 명문고 이전, 삼핵도시 구상, 테헤란로 이름</td><td>강북 도심이 늘어나는 인구를 더 받을 수 없었음</td><td>8학군이라는 말, 테헤란로</td></tr>
+        <tr><th scope="row">1979~1988 전시장과 올림픽</th><td>코엑스 개관, 2호선 개통, 무역센터 완공, 올림픽</td><td>수출 경제에 외국 구매자를 맞을 자리가 필요했음</td><td>코엑스, 트레이드타워, 삼성역과 강남역</td></tr>
+        <tr><th scope="row">2000~2017 국제도시와 한류</th><td>ASEM, G20, 강남스타일, 코엑스몰 재개장, 별마당도서관</td><td>국제 행사장과 한류 산업이 한곳에 모임</td><td>별마당도서관, K-스타로드</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-2">연표</h3>
+  <p class="col"><span class="tag">줄기</span>는 해설의 줄기로 삼을 사건입니다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">신라와 고려</th></tr>
+        <tr><td class="year">794</td><td>연회국사가 견성사를 창건합니다(봉은사의 전신). 원성왕 10년입니다.</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">조선</th></tr>
+        <tr><td class="year">1495</td><td>성종의 능 선릉이 조성되어 이 일대가 능역으로 정해집니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1498</td><td>견성사가 선릉을 지키는 절로 중창되고 봉은사로 이름을 바꿉니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1530</td><td>성종의 계비 정현왕후가 선릉 구역에 안장됩니다(동원이강).</td></tr>
+        <tr><td class="year">1544</td><td>중종이 승하합니다. 처음에는 고양 희릉 곁에 모셨습니다.</td></tr>
+        <tr><td class="year">1551~1552</td><td>봉은사가 선종 수사찰이 되고, 승과가 열립니다(1566년 폐지).</td></tr>
+        <tr><td class="year">1562</td><td>문정왕후의 뜻으로 중종의 능을 현재 자리(정릉)로 옮깁니다.</td></tr>
+        <tr><td class="year">1592</td><td>임진왜란 때 왜병이 선릉과 정릉을 파헤칩니다.</td></tr>
+        <tr><td class="year">1855~1856</td><td>봉은사 판전이 세워지고, 추사 김정희가 현판 글씨를 씁니다.</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">개발 이전과 개발기</th></tr>
+        <tr><td class="year">1963</td><td>경기도 광주군 땅이던 이 일대가 서울로 편입됩니다.</td></tr>
+        <tr><td class="year">1969</td><td>12월 제3한강교(한남대교)가 개통됩니다.</td></tr>
+        <tr><td class="year">1970</td><td>7월 경부고속도로 전 구간 개통. 서울시가 한강 남쪽 개발 계획을 본격 추진합니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1975</td><td>10월 1일 강남구 개청. 아파트 지구가 지정됩니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1976</td><td>강북의 명문 고교가 강남으로 옮겨 오기 시작합니다.</td></tr>
+        <tr><td class="year">1977</td><td>삼릉로가 서울과 테헤란의 도로명 교환으로 테헤란로가 됩니다.</td></tr>
+        <tr><td class="year">1979</td><td>한국종합전시장(코엑스) 개관, 한양쇼핑센터 개장. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1982</td><td>12월 23일 지하철 2호선 종합운동장~교대 구간 개통. 삼성역, 강남역이 문을 엽니다.</td></tr>
+        <tr><td class="year">1988</td><td>한국종합무역센터 완공, 서울올림픽 개최. 서초구와 송파구가 분구됩니다.</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">국제도시와 한류</th></tr>
+        <tr><td class="year">2000</td><td>10월 제3차 ASEM(아시아·유럽 정상회의)이 코엑스에서 열립니다.</td></tr>
+        <tr><td class="year">2009</td><td>6월 조선왕릉 40기가 세계유산에 등재됩니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2010</td><td>G20 서울 정상회의가 코엑스에서 열립니다.</td></tr>
+        <tr><td class="year">2012</td><td>7월 15일 「강남스타일」 공개, 12월 유튜브 조회수 10억 건을 넘깁니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2014</td><td>11월 리모델링을 마친 코엑스몰이 다시 문을 엽니다.</td></tr>
+        <tr><td class="year">2015~2016</td><td>압구정 로데오~청담 구간에 K-스타로드와 강남돌 조형물이 들어섭니다.</td></tr>
+        <tr><td class="year">2017</td><td>5월 말 별마당도서관 개관. <span class="tag">줄기</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-3">시대별 이야기</h3>
+  <h4>조선: 능과 절이 먼저 있었습니다</h4>
+  <p class="col">이 땅은 한양 도성 남쪽 한강 건너 경기도 광주 땅이었고, 1495년 선릉이 들어서며 능역이 되었습니다. 신라 때 세운 견성사는 1498년 능을 지키는 봉은사로 거듭났습니다. 왕릉과 절의 이야기는 3절의 봉은사, 선릉과 정릉에서 이어집니다.</p>
+  <h4>개발기: 다리와 고속도로에서 시작한 도시</h4>
+  <p class="col">1969년 한남대교와 1970년 경부고속도로가 열리자 서울시는 한강 남쪽 개발에 나섰습니다. 1975년 강남구가 생겼고, 1977년 삼핵도시 구상, 1979년 코엑스 개관, 1982년 2호선 개통이 차례로 이어졌습니다. 1988년 올림픽 때 외국 손님이 가장 먼저 본 서울의 새 모습이 이 도시였습니다.</p>
+  <figure>
+    <img src="img/gn-hannam-bridge.jpg" width="960" height="720" loading="lazy" alt="한남대교에서 내려다본 한강과 양쪽 강변의 도시">
+    <figcaption>한남대교에서 본 한강(2022년). 1969년 12월 제3한강교로 열린 이 다리가 강남 개발의 시작점이었습니다.
+      <span class="credit">사진: Twotwo2019 · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <h4>국제도시와 한류: 행사장에서 세계의 강남으로</h4>
+  <p class="col">코엑스는 2000년 ASEM과 2010년 G20을 치렀고, 2012년 「강남스타일」이 강남을 세계에 알렸습니다. 2014년 코엑스몰이 새로 열리고 2017년 별마당도서관이 문을 열어 지금의 얼굴이 되었습니다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-3"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">강남이라는 이름과 개발 이전의 모습</h3>
+  <p class="col">강남은 오래된 지명이 아닙니다. 조선 시대에 이 땅은 한양 남쪽 한강 건너편의 경기도 광주 땅이었습니다. 서울 도성에서 부산으로 가는 영남대로가 지나던 길목이라, 말에게 죽을 먹이던 말죽거리 같은 지명이 남아 있습니다. 지금의 강남구 땅은 1963년 서울이 넓어질 때 비로소 서울에 들어왔고, 그때 인구는 1만 5천 명 가까이였다고 합니다. 배, 참외, 배추를 키우던 농촌이었습니다.</p>
+  <h4>영동에서 강남으로 <span class="han">永東 → 江南</span></h4>
+  <p class="col">1960년대 말에는 한강 남쪽에서 개발된 곳이 일제강점기부터 시가지가 있던 영등포뿐이었습니다. 그래서 그 동쪽 땅이라는 뜻으로 영동(永東)이라는 이름이 먼저 쓰였습니다. 영동 1지구, 2지구 같은 토지구획정리사업 이름에 지금도 흔적이 있습니다. 강남이라는 이름이 굳은 것은 1975년 성동구 언주출장소와 영등포구 신동출장소 지역이 합쳐져 강남구가 생기면서입니다. 강북이 서울의 옛 도심이므로, 강 남쪽이라는 상대적인 이름이 붙었다고 설명하면 손님이 이해하기 쉽습니다.</p>
+  <h4>말죽거리 이야기 <span class="han">Malchukgeori</span></h4>
+  <p class="col">강남구와 서초구 경계의 양재역 일대를 말죽거리라고 부릅니다. 서울시 자료는 지방에서 한양으로 들어오는 길손이 이곳 역참에서 타고 온 말에게 죽을 끓여 먹였다는 설을 유력하게 봅니다. 다른 이야기도 있습니다. 1624년 이괄의 난 때 피난하던 인조가 말 위에서 팥죽을 먹었다는 이야기입니다. 이 이야기는 전승이므로 "~라고 전합니다"로 말씀하시기 바랍니다. 1970~80년대 영화로 유명해진 이름이라서, 한국인 손님이 있으면 좋은 대화거리가 됩니다.</p>
+  <h4>압구정과 한명회 <span class="han">狎鷗亭</span></h4>
+  <p class="col">압구정은 조선 초 권력자 한명회가 한강가에 지은 정자의 이름에서 나왔습니다. 정자는 사라졌지만 동 이름으로 남았습니다. 오늘날 압구정은 1970년대에 현대아파트가 들어선 뒤 부유한 동네를 상징하는 이름이 되었고, 2010년대에는 강남스타일의 배경으로 세계에 알려졌습니다.</p>
+
+  <h3 id="s3-2">영동 개발과 강남의 탄생</h3>
+  <p class="col">강남 개발의 직접 계기는 도로였습니다. 정부는 1960년대 후반 서울과 부산을 잇는 경부고속도로를 서울 쪽에서 한강 남쪽으로 이어 붙이기로 했습니다. 1969년 12월 한남동과 신사동을 잇는 제3한강교(현 한남대교)가 열렸고, 1970년 7월 경부고속도로가 전 구간 개통되었습니다. 다리와 고속도로가 생기자 정부는 그 연결 지점의 땅을 확보해야 했고, 그 방법이 토지구획정리사업이었습니다. 땅 주인이 일정 비율의 땅을 내놓으면 그 땅으로 도로와 공공시설을 만들고, 나머지 땅을 반듯하게 정리해 돌려주는 방식입니다. 1970년 서울시는 한강 남쪽 개발 계획을 발표하고 본격적으로 추진했습니다.</p>
+  <h4>왜 강남이었나</h4>
+  <ul class="col">
+    <li><strong>인구 압력:</strong> 1960년대 말~1970년대 초 서울 인구가 몇 해 사이 100만 명 가까이 늘어, 강북 도심이 더 받아 줄 수 없었습니다.</li>
+    <li><strong>안보:</strong> 한강 남쪽은 유사시 강북보다 피난에 유리하다는 시각이 있었다고 여러 자료가 설명합니다.</li>
+    <li><strong>빈 땅:</strong> 이미 건물이 가득 찬 강북과 달리, 넓은 농지를 한꺼번에 계획할 수 있었습니다.</li>
+    <li><strong>정책 유인:</strong> 1970년대 중반 아파트 지구 지정, 지하철 2호선 건설, 고속버스터미널과 명문 학교 이전이 이어졌습니다.</li>
+  </ul>
+  <h4>삼핵도시와 상업 시설</h4>
+  <p class="col">1977년 서울시는 도심, 영등포, 강남을 세 개의 중심으로 삼는 삼핵도시 구상을 발표했습니다. 1979년 한양쇼핑센터(지금의 갤러리아백화점)와 한국종합전시장이 문을 열었고, 1983년 영동세브란스병원이 개원했습니다. 1982년 지하철 2호선이 강남 구간까지 개통되면서 강남역과 삼성역이 생겼습니다. 이 무렵부터 강남은 아파트 단지만 있는 동네가 아니라 일하고 쇼핑하는 도시로 자랐습니다.</p>
+  <h4>1988 올림픽과 강남의 얼굴</h4>
+  <p class="col">1981년 서울이 올림픽 개최지로 결정되자 한강 남쪽 개발은 속도를 냈습니다. 잠실 종합운동장 일대에는 경기장이 들어섰고, 한강 변에는 올림픽대로가 놓였습니다. 개포와 수서 같은 새 택지도 1980년대에 이어서 조성되었습니다. 1988년 9월 올림픽 개막 때 외국 손님이 가장 먼저 본 서울의 새 모습이 바로 이 한강 남쪽의 도시였습니다. 무역센터가 올림픽 직전에 문을 연 것도 같은 맥락입니다. 같은 해 1월 1일에는 강남구에서 서초구가, 강동구에서 송파구가 갈라져 나가 오늘의 강남 4구(강남, 서초, 송파, 강동) 체제가 되었습니다.</p>
+  <h4>숫자로 보는 변화</h4>
+  <ul class="col">
+    <li>1963년 이 지역의 인구는 약 1만 4천~1만 5천 명이었다고 합니다(2,508가구).</li>
+    <li>1975년 강남구가 생길 때까지 12년 동안 땅의 성격이 농촌에서 도시로 바뀌었습니다.</li>
+    <li>1982~1985년 지하철 2호선과 3호선이 개통되어 강남이 강북과 사방으로 이어졌습니다.</li>
+    <li>2025년 외국인 유동인구는 삼성역·코엑스 일평균 46,813명, 강남역 41,210명입니다. 두 곳 모두 서울에서 손에 꼽는 규모입니다.</li>
+  </ul>
+  <div class="terms-box col">
+    <p><strong>민감한 설명은 사실만 말합니다</strong></p>
+    <ul>
+      <li>강남 개발 과정의 투기, 부동산 가격, 지역 격차는 평가하지 말고, 연도와 정책 이름만 말씀하시기 바랍니다.</li>
+      <li>손님이 물으면 "1970년대에 정부가 계획해서 만든 도시이고, 지금은 한국의 대표 업무·상업 지구입니다" 정도로 정리합니다.</li>
+    </ul>
+  </div>
+
+  <h3 id="s3-3">8학군과 강남의 교육·주거</h3>
+  <p class="col">한국 손님과 이야기하다 보면 8학군이라는 말이 자주 나옵니다. 외국인 손님에게는 "강남 학군"이라고 풀어서 설명하면 됩니다. 1970년대 중반 한국은 고교평준화를 도입해 학생을 추첨으로 학교에 배정했습니다. 동시에 정부는 강남을 키우려고 강북의 명문 고등학교를 강남으로 옮겼습니다. 서울고, 경기고, 휘문고, 중동고, 경기여고, 숙명여고 같은 학교입니다. 1976년 경기고 이전이 상징적으로 꼽히지만, 이전 시점과 8학군이라는 틀이 만들어진 시점(1970년대 후반~1980년)은 자료마다 조금 다르게 적습니다.</p>
+  <p class="col">8이라는 숫자는 의미 있는 숫자가 아니라, 학군을 나누면서 강남 지역 교육청에 붙은 번호였습니다. 그런데 명문고 이전과 평준화가 겹치면서 이 지역으로 이사하면 좋은 학교에 간다는 인식이 생겼고, 이것이 아파트 수요로 이어졌습니다. 1990년대 들어 학군제가 부분적으로 바뀌었고, 1998년 학군 조정으로 지금은 강남구와 서초구가 8학군에 속합니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">강북(옛 도심)</th><th scope="col">강남(1970년대 이후)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">도시 성격</th><td>600년 넘은 한양 도성, 궁궐과 한옥</td><td>계획 도시, 격자형 도로와 아파트 단지</td></tr>
+        <tr><th scope="row">대표 장소</th><td>경복궁, 종로, 명동</td><td>코엑스, 테헤란로, 강남역</td></tr>
+        <tr><th scope="row">길 모양</th><td>좁고 구불구불한 골목</td><td>폭 40~50m 대로와 블록</td></tr>
+        <tr><th scope="row">역사 자원</th><td>궁, 성곽, 한옥</td><td>선정릉, 봉은사</td></tr>
+        <tr><th scope="row">손님 체험</th><td>전통문화 중심</td><td>현대 도시, 쇼핑, 한류</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-4">테헤란로와 강남역</h3>
+  <h4>테헤란로 이름의 유래 <span class="han">Teheran-ro</span></h4>
+  <p class="col">테헤란로는 선릉역, 역삼역, 강남역을 잇는 폭 50m, 길이 4km 안팎의 큰길입니다. 처음 이름은 삼릉로였습니다. 능 세 곳을 지나는 길이라는 뜻이라고 서울시 자료가 설명합니다. 어느 능 세 곳인지는 자료에서 확인하지 못했습니다. <span class="tag">확인 필요</span> 1977년 6월 17일 방한한 이란 테헤란 시장이 구자춘 서울시장과 도로명 교환에 합의했고, 서울과 테헤란이 자매도시가 되면서 이 길이 테헤란로가 되었습니다. 테헤란에도 서울로라는 길이 있습니다.</p>
+  <p class="col">1990년대 후반에는 정보통신 벤처 기업이 이곳에 몰려 테헤란 밸리라는 이름이 붙었습니다. 지금도 금융, 정보기술, 외국계 기업 사무실이 많은 업무 거리입니다.</p>
+  <h4>강남역 사거리 <span class="han">Gangnam Station</span></h4>
+  <p class="col">강남역은 1982년 12월 23일 지하철 2호선 종합운동장~교대 구간이 개통될 때 문을 열었습니다. 당초 2호선은 순환선이 아니라 왕십리에서 영등포로 가는 계획이었다가, 순환선으로 바뀌면서 강남을 지나게 되었다고 전합니다. 2011년에는 신분당선이 연결되어 강남과 경기 남부가 이어졌습니다. 2025년 통계에서 강남역 일평균 외국인 유동인구는 41,210명입니다. 학원, 병원, 성형·피부 클리닉, 사무실이 밀집한 곳이라 의료 관광객과 유학생이 많이 오갑니다.</p>
+  <h4>손님에게 보여 줄 세부</h4>
+  <p class="col">테헤란로를 걸을 때는 건물 높이와 도로 폭을 함께 보게 하면 좋습니다. 길 양쪽에 고층 사무실이 이어지고, 길 아래로는 2호선이 지나갑니다. 낮에는 직장인, 밤에는 퇴근 후 모임이 많아 시간대마다 분위기가 다릅니다. 한국 손님이 "역삼동 직장인 점심"을 이야기하면 구내식당과 근처 식당 거리가 붐비는 한 시간을 뜻한다고 이해하시면 됩니다. 강남역 일대에서는 지하상가의 규모, 대형 서점과 학원 거리, 지하 연결 통로를 보여 주면 생활의 모습이 잘 전해집니다. 1980년대 초에 지은 지하상가가 지금도 통로로 쓰인다는 점이 서울 지하 도시의 출발을 보여 줍니다.</p>
+  <div class="terms-box col">
+    <p><strong>이름이 같아서 헷갈리는 것</strong></p>
+    <ul>
+      <li>강남역과 강남구청역은 다른 곳입니다. 강남구청역은 7호선·수인분당선입니다.</li>
+      <li>테헤란로는 "삼성역에서 강남역까지"의 큰길 이름이고, 코엑스 앞 대로는 영동대로입니다.</li>
+    </ul>
+  </div>
+
+  <h3 id="s3-5">코엑스와 무역센터</h3>
+  <p class="col">코엑스(COEX)는 Convention &amp; Exhibition의 줄임말입니다. 수출 중심 경제 시기에 외국 바이어에게 한국 상품을 보여 주려고 1979년 한국종합전시장으로 문을 열었습니다. 개관 날짜는 공식 연혁에서도 3월과 7월 표기가 다르므로 "1979년"이라고만 말하는 편이 안전합니다. 그 뒤 1980년대에 이웃한 땅에 한국종합무역센터(KWTC)를 지어 올렸습니다. 1985년 3월 기공식이 있었고, 서울올림픽을 앞둔 1988년에 개관했습니다. 54층, 높이 228m의 트레이드타워는 한동안 한국에서 가장 높은 건물이었습니다. 이 건물에는 무역협회가 입주해 있습니다.</p>
+  <figure>
+    <img src="img/gn-trade-tower.jpg" width="960" height="644" loading="lazy" alt="영동대로 변으로 높이 솟은 무역센터 일대의 건물">
+    <figcaption>영동대로와 무역센터 일대. 54층 트레이드타워는 1988년 올림픽을 앞두고 개관했습니다.
+      <span class="credit">사진: 张元柏 · CC BY-SA 3.0</span></figcaption>
+  </figure>
+  <h4>왜 이곳에 전시장을 지었나</h4>
+  <p class="col">1970년대 한국 경제는 수출로 성장했고, 정부와 무역협회는 외국 구매자가 한자리에서 상품을 보고 계약하는 장소를 원했습니다. 강남은 고속도로와 지하철, 공항으로 가는 길이 모두 닿는 새 도시였기에 알맞은 후보지였습니다. 그래서 코엑스의 출발은 관광지가 아니라 무역 인프라였다는 점을 설명하면 지금의 모습과 연결하기 쉽습니다.</p>
+  <h4>국제 행사의 역사</h4>
+  <ul class="col">
+    <li><strong>1988:</strong> 서울올림픽 개최 직전에 무역센터가 완공되어 해외 손님을 맞았습니다.</li>
+    <li><strong>2000:</strong> 제3차 ASEM(Asia-Europe Meeting) 정상회의를 코엑스가 맡았습니다. 아시아와 유럽 정상이 모인 첫 서울 회의입니다.</li>
+    <li><strong>2010:</strong> G20 서울 정상회의 장소였습니다.</li>
+    <li><strong>2012:</strong> 서울 핵안보정상회의도 코엑스에서 열렸습니다. <span class="tag">확인 필요</span></li>
+  </ul>
+  <p class="col">오늘날 코엑스는 전시장(Hall), 컨벤션센터, 아쿠아리움, 영화관, 쇼핑몰이 한 단지에 합쳐진 복합 시설입니다. 코엑스 맞은편 영동대로 지하에는 철도 노선이 만나는 대규모 복합환승센터와 지하 공간을 조성하는 사업이 진행되어 왔습니다. 완공 시점이 바뀔 수 있으니 손님께는 "공사 중인 구간이 있다"는 정도로 안내하시기 바랍니다. <span class="tag">확인 필요</span></p>
+
+  <h3 id="s3-6">별마당도서관과 코엑스몰의 변신</h3>
+  <p class="col">코엑스몰은 1990년대 말 지하 쇼핑 공간으로 처음 열렸다가, 2014년 11월 약 1년 8개월의 리모델링을 마치고 다시 문을 열었습니다. 그 한가운데 2017년 5월 말 개관한 별마당도서관이 있습니다. 센트럴플라자의 지상 1층과 지하 1층을 터서 만든 약 2,800㎡ 복층 공간이고, 높이 13m의 대형 서가가 세 군데에 있습니다. 보도에 따라 책이 5만 권, 6만 권 이상 등으로 다릅니다. 손이 닿는 아래쪽 칸은 실제 책이고 위쪽은 전시용이라고 하므로, 손님이 "저 책을 다 읽을 수 있느냐"고 물으면 이 점을 알려 주십시오.</p>
+  <figure>
+    <img src="img/gn-starfield-library.jpg" width="960" height="720" loading="lazy" alt="코엑스몰 한가운데 높은 서가가 둘러선 별마당도서관">
+    <figcaption>코엑스 별마당도서관. 높이 13m의 대형 서가가 있는 복층 공간입니다.
+      <span class="credit">사진: Sgroey · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <h4>코엑스몰의 짧은 역사</h4>
+  <p class="col">코엑스몰은 전시장 지하에 있는 대형 쇼핑과 문화 공간으로, 지하 상가와 영화관, 아쿠아리움, 서점이 한곳에 모여 있다는 점이 특징입니다. 2014년 리모델링 이전의 모습을 기억하는 한국 손님은 "예전의 어두운 복도가 이렇게 밝아졌다"고 말하곤 합니다. 지하 공간이라 비, 눈, 더위, 미세먼지와 상관없이 걸을 수 있어 날씨가 나쁜 날의 대안 코스로 좋습니다. 지하철 2호선 삼성역과 바로 이어져 이동하기도 편합니다.</p>
+  <h4>별마당이라는 이름</h4>
+  <p class="col">이름의 뜻은 별이 모이는 마당입니다. 누구나 책을 읽고 쉬고 사진을 찍는 열린 공간으로 설계되어, 입장은 무료입니다. 계절마다 천장 장식과 대형 트리가 바뀌어 사진 명소로도 알려졌고, 가운데 무대에서는 작은 공연과 강연이 열립니다.</p>
+
+  <h3 id="s3-7">봉은사</h3>
+  <h4>천 년 고찰이 도심에 있는 이유 <span class="han">奉恩寺</span></h4>
+  <p class="col">봉은사는 신라 원성왕 10년(794) 연회국사가 견성사라는 이름으로 세운 절로 전합니다. 지금 자리에 오게 된 것은 조선 시대입니다. 성종의 능 선릉이 만들어진 뒤, 능을 지키고 명복을 비는 능침사가 필요했습니다. 1498년 성종의 계비 정현왕후가 절을 크게 고쳐 세우고 은혜를 받든다는 뜻의 봉은(奉恩)이라는 이름을 지었습니다. 그래서 선릉에서 걸어서 갈 수 있는 거리에 있고, 왕릉과 절을 함께 보면 이야기가 이어집니다.</p>
+  <h4>선종의 으뜸 절</h4>
+  <p class="col">조선은 억불 정책을 폈지만 명종 때 문정왕후가 불교를 보호했습니다. 1551년 봉은사는 선종의 수사찰이 되었고 주지로 보우가 임명되었습니다. 1552년에는 승려 시험인 승과가 다시 열려, 선종 시험은 봉은사에서 치렀습니다. 승과는 문정왕후가 승하한 뒤 1566년에 폐지됩니다. 이 시기에 서산대사 같은 이름난 승려가 승과에 합격했다고 전합니다. <span class="tag">확인 필요</span></p>
+  <h4>판전과 추사 김정희 현판 <span class="han">板殿</span></h4>
+  <p class="col">판전은 불경을 새긴 목판을 보관하는 건물입니다. 1855년에 세웠다고 보는 자료와 1856년으로 적은 자료가 있으니, 연도를 말할 때는 "1850년대 중반"이라고 하면 안전합니다. 봉은사에서 가장 오래된 건물로 꼽히며, 화엄경 등 불경 경판 3,479판이 보관되어 있습니다. 현판의 글씨는 추사 김정희가 쓴 것으로 알려졌고, 세상을 떠나기 얼마 전 병중에 쓴 마지막 글씨라고 합니다. 꾸밈없이 어린아이처럼 쓴 듯한 획이 오히려 깊은 인상을 준다는 평이 있습니다. 현판은 서울시 지정 문화유산입니다.</p>
+  <h4>경내에서 볼 순서</h4>
+  <p class="col">일주문을 지나면 왼쪽 위로 판전이 있고, 계단을 따라 올라가면 대웅전(법당)과 미륵대불이 나옵니다. 일주문은 기둥이 한 줄로 서 있는 문으로, 속세와 부처님 세계의 경계를 상징한다고 설명합니다. 대웅전 앞마당은 연등 행사 때 오색 등으로 가득 찹니다. 한국 사찰이 산에 지어지는 일이 많은 데 비해 봉은사는 평지의 도심 사찰이라는 점도 알려 드릴 만합니다. 건물 배치를 보면 이 절이 능을 지키던 절이었다는 흔적이 선릉 쪽 방향에 남아 있다고 합니다. <span class="tag">확인 필요</span></p>
+  <h4>미륵대불과 템플스테이 <span class="han">Temple Stay</span></h4>
+  <p class="col">경내 한가운데에서 가장 눈에 띄는 것은 높이 23m의 미륵대불입니다. 1986년 영암 스님이 발원해 사부대중이 10년에 걸쳐 불사했고, 1996년에 완공되었습니다. 이 불상은 지은 지 30년이 안 된 현대의 작품이라는 점을 손님에게 말씀하시기 바랍니다. 봉은사 건물 대부분은 1939년 큰 불과 6·25전쟁으로 거의 타서 1940년대와 1980년대 전후에 다시 지었기 때문입니다.</p>
+  <figure class="portrait">
+    <img src="img/gn-bongeunsa-mireuk.jpg" width="933" height="1400" loading="lazy" alt="봉은사 경내에 선 높은 미륵대불">
+    <figcaption>봉은사 미륵대불. 높이 23m, 1996년에 완공되었습니다.
+      <span class="credit">사진: S h y numis · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <p class="col">봉은사는 템플스테이를 운영합니다. 해외 여행 플랫폼에서 서울의 사찰 가운데 첫손에 꼽히기도 합니다. 프로그램 시간과 신청 방법은 자주 바뀌므로 봉은사 누리집에서 확인해야 합니다. <span class="tag">확인 필요</span></p>
+  <div class="terms-box col">
+    <p><strong>사찰 예절</strong></p>
+    <ul>
+      <li>대웅전 안에서는 조용히 하고, 불상 앞에서 등을 보이거나 가리키지 않도록 안내합니다.</li>
+      <li>법당에 들어갈 때 모자를 벗고, 사진은 허용 구역에서 찍습니다.</li>
+      <li>봄에는 홍매화, 연등 행사철(부처님오신날 전후)에는 경내가 붐빕니다.</li>
+    </ul>
+  </div>
+
+  <h3 id="s3-8">선릉과 정릉</h3>
+  <h4>조선왕릉 세계유산 <span class="han">宣靖陵</span></h4>
+  <p class="col">선릉(宣陵)은 조선 9대 임금 성종과 계비 정현왕후의 능이고, 정릉(靖陵)은 그들의 아들인 11대 임금 중종의 능입니다. 둘을 합쳐 선정릉이라 부릅니다. 성종은 법전인 경국대전을 완성한 임금으로, 학문과 문화를 키웠습니다. 중종은 연산군을 몰아낸 반정으로 즉위했습니다. 선정릉은 1970년 5월 26일 사적으로 지정되었고, 2009년 6월 26일 스페인 세비야에서 열린 세계유산위원회에서 조선왕릉 40기의 하나로 유네스코 세계유산에 등재되었습니다. 등재 대상은 북한에 있는 2기를 뺀 40기입니다.</p>
+  <figure>
+    <img src="img/gn-seolleung.jpg" width="960" height="432" loading="lazy" alt="선릉과 정릉 일대의 숲과 능역">
+    <figcaption>선릉과 정릉. 성종과 중종의 능이 있는 선정릉은 2009년 세계유산이 되었습니다.
+      <span class="credit">사진: Isra Rulowsinsky · CC0</span></figcaption>
+  </figure>
+  <h4>선릉: 아버지와 어머니의 능</h4>
+  <p class="col">선릉은 1495년 조성되었습니다. 성종의 능과 정현왕후의 능이 같은 구역 안의 서로 다른 언덕에 따로 있는 동원이강(同原異岡) 형식입니다. 두 능을 비교해 보면, 성종의 능에는 둘레돌에 십이지신상을 새긴 병풍석이 있고 정현왕후의 능에는 없다는 점이 눈에 띕니다. 성종의 능이 왕의 격에 맞게 더 화려합니다.</p>
+  <h4>정릉: 옮겨 온 능과 침수</h4>
+  <p class="col">중종은 1544년 승하해 처음에는 고양의 희릉 옆에 모셨습니다. 그런데 1562년 중종의 계비 문정왕후가 풍수를 이유로 지금 자리로 옮겼습니다. 봉은사 주지 보우와 의논했다는 기록이 전합니다. 새 능자리는 지대가 낮아 여름마다 침수가 반복되었고, 문정왕후가 죽은 뒤에도 물이 자주 찼습니다. 결국 중종은 왕비와 합장하지 못하고 단릉으로 남았습니다.</p>
+  <h4>임진왜란 때의 일</h4>
+  <p class="col">1592년 임진왜란 때 왜병이 선릉과 정릉을 파헤쳤습니다. 이 일은 한국 손님에게 아픈 이야기이므로, 사실만 담담히 말씀하시기 바랍니다. 능이 훼손된 뒤 다시 정비되었고, 오늘의 봉분은 그 뒤에 다듬어진 것입니다. 구체적인 경위와 피해 규모는 자료에 따라 서술이 다르므로 단정하지 마시기 바랍니다. <span class="tag">확인 필요</span></p>
+  <h4>왕릉을 도심 한가운데서 걷는 즐거움</h4>
+  <p class="col">선정릉은 지하철 2호선 선릉역이나 9호선 선정릉역에서 걸어서 갈 수 있고, 주변이 높은 빌딩이라 숲과 빌딩이 한 장면에 담기는 풍경이 인상적입니다. 한국 사람들이 점심시간에 산책하는 곳이기도 하여 "서울 사람들의 도심 속 쉼터"라고 소개할 수 있습니다. 사진을 찍을 때는 정자각과 홍살문을 앞에 두고 뒤로 빌딩이 보이는 구도가 많이 찍힙니다. 능침 구역은 일반 관람객이 들어갈 수 없으므로, 산책로에서 멀리 보는 방식임을 미리 알려 두시기 바랍니다. <span class="tag">확인 필요</span></p>
+  <h4>능 읽는 법</h4>
+  <ul class="col">
+    <li><strong>홍살문:</strong> 붉은 문. 신성한 구역의 입구입니다.</li>
+    <li><strong>정자각:</strong> 제사를 지내는 T자형 건물입니다.</li>
+    <li><strong>재실:</strong> 제사를 맡은 관리가 몸을 정결히 하던 건물입니다.</li>
+    <li><strong>신도(참도):</strong> 정자각 앞 돌길입니다. 높은 쪽은 혼령, 낮은 쪽은 임금의 길이라고 설명합니다.</li>
+    <li><strong>능침:</strong> 봉분이 있는 구역입니다. 석상과 석양, 석호가 지킵니다.</li>
+  </ul>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">선릉</th><th scope="col">정릉</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">주인</th><td>성종과 정현왕후</td><td>중종</td></tr>
+        <tr><th scope="row">형식</th><td>동원이강(두 능이 다른 언덕)</td><td>단릉</td></tr>
+        <tr><th scope="row">조성</th><td>1495년(성종 능), 1530년(정현왕후 안장)</td><td>1544년 승하, 1562년 현 위치로 이장</td></tr>
+        <tr><th scope="row">특징</th><td>성종 능에 십이지신 병풍석</td><td>침수가 잦았던 능역</td></tr>
+        <tr><th scope="row">임진왜란</th><td>1592년 왜병이 파헤침</td><td>1592년 왜병이 파헤침</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-9">압구정·청담과 강남스타일, K-스타로드</h3>
+  <h4>「강남스타일」과 세계의 강남 <span class="han">Gangnam Style</span></h4>
+  <p class="col">2012년 7월 15일 가수 싸이가 「강남스타일」 뮤직비디오를 공개했습니다. 161일 만인 2012년 12월 21일(미국 시간) 유튜브에서 단일 영상으로는 처음으로 조회수 10억 건을 넘겼습니다. 노래 제목은 강남에 사는 사람처럼 세련되게 산다는 뜻으로, 곡은 강남의 소비 문화를 익살스럽게 비튼 것이라는 해석이 있습니다. 이 곡 덕분에 외국인이 서울에서 강남을 가장 먼저 떠올리게 되었습니다. 이후 영상은 2023년 12월 50억 조회수를 넘었습니다.</p>
+  <h4>한양쇼핑센터에서 청담동까지</h4>
+  <p class="col">압구정동과 청담동은 1970년대 한강변 아파트 단지가 들어선 뒤 한국의 패션, 미용, 연예 산업이 모인 동네로 자랐습니다. 1979년 한양쇼핑센터(현 갤러리아백화점)가 문을 열면서 압구정은 강남 쇼핑의 출발점이 되었고, 청담동에는 연예 기획사와 패션 매장, 병원이 많습니다. 손님이 강남의 한류와 미용에 관심이 있으면 이 동네를 연결해서 말씀하시기 바랍니다.</p>
+  <h4>K-스타로드 <span class="han">K-Star Road</span></h4>
+  <p class="col">강남구는 한류 스타를 주제로 관광 코스를 만들었습니다. 지하철 압구정로데오역 2번 출구에서 청담사거리까지 약 1km 구간에 한류 그룹을 상징하는 곰 모양 아트토이(강남돌) 조형물이 이어집니다. 2015년에 조성이 시작되었고 2016년 3월에 대표 강남돌이 추가되어 모두 17~18개로 보도되었습니다. 개수는 자료마다 달라서 "열일곱 개 안팎"이라고 말하는 편이 맞습니다. 이후 제막은 3차까지 있었고, 조형물 속 그룹이 대부분 2~3세대라 새로 바뀐 것이 없다는 지적도 있으므로 최신 상태는 현장에서 확인하시기 바랍니다. <span class="tag">확인 필요</span></p>
+  <div class="terms-box col">
+    <p><strong>한류 코스 요령</strong></p>
+    <ul>
+      <li>압구정 로데오와 청담동은 코엑스에서 걷기에는 멉니다. 지하철이나 택시를 쓰는 동선을 잡습니다.</li>
+      <li>사람 얼굴 사진이 중심인 가게와 간판은 촬영 허락 문제가 있으니 조형물과 거리 풍경 위주로 안내합니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-4"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">코엑스와 강남은 한 번에 다 걸을 수 없습니다. 반나절 코스(약 3시간)와 하루 코스로 나누어 짜면 됩니다. 아래 여섯 지점은 선정릉에서 시작해 압구정으로 끝나는 순서입니다. 정차 지점마다 보이는 것 하나를 앞 절 이야기에 묶었습니다. 실제 걷는 시간과 출구 번호는 출장 전에 다시 확인해야 합니다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 선정릉역~선릉 <span class="han">宣靖陵 Seonjeongneung Royal Tombs</span></h3>
+  <p class="col">왕릉 두 곳과 십이지신 병풍석, 재실, 숲길이 있는 도심 안의 세계유산입니다. 지하철 2호선 선릉역이나 9호선 선정릉역에서 걸어서 갑니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 성종의 능에 둘러진 십이지신 병풍석과 홍살문, 정자각. 뒤로 보이는 고층 빌딩과 숲이 한 장면에 담깁니다.</li>
+    <li><strong>이어지는 이야기:</strong> 1495년 조성된 동원이강의 선릉, 1562년 옮겨 온 단릉 정릉, 2009년 세계유산 등재(2절 연표, 3절 선릉과 정릉).</li>
+    <li><strong>다음 자리로:</strong> "이 능을 지키고 명복을 빌던 절이 바로 근처에 있습니다. 먼저 이 길을 따라 걸으며 지금의 강남을 보고 가겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-2">② 테헤란로 걷기 <span class="han">Teheran-ro</span></h3>
+  <p class="col">폭 50m의 대로입니다. 1977년의 이름 교환과 1990년대 후반 벤처 밸리 이야기를 이곳에서 합니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 길 양쪽에 이어진 고층 사무실과 도로 폭. 길 아래로 2호선이 지나갑니다(머리 사진).</li>
+    <li><strong>이어지는 이야기:</strong> 삼릉로에서 테헤란로로 바뀐 1977년, 능 세 곳을 지난다는 옛 이름(3절 테헤란로와 강남역). 1절 여는 질문의 "50년 만의 도시"가 이 길에서 보입니다.</li>
+    <li><strong>다음 자리로:</strong> "이 큰길을 따라 삼성역까지 가면, 이 도시의 첫 간판이던 전시장이 나옵니다."</li>
+  </ul>
+
+  <h3 id="s4-3">③ 삼성역·코엑스 <span class="han">COEX</span></h3>
+  <p class="col">무역센터와 국제 행사의 역사, 별마당도서관, 코엑스몰이 모인 곳입니다. 삼성역 5, 6번 출구 쪽이 코엑스 입구에 가깝습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 별마당도서관의 높이 13m 서가와 손이 닿는 칸의 실제 책, 위쪽의 전시용 책.</li>
+    <li><strong>이어지는 이야기:</strong> 1979년 한국종합전시장, 1988년 무역센터, 2000 ASEM과 2010 G20, 2014년 재개장과 2017년 별마당도서관(3절 코엑스와 무역센터, 별마당도서관).</li>
+    <li><strong>다음 자리로:</strong> "최신식 지하 도시에서 길 하나만 건너면 794년에 세운 절이 나옵니다."</li>
+  </ul>
+
+  <h3 id="s4-4">④ 봉은사 <span class="han">奉恩寺 Bongeunsa Temple</span></h3>
+  <p class="col">미륵대불, 판전과 추사 현판, 템플스테이가 있는 코엑스 맞은편의 천 년 고찰입니다. 9호선 봉은사역 쪽에서 들어갑니다. 선정릉에서 봉은사로 이어 가는 순서가 이야기하기 가장 좋고, 봉은사에서 코엑스까지는 도로 하나를 건너면 되어 이동 시간이 짧습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 일주문을 지나 왼쪽 위의 판전 현판, 그리고 높이 23m의 미륵대불.</li>
+    <li><strong>이어지는 이야기:</strong> 1498년 선릉의 능침사로 중창(1절 외울 것 3), 1551~1552년 선종 수사찰과 승과, 1855~1856년 판전(2절 연표, 3절 봉은사). 건물 대부분은 1939년 큰 불과 6·25전쟁 뒤에 다시 지었습니다.</li>
+    <li><strong>다음 자리로:</strong> "천 년 된 절을 나왔으니, 50년 만에 바뀐 도시의 얼굴을 보러 강남역 사거리로 가 보겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 강남역 사거리 <span class="han">Gangnam Station</span></h3>
+  <p class="col">1982년 개통, 강남 대로 풍경, 의료와 교육 거리를 봅니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 지하상가의 규모와 지하 연결 통로, 대형 서점과 학원 거리.</li>
+    <li><strong>이어지는 이야기:</strong> 1982년 12월 23일 2호선 개통, 8학군과 명문고 이전, 2025년 외국인 유동인구 일평균 41,210명(3절 8학군, 테헤란로와 강남역).</li>
+    <li><strong>다음 자리로:</strong> "이제 이 도시가 세계에 이름을 알린 동네로 가겠습니다. 걷기에는 멀어서 택시로 이동합니다."</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 압구정 로데오·청담 <span class="han">K-Star Road</span></h3>
+  <p class="col">택시로 이동해 K-스타로드와 강남스타일, 한류를 말합니다. 하루 코스일 때 오후 늦게 넣습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 압구정로데오역 2번 출구에서 청담사거리 쪽으로 이어진 곰 모양 강남돌 조형물.</li>
+    <li><strong>이어지는 이야기:</strong> 2012년 「강남스타일」 10억 조회수, 2015~2016년 K-스타로드 조성, 한명회의 정자 압구정(2절 연표, 3절 압구정·청담).</li>
+    <li><strong>마무리 말:</strong> "조선의 능에서 시작해 세계의 한류까지, 한 동네에서 시간을 거슬러 오르내리는 길이었습니다."</li>
+  </ul>
+
+  <h3 id="s4-7">코스 짜기</h3>
+  <p class="col">하루 코스라면 오전에 선정릉과 봉은사로 역사를 보고, 점심 뒤 코엑스와 별마당도서관, 오후 늦게 강남역이나 압구정으로 옮겨 도시와 한류를 보는 흐름을 권합니다. 역사에서 현대로 시간이 흐르는 순서라서 손님이 한국의 변화를 한 번에 따라가기 쉽습니다. 손님의 관심이 쇼핑이나 의료라면 ③ ⑤ ⑥을 먼저 두고 시간을 늘립니다.</p>
+</section>
+
+<section id="s5">
+  <h2 id="h2-5"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 "논밭과 과수원이던 한강 남쪽 땅은 어떻게 50년 만에 테헤란로와 코엑스가 선 도시가 되었고, 그 한복판에 왜 왕릉과 천 년 된 절이 남아 있을까요?"에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 봅니다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>1963년 서울에 편입될 때 이 땅은 약 1만 5천 명이 사는 농촌이었습니다. 1969년 한남대교와 1970년 경부고속도로가 열리자 정부가 토지구획정리사업으로 도로와 땅을 정리해 계획 도시를 만들었고, 1975년 강남구가 생겼으며 1979년 코엑스, 1982년 2호선, 1988년 올림픽이 이어졌습니다. 왕릉과 절이 남은 까닭은 개발 훨씬 전인 1495년에 선릉이 들어서고 1498년 봉은사가 능을 지키는 절로 다시 세워졌기 때문입니다. 두 곳은 도시가 생기기 전부터 있던 자리이고, 선정릉은 2009년 세계유산이 되었습니다. (근거: 1절 외울 것, 2절 연표, 3절 영동 개발과 강남의 탄생, 3절 봉은사)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>"지금 보시는 큰길이 테헤란로이고, 오른쪽 건물이 코엑스입니다. 이 동네는 50년 전만 해도 배와 배추를 키우던 논밭이었습니다. 1970년 전후에 정부가 길을 놓고 땅을 정리해 계획해서 만든 도시입니다. 그런데 이 유리 빌딩 사이에 조선 왕의 능과 천 년 된 절이 그대로 있습니다. 오늘은 옛것과 새것이 한 동네에 어떻게 함께 있는지 걸으며 이야기하겠습니다."</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어집니다.</p>
+  <div class="terms-box col">
+    <p>"강남은 한강 남쪽이라는 뜻입니다. 1963년 서울에 들어올 때는 인구가 1만 5천 명 가까운 농촌이었습니다. <span class="tag">줄일 때 생략</span> 그전에는 영등포 동쪽이라는 뜻으로 영동이라고 불렀습니다.</p>
+    <p>이 땅을 바꾼 것은 길이었습니다. 1969년 한남대교와 1970년 경부고속도로가 열렸고, 정부는 땅 주인에게서 일정 비율의 땅을 내놓게 해 도로를 만들고 나머지를 반듯하게 정리해 돌려주었습니다. 1975년 강남구가 생겼고 아파트와 학교, 지하철 2호선이 들어섰습니다. <span class="tag">줄일 때 생략</span> 1977년에는 서울과 테헤란이 자매도시가 되어 길 이름을 서로 바꾸었고, 그래서 이 길이 테헤란로입니다.</p>
+    <p>코엑스는 1979년 한국종합전시장으로 시작했습니다. 수출로 성장하던 시절 외국 구매자에게 한국 상품을 보여 주는 무역 시설이었습니다. 1988년 올림픽, 2000년 ASEM, 2010년 G20을 치른 국제 행사장이고, 지금은 2017년 문을 연 별마당도서관이 얼굴입니다. <span class="tag">줄일 때 생략</span> 아래쪽 칸은 실제 책이고 위쪽은 전시용이라고 합니다.</p>
+    <p>그런데 길 건너에는 794년에 세운 봉은사가 있습니다. 1498년 선릉을 지키는 절로 다시 세워졌고, 가까운 선정릉에는 성종과 중종이 모셔져 있습니다. 2009년 세계유산이 된 조선왕릉 40기의 하나입니다. <span class="tag">줄일 때 생략</span> 봉은사 판전의 현판은 추사 김정희의 글씨로 알려졌습니다.</p>
+    <p>그리고 2012년 「강남스타일」이 세계에 이 동네를 알렸습니다. 옛 능과 천 년 고찰, 계획 도시와 한류가 한 동네에 모여 있습니다. 이제 선정릉부터 걸어 보겠습니다."</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답의 뼈대</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">강남이 무슨 뜻인가요?</th><td>한강 남쪽. 1975년 강남구가 생기면서 이름이 굳었고, 그 전에는 영등포 동쪽이라 영동이라 불렀습니다.</td><td>3절 강남이라는 이름</td></tr>
+        <tr><th scope="row">└ 꼬리: 왜 남쪽이라는 상대적인 이름인가요?</th><td>강북이 서울의 옛 도심이므로 강 남쪽이라는 이름이 붙었다고 설명하면 이해하기 쉽습니다.</td><td>3절 강남이라는 이름</td></tr>
+        <tr><th scope="row">왜 이렇게 계획된 도시처럼 보이나요?</th><td>1969년 한남대교와 1970년 경부고속도로 이후 토지구획정리사업으로 만든 계획 도시입니다.</td><td>3절 영동 개발과 강남의 탄생</td></tr>
+        <tr><th scope="row">└ 꼬리: 왜 하필 강남이었나요?</th><td>인구 압력, 빈 땅, 아파트 지구와 지하철 같은 정책 유인이 겹쳤습니다. 안보 시각도 있었다고 설명합니다.</td><td>3절 왜 강남이었나</td></tr>
+        <tr><th scope="row">테헤란로는 왜 이란 도시 이름인가요?</th><td>1977년 서울과 테헤란이 자매도시가 되며 도로명을 서로 바꾸었습니다. 원래는 삼릉로였습니다.</td><td>2절 연표, 3절 테헤란로</td></tr>
+        <tr><th scope="row">└ 꼬리: 테헤란에도 서울로가 있나요?</th><td>있습니다. 도로명을 서로 교환했습니다.</td><td>3절 테헤란로</td></tr>
+        <tr><th scope="row">선정릉은 무엇인가요?</th><td>성종과 중종의 왕릉입니다. 2009년 세계유산에 오른 조선왕릉 40기의 하나입니다.</td><td>3절 선릉과 정릉</td></tr>
+        <tr><th scope="row">└ 꼬리: 왜 중종은 왕비와 따로 있나요?</th><td>1562년 지금 자리로 옮긴 능이 지대가 낮아 침수가 잦았고, 합장하지 못하고 단릉으로 남았습니다.</td><td>3절 정릉</td></tr>
+        <tr><th scope="row">봉은사는 몇 년 된 절인가요?</th><td>794년 창건이라 전합니다. 건물 대부분은 1940년대와 1980년대 전후에 새로 지었고, 판전은 19세기 건물입니다.</td><td>3절 봉은사</td></tr>
+        <tr><th scope="row">└ 꼬리: 미륵대불도 옛것인가요?</th><td>1996년 완공한 현대 작품입니다. 높이 23m입니다.</td><td>3절 미륵대불과 템플스테이</td></tr>
+        <tr><th scope="row">별마당도서관 책을 읽어도 되나요?</th><td>입장은 무료입니다. 손이 닿는 칸은 실제 책, 위쪽은 전시용이라고 보도되었습니다.</td><td>3절 별마당도서관</td></tr>
+        <tr><th scope="row">강남스타일은 어디를 노래한 건가요?</th><td>강남의 도시 이미지입니다. 압구정과 청담 일대가 배경으로 자주 언급됩니다.</td><td>3절 압구정·청담</td></tr>
+        <tr><th scope="row">8학군이란?</th><td>강남구·서초구 일대의 고등학교 학군입니다. 1970년대 명문고 이전과 평준화가 겹쳐 생긴 말입니다.</td><td>3절 8학군</td></tr>
+        <tr><th scope="row">└ 꼬리: 8이라는 숫자에 뜻이 있나요?</th><td>없습니다. 학군을 나누면서 붙은 번호입니다.</td><td>3절 8학군</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-5">부산과 잇는 이야기</h3>
+  <ul class="col">
+    <li><strong>센텀시티와 벡스코:</strong> 부산 해운대의 센텀시티와 벡스코(BEXCO, 부산전시컨벤션센터)는 코엑스와 같은 컨벤션 도시 모델입니다. 벡스코는 2000년대 초에 열렸습니다. <span class="tag">확인 필요</span> "서울에 코엑스가 있다면 부산엔 벡스코"라고 비교하면 부산 출신 손님에게 쉽게 전해집니다.</li>
+    <li><strong>해운대와 강남:</strong> 해운대 마린시티의 고층 아파트 풍경은 강남의 계획형 도시를 떠올리게 합니다. 다만 두 곳이 같은 방식으로 만들어진 것은 아니므로 풍경 비교에 그치는 편이 좋습니다.</li>
+    <li><strong>사찰:</strong> 봉은사가 서울 도심의 능침사라면 부산 도심에는 범어사처럼 산에 기댄 큰 절이 있습니다. 도시 속 절과 산속 절의 차이를 비교할 수 있습니다. <span class="tag">확인 필요</span></li>
+  </ul>
+</section>
+
+<section id="s6">
+  <h2 id="h2-6"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">원고는 반나절 코스를 약 3시간으로 봅니다. 예정 180분을 가정하고, 일정이 밀려 160분만 남은 경우를 함께 준비합니다. 지점별 시간은 원고에 없으므로 아래 배분은 모두 가정이고 현장에서 다시 잽니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">예정 180분(가정)</th><th scope="col">20분 단축, 160분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>① 선정릉 → ② 테헤란로 걷기 → ③ 코엑스·별마당도서관 → ④ 봉은사. 시간이 남으면 ⑤ 강남역</td><td>① → ③ → ④. ② 테헤란로는 이동하며 한두 문장으로 말합니다</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>① 선정릉 입구나 ② 테헤란로 첫머리에서 전체 해설</td><td>① 앞에서 '줄일 때 생략'을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음). 시간이 남으면 말죽거리와 압구정 한명회 이야기를 이동 중에</td><td>8학군, 삼릉로 이름 교환, 말죽거리와 압구정 이야기, 판전 연도 차이, 능 읽는 법, 숫자로 보는 변화, 부산 비교</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">고를 이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">조선 왕실·역사</th><td>① ④</td><td>선릉과 정릉의 두 능 비교, 봉은사가 능침사였던 이야기, 임진왜란 때의 일(사실만)</td></tr>
+        <tr><th scope="row">불교·사찰</th><td>④</td><td>판전과 추사 현판, 미륵대불, 템플스테이, 도심 사찰</td></tr>
+        <tr><th scope="row">현대 도시·경제</th><td>② ③</td><td>삼핵도시, 1977년 테헤란로, 무역 인프라로 시작한 코엑스, 국제 행사의 역사</td></tr>
+        <tr><th scope="row">쇼핑·의료·교육</th><td>③ ⑤ ⑥</td><td>코엑스몰, 강남역 지하상가와 의료·학원 거리, 8학군</td></tr>
+        <tr><th scope="row">한류</th><td>⑥</td><td>강남스타일, K-스타로드, 압구정과 청담의 패션·미용·연예 산업</td></tr>
+        <tr><th scope="row">날씨가 나쁜 날</th><td>③</td><td>지하로 걷는 코엑스몰과 별마당도서관</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">현장 요령</h3>
+  <ul class="col">
+    <li><strong>집합 장소:</strong> 삼성역 5, 6번 출구 쪽이 코엑스 입구에 가깝습니다. 선릉에서 시작하면 선정릉역 출구 앞, 봉은사는 9호선 봉은사역 쪽입니다. 출구 번호는 현장에서 한 번 확인하시기 바랍니다. <span class="tag">확인 필요</span></li>
+    <li><strong>혼잡:</strong> 코엑스몰은 주말과 연휴, 크리스마스 장식 기간에 별마당 앞이 붐빕니다. 먼저 인원수를 센 뒤 집합 위치를 약속합니다.</li>
+    <li><strong>왕릉:</strong> 입장 시간, 휴관일, 입장료는 시기마다 다릅니다. 한 줄만 확인합니다. 서울시 자료에 따르면 3~10월 06:00~21:00, 11~1월 월요일 휴관 사례가 있습니다. <span class="tag">확인 필요</span></li>
+    <li><strong>걷는 거리:</strong> 선정릉 숲길은 완만하지만 흙길입니다. 신발과 날씨를 미리 알립니다.</li>
+    <li><strong>사찰:</strong> 경내는 종교 공간입니다. 단체가 크면 나누어 조용히 설명합니다.</li>
+    <li><strong>점심:</strong> 코엑스몰 푸드코트가 단체에 편합니다. 특정 식당을 추천하지 않고 선택하게 합니다.</li>
+    <li><strong>공사:</strong> 삼성동 일대는 대규모 개발 공사가 이어졌습니다. 길이 막힌 곳은 당일 확인합니다. <span class="tag">확인 필요</span></li>
+  </ul>
+
+  <h3 id="s6-4">현장 실무</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">상태</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">단체 버스 하차·주차</th><td>하차 위치와 주차 가능 여부. 원고에 없습니다</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">대기·재집결</th><td>삼성역 5, 6번 출구 쪽(코엑스 입구), 선정릉역 출구 앞, 9호선 봉은사역 쪽을 후보로 둡니다. 찾기 쉬운 곳을 하나 정해 손님에게 사진으로 보여 줍니다</td><td><span class="tag">확인 필요</span> 출구 번호는 현장에서</td></tr>
+        <tr><th scope="row">우천·혼잡 대안</th><td>지하로 이어지는 코엑스몰과 별마당도서관. 지하철 2호선 삼성역과 바로 이어집니다. 주말과 크리스마스 장식 기간에는 별마당 앞이 붐빕니다</td><td><span class="tag">확인 필요</span> 당일 혼잡</td></tr>
+        <tr><th scope="row">화장실·식사</th><td>화장실 위치는 원고에 없습니다. 점심은 코엑스몰 푸드코트가 단체에 편하고, 특정 식당은 추천하지 않습니다</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">이동 수단</th><td>압구정 로데오와 청담동은 코엑스에서 걷기에 멀어 지하철이나 택시로 이동합니다</td><td><span class="tag">확인 필요</span> 동선</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-5">운영시간·휴무·요금·예약</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">선정릉 운영시간·휴관</th><td>서울시 자료에 3~10월 06:00~21:00, 11~1월 월요일 휴관 사례가 있습니다. <span class="tag">확인 필요</span></td><td>국가유산청 궁능유적본부 선정릉 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">선정릉 요금</th><td>원고에 요금이 없습니다. <span class="tag">확인 필요</span></td><td>국가유산청 궁능유적본부 선정릉 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">선정릉 관람 구역</th><td>능침 구역은 들어갈 수 없고 산책로에서 멀리 봅니다. <span class="tag">확인 필요</span></td><td>선정릉 공식 안내, 현장</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">봉은사 개방·요금</th><td>원고에 시간과 요금이 없습니다. <span class="tag">확인 필요</span></td><td>봉은사 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">템플스테이</th><td>프로그램 시간과 신청 방법이 자주 바뀝니다. <span class="tag">확인 필요</span></td><td>봉은사 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">코엑스·별마당도서관</th><td>별마당도서관 입장은 무료로 보도되었습니다. 운영시간은 원고에 없습니다. <span class="tag">확인 필요</span></td><td>코엑스 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">영동대로 지하 공사·삼성동 공사</th><td>완공 시점이 바뀔 수 있고, 길이 막힌 곳이 있을 수 있습니다. <span class="tag">확인 필요</span></td><td>당일 현장 확인</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">K-스타로드 조형물 현황</th><td>개수는 17~18개로 자료마다 다르고 최신 상태는 현장에서 봅니다. <span class="tag">확인 필요</span></td><td>강남구청 안내, 현장</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">예약</th><td>단체 입장·해설 예약 필요 여부는 원고에 없습니다. <span class="tag">확인 필요</span></td><td>각 시설 공식 안내</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-7"><span class="num">7</span>영어 용어</h2>
+  <h3 id="s7-1">도시와 지명</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>강남</td><td>Gangnam (south of the Han River)</td></tr>
+        <tr><td>영동</td><td>Yeongdong (east of Yeongdeungpo)</td></tr>
+        <tr><td>토지구획정리사업</td><td>land readjustment project</td></tr>
+        <tr><td>계획 도시</td><td>planned city</td></tr>
+        <tr><td>삼핵도시</td><td>three-center city plan</td></tr>
+        <tr><td>8학군</td><td>the 8th school district</td></tr>
+        <tr><td>고교평준화</td><td>high school equalization policy</td></tr>
+        <tr><td>테헤란로</td><td>Teheran-ro (Teheran Road)</td></tr>
+        <tr><td>자매도시</td><td>sister city</td></tr>
+        <tr><td>경부고속도로</td><td>Gyeongbu Expressway</td></tr>
+        <tr><td>한남대교(제3한강교)</td><td>Hannam Bridge</td></tr>
+        <tr><td>말죽거리</td><td>Malchukgeori (Horse-gruel Street)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-2">코엑스와 업무 지구</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>코엑스</td><td>COEX (Convention &amp; Exhibition Center)</td></tr>
+        <tr><td>무역센터</td><td>World Trade Center Seoul</td></tr>
+        <tr><td>전시장</td><td>exhibition hall</td></tr>
+        <tr><td>국제회의장</td><td>convention center</td></tr>
+        <tr><td>정상회의</td><td>summit</td></tr>
+        <tr><td>아시아·유럽 정상회의</td><td>ASEM (Asia-Europe Meeting)</td></tr>
+        <tr><td>별마당도서관</td><td>Starfield Library</td></tr>
+        <tr><td>복합환승센터</td><td>integrated transit hub</td></tr>
+        <tr><td>벤처 기업</td><td>venture company</td></tr>
+        <tr><td>지하 쇼핑몰</td><td>underground shopping mall</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-3">봉은사와 선정릉</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>사찰</td><td>Buddhist temple</td></tr>
+        <tr><td>능침사</td><td>tomb-guarding temple</td></tr>
+        <tr><td>미륵불</td><td>Maitreya Buddha</td></tr>
+        <tr><td>판전</td><td>Panjeon (woodblock repository hall)</td></tr>
+        <tr><td>경판</td><td>woodblock for Buddhist scriptures</td></tr>
+        <tr><td>현판</td><td>hanging signboard</td></tr>
+        <tr><td>템플스테이</td><td>Temple Stay</td></tr>
+        <tr><td>능</td><td>royal tomb</td></tr>
+        <tr><td>홍살문</td><td>red-spiked gate (Hongsalmun)</td></tr>
+        <tr><td>정자각</td><td>T-shaped ritual hall (Jeongjagak)</td></tr>
+        <tr><td>재실</td><td>ritual preparation lodge (Jaesil)</td></tr>
+        <tr><td>병풍석</td><td>screen stone around the burial mound</td></tr>
+        <tr><td>십이지신상</td><td>zodiac animal carvings</td></tr>
+        <tr><td>사적</td><td>Historic Site</td></tr>
+        <tr><td>세계유산</td><td>UNESCO World Heritage</td></tr>
+        <tr><td>동원이강</td><td>same ridge, different hills (separate mounds in one precinct)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-4">한류</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>한류</td><td>Korean Wave (Hallyu)</td></tr>
+        <tr><td>강남스타일</td><td>Gangnam Style</td></tr>
+        <tr><td>K-스타로드</td><td>K-Star Road</td></tr>
+        <tr><td>아트토이</td><td>art toy</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-8"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 봅니다.</p>
+  <details class="col">
+    <summary>1. 강남 개발의 시작점이 된 두 가지 사건과 연도는?</summary>
+    <p>1969년 12월 제3한강교(한남대교) 개통, 1970년 7월 경부고속도로 전 구간 개통입니다. 이어 서울시가 한강 남쪽 개발 계획을 본격 추진했고 땅은 토지구획정리사업으로 정리했습니다. (근거: 2절 연표, 3절 영동 개발과 강남의 탄생)</p>
+  </details>
+  <details class="col">
+    <summary>2. 강남이라는 이름이 굳은 때와, 그 전에 쓰던 이름은?</summary>
+    <p>1975년 10월 1일 강남구가 생기면서 굳었고, 그 전에는 영등포의 동쪽이라는 뜻의 영동(永東)이라는 이름이 먼저 쓰였습니다. (근거: 2절 연표, 3절 강남이라는 이름)</p>
+  </details>
+  <details class="col">
+    <summary>3. 테헤란로의 옛 이름과 이름이 바뀐 과정은?</summary>
+    <p>옛 이름은 삼릉로입니다. 1977년 6월 방한한 테헤란 시장이 서울시장과 도로명 교환에 합의했고 자매도시가 되면서 테헤란로가 되었습니다. 능 세 곳이 어느 능인지는 확인하지 못했습니다. (근거: 3절 테헤란로와 강남역)</p>
+  </details>
+  <details class="col">
+    <summary>4. 코엑스가 치른 국제 행사 세 가지는?</summary>
+    <p>2000년 제3차 ASEM, 2010년 G20 서울 정상회의, 그리고 1988년 올림픽 직전 무역센터 완공으로 해외 손님을 맞은 일입니다. 개관 날짜는 3월과 7월 표기가 달라 "1979년"이라고만 말합니다. (근거: 2절 연표, 3절 코엑스와 무역센터)</p>
+  </details>
+  <details class="col">
+    <summary>5. 봉은사가 선릉과 한 짝이라는 말의 뜻은?</summary>
+    <p>성종의 능 선릉이 만들어진 뒤 능을 지키고 명복을 비는 능침사가 필요했고, 1498년 정현왕후가 견성사를 크게 고쳐 세우며 봉은사라 이름 지었습니다. 선릉에서 걸어서 갈 수 있는 거리입니다. (근거: 2절 연표, 3절 봉은사)</p>
+  </details>
+  <details class="col">
+    <summary>6. 선릉과 정릉은 어떻게 다른가요?</summary>
+    <p>선릉은 성종과 정현왕후의 능으로 두 능이 다른 언덕에 있는 동원이강이고 성종 능에 십이지신 병풍석이 있습니다. 정릉은 중종의 단릉으로, 1562년 옮겨 온 터가 낮아 침수가 잦았습니다. (근거: 3절 선릉과 정릉)</p>
+  </details>
+  <details class="col">
+    <summary>7. 8학군이라는 말은 어떻게 생겼나요?</summary>
+    <p>1970년대 중반 고교평준화와 강북 명문고의 강남 이전이 겹치면서, 이 지역으로 이사하면 좋은 학교에 간다는 인식이 생겼습니다. 8은 의미 있는 숫자가 아니라 학군에 붙은 번호이고, 지금은 강남구와 서초구가 8학군입니다. (근거: 3절 8학군과 강남의 교육·주거)</p>
+  </details>
+  <details class="col">
+    <summary>8. 「강남스타일」은 언제 공개되어 얼마 만에 10억 건을 넘겼나요?</summary>
+    <p>2012년 7월 15일 공개되어 161일 만인 12월 21일(미국 시간)에 유튜브 단일 영상으로 처음 10억 건을 넘겼습니다. (근거: 2절 연표, 3절 압구정·청담과 강남스타일)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-9"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">원고의 출처</h3>
+  <p class="col">본문은 「서울 주요 관광지 해설 자료」의 코엑스와 강남 원고를 바탕으로 합니다. 1절의 여는 질문과 외울 것, 2절의 전환점과 시대별 이야기, 4절의 정차 지점별 '이어지는 이야기'와 '다음 자리로', 5절의 30초 도입·3분 해설·꼬리 질문, 6절의 일정 가정과 실무 표, 8절은 공부용으로 원고의 사실만 써서 새로 썼습니다. 원고의 사진 자리 가운데 사진 목록에 없는 세 곳(강남역 일대, 봉은사 판전, K-스타로드)은 사진을 넣지 않았습니다.</p>
+
+  <h3 id="s9-2">참고 자료</h3>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>봉은사 창건(794), 1498 중창, 1939 화재, 미륵대불 23m</td><td><a href="https://mediahub.seoul.go.kr/archives/2001774">서울시 내 손안에 서울, 도심 속 천년고찰 봉은사</a></td></tr>
+        <tr><td>판전 현판 크기, 경판 수, 시도문화유산 구분</td><td><a href="https://encykorea.aks.ac.kr/Article/E0023985">한국민족문화대백과, 봉은사 김정희서 판전 현판</a></td></tr>
+        <tr><td>1551 선종 수사찰, 1552 승과</td><td><a href="https://encykorea.aks.ac.kr/Article/E0023980">한국민족문화대백과, 봉은사</a></td></tr>
+        <tr><td>선릉·정릉 조성, 정릉 이장, 임진왜란 침해, 사적 지정</td><td><a href="https://encykorea.aks.ac.kr/Article/E0028673">한국민족문화대백과, 선릉과 정릉</a></td></tr>
+        <tr><td>선정릉 구성, 병풍석, 세계유산 등재</td><td><a href="https://mediahub.seoul.go.kr/archives/2002081">서울시 내 손안에 서울, 선릉과 정릉</a></td></tr>
+        <tr><td>강남구 연혁(1963, 1975, 1976~1988)</td><td><a href="https://www.gangnam.go.kr/etc/50th/legacy/history.html">강남구청, 개청 50주년 연혁</a></td></tr>
+        <tr><td>한남대교, 경부고속도로, 강남 개발 배경</td><td><a href="https://mediahub.seoul.go.kr/archives/2012883">서울시 내 손안에 서울, 강남은 어떻게 개발됐을까</a></td></tr>
+        <tr><td>테헤란로 이름 교환(1977)</td><td><a href="https://m.seoul.co.kr/news/2017/07/06/20170706016005">서울신문, 서울미래유산 그랜드투어 강남</a></td></tr>
+        <tr><td>2호선 강남 구간 개통(1982.12.23)</td><td><a href="https://mediahub.seoul.go.kr/archives/2012200">서울시 내 손안에 서울, 서울 지하철 50년사</a></td></tr>
+        <tr><td>코엑스 개관과 ASEM 2000</td><td><a href="https://www.coex.co.kr/coex-40th-anniversary-history/">코엑스, 40주년 연혁</a></td></tr>
+        <tr><td>별마당도서관 규모, 코엑스몰 재개장</td><td><a href="https://mediahub.seoul.go.kr/archives/1094120">서울시 내 손안에 서울, 코엑스몰 새 명소 별마당도서관</a></td></tr>
+        <tr><td>8학군과 명문고 이전</td><td><a href="https://m.seoul.co.kr/news/2023/07/23/20230723500060">서울신문, 강남 8학군은 어떻게 교육 1번지가 됐나</a></td></tr>
+        <tr><td>말죽거리 유래</td><td><a href="https://mediahub.seoul.go.kr/archives/2016756">서울시 내 손안에 서울, 서울 지명에 숨어 있는 말 이야기</a></td></tr>
+        <tr><td>강남스타일 10억 조회수</td><td><a href="https://seoul.co.kr/news/life/2012/12/22/20121222800045">서울신문, 강남스타일 유튜브 10억 뷰 돌파</a></td></tr>
+        <tr><td>K-스타로드 구성</td><td><a href="https://www.gangnam.go.kr/board/article/1397/view.do?mid=fm0503">강남구청, K-STAR ROAD 3차 조성 제막식</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-3">운영 정보</h3>
+  <p class="col">운영 정보 확인일: 2026-12-10. 6절의 운영시간·휴무·요금·예약은 원고에 있는 것만 적었고, 원고에 없거나 자주 바뀌는 것은 '확인 필요'로 두었습니다. 방문 전에 선정릉, 봉은사, 코엑스의 공식 안내로 다시 확인합니다.</p>
+
+  <h3 id="s9-4">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 작가와 조건을 표시합니다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">작가</th><th scope="col">이용조건</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><td>테헤란로와 영동대로 교차로</td><td>kallerna</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>한남대교에서 본 한강 (2022년)</td><td>Twotwo2019</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>영동대로와 무역센터 일대</td><td>张元柏</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>코엑스 별마당도서관</td><td>Sgroey</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>봉은사 미륵대불</td><td>S h y numis</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>선릉과 정릉</td><td>Isra Rulowsinsky</td><td>CC0</td><td>Wikimedia Commons</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 코엑스와 강남</footer>
+
+</div>
+</div>
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
+</body>
+</html>

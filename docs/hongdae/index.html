@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="hongdae">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgf2vr0">
+<script src="../app/data.js?v=mxgf2vr0" defer></script>
+<script src="../app/app.js?v=mxgf2vr0" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>홍대 일대 해설 · 출장 전 공부용</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+.toc .toc-title { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; font-weight: 700; }
+h4 { font-family: var(--font-head); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; margin: 0.5rem 0 0; }
+.note h4 { margin: 0; }
+details { border-top: 1px solid var(--line); padding-block: 0.6rem; }
+details summary { cursor: pointer; font-weight: 700; }
+details p { margin-top: 0.5rem; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media print { details { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">홍대 일대</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="hongdae">
+  <div class="g-hero"><img src="img/hd-hongik-gate.jpg" alt=""></div>
+  <h1 class="g-q long">작업실이 모인 미술대학 앞 주택가는 어떻게 외국인이 하루 4만 명 넘게 찾는 거리가 되었을까요?</h1>
+  <p class="g-lede">머리 사진에서 홍익대학교 정문 앞 거리를 보십시오. 지금은 외국인 손님이 가장 많이 찾는 거리 끝에 있지만, 1955년 4월에 대학이 상수동의 이 자리로 교사를 지어 옮겨 온 것이 동네 이야기의 첫 장입니다. &quot;홍대&quot;라는 이름도 이 대학 이름을 줄인 말입니다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>1955년 홍익대학교가 상수동으로 옮겨 왔습니다.</span></summary><p>홍대는 홍익대학교의 줄임말이고, 대학이 옮겨 오면서 미술 동네가 시작되었습니다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1992년 SKA가 문을 열었고 2001년 클럽 데이가 시작되었습니다.</span></summary><p>1990년대에 클럽과 라이브 공연장이 모여 한국 인디 음악의 무대가 되었고, 클럽 데이가 그 상징입니다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>임대료가 오르자 상권이 옮겨 갔습니다.</span></summary><p>유행이 퍼질수록 임대료가 올라 상권은 합정, 상수, 연남동, 망원동으로 번졌고, 이를 젠트리피케이션이라고 부릅니다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>경의선숲길은 6.3km이고 2016년 5월 21일에 전 구간이 열렸습니다.</span></summary><p>연남동의 연트럴파크는 옛 경의선 철길이 공원이 된 곳입니다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>2025년 외국인 유동인구는 일평균 40,213명입니다.</span></summary><p>증가율은 10.5%였고, 2021년 12월에 홍대 문화예술 관광특구로 지정되었습니다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 출장 전 공부용</p>
+  <h1>홍대 일대</h1>
+  <p class="lede">미술대학 앞 작업실 동네가 인디 음악과 거리 공연을 거쳐 외국인이 가장 많이 찾는 문화 상권이 된 마포구 서교동 일대입니다.</p>
+  <figure>
+    <img src="img/hd-hongik-gate.jpg" width="960" height="623" alt="홍익대학교 정문">
+    <figcaption>홍익대학교 정문. 대학 이름을 줄인 말이 동네 이름이 되었습니다.
+      <span class="credit">사진: Minseong Kim · CC BY-SA 4.0</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <p class="toc-title">차례</p>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인 필요</span> 표시는 자료마다 다르거나 방문 전에 공식 안내로 다시 확인해야 하는 내용입니다. 근거는 9절에 있습니다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-1"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  
+  <p class="col">이 장을 다 읽으면 이 질문에 "대학, 클럽과 인디, 임대료, 철길 공원, 거리 공연"의 순서로 답할 수 있습니다. 답은 5절에서 직접 말해 봅니다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">홍대 일대는 홍익대학교 정문 앞에서 시작해 서교동, 동교동, 합정동, 상수동으로 이어지는 상권을 말합니다. 지도에 경계선이 그어진 행정구역은 아닙니다. 대학 이름을 줄여 부르던 말이 동네 이름이 된 곳입니다. 손님에게는 "대학가였던 동네가 어떻게 한국 청년 문화의 무대가 되었는지"를 중심으로 설명하면 흐름이 잡힙니다.</p>
+  <p class="col">이야기는 세 겹으로 정리하면 편합니다. 첫째는 미술대학이 있어서 작업실과 화실이 모였고 그것이 거리 미술과 클럽 문화로 이어진 겹입니다. 둘째는 임대료가 오르면서 상권이 연남동, 망원동, 합정, 상수동으로 번져 간 겹입니다. 셋째는 옛 철길이 공원이 된 경의선숲길과 K-팝 거리 공연이 외국인 손님을 끌어들인 겹입니다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>서울 마포구 서교동·동교동·합정동·상수동 일대. 지하철 2호선·공항철도·경의중앙선 홍대입구역, 2호선·6호선 합정역, 6호선 상수역이 주변에 있습니다.</td></tr>
+        <tr><th scope="row">이름의 뜻</th><td>홍익대학교의 줄임말입니다. 2021년 12월 공식 명칭은 "홍대 문화예술 관광특구"로 정해졌습니다.</td></tr>
+        <tr><th scope="row">관광특구</th><td>서교동, 동교동, 합정동, 상수동 일대 약 1.13㎢가 2021년 12월에 홍대 문화예술 관광특구로 지정되었습니다(마포구 발표를 보도한 기사 기준).</td></tr>
+        <tr><th scope="row">대학 이전</th><td>홍익대학교는 1955년 4월에 마포구 상수동의 현재 자리로 교사를 새로 지어 옮겼습니다.</td></tr>
+        <tr><th scope="row">대표 거리</th><td>홍대 걷고싶은거리(어울마당로 일대, 약 500m), 레드로드, 홍대 놀이터 주변, 경의선 책거리, 연남동 경의선숲길(연트럴파크)</td></tr>
+        <tr><th scope="row">외국인 유동인구</th><td>서울AI재단이 분석한 2025년 통계에서 일평균 40,213명이고, 1년 새 10.5% 늘어 증가율이 서울 관광지 가운데 가장 높은 쪽에 속했습니다(뉴시스, 2026년 7월 22일 보도).</td></tr>
+        <tr><th scope="row">주요 손님</th><td>K-팝과 거리 공연, 카페와 편집숍, 야간 문화를 찾는 개별 여행객과 젊은 층이 중심입니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-2"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">홍대 일대는 하나의 사건으로 만들어진 곳이 아니어서 전환점을 먼저 보여 드리면 손님 질문에 답하기 쉽습니다. 여섯 전환점을 보고, 연표와 시대별 이야기로 넘어갑니다. 지명과 사건을 깊게 다룬 이야기는 3절에 있습니다.</p>
+
+  <h3 id="s2-1">전환점</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">전환점</th><th scope="col">무엇이</th><th scope="col">왜</th><th scope="col">지금 남은 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1955 대학 이전</th><td>홍익대학교가 마포구 상수동의 현재 자리에 교사를 지어 옮김</td><td>1949년 미술과, 1954년 미술학부를 두며 미술대학이 자람</td><td>정문 앞 거리, 미술 동네의 이미지</td></tr>
+        <tr><th scope="row">1984 작업실의 이동</th><td>망원동 일대 지하 작업실이 홍수로 침수되자 작업실이 와우산 일대로 옮겨 옴</td><td>월세가 낮은 곳이 필요했음(보증금 100만 원에 월세 8만 원, "108작업실")</td><td>작업하는 사람이 모이는 동네라는 바탕</td></tr>
+        <tr><th scope="row">1990년대 클럽과 인디</th><td>댄스 클럽과 라이브 클럽이 모이고 1992년 SKA가 문을 엽니다 <span class="tag">줄기</span></td><td>기성 유흥가와 다른 "대안적 놀이 문화의 공간"이 생겼다고 서울시 자료가 설명</td><td>SKA(지금도 운영), 라이브 공연장, 인디 음악의 이미지</td></tr>
+        <tr><th scope="row">2001~2002 행사의 시작</th><td>2001년 3월 클럽 데이, 2002년 홍대 놀이터 주말 프리마켓</td><td>공연과 창작물이 상품이 되는 과정이 행사로 자리 잡음</td><td>매달 마지막 금요일의 클럽 데이(현장 확인 필요), 놀이터 주변 골목</td></tr>
+        <tr><th scope="row">2010~2016 철도와 숲길</th><td>2010년 공항철도 개통, 2012~2016년 경의선숲길 개장 <span class="tag">줄기</span></td><td>공항에서 직접 오게 되었고, 지하화된 철길 위가 공원이 됨. 임대료가 오르며 상권이 연남동·망원동으로 번짐</td><td>6.3km 경의선숲길, 경의선 책거리, 연트럴파크</td></tr>
+        <tr><th scope="row">2016~2025 거리와 관광특구</th><td>2016~2017년 걷고싶은거리 조성, 2021년 관광특구 지정 <span class="tag">줄기</span></td><td>거리 공연과 K-팝 체험을 찾는 외국인이 늘었음</td><td>어울마당로 약 500m, 약 1.13㎢ 특구, 일평균 40,213명(2025)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-2">연표</h3>
+  <p class="col"><span class="tag">줄기</span>는 해설의 줄기로 삼을 사건입니다. 연도는 한국민족문화대백과, 서울시 미디어허브, 서울관광 자료에서 확인한 것을 적었습니다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era"><th colspan="2" scope="colgroup">조선 시대와 일제강점기</th></tr>
+        <tr><td class="year">1424</td><td>효령대군이 마포 쪽 한강가에 희우정을 세웠다고 전합니다. 훗날 월산대군이 고쳐 망원정이 됩니다.</td></tr>
+        <tr><td class="year">일제강점기</td><td>당인리 발전소에 석탄을 나르던 철길(당인선)을 따라 일대가 형성되었습니다. 이 철길 자리가 훗날 경의선숲길 일부와 이어집니다.</td></tr>
+        <tr class="era"><th colspan="2" scope="colgroup">해방 이후 대학가의 형성</th></tr>
+        <tr><td class="year">1946</td><td>홍익대학교의 전신 홍문대학관이 용산 원효로 흥국사에서 문을 엽니다.</td></tr>
+        <tr><td class="year">1949</td><td>6월에 홍익대학으로 이름을 바꾸고 미술과를 둡니다.</td></tr>
+        <tr><td class="year">1954</td><td>3월에 미술학부를 신설합니다.</td></tr>
+        <tr><td class="year">1955</td><td>4월에 마포구 상수동의 현재 자리에 교사를 지어 이전합니다. 일대가 대학가가 됩니다. <span class="tag">줄기</span></td></tr>
+        <tr class="era"><th colspan="2" scope="colgroup">1970~1980년대 작업실 동네</th></tr>
+        <tr><td class="year">1970년대</td><td>미술대학 성장에 따라 미술을 배우려는 사람이 모이고 화실이 늘어납니다.</td></tr>
+        <tr><td class="year">1984</td><td>홍수로 망원동 일대 주택 지하 작업실이 침수되자 작업실이 와우산 일대로 옮겨 옵니다. 월세가 낮아 "108작업실", "208화실" 같은 이름이 붙었습니다.</td></tr>
+        <tr class="era"><th colspan="2" scope="colgroup">1990년대 클럽과 인디</th></tr>
+        <tr><td class="year">1990년대 초</td><td>댄스 클럽과 라이브 클럽이 모이기 시작하고, 미술대학 학생들이 거리와 담벼락을 꾸미기 시작합니다.</td></tr>
+        <tr><td class="year">1992</td><td>록 카페형 댄스 클럽의 시초로 꼽히는 SKA가 문을 엽니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1990년대 중반</td><td>한국 인디 음악이 홍대 앞의 두 밴드에서 시작되었다는 평가가 있습니다. 같은 무렵 카페와 대형 클럽이 들어서며 상업화가 진행됩니다.</td></tr>
+        <tr class="era"><th colspan="2" scope="colgroup">2000년대 알려지는 홍대 앞</th></tr>
+        <tr><td class="year">2000년대 초</td><td>거리 정비와 걷고 싶은 거리 사업이 진행되어 서교365 가건물이 철거되고 길이 넓어졌습니다.</td></tr>
+        <tr><td class="year">2001</td><td>3월에 클럽 데이가 시작됩니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2002</td><td>홍대 놀이터에서 주말 프리마켓이 열리기 시작합니다.</td></tr>
+        <tr><td class="year">2005</td><td>경의선 열차 운행이 멈춘 해로 알려져 있습니다. 철길 지하화 시점은 자료마다 2005년과 2008년으로 갈립니다.</td></tr>
+        <tr class="era"><th colspan="2" scope="colgroup">2010년대 확장과 공원화</th></tr>
+        <tr><td class="year">2010</td><td>경의중앙선과 공항철도가 홍대입구역에 들어오며 외국인 방문이 늘어납니다.</td></tr>
+        <tr><td class="year">2011</td><td>1월에 클럽 데이가 117회로 한 차례 막을 내립니다. 경의선숲길 조성도 이 해에 시작됩니다.</td></tr>
+        <tr><td class="year">2012</td><td>4월에 경의선숲길 1단계 대흥동 구간 760m가 열립니다.</td></tr>
+        <tr><td class="year">2015</td><td>6월에 연남동 구간이 열리며 "연트럴파크"로 불립니다. 2월 27일에는 라이브클럽협동조합이 클럽 데이를 다시 엽니다.</td></tr>
+        <tr><td class="year">2016</td><td>5월 21일에 경의선숲길 전 구간 6.3km가 열립니다. 10월 27일에는 경의선 책거리가 개관합니다. 홍대 걷고싶은거리 공사도 10월에 시작됩니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2017</td><td>7월까지 어울마당로 약 500m 구간의 걷고싶은거리 정비가 이어집니다.</td></tr>
+        <tr class="era"><th colspan="2" scope="colgroup">2020년대</th></tr>
+        <tr><td class="year">2021</td><td>12월에 홍대 문화예술 관광특구로 지정됩니다.</td></tr>
+        <tr><td class="year">2025</td><td>서울AI재단 분석에서 홍대 일대 외국인 유동인구가 일평균 40,213명, 전년 대비 10.5% 증가로 나타납니다. <span class="tag">줄기</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-3">시대별 이야기</h3>
+  <h4>해방 이후: 대학이 옮겨 온 주택가</h4>
+  <p class="col">홍익대학교는 1955년 상수동으로 옮겨 왔고, 일대는 해방 뒤 정리된 주택가였습니다. 1970년대부터 화실이 늘었고 1984년 홍수 뒤에는 작업실이 와우산 쪽으로 모였습니다. 월세가 보증금 100만 원에 8만 원 수준이어서 "108작업실"이라는 별명이 붙었습니다. 작업하는 사람이 모이면 전시와 음악이 따라온다는 점이 이 시기 이야기의 줄기입니다. 일대가 원래 해방 뒤 정리된 주택가였다는 점도 함께 말씀하시면 좋습니다. 자세한 이야기는 3절 홍익대학교와 미술대학에서 봅니다.</p>
+  <h4>1990년대: 클럽과 인디의 무대</h4>
+  <p class="col">1992년 SKA가 열리고 라이브 클럽이 모이면서 홍대 앞은 대안적 놀이 문화의 공간이 되었습니다. 같은 시기 상업화도 빨라졌습니다. 2001년 3월 클럽 데이와 2002년 홍대 놀이터 프리마켓이 뒤를 이었습니다. 클럽 데이는 2011년 1월 117회로 한 차례 멈췄다가 2015년 2월 다시 열렸습니다. 한국 인디 음악이 홍대 앞의 두 밴드에서 시작되었다는 평가가 있으나 평가의 성격이 강하니 "그렇게 보는 시각이 있다"로 전합니다. 자세한 이야기는 3절에서 봅니다.</p>
+  <h4>2000~2010년대: 철길이 공원이 되고 상권이 번지다</h4>
+  <p class="col">2005년 무렵 경의선이 지하로 들어가고, 2012년부터 2016년까지 숲길이 단계별로 열렸습니다. 2010년에는 공항철도가 닿아 외국인이 늘었고, 임대료가 오르자 상권은 연남동과 망원동으로 번졌습니다. 경의선숲길은 2012년 4월 대흥동 구간 760m가 먼저 열렸고, 2015년 6월 연남동 구간, 2016년 5월 21일 전 구간 6.3km가 이어졌습니다. 같은 해 10월 27일에는 경의선 책거리가 개관했습니다. 철길을 지하로 옮긴 시점은 2005년과 2008년으로 자료가 갈립니다.</p>
+  <h4>2020년대: 관광특구와 외국인 손님</h4>
+  <p class="col">2016~2017년 걷고싶은거리가 정비되고 2021년 12월 관광특구로 지정되었습니다. 2025년 외국인 유동인구는 일평균 40,213명으로, 증가율이 서울 관광지 가운데 가장 높은 쪽이었습니다. 손님에게는 "이 동네를 하루에 외국인 4만 명이 찾는다"는 숫자로 시작해 "70년 전에는 대학이 막 이사 온 조용한 주택가였다"로 이어 가면 변화의 폭이 선명해집니다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-3"><span class="num">3</span>깊이 읽기</h2>
+  <p class="col">홍대의 고유한 주제를 나누어 읽습니다. 앞쪽은 대학과 음악, 거리 문화, 가운데는 젠트리피케이션과 철길 공원, 뒤쪽은 교통, 가게, 지명, 외국인 손님과 자료가 갈리는 대목입니다.</p>
+
+  <h3 id="s3-1">홍익대학교와 미술대학</h3>
+  <p class="col">홍대 문화의 출발점은 대학입니다. 홍익대학교는 1946년 4월에 용산 원효로의 흥국사에서 홍문대학관이라는 이름으로 시작했습니다. 1948년에 재단법인 홍익학원이 인가를 받으며 홍익대학관이 되었고, 1949년 6월에 홍익대학으로 개편되면서 미술과를 두었습니다. 1954년 3월에 미술학부가 생겼고, 1955년 4월에 마포구 상수동의 지금 자리에 교사를 새로 지어 옮겼습니다. 여기까지가 한국민족문화대백과에서 확인한 흐름입니다. 학교 소개 자료마다 초기 교명과 이전 시점이 조금씩 다르게 적혀 있어서, 연도를 말씀하실 때는 백과사전 값을 쓰는 것이 안전합니다.</p>
+  <h4>대학이 거리에 남긴 것 <span class="han">Art school effect</span></h4>
+  <p class="col">홍익대학교는 미술과 디자인으로 이름난 대학입니다. 1970년대부터 미술대학이 커지면서 입시 화실과 작업실이 일대에 늘었습니다. 1984년 홍수 뒤에는 망원동과 청기와주유소 일대 주택의 차고나 지하 작업실이 와우산 쪽으로 옮겨 왔다고 서울시 자료는 설명합니다. 월세가 낮은 이 작업실들은 보증금 100만 원에 월세 8만 원이어서 "108작업실"이라는 별명이 붙었습니다. 작업하는 사람이 모이면 전시와 술자리, 음악이 따라옵니다. 홍대 앞 문화의 바탕은 이렇게 값싼 작업 공간에서 나왔습니다.</p>
+  <p class="col">1990년대 초에는 홍익대 미술대학 학생들이 담벼락과 거리 곳곳을 그림으로 꾸미기 시작했습니다. 영문 위키백과는 1993년을 첫 스트리트 아트 페스티벌로 적지만 근거 표시가 없는 서술이어서 확인이 더 필요합니다 <span class="tag">확인 필요</span>. 손님에게는 "학생들이 벽을 캔버스처럼 썼다"는 정도로 짧게 말씀하시면 됩니다.</p>
+  <p class="col">일대는 원래 주거지였습니다. 해방 뒤 서교토지구획정리사업으로 반듯하게 정리된 주택가였고 중산층이 사는 좋은 동네로 알려졌습니다. 그 주택가 1층이 하나둘 카페와 화실, 가게로 바뀌며 지금의 골목 상권이 되었습니다. 그래서 홍대 골목을 걸으면 단독주택을 개조한 카페가 많습니다.</p>
+
+  <h3 id="s3-2">1990년대 인디 음악과 클럽 문화</h3>
+  <p class="col">1990년 이후 홍대 앞에는 댄스 클럽과 라이브 클럽이 모여들었습니다. 서울시 자료는 이 시기 홍대 앞이 기성 유흥가와 다른 "대안적 놀이 문화의 공간"이 되었다고 설명합니다. 1992년에 문을 연 SKA는 록 카페형 댄스 클럽의 시초로 꼽히며 지금도 운영됩니다. 라이브 공연장 가운데 하나인 Spangle은 1996년에 열렸다고 Korea Times는 소개합니다.</p>
+  <figure>
+    <img src="img/hd-live-club-street.jpg" width="960" height="1025" loading="lazy" alt="홍대 앞 거리">
+    <figcaption>홍대 거리. 클럽과 라이브 공연장이 모여 있던 동네의 모습입니다.
+      <span class="credit">사진: U0894629 · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <h4>인디의 뜻 <span class="han">indie</span></h4>
+  <p class="col">인디는 독립(independent)의 줄임말입니다. 큰 기획사나 방송에 기대지 않고 자기 곡을 만들고 작은 공연장에서 팬을 만나는 음악을 부르는 말입니다. 영문 위키백과는 한국 인디 씬이 1990년대 중반 홍대 앞의 두 밴드, Sister's Barbershop과 Crying Nut에서 시작되었다고 볼 수 있다고 정리합니다. 이 서술은 평가의 성격이 강하니 "그렇게 보는 시각이 있다"로 전하시기를 권합니다.</p>
+  <p class="col">같은 시기 카페와 대형 클럽, 개성 있는 가게가 상업 자본과 결합하며 상업화도 빨라졌다고 서울시 자료는 분석합니다. 지하철 6호선 개통 등으로 유동 인구가 늘어난 것도 이 흐름을 밀었습니다. 문화 공간이 유명해질수록 상업 공간으로 성격이 바뀌는 과정이 여기서 시작됩니다.</p>
+
+  <h3 id="s3-3">클럽 데이와 프리마켓</h3>
+  <p class="col">클럽 데이는 입장 팔찌 한 장으로 여러 클럽을 오가며 즐기는 행사입니다. 2001년 3월에 시작했습니다. 2008년에서 2009년 초까지 중단된 시기가 있었고 2011년 1월에 117회를 끝으로 문을 닫았습니다. 4년 쉰 뒤 2015년 2월 27일에 라이브클럽협동조합이 다시 열었고, 지금은 매달 마지막 금요일에 진행합니다(영문 위키백과 기준이며 운영 방식은 바뀔 수 있어 현장 확인이 필요합니다 <span class="tag">확인 필요</span>).</p>
+  <p class="col">홍대 놀이터에서는 2002년부터 주말마다 프리마켓이 열렸습니다. 작가가 직접 만든 물건을 파는 시장이어서 미술대학 동네의 성격과 어울렸습니다. 두 행사 모두 "공연과 창작물이 상품이 되는 과정"을 보여 주는 사례입니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">클럽 데이</th><th scope="col">프리마켓</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">시작</th><td>2001년 3월</td><td>2002년(홍대 놀이터)</td></tr>
+        <tr><th scope="row">성격</th><td>팔찌 하나로 여러 클럽을 이용하는 음악 행사</td><td>창작자가 직접 파는 주말 시장</td></tr>
+        <tr><th scope="row">중단과 재개</th><td>2011년 1월 117회로 중단, 2015년 2월 재개</td><td>이 자료에서는 중단 기록을 확인하지 못했습니다.</td></tr>
+        <tr><th scope="row">손님에게 말할 점</th><td>밤 문화와 라이브 음악</td><td>수공예품과 낮 시간 구경거리</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-4">걷고싶은거리와 버스킹</h3>
+  <p class="col">홍대 앞이 널리 알려지는 데는 공공 사업의 역할도 컸습니다. 서울시 자료는 2000년대부터 2010년 무렵까지 "걷고 싶은 거리" 사업 등 공공 지원이 늘면서 홍대 앞이 유명해졌다고 설명합니다. 2000년대 초 거리 정비 때는 서교365 가건물이 철거되어 길이 넓어졌습니다.</p>
+  <p class="col">지금 관광 안내에서 말하는 홍대 걷고싶은거리는 서울시가 2016년 10월부터 2017년 7월까지 어울마당로 107부터 155-1까지 약 500m 구간에 조성한 곳입니다(한국관광공사 자료). 한쪽에 버스킹 구역이 있고 야외 전시, 광장 무대, 만남의 광장이 이어집니다. 금요일부터 일요일에는 차 없는 거리가 운영된다고 안내하지만, 시행 요일은 바뀔 수 있으니 현장에서 확인하세요 <span class="tag">확인 필요</span>.</p>
+  <figure>
+    <img src="img/hd-walking-street.jpg" width="960" height="1280" loading="lazy" alt="주말의 홍대 거리">
+    <figcaption>홍대 거리의 주말. 걷고싶은거리 일대는 주말에 특히 붐빕니다.
+      <span class="credit">사진: U0894629 · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <h4>레드로드와 거리 공연 <span class="han">Red Road</span></h4>
+  <p class="col">영문 위키백과는 홍대의 주 도로를 붉게 칠한 "레드로드"로 소개합니다. 이 길과 발전소 광장 일대는 서울시 사진 기사에도 버스킹 공연 장면으로 나옵니다. 서울시는 매년 서울 거리 공연 사업을 하며 2025년 6월 21일과 22일에는 나도 버스커 페스티벌 버스킹 경연대회를 열었습니다. 거리 공연은 정해진 구역에서 허가를 받아 하는 것이 원칙이라는 점을 손님에게 알려 주시면 좋습니다 <span class="tag">확인 필요</span>.</p>
+  <p class="col">홍대 거리 공연의 특징은 장르가 다양하다는 점입니다. 밴드와 싱어송라이터뿐 아니라 댄스 팀이 많습니다. 버스킹은 이른 저녁부터 밤까지 이어지고, 같은 자리에서 시간대마다 다른 팀을 볼 수 있습니다.</p>
+
+  <h3 id="s3-5">젠트리피케이션: 상권이 옮겨 간 길</h3>
+  <p class="col">젠트리피케이션(gentrification)은 낡은 동네가 유명해져 사람이 몰리면 임대료가 오르고, 처음 동네를 만든 가게와 작업실이 밀려나는 현상입니다. 홍대 앞은 한국에서 가장 자주 인용되는 사례입니다.</p>
+  <ul class="col">
+    <li><strong>1단계 작업실의 이동:</strong> 임대료가 오르자 작가와 작업실은 합정, 상수 쪽으로 옮겨 갔습니다. 영문 위키백과도 고급 브랜드 매장이 들어서며 작가들이 합정역 쪽으로 밀렸다고 서술합니다.</li>
+    <li><strong>2단계 연남동:</strong> 연남동은 화교 상권이 있던 주택가였다가 경의선 철길을 따라 골목 술집과 카페 상권으로 바뀌었습니다(뉴시스 2017년 기획 기사). 경의선숲길 연남동 구간이 열린 2015년 이후 폭발적으로 커졌습니다.</li>
+    <li><strong>3단계 망원동:</strong> 골목이 "망리단길"로 알려지며 인기를 얻었고, 주민이 떠나는 문제가 서울시 기사에 나옵니다.</li>
+  </ul>
+  <p class="col">숫자 하나를 들면 서교동 평당 월 임대료는 서울시 상권분석서비스 기준 2021년 1분기 148,284원에서 2023년 1분기 190,553원으로 2년간 약 29% 올랐다는 인용이 있습니다. 다만 이 값은 블로그가 인용한 것이어서 원자료를 확인하지 못했습니다 <span class="tag">확인 필요</span>. 서울연구원 설문을 보도한 뉴시스 2017년 기사는 임대료가 크게 오른 상점이 있다고 전합니다. 서울시는 2015년 무렵 신촌, 홍대, 합정 등 6개 지역에서 건물주가 임대료 인상을 자제하겠다고 약속하는 "상생협약"을 추진했습니다. 이 사업은 서울시가 광역자치단체 가운데 처음으로 종합 대책을 낸 것으로 소개되어 있으나 추진 시점은 자료에 명확히 적혀 있지 않습니다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">홍대 앞</th><th scope="col">연남동</th><th scope="col">망원동</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">뜨기 전 모습</th><td>미술대학 앞 작업실과 주택가</td><td>화교 상권이 있던 주택가</td><td>재래시장과 주택가</td></tr>
+        <tr><th scope="row">전환의 계기</th><td>1990년대 클럽과 인디 문화</td><td>경의선 철길이 공원이 된 일</td><td>골목 상점이 SNS에서 알려진 일</td></tr>
+        <tr><th scope="row">대표 분위기</th><td>공연, 클럽, 거리 문화</td><td>공원 산책과 골목 카페</td><td>"망리단길"의 작은 가게</td></tr>
+        <tr><th scope="row">손님에게 하는 말</th><td>한국 청년 문화의 원조</td><td>철길 위 공원</td><td>동네 사람이 사는 곳에 생긴 상권</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-6">합정·상수·망원으로 번진 동네</h3>
+  <p class="col">홍대 앞에서 밀려난 작업실과 가게가 어디로 갔는지 아는 것도 설명의 재료입니다. 서울시 자료와 언론 보도를 종합하면 합정, 상수, 연남동, 망원동 순으로 이야기가 이어집니다.</p>
+  <ul class="col">
+    <li><strong>합정:</strong> 양화나루 근처의 조개우물에서 이름이 나온 곳입니다. 홍대의 작가들이 밀려가며 갤러리와 작은 가게가 생겼다고 알려져 있습니다.</li>
+    <li><strong>상수:</strong> 홍익대학교가 자리한 동입니다. 대학 이전 이후 주택가에 작업실과 카페가 들어섰습니다.</li>
+    <li><strong>연남동:</strong> 화교 상권이 있던 주택가였습니다. 경의선숲길이 열린 뒤 골목 술집과 카페 상권으로 바뀌었습니다.</li>
+    <li><strong>망원동:</strong> 조선의 정자 망원정에서 이름이 나온 곳이고, 2016년 전후 골목 상점이 알려지면서 "망리단길"이란 별명이 붙었습니다.</li>
+  </ul>
+  <div class="terms-box col">
+    <p><strong>설명할 때 주의할 점</strong></p>
+    <ul>
+      <li>젠트리피케이션은 누가 잘못했다는 이야기로 하지 않고 일어난 일과 날짜만 전합니다.</li>
+      <li>임대료 숫자는 출처가 블로그인 값이 있으니 "통계 인용에 따르면"이라고 단서를 달아 주세요.</li>
+      <li>가게 이름을 추천하지 말고 거리와 동네 이름 중심으로 안내합니다.</li>
+    </ul>
+  </div>
+
+  <h3 id="s3-7">경의선숲길과 연트럴파크</h3>
+  <p class="col">경의선은 서울역에서 문산 방면으로 이어지는 철도입니다. 이 가운데 홍대 일대 지상 구간의 열차 운행이 2005년에 중단되고 철로가 지하로 옮겨 가면서 폐선 부지가 생겼습니다. 서울시 보도에는 2005년에 지하화를 시작했다고 쓰인 글이 있고, 다른 자료는 2008년부터 지하화 공사가, 2011년부터 숲길 조성이 이루어졌다고 설명합니다. 자료마다 연도가 갈리므로 손님에게는 "2000년대 중반 이후 철길이 지하로 들어가고 그 위가 공원이 되었다"고 말씀하시면 됩니다.</p>
+  <figure>
+    <img src="img/hd-yeonnam-street.jpg" width="960" height="640" loading="lazy" alt="연남동 경의선숲길 산책로">
+    <figcaption>연남동 경의선숲길. 옛 철길 자리라서 공원이 길쭉합니다.
+      <span class="credit">사진: 한국관광공사 · KOGL Type 1</span></figcaption>
+  </figure>
+  <h4>구간별 개장 <span class="han">Gyeongui Line Forest Park</span></h4>
+  <ul class="col">
+    <li><strong>1단계:</strong> 2012년 4월에 대흥동 구간 760m가 열렸습니다.</li>
+    <li><strong>연남동 구간:</strong> 2015년 6월에 열렸고 "연남동 센트럴파크"를 줄인 애칭인 연트럴파크로 불립니다.</li>
+    <li><strong>3단계와 전 구간:</strong> 와우교, 신수동, 원효로를 잇는 1,446m가 마무리되어 2016년 5월 21일에 전 구간이 열렸습니다. 전체 길이는 6.3km, 면적은 102,008㎡입니다.</li>
+    <li><strong>비용:</strong> 한국철도시설공단이 상부 부지를 무상으로 제공했고 서울시가 공사비 457억 원을 썼습니다.</li>
+  </ul>
+  <h4>경의선 책거리 <span class="han">Gyeongui Line Book Street</span></h4>
+  <p class="col">2016년 10월 27일에 개관한 책거리는 홍대입구역 6번 출구에서 와우교까지 약 250m 구간에 기차 모양 부스를 놓은 책 테마 거리입니다. 부지는 한국철도시설공단이 무상으로 제공했고 공사비 33억 8,000만 원은 마포애경타운의 공공기여로 마련되었다는 보도가 있습니다. 서울시 자료는 마포구에 출판사가 3,600여 곳 있다는 점을 살린 도시 재생형 문화 공간이라고 소개합니다. "클럽의 홍대"에 책이 들어선 점이 흥미로운 대목입니다.</p>
+  <div class="terms-box col">
+    <p><strong>손님께 이렇게 말하세요</strong></p>
+    <ul>
+      <li>"예전에 기차가 다니던 길입니다. 철길을 지하로 옮기고 그 위를 공원으로 만들었습니다."</li>
+      <li>"연트럴파크는 별명이고, 정식 이름은 경의선숲길입니다."</li>
+    </ul>
+  </div>
+
+  <h3 id="s3-8">교통이 만든 홍대</h3>
+  <p class="col">홍대 앞이 외국인에게 열린 데는 철도의 역할이 컸습니다. 지하철 2호선과 6호선이 일찍부터 일대를 지나며 서울 시민의 접근성이 좋아졌고, 서울시 자료는 6호선 개통 등으로 유동 인구가 늘었다고 설명합니다. 2010년에는 경의중앙선과 공항철도가 홍대입구역에 닿으면서 외국인 관광객이 늘었다고 같은 자료는 적고 있습니다. 공항에서 환승 없이 이어지는 노선이라는 점이 홍대를 여행 첫날과 마지막 날의 단골 행선지로 만들었습니다.</p>
+  <p class="col">철도는 지명과 상권에도 흔적을 남겼습니다. 일제강점기에 당인리 발전소로 석탄을 나르던 당인선이 일대를 지났고, 해방 뒤에는 경의선이 지상으로 다녔습니다. 지금 연남동의 길고 좁은 공원은 그 철길의 모양을 그대로 따른 것입니다. 손님이 "왜 공원이 이렇게 길쭉하냐"고 물으면 철길 자리이기 때문이라고 답하시면 됩니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">철도 이전</th><th scope="col">철도 이후</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">접근</th><td>서울 시민 위주 대학가</td><td>공항에서 직접 오는 외국인 방문 증가(2010년 이후)</td></tr>
+        <tr><th scope="row">경의선 부지</th><td>지상 철길과 주변 낙후 지역</td><td>숲길, 책거리, 골목 상권</td></tr>
+        <tr><th scope="row">상권 범위</th><td>홍대 정문 앞 중심</td><td>합정, 상수, 연남동, 망원동으로 확장</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-9">홍대 앞의 카페와 가게 문화</h3>
+  <p class="col">영문 위키백과에 따르면 1990년대 후반에 유행에 민감한 카페가 생겨났고, 그 뿌리는 1980년대 후반의 스튜디오 카페와 술집에 있습니다. 이런 가게들은 작업실에서 나온 작가와 학생이 모여 이야기하던 공간이었습니다. 서울시 자료가 "독창적인 숍"이 상업 자본과 결합했다고 쓴 것도 같은 맥락입니다. 처음에는 작가가 만든 소품과 옷을 파는 작은 가게였던 곳이 유명해지자 같은 업종의 큰 매장과 프랜차이즈가 들어왔습니다.</p>
+  <h4>상업화의 신호 <span class="han">commercialization</span></h4>
+  <ul class="col">
+    <li><strong>대형 클럽의 등장:</strong> 1990년대 중반부터 대규모 클럽이 들어섰습니다.</li>
+    <li><strong>브랜드 매장:</strong> 고급 브랜드 매장이 들어서며 작가들이 합정역 쪽으로 밀렸다는 서술이 있습니다.</li>
+    <li><strong>공실의 역설:</strong> 2018년 보도에서 홍대 상권 소형 상가 공실률이 17.2%로 올랐다고 전합니다. 임대료가 높아 가게가 비는 현상이 나타난 것입니다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>문화 공간의 변화:</strong> 인디 문화의 중심이던 장소가 상업 공간으로 바뀌며 상업과 문화 공간의 갈등이 시작되었다고 서울시 자료는 설명합니다.</li>
+  </ul>
+  <p class="col">손님에게는 "홍대가 예전 같지 않다는 말을 한국 사람도 합니다"라고 솔직하게 말씀하시는 편이 믿음을 줍니다. 그러면서 "그래서 사람들이 연남동, 망원동, 합정으로 옮겨 가며 새로운 동네를 만들었다"고 이어 가면 자연스럽습니다.</p>
+
+  <h3 id="s3-10">마포구의 지명 유래</h3>
+  <p class="col">홍대 일대 지명은 한강과 물에서 나온 것이 많습니다. 마포구라는 이름부터 한강의 나루에서 왔습니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">한자</th><th scope="col">유래</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">마포</th><td>麻浦</td><td>한강가에 포구가 셋 있어 "삼개"라 부르던 말을 한자로 옮긴 이름이라고 합니다. 조선 시대에는 뚝섬, 노량, 용산, 마포, 양화진을 오강(五江)이라 불렀습니다(한국민족문화대백과, 서울시).</td></tr>
+        <tr><th scope="row">서교동</th><td>西橋洞</td><td>연희동 골짜기에서 내려온 개울이 여러 갈래로 흐르고 작은 다리가 많이 놓인 데서 왔다고 합니다.</td></tr>
+        <tr><th scope="row">합정동</th><td>合井洞</td><td>양화나루 가까이에 있던 "조개우물"에서 왔고, 처음에는 조개 합(蛤) 자를 쓰다가 나중에 合으로 바꾸었다고 합니다.</td></tr>
+        <tr><th scope="row">망원동</th><td>望遠洞</td><td>정자 망원정에서 왔습니다. 1424년 효령대군이 세운 희우정을 성종 15년에 월산대군이 고쳐 망원정이라 했습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">마포나루는 지방에서 올라온 물자와 군마가 모이던 곳이었고, 나루 주변 한강은 물결이 잔잔해 서호(西湖)로도 불렸다고 서울시 자료는 소개합니다. 상수동, 동교동, 연남동의 이름 유래는 이번 조사에서 근거를 확인하지 못했습니다. 서울시 "서울 옛 이름" 자료에서 서교동 항목 등을 더 찾아보시기 바랍니다.</p>
+
+  <h3 id="s3-11">외국인 손님이 홍대를 찾는 이유</h3>
+  <p class="col">서울AI재단이 분석한 2025년 외국인 유동인구에서 홍대 일대는 일평균 40,213명이었습니다. 명동 100,910명, 삼성역·코엑스 46,813명, 강남역 41,210명 다음 순위입니다. 증가율은 10.5%로 낙산공원과 함께 가장 높은 쪽이었습니다(뉴시스, 2026년 7월 22일). 이 숫자를 처음 말씀하시면 "서울에서 외국인이 많이 늘고 있는 동네"라는 설명이 실감이 납니다.</p>
+  <ul class="col">
+    <li><strong>거리 공연:</strong> 걸으면서 공짜로 보는 무대가 곳곳에 있습니다. 댄스 팀이 많아서 K-팝 문화를 몸으로 느끼려는 손님에게 맞습니다.</li>
+    <li><strong>K-팝 체험:</strong> 팬이 춤과 노래를 직접 따라 하는 여행이 늘고 있다고 Korea Times는 전합니다. 홍대는 그 체험이 일어나는 골목입니다.</li>
+    <li><strong>접근성:</strong> 2010년 공항철도 개통 이후 공항에서 곧바로 올 수 있게 되어 첫날이나 마지막 날 일정에 넣기 좋습니다.</li>
+    <li><strong>밤 문화:</strong> 클럽과 라이브 바, 포장마차식 가게가 이어져 저녁 일정이 채워집니다.</li>
+    <li><strong>패션과 뷰티, 소품:</strong> 신진 디자이너 가게와 소품 가게가 많습니다. 구체 상호는 광고가 되므로 말씀하지 않고 "골목 단위로 구경하세요"라고 안내하는 편이 좋습니다.</li>
+  </ul>
+  <p class="col">손님 국적별 성향은 일률적으로 말하기 어렵습니다. 같은 통계에서 명동과 광장시장은 일본·중국 손님, 성수동·서울숲은 미주 손님 비중이 높다고 했을 뿐 홍대의 국적 비중은 확인하지 못했습니다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s3-12">자료가 갈리거나 부족한 대목</h3>
+  <p class="col">이번 조사에서 확인하지 못한 값이 있습니다. 상수동, 동교동, 연남동 지명의 정확한 유래, 홍대 걷고싶은거리가 사업 초기에 정해진 연도, 홍대 방문 외국인의 국적별 비율은 공식 자료를 찾지 못했습니다. 손님이 물으면 모른다고 말씀하시고 "찾아서 알려 드리겠다"고 답하는 편이 낫습니다. 설이 갈리는 철길 지하화 시점(2005년과 2008년)도 같은 방식으로 처리하시기 바랍니다.</p>
+  <ul class="col">
+    <li><strong>걷고싶은거리:</strong> 서울시 자료의 사업 기간(2000~2010년)과 한국관광공사의 조성 기간(2016년 10월~2017년 7월)이 다릅니다. 앞은 사업 흐름, 뒤는 지금 보는 거리의 정비 공사로 구분해 말씀하세요.</li>
+    <li><strong>연트럴파크 개장:</strong> 연남동 구간 개장은 2015년 6월이고, 전 구간 개방은 2016년 5월입니다. 일부 자료가 2016년을 개통 연도로 쓰기도 해서 헷갈리지 않게 구분하세요.</li>
+    <li><strong>홍익대학교 연혁:</strong> 한국민족문화대백과는 1949년 6월에 홍익대학으로 개편했다고 기록하고, 일부 자료는 1946년 설립 이듬해 교명을 바꿨다고 합니다. 백과사전 값을 기준으로 하세요.</li>
+  </ul>
+</section>
+
+<section id="s4">
+  <h2 id="h2-4"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">홍대는 한 곳에서 오래 서서 설명하는 곳이 아닙니다. 아래 순서는 걷는 길을 따라 이야기를 이어 가도록 짠 예시입니다. 소요 시간은 손님 걸음에 따라 달라지므로 표에 넣지 않았습니다. 정차 지점마다 보이는 것 하나를 앞 절 이야기에 묶었습니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">정차 지점</th><th scope="col">볼 것</th><th scope="col">할 이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">① 홍익대학교 정문 앞</th><td>대학 정문, 미술대학 건물 쪽 거리</td><td>1955년 상수동 이전, 미술대학과 작업실 문화</td></tr>
+        <tr><th scope="row">② 걷고싶은거리(어울마당로)</th><td>버스킹 구역, 야외 전시, 광장 무대</td><td>2016~2017년 조성, 거리 공연과 K-팝 댄스 팀</td></tr>
+        <tr><th scope="row">③ 홍대 놀이터 주변</th><td>놀이터와 골목</td><td>2002년 시작한 프리마켓, 클럽 데이와 인디 음악</td></tr>
+        <tr><th scope="row">④ 레드로드</th><td>붉게 칠한 길과 발전소 광장</td><td>1990년대 클럽 문화와 상업화</td></tr>
+        <tr><th scope="row">⑤ 경의선 책거리</th><td>기차 모양 부스, 책 테마 거리</td><td>2016년 개관, 마포 출판사 이야기, 폐선 부지의 활용</td></tr>
+        <tr><th scope="row">⑥ 연트럴파크</th><td>길쭉한 공원과 양옆 골목</td><td>철길이 공원이 된 경위, 젠트리피케이션</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s4-1">① 홍익대학교 정문 앞 <span class="han">Hongik University gate</span></h3>
+  <p class="col">길이 좁고 사람이 많아 오래 서 있기 어렵습니다. 대학 이야기는 이동 전에 짧게 마칩니다. 머리 사진의 정문 앞에서 "홍대"라는 이름이 홍익대학교의 줄임말이라는 점부터 말씀하십시오.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 대학 정문과 미술대학 쪽으로 이어지는 거리(머리 사진).</li>
+    <li><strong>이어지는 이야기:</strong> 1955년 4월 상수동 이전, 1949년 미술과와 1954년 미술학부, 1984년 홍수 뒤 작업실의 이동(2절 연표, 3절 홍익대학교와 미술대학). 1절 여는 질문의 첫 대답이 여기서 나옵니다.</li>
+    <li><strong>다음 자리로:</strong> "작업실과 화실에서 시작한 동네가 이제 거리로 나왔습니다. 길 한쪽에 공연 구역이 있습니다."</li>
+  </ul>
+
+  <h3 id="s4-2">② 걷고싶은거리 <span class="han">Hongdae Walking Street</span></h3>
+  <p class="col">어울마당로 약 500m 구간으로, 한쪽에 버스킹 구역과 야외 전시, 광장 무대, 만남의 광장이 이어집니다. 공연이 있는 시간에는 설명이 안 들리므로 공연 구역 바깥 가장자리에서 말씀하세요.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 버스킹 구역과 광장 무대, 공연하는 밴드와 댄스 팀.</li>
+    <li><strong>이어지는 이야기:</strong> 2016년 10월부터 2017년 7월까지의 정비 공사, 2000년대 걷고 싶은 거리 사업, 버스킹이 정해진 구역에서 허가를 받아 이루어진다는 점(2절 연표, 3절 걷고싶은거리와 버스킹).</li>
+    <li><strong>다음 자리로:</strong> "이 길 옆 놀이터에서는 2002년부터 주말마다 작가들이 직접 만든 물건을 팔았습니다."</li>
+  </ul>
+
+  <h3 id="s4-3">③ 홍대 놀이터 주변 <span class="han">Hongdae playground area</span></h3>
+  <p class="col">놀이터와 골목이 이어지는 곳입니다. 미술대학 동네의 성격이 프리마켓으로 드러난 자리로 설명합니다. 클럽 데이와 인디 음악 이야기를 여기서 이어 갑니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 놀이터와 주변 골목, 단독주택을 고친 카페.</li>
+    <li><strong>이어지는 이야기:</strong> 2002년 시작한 프리마켓, 2001년 클럽 데이, 1990년대 인디 음악(3절 클럽 데이와 프리마켓, 1990년대 인디 음악과 클럽 문화).</li>
+    <li><strong>다음 자리로:</strong> "음악이 모이던 길 가운데 바닥이 붉은 길이 있습니다. 1990년대 클럽 이야기를 이어 가겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-4">④ 레드로드 <span class="han">Red Road</span></h3>
+  <p class="col">붉게 칠한 길과 발전소 광장 일대입니다. 버스킹 공연 장면이 자주 나오는 곳으로 소개됩니다. 1990년대 클럽 문화가 상업화로 이어진 이야기를 여기서 합니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 붉게 칠한 길과 발전소 광장.</li>
+    <li><strong>이어지는 이야기:</strong> 1990년대 중반의 대형 클럽과 상업화, 임대료 상승과 상권의 이동(2절 전환점, 3절 홍대 앞의 카페와 가게 문화). 홍대가 예전 같지 않다는 말을 한국 사람도 한다는 점을 솔직하게 전합니다.</li>
+    <li><strong>다음 자리로:</strong> "이제 클럽과 거리에서 나와 옛 기찻길로 갑니다. 열차가 다니던 자리에 기차 모양 부스가 서 있습니다."</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 경의선 책거리 <span class="han">Gyeongui Line Book Street</span></h3>
+  <p class="col">기차 모양 부스를 배경으로 철길 이야기가 잘 어울립니다. 책 판매점 운영 시간은 달라서 문 닫을 때를 대비해 겉모습만 보여 줄 계획을 세우세요 <span class="tag">확인 필요</span>. 거리를 줄이려면 여기서 되돌아옵니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 홍대입구역 6번 출구에서 와우교까지 약 250m에 놓인 기차 모양 부스.</li>
+    <li><strong>이어지는 이야기:</strong> 2016년 10월 27일 개관, 마포 출판사 3,600여 곳, 한국철도시설공단이 무상 제공한 부지(3절 경의선숲길과 연트럴파크). "클럽의 홍대"에 책이 들어선 대목입니다.</li>
+    <li><strong>다음 자리로:</strong> "이 철길은 공원으로 이어집니다. 왜 공원이 이렇게 길쭉한지는 걸으면서 아시게 될 겁니다."</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 연트럴파크 <span class="han">Yeontral Park</span></h3>
+  <p class="col">길이 평탄하고 길어서 걷기에 편하지만 주말에는 붐빕니다. 중간에 쉬어 갈 곳을 미리 정해 두세요.</p>
+  <figure>
+    <img src="img/hd-yeontral-park.jpg" width="960" height="540" loading="lazy" alt="홍대 근처 경의선숲길">
+    <figcaption>홍대 근처 경의선숲길. 길쭉한 공원 양옆으로 골목이 이어집니다.
+      <span class="credit">사진: Christian Bolz (크리스티안 볼츠) · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 길쭉한 공원과 양옆의 골목 카페.</li>
+    <li><strong>이어지는 이야기:</strong> 2015년 6월 연남동 구간, 2016년 5월 21일 전 구간 6.3km, 457억 원, 화교 상권이 있던 주택가가 골목 상권이 된 과정(2절 전환점, 3절 젠트리피케이션). 1절 질문의 마지막 대답이 여기서 나옵니다.</li>
+    <li><strong>마무리 말:</strong> "오늘 보신 거리 공연, 철길 공원, 책거리가 모두 지난 30여 년 사이에 쌓인 층입니다."</li>
+  </ul>
+
+  <h3 id="s4-7">걷는 순서 예시와 설명 순서</h3>
+  <p class="col">걷기 순서 예시는 홍대입구역 9번 출구 쪽에서 걷고싶은거리로 들어가 홍대 놀이터와 레드로드를 지나 경의선 책거리와 연남동 경의선숲길로 이어 가는 것입니다. 설명 순서는 아래 세 가지를 떠올리면 됩니다.</p>
+  <div class="terms-box col">
+    <p><strong>설명 순서 제안</strong></p>
+    <ul>
+      <li>정문 앞에서 홍익대학교와 미술 이야기를 합니다.</li>
+      <li>걷고싶은거리에서 인디와 클럽, 버스킹을 설명합니다.</li>
+      <li>경의선숲길에서 철길 이야기와 젠트리피케이션을 연결합니다.</li>
+      <li>마지막에 마포 지명과 외국인 손님이 늘어난 이유로 정리합니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 id="h2-5"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 "작업실이 모인 미술대학 앞 주택가는 어떻게 외국인이 하루 4만 명 넘게 찾는 거리가 되었을까요?"에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 봅니다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>1955년 홍익대학교가 상수동으로 옮겨 오며 미술 동네가 시작되었고, 1984년 홍수 뒤 값싼 작업실이 와우산 일대로 모였습니다. 1990년대에 클럽과 라이브 공연장이 모여 인디 음악의 무대가 되었고 2001년 클럽 데이가 상징이 되었습니다. 유명해지자 임대료가 올라 상권은 합정, 상수, 연남동, 망원동으로 번졌습니다. 2010년 공항철도가 닿고, 2012년부터 2016년까지 옛 경의선 철길 위에 6.3km 숲길이 열렸으며, 2016~2017년 걷고싶은거리가 정비되었습니다. 2021년 12월 관광특구로 지정된 뒤 2025년 외국인 유동인구는 일평균 40,213명이 되었습니다. (근거: 2절 연표, 3절 젠트리피케이션, 3절 경의선숲길과 연트럴파크)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>"뒤로 보이는 문이 홍익대학교 정문입니다. 홍대라는 이름은 이 대학 이름을 줄인 말이고, 1955년에 대학이 이곳으로 옮겨 오면서 미술 동네가 시작되었습니다. 오늘날 하루 평균 외국인 4만 명이 찾는 이 거리가 어떻게 만들어졌는지, 작업실에서 클럽, 철길 공원, 거리 공연까지 걸으면서 들려드리겠습니다."</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어집니다.</p>
+  <div class="terms-box col">
+    <p>"홍대는 홍익대학교의 줄임말입니다. 1955년 4월에 대학이 마포구 상수동의 이 자리로 옮겨 왔습니다. <span class="tag">줄일 때 생략</span> 1949년에 미술과, 1954년에 미술학부가 생겼기 때문에 미술대학 동네가 되었습니다.</p>
+    <p>1984년 홍수로 망원동 일대 지하 작업실이 침수되자 작업실이 와우산 일대로 옮겨 왔습니다. 월세가 보증금 100만 원에 8만 원 수준이어서 '108작업실'이라고 불렀습니다. 작업하는 사람이 모이니 전시와 음악이 따라왔습니다.</p>
+    <p>1990년대에 댄스 클럽과 라이브 클럽이 모였습니다. 1992년에 SKA가 문을 열었고 2001년 3월에는 클럽 데이가 시작되었습니다. <span class="tag">줄일 때 생략</span> 2002년에는 홍대 놀이터에서 주말 프리마켓도 열렸습니다.</p>
+    <p>유명해지자 임대료가 올랐고, 작업실과 작은 가게는 합정, 상수, 연남동, 망원동으로 옮겨 갔습니다. 이것을 젠트리피케이션이라고 합니다.</p>
+    <p>연남동 쪽에는 옛 경의선 철길이 지하로 들어가고 그 위에 공원이 생겼습니다. 2015년 6월에 연남동 구간이 열려 연트럴파크로 불리고, 2016년 5월 21일에 전체 6.3km가 열렸습니다. <span class="tag">줄일 때 생략</span> 같은 해 10월에는 책거리가 개관했습니다.</p>
+    <p>2010년 공항철도가 닿고 2016~2017년 걷고싶은거리가 정비되면서 거리 공연을 찾는 외국인이 늘었습니다. 2021년 12월에는 관광특구로 지정되었고, 2025년 외국인 유동인구는 일평균 40,213명이었습니다. 이제 걸으면서 하나씩 보겠습니다."</p>
+  </div>
+
+  <h3 id="s5-4">한 문장 요약 <span class="han">one-line story</span></h3>
+  <p class="col">시간이 부족할 때 쓸 수 있는 요약입니다. "홍대는 1955년에 홍익대학교가 옮겨 오며 미술 동네가 되었고, 1990년대에 클럽과 인디 음악이 모였으며, 인기가 높아져 임대료가 오르자 상권이 연남동과 망원동으로 번졌고, 지금은 거리 공연과 경의선숲길을 보러 외국인이 찾는 곳입니다." 이 한 문장에 연표의 핵심이 들어 있습니다.</p>
+
+  <h3 id="s5-5">대화를 여는 질문과 말머리</h3>
+  <p class="col">홍대에서는 손님이 이미 영상이나 SNS로 많이 보고 온 경우가 많습니다. 설명을 시작하기 전에 "어떤 모습을 기대하고 오셨습니까"라고 먼저 물어보면 손님이 보고 싶은 곳이 드러납니다. 춤 공연을 기대했다면 걷고싶은거리부터, 조용한 산책을 기대했다면 경의선숲길부터 안내하는 식으로 순서를 바꿀 수 있습니다.</p>
+  <p class="col">이야기를 열 때는 숫자 하나를 던지는 방법이 좋습니다. 예를 들어 "이 동네를 하루에 외국인 4만 명이 찾습니다"라고 시작한 뒤 "그런데 70년 전에는 대학이 막 이사 온 조용한 주택가였습니다"로 이어 가면 변화의 폭이 선명해집니다. 전자는 서울AI재단의 2025년 통계이고, 후자는 1955년 대학 이전과 해방 뒤 주택가라는 서울시 자료에 근거합니다.</p>
+  <p class="col">마무리할 때는 "오늘 보신 거리 공연, 철길 공원, 책거리가 모두 지난 30여 년 사이에 쌓인 층입니다"라고 정리하시면 좋습니다. 손님이 사진을 찍을 시간을 주고, 다음 일정으로 이동하기 전에 화장실과 집합 시간을 한 번 더 알려 주세요. 홍대는 인파가 많아 일행을 놓치기 쉬우므로, 출발 전에 눈에 띄는 집합 장소를 정해 사진으로 보여 주면 도움이 됩니다.</p>
+
+  <h3 id="s5-6">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답의 뼈대</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">왜 "홍대"라고 부르나요?</th><td>홍익대학교의 줄임말입니다. 1955년에 대학이 이곳으로 옮겨 왔고, 미술대학이 작업실과 거리 문화를 불렀습니다.</td><td>2절 연표, 3절 홍익대학교와 미술대학</td></tr>
+        <tr><th scope="row">└ 꼬리: 대학은 처음부터 이 자리에 있었나요?</th><td>아닙니다. 1946년 용산 원효로의 흥국사에서 시작해 1955년 4월에 상수동으로 옮겼습니다. 초기 교명은 자료마다 다르니 백과사전 값을 씁니다.</td><td>3절 홍익대학교와 미술대학</td></tr>
+        <tr><th scope="row">인디 음악이 뭔가요?</th><td>큰 회사에 기대지 않고 만든 독립 음악입니다. 1990년대에 홍대 앞 클럽에서 자라났다고 봅니다.</td><td>3절 1990년대 인디 음악과 클럽 문화</td></tr>
+        <tr><th scope="row">└ 꼬리: 누가 시작했나요?</th><td>1990년대 중반 홍대 앞의 두 밴드에서 시작되었다는 평가가 있습니다. 평가의 성격이 강하니 "그렇게 보는 시각이 있다"로 전합니다.</td><td>3절 1990년대 인디 음악과 클럽 문화</td></tr>
+        <tr><th scope="row">연트럴파크가 뭔가요?</th><td>연남동 센트럴파크의 줄임말로, 옛 경의선 철길 위에 만든 경의선숲길의 연남동 구간입니다.</td><td>3절 경의선숲길과 연트럴파크</td></tr>
+        <tr><th scope="row">└ 꼬리: 공원이 왜 이렇게 길쭉한가요?</th><td>철길 자리이기 때문입니다. 전체 길이는 6.3km입니다.</td><td>3절 교통이 만든 홍대</td></tr>
+        <tr><th scope="row">길거리 공연은 무료인가요?</th><td>걷고싶은거리와 레드로드 일대 공연은 보통 무료로 보지만, 공연자가 모금하는 경우도 있습니다 <span class="tag">확인 필요</span>.</td><td>3절 걷고싶은거리와 버스킹</td></tr>
+        <tr><th scope="row">└ 꼬리: 아무 데서나 공연해도 되나요?</th><td>정해진 구역에서 허가를 받아 하는 것이 원칙입니다 <span class="tag">확인 필요</span>.</td><td>3절 걷고싶은거리와 버스킹</td></tr>
+        <tr><th scope="row">클럽은 외국인도 갈 수 있나요?</th><td>입장 때 신분증으로 나이를 확인하는 곳이 많아 여권을 지참하게 안내하세요. 업소별 규칙은 다르니 확인이 필요합니다 <span class="tag">확인 필요</span>.</td><td>3절 클럽 데이와 프리마켓</td></tr>
+        <tr><th scope="row">왜 옛날보다 가게가 많이 바뀌었나요?</th><td>임대료가 오르면서 처음 동네를 만든 작은 가게와 작업실이 밀려난 일이 많았기 때문입니다. 상권은 연남동과 망원동으로 번졌습니다.</td><td>3절 젠트리피케이션</td></tr>
+        <tr><th scope="row">└ 꼬리: 임대료가 얼마나 올랐나요?</th><td>서교동 평당 월 임대료가 2021년 1분기 148,284원에서 2023년 1분기 190,553원으로 약 29% 올랐다는 인용이 있습니다. 블로그가 인용한 값이므로 "통계 인용에 따르면"이라는 단서를 답니다 <span class="tag">확인 필요</span>.</td><td>3절 젠트리피케이션</td></tr>
+        <tr><th scope="row">"마포"는 무슨 뜻인가요?</th><td>한강 포구 "삼개"를 한자로 옮긴 이름입니다. 조선의 오강 가운데 하나였습니다.</td><td>3절 마포구의 지명 유래</td></tr>
+        <tr><th scope="row">밤에 걸어도 안전한가요?</th><td>사람이 많은 번화가이지만 소매치기와 음주 관련 다툼을 조심하라는 일반 안내를 드립니다. 통계는 확인하지 못했습니다 <span class="tag">확인 필요</span>.</td><td>6절 현장 요령</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-7">부산과 잇는 이야기</h3>
+  <p class="col">부산에도 비슷한 이야기가 있습니다. 대학가 앞 골목이 문화 상권이 되었다가 임대료가 올라 옮겨 가는 흐름은 부산 서면, 경성대·부경대 앞, 전포동 카페거리에서도 비슷하게 나타납니다. 다만 부산 각 지역의 구체 연도와 수치는 이번 조사 범위가 아니므로 비교할 때는 "비슷한 흐름이 있다"고만 말씀하시고 숫자는 따로 확인하세요 <span class="tag">확인 필요</span>.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-6"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">원고에 소요 시간이 없어 분 단위는 적지 않았습니다. 여섯 지점을 모두 걷는 경우를 예정으로 가정하고, 20분 줄어든 경우를 함께 준비합니다. 시간 배분은 가정이며 현장에서 다시 잽니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">예정 시간(가정)</th><th scope="col">20분 줄어든 경우</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤→⑥. 홍대입구역 9번 출구 쪽에서 시작해 연남동 경의선숲길까지</td><td>①→②→③→④→⑤. 책거리에서 되돌아옴(원고의 거리 줄이는 방법)</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>① 정문 앞에서 30초 도입, 걸으며 3분 해설을 나누어 말함</td><td>① 정문 앞에서 '줄일 때 생략'을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음). 시간이 남으면 마포 지명(마포, 서교동, 합정동, 망원동)을 ⑥에서</td><td>연트럴파크 현장 설명(철길 이야기는 ⑤ 책거리에서 한두 문장으로), 마포 지명, 프리마켓과 클럽 데이의 세부, 임대료 숫자</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <p class="col">같은 홍대라도 손님이 무엇을 기대하고 왔는지에 따라 풀어 가는 이야기가 달라집니다. 아래 표는 이 장의 재료를 어느 손님에게 어떻게 배치할지 정리한 것입니다. 국적별 성향은 자료로 확인하지 못했으므로 관심사 기준으로만 나누었습니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">손님 관심사</th><th scope="col">먼저 말할 것</th><th scope="col">이어서 말할 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">K-팝과 춤</th><td>걷고싶은거리와 레드로드의 거리 공연</td><td>버스킹이 정해진 구역에서 이루어지는 점, 2025년 나도 버스커 페스티벌 같은 공식 행사</td></tr>
+        <tr><th scope="row">음악 애호가</th><td>1990년대 인디 음악과 라이브 클럽</td><td>SKA(1992), Spangle(1996), 클럽 데이(2001) 순서</td></tr>
+        <tr><th scope="row">미술과 디자인</th><td>1955년 대학 이전과 작업실 문화</td><td>1984년 홍수 뒤 작업실의 이동, 거리 미술</td></tr>
+        <tr><th scope="row">도시와 건축</th><td>경의선 철길이 숲길이 된 과정</td><td>6.3km, 457억 원, 책거리와 연트럴파크</td></tr>
+        <tr><th scope="row">역사와 지명</th><td>마포나루와 삼개, 오강</td><td>서교동의 작은 다리, 합정동의 조개우물, 망원정</td></tr>
+        <tr><th scope="row">쇼핑과 카페</th><td>골목 상권이 주택가에서 시작된 이야기</td><td>임대료 상승과 연남동, 망원동으로의 이동</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">현장 요령</h3>
+  <div class="terms-box col">
+    <p><strong>동선과 혼잡</strong></p>
+    <ul>
+      <li>걷기 순서 예시: 홍대입구역 9번 출구 쪽에서 걷고싶은거리로 들어가 홍대 놀이터와 레드로드를 지나 경의선 책거리와 연남동 경의선숲길로 이어 갑니다. 거리를 줄이려면 책거리에서 되돌아옵니다.</li>
+      <li>금요일부터 일요일 저녁에는 길이 매우 붐빕니다. 손님에게 집합 장소를 정해 알려 주고, 사람이 많은 구간에서는 짧은 문장으로 안내하세요.</li>
+      <li>버스킹 구역에서는 공연이 이어지면 소리가 커서 설명이 들리지 않습니다. 공연 구역을 벗어난 곳에서 설명하세요.</li>
+      <li>공연자와 행인 사진은 얼굴이 중심이 되지 않게 하고, 촬영 때는 동의를 구하라고 손님에게 알려 주세요.</li>
+      <li>운영 시간, 요금, 예약이 필요한 행사는 방문 직전에 공식 누리집에서 확인하세요 <span class="tag">확인 필요</span>.</li>
+    </ul>
+  </div>
+  <p class="col">밤에 걷는 일정이면 소매치기와 음주 관련 다툼을 조심하라는 일반 안내를 드립니다. 통계는 확인하지 못했습니다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s6-4">하차·대기·재집결·우천·식사</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">상태</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">단체 버스 하차·주차</th><td>하차 위치와 주차 가능 여부. 원고에 정보가 없습니다.</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">대기·재집결</th><td>눈에 띄는 집합 장소를 정해 출발 전에 사진으로 보여 줍니다. 후보로 홍대입구역 9번 출구 쪽 출발점이 있습니다.</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">우천·혼잡</th><td>원고에 실내 대안이 없습니다. 거리를 줄이려면 책거리에서 되돌아오고, 혼잡하면 짧은 문장으로 안내합니다.</td><td><span class="tag">확인 필요</span> 실내 대안</td></tr>
+        <tr><th scope="row">화장실·식사</th><td>원고에 위치 정보가 없습니다. 연트럴파크에서는 중간에 쉬어 갈 곳을 미리 정합니다. 상호는 추천하지 않고 골목 단위로 안내합니다.</td><td><span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-5">운영시간·휴무·요금·예약</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">거리와 공원</th><td>걷고싶은거리와 경의선숲길은 열린 거리입니다. 원고에 운영 시간 정보가 없습니다. <span class="tag">확인 필요</span></td><td>마포구 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">차 없는 거리</th><td>금요일부터 일요일에 운영된다고 안내하지만 시행 요일은 바뀔 수 있습니다. <span class="tag">확인 필요</span></td><td>마포구 공식 안내, 현장</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">클럽 데이</th><td>매달 마지막 금요일이라는 서술은 영문 위키백과 기준입니다. <span class="tag">확인 필요</span></td><td>라이브클럽협동조합 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">책 판매점</th><td>운영 시간이 다릅니다. 문 닫을 때를 대비해 겉모습만 보여 줄 계획을 세웁니다. <span class="tag">확인 필요</span></td><td>경의선 책거리 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">요금</th><td>원고에 요금 정보가 없습니다. 행사 요금은 <span class="tag">확인 필요</span></td><td>행사별 공식 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">예약</th><td>예약이 필요한 행사는 방문 직전에 확인합니다. <span class="tag">확인 필요</span></td><td>행사별 공식 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">거리 공연 규칙</th><td>정해진 구역에서 허가를 받아 하는 것이 원칙입니다. <span class="tag">확인 필요</span></td><td>서울시 거리 공연 안내</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-7"><span class="num">7</span>영어 용어</h2>
+  <h3 id="s7-1">대학과 미술</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>홍익대학교</td><td>Hongik University</td></tr>
+        <tr><td>미술대학</td><td>college of fine arts</td></tr>
+        <tr><td>작업실</td><td>studio, workspace</td></tr>
+        <tr><td>화실</td><td>art studio, art academy</td></tr>
+        <tr><td>거리 미술</td><td>street art</td></tr>
+        <tr><td>벽화</td><td>mural</td></tr>
+        <tr><td>프리마켓</td><td>flea market, artisan market</td></tr>
+        <tr><td>수공예품</td><td>handicrafts</td></tr>
+        <tr><td>전시</td><td>exhibition</td></tr>
+        <tr><td>디자인</td><td>design</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-2">음악과 공연</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>인디 음악</td><td>indie music</td></tr>
+        <tr><td>라이브 클럽</td><td>live music venue</td></tr>
+        <tr><td>클럽 데이</td><td>Club Day</td></tr>
+        <tr><td>밴드</td><td>band</td></tr>
+        <tr><td>싱어송라이터</td><td>singer-songwriter</td></tr>
+        <tr><td>버스킹</td><td>busking, street performance</td></tr>
+        <tr><td>버스커</td><td>busker</td></tr>
+        <tr><td>댄스 커버</td><td>dance cover</td></tr>
+        <tr><td>K-팝</td><td>K-pop</td></tr>
+        <tr><td>공연 구역</td><td>performance zone</td></tr>
+        <tr><td>입장 팔찌</td><td>entry wristband</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-3">거리와 도시</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>걷고싶은거리</td><td>Hongdae Walking Street</td></tr>
+        <tr><td>레드로드</td><td>Red Road</td></tr>
+        <tr><td>차 없는 거리</td><td>car-free street, pedestrian street</td></tr>
+        <tr><td>관광특구</td><td>special tourism zone</td></tr>
+        <tr><td>젠트리피케이션</td><td>gentrification</td></tr>
+        <tr><td>임대료</td><td>rent</td></tr>
+        <tr><td>상권</td><td>commercial district</td></tr>
+        <tr><td>상생협약</td><td>coexistence agreement (landlord rent-restraint pledge)</td></tr>
+        <tr><td>경의선숲길</td><td>Gyeongui Line Forest Park</td></tr>
+        <tr><td>연트럴파크</td><td>Yeontral Park (Yeonnam-dong Central Park)</td></tr>
+        <tr><td>경의선 책거리</td><td>Gyeongui Line Book Street</td></tr>
+        <tr><td>폐선 부지</td><td>disused railway site</td></tr>
+        <tr><td>지하화</td><td>undergrounding of tracks</td></tr>
+        <tr><td>나루</td><td>ferry crossing, river port</td></tr>
+        <tr><td>마포구</td><td>Mapo District</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-8"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 봅니다.</p>
+  <details class="col">
+    <summary>1. 홍대라는 이름의 뜻과, 대학이 지금 자리로 옮긴 때는 언제인가요?</summary>
+    <p>홍익대학교의 줄임말이고, 1955년 4월에 마포구 상수동의 현재 자리에 교사를 지어 옮겼습니다. 1949년에 미술과, 1954년에 미술학부를 두었습니다. (근거: 1절 개요, 3절 홍익대학교와 미술대학)</p>
+  </details>
+  <details class="col">
+    <summary>2. 1984년 작업실이 와우산 일대로 옮겨 온 까닭과 "108작업실"의 뜻은?</summary>
+    <p>홍수로 망원동 일대 주택 지하 작업실이 침수되었기 때문입니다. 월세가 낮아 보증금 100만 원에 월세 8만 원이어서 "108작업실"이라는 별명이 붙었습니다. (근거: 2절 연표, 3절 홍익대학교와 미술대학)</p>
+  </details>
+  <details class="col">
+    <summary>3. 1990년대 홍대 앞 클럽 문화를 말해 주는 연도 세 가지는?</summary>
+    <p>1992년 SKA 개업, 1996년 Spangle 개업(Korea Times 소개), 2001년 3월 클럽 데이 시작입니다. 클럽 데이는 2011년 1월 117회로 멈췄다가 2015년 2월 27일에 다시 열렸습니다. (근거: 2절 연표, 3절 1990년대 인디 음악과 클럽 문화, 3절 클럽 데이와 프리마켓)</p>
+  </details>
+  <details class="col">
+    <summary>4. 젠트리피케이션이 무엇이고 홍대에서는 어떤 순서로 일어났나요?</summary>
+    <p>유명해져 사람이 몰리면 임대료가 오르고 처음 동네를 만든 가게와 작업실이 밀려나는 현상입니다. 작업실은 합정과 상수 쪽으로 옮겼고, 상권은 연남동을 거쳐 망원동으로 번졌습니다. (근거: 3절 젠트리피케이션)</p>
+  </details>
+  <details class="col">
+    <summary>5. 경의선숲길의 개장 단계와 전체 길이, 공사비는?</summary>
+    <p>2012년 4월 대흥동 구간 760m, 2015년 6월 연남동 구간, 2016년 5월 21일 전 구간 6.3km입니다. 서울시가 공사비 457억 원을 썼고 한국철도시설공단이 부지를 무상으로 제공했습니다. (근거: 2절 연표, 3절 경의선숲길과 연트럴파크)</p>
+  </details>
+  <details class="col">
+    <summary>6. 철길 지하화 시점은 왜 자료마다 다르고, 손님에게는 어떻게 말하나요?</summary>
+    <p>서울시 보도에는 2005년, 다른 자료에는 2008년부터 공사로 적혀 있어 갈립니다. "2000년대 중반 이후 철길이 지하로 들어가고 그 위가 공원이 되었다"고 말합니다. (근거: 3절 경의선숲길과 연트럴파크, 3절 자료가 갈리거나 부족한 대목)</p>
+  </details>
+  <details class="col">
+    <summary>7. 2010년에 외국인 방문이 늘어난 교통 변화는 무엇인가요?</summary>
+    <p>경의중앙선과 공항철도가 홍대입구역에 닿았습니다. 공항에서 환승 없이 이어지는 노선이라 첫날과 마지막 날 일정에 넣기 좋습니다. (근거: 2절 연표, 3절 교통이 만든 홍대)</p>
+  </details>
+  <details class="col">
+    <summary>8. 2025년 외국인 유동인구 수치와 순위를 말해 보세요.</summary>
+    <p>일평균 40,213명이고 증가율은 10.5%입니다. 명동 100,910명, 삼성역·코엑스 46,813명, 강남역 41,210명 다음 순위입니다. (근거: 1절 개요, 3절 외국인 손님이 홍대를 찾는 이유)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-9"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">원고의 출처</h3>
+  <p class="col">본문은 「서울 주요 관광지 해설 자료」의 홍대 일대 원고를 바탕으로 합니다. 1절의 여는 질문과 외울 것, 2절의 전환점과 시대별 이야기, 4절의 '다음 자리로', 5절의 30초 도입·3분 해설·꼬리 질문, 6절의 일정 가정, 8절은 공부용으로 원고의 사실만 써서 새로 썼습니다. 아래 표의 자료 가운데 언론과 위키백과는 보조로만 썼습니다.</p>
+
+  <h3 id="s9-2">참고 자료</h3>
+  <p class="col">아래는 본문에서 연도와 수치를 확인한 자료입니다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>홍대 앞 역사(대학 이전, 작업실, SKA, 상업화, 걷고 싶은 거리 사업, 책거리)</td><td><a href="https://mediahub.seoul.go.kr/archives/1168695">서울시 미디어허브, 프리덤 매력에 풍덩! '홍대앞' 어제와 오늘</a></td></tr>
+        <tr><td>홍익대학교 설립, 1949년 개편, 1954년 미술학부, 1955년 상수동 이전</td><td><a href="https://encykorea.aks.ac.kr/Article/E0064337">한국민족문화대백과, 홍익대학교</a></td></tr>
+        <tr><td>마포(삼개) 지명, 오강, 마포나루</td><td><a href="https://encykorea.aks.ac.kr/Article/E0017473">한국민족문화대백과, 마포</a></td></tr>
+        <tr><td>마포나루, 서호, 군마와 물류</td><td><a href="https://mediahub.seoul.go.kr/archives/2010857">서울시 미디어허브, 마포 한강공원이 들려 주는 삼개나루 이야기</a></td></tr>
+        <tr><td>합정동, 서교동, 망원정 유래</td><td><a href="https://mediahub.seoul.go.kr/archives/2008704">서울시 미디어허브, 영천·훈정·합정동…우물에서 길어 올린 우리동네 옛이름</a> / <a href="https://mediahub.seoul.go.kr/archives/2010931">망원·상암동·노들섬…한강이 흐르는 서울 동네 이름</a> / <a href="https://www.seoul.go.kr/story/localname/pc.html">서울시, 주제로 보는 서울 옛 이름</a></td></tr>
+        <tr><td>경의선숲길 단계별 개장, 6.3km, 457억 원</td><td><a href="https://mediahub.seoul.go.kr/archives/986193">서울시 미디어허브, 서울 속 기찻길 산책, 경의선 숲길로 소풍가요</a> / <a href="https://news.seoul.go.kr/citybuild/archives/tag/%ec%97%b0%ed%8a%b8%eb%9f%b4-%ed%8c%8c%ed%81%ac">서울시 주택분야 누리집, 연트럴파크</a></td></tr>
+        <tr><td>경의선 책거리 개관, 250m</td><td><a href="https://mediahub.seoul.go.kr/archives/1045932">서울시 미디어허브, 경의선숲길 따라 책 여행 떠나요</a> / <a href="https://m.go.seoul.co.kr/news/2016/10/27/20161027500188">서울신문, 경의선 책거리 개관</a></td></tr>
+        <tr><td>걷고싶은거리 조성 기간과 구간</td><td><a href="https://english.visitkorea.or.kr/enu/ATR/SI_EN_3_1_1_1.jsp?cid=3082405">한국관광공사, 홍대 걷고싶은거리</a></td></tr>
+        <tr><td>홍대 문화예술 관광특구 지정(2021년 12월, 1.13㎢)</td><td><a href="https://m.go.seoul.co.kr/news/2022/01/07/20220107012001">서울신문, 마포 홍대 르네상스로 전 세계 유혹한다</a></td></tr>
+        <tr><td>클럽 데이, 인디 씬 시작, 프리마켓</td><td><a href="https://en.wikipedia.org/wiki/Hongdae_(area)">Wikipedia, Hongdae (area)</a> (보조 자료)</td></tr>
+        <tr><td>젠트리피케이션과 상권 이동, 상생협약</td><td><a href="https://mediahub.seoul.go.kr/archives/938823">서울시 미디어허브, 뜨는 동네 6곳, 임대료 급상승 막는다</a> / <a href="https://mobile.newsis.com/view/NISX20170927_0000107254">뉴시스, 연남동 화교상권서 철길따라 길맥상권으로</a></td></tr>
+        <tr><td>외국인 유동인구 순위와 증가율</td><td>뉴시스, 서울AI재단 2025년 외국인 유동인구 분석 보도(2026년 7월 22일)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-3">운영 정보</h3>
+  <p class="col">운영 정보 확인일: 2026-12-10. 6절의 운영시간·휴무·요금·예약은 원고에 있는 것만 적었고, 원고에 없거나 자주 바뀌는 것은 '확인 필요'로 두었습니다. 방문 전에 마포구와 행사별 공식 안내로 다시 확인합니다.</p>
+
+  <h3 id="s9-4">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 작가와 조건을 표시합니다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">작가</th><th scope="col">이용조건</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><td>홍익대학교 정문</td><td>Minseong Kim</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>홍대 거리</td><td>U0894629</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>홍대 거리의 주말</td><td>U0894629</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>연남동 경의선숲길</td><td>한국관광공사</td><td>KOGL Type 1</td><td>Wikimedia Commons</td></tr>
+        <tr><td>홍대 근처 경의선숲길</td><td>Christian Bolz (크리스티안 볼츠)</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 홍대 일대</footer>
+
+</div>
+</div>
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
+</body>
+</html>

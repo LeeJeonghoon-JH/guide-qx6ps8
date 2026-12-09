@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="myeongdong">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgf2vr0">
+<script src="../app/data.js?v=mxgf2vr0" defer></script>
+<script src="../app/app.js?v=mxgf2vr0" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>명동·남대문시장 해설 · 출장 전 공부용</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+.toc .toc-title { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; font-weight: 700; }
+h4 { font-family: var(--font-head); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; margin: 0.5rem 0 0; }
+.note h4 { margin: 0; }
+details { border-top: 1px solid var(--line); padding-block: 0.6rem; }
+details summary { cursor: pointer; font-weight: 700; }
+details p { margin-top: 0.5rem; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media print { details { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">명동·남대문시장</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="myeongdong">
+  <div class="g-hero"><img src="img/md-myeongdong-street.jpg" alt=""></div>
+  <h1 class="g-q long">남산 기슭의 선비 마을이던 명동은 어떻게 외국인이 서울에서 가장 많이 찾는 거리가 되었을까요?</h1>
+  <p class="g-lede">머리 사진에서 사람이 오가는 거리 자체를 보십시오. 지금은 쇼핑과 길거리 음식으로 붐비는 이 거리가 조선 시대에는 명례방이라는 남산 기슭의 선비 마을이었습니다. 이 장은 그 마을이 어떻게 지금의 거리가 되었는지를 따라갑니다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>명동은 명례방에서 온 이름입니다.</span></summary><p>조선 시대 남촌의 선비 마을 명례방이 일제강점기에 명치정이 되었고, 1946년에 일본식 이름을 버리고 명동이 되었습니다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1898년 명동성당이 준공되었습니다.</span></summary><p>한국 천주교 첫 순교자 김범우의 집터로 전하는 언덕에 세운 고딕 양식 벽돌 성당이고, 1987년 6월 10~15일 농성 장소였습니다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1912년 지은 옛 한국은행 본관이 화폐박물관입니다.</span></summary><p>1907년 일본 제일은행 경성 지점으로 착공했고 설계는 다쓰노 긴고이며, 2001년 화폐박물관이 되었습니다. 1930년에는 맞은편에 미쓰코시 경성점이 문을 열었습니다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>숭례문은 1398년에 지은 한양도성의 남문입니다.</span></summary><p>2008년 2월 10일 방화로 2층 문루가 불탔고 2013년 5월 4일 복구해 공개했습니다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>남대문시장은 칠패에서 이어진 서울의 오래된 시장입니다.</span></summary><p>정식 개설은 1921년이고, 한국전쟁 뒤 피난민과 구호물자로 다시 커졌습니다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 출장 전 공부용</p>
+  <h1>명동·남대문시장</h1>
+  <p class="lede">조선의 선비 마을이 일제강점기 상업지구, 해방 뒤 예술의 거리, 오늘의 쇼핑 거리로 이어진 명동과, 한양도성 남문 숭례문, 서울에서 가장 오래된 시장 남대문시장을 한 번에 걷는 코스입니다.</p>
+  <figure>
+    <img src="img/md-myeongdong-street.jpg" width="960" height="1280" alt="명동 거리의 모습">
+    <figcaption>명동 거리
+      <span class="credit">사진: Izzatfikry99 · CC BY 4.0</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <p class="toc-title">차례</p>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인 필요</span> 표시는 자료마다 다르거나 방문 전에 공식 안내로 다시 확인해야 하는 내용입니다. 근거는 9절에 있습니다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-1"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  
+  <p class="col">이 장을 다 읽으면 이 질문에 "선비 마을, 일본인 상권, 문인의 거리, 쇼핑 거리"로 이어지는 명동의 이야기와, 걸어서 10분 거리의 숭례문과 남대문시장 이야기를 묶어 답할 수 있습니다. 답은 5절에서 직접 말해 봅니다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">명동(明洞)은 서울 중구에 있는 상업·금융·종교의 중심지입니다. 이름은 조선 시대 한성부 행정구역 명례방(明禮坊)에서 왔습니다. 일제강점기에는 일본인 상권이 되어 명치정(明治町)이라 불렸고, 해방 뒤 지금의 이름이 되었습니다. 한쪽 끝에는 1898년에 완공된 명동성당이 있고, 다른 쪽에는 1912년에 지은 옛 한국은행 본관과 1930년에 문을 연 백화점 건물이 있습니다.</p>
+  <p class="col">숭례문과 남대문시장은 명동에서 걸어서 10분 남짓 거리입니다. 명동에서 숭례문까지는 한국은행과 신세계 본점 앞을 지나 이어집니다. 그래서 외국인 손님에게는 "근대의 서울(명동), 조선의 서울(숭례문), 서민의 서울(남대문시장)"을 한 코스로 보여 줄 수 있습니다. 서울AI재단이 분석한 2025년 외국인 유동인구 통계에서 명동은 일평균 100,910명으로 서울 1위였습니다(뉴시스 2026-07-22 보도). 외국인 손님이 가장 많이 찾는 곳이므로 설명 재료를 넉넉히 갖춰 두는 것이 좋습니다.</p>
+
+  <div class="table-wrap col">
+    <table class="facts"><tbody>
+      <tr><th scope="row">위치</th><td>서울특별시 중구 명동·남대문로. 지하철 4호선 명동역, 4호선 회현역, 1·4호선 서울역과 시청역 일대</td></tr>
+      <tr><th scope="row">이름의 뜻</th><td>명동(明洞)은 조선 시대 명례방(明禮坊)의 첫 글자에서 따온 이름이라고 서울시 자료가 설명합니다.</td></tr>
+      <tr><th scope="row">명동성당</th><td>1892년 정초식, 1898년 5월 29일 축성. 고딕 양식 벽돌 건물. 1977년 11월 22일 사적 제258호 지정</td></tr>
+      <tr><th scope="row">숭례문</th><td>1398년 창건. 한양도성의 남쪽 정문. 국보로 지정된 2층 문루(1962년 12월 20일 지정). 2008년 2월 방화로 소실된 뒤 2013년 5월 복구 공개</td></tr>
+      <tr><th scope="row">남대문시장</th><td>숭례문 동쪽에 있는 서울 최대급 전통시장. 조선 후기 칠패 시장이 전신이라고 보는 설명이 일반적입니다.</td></tr>
+      <tr><th scope="row">옛 한국은행 본관</th><td>1912년 1월 완공, 설계 다쓰노 긴고. 1981년 사적 제280호. 2001년 6월 13일 화폐박물관으로 개관</td></tr>
+      <tr><th scope="row">걷는 시간</th><td>명동성당에서 한국은행·신세계 본점을 거쳐 숭례문, 남대문시장까지 천천히 걸어 약 40분(정차 시간 별도)</td></tr>
+    </tbody></table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-2"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">명동 일대는 같은 자리에서 몇 번 다른 얼굴이 되었습니다. 조선의 선비 마을, 일제강점기의 일본인 상권, 해방 뒤 문인의 거리, 오늘의 쇼핑 거리입니다. 먼저 여섯 전환점을 보고, 연표와 시대별 이야기로 넘어갑니다. 날짜와 사건을 깊게 다룬 이야기는 3절에 있습니다.</p>
+
+  <h3 id="s2-1">전환점</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">전환점</th><th scope="col">무엇이</th><th scope="col">왜</th><th scope="col">지금 남은 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1398 숭례문 창건</th><td>한양도성의 남쪽 정문이 섬</td><td>조선이 한양도성의 사대문 가운데 남쪽 문으로 세움</td><td>2008년 화재 뒤 2013년에 복구한 2층 문루</td></tr>
+        <tr><th scope="row">1880년대 외국인 유입</th><td>청나라 상인과 일본인이 남촌에 자리 잡음</td><td>1882년 임오군란 뒤 청나라 상인이 늘고 일본 공사관과 거류지가 진고개에 들어섬</td><td>훗날 일본인 상권으로 이어지는 바탕</td></tr>
+        <tr><th scope="row">1898 명동성당</th><td>김범우의 집터로 전하는 언덕에 성당이 준공됨</td><td>1882년 조약으로 종교의 자유가 어느 정도 허용됨</td><td>고딕 양식 벽돌 성당(사적 제258호), 한국 천주교의 중심</td></tr>
+        <tr><th scope="row">1907~1930 일본인 상권</th><td>일본 은행 지점, 백화점, 영사관이 들어선 근대 상업지구가 됨</td><td>일본인이 청계천 남쪽을 상업지구로 바꿈</td><td>옛 한국은행 본관(1912), 신세계 본점 본관(1930)</td></tr>
+        <tr><th scope="row">1946~1980년대 문화의 거리와 민주화</th><td>명치정이 명동이 되고 다방·극장·문인의 거리가 됨. 1987년에는 성당 농성</td><td>일본식 이름을 없앴고, 한국전쟁 뒤 문인과 예술가가 모임</td><td>명동예술극장, 명동성당이라는 민주화의 장소</td></tr>
+        <tr><th scope="row">2020년대 쇼핑 거리</th><td>외국인 쇼핑 거리가 되고 노점 거리가 됨</td><td>코로나19 뒤 외국인이 다시 늘어 2025년 1,427만 5,126명이 찾음</td><td>화장품과 길거리 음식, 일평균 외국인 유동인구 100,910명</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-2">연표</h3>
+  <p class="col"><span class="tag">줄기</span>는 해설의 줄기로 삼을 사건입니다. 명동, 명동성당, 한국은행, 숭례문, 남대문시장의 연대를 한 표로 합쳤습니다.</p>
+  <div class="table-wrap col">
+    <table class="timeline"><tbody>
+      <tr class="era joseon"><th colspan="2" scope="colgroup">조선</th></tr>
+      <tr><td class="year">1398</td><td>태조 7년, 숭례문 창건. 한양도성의 남쪽 정문 <span class="tag">줄기</span></td></tr>
+      <tr><td class="year">1414</td><td>태종 14년, 남대문 부근에 관에서 가게를 지어 상인에게 빌려주었다는 기록을 한국민족문화대백과가 소개합니다.</td></tr>
+      <tr><td class="year">1447~48</td><td>세종 때 숭례문을 크게 고쳐 지었다고 전합니다. <span class="tag">확인 필요</span></td></tr>
+      <tr><td class="year">1608</td><td>선조 41년, 선혜청이 남창동 일대에 설치됩니다. 이후 남대문 밖 칠패에 사상(私商) 도매 시장이 자랐습니다.</td></tr>
+      <tr><td class="year">1882</td><td>한미수호통상조약 체결. 블랑 주교가 종현 언덕 땅을 사서 성당 터를 마련했다고 합니다.</td></tr>
+      <tr><td class="year">1892</td><td>5월 8일, 종현 성당 정초식(기공식)</td></tr>
+      <tr class="era colonial"><th colspan="2" scope="colgroup">대한제국·일제강점기</th></tr>
+      <tr><td class="year">1898</td><td>5월 29일, 종현 성당 준공 축성 <span class="tag">줄기</span></td></tr>
+      <tr><td class="year">1907~08</td><td>숭례문 좌우 성벽이 헐립니다.</td></tr>
+      <tr><td class="year">1907</td><td>제일은행 경성 지점 건물 착공. 1912년 1월 완공</td></tr>
+      <tr><td class="year">1921</td><td>3월, 조선농업주식회사가 남대문시장을 정식으로 개시합니다. <span class="tag">줄기</span></td></tr>
+      <tr><td class="year">1930</td><td>10월 24일, 미쓰코시 경성점 개업(지금의 신세계 본점 자리)</td></tr>
+      <tr class="era korea"><th colspan="2" scope="colgroup">해방~산업화</th></tr>
+      <tr><td class="year">1946</td><td>명치정을 버리고 명동이라는 이름을 씁니다. <span class="tag">줄기</span></td></tr>
+      <tr><td class="year">1950</td><td>6월 12일, 한국은행 설립. 옛 조선은행 건물이 본점이 됩니다.</td></tr>
+      <tr><td class="year">1953</td><td>남대문시장 화재로 전소</td></tr>
+      <tr><td class="year">1961~63</td><td>숭례문 해체 수리</td></tr>
+      <tr><td class="year">1962</td><td>12월 20일, 숭례문 국보 지정(당시 번호 1호)</td></tr>
+      <tr><td class="year">1963</td><td>삼성그룹이 백화점을 인수해 신세계백화점으로 이름을 바꿉니다.</td></tr>
+      <tr><td class="year">1968</td><td>남대문시장 대화재, 중심부 전소</td></tr>
+      <tr><td class="year">1973~88</td><td>명동파출소 바닥 동판이 장발·미니스커트 단속 시기로 기록한 기간</td></tr>
+      <tr><td class="year">1977</td><td>11월 22일, 명동성당 사적 제258호 지정</td></tr>
+      <tr><td class="year">1981</td><td>옛 한국은행 본관 사적 제280호 지정</td></tr>
+      <tr class="era korea"><th colspan="2" scope="colgroup">민주화 이후</th></tr>
+      <tr><td class="year">1987</td><td>6월 10~15일, 명동성당 농성. 6월 29일 직선제 수용 발표 <span class="tag">줄기</span></td></tr>
+      <tr><td class="year">2001</td><td>6월 13일, 한국은행 화폐박물관 개관</td></tr>
+      <tr><td class="year">2008</td><td>2월 10일, 숭례문 방화로 2층 문루 대부분 소실 <span class="tag">줄기</span></td></tr>
+      <tr><td class="year">2009</td><td>6월 5일, 국립 명동예술극장 재개관</td></tr>
+      <tr><td class="year">2013</td><td>5월 4일, 숭례문 복구 기념식과 시민 공개 <span class="tag">줄기</span></td></tr>
+      <tr><td class="year">2025</td><td>외국인 카드 지출액 7,819억 원(한국관광공사 자료를 인용한 보도). 외국인 손님이 코로나19 이전을 넘어섭니다.</td></tr>
+    </tbody></table>
+  </div>
+
+  <h3 id="s2-3">시대별 이야기</h3>
+  <h4>조선: 선비 마을과 도성의 남문</h4>
+  <p class="col">조선 시대 명례방은 남산 북쪽 기슭의 주택가였고, 학식 있는 선비들이 많이 살아 "남산골 샌님"이라는 말이 나왔다고 합니다. 1398년에는 도성의 남문 숭례문이 섰고, 그 바깥 칠패에서는 어물 도매 시장이 자랐습니다. 1892년에는 종현 언덕에서 성당 공사가 시작되었습니다.</p>
+  <h4>대한제국과 일제강점기: 일본인 상권과 근대 건물</h4>
+  <p class="col">1880년대부터 외국인이 도성 안에 들어왔고, 1907년 이후 일본인이 남촌을 상업지구로 바꾸었습니다. 명례방은 명치정이 되었고, 1912년 옛 한국은행 본관이 완공되었으며 1930년에는 미쓰코시 경성점이 문을 열었습니다. 남대문시장은 1921년 정식으로 열렸습니다.</p>
+  <h4>해방부터 산업화까지: 문인의 거리와 백화점 거리</h4>
+  <p class="col">1946년 명동이라는 이름이 정해졌습니다. 한국전쟁 뒤에는 다방과 주점에 문인이 모였고, 남대문시장은 피난민과 구호물자로 다시 커졌습니다. 1970년대에는 백화점이 늘어 유행의 중심이 되었고, 단속의 거리이기도 했습니다.</p>
+  <h4>민주화 이후부터 지금까지: 성당, 복구, 쇼핑</h4>
+  <p class="col">1987년 6월 명동성당에서 농성이 있었고, 2001년 화폐박물관이 열렸으며, 2008년 숭례문이 불타 2013년 복구되었습니다. 코로나19 때 거의 비었던 명동은 2025년 외국인 1,427만여 명이 찾는 거리로 회복되었습니다.</p>
+
+  <h3 id="s2-4">해설의 줄기 잡기</h3>
+  <p class="col">연표의 <span class="tag">줄기</span> 표시는 명동, 숭례문, 남대문시장 세 곳을 한 이야기로 꿰는 사건입니다. 숭례문 창건(1398)에서 시작해 명동성당 준공(1898), 남대문시장 정식 개설(1921), 명동이라는 이름(1946), 6월 농성(1987), 숭례문 화재와 복구(2008, 2013) 순서로 말하면 "조선의 서울, 근대의 서울, 서민의 서울"이 시간 순서로 이어집니다.</p>
+  <p class="col">손님에게는 먼저 "오늘 보는 곳은 600년 서울의 세 얼굴입니다"라고 구조를 알려 주는 것이 좋습니다. 이름과 연도가 자료마다 다른 대목(성당 정초식의 달, 시장의 기원, 숭례문 복구 비용)은 3절에서 근거와 함께 정리했으므로, 현장에서는 한 가지 값을 단정하지 말고 "자료마다 다릅니다"라고 말씀하시면 됩니다. 일제강점기와 1987년 이야기는 평가를 덧붙이지 말고 날짜와 사실만 전합니다.</p>
+  <p class="col">2절은 흐름을 잡는 자리이고 세부는 3절에 있습니다. 한국은행 본관의 이중 역사, 미쓰코시 경성점, 명동성당의 건축과 6월항쟁, 숭례문의 2008년 화재, 남대문시장의 칠패와 화재는 모두 3절에서 깊게 읽습니다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-3"><span class="num">3</span>깊이 읽기</h2>
+  <p class="col">명동·남대문시장의 고유한 주제를 소제목으로 나누어 읽습니다. 앞쪽은 이름과 시대별 이야기(2절 전환점의 자세한 설명), 가운데는 명동성당·한국은행·숭례문·남대문시장 각각의 깊은 이야기, 마지막은 세 곳을 나란히 보는 비교표입니다.</p>
+
+  <h3 id="s3-1">이름과 조선 시대의 명례방</h3>
+  <p class="col">조선 시대 한양은 도성 안을 5부 52방으로 나누었습니다. 명례방은 그중 남부에 속한 방(坊)이었고, 지금의 명동 일대에 해당합니다. 서울시 자료는 이곳이 남산 북쪽 기슭의 주택가였고, 지체는 높지 않으나 학식이 있는 선비들이 많이 살아서 "남산골 샌님"이라는 말이 나왔다고 설명합니다. 청계천 북쪽의 북촌이 권세 있는 양반 동네였다면, 청계천 남쪽의 남촌은 형편이 어려운 선비들의 동네였다는 대비가 따라붙습니다. 북촌은 북촌 장에서 따로 다룹니다.</p>
+  <h4>명례방과 천주교 <span class="han">明禮坊</span></h4>
+  <p class="col">명례방은 한국 천주교의 첫 공동체가 모인 곳으로도 알려져 있습니다. 서울시 자료에 따르면 지금 명동성당이 있는 언덕은 한국 천주교의 첫 순교자 김범우(토마스)의 집터였습니다. 역관 집안 출신인 김범우의 집에 신자들이 모여 미사와 설교를 했고, 이 모임을 명례방 공동체라 부릅니다. 김범우는 이 일로 붙잡혀 유배를 갔고 1786년에 숨졌다고 합니다. 성당 터의 내력은 설명 자료마다 세부가 조금씩 다르므로, 손님에게는 "김범우의 집터로 전해 오는 자리"라고 말씀하시면 안전합니다.</p>
+  <h4>왜 명동이 이름이 되었나 <span class="han">明洞</span></h4>
+  <p class="col">일제강점기에 일본은 서울의 동 이름을 일본식 정(町)으로 바꾸었습니다. 명례방은 명치정(明治町, 메이지초)이 되었습니다. 메이지 천황의 연호에서 따온 이름입니다. 해방 뒤인 1946년에 일본식 이름을 없애면서 "밝은 마을"이라는 뜻을 살려 명동(明洞)이라 하였습니다. 명치정을 줄여 명정(明町)이라 부르던 것이 명동으로 이어졌다는 설명도 있고, 본래 이름인 명례동으로 되돌리자는 의견도 언론에 소개된 적이 있습니다. 이 부분은 이름이 정해진 뒤의 의견이므로 사실과 구분해 말씀하시면 됩니다.</p>
+  <h4>외국인이 들어오기 시작한 때</h4>
+  <p class="col">1880년대부터 영국인, 중국인, 일본인이 도성 안에 들어와 살기 시작했습니다. 서울시 자료는 이 무렵 을지로가 중국인 거리가 되었다고 설명합니다. 1882년 임오군란 뒤 청나라 상인이 늘었고, 일본 공사관과 일본인 거류지는 남산 기슭 진고개(지금의 충무로 일대)에 자리를 잡았습니다. 이 흐름이 훗날 명동이 일본인 상권이 되는 바탕이 됩니다.<span class="tag">확인 필요</span></p>
+
+  <h3 id="s3-2">일제강점기: 혼마치와 금융가</h3>
+  <p class="col">1907년 이후 일본인이 서울 남촌을 상업지구로 바꾸었습니다. 충무로 1·2가는 일본인이 본정(本町, 혼마치)이라 부른 중심 상점가였고, 명동은 그 옆의 명치정으로 점차 상업지구가 되었습니다. 서울시 자료는 청계천을 경계로 북쪽은 조선인 상권, 남쪽은 일본인 상권이라는 암묵적인 선이 그어졌다고 설명합니다. 같은 자료에 따르면 신세계 자리의 백화점, 한국은행, 일본영사관, 일본우체국, 제일은행 지점이 이 일대에 들어섰습니다. 이 시기의 명동에는 근대 서구식 건물이 줄지어 섭니다.</p>
+  <h4>한국은행 본관의 이중 역사</h4>
+  <p class="col">지금 화폐박물관으로 쓰는 건물은 1907년에 일본 제일은행 경성 지점으로 착공했습니다. 설계는 일본 건축가 다쓰노 긴고(1854~1919)가 맡았습니다. 1909년 대한제국의 중앙은행인 한국은행이 세워지면서 용도가 바뀌었고, 1912년 1월 조선은행 본점 건물로 완공되었다고 한국은행 영문 누리집이 설명합니다. 다쓰노 긴고는 도쿄역과 일본은행 본점을 설계한 사람이므로, 같은 건축가의 작품을 도쿄에서 본 손님에게 연결해 설명하기 좋습니다.</p>
+  <h4>미쓰코시 경성점</h4>
+  <p class="col">신세계백화점 본점 구관 자리는 1930년 10월 24일에 일본 백화점 미쓰코시 경성점이 문을 연 곳입니다. 서울시 자료는 지하 1층, 지상 4층의 근대식 건물이라고 설명합니다. 해방 뒤에는 동화백화점으로 운영되었고 1963년에 삼성그룹이 인수하면서 신세계백화점이 되었습니다. 신세계는 이 건물을 "더 리저브" 등의 이름으로 단장해 쓰고 있습니다. 현재 건물이 1930년 준공 그대로의 건물인지는 자료에서 확인하지 못했습니다.<span class="tag">확인 필요</span></p>
+  <h4>금융 거리라는 별명</h4>
+  <p class="col">명동에는 한국은행과 시중은행 본점이 모였고, 명동 뒷골목에는 사채 거래가 활발했던 시기가 길었습니다. 서울시 자료는 1980년대 이후 많은 금융기관이 여의도로 옮겨 갔으나 사람의 발길은 끊이지 않았다고 정리합니다. 지금도 명동에는 은행 지점과 환전소가 많아 외국인 손님의 환전 수요가 큽니다.</p>
+  <figure>
+    <img src="img/md-bok-money-museum.jpg" width="960" height="520" loading="lazy" alt="옛 한국은행 본관, 지금의 화폐박물관 (2007년)">
+    <figcaption>옛 한국은행 본관, 지금의 화폐박물관 (2007년)
+      <span class="credit">사진: 작가 표기 없음 · 퍼블릭 도메인</span></figcaption>
+  </figure>
+
+  <h3 id="s3-3">해방 뒤: 문화와 예술의 거리</h3>
+  <p class="col">한국전쟁 뒤 명동은 다시 활기를 되찾습니다. 서울시 자료는 주점과 다방이 모인 곳이 문인들의 아지트가 되었다고 설명합니다. 소설가 이봉구는 "명동백작"으로 불렸고, 시인 박인환, 오상순, 천상병, 김수영이 명동의 다방과 주점을 드나들었습니다. 박인환의 시 「세월이 가면」은 명동에서 지어졌고 이진섭이 곡을 붙인 것으로 전합니다. 은성주점은 지금 제일은행 본점이 있던 명동1가에 있었다고 서울시 자료가 소개합니다.</p>
+  <h4>공연장과 극장 <span class="han">theater</span></h4>
+  <p class="col">명동에는 극장이 많았습니다. 명동예술극장은 일제강점기에는 일본인을 위한 위락시설이었고, 해방 뒤 국제극장을 거쳐 1947년에 서울시가 인수해 시공관이 되었습니다. 국립극장으로 쓰이던 시기도 있었습니다. 1975년에 정부가 국립극장 신축비를 마련하려고 건물을 금융기관에 팔았고, 1995년부터 되찾기 운동이 일었으며, 2003년 문화관광부가 400억 원에 매입해 2009년 6월 5일 국립 명동예술극장으로 다시 열었습니다. 1950년대부터 70년대 중반까지는 명동극장도 있었습니다. 영화관은 하나씩 문을 닫았습니다. 스카라극장은 2005년, 명보극장은 2008년, 중앙극장은 2010년에 문을 닫았다고 서울시 자료가 정리합니다.</p>
+  <h4>다방과 음악감상실</h4>
+  <p class="col">다방은 분야마다 단골이 달랐다고 합니다. 음악감상실 돌체와 르네상스는 클래식 애호가가 모였습니다. 1994년 서울신문은 다방의 전성기를 6·25 직후로 보고, 1980년부터 카페와 자판기에 밀려 쇠퇴했다고 보도했습니다. 1960~70년대에는 통기타 가수와 DJ가 활동한 청춘의 거리가 되었습니다. 1969년 비어홀 오비스 캐빈과 1970년대 중반의 쉘부르가 이름난 곳입니다.</p>
+
+  <h3 id="s3-4">1970~80년대: 패션, 청년 문화, 그리고 민주화</h3>
+  <p class="col">1970년대 명동은 유행의 중심이었습니다. 서울시 자료에 따르면 코스모스백화점(1970년 개점, 1992년 폐점), 제일백화점(1976년), 롯데백화점(1979년 12월, 소공동)이 문을 열면서 백화점 중심 상권이 되었습니다. 의류와 구두, 양복 맞춤점이 모인 거리로 기억하는 분이 많습니다. 다만 맞춤 양복점의 규모나 연도는 이번 조사에서 공식 자료로 확인하지 못했습니다.<span class="tag">확인 필요</span></p>
+  <p class="col">같은 시기에 명동은 단속의 거리이기도 했습니다. 서울시 자료는 명동파출소가 장발과 미니스커트 단속용 가위와 자를 두었고, 파출소 바닥 동판에 1973년부터 1988년까지를 단속의 시기로 새겼다고 설명합니다. 미니스커트 유행은 가수 윤복희가 미국 공연 뒤 귀국하며 입은 옷이 계기라고 알려져 있습니다. 1980년대에 들어서면 도심 중심이 강남, 신촌, 잠실, 목동으로 나뉘고 롯데와 신세계가 명동의 대표 백화점으로 남았습니다. 압구정동이 패션 중심지로 떠오르면서 명동의 인기가 한때 줄었다고도 정리됩니다.</p>
+  <h4>명동성당과 6월항쟁</h4>
+  <p class="col">명동성당은 1970년대부터 인권과 민주화 활동의 무대였습니다. 한국기록 자료는 유신체제를 비판한 정의구현사제단의 발표와 양심수 옹호 활동을 소개합니다. 1987년 5월 18일 명동성당의 광주 민주항쟁 미사에서 정의구현사제단이 박종철 고문치사 사건의 조작을 폭로한 성명을 발표했습니다. 같은 해 6월 10일 명동에서 경찰과 시위대가 충돌했고, 학생과 시민이 성당 안으로 들어가 농성했습니다. 농성은 6월 15일까지 이어졌고, 당시 김수환 추기경은 공권력의 진입에 강하게 반대했다고 언론이 전합니다. 6월 29일 노태우 민주정의당 대표가 직선제 개헌 수용을 발표했습니다. 이 이야기는 사실과 날짜만 말씀하시고, 평가는 손님에게 맡기는 것이 좋습니다.</p>
+  <figure>
+    <img src="img/md-cathedral-front.jpg" width="960" height="1280" loading="lazy" alt="명동성당 (2022년)">
+    <figcaption>명동성당 (2022년)
+      <span class="credit">사진: RonanHoogmoed · CC BY-SA 4.0</span></figcaption>
+  </figure>
+
+  <h3 id="s3-5">지금의 명동: 쇼핑과 노점 거리</h3>
+  <p class="col">명동은 코로나19 때 거의 비었다가 크게 회복되었습니다. 한국관광데이터랩 자료를 인용한 보도에 따르면 명동을 찾은 외국인은 2021년 4만 900명에서 2025년 1,427만 5,126명으로 늘었습니다. 한국관광공사 자료를 인용한 같은 보도에서 2025년 외국인 카드 지출액은 7,819억 원으로 2019년보다 136% 늘었다고 합니다. 상권을 이끄는 업종은 의류에서 K뷰티 관련 업종으로 바뀌었다는 분석이 있습니다.<span class="tag">확인 필요</span></p>
+  <h4>길거리 음식과 노점</h4>
+  <p class="col">저녁이 되면 명동 중심 거리에 노점이 줄지어 섭니다. 계란빵, 호떡, 꼬치, 과일 컵 같은 간식이 많습니다. 2023년 보도에 따르면 명동 노점은 가격표시제 대상에서 빠져 있었고 중구청이 바가지 단속을 이어 간다고 밝혔습니다. 손님에게는 "가격을 먼저 묻고 사세요"라고 알려 드리면 도움이 됩니다.</p>
+  <h4>오래된 식당 <span class="han">heritage eateries</span></h4>
+  <p class="col">명동에는 몇십 년 된 칼국수·만두 식당이 있습니다. 명동교자는 1966년 문을 열었다고 알려져 있으나 이번 조사에서 공식 자료로 확인하지 못했습니다.<span class="tag">확인 필요</span> 가게 이름을 광고처럼 추천하지 말고, "이 거리에 반세기 넘은 식당이 남아 있다"는 정도로 설명하면 충분합니다.</p>
+
+  <h3 id="s3-6">명동성당</h3>
+  <p class="col">명동성당의 정식 이름은 천주교 서울대교구 주교좌 명동대성당입니다. 한국민족문화대백과는 위치를 중구 명동2가 1-1번지, 지정 면적을 1,668㎡로 소개합니다. 한국 천주교의 어머니 성당으로 불리고, 서울대교구 대주교가 미사를 집전하는 주교좌성당입니다.</p>
+  <h4>건립 경위 <span class="han">鐘峴聖堂</span></h4>
+  <p class="col">1882년 조미수호통상조약으로 종교의 자유가 어느 정도 허용되자 블랑 주교가 이 땅을 사서 종현 본당을 세우려 했습니다. 처음 이 언덕은 종현(鐘峴)이라 불렀고, 성당도 종현성당이었습니다. 해방 뒤 명동성당으로 바뀌었습니다. 이 터는 인근에 있던 영희전의 풍수를 해칠 수 있다는 이유로 조정이 소유권을 억류해 착공이 늦어졌다고 합니다. 정초식은 1892년 5월 8일에 열렸고, 재정난과 청일전쟁으로 공사가 멈춘 적이 있으며, 1898년 5월 29일 축성식으로 준공했습니다. 정초식 달이 5월인지 8월인지는 자료마다 다르게 나옵니다. 이 글은 한국민족문화대백과를 따랐습니다.</p>
+  <h4>건축 <span class="han">Gothic Revival</span></h4>
+  <ul class="col">
+    <li><strong>설계:</strong> 프랑스 파리외방전교회의 코스트(E. J. G. Coste, 한국 이름 고의선) 신부가 설계하고 공사를 감독했습니다. 1896년 벽체 공사가 끝날 무렵 코스트가 사망하자 프와넬 신부가 내부 공사를 이어받았습니다. 서울시 자료 가운데는 프와넬을 설계자로 소개하는 글도 있는데, 이는 마무리를 맡은 사실과 섞인 것으로 보입니다.</li>
+    <li><strong>재료:</strong> 화강암 기단 위에 붉은색과 회색 등 20여 종의 이형 벽돌을 썼습니다. 국내에 양옥 기술자가 없어 벽돌공, 미장이, 목수를 중국에서 데려왔다고 합니다.</li>
+    <li><strong>평면과 규모:</strong> 라틴 십자형 삼랑식입니다. 길이 약 68m, 너비 29m, 높이 23m, 종탑 높이 약 47m입니다. 자료마다 종탑 높이를 45m, 46.7m 등으로 달리 적습니다.</li>
+    <li><strong>특징:</strong> 벽돌로 쌓아 석조 고딕의 장중함은 덜하지만 부축벽과 소첨탑 같은 고딕 요소를 벽돌로 구현했습니다. 한국민족문화대백과는 우리나라 유일의 순수한 고딕 양식 연와조 건물이라고 평가합니다.</li>
+    <li><strong>스테인드글라스:</strong> 프랑스 한 수도원에서 제작한 것을 1981년 원형대로 보수했다고 합니다.</li>
+  </ul>
+  <h4>사적 지정과 보수</h4>
+  <p class="col">1977년 11월 22일 사적으로 지정되었고 번호는 제258호입니다. 1947년과 1973년에 수리했고, 교회 창설 200주년인 1981년부터 1984년까지 스테인드글라스와 지붕 동판을 교체하는 큰 복원이 있었습니다. 2002년에 대성당 보수에 들어가 2009년 초에 종탑, 외벽 벽돌, 스테인드글라스 보수를 마쳤습니다.</p>
+  <figure>
+    <img src="img/md-cathedral-interior.jpg" width="960" height="500" loading="lazy" alt="명동성당 내부 (2014년)">
+    <figcaption>명동성당 내부 (2014년)
+      <span class="credit">사진: Korea.net · CC BY-SA 2.0</span></figcaption>
+  </figure>
+
+  <h3 id="s3-7">한국은행 화폐박물관과 근대 건물</h3>
+  <p class="col">한국은행 화폐박물관은 옛 한국은행 본관 안에 있습니다. 한국은행 영문 누리집은 3층 석조 르네상스 양식이며, 평면이 우물 정(井) 자를 닮았고, 철근콘크리트 구조에 화강석 외벽, 큰 지하 금고를 갖춘 건물로 소개합니다. 우리나라에서 처음으로 엘리베이터를 설치한 건물이라고도 합니다. 1950년 6월 12일 지금의 한국은행이 세워지며 본점이 되었고, 한국전쟁 때 크게 훼손되어 1958년에야 복구를 마쳤습니다. 1987년 뒤편에 새 본점 건물이 생기자 옛 건물은 1989년까지 복원했고, 2000년 12월 마지막 사무실이 옮겨 간 뒤 2001년 6월 13일 화폐박물관이 되었습니다. 1981년 사적 제280호로 지정되었습니다.</p>
+  <p class="col">일부 시민기자 기사는 이 건물이 1919년에 완공되었다고 적습니다. 한국은행과 다른 자료는 모두 1912년을 말하므로 1912년을 쓰는 것이 맞습니다. 박물관의 전시 내용과 입장 정보는 이번에 확인하지 못했습니다. 방문 전에 한국은행 누리집에서 확인하시기 바랍니다.<span class="tag">확인 필요</span></p>
+  <h4>건물을 나란히 보기</h4>
+  <div class="table-wrap col"><table class="compare">
+    <thead><tr><th></th><th scope="col">옛 한국은행 본관</th><th scope="col">신세계 본점 본관</th><th scope="col">명동성당</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">지은 때</th><td>1907년 착공, 1912년 1월 완공</td><td>1930년 10월 미쓰코시 경성점 개업</td><td>1892년 정초, 1898년 준공</td></tr>
+      <tr><th scope="row">처음 용도</th><td>일본 제일은행 경성 지점으로 착공, 조선은행 본점으로 완공</td><td>일본 백화점</td><td>천주교 종현본당</td></tr>
+      <tr><th scope="row">양식</th><td>르네상스 양식 석조</td><td>근대식(지하 1층, 지상 4층)</td><td>고딕 양식 벽돌</td></tr>
+      <tr><th scope="row">지금</th><td>화폐박물관(2001년 개관), 사적 제280호</td><td>신세계백화점 본점</td><td>서울대교구 주교좌성당, 사적 제258호</td></tr>
+    </tbody>
+  </table></div>
+  <figure>
+    <img src="img/md-shinsegae-main.jpg" width="960" height="508" loading="lazy" alt="신세계백화점 본점 본관. 옛 미쓰코시 경성점">
+    <figcaption>신세계백화점 본점 본관. 옛 미쓰코시 경성점
+      <span class="credit">사진: Minseong Kim · CC BY-SA 4.0</span></figcaption>
+  </figure>
+
+  <h3 id="s3-8">숭례문</h3>
+  <p class="col">숭례문(崇禮門)은 1398년 태조 7년에 지은 한양도성의 남쪽 정문입니다. 도성의 사대문 가운데 남쪽 문이라서 남대문이라고도 부릅니다. 이름의 "예(禮)"는 오행에서 남쪽에 해당한다는 뜻을 따랐다고 설명합니다. 한국학중앙연구원 자료에 따르면 성문은 밤 10시쯤 닫고 새벽 4시쯤 열었으며, 문루의 종으로 시각을 알렸고, 가뭄과 장마 때 기우제·기청제 같은 의식을 이곳에서 지냈습니다.</p>
+  <h4>구조 <span class="han">Gate Tower</span></h4>
+  <p class="col">정면 5칸, 측면 2칸의 2층 문루이며, 지붕은 우진각입니다. 처마 밑에는 공포를 많이 짜 올린 다포식입니다. 한국민족문화대백과 자료는 고려의 주심포에서 조선의 다포로 넘어가는 변화를 보여 주는 성문이라고 평가합니다. 아래층은 화강암 석축에 홍예문(무지개 모양 출입구)을 냈습니다. 한국학중앙연구원 자료는 서울 성곽에서 연대가 확인되는 가장 오래된 목조 건축물이라고 소개합니다.</p>
+  <h4>수리와 훼손</h4>
+  <p class="col">세종 때 큰 개축이 있었고 성종 때와 고종 때에도 고쳤다고 전합니다. 도성의 좌우 성벽은 1907~08년에 헐렸고, 한국전쟁으로 피해를 입은 뒤 1961~63년에 문을 모두 해체해 수리했습니다. 1962년 12월 20일 국보로 지정되었습니다. 그때는 국보 제1호라는 번호를 붙였습니다. 2008년 화재 뒤 문화재위원회가 번호를 유지하기로 했다는 보도도 있습니다.</p>
+  <h4>2008년 화재와 2013년 복구</h4>
+  <ul class="col">
+    <li><strong>화재:</strong> 2008년 2월 10일 저녁 8시 45분쯤 시작되어 5시간 넘게 이어졌습니다. 2층 문루의 90%와 1층 문루의 약 10%가 불에 탔고 석축은 무사했습니다. 방화범은 토지 보상에 불만을 품었다고 자백했습니다.</li>
+    <li><strong>복구:</strong> 2010년 2월 착공식을 하고 2013년 5월 4일 복구 기념식을 열어 시민에게 공개했습니다. 기간은 5년 3개월로 기록하는 자료가 많고, 비용은 277억 원, 연인원 약 3만 5,000명으로 소개됩니다. 다른 자료는 245억 원으로 적는데 자료마다 산정 기준이 다른 것으로 보입니다.</li>
+    <li><strong>이름 표현:</strong> 문화재청은 불에 탄 범위가 일부였다는 이유로 "복원"이 아니라 "복구"라는 말을 썼습니다. 조선 시대 기록에 근거했다고 밝혔으며, 복구 때 화재 전에는 없던 좌우 성벽 일부도 다시 쌓았습니다.</li>
+    <li><strong>사후 문제:</strong> 공개 직후 단청이 벗겨지고, 목재가 갈라지고, 기와가 변색되는 문제가 나타나 감사원 감사와 검찰 수사로 이어졌습니다. 손님이 물으면 사실만 간단히 말씀하십시오.</li>
+  </ul>
+  <p class="col">한양도성 전체의 이야기는 남산 장에서 다룹니다.</p>
+  <figure>
+    <img src="img/md-sungnyemun-front.jpg" width="960" height="674" loading="lazy" alt="복구를 마친 숭례문 (2013년)">
+    <figcaption>복구를 마친 숭례문 (2013년)
+      <span class="credit">사진: DoulosCore · CC BY-SA 3.0</span></figcaption>
+  </figure>
+
+  <h3 id="s3-9">남대문시장</h3>
+  <p class="col">남대문시장은 숭례문 동쪽 남창동 일대에 있는 시장입니다. 한국민족문화대백과 설명을 따르면 1414년 태종 때 조정이 남대문 부근에 가게를 지어 상인에게 빌려주었고, 1608년 선혜청이 남창동 근처에 설치된 뒤 남대문 밖 칠패에 객사와 주막이 생겨 사상 도매 시장이 자랐습니다. 서울시 자료는 남대문시장의 전신을 칠패 시장으로 봅니다. 한편 서울시 다른 자료에는 1897년 선혜청 창내장을 남대문시장의 기원으로 보는 설명이 있습니다. 시장의 "기원"이 언제인지는 자료마다 다르므로 "조선 후기 칠패에서 이어진 시장, 정식 개설은 1921년"이라고 두 갈래로 말씀하는 것이 정확합니다.</p>
+  <h4>칠패와 시전 <span class="han">七牌</span></h4>
+  <p class="col">조선 한양에서 상업은 나라가 허가한 시전(市廛)이 독점했습니다. 육의전이 대표적입니다. 17~18세기에 시전 밖의 민간 시장이 생겼는데 칠패와 이현이 그것입니다. 칠패는 남대문 밖, 이현은 동대문 쪽 배오개에 있었고, 이현이 동대문시장의 전신입니다. 칠패는 용산·마포 같은 한강 포구에서 가까워 어물 도매로 이름이 났습니다. 동대문 쪽 이야기는 DDP 장에서 다룹니다.</p>
+  <h4>일제강점기와 한국전쟁 뒤</h4>
+  <p class="col">1921년 3월 송병준이 세운 조선농업주식회사가 시장을 정식으로 열었습니다. 처음에는 미곡, 어류, 과일, 잡화를 팔았고 곡물이 가장 많았습니다. 같은 해 경영권이 일본인 회사로 넘어가 이름이 중앙물산시장이 되었지만 사람들은 계속 남대문시장이라고 불렀습니다. 한국전쟁으로 폐허가 되었다가 서울이 수복되자 다시 서고 피난민의 생계 터전이 되었습니다. 1950~60년대에는 구호물자와 미군 물품, 수입품을 거래해 "도깨비시장", "양키시장"이라는 별명이 붙었고, 북에서 내려온 상인이 많아 "아바이시장"이라고도 했다고 서울시 자료가 전합니다.</p>
+  <h4>화재와 재건</h4>
+  <p class="col">1953년 화재로 시장이 전소했고 1954년 상인들이 회사를 세워 재건을 시도했으나 재정난으로 해산했습니다. 1958년에 대지 약 1만 2천 평, 건평 약 2천 평 규모의 건물이 들어섰고, 1968년 대화재로 중심부가 다시 불에 탔으며 1975년에도 일부가 불에 탔습니다. 시장 이야기에서 화재가 자주 나오는 것은 목조 상가가 촘촘히 붙어 있었기 때문입니다.</p>
+  <h4>규모와 품목</h4>
+  <p class="col">1995년 기준으로 대지면적은 약 2만 467㎡, 건물 연면적은 약 6만 4,613㎡이고 종사자는 9,900명, 점포는 5,400개였습니다. 의류가 가장 많고 청과, 식품, 잡화, 시계 골목, 수입상가가 있습니다. 전국 기성복의 약 절반을 공급하는 도매 의류 상가라는 설명도 있습니다. 지금의 점포 수는 달라졌을 것이므로 숫자는 "1995년 기준"이라고 밝히고 말씀하십시오.<span class="tag">확인 필요</span> 2021년 3월에는 서울미래유산으로 선정되었다고 서울시 자료가 전합니다.</p>
+  <h4>먹거리 골목</h4>
+  <p class="col">1988년 전후부터 갈치조림 골목이 외국인에게도 입소문이 났다고 하며, 칼국수 골목, 호떡 같은 길거리 음식도 있습니다. 특정 가게를 짚어 추천하기보다 골목의 성격을 설명하면 됩니다. 인삼, 김, 김치, 가죽제품처럼 외국인이 사 가는 품목도 많습니다.</p>
+  <figure>
+    <img src="img/md-namdaemun-market.jpg" width="960" height="720" loading="lazy" alt="남대문시장">
+    <figcaption>남대문시장
+      <span class="credit">사진: Sgroey · CC BY-SA 4.0</span></figcaption>
+  </figure>
+
+  <h3 id="s3-10">비교와 정리</h3>
+  <div class="table-wrap col"><table class="compare">
+    <thead><tr><th></th><th scope="col">명동</th><th scope="col">남대문시장</th><th scope="col">동대문(DDP 장)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">조선 시대</th><td>명례방, 남촌의 선비 마을</td><td>남대문 밖 칠패, 어물 도매</td><td>배오개 이현, 동대문시장의 전신</td></tr>
+      <tr><th scope="row">일제강점기</th><td>일본인 상권, 명치정</td><td>1921년 정식 개설, 일본인 회사 경영</td><td>이 장에서 다루지 않음</td></tr>
+      <tr><th scope="row">1950~60년대</th><td>문인과 예술가의 다방 거리</td><td>구호물자·수입품 거래, 도깨비시장</td><td>이 장에서 다루지 않음</td></tr>
+      <tr><th scope="row">지금의 성격</th><td>외국인 관광 쇼핑, 화장품, 노점</td><td>도매와 소매, 의류, 먹거리, 시계 골목</td><td>밤 도매 패션</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-4"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">이 코스는 "근대의 서울, 조선의 서울, 서민의 서울" 순서로 걷습니다. 명동역 6번 출구에서 시작해 명동성당, 명동예술극장, 한국은행 화폐박물관, 신세계 본점, 숭례문을 지나 남대문시장에서 끝납니다. 천천히 걸어 약 40분이고 정차 시간은 따로 잡습니다. 정차 지점마다 보이는 것 하나를 앞 절 이야기에 묶었습니다. 실제 걷는 시간과 개방 여부는 출장 전에 다시 확인해야 합니다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 명동역 6번 출구, 명동 중심 거리 <span class="han">Myeong-dong main street</span></h3>
+  <p class="col">명동 거리 입구에서 "여기가 남촌, 일제강점기에는 일본인 상가 거리, 해방 뒤에는 문인의 거리였다"는 한 문장으로 시작하십시오. 좁은 골목에 노점과 화장품 가게가 이어지므로 이 자리에서 오래 서 있지 않습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 노점과 화장품 가게가 이어진 좁은 거리, 머리 사진 속 오가는 사람들.</li>
+    <li><strong>이어지는 이야기:</strong> 명례방의 선비 마을, 명치정, 1946년 명동이라는 이름(2절 전환점, 3절 이름과 조선 시대의 명례방). 1절 여는 질문의 첫 대답이 여기서 나옵니다.</li>
+    <li><strong>다음 자리로:</strong> "이 거리 끝에는 120년 넘은 벽돌 성당이 있습니다. 이 마을에서 가장 먼저 세계와 이어진 자리입니다."</li>
+  </ul>
+
+  <h3 id="s4-2">② 명동성당 <span class="han">Myeong-dong Cathedral</span></h3>
+  <p class="col">정문 앞 언덕길을 올라가며 "이 언덕은 궁궐보다 높은 곳에 세운 성당이라는 설명이 있다"는 이야기를 곁들일 수 있습니다. 서울시 자료가 이렇게 소개하지만, 평가가 섞인 말이라 손님이 흥미를 보일 때만 말씀하십시오. 성당 앞에서는 붉은 벽돌과 회색 벽돌의 대비, 종탑의 뾰족한 첨탑, 부축벽을 보여 줍니다. 안에 들어가기 전 복장과 촬영 규정을 확인합니다. 주일 미사 시간에는 관광이 제한될 수 있습니다. <span class="tag">확인 필요</span></p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 붉은색과 회색 벽돌의 대비, 첨탑, 부축벽.</li>
+    <li><strong>이어지는 이야기:</strong> 김범우 집터와 종현 본당, 1898년 준공, 1987년 6월 농성(3절 명동성당, 명동성당과 6월항쟁). 평가는 손님에게 맡깁니다.</li>
+    <li><strong>다음 자리로:</strong> "성당에서 내려와 50년대 문인들이 드나들던 극장가를 지나 은행 건물로 가겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-3">③ 명동예술극장과 옛 문화 거리 <span class="han">Myeongdong Theater</span></h3>
+  <p class="col">성당에서 내려와 명동예술극장 앞을 지나며 "1950~70년대 문인과 연극인의 거리"라고 짧게 소개합니다. 명동예술극장은 2009년 6월 5일에 다시 열렸습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 명동예술극장 건물과 그 앞 거리. 영화관이 하나씩 문을 닫은 가운데 2009년에 극장이 다시 열렸다는 점을 말해 줍니다.</li>
+    <li><strong>이어지는 이야기:</strong> 박인환과 천상병이 드나든 다방, 시공관에서 국립극장을 거쳐 2009년 재개관한 극장(3절 해방 뒤: 문화와 예술의 거리).</li>
+    <li><strong>다음 자리로:</strong> "문인들이 시를 쓰던 이 거리의 한쪽에는 돈을 찍어 내던 은행 건물이 있습니다."</li>
+  </ul>
+
+  <h3 id="s4-4">④ 한국은행 화폐박물관 <span class="han">Bank of Korea Money Museum</span></h3>
+  <p class="col">건물 겉모습의 돌 외벽과 둥근 지붕, 광장의 분수대를 보여 줍니다. 안에 들어갈 수 있다면 지하 금고와 지폐 변천을 보는 것이 좋습니다. 건물이 일본 은행 지점으로 착공되어 조선은행 본점이 된 이야기를 한 문장으로 말씀하십시오.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 화강석 외벽과 둥근 지붕, 광장의 분수대.</li>
+    <li><strong>이어지는 이야기:</strong> 1907년 제일은행 경성 지점으로 착공, 1912년 완공, 설계 다쓰노 긴고, 2001년 화폐박물관(3절 일제강점기: 혼마치와 금융가, 한국은행 화폐박물관과 근대 건물).</li>
+    <li><strong>다음 자리로:</strong> "길 건너 백화점도 같은 시기에 들어선 일본 자본의 건물이었습니다."</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 신세계 본점과 롯데 <span class="han">Shinsegae and Lotte</span></h3>
+  <p class="col">길 건너 신세계 본점 본관은 1930년 미쓰코시 경성점이 문을 연 곳입니다. 해방 뒤 동화백화점을 거쳐 1963년 신세계가 되었다는 연속성을 짚습니다. 롯데백화점은 1979년 12월 소공동에 개관한 곳입니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 신세계 본점 본관의 근대식 외관.</li>
+    <li><strong>이어지는 이야기:</strong> 미쓰코시 경성점, 동화백화점, 신세계, 코스모스백화점과 제일백화점, 롯데백화점(3절 미쓰코시 경성점, 1970~80년대). 현재 건물이 1930년 준공 그대로인지는 확인하지 못했으므로 단정하지 않습니다. <span class="tag">확인 필요</span></li>
+    <li><strong>다음 자리로:</strong> "이제 근대의 서울을 지나, 600년 전의 도성 남문으로 가겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 숭례문 <span class="han">Sungnyemun Gate</span></h3>
+  <p class="col">정면에서 화재 이후 복구된 2층 문루와 좌우 성벽을 보여 주고, 지붕 처마 아래 공포를 가리킵니다. 광장 바닥의 한양도성 이야기는 남산 장으로 이어집니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 2층 문루, 처마 아래 공포, 복구 때 다시 쌓은 좌우 성벽 일부.</li>
+    <li><strong>이어지는 이야기:</strong> 1398년 창건, 2008년 2월 10일 화재, 2013년 5월 4일 복구, "복원이 아니라 복구"라는 표현(3절 숭례문).</li>
+    <li><strong>다음 자리로:</strong> "조선의 서울의 문을 보셨으니, 이제 그 문 밖에서 자란 서민의 서울로 건너가겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 남대문시장 <span class="han">Namdaemun Market</span></h3>
+  <p class="col">숭례문 맞은편에서 남대문시장 쪽으로 건너가 시장 골목을 걷습니다. 손님이 쇼핑할 시간을 먼저 정하고, 시장 안의 먹거리 골목은 해당 시간에만 안내합니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 의류와 잡화 가게, 먹거리 골목, 시계 골목.</li>
+    <li><strong>이어지는 이야기:</strong> 칠패, 1921년 정식 개설, 한국전쟁 뒤 피난민과 구호물자, 화재와 재건(3절 남대문시장, 비교와 정리).</li>
+    <li><strong>다음 자리로:</strong> 마지막 정차입니다. "오늘 걸은 세 얼굴을 한 문장으로 되짚고 집합 시간을 알려 드리겠습니다."</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-5"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 "남산 기슭의 선비 마을이던 명동은 어떻게 외국인이 서울에서 가장 많이 찾는 거리가 되었을까요?"에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 봅니다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>명동은 조선 시대 명례방이라는 남촌의 선비 마을이었습니다. 1880년대부터 외국인이 도성 안에 들어왔고, 1907년 이후 일본인이 남촌을 상업지구로 바꾸어 명치정이 되었습니다. 은행과 백화점이 들어섰고, 해방 뒤 1946년에 명동이라는 이름을 얻었으며, 한국전쟁 뒤에는 다방과 극장에 문인과 예술가가 모였습니다. 1970년대에는 백화점이 늘어 유행의 중심이 되었고, 1987년에는 명동성당이 민주화의 장소가 되었습니다. 코로나19 때 거의 비었다가 2025년 외국인 1,427만 5,126명이 찾았고, 카드 지출액은 7,819억 원으로 2019년보다 136% 늘었습니다. (근거: 2절 전환점, 3절 일제강점기와 지금의 명동)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>"지금 서 계신 이 거리가 명동입니다. 조선 시대에는 명례방이라는 선비 마을이었고, 일제강점기에는 일본인 상권 명치정이었으며, 해방 뒤에는 문인과 예술가의 거리였습니다. 오늘은 이 거리 끝의 명동성당에서 출발해 한양도성의 남문 숭례문, 그리고 서울에서 가장 오래된 시장으로 꼽히는 남대문시장까지 걷겠습니다. 근대의 서울, 조선의 서울, 서민의 서울을 한 코스로 보시게 됩니다."</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어집니다.</p>
+  <div class="terms-box col">
+    <p>"명동이라는 이름은 조선 시대 한성부 행정구역 명례방에서 왔습니다. 남산 북쪽 기슭의 주택가였고 학식 있는 선비가 많이 살아 '남산골 샌님'이라는 말이 나왔다고 합니다. <span class="tag">줄일 때 생략</span> 이 이름은 일제강점기에 명치정으로 바뀌었다가 1946년에 명동이 되었습니다.</p>
+    <p>1898년에 준공한 명동성당은 한국 천주교 첫 순교자 김범우의 집터로 전하는 언덕에 세운 고딕 양식 벽돌 성당입니다. 1987년 6월 10일부터 15일까지 이곳에서 농성이 있었고, 6월 29일 직선제 수용 발표가 있었습니다. 평가는 손님에게 맡기고 날짜만 말씀드립니다.</p>
+    <p>성당에서 내려오면 1912년에 완공한 옛 한국은행 본관이 있습니다. 일본 제일은행 경성 지점으로 착공했다가 조선은행 본점으로 완공되었고, 지금은 화폐박물관입니다. <span class="tag">줄일 때 생략</span> 길 건너 신세계 본점 본관은 1930년에 문을 연 일본 백화점 미쓰코시 경성점이었습니다.</p>
+    <p>걸어서 10분쯤 가면 숭례문입니다. 1398년에 지은 한양도성의 남문이고, 2008년 2월 방화로 2층 문루가 불탔다가 2013년 5월에 복구해 공개했습니다. <span class="tag">줄일 때 생략</span> 문화재청은 불에 탄 범위가 일부여서 '복원' 대신 '복구'라고 불렀습니다.</p>
+    <p>마지막은 남대문시장입니다. 조선 후기 남대문 밖 칠패에서 이어진 시장으로 보고, 정식 개설은 1921년입니다. 한국전쟁 뒤에는 피난민과 구호물자로 다시 커져 도깨비시장이라는 별명도 얻었습니다. 오늘 보신 세 곳이 근대, 조선, 서민의 서울입니다."</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답의 뼈대</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">명동이라는 이름은 무슨 뜻입니까?</th><td>조선 시대 명례방의 첫 글자. 일제강점기엔 명치정, 1946년에 명동이 되었습니다.</td><td>2절 연표, 3절 이름과 조선 시대의 명례방</td></tr>
+        <tr><th scope="row">└ 꼬리: 명치정은 무슨 뜻입니까?</th><td>메이지 천황의 연호에서 따온 일본식 이름입니다. 일제강점기에 동 이름을 정(町)으로 바꾸면서 붙였습니다.</td><td>3절 왜 명동이 이름이 되었나</td></tr>
+        <tr><th scope="row">명동성당은 몇 년에 지었습니까?</th><td>1892년 정초, 1898년 5월 29일 준공. 고딕 양식 벽돌 건물이고 1977년 사적 제258호가 되었습니다.</td><td>1절 개요, 3절 명동성당</td></tr>
+        <tr><th scope="row">└ 꼬리: 누가 설계했습니까?</th><td>프랑스 파리외방전교회의 코스트 신부가 설계하고 감독했습니다. 1896년 코스트가 사망해 프와넬 신부가 내부 공사를 이어받았습니다.</td><td>3절 건축</td></tr>
+        <tr><th scope="row">명동성당은 왜 중요합니까?</th><td>한국 천주교의 중심 성당이며, 1987년 6월 10~15일 농성으로 민주화 운동의 장소가 되었습니다.</td><td>3절 명동성당과 6월항쟁</td></tr>
+        <tr><th scope="row">└ 꼬리: 성당 터는 원래 누구의 집입니까?</th><td>김범우의 집터로 전해 옵니다. 자료마다 세부가 달라 "전해 오는 자리"라고 말하면 안전합니다.</td><td>3절 명례방과 천주교</td></tr>
+        <tr><th scope="row">숭례문은 진짜입니까, 복원입니까?</th><td>1398년 창건. 2008년 화재 뒤 2013년에 복구했습니다. 불탄 부분을 새 목재로 고쳤고 석축은 원래 것입니다.</td><td>3절 2008년 화재와 2013년 복구</td></tr>
+        <tr><th scope="row">└ 꼬리: 복구 비용은 얼마입니까?</th><td>277억 원, 연인원 약 3만 5,000명으로 소개하는 자료가 많고, 245억 원으로 적은 자료도 있습니다. 산정 기준이 다릅니다.</td><td>3절 2008년 화재와 2013년 복구</td></tr>
+        <tr><th scope="row">숭례문은 왜 불탔습니까?</th><td>2008년 2월 10일 방화였습니다. 방화범은 토지 보상에 불만이 있었다고 자백했습니다. 자세한 평가는 피합니다.</td><td>3절 숭례문</td></tr>
+        <tr><th scope="row">남대문시장은 얼마나 오래되었습니까?</th><td>조선 후기 칠패에서 이어진 시장으로 보고, 정식 개설은 1921년이라는 자료가 있습니다. 자료마다 기원이 다릅니다.</td><td>3절 남대문시장</td></tr>
+        <tr><th scope="row">└ 꼬리: 지금 점포는 몇 개입니까?</th><td>1995년 기준 점포 5,400개, 종사자 9,900명이라는 자료가 있습니다. 지금 숫자는 확인하지 못했으므로 연도를 밝히고 말합니다.</td><td>3절 규모와 품목</td></tr>
+        <tr><th scope="row">명동 노점 음식은 안전합니까?</th><td>가격을 먼저 묻고, 줄이 있는 곳과 따뜻한 음식을 고르도록 안내합니다. 위생 점검 결과는 단정하지 않습니다.</td><td>3절 길거리 음식과 노점</td></tr>
+        <tr><th scope="row">환전은 어디서 합니까?</th><td>명동에는 환전소가 많습니다. 환율과 수수료는 가게마다 다르니 여러 곳을 비교하도록 안내합니다. <span class="tag">확인 필요</span></td><td>3절 금융 거리라는 별명</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-5">부산과 잇는 이야기</h3>
+  <p class="col">부산에서 오신 가이드님은 손님에게 "부산에도 비슷한 곳이 있다"고 이을 수 있습니다. 남대문시장의 한국전쟁 뒤 모습은 부산 국제시장과 닮았습니다. 한국전쟁 때 부산에 모인 피난민이 구호물자와 군수품을 팔며 장터를 이루었다는 이야기는 널리 알려져 있습니다. 두 시장 모두 피난민과 구호물자, 수입품이 서민 경제를 키운 점을 비교할 수 있습니다. 국제시장의 개설 연도와 형성 경위는 부산 자료에서 따로 확인하시기 바랍니다. <span class="tag">확인 필요</span></p>
+  <p class="col">일본인 상권이었던 곳이 해방 뒤 한국인 상권으로 바뀐 점은 부산 중구와 서울 명동이 닮았습니다. 서울 명동성당과 비슷한 근대 성당으로 부산 중앙성당(1934년 준공)을 이야기할 수 있습니다. <span class="tag">확인 필요</span> 한국은행 본관이 일본 은행 지점으로 시작해 한국은행이 된 이야기는 부산 근대 금융 건물 이야기와 함께 풀 수 있습니다. 구체적인 건물은 부산 자료를 확인한 뒤 쓰십시오.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-6"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">원고의 기준은 명동성당에서 숭례문, 남대문시장까지 천천히 걸어 약 40분이고 정차 시간은 따로입니다. 여기서는 정차 시간을 더해 예정 120분 코스를 가정하고, 일정이 밀려 100분만 남은 경우를 함께 준비합니다. 시간 배분은 가정이며 현장에서 다시 잽니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">예정 120분(가정)</th><th scope="col">20분 단축, 100분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤→⑥→⑦ 전부. 성당 안 관람과 화폐박물관 입장은 개방 여부를 확인한 뒤 넣습니다.</td><td>①→②→④→⑥→⑦. 시간이 짧으면 원고대로 명동성당, 숭례문, 남대문시장 세 곳만 보셔도 흐름이 이어집니다.</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>① 명동 거리 입구에서 30초 도입, ② 성당 앞에서 3분 해설</td><td>① 거리 입구에서 '줄일 때 생략'을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음). 시간이 남으면 시장의 먹거리 골목과 칠패 이야기를 ⑦에서</td><td>명동예술극장과 옛 문화 거리(③은 걸어가며 한 문장), 신세계와 롯데(⑤), 다방과 음악감상실, 맞춤 양복점, 복구 뒤 단청 문제</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <p class="col">손님 국적에 따라 강조점을 바꾸면 좋습니다. 일본·중국 손님은 명동이 일본인 상권이던 시기와 근대 금융 건물에 관심이 많습니다. 미주·유럽 손님은 성당과 숭례문, 시장의 먹거리에 반응합니다. 어느 쪽이든 먼저 "오늘 보는 곳은 600년 서울의 세 얼굴입니다"라고 구조를 알려 주고 시작하면 손님이 길을 잃지 않습니다.</p>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">고를 이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">일본·중국 손님</th><td>① ④ ⑤</td><td>명치정과 혼마치, 다쓰노 긴고가 설계한 한국은행 본관, 미쓰코시 경성점</td></tr>
+        <tr><th scope="row">미주·유럽 손님</th><td>② ⑥ ⑦</td><td>성당 건축, 숭례문의 2008년 화재와 2013년 복구, 시장의 먹거리</td></tr>
+        <tr><th scope="row">근현대사·민주화</th><td>② ④</td><td>1987년 6월 10~15일 농성과 6월 29일 발표(평가 없이 날짜와 사실만)</td></tr>
+        <tr><th scope="row">종교·건축</th><td>② ⑥</td><td>고딕 벽돌 성당, 코스트 신부, 다포식 문루와 공포</td></tr>
+        <tr><th scope="row">쇼핑·먹거리</th><td>① ⑦</td><td>화장품과 노점(가격 먼저 묻기), 갈치조림 골목과 칼국수 골목, 인삼·김·김치·가죽제품</td></tr>
+        <tr><th scope="row">문화·문학</th><td>③</td><td>박인환, 이봉구의 "명동백작", 명동예술극장 내력</td></tr>
+        <tr><th scope="row">경제·금융</th><td>④</td><td>한국은행 화폐박물관, 환전소가 많은 금융 거리</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">현장 요령</h3>
+  <ul class="col">
+    <li>명동 중심 거리는 낮에도 사람이 많습니다. 일평균 외국인 유동인구가 10만 명을 넘는 곳이라서 단체로 서서 설명할 곳이 없습니다. 명동성당 앞 언덕이나 한국은행 앞 광장에서 설명하는 것이 편합니다.</li>
+    <li>저녁 노점 시간대에는 보행이 막힙니다. 손님에게 집합 장소와 시간을 정확히 알려 줍니다.</li>
+    <li>성당은 종교 시설이므로 큰 소리로 설명하지 않고, 미사 중에는 출입을 삼갑니다. 촬영 규정은 현장에서 확인하십시오. <span class="tag">확인 필요</span></li>
+    <li>소매치기에 주의하도록 한 번 안내하는 것이 좋습니다. 가방은 앞으로 메게 하십시오.</li>
+    <li>남대문시장은 일요일 휴무인 가게가 많다는 안내가 있습니다(서울시 자료의 운영 정보). 일정을 잡을 때 요일을 확인하십시오. <span class="tag">확인 필요</span></li>
+    <li>숭례문은 2013년 이후 도성 안쪽에서 가까이 볼 수 있고, 문루 안에 들어가는 것은 제한됩니다. 개방 일정은 국가유산청 안내에서 확인하십시오. <span class="tag">확인 필요</span></li>
+  </ul>
+
+  <h3 id="s6-4">하차·대기·재집결, 우천·혼잡, 화장실·식사</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">상태</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">단체 버스 하차</th><td>하차 위치와 주차 가능 여부. 원고에 정보가 없습니다.</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">대기·재집결</th><td>명동성당 앞 언덕이나 한국은행 앞 광장처럼 단체가 설 수 있는 곳을 하나 정해 사진으로 보여 줍니다. 저녁에는 노점 때문에 보행이 막힙니다.</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">우천 대안</th><td>실내에서 이야기를 이을 수 있는 곳은 명동성당 내부와 한국은행 화폐박물관입니다. 성당 내부는 미사와 촬영 규정, 박물관은 운영 정보를 먼저 확인합니다.</td><td><span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">혼잡</th><td>명동 중심 거리의 낮 시간, 저녁 노점 시간대, 소매치기 주의</td><td>안내문만 준비. 시간대는 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">화장실·식사</th><td>원고에 위치 정보가 없습니다. 식사는 시장 먹거리 골목과 명동의 오래된 칼국수·만두 식당이 후보이나 가게 이름은 광고처럼 추천하지 않습니다.</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-5">운영시간·휴무·요금·예약</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">명동성당 미사·관람</th><td>주일 미사 시간에는 관광이 제한될 수 있고 복장·촬영 규정이 있습니다. 시간은 원고에 없습니다. <span class="tag">확인 필요</span></td><td>천주교 서울대교구 명동대성당 공식 안내, 현장</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">한국은행 화폐박물관</th><td>전시 내용과 입장 정보는 원고에서 확인하지 못했습니다. <span class="tag">확인 필요</span></td><td>한국은행 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">숭례문 개방</th><td>2013년 이후 도성 안쪽에서 가까이 볼 수 있고 문루 안 출입은 제한됩니다. 개방 일정은 <span class="tag">확인 필요</span></td><td>국가유산청 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">남대문시장 휴무</th><td>일요일 휴무인 가게가 많다는 안내가 있습니다. 가게마다 다릅니다. <span class="tag">확인 필요</span></td><td>서울시 자료의 운영 정보, 현장</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">요금·예약</th><td>입장료와 단체 예약 필요 여부는 원고에 없습니다. <span class="tag">확인 필요</span></td><td>각 시설 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">환전소 환율·수수료</th><td>가게마다 다르므로 여러 곳을 비교하도록 안내합니다. <span class="tag">확인 필요</span></td><td>현장 비교</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">노점 가격</th><td>명동 노점은 가격표시제 대상에서 빠져 있었고 중구청이 바가지 단속을 이어 간다고 밝혔습니다(2023년 보도). 현재 상황은 <span class="tag">확인 필요</span></td><td>중구청 안내, 현장</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-7"><span class="num">7</span>영어 용어</h2>
+  <h3 id="s7-1">지명과 역사</h3>
+  <div class="table-wrap col"><table class="terms"><tbody>
+    <tr><td>명동</td><td>Myeong-dong</td></tr>
+    <tr><td>명례방</td><td>Myeongnye-bang, a Joseon-era ward</td></tr>
+    <tr><td>남촌</td><td>Namchon, the southern village</td></tr>
+    <tr><td>일제강점기</td><td>Japanese colonial period</td></tr>
+    <tr><td>명치정</td><td>Meiji-cho, the Japanese-era name</td></tr>
+    <tr><td>본정(혼마치)</td><td>Honmachi, the main shopping street</td></tr>
+    <tr><td>한양도성</td><td>Hanyangdoseong, the Seoul City Wall</td></tr>
+    <tr><td>사대문</td><td>the Four Great Gates</td></tr>
+    <tr><td>6월항쟁</td><td>June Democratic Struggle (1987)</td></tr>
+    <tr><td>직선제 개헌</td><td>constitutional amendment for direct presidential elections</td></tr>
+    <tr><td>사적</td><td>Historic Site</td></tr>
+    <tr><td>국보</td><td>National Treasure</td></tr>
+  </tbody></table></div>
+  <h3 id="s7-2">건축과 종교</h3>
+  <div class="table-wrap col"><table class="terms"><tbody>
+    <tr><td>주교좌성당</td><td>cathedral (seat of a bishop)</td></tr>
+    <tr><td>대성당</td><td>cathedral</td></tr>
+    <tr><td>대주교</td><td>archbishop</td></tr>
+    <tr><td>추기경</td><td>cardinal</td></tr>
+    <tr><td>순교자</td><td>martyr</td></tr>
+    <tr><td>고딕 양식</td><td>Gothic style</td></tr>
+    <tr><td>부축벽</td><td>buttress</td></tr>
+    <tr><td>첨탑</td><td>spire</td></tr>
+    <tr><td>스테인드글라스</td><td>stained glass</td></tr>
+    <tr><td>벽돌 건물</td><td>brick building</td></tr>
+    <tr><td>문루</td><td>gate tower, gate pavilion</td></tr>
+    <tr><td>홍예문</td><td>arched gateway</td></tr>
+    <tr><td>다포</td><td>multi-bracket system</td></tr>
+    <tr><td>우진각 지붕</td><td>hipped roof</td></tr>
+    <tr><td>공포</td><td>bracket set under the eaves</td></tr>
+    <tr><td>단청</td><td>dancheong, traditional multicolored paintwork</td></tr>
+  </tbody></table></div>
+  <h3 id="s7-3">시장과 상업</h3>
+  <div class="table-wrap col"><table class="terms"><tbody>
+    <tr><td>전통시장</td><td>traditional market</td></tr>
+    <tr><td>도매 시장</td><td>wholesale market</td></tr>
+    <tr><td>시전</td><td>sijeon, licensed merchant shops of Joseon</td></tr>
+    <tr><td>칠패</td><td>Chilpae, an unlicensed market outside the south gate</td></tr>
+    <tr><td>노점</td><td>street stall</td></tr>
+    <tr><td>길거리 음식</td><td>street food</td></tr>
+    <tr><td>백화점</td><td>department store</td></tr>
+    <tr><td>환전소</td><td>currency exchange booth</td></tr>
+    <tr><td>화폐박물관</td><td>Money Museum</td></tr>
+    <tr><td>중앙은행</td><td>central bank</td></tr>
+    <tr><td>피난민</td><td>war refugees</td></tr>
+    <tr><td>구호물자</td><td>relief supplies</td></tr>
+    <tr><td>흥정하다</td><td>to haggle</td></tr>
+    <tr><td>면세</td><td>tax-free, duty-free</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-8"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 봅니다.</p>
+  <details class="col">
+    <summary>1. 명동이라는 이름은 어디서 왔고, 일제강점기에는 무엇이라 불렸나요?</summary>
+    <p>조선 시대 한성부 행정구역 명례방(明禮坊)의 첫 글자에서 왔습니다. 일제강점기에는 메이지 천황의 연호에서 딴 명치정(明治町)이라 불렸고, 1946년에 일본식 이름을 없애면서 "밝은 마을"의 뜻을 살려 명동이 되었습니다. (근거: 1절 개요, 3절 이름과 조선 시대의 명례방)</p>
+  </details>
+  <details class="col">
+    <summary>2. 명동성당의 준공 연도, 양식, 지정 번호는?</summary>
+    <p>1892년 5월 8일 정초식, 1898년 5월 29일 축성으로 준공했습니다. 고딕 양식 벽돌 건물이고 1977년 11월 22일 사적 제258호로 지정되었습니다. 설계는 코스트 신부가 맡았습니다. (근거: 1절 개요, 3절 명동성당)</p>
+  </details>
+  <details class="col">
+    <summary>3. 1987년 6월 명동성당에서 있었던 일을 날짜로 말해 보세요.</summary>
+    <p>6월 10일 명동에서 경찰과 시위대가 충돌했고 학생과 시민이 성당에 들어가 농성했습니다. 농성은 6월 15일까지 이어졌고 6월 29일 노태우 대표가 직선제 개헌 수용을 발표했습니다. 평가는 덧붙이지 않습니다. (근거: 2절 연표, 3절 명동성당과 6월항쟁)</p>
+  </details>
+  <details class="col">
+    <summary>4. 옛 한국은행 본관은 누가 언제 설계하고 지었으며 지금은 무엇인가요?</summary>
+    <p>일본 건축가 다쓰노 긴고가 설계했고 1907년 일본 제일은행 경성 지점으로 착공해 1912년 1월 조선은행 본점 건물로 완공했습니다. 1981년 사적 제280호가 되었고 2001년 6월 13일 화폐박물관이 되었습니다. (근거: 3절 한국은행 본관의 이중 역사, 한국은행 화폐박물관과 근대 건물)</p>
+  </details>
+  <details class="col">
+    <summary>5. 숭례문의 창건, 화재, 복구 날짜를 말하고, "복구"라고 부르는 까닭은?</summary>
+    <p>1398년 창건, 2008년 2월 10일 방화로 2층 문루의 90%가 불탔고, 2013년 5월 4일 복구 기념식을 열었습니다. 문화재청은 불에 탄 범위가 일부였다는 이유로 "복원" 대신 "복구"라고 썼습니다. (근거: 2절 연표, 3절 2008년 화재와 2013년 복구)</p>
+  </details>
+  <details class="col">
+    <summary>6. 남대문시장의 기원을 두 갈래로 설명해 보세요.</summary>
+    <p>조선 후기 남대문 밖 칠패의 사상 도매 시장에서 이어졌다고 보는 설명이 일반적이고, 1897년 선혜청 창내장을 기원으로 보는 설명도 있습니다. 정식 개설은 1921년 3월 조선농업주식회사가 연 때입니다. (근거: 2절 연표, 3절 남대문시장)</p>
+  </details>
+  <details class="col">
+    <summary>7. 한국전쟁 뒤 남대문시장의 별명과 그 까닭은?</summary>
+    <p>구호물자와 미군 물품, 수입품을 거래해 "도깨비시장", "양키시장"이라 불렸고, 북에서 내려온 상인이 많아 "아바이시장"이라고도 했습니다. (근거: 3절 일제강점기와 한국전쟁 뒤)</p>
+  </details>
+  <details class="col">
+    <summary>8. 명동에서 외국인 방문이 어떻게 달라졌는지 숫자로 말해 보세요.</summary>
+    <p>명동을 찾은 외국인은 2021년 4만 900명에서 2025년 1,427만 5,126명으로 늘었습니다. 2025년 외국인 카드 지출액은 7,819억 원으로 2019년보다 136% 늘었고, 외국인 유동인구는 일평균 100,910명으로 서울 1위였습니다. (근거: 1절 개요, 3절 지금의 명동)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-9"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">원고의 출처</h3>
+  <p class="col">본문은 「서울 주요 관광지 해설 자료」의 명동·남대문시장 원고를 바탕으로 합니다. 1절의 여는 질문과 외울 것, 2절의 전환점과 시대별 이야기, 4절의 '다음 자리로', 5절의 30초 도입·3분 해설·꼬리 질문, 6절의 일정 가정과 실무 표, 8절은 공부용으로 원고의 사실만 써서 새로 썼습니다.</p>
+
+  <h3 id="s9-2">참고 자료</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>명동성당 건립 경위, 설계, 규모, 지정, 보수</td><td><a href="https://encykorea.aks.ac.kr/Article/E0018240">한국학중앙연구원, 한국민족문화대백과 「서울 명동성당」</a></td></tr>
+        <tr><td>명례방·명치정·명동 이름과 시대별 변천</td><td><a href="https://mediahub.seoul.go.kr/archives/175821">서울시 미디어허브, 「명례방, 명치정, 그리고 명동」</a></td></tr>
+        <tr><td>1950~80년대 문인·다방·백화점·단속</td><td><a href="https://mediahub.seoul.go.kr/archives/2013942">서울시 미디어허브, 「쇼핑의 메카 명동, 문인과 예술인들의 아지트였다?」</a></td></tr>
+        <tr><td>명동예술극장 내력</td><td><a href="https://mediahub.seoul.go.kr/archives/1502193">서울시 미디어허브, 「70주년 맞은 연극의 메카 명동예술극장」</a></td></tr>
+        <tr><td>김범우 집터, 성당 터 매입, 영희전</td><td><a href="https://mediahub.seoul.go.kr/archives/2000733">서울시 미디어허브, 「명동성당, 알고 보면 더 새롭다」</a></td></tr>
+        <tr><td>1987년 6월 농성과 인권 활동</td><td><a href="https://theme.archives.go.kr/next/koreaOfRecord/myeongdongCathedral.do">국가기록원, 기록으로 보는 한국 「명동성당」</a></td></tr>
+        <tr><td>숭례문 창건, 구조, 수리, 국보 지정</td><td><a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/서울_숭례문">한국학중앙연구원, 서울 숭례문</a></td></tr>
+        <tr><td>숭례문 2008년 화재, 복구 기간·비용</td><td><a href="https://encykorea.aks.ac.kr/Article/E0081349">한국학중앙연구원, 한국민족문화대백과 숭례문 관련 항목</a></td></tr>
+        <tr><td>남대문시장 역사, 1921년 개시, 한국전쟁 이후, 규모</td><td><a href="https://encykorea.aks.ac.kr/Article/E0027973">한국학중앙연구원, 한국민족문화대백과 「서울 남대문시장」</a></td></tr>
+        <tr><td>남대문시장 도깨비시장·갈치조림 골목</td><td><a href="https://mediahub.seoul.go.kr/archives/2000817">서울시 미디어허브, 「남대문시장의 재미있는 역사 이야기」</a></td></tr>
+        <tr><td>옛 한국은행 본관 건축과 박물관 연혁</td><td><a href="https://www.bok.or.kr/eng/main/contents.do?menuNo=400265">한국은행, Bank of Korea Money Museum</a></td></tr>
+        <tr><td>신세계 본점의 미쓰코시 경성점 이력</td><td><a href="https://mediahub.seoul.go.kr/archives/2009781">서울시 미디어허브, 「사라진 서울의 백화점들」</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-3">운영 정보</h3>
+  <p class="col">운영 정보 확인일: 2026-12-10. 6절의 운영시간·휴무·요금·예약은 원고에 있는 것만 적었고, 원고에 없거나 자주 바뀌는 것은 '확인 필요'로 두었습니다. 방문 전에 각 시설의 공식 안내로 다시 확인합니다.</p>
+
+  <h3 id="s9-4">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 작가와 조건을 표시합니다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">작가</th><th scope="col">이용조건</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><td>명동 거리</td><td>Izzatfikry99</td><td>CC BY 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>옛 한국은행 본관, 지금의 화폐박물관 (2007년)</td><td>작가 표기 없음</td><td>퍼블릭 도메인</td><td>Wikimedia Commons</td></tr>
+        <tr><td>명동성당 (2022년)</td><td>RonanHoogmoed</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>명동성당 내부 (2014년)</td><td>Korea.net</td><td>CC BY-SA 2.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>신세계백화점 본점 본관. 옛 미쓰코시 경성점</td><td>Minseong Kim</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>복구를 마친 숭례문 (2013년)</td><td>DoulosCore</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>남대문시장</td><td>Sgroey</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 명동·남대문시장</footer>
+
+</div>
+</div>
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
+</body>
+</html>

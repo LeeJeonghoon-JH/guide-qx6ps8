@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="dmz">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgf2vr0">
+<script src="../app/data.js?v=mxgf2vr0" defer></script>
+<script src="../app/app.js?v=mxgf2vr0" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMZ 해설 · 출장 전 공부용</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+.toc .toc-title { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; font-weight: 700; }
+h4 { font-family: var(--font-head); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; margin: 0.5rem 0 0; }
+.note h4 { margin: 0; }
+details { border-top: 1px solid var(--line); padding-block: 0.6rem; }
+details summary { cursor: pointer; font-weight: 700; }
+details p { margin-top: 0.5rem; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media print { details { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">DMZ (파주)</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="dmz">
+  <div class="g-hero"><img src="img/dmz-fence.jpg" alt=""></div>
+  <h1 class="g-q long">전쟁이 멈춘 지 70년이 넘었는데도 폭 4km의 이 띠는 왜 아직 닫혀 있을까요?</h1>
+  <p class="g-lede">머리 사진의 임진각 자체를 보십시오. 여기는 DMZ 안이 아니라 민통선 남쪽입니다. 누구나 자유롭게 들어올 수 있는 가장 북쪽 관광지이고, 이 자리를 지나 더 북쪽으로 가려면 군이 승인한 코스로만 갈 수 있습니다. 이 한 곳에서 &quot;어디까지 갈 수 있는가&quot;가 갈립니다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>1953년 7월 27일 정전협정으로 전쟁이 멈췄습니다.</span></summary><p>평화 조약이 아니라 정전협정으로 싸움만 멈췄으므로, 전쟁은 끝나지 않고 멈춘 상태입니다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>DMZ는 폭 4km의 띠이고 한가운데 선이 군사분계선입니다.</span></summary><p>양쪽으로 2km씩 물러나 군대와 군사시설을 둘 수 없는 지대를 만들었습니다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>정전협정에 한국 대표는 서명하지 않았습니다.</span></summary><p>서명한 쪽은 유엔군, 북한군, 중국군 대표입니다. 한국은 1953년 7월 24일 협정에 동의했습니다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>제3땅굴은 1978년 10월 17일 발견되었습니다.</span></summary><p>길이 약 1,635m, 평균 깊이 73m이고, 일반 관광객이 들어갈 수 있는 땅굴입니다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>70년 넘게 사람이 들어가지 못해 생물이 남았습니다.</span></summary><p>확인된 야생 동식물은 약 5,900종으로 보도되었고, 숫자는 조사마다 다릅니다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 출장 전 공부용</p>
+  <h1>DMZ (파주)</h1>
+  <p class="lede">전쟁이 멈춘 자리. 서울에서 한 시간 거리의 경계</p>
+  <figure>
+    <img src="img/dmz-fence.jpg" width="1280" height="960" alt="파주 임진각 일대의 모습">
+    <figcaption>임진각. 민통선 남쪽에서 누구나 들어갈 수 있는 가장 북쪽 관광지입니다.
+      <span class="credit">사진: Rbtjd0201 · 퍼블릭 도메인</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <p class="toc-title">차례</p>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인 필요</span> 표시는 자료마다 다르거나 방문 전에 공식 안내로 다시 확인해야 하는 내용입니다. 근거는 9절에 있습니다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-1"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  
+  <p class="col">이 장을 다 읽으면 이 질문에 "정전협정, 군사분계선, 민통선"의 순서로 답할 수 있습니다. 답은 5절에서 직접 말해 봅니다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">DMZ(비무장지대)는 1953년 7월 27일 정전협정으로 생긴 완충지대입니다. 군사분계선을 가운데 두고 남북으로 2km씩, 폭 4km의 띠가 동서로 약 248km 이어집니다. 서쪽 끝은 파주 임진강 하구 일대이고 동쪽 끝은 고성 명호리입니다. 서울 손님이 찾는 안보관광 코스는 거의 파주에 모여 있어서, 이 글은 파주 일대를 기준으로 합니다.</p>
+  <p class="col">이곳을 설명하려면 세 가지를 같이 말해야 합니다. 왜 나뉘었는지(1945~1950), 어떻게 싸웠고 어떻게 멈췄는지(1950~1953), 멈춘 뒤 70년 동안 무슨 일이 있었는지입니다. 손님이 버스에서 졸지 않게 하려면 현장마다 이 흐름 위에 장소를 올려 두는 편이 쉽습니다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>경기도 파주시. 서울 도심에서 북서쪽으로 약 50km</td></tr>
+        <tr><th scope="row">성립</th><td>1953년 7월 27일 정전협정</td></tr>
+        <tr><th scope="row">규모</th><td>동서 약 248km, 폭 4km (군사분계선에서 남북으로 2km씩)</td></tr>
+        <tr><th scope="row">주요 방문지</th><td>임진각, 제3땅굴, 도라전망대, 도라산역, 통일촌. 별도 견학으로 판문점(JSA)</td></tr>
+        <tr><th scope="row">준비물</th><td>전원 여권 실물(외국인). 민통선 안으로 들어가는 프로그램이 대부분이라 신분 확인이 필수입니다.</td></tr>
+        <tr><th scope="row">운영 방식</th><td>임진각까지는 자유롭게 갑니다. 민통선 안(제3땅굴, 도라전망대 등)은 파주시가 운영하는 DMZ 평화관광 프로그램 같은 승인된 코스로만 들어갑니다. 요금·시간·예약은 그때그때 달라집니다. <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-2"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">DMZ는 세 번의 큰 변화를 거쳤습니다. 1945년에 선이 그어졌고, 1950~1953년의 전쟁으로 선이 다시 그어졌으며, 1953년 이후에는 그 선이 70년 동안 닫혀 있었습니다. 먼저 여섯 전환점을 보고, 연표와 시대별 이야기로 넘어갑니다. 깊게 다룬 이야기는 3절에 있습니다.</p>
+
+  <h3 id="s2-1">전환점</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">전환점</th><th scope="col">무엇이</th><th scope="col">왜</th><th scope="col">지금 남은 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1945 분단</th><td>38선을 경계로 북쪽은 소련군, 남쪽은 미군이 군정을 맡음</td><td>일본군의 항복을 받을 구역을 군사 편의로 나눔. 통일 정부 논의는 합의 실패</td><td>1948년 남북 두 정부. 지금의 선은 38선과 다름</td></tr>
+        <tr><th scope="row">1950 한국전쟁</th><td>북한군이 38선 전역에서 공격. 서울을 두 번 내주고 두 번 되찾음</td><td>남북에 각자 정부가 선 뒤 충돌. 유엔군과 중국군이 참전</td><td>부산 임시수도, 유엔기념공원, 유엔군사령부</td></tr>
+        <tr><th scope="row">1953 정전</th><td>판문점에서 정전협정 조인. 2년 가까운 회담 끝에 전선이 선으로 굳음</td><td>포로 송환과 분계선을 다투며 고지전이 이어졌음</td><td>폭 4km DMZ, 군사분계선, 평화 조약 없는 정전 상태</td></tr>
+        <tr><th scope="row">1970~1990 긴장</th><td>1968년 청와대 부근 침투, 땅굴 네 곳 발견, 1976년 도끼 사건</td><td>정전 뒤에도 군사 대치가 이어졌음</td><td>관람할 수 있는 제3땅굴</td></tr>
+        <tr><th scope="row">2000~2019 교류</th><td>정상회담, 이산가족 상봉, 도라산역 개통, 개성공단 가동</td><td>6·15 공동선언 이후 교류 확대</td><td>도라산역, 철도 중단의 상징물, 이산가족 기록</td></tr>
+        <tr><th scope="row">2020~ 단절</th><td>연락사무소 폭파, 판문점 견학 중단, 도로·철도 일부 폭파</td><td>북한의 조치와 월북 사건 같은 일이 이어졌음</td><td>일정이 자주 바뀌는 안보관광, 판문점 견학의 불안정</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-2">연표</h3>
+  <p class="col"><span class="tag">줄기</span>는 해설의 줄기로 삼을 사건입니다. 분단에서 정전까지와 정전 뒤 70년을 하나로 합쳤습니다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era"><th colspan="2" scope="colgroup">분단의 시작 (1945~1949)</th></tr>
+        <tr><td class="year">1945.8.15</td><td>일본이 항복하고 한반도가 해방되었습니다.</td></tr>
+        <tr><td class="year">1945.9</td><td>북위 38도선을 경계로 북쪽은 소련군, 남쪽은 미군이 일본군의 항복을 받고 군정을 맡았습니다. 군사 편의로 그은 선이 점령 경계가 되었습니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1948.8.15</td><td>남쪽에 대한민국 정부가 섰습니다.</td></tr>
+        <tr><td class="year">1948.9.9</td><td>북쪽에 조선민주주의인민공화국 정부가 섰습니다.</td></tr>
+        <tr class="era"><th colspan="2" scope="colgroup">한국전쟁 (1950~1953)</th></tr>
+        <tr><td class="year">1950.6.25</td><td>북한군이 38선 전역에서 남쪽으로 공격했습니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1950.6.28</td><td>서울이 북한군에게 넘어갔습니다. 유엔 안전보장이사회는 6월 25일 침략 중단을 요구했고 6월 27일 회원국에 한국을 도울 것을 권고했습니다.</td></tr>
+        <tr><td class="year">1950.7~8</td><td>국군과 유엔군이 낙동강을 따라 방어선(Pusan Perimeter)을 쳤습니다. 정부는 8월 18일 부산을 임시수도로 삼았습니다.</td></tr>
+        <tr><td class="year">1950.9.15</td><td>유엔군이 인천에 상륙했고 9월 28일 서울을 되찾았습니다.</td></tr>
+        <tr><td class="year">1950.10</td><td>국군이 10월 1일 38선을 넘었고 유엔군은 10월 19일 평양에 들어갔습니다. 중국 인민지원군이 압록강을 건너 참전했습니다.</td></tr>
+        <tr><td class="year">1950.12</td><td>중국군의 공세로 전선이 무너졌고 흥남 철수 작전이 12월에 있었습니다.</td></tr>
+        <tr><td class="year">1951.1.4</td><td>서울을 다시 내주었습니다(1·4 후퇴). 정부는 부산으로 다시 내려왔습니다.</td></tr>
+        <tr><td class="year">1951.3.14</td><td>서울을 다시 되찾았습니다. 이후 전선은 지금의 38선 부근에서 고착되었습니다.</td></tr>
+        <tr><td class="year">1951.7.10</td><td>개성에서 휴전회담이 시작되었고 10월에 판문점으로 옮겼습니다.</td></tr>
+        <tr><td class="year">1951~1953</td><td>회담 중에도 고지를 두고 싸웠습니다. 피의 능선, 단장의 능선, 백마고지, 금성 전투가 대표적입니다.</td></tr>
+        <tr><td class="year">1953.6.18</td><td>이승만 대통령이 반공 포로 2만 7천여 명을 석방했습니다(자료마다 약간 다름).</td></tr>
+        <tr><td class="year">1953.7.27</td><td>판문점에서 정전협정을 조인했습니다. <span class="tag">줄기</span></td></tr>
+        <tr class="era"><th colspan="2" scope="colgroup">정전 직후~1990년대</th></tr>
+        <tr><td class="year">1953.10.1</td><td>한미상호방위조약 조인.</td></tr>
+        <tr><td class="year">1968.1.21</td><td>북한 무장 병력이 서울 청와대 부근까지 침투했습니다(1·21 사태).</td></tr>
+        <tr><td class="year">1974.11</td><td>제1땅굴 발견. 1975년 3월 제2땅굴, 1978년 10월 제3땅굴, 1990년 3월 제4땅굴이 뒤따랐습니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1976.8.18</td><td>판문점 도끼 사건. 공동경비구역에서 나무 가지치기를 하던 미군 장교 2명이 북한군에게 숨졌습니다. 3일 뒤 유엔군은 작전을 벌여 나무를 베었고, 이후 공동경비구역 안에서 남북 경비구역을 나누었다고 알려져 있습니다. <span class="tag">확인 필요</span></td></tr>
+        <tr><td class="year">1998.6</td><td>정주영 현대그룹 명예회장이 소 떼를 이끌고 판문점을 지나 방북했습니다. 같은 해 10월에도 한 차례 더 있었습니다. <span class="tag">확인 필요</span></td></tr>
+        <tr class="era"><th colspan="2" scope="colgroup">정상회담과 교류 (2000~2019)</th></tr>
+        <tr><td class="year">2000.6.13~15</td><td>평양에서 첫 남북 정상회담. 6·15 공동선언을 발표했습니다. 같은 해 8월 이산가족 상봉이 시작되었습니다.</td></tr>
+        <tr><td class="year">2002</td><td>도라산역이 열렸습니다. 2월 20일 한미 정상이 방문했다고 알려져 있습니다.</td></tr>
+        <tr><td class="year">2004</td><td>개성공단 시범단지가 가동되었습니다. <span class="tag">확인 필요</span></td></tr>
+        <tr><td class="year">2007.10.2~4</td><td>평양에서 2차 남북 정상회담.</td></tr>
+        <tr><td class="year">2016.2</td><td>개성공단 가동이 전면 중단되었습니다. <span class="tag">확인 필요</span></td></tr>
+        <tr><td class="year">2018.4.27</td><td>판문점에서 남북 정상회담(판문점 선언). 5월에 판문점 북측 건물에서 또 만났고 9월에는 평양에서 만났습니다. 9월 19일 군사 분야 합의서를 냈습니다. 그해 8월에는 제21차 이산가족 상봉 행사가 열렸습니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2019.6.30</td><td>판문점에서 미국 대통령과 북한 국무위원장이 만났습니다.</td></tr>
+        <tr class="era"><th colspan="2" scope="colgroup">긴장과 단절 (2020~)</th></tr>
+        <tr><td class="year">2020.6.16</td><td>북한이 개성공단 내 남북공동연락사무소를 폭파했습니다.</td></tr>
+        <tr><td class="year">2023.7.18</td><td>공동경비구역을 견학하던 미군 병사 1명이 군사분계선을 넘어 북쪽으로 갔습니다. 유엔군사령부가 발표했고 견학은 한동안 중단되었습니다.</td></tr>
+        <tr><td class="year">2024.10.15</td><td>북한이 경의선, 동해선 도로 일부(동해선은 철도 포함)를 폭파했다고 합동참모본부가 밝혔습니다. <span class="tag">줄기</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">이 연표를 읽을 때 지켜야 할 것은 판단을 얹지 않는 일입니다. 날짜와 사건만 말하고, 그 사건이 옳았는지는 말하지 않습니다. 손님의 나라와 관련된 사건도 있습니다(예: 1976년과 2023년의 미국인).</p>
+
+  <h3 id="s2-3">시대별 이야기</h3>
+  <h4>분단: 전쟁보다 먼저 생긴 선 (1945~1949)</h4>
+  <p class="col">38선은 일본군의 항복을 받을 구역을 나누려고 그은 선이었고, 1948년 남북에 각자 정부가 서면서 굳어졌습니다. 자세한 사정은 3절에서 봅니다.</p>
+  <h4>전쟁과 정전: 선이 다시 그어지다 (1950~1953)</h4>
+  <p class="col">1950년 6월 25일에 시작된 전쟁은 서울을 두 번 내주고 되찾는 오르내림 끝에 1951년 봄 지금의 선 부근에서 멈췄고, 회담은 2년 가까이 이어졌습니다. 1953년 7월 27일 정전협정이 맺어졌습니다.</p>
+  <h4>정전 이후: 대치와 땅굴 (1953~1990년대)</h4>
+  <p class="col">정전 뒤에도 1968년 침투 사건과 1976년 도끼 사건이 있었고, 1974년부터 1990년까지 땅굴 네 곳이 발견되었습니다. 이 가운데 제3땅굴을 지금 관람합니다.</p>
+  <h4>교류와 단절 (2000~)</h4>
+  <p class="col">2000년 첫 정상회담 이후 이산가족 상봉, 도라산역 개통, 개성공단 가동이 이어졌고 2018년 판문점 선언까지 닿았습니다. 2020년 이후에는 연락사무소 폭파와 도로·철도 폭파가 있었고, 판문점 견학은 불안정해졌습니다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-3"><span class="num">3</span>깊이 읽기</h2>
+  <p class="col">DMZ의 고유한 주제를 나누어 읽습니다. 앞쪽은 분단과 전쟁, 정전협정, 선과 지대의 용어이고, 뒤쪽은 땅굴 비교, 판문점, 이산가족, 생태입니다. 현장에서 보는 것은 4절에서 정차 순서대로 다시 만납니다.</p>
+
+  <h3 id="s3-1">분단의 시작</h3>
+  <p class="col">38선은 원래 나라를 가르는 선이 아니었습니다. 일본이 항복할 무렵 미국과 소련이 일본군의 항복을 받을 구역을 나누면서 정한 선입니다. 미군과 소련군이 각각 남과 북에 들어왔고, 처음에는 임시 조치처럼 보였습니다. 그러나 점령 당국의 정책이 달랐고 통일 정부를 세우려는 논의도 합의에 이르지 못했습니다. 1948년 8월 15일 남쪽에, 9월 9일 북쪽에 각자 정부가 섰습니다.</p>
+  <p class="col">손님에게는 이 한 문장이면 충분합니다. "분단은 전쟁보다 먼저 생겼고, 지금의 선은 그때의 38선과 다릅니다." 이 구분은 아래 비교표에서 다시 설명합니다.</p>
+
+  <h3 id="s3-2">한국전쟁의 경과</h3>
+  <h4>개전과 서울 함락 <span class="en">1950.6~8</span></h4>
+  <p class="col">1950년 6월 25일 새벽 북한군이 38선 전역에서 남쪽으로 쳐들어왔습니다. 사흘 뒤인 6월 28일 서울이 넘어갔고, 정부는 대전, 대구를 거쳐 8월 18일 부산에 자리를 잡았습니다. 7월에는 유엔 안전보장이사회 결의에 따라 미국이 지휘하는 유엔군사령부가 만들어졌고 한국군의 작전지휘권이 유엔군 사령관에게 넘어갔습니다. 8월 초에는 낙동강을 따라 부산, 대구를 지키는 방어선만 남았습니다. 이 방어선 안쪽이 부산입니다.</p>
+  <h4>인천상륙과 북진 <span class="en">1950.9~10</span></h4>
+  <p class="col">9월 15일 유엔군이 인천에 상륙해 북한군의 보급선을 끊었고 9월 28일 서울을 되찾았습니다. 국군은 10월 1일 38선을 넘었고(훗날 이날이 국군의 날이 되었습니다), 10월 19일에는 유엔군이 평양에 들어갔습니다. 전쟁이 곧 끝날 듯했으나 중국이 압록강을 건너 개입했습니다.</p>
+  <h4>중국군 개입과 1·4 후퇴 <span class="en">1950.10~1951.3</span></h4>
+  <p class="col">중국군의 참전으로 유엔군은 다시 남쪽으로 밀렸습니다. 12월에는 동부 전선에서 흥남 철수가 있었고 피란민 다수가 배로 남쪽으로 내려왔습니다. 1951년 1월 4일 서울을 다시 내주었고, 3월 14일 서울을 되찾았습니다. 이후 전선은 서울 북쪽 지금의 휴전선 근처에서 오르내렸습니다.</p>
+  <h4>고지전과 휴전회담 <span class="en">1951.7~1953.7</span></h4>
+  <p class="col">1951년 7월 10일 개성에서 휴전회담이 열렸고 10월에 판문점으로 옮겼습니다. 회담은 2년 가까이 이어졌습니다. 가장 오래 끈 쟁점은 전쟁포로를 어떻게 돌려보낼 것인가였고 군사분계선을 어디에 긋느냐도 따로 다퉜습니다. 회담이 도는 동안에도 전선에서는 몇 개의 능선과 고지를 두고 싸우는 고지전이 계속되었습니다. 철원의 백마고지 전투(1952년 10월)가 대표적입니다. 회담 중 전투가 커질 때마다 지도에 그을 선이 달라졌기 때문에, 지금의 군사분계선은 협정 당시 양쪽 군대가 맞대고 있던 선을 기준으로 정해졌습니다.</p>
+  <h4>인명 피해 <span class="en">casualties</span></h4>
+  <p class="col">한국군과 유엔군 피해는 국방부 군사편찬연구소 『6·25전쟁 통계자료집』(2023)을 국가기록원이 정리한 수치로 말합니다. 아래 수치는 군 피해이고 민간인, 북한군, 중국군 피해는 자료마다 추정 폭이 크므로 이 표에 넣지 않았습니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">계</th><th scope="col">전사·사망</th><th scope="col">부상</th><th scope="col">실종·포로</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">한국군</th><td>621,998</td><td>138,418</td><td>450,742</td><td>32,838</td></tr>
+        <tr><th scope="row">유엔군(16개 전투지원국)</th><td>154,032</td><td>40,803</td><td>103,460</td><td>9,769</td></tr>
+        <tr><th scope="row">그중 미국</th><td>136,884</td><td>36,574</td><td>92,134</td><td>8,176(실종 3,737, 포로 4,439)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">국군 전사자를 137,899명으로 쓰는 예전 자료가 많습니다. 최신 통계자료집 기준이 138,418명이므로 새 숫자를 쓰고, 손님이 옛 숫자를 말하면 집계 연도가 다르다고 답하면 됩니다. 이 표는 군인만 센 것이고 민간인 피해는 별도로 집계됩니다.</p>
+
+  <h3 id="s3-3">유엔군 참전국과 부산 유엔기념공원</h3>
+  <p class="col">국가기록원은 유엔군 참전국을 21개국으로 정리하고, 그중 16개국이 전투 병력을, 5개국이 의료지원을 보냈다고 설명합니다. 독일(당시 서독)까지 의료지원에 넣어 22개국으로 세는 자료도 있어 집계 기준에 따라 숫자가 다릅니다. <span class="tag">확인 필요</span></p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">나라</th><th scope="col">파병 내용</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">전투지원 16개국</th><td>미국, 영국, 튀르키예(터키), 캐나다, 태국, 오스트레일리아, 뉴질랜드, 프랑스, 네덜란드, 벨기에, 룩셈부르크, 그리스, 필리핀, 에티오피아, 콜롬비아, 남아프리카공화국</td><td>미국은 육해공 전군. 영국, 튀르키예, 캐나다는 보병 여단급. 남아공은 전투비행대대. 룩셈부르크는 보병 1개 소대(국가기록원)</td></tr>
+        <tr><th scope="row">의료지원 5개국</th><td>스웨덴, 인도, 덴마크, 노르웨이, 이탈리아</td><td>야전병원, 병원선 등 의료부대. 부산에는 스웨덴 적십자병원이 있었다고 전합니다. <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">유엔 안전보장이사회 결의에 따른 참전이라 이 나라들의 군대는 유엔군사령부 아래 하나의 사령부로 움직였습니다. 정전협정의 유엔군 쪽 서명도 이 사령관이 했습니다. 지금도 판문점과 DMZ 일부는 유엔군사령부가 관리하는 이유입니다.</p>
+  <figure>
+    <img src="img/dmz-unmck.jpg" width="1280" height="853" loading="lazy" alt="부산 유엔기념공원의 모습">
+    <figcaption>부산 유엔기념공원. 유엔군 전사자가 잠든 곳입니다.
+      <span class="credit">사진: Bernard Gagnon · CC0</span></figcaption>
+  </figure>
+  <p class="col">부산 남구 대연동의 유엔기념공원(UNMCK)에는 11개국 약 2,300구의 유엔군 전사자가 잠들어 있습니다. 한국을 포함한 안장국 11곳이며, 안장자 수는 자료마다 2,289구에서 2,300구까지로 조금 다릅니다. 미 육군 자료는 이곳을 세계에서 유일한 유엔 묘지로 소개합니다. 1974년부터 안장국 대표로 이루어진 국제관리위원회가 맡아 관리합니다. DMZ에서 시작된 이야기를 부산에서 마무리하려는 손님에게 가장 쉬운 연결입니다.</p>
+
+  <h3 id="s3-4">정전협정</h3>
+  <figure>
+    <img src="img/dmz-panmunjom.jpg" width="1280" height="853" loading="lazy" alt="정전 회담이 열리던 무렵의 판문점 천막">
+    <figcaption>정전 회담이 열리던 무렵의 판문점 천막 (1950년대 초).
+      <span class="credit">사진: Capt. Edward W. Plummer · 퍼블릭 도메인</span></figcaption>
+  </figure>
+  <h4>서명과 효력 <span class="en">Armistice Agreement</span></h4>
+  <p class="col">정전협정은 1953년 7월 27일 판문점에서 조인되었습니다. 협상 대표로는 유엔군 쪽 윌리엄 해리슨 중장과 공산군 쪽 남일 대장이 마주 앉아 서명했고, 협정문에는 유엔군 총사령관(마크 클라크), 조선인민군 최고사령관(김일성), 중국인민지원군 사령원(펑더화이)이 서명했습니다. 클라크는 같은 날 문산의 유엔군 기지에서 서명한 것으로 알려져 있고 시각은 자료마다 다릅니다. 협정은 서명 12시간 뒤인 그날 밤 10시에 효력이 생겼습니다. <span class="tag">확인 필요</span></p>
+  <h4>한국이 서명하지 않은 사정</h4>
+  <p class="col">이승만 정부는 휴전에 반대했고 협정 서명에도 참여하지 않았습니다. 당시 한국은 전쟁이 끝나기 전에 북진 통일을 해야 한다는 입장이었고, 미국이 한국 안보를 약속해 주지 않은 채 휴전하는 것을 받아들이기 어려웠습니다. 6월 18일의 반공 포로 석방도 이 갈등 속에서 나왔습니다. 그 뒤 미국이 상호방위조약을 맺겠다고 약속했고, 한국 정부는 7월 24일 협정에 동의했습니다. 한미상호방위조약은 1953년 10월 1일 조인되었습니다. 따라서 한국이 정전협정에 법적 당사자로 서명하지 않았다는 말은 맞고, 한국군은 당시 유엔군사령부의 지휘 아래 있었습니다.</p>
+  <h4>주요 내용</h4>
+  <ul class="col">
+    <li><strong>군사분계선과 비무장지대:</strong> 협정 당시 접촉선을 군사분계선(MDL)으로 삼고, 양쪽이 2km씩 물러나 DMZ를 만듭니다.</li>
+    <li><strong>군사정전위원회(MAC):</strong> 위반을 감시하고 협의하는 기구입니다. 판문점에 회의장이 있습니다.</li>
+    <li><strong>중립국감독위원회(NNSC):</strong> 스위스, 스웨덴, 체코슬로바키아, 폴란드가 참여해 감시하도록 했습니다. 지금은 스위스와 스웨덴 대표가 남아 있는 것으로 알려져 있습니다. <span class="tag">확인 필요</span></li>
+    <li><strong>포로 송환:</strong> 본인이 원하는 곳으로 가는 것을 허용하는 원칙을 두었습니다.</li>
+    <li><strong>성격:</strong> 협정 자체가 전쟁의 법적 종결이 아닙니다. 국가기록원과 국가보훈부 자료도 협정을 적대 행위를 멈추게 한 것으로 설명합니다.</li>
+  </ul>
+  <p class="col">부산 임시수도 이야기는 여기서 이어 줍니다. 정부는 1953년 8월 15일 서울로 돌아갔습니다. 정전협정 조인 19일 뒤였습니다.</p>
+
+  <h3 id="s3-5">용어 비교: 선과 지대</h3>
+  <p class="col">손님이 가장 헷갈려 하는 대목입니다. 휴전선이라는 말은 흔히 쓰지만 협정문에 나오는 공식 용어는 군사분계선입니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">무엇인가</th><th scope="col">위치와 설명</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">군사분계선<br>MDL</th><td>정전협정으로 그은 선</td><td>길이 약 248km. 임진강 하구에서 고성 명호리까지. 표지판 1,292개를 세웠으나 현재 남은 것은 훨씬 적다는 보도가 있습니다.</td></tr>
+        <tr><th scope="row">비무장지대<br>DMZ</th><td>군사분계선 양쪽 2km씩, 폭 4km 지대</td><td>군대와 군사시설을 두지 못하는 지대. 실제로는 양쪽이 경계 초소를 두고 있습니다.</td></tr>
+        <tr><th scope="row">남방한계선<br>SLL</th><td>DMZ의 남쪽 경계</td><td>군사분계선에서 남쪽으로 2km. 철책이 이 선을 따라 서 있습니다.</td></tr>
+        <tr><th scope="row">북방한계선<br>(DMZ)</th><td>DMZ의 북쪽 경계</td><td>군사분계선에서 북쪽으로 2km. 서해의 북방한계선(NLL)과는 이름만 비슷한 다른 개념입니다. 서해 NLL은 정전 직후 유엔군사령부가 바다에 그은 선입니다.</td></tr>
+        <tr><th scope="row">민간인 통제선<br>CCL</th><td>민간인 출입을 군이 통제하는 선</td><td>남방한계선보다 남쪽에 있고, 군사분계선에서 거리가 구간마다 다릅니다(5~20km 안팎으로 설명). <span class="tag">확인 필요</span> 이 선 위쪽을 민통선 북쪽 지역이라고 부릅니다.</td></tr>
+        <tr><th scope="row">공동경비구역<br>JSA</th><td>판문점 일대 예외 구역</td><td>DMZ 안에서 양쪽 군인이 함께 근무하는 곳. 반지름 800m 원형으로 설명하는 자료가 많습니다. <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">38선</th><td>1945년 점령 경계</td><td>위도 38도선. 전쟁 전의 선입니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h4>38선과 휴전선은 다릅니다</h4>
+  <p class="col">38선은 지도에서 위도를 따라 곧게 그은 선이고, 휴전선(군사분계선)은 전쟁이 끝날 때의 전선을 따라 구불구불 그은 선입니다. 서쪽에서는 개성과 옹진반도 일부가 38선 아래인데도 북한 지역이 되었고, 동쪽에서는 철원, 양구, 고성 일대처럼 38선 위쪽인데 남쪽 땅이 된 곳이 많습니다. 양양과 속초도 38선 북쪽이었다가 지금은 남쪽에 있습니다. 손님이 "38선이 여기 아니냐"고 물으면 이 설명이 가장 쉽습니다.</p>
+
+  <h3 id="s3-6">남침용 땅굴 네 곳 비교</h3>
+  <p class="col">제3땅굴의 발견 경위와 관람 요령은 4절 ③에 있습니다. 여기서는 네 곳을 나란히 놓고 봅니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">제1땅굴</th><th scope="col">제2땅굴</th><th scope="col">제3땅굴</th><th scope="col">제4땅굴</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">발견</th><td>1974.11.15</td><td>1975.3.19</td><td>1978.10.17</td><td>1990.3.3</td></tr>
+        <tr><th scope="row">위치</th><td>고랑포 동북쪽 8km(경기 연천)</td><td>철원 동북쪽 13km</td><td>판문점 남쪽 4km(파주)</td><td>양구 북동쪽 26km</td></tr>
+        <tr><th scope="row">길이</th><td>3.5km</td><td>3.5km</td><td>약 1,635m</td><td>약 2km</td></tr>
+        <tr><th scope="row">깊이</th><td>자료마다 다름(백과는 지표 아래 2.5~4.5m, 1990년 신문은 45m) <span class="tag">확인 필요</span></td><td>지하 50~160m</td><td>평균 73m</td><td>145m</td></tr>
+        <tr><th scope="row">규모(폭×높이)</th><td>1m×1.2m</td><td>2.1m×2m</td><td>2m×2m</td><td>1.7m×1.7m(자료에 따라 2m×2m)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">일반 관광객이 들어갈 수 있는 곳은 제3땅굴입니다. 제2땅굴은 철원, 제4땅굴은 양구에 있어 코스가 다릅니다.</p>
+
+  <h3 id="s3-7">판문점과 공동경비구역</h3>
+  <p class="col">판문점(Panmunjom)은 1953년 정전협정을 조인한 곳이고, 지금은 공동경비구역(JSA)이라는 이름으로 남북 군인이 마주 서 있는 곳입니다. 군사분계선이 건물 한가운데를 지나는 파란 건물이 군사정전위원회 회의장입니다. 남쪽에는 평화의 집과 자유의 집, 북쪽에는 판문각과 통일각이 있고, 2018년 4월 27일 정상회담에서는 도보다리가 널리 알려졌습니다. <span class="tag">확인 필요</span></p>
+  <p class="col">견학은 일반 DMZ 투어와 따로 운영되고 유엔군사령부의 승인이 필요합니다. 최근 상황은 이렇습니다. 2023년 7월 견학 중 미군 병사가 월북한 뒤 한동안 중단되었고, 통일부 견학은 2023년 12월부터 중단되었다가 2025년 5월 특별견학 형태로 일부 재개되었다는 보도가 있습니다. 같은 해 10월에도 유엔사 주도로 일시 중단되었다고 전해집니다. 일반 견학 재개 여부는 미정으로 보도되어, 손님이 기대하고 있으면 일정에 들어 있는지부터 확인해야 합니다. <span class="tag">확인 필요</span></p>
+
+  <h3 id="s3-8">이산가족</h3>
+  <p class="col">통일부 자료에 따르면 2000년 6·15 정상회담 이후 당국 차원에서 이어진 이산가족 상봉은 2018년 8월 제21차 행사까지입니다. 대면 방문단 교환은 21차례에 4,290가족 20,604명, 화상상봉은 7차례에 557가족 3,748명이며, 합쳐 4,847가족 24,352명이 만났습니다. 생사·주소 확인을 합친 인원은 59,406명입니다. 이산가족 찾기에 등록한 사람은 2020년 12월 기준 133,406명입니다. 이후 당국 차원의 상봉은 열리지 않은 것으로 보도되고 있고, 등록자 가운데 생존자는 2024년 말 기준 약 3만 7천 명(약 28%)이라는 보도가 있습니다. <span class="tag">확인 필요</span> 손님 앞에서는 숫자보다 망배단에 절하는 분들 이야기로 말을 이어 가는 편이 편합니다.</p>
+
+  <h3 id="s3-9">DMZ의 생태</h3>
+  <p class="col">사람이 들어가지 못한 70년 동안 DMZ와 민통선 일대는 습지, 산림, 초지가 자연 상태로 남았습니다. 환경부와 국립생태원이 2014~2017년 DMZ 일원을 조사하고 그 이전 자료를 합친 결과, 확인된 야생 동식물이 약 5,900종(5,929종), 멸종위기 야생생물이 101종이라고 보도된 바 있습니다. <span class="tag">확인 필요</span> 2016년 보고서는 4,873종과 멸종위기 91종으로 집계해, 조사 범위와 시점에 따라 숫자가 다릅니다. 철원과 파주에서는 겨울에 두루미류가 찾아오고, 산양과 사향노루 같은 멸종위기종이 확인되었다는 조사도 있습니다. 손님에게는 "지뢰 때문에 사람이 못 들어간 곳이라 생물이 남았다"는 정도로 짧게 설명합니다. 사람 손이 안 닿았다는 사실만 말하고, 보존이냐 개발이냐는 논쟁으로 넘어가지 않습니다.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-4"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">이 코스는 "서울에서 북쪽으로 한 걸음씩 선에 가까워지는 길"로 걷습니다. 정차 순서는 임진각, 민통선, 제3땅굴, 도라전망대, 도라산역입니다. 투어사가 일정을 정하므로 순서와 정차 여부는 당일 달라질 수 있습니다 <span class="tag">확인 필요</span>. 지점마다 보이는 것 하나를 앞 절 이야기에 묶었고, 다음 자리로 넘어가며 할 말을 붙였습니다. 판문점은 별도 견학이라 코스 밖이고 3절에 정리했습니다.</p>
+
+  <h3 id="s4-1">① 임진각 <span class="han">Imjingak</span></h3>
+  <p class="col">임진각은 민통선 남쪽에서 누구나 들어갈 수 있는 가장 북쪽 관광지입니다. 개발 연도는 자료마다 다른데 1970년대 초에 조성되어 실향민이 북을 바라보는 곳이라는 설명이 많습니다. <span class="tag">확인 필요</span> 지금은 평화누리공원, 곤돌라, 전시관이 함께 있는 큰 관광지입니다.</p>
+  <h4>망배단 <span class="en">Mangbaedan</span></h4>
+  <p class="col">북쪽에 고향을 둔 사람들이 설과 추석에 북을 향해 절을 올리는 제단입니다. 이산가족 이야기를 꺼내기 좋은 자리입니다.</p>
+  <h4>자유의 다리 <span class="en">Bridge of Freedom</span></h4>
+  <p class="col">1953년 포로 교환 때 임진강에 가설한 임시 다리입니다. 공산군 포로였던 국군과 유엔군 12,773명이 이 다리를 건너 돌아왔다고 합니다. 지금은 끝이 철조망으로 막혀 있고, 통일을 비는 리본이 빽빽합니다. 이름이 비슷한 판문점 안의 "돌아오지 않는 다리"(Bridge of No Return)와는 다른 곳입니다.</p>
+  <figure>
+    <img src="img/dmz-freedom-bridge.jpg" width="1280" height="960" loading="lazy" alt="임진각의 자유의 다리">
+    <figcaption>임진각 자유의 다리. 1953년 포로 교환 때 쓴 임시 다리입니다.
+      <span class="credit">사진: Lance Vanlewen · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <h4>장단역 증기기관차와 독개다리</h4>
+  <p class="col">경의선 장단역에서 멈춘 증기기관차는 1950년 12월 31일 기관사가 장단까지 몰고 내려와 멈춘 것으로 문화재청 자료가 전합니다. 한국전쟁 뒤 DMZ 안에 59년간 방치되었고, 2004년 2월 등록문화재 제78호로 등록되었으며 2009년 6월 25일 임진각 독개다리 근처 전시공간에서 공개되었습니다. 몸통의 총탄 자국이 선명하고, 철도 중단선의 상징으로 쓰입니다. 독개다리는 경의선 철교로 알려져 있으며 전쟁 중 파괴된 모습이 남아 있다는 설명이 있습니다. <span class="tag">확인 필요</span></p>
+  <figure>
+    <img src="img/dmz-imjingak.jpg" width="1280" height="960" loading="lazy" alt="임진각에 놓인 녹슨 증기기관차">
+    <figcaption>임진각의 녹슨 증기기관차.
+      <span class="credit">사진: Dwxn · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <h4>평화의 종, 평화누리공원, 평화곤돌라</h4>
+  <ul class="col">
+    <li><strong>평화의 종:</strong> 민통선 가까이 종각에 걸린 종. 통일과 평화를 비는 뜻으로 설명합니다. <span class="tag">확인 필요</span></li>
+    <li><strong>평화누리공원:</strong> 2005년 세계평화축전을 계기로 조성된 약 3만 평 규모의 잔디 언덕입니다.</li>
+    <li><strong>평화곤돌라:</strong> 임진각과 임진강 건너를 잇는 곤돌라입니다. 운행 상황은 변하므로 그날 확인합니다. <span class="tag">확인 필요</span></li>
+    <li><strong>한반도생태평화 종합관광센터:</strong> 2022년 8월 임진각에 문을 열었습니다.</li>
+  </ul>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 망배단, 끝이 막힌 자유의 다리와 리본, 총탄 자국이 있는 증기기관차(머리 사진과 이 절의 사진).</li>
+    <li><strong>이어지는 이야기:</strong> 자유의 다리는 1953년 포로 송환(3절 정전협정), 망배단은 이산가족(3절 이산가족), 증기기관차는 끊긴 경의선(2절 연표의 2024.10.15).</li>
+    <li><strong>다음 자리로:</strong> "여기까지는 누구나 올 수 있습니다. 이제부터는 군이 정한 코스로만 가는 길이라, 버스에 오르기 전에 여권부터 다시 확인하겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-2">② 민통선 <span class="han">민간인 통제선 Civilian Control Line</span></h3>
+  <p class="col">임진각에서 DMZ 평화관광 버스를 타면 통일대교를 건너 민간인 통제선 안으로 들어갑니다. 통일대교 쪽 검문소에서 군인이 신분증을 검사합니다. 외국인은 여권 실물이 필요하고, 한 명이라도 빠지면 버스 전체가 멈춥니다. 촬영 금지 구역에서는 카메라를 내려 두는 규칙을 지켜야 합니다. 코스와 운영 여부는 군 사정에 따라 당일에 바뀔 수 있으니, 출발 전에 손님에게 미리 말해 둡니다. <span class="tag">확인 필요</span></p>
+  <figure>
+    <img src="img/dmz-mdl-marker.jpg" width="1280" height="783" loading="lazy" alt="민간인 통제구역의 철조망">
+    <figcaption>민간인 통제구역의 철조망 (2014년).
+      <span class="credit">사진: Korea.net · CC BY-SA 2.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 통일대교 쪽 검문소와 길가의 철조망. 군인과 군 시설은 찍지 않습니다.</li>
+    <li><strong>이어지는 이야기:</strong> 민통선은 남방한계선보다 남쪽의 선이고 군사분계선에서의 거리는 구간마다 다릅니다(3절 용어 비교). 서해의 NLL과 이름이 비슷한 북방한계선은 다른 개념입니다.</li>
+    <li><strong>다음 자리로:</strong> "버스가 곧 도착하는 곳은 1978년에 발견된 땅굴입니다. 안에서는 사진을 찍을 수 없으니 카메라는 보관함에 넣겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-3">③ 제3땅굴 <span class="han">Third Tunnel</span></h3>
+  <p class="col">제3땅굴은 1978년 10월 17일 발견되었습니다. 북한 귀순자의 제보를 바탕으로 판문점 근처에서 땅굴 수색용 시추를 하던 중이었고, 시추공에 박은 파이프에서 지하수가 12m쯤 솟구치며 존재가 드러났다고 한민족문화대백과는 적고 있습니다.</p>
+  <p class="col">길이 약 1,635m, 땅속 평균 73m 깊이, 폭과 높이 각 약 2m입니다. 한 시간에 무장 병력 3만 명이 지날 수 있는 크기라고 설명합니다. 군사분계선에서 남쪽으로 435m까지 파고 내려온 굴입니다. 북한은 석탄 캐던 굴이라고 주장하며 벽에 석탄 가루를 칠해 두었다고 하고, 한국 측은 이 지역이 화강암 지대라 석탄이 나지 않는다고 설명합니다.</p>
+  <p class="col">관람객은 비탈진 통로를 걸어 내려가 굴 안을 걷고, 콘크리트 차단벽의 작은 창으로 북쪽을 본 뒤 되돌아옵니다. 올라오는 길이 힘듭니다. 안전모를 쓰고, 소지품은 보관함에 넣고, 안에서는 사진을 찍지 못합니다. 걷는 구간 길이는 자료마다 달라 260m 안팎이라고만 말합니다. 모노레일을 이용할 수 있는 경우도 있다는 보도가 있어 그날 확인합니다. <span class="tag">확인 필요</span></p>
+  <figure>
+    <img src="img/dmz-tunnel.jpg" width="1280" height="960" loading="lazy" alt="제3땅굴 앞 광장">
+    <figcaption>제3땅굴 앞 광장.
+      <span class="credit">사진: Dwxn · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 안전모, 비탈진 통로, 차단벽의 작은 창. 굴 안은 촬영 금지입니다.</li>
+    <li><strong>이어지는 이야기:</strong> 땅굴 네 곳은 1974년부터 1990년까지 차례로 발견되었습니다(2절 연표, 3절 땅굴 비교). 일반 관광객이 들어가는 곳은 제3땅굴뿐입니다.</li>
+    <li><strong>다음 자리로:</strong> "땅속으로 내려갔으니 이번에는 높은 곳에서 북쪽을 보겠습니다. 맑은 날이면 개성 일대가 보이지만 안개가 끼면 아무것도 안 보일 수 있습니다."</li>
+  </ul>
+
+  <h3 id="s4-4">④ 도라전망대 <span class="han">Dora Observatory</span></h3>
+  <p class="col">도라산 정상 가까이에 있는 전망대입니다. 이전의 송악산 관측소를 대신해 1986년에 세운 것으로 소개하는 자료가 많고, 2018년 10월 새 건물로 옮겨 다시 열었습니다. 맑은 날 망원경으로 북한의 개성 시내, 개성공단 터, 그리고 DMZ 안의 두 마을을 봅니다. 시야는 날씨에 달려 있어, 안개가 끼면 아무것도 안 보인다고 먼저 말해 두는 편이 좋습니다. 최근에는 옥상을 다시 연 시기가 있었으나 개방 범위는 그때그때 달라집니다. <span class="tag">확인 필요</span></p>
+  <figure>
+    <img src="img/dmz-dora.jpg" width="1280" height="960" loading="lazy" alt="도라전망대에서 본 북쪽 풍경">
+    <figcaption>도라전망대에서 본 북쪽.
+      <span class="credit">사진: Dwxn · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <h4>대성동과 기정동 <span class="en">Daeseong-dong · Kijong-dong</span></h4>
+  <p class="col">정전협정에 따라 DMZ 안에 남북이 마을을 하나씩 두었습니다. 남쪽은 대성동(자유의 마을), 북쪽은 기정동(평화의 마을)입니다. 두 마을의 깃대 경쟁은 유명합니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">대성동(남)</th><th scope="col">기정동(북)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">별칭</th><td>자유의 마을</td><td>평화의 마을. 남쪽에서는 선전 마을(propaganda village)이라 부름</td></tr>
+        <tr><th scope="row">깃대 높이</th><td>99.8m</td><td>약 160m(자료마다 158~165m)</td></tr>
+        <tr><th scope="row">주민</th><td>2015년 기준 49가구 207명으로 보도</td><td>주민 수를 확인하기 어렵다고 합니다.</td></tr>
+        <tr><th scope="row">운영</th><td>유엔군사령부의 신분증을 갖는 주민. 출입이 제한됩니다.</td><td>북한이 운영</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">대성동 주민 수는 2002년 기사(54세대 226명)와 2015년 기사(49가구 207명)가 서로 다릅니다. 기정동은 빈 건물이라는 의혹이 있다고 전해지나 확인된 것은 없습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 망원경으로 보는 개성 시내와 개성공단 터, 그리고 두 마을의 깃대.</li>
+    <li><strong>이어지는 이야기:</strong> 두 마을은 정전협정이 낳은 것이고(3절 정전협정), 개성공단은 2004년에 시작해 2016년 2월에 중단되었습니다(2절 연표).</li>
+    <li><strong>다음 자리로:</strong> "이제 마지막으로 경의선 남쪽의 끝 역으로 가겠습니다. 이 역의 표지판에는 서울과 평양의 거리가 함께 적혀 있습니다."</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 도라산역과 통일촌 <span class="han">Dorasan Station</span></h3>
+  <p class="col">경의선 남쪽의 마지막 역입니다. 서울에서 56km, 평양에서 205km라는 표지판이 있는 곳입니다(서울 55km로 쓰는 자료도 있습니다). 2002년 2월 20일 한국과 미국의 정상이 이곳을 방문했고, 그해 4월 일반에 열렸다는 설명이 많지만 개통 시점은 자료마다 약간 다릅니다. <span class="tag">확인 필요</span> 역에는 "남쪽의 마지막 역이 아니라 북쪽으로 가는 첫 번째 역"이라는 취지의 글귀가 널리 소개됩니다. <span class="tag">확인 필요</span> 일정에 따라 들르지 않기도 합니다.</p>
+  <figure>
+    <img src="img/dmz-dorasan-station.jpg" width="1280" height="960" loading="lazy" alt="도라산역의 모습">
+    <figcaption>도라산역.
+      <span class="credit">사진: Sanmosa · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <h4>통일촌과 캠프 그리브스</h4>
+  <ul class="col">
+    <li><strong>통일촌:</strong> 민통선 안에서 농사를 짓는 마을입니다. 장단콩으로 만든 두부, 아이스크림, 초콜릿을 팝니다. 1970년대 초 군 제대 장병이 입주해 만들었다고 설명하는 자료가 많습니다. <span class="tag">확인 필요</span></li>
+    <li><strong>캠프 그리브스:</strong> 민통선 안의 옛 주한미군 기지입니다. 지금은 안보 체험 시설로 쓰입니다. <span class="tag">확인 필요</span></li>
+  </ul>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 서울 56km, 평양 205km를 적은 표지판과 역의 글귀. 통일촌에서는 장단콩 제품.</li>
+    <li><strong>이어지는 이야기:</strong> 2002년 개통과 2018년 정상회담의 기대, 그리고 2024년 경의선 도로 폭파까지(2절 연표). 끊긴 길의 이야기를 마지막에 한 줄로 묶습니다.</li>
+    <li><strong>다음 자리로(서울로 돌아가며):</strong> "오늘 걸어온 길은 전쟁이 멈춘 선입니다. 이 전쟁에서 끝까지 버틴 도시가 부산이고, 그 이야기는 돌아가는 버스에서 이어 하겠습니다."(5절 부산과 이어 말하기)</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-5"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 "전쟁이 멈춘 지 70년이 넘었는데도 폭 4km의 이 띠는 왜 아직 닫혀 있을까요?"에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 봅니다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>1953년 정전협정은 싸움만 멈추었고 평화 조약은 맺어지지 않았습니다. 그래서 법적으로는 지금도 정전 상태입니다. 협정은 군사분계선 양쪽으로 2km씩, 폭 4km에 군대와 군사시설을 두지 못하는 지대를 만들었습니다. 그 뒤에도 1968년 침투, 1974~1990년 땅굴 발견, 1976년 도끼 사건이 있었고, 2018년 판문점 선언 이후에도 2020년 연락사무소 폭파와 2024년 도로·철도 폭파가 이어졌습니다. 민통선 안은 군이 승인한 코스로만 들어갑니다. 닫혀 있던 70년 동안 사람이 들어가지 못해 생물은 남았습니다. (근거: 2절 연표, 3절 정전협정, 3절 DMZ의 생태)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>"여기 임진각은 민통선 남쪽에서 누구나 올 수 있는 가장 북쪽입니다. 1953년 7월 27일 정전협정으로 전쟁은 멈췄지만 평화 조약은 없습니다. 그래서 군사분계선 양쪽으로 2km씩, 폭 4km의 띠가 70년 넘게 닫혀 있습니다. 오늘은 임진각, 민통선, 제3땅굴, 도라전망대, 도라산역을 차례로 지나며 그 띠가 어떻게 생겼고 무엇이 남았는지 들려드리겠습니다. 이 길은 군이 정한 길이라 여권이 꼭 필요하고, 당일 일정이 바뀔 수도 있습니다."</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어집니다.</p>
+  <div class="terms-box col">
+    <p>"1945년 일본이 항복하자 38도선을 경계로 북쪽은 소련군, 남쪽은 미군이 들어왔습니다. 이 선은 일본군의 항복을 받을 구역을 나누려고 그은 것이고, 1948년 남북에 각자 정부가 서면서 굳어졌습니다. <span class="tag">줄일 때 생략</span> 분단은 전쟁보다 먼저 생겼습니다.</p>
+    <p>1950년 6월 25일 북한군이 38선 전역에서 공격했고 사흘 만에 서울이 넘어갔습니다. 정부는 8월 18일 부산을 임시수도로 삼았습니다. 9월 15일 인천상륙으로 서울을 되찾았지만 중국군이 참전했고, 1951년 3월 서울을 다시 되찾은 뒤에는 지금의 선 부근에서 전선이 굳었습니다. <span class="tag">줄일 때 생략</span> 그 뒤 2년 가까이 회담이 이어지는 동안에도 백마고지 같은 고지를 두고 싸웠습니다.</p>
+    <p>1953년 7월 27일 판문점에서 정전협정을 조인했습니다. 유엔군, 북한군, 중국군 대표가 서명했고 한국은 서명하지 않았습니다. 한국은 7월 24일 협정에 동의했습니다. 협정은 싸움을 멈추게 했을 뿐 전쟁을 법적으로 끝낸 것은 아닙니다. 협정 당시의 접촉선이 군사분계선이 되었고, 양쪽 2km씩 모두 폭 4km가 DMZ입니다. <span class="tag">줄일 때 생략</span> 38선과 지금의 선은 다릅니다. 철원이나 양양처럼 38선 북쪽이었다가 지금은 남쪽인 곳도 있습니다.</p>
+    <p>정전 뒤에도 긴장은 이어졌습니다. 1974년부터 1990년까지 땅굴 네 곳이 발견되었고, 오늘 보시는 제3땅굴은 1978년에 발견되었습니다. <span class="tag">줄일 때 생략</span> 2000년 이후에는 정상회담과 이산가족 상봉, 도라산역 개통이 있었지만 2020년 이후에는 연락사무소와 도로·철도가 폭파되었습니다.</p>
+    <p>한 가지 더 알아 두실 것은, 사람이 들어가지 못한 70년 동안 생물이 남았다는 점입니다. 확인된 야생 동식물은 약 5,900종으로 보도되었고 숫자는 조사마다 다릅니다. 오늘 길에서는 군인과 군 시설을 찍지 않는 규칙만 지켜 주시면 됩니다."</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답의 뼈대</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">전쟁이 끝난 것 맞나요?</th><td>정전협정으로 싸움만 멈췄고 평화 조약은 없습니다. 법적으로는 정전 상태입니다.</td><td>3절 정전협정</td></tr>
+        <tr><th scope="row">└ 꼬리: 정전과 종전은 무엇이 다른가요?</th><td>정전은 싸움을 멈추는 합의이고 평화 조약은 전쟁을 끝내는 합의입니다. 협정 자체가 전쟁의 법적 종결이 아닙니다.</td><td>3절 정전협정 주요 내용</td></tr>
+        <tr><th scope="row">DMZ는 비어 있나요?</th><td>군대를 두지 못하는 곳이지만 양쪽에 경계 초소가 있습니다. 생태는 잘 남아 있습니다.</td><td>3절 용어 비교, 3절 DMZ의 생태</td></tr>
+        <tr><th scope="row">└ 꼬리: 어떤 생물이 있나요?</th><td>확인된 야생 동식물이 약 5,900종으로 보도되었고 숫자는 조사마다 다릅니다. 겨울에는 두루미류가 찾아옵니다.</td><td>3절 DMZ의 생태</td></tr>
+        <tr><th scope="row">북한이 보이나요?</th><td>맑은 날 도라전망대에서 개성 일대가 보입니다. 날씨에 달려 있습니다.</td><td>4절 ④</td></tr>
+        <tr><th scope="row">└ 꼬리: 저 두 마을은 무엇인가요?</th><td>남쪽 대성동과 북쪽 기정동입니다. 정전협정에 따라 DMZ 안에 남북이 마을을 하나씩 두었습니다.</td><td>4절 ④</td></tr>
+        <tr><th scope="row">땅굴은 왜 많이 찾았나요?</th><td>귀순자 제보와 시추로 1974년부터 1990년까지 네 곳을 찾았습니다. 그 밖의 추정은 자료마다 달라 말을 아낍니다.</td><td>3절 땅굴 비교, 4절 ③</td></tr>
+        <tr><th scope="row">└ 꼬리: 북한은 석탄 굴이라던데요?</th><td>북한은 석탄 캐던 굴이라 주장하며 벽에 석탄 가루를 칠했다고 하고, 한국 측은 화강암 지대라 석탄이 나지 않는다고 설명합니다.</td><td>4절 ③</td></tr>
+        <tr><th scope="row">통일을 원하나요?</th><td>세대마다 생각이 다르다고 답하고 개인 의견은 짧게만 말합니다.</td><td>6절 현장 요령</td></tr>
+        <tr><th scope="row">왜 한국은 서명하지 않았나요?</th><td>휴전에 반대했고 한미상호방위조약을 받은 뒤 7월 24일 동의했습니다.</td><td>3절 한국이 서명하지 않은 사정</td></tr>
+        <tr><th scope="row">└ 꼬리: 그럼 한국군은 누구 지휘 아래 있었나요?</th><td>당시 유엔군사령부의 지휘 아래 있었습니다.</td><td>3절 한국이 서명하지 않은 사정</td></tr>
+        <tr><th scope="row">판문점에 갈 수 있나요?</th><td>별도 견학이고 최근 운영이 불안정합니다. 일정을 먼저 확인합니다.</td><td>3절 판문점과 공동경비구역</td></tr>
+        <tr><th scope="row">총격이 위험하지 않나요?</th><td>관광 코스는 군이 정해 관리합니다. 일정이 닫힐 수 있다고 미리 말합니다.</td><td>4절 ②, 6절 현장 요령</td></tr>
+        <tr><th scope="row">38선이 여기 아닌가요?</th><td>38선은 전쟁 전의 곧은 선이고 휴전선은 전쟁 끝의 전선을 따른 선입니다. 두 선은 다릅니다.</td><td>3절 38선과 휴전선</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-5">부산과 이어 말하기</h3>
+  <p class="col">부산 가이드가 가진 이야기를 여기서 쓰세요. 부산은 전쟁 중 임시수도 역할을 1,023일 했다고 부산시가 안내합니다(1950년 8월 18일부터 1953년 8월 15일 환도까지, 서울을 되찾았던 기간을 빼고 세는 설명이 있습니다). 피란민 수십만 명이 몰려든 도시였고, 임시수도기념관(옛 경남도지사 관사, 1984년 개관)이 서구에 있습니다. 유엔군 전사자가 잠든 세계 유일의 유엔 묘지도 부산에 있습니다. "전쟁이 시작되고 멈춘 선"과 "끝까지 버틴 도시"를 이으면 손님에게 전쟁 전체가 보입니다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-6"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 버스 안 해설 시간을 줄이면</h3>
+  <p class="col">DMZ 코스는 투어사가 일정을 정하므로 가이드가 시간을 20분 줄일 수 있는 구조가 아닙니다. 대신 가이드가 정할 수 있는 것은 버스 안 해설 시간과 내용입니다. 원고에 시간 자료가 없어 아래 표는 분 수를 적지 않은 가정입니다. 투어사 일정표를 받으면 서울에서 임진각, 임진각에서 민통선 안 이동 시간을 보고 다시 맞춥니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">예정(가정)</th><th scope="col">버스 안 해설 시간을 줄이면</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>투어사 일정대로 ①→②→③→④→⑤. 일정에 따라 ⑤는 들르지 않기도 합니다.</td><td>같은 순서에서 ① 임진각, ③ 제3땅굴, ④ 도라전망대를 중심에 두고 ⑤는 표지판 한 줄로 줄입니다.</td></tr>
+        <tr><th scope="row">버스 안 해설</th><td>서울에서 임진각으로 가는 길에 30초 도입과 5절 3분 해설 전체. 민통선 안 이동 중에는 차창 밖에 보이는 것을 연결.</td><td>임진각까지는 30초 도입과 "정전협정, 군사분계선, 민통선" 세 단어만. 나머지는 지점 앞에서 한두 문장씩 나눕니다.</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음). 시간이 남으면 유엔기념공원과 부산 연결을 돌아오는 버스에서.</td><td>인명 피해 숫자, 유엔군 참전국 표, 땅굴 네 곳 비교, 정전 뒤 연표의 세부. 3분 해설의 '줄일 때 생략' 문장.</td></tr>
+        <tr><th scope="row">반드시 남길 이야기</th><td>정전협정, 한국의 서명 불참 사정, 선과 지대의 구분, 38선과 휴전선의 차이.</td><td>정전협정 한 문장, 폭 4km의 띠, 오늘 코스가 군 승인 코스라는 안내. 여권과 촬영 규칙은 출발 전에 말합니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">고를 이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">한국전쟁·군사사</th><td>① ③</td><td>정전협정과 서명, 땅굴 발견 경위, 자유의 다리와 포로 교환, 유엔군 참전국</td></tr>
+        <tr><th scope="row">분단·이산가족</th><td>① ④ ⑤</td><td>망배단, 대성동과 기정동, 도라산역 표지판, 이산가족 상봉 기록(숫자보다 사람 이야기)</td></tr>
+        <tr><th scope="row">자연·생태</th><td>④</td><td>70년 동안 닫혀 있어 남은 생물, 겨울 두루미류. 보존이냐 개발이냐는 말하지 않음</td></tr>
+        <tr><th scope="row">참전국 손님</th><td>① 그리고 돌아오는 길</td><td>자국이 참전했는지 먼저 확인하고, 유엔군 참전국 표와 부산 유엔기념공원을 연결</td></tr>
+        <tr><th scope="row">철도·교통</th><td>① ⑤</td><td>장단역 증기기관차, 경의선, 서울 56km·평양 205km 표지판</td></tr>
+        <tr><th scope="row">사진·풍경</th><td>① ④</td><td>임진각 평화누리공원, 도라전망대 시야(날씨 조건을 먼저 말함)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">현장 요령</h3>
+  <div class="terms-box col">
+    <p><strong>이곳은 관광지이기 전에 군사 지역입니다.</strong></p>
+    <ul>
+      <li>여권 실물이 없으면 그 손님 한 명 때문에 버스 전체가 검문소에서 멈춥니다.</li>
+      <li>군인과 군 시설, 검문소는 찍지 못합니다. 찍어도 되는 곳을 가이드가 먼저 말해 주세요.</li>
+      <li>당일 군 사정으로 방문지가 닫힐 수 있습니다. 출발할 때 미리 말해 두세요.</li>
+    </ul>
+  </div>
+  <ul class="col">
+    <li>북한에 대한 농담이나 평가는 삼가세요. 손님 가운데 실향민 가족이 있을 수 있습니다.</li>
+    <li>"통일을 원하느냐"는 질문을 자주 받습니다. 세대마다 생각이 다르다고 답하고 자기 의견은 짧게만 말하면 됩니다.</li>
+    <li>땅굴은 무릎, 심장, 폐소공포가 있는 손님에게 권하지 않습니다. 위에 전시관과 영상관이 있습니다.</li>
+    <li>겨울 임진강 바람은 서울보다 훨씬 찹니다. 맑은 겨울날이 전망대 시야는 가장 좋습니다.</li>
+    <li>사건 연표를 말할 때는 날짜와 사실만 말하고, 누가 옳았는지는 말하지 않습니다.</li>
+    <li>숫자는 "자료마다 조금 다릅니다"라고 한마디 덧붙입니다. 깃대 높이, 안장자 수, 상봉 인원이 그렇습니다.</li>
+  </ul>
+
+  <h3 id="s6-4">현장 실무</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">상태</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">단체 버스 하차·주차</th><td>투어사가 일정을 정하므로 하차 위치와 주차 가능 여부는 투어사에 물어 둡니다.</td><td><span class="tag">확인 필요</span> 투어사 안내</td></tr>
+        <tr><th scope="row">대기·재집결</th><td>찾기 쉬운 곳을 하나 정해 손님에게 사진으로 보여 줍니다. 후보: 임진각의 증기기관차 앞, 지점마다 버스 승강장. 땅굴 앞은 보관함에 짐을 맡기므로 재집결 시각을 먼저 정합니다.</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">우천·혼잡</th><td>땅굴 위의 전시관과 영상관(원고)이 대안 후보입니다. 전망대는 안개가 끼면 시야가 없으니 날씨를 먼저 말해 둡니다. 겨울 임진강 바람은 찹니다.</td><td>개방 범위는 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">화장실·식사</th><td>위치와 단체 식사 가능한 곳은 코스마다 다릅니다. 쉬어 갈 후보로 통일촌(장단콩 두부, 아이스크림, 초콜릿)이 있습니다.</td><td><span class="tag">확인 필요</span> 위치와 단체 식사 가능 여부</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-5">운영시간·휴무·요금·예약</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">운영 방식</th><td>임진각까지는 자유 출입. 민통선 안은 파주시 DMZ 평화관광 같은 승인된 코스로만 들어갑니다(원고).</td><td>통일부 DMZ 포털, 파주시 DMZ 평화관광 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">운영시간·휴무</th><td>원고에 시간 정보가 없습니다. <span class="tag">확인 필요</span></td><td>통일부 DMZ 포털, 투어사</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">요금·예약</th><td>요금, 시간, 예약은 그때그때 달라진다고 원고가 말합니다. <span class="tag">확인 필요</span></td><td>파주시 DMZ 평화관광 안내, 투어사</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">준비물</th><td>전원 여권 실물(외국인). 한 명이라도 없으면 버스 전체가 멈춥니다(원고).</td><td>투어사 안내문</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">제3땅굴 모노레일</th><td>이용할 수 있는 경우도 있다는 보도가 있습니다. <span class="tag">확인 필요</span></td><td>DMZ 포털, 투어사</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">도라전망대 개방</th><td>옥상 개방 범위는 그때그때 달라집니다. <span class="tag">확인 필요</span></td><td>DMZ 포털, Dora Observatory 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">평화곤돌라</th><td>운행 상황은 변합니다. <span class="tag">확인 필요</span></td><td>임진각 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">판문점(JSA) 견학</th><td>별도 견학이고 유엔군사령부 승인이 필요합니다. 재개 여부는 미정으로 보도되었습니다. <span class="tag">확인 필요</span></td><td>통일부 보도자료와 견학 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">당일 군 사정</th><td>방문지가 닫힐 수 있고 코스가 바뀔 수 있습니다. <span class="tag">확인 필요</span></td><td>투어사, 당일 현장 안내</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-7"><span class="num">7</span>영어 용어</h2>
+  <h3 id="s7-1">분단과 협정</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>비무장지대</td><td>Demilitarized Zone (DMZ)</td></tr>
+        <tr><td>군사분계선</td><td>Military Demarcation Line (MDL)</td></tr>
+        <tr><td>정전협정</td><td>Armistice Agreement</td></tr>
+        <tr><td>평화 조약</td><td>peace treaty</td></tr>
+        <tr><td>38선</td><td>38th parallel</td></tr>
+        <tr><td>남방한계선</td><td>Southern Limit Line</td></tr>
+        <tr><td>북방한계선(DMZ)</td><td>Northern Limit Line of the DMZ</td></tr>
+        <tr><td>민간인 통제선</td><td>Civilian Control Line</td></tr>
+        <tr><td>군사정전위원회</td><td>Military Armistice Commission (MAC)</td></tr>
+        <tr><td>중립국감독위원회</td><td>Neutral Nations Supervisory Commission (NNSC)</td></tr>
+        <tr><td>유엔군사령부</td><td>United Nations Command (UNC)</td></tr>
+        <tr><td>한미상호방위조약</td><td>Mutual Defense Treaty</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-2">전쟁과 사람</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>한국전쟁</td><td>Korean War</td></tr>
+        <tr><td>낙동강 방어선</td><td>Pusan Perimeter</td></tr>
+        <tr><td>인천상륙작전</td><td>Incheon Landing</td></tr>
+        <tr><td>1·4 후퇴</td><td>January 4 Retreat</td></tr>
+        <tr><td>임시수도</td><td>wartime capital</td></tr>
+        <tr><td>전투지원국</td><td>combat-contributing nation</td></tr>
+        <tr><td>의료지원국</td><td>medical-support nation</td></tr>
+        <tr><td>포로</td><td>prisoner of war (POW)</td></tr>
+        <tr><td>피란민</td><td>war refugees</td></tr>
+        <tr><td>이산가족</td><td>separated families</td></tr>
+        <tr><td>실향민</td><td>displaced people from the North</td></tr>
+        <tr><td>전사자</td><td>war dead</td></tr>
+        <tr><td>유엔기념공원</td><td>United Nations Memorial Cemetery in Korea (UNMCK)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-3">현장과 시설</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>공동경비구역</td><td>Joint Security Area (JSA)</td></tr>
+        <tr><td>판문점</td><td>Panmunjom</td></tr>
+        <tr><td>남침용 땅굴</td><td>infiltration tunnel</td></tr>
+        <tr><td>검문소</td><td>checkpoint</td></tr>
+        <tr><td>선전 마을</td><td>propaganda village</td></tr>
+        <tr><td>전망대</td><td>observatory</td></tr>
+        <tr><td>철책</td><td>barbed-wire fence</td></tr>
+        <tr><td>지뢰</td><td>landmine</td></tr>
+        <tr><td>망배단</td><td>altar for ancestral rites facing the North</td></tr>
+        <tr><td>통일</td><td>reunification</td></tr>
+        <tr><td>증기기관차</td><td>steam locomotive</td></tr>
+        <tr><td>멸종위기종</td><td>endangered species</td></tr>
+        <tr><td>철새</td><td>migratory bird</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-8"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 봅니다.</p>
+  <details class="col">
+    <summary>1. 38선은 어떻게 생겼고 지금의 군사분계선과 무엇이 다른가요?</summary>
+    <p>38선은 1945년 미국과 소련이 일본군의 항복을 받을 구역을 나누려고 그은 위도선입니다. 군사분계선은 정전협정 당시 양쪽 군대가 맞대고 있던 전선을 따라 그은 구불구불한 선입니다. 개성은 38선 아래인데 북한 지역이 되었고, 철원, 양구, 고성, 양양, 속초는 38선 위쪽인데 지금은 남쪽입니다. (근거: 3절 분단의 시작, 3절 38선과 휴전선)</p>
+  </details>
+  <details class="col">
+    <summary>2. 정전협정은 언제, 누가 서명했고 한국은 왜 서명하지 않았나요?</summary>
+    <p>1953년 7월 27일 판문점에서 유엔군 총사령관, 조선인민군 최고사령관, 중국인민지원군 사령원이 서명했습니다. 이승만 정부는 휴전에 반대했고, 미국이 상호방위조약을 약속한 뒤 7월 24일 협정에 동의했습니다. (근거: 3절 정전협정)</p>
+  </details>
+  <details class="col">
+    <summary>3. DMZ, 군사분계선, 남방한계선, 민통선을 각각 한 줄로 설명하면?</summary>
+    <p>군사분계선은 협정으로 그은 선, DMZ는 그 양쪽 2km씩 폭 4km의 지대, 남방한계선은 DMZ의 남쪽 경계, 민통선은 민간인 출입을 군이 통제하는 선으로 남방한계선보다 더 남쪽에 있습니다. (근거: 3절 용어 비교)</p>
+  </details>
+  <details class="col">
+    <summary>4. 제3땅굴은 언제, 어떻게 발견되었고 규모는 어떤가요?</summary>
+    <p>1978년 10월 17일, 북한 귀순자의 제보로 판문점 근처에서 시추하던 중 지하수가 솟구치며 드러났습니다. 길이 약 1,635m, 평균 깊이 73m, 폭과 높이 각 약 2m입니다. (근거: 4절 ③, 3절 땅굴 비교)</p>
+  </details>
+  <details class="col">
+    <summary>5. 대성동과 기정동은 무엇이 다른가요?</summary>
+    <p>대성동은 남쪽의 자유의 마을로 깃대 높이 99.8m, 기정동은 북쪽의 평화의 마을로 깃대가 약 160m입니다. 남쪽에서는 기정동을 선전 마을이라 부릅니다. 정전협정에 따라 DMZ 안에 남북이 하나씩 마을을 두었습니다. (근거: 4절 ④)</p>
+  </details>
+  <details class="col">
+    <summary>6. 임진각에서 볼 것 세 가지와 각각이 이어지는 이야기는?</summary>
+    <p>망배단은 이산가족, 자유의 다리는 1953년 포로 교환(12,773명), 장단역 증기기관차는 끊긴 경의선입니다. (근거: 4절 ①, 3절 이산가족)</p>
+  </details>
+  <details class="col">
+    <summary>7. 2000년 이후 남북 관계의 큰 장면 네 가지를 날짜와 함께 말하면?</summary>
+    <p>2000년 6월 첫 정상회담과 6·15 공동선언, 2002년 도라산역 개통, 2018년 4월 27일 판문점 선언, 2020년 6월 16일 연락사무소 폭파입니다. 날짜와 사실만 말하고 평가는 하지 않습니다. (근거: 2절 연표)</p>
+  </details>
+  <details class="col">
+    <summary>8. DMZ에 생물이 많이 남은 까닭과 숫자를 말할 때 조심할 점은?</summary>
+    <p>70년 넘게 사람이 들어가지 못해 습지, 산림, 초지가 남았기 때문입니다. 확인된 야생 동식물은 약 5,900종으로 보도되었고 2016년 보고서는 4,873종으로 집계해 조사마다 다르다고 덧붙입니다. (근거: 3절 DMZ의 생태)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-9"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">원고의 출처</h3>
+  <p class="col">본문은 「서울 주요 관광지 해설 자료」의 DMZ 원고를 바탕으로 합니다. 1절의 여는 질문과 외울 것, 2절의 전환점과 시대별 이야기, 4절의 정차 순서 구성과 '다음 자리로', 5절의 30초 도입·3분 해설·꼬리 질문, 6절의 일정 가정과 실무 표, 8절은 공부용으로 원고의 사실만 써서 새로 썼습니다. 원고의 두 연표(분단에서 정전까지, 정전 뒤 70년)는 2절에서 하나로 합쳤습니다.</p>
+
+  <h3 id="s9-2">참고 자료</h3>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>유엔군 참전국, 병력 규모</td><td><a href="https://theme.archives.go.kr/next/625/more/un-nations.do">국가기록원, 6·25전쟁 유엔군 참전국</a></td></tr>
+        <tr><td>한국군·유엔군 인명 피해(2023 통계자료집)</td><td><a href="https://theme.archives.go.kr/next/625/damageStatistic.do">국가기록원, 국군 및 유엔군 인명피해</a></td></tr>
+        <tr><td>땅굴 네 곳의 발견 일자·위치·규모, 제3땅굴 발견 경위</td><td><a href="https://encykorea.aks.ac.kr/Article/E0017183">한국민족문화대백과, 남침용 땅굴</a></td></tr>
+        <tr><td>정전협정 서명일, 회담 시작일, 한국 불참</td><td><a href="https://mpva.go.kr/english/contents.do?key=982">국가보훈부, The Ceasefire Agreement</a></td></tr>
+        <tr><td>부산 임시수도 1,023일</td><td><a href="https://www.busan.go.kr/wartime_capital_eng">부산광역시, Busan as Wartime Capital</a></td></tr>
+        <tr><td>이산가족 상봉·등록 현황</td><td><a href="https://www.index.go.kr/unify/idx-info.do?idxCd=1696">통일부, 이산가족 현황(e-나라지표)</a></td></tr>
+        <tr><td>장단역 증기기관차 등록·공개 일자</td><td><a href="https://m.korea.kr/news/policyNewsView.do?newsId=148672450">문화재청 보도자료(대한민국 정책브리핑)</a></td></tr>
+        <tr><td>대성동 마을, 도라산역 표지판</td><td><a href="https://dmz.go.kr/english/wantknow/daeseong_story">통일부 DMZ 포털</a></td></tr>
+        <tr><td>도라전망대, 파주 DMZ 평화관광</td><td><a href="https://dmz.go.kr/english/wantgo/tour_security/view/1774">DMZ 포털, Dora Observatory</a></td></tr>
+        <tr><td>판문점 견학 재개 보도</td><td><a href="https://m.korea.kr/briefing/pressReleaseView.do?newsId=156790123">통일부 보도자료(정책브리핑)</a></td></tr>
+        <tr><td>유엔기념공원 현황</td><td><a href="https://encykorea.aks.ac.kr/Article/E0041653">한국민족문화대백과, 유엔기념공원</a></td></tr>
+        <tr><td>DMZ 일원 생물 조사 결과</td><td><a href="https://m.go.seoul.co.kr/news/2016/12/09/20161209014008">서울신문 보도(2016, 환경부·국립생태원 조사)</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-3">운영 정보</h3>
+  <p class="col">운영 정보 확인일: 2026-12-10. 6절의 운영 방식·요금·예약·견학은 원고에 있는 것만 적었고, 원고에 없거나 자주 바뀌는 것은 '확인 필요'로 두었습니다. 방문 전에 통일부 DMZ 포털, 파주시 DMZ 평화관광 안내, 투어사의 공식 안내로 다시 확인합니다.</p>
+
+  <h3 id="s9-4">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 작가와 조건을 표시합니다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">작가</th><th scope="col">이용조건</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><td>임진각</td><td>Rbtjd0201</td><td>퍼블릭 도메인</td><td>Wikimedia Commons</td></tr>
+        <tr><td>부산 유엔기념공원</td><td>Bernard Gagnon</td><td>CC0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>정전 회담이 열리던 무렵의 판문점 천막 (1950년대 초)</td><td>Capt. Edward W. Plummer</td><td>퍼블릭 도메인</td><td>Wikimedia Commons</td></tr>
+        <tr><td>임진각 자유의 다리</td><td>Lance Vanlewen</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>임진각의 녹슨 증기기관차</td><td>Dwxn</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>민간인 통제구역의 철조망 (2014년)</td><td>Korea.net</td><td>CC BY-SA 2.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>제3땅굴 앞 광장</td><td>Dwxn</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>도라전망대에서 본 북쪽</td><td>Dwxn</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>도라산역</td><td>Sanmosa</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · DMZ (파주)</footer>
+
+</div>
+</div>
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
+</body>
+</html>
