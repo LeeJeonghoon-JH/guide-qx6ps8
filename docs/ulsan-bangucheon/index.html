@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="ulsan-bangucheon">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxge3tk7">
+<script src="../app/data.js?v=mxge3tk7" defer></script>
+<script src="../app/app.js?v=mxge3tk7" defer></script>
+<title>울산 반구천 암각화 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 반구천 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">울산 반구천 암각화</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="ulsan-bangucheon">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">왜 6천 년 전 사람들은 물가 바위에 고래잡이 장면을 새겼고, 그 그림은 왜 지금도 물에 잠기는 위험 속에 있을까?</h1>
+  <p class="g-lede">위 사진에서 바위 아래쪽, 긴 몸에 꼬리가 달린 큰 형상들을 찾아본다. 사냥꾼이 아니라 고래가 그림의 주인공이다. 그 고래 옆에 배와 사람이 작게 붙어 있다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>2025년 7월 12일, 제47차 세계유산위원회(파리)가 「반구천의 암각화」를 세계유산에 등재했다.</span></summary><p>기준은 (i)과 (iii)이다 [확인] .</p></details></li><li><details><summary><span class="g-num soft">2</span><span>반구대 암각화: 국보 제285호(1995년 지정), 고래·호랑이·사슴·배·사냥 장면 약 300점.</span></summary><p>신석기설이 강하지만 청동기설도 있다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>천전리 명문과 암각화: 국보 제147호(1973년 지정, 2024년 현재 명칭으로 변경).</span></summary><p>위쪽은 선사시대 기하무늬, 아래쪽은 신라 법흥왕대(525년 원명, 539년 추명)의 글씨와 그림이다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>사연댐 때문에 반구대 암각화는 댐 수위 53m 위로 물이 차면 잠기기 시작한다.</span></summary><p>최근 연평균 침수는 약 38일이다. 해법은 여수로 수문 3개이며 2030년까지 설치가 목표다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>고래와 사람의 관계는 선사시대 암각화에서 울산 장생포의 근현대 고래잡이와 지금의 고래문화특구까지 이어진다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광통역안내사 교육자료 · 울산</p>
+  <h1>울산 반구천 암각화<small>고래를 새긴 선사시대 바위와 신라의 글씨, 2025년 세계유산</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1920" height="973" alt="바위 면 가득 고래, 사슴, 호랑이, 배와 사람이 새겨진 반구대 암각화 이미지">
+    <figcaption>반구대 암각화의 중심 암면. 너비 약 8m, 높이 약 4.5m 안팎의 바위에 고래와 육지 동물, 배와 사람이 빽빽하다.
+      <span class="credit">사진: 울산암각화박물관 · CC BY-SA 3.0 · 2010</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 말이 다르거나 아직 원문을 직접 확인하지 못한 내용이다. 방문일에 달라지는 정보는 확인처와 확인일(2026-12-10)을 함께 적었다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <div class="terms-box col">
+    <p><strong>이 장을 읽고 답할 질문</strong></p>
+    <p>왜 6천 년 전 사람들은 물가 바위에 고래잡이 장면을 새겼고, 그 그림은 왜 지금도 물에 잠기는 위험 속에 있을까?</p>
+  </div>
+  <p class="col">울산 울주군 대곡천(반구천) 일대에는 국보 두 곳이 2.3km쯤 떨어져 있다. 하나는 고래와 사냥 그림으로 유명한 「울주 대곡리 반구대 암각화」, 다른 하나는 기하무늬와 신라 시대 글씨가 한 바위에 겹친 「울주 천전리 명문과 암각화」다. 둘을 묶은 「반구천의 암각화」가 2025년 7월 12일 UNESCO 세계유산이 되었다. 반구대 암각화는 사연댐 때문에 해마다 한동안 물에 잠긴다는 점에서 ‘세계유산이면서 아직 보존 해법이 공사 중인 유산’이다.</p>
+  <figure>
+    <img src="photos/cliff.jpg" width="1920" height="1282" loading="lazy" alt="대곡천 위로 솟은 단풍 든 암벽, 암각화가 있는 절벽 일대">
+    <figcaption>대곡천 건너에서 본 반구대 일대. 암각화는 이 절벽 아래쪽 바위 면에 있다. 맨눈으로는 그림이 잘 보이지 않는다.
+      <span class="credit">사진: Korea Heritage Service(국가유산청) · CC BY-SA 4.0 · 2015</span></figcaption>
+  </figure>
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">연표에서 <strong>굵은 글씨</strong> 사건은 해설의 줄기로 쓸 만한 전환점이다. 각 줄 끝에 ‘지금 남은 것’을 붙였다. 선사시대 연대는 확정되지 않았다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">선사시대와 신라: 새긴 사람들</th></tr>
+        <tr><td class="year">약 6천 년 전~</td><td><strong>반구대에 고래·동물 그림이 새겨지기 시작.</strong> 신석기 시대로 보는 견해와 신석기 말~청동기 시대로 보는 견해가 있다 <span class="tag">확인</span>. 지금 남은 것: 암각 약 300점</td></tr>
+        <tr><td class="year">청동기 시대로 추정</td><td>천전리 바위 위쪽의 마름모·원·굽은 무늬 등 기하무늬. 지금 남은 것: 바위 상부의 무늬</td></tr>
+        <tr><td class="year">525</td><td><strong>천전리 원명.</strong> 신라 법흥왕 12년(을사)의 글씨로 본다. 지금 남은 것: 바위 아래쪽 글씨</td></tr>
+        <tr><td class="year">539</td><td>천전리 추명. 법흥왕 26년(기미), 왕과 왕비가 이곳을 찾은 것을 기념한 기록으로 읽는다</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">조선: 선비들의 경승지</th></tr>
+        <tr><td class="year">1712</td><td>반구서원 건립(정몽주·이언적·정구 배향). 1868년 또는 1871년 서원철폐령으로 문을 닫았다는 두 설이 있다 <span class="tag">확인</span>. 지금 남은 것: 강당 등 일부</td></tr>
+        <tr><td class="year">18세기</td><td>집청정 건립(최신기, 1673~1737). 정확한 건립 연도는 확인하지 못했다 <span class="tag">확인</span></td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">현대: 발견, 댐, 세계유산</th></tr>
+        <tr><td class="year">1960년대</td><td><strong>사연댐 완공.</strong> 1962~1965년 건설, 1999~2002년 증축이라는 자료가 있다 <span class="tag">확인</span>. 이후 암각화 바위가 수위 변화에 노출된다</td></tr>
+        <tr><td class="year">1970. 12.</td><td>동국대학교박물관 조사단이 천전리 바위를 발견</td></tr>
+        <tr><td class="year">1971</td><td><strong>반구대 암각화 발견·보고.</strong></td></tr>
+        <tr><td class="year">1973. 5. 4.</td><td>천전리 국보 제147호 지정(당시 명칭 「울주 천전리 각석」)</td></tr>
+        <tr><td class="year">1995. 6. 23.</td><td>반구대 국보 제285호 지정</td></tr>
+        <tr><td class="year">2008. 5. 30.</td><td>울산암각화박물관 개관</td></tr>
+        <tr><td class="year">2010</td><td>세계유산 잠정목록 등재</td></tr>
+        <tr><td class="year">2021. 5. 6.</td><td>「울주 반구천 일원」 명승 제120호 지정 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2024. 2. 28.</td><td>천전리 지정 명칭이 「울주 천전리 명문과 암각화」로 변경 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2025. 7. 12.</td><td><strong>세계유산 등재.</strong> 등재 일주일 만에 집중호우로 반구대가 다시 물에 잠겼다는 보도가 있다</td></tr>
+        <tr><td class="year">2026. 4.</td><td>사연댐 여수로 수문 실시설계 완료, 순환버스 운행 시작(4. 24.). 수문은 2030년까지 설치가 목표</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s2-1">줄기가 되는 이야기 셋</h3>
+  <ul class="col">
+    <li><strong>그린 사람과 그린 이유:</strong> 고래·동물이 많이 번식해 사냥이 풍성하기를 비는 마음이 담긴 그림이라는 해석이 널리 쓰인다.</li>
+    <li><strong>같은 골짜기, 다른 시대:</strong> 같은 대곡천 변에 선사시대 암각화, 신라 왕실의 글씨, 조선 선비의 서원이 겹쳐 있다.</li>
+    <li><strong>세계유산이 된 뒤의 숙제:</strong> 물에 잠기는 암각화를 어떻게 지킬지, 식수를 어떻게 지킬지가 아직 풀리는 중이다.</li>
+  </ul>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">3-1. 반구대 암각화: 고래잡이를 새긴 바위</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">지정</th><td>국보 「울주 대곡리 반구대 암각화」, 1995년 6월 23일 지정. 울주군 언양읍 반구대안길 285(대곡리 991)</td></tr>
+        <tr><th scope="row">규모</th><td>중심 암면은 너비 약 8m, 높이 약 4~4.5m. 그림은 약 300점(울산암각화박물관 집계 312점)이며 주변 바위 10여 곳에도 그림이 있다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">바다 동물</th><td>고래, 거북, 바닷새, 물고기, 상어 등. 고래는 북방긴수염고래, 귀신고래, 혹등고래가 구별될 만큼 자세하다(현지 안내판)</td></tr>
+        <tr><th scope="row">육지 동물</th><td>대륙사슴, 고라니, 호랑이, 표범, 멧돼지, 너구리, 늑대, 여우 등</td></tr>
+        <tr><th scope="row">사람과 도구</th><td>배에 탄 여러 사람이 고래를 사냥하는 모습, 고래를 해체해 고기를 나누는 모습(현지 안내판)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/replica.jpg" width="1920" height="1440" loading="lazy" alt="전시관 벽에 실물 크기로 재현한 반구대 암각화 복제 바위">
+    <figcaption>반구대 암각화 복제. 이 사진은 국립경주박물관에 있는 복제로 소개된 것이다. 현장에서 못 보는 그림의 얼개를 보여 주기에 좋다.
+      <span class="credit">사진: ChunjaeGirl · CC BY 2.0 · 2006</span></figcaption>
+  </figure>
+
+  <h3 id="s3-2">3-2. 연대 논쟁: 신석기냐 청동기냐</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">견해</th><th scope="col">근거로 드는 것</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">신석기</th><td>울산 황성동 패총에서 작살이 박힌 고래뼈가 나와, 동남해안에 신석기 시대 고래사냥이 있었다는 고고학 증거로 본다. 현지 안내판도 약 300점을 ‘신석기 시대로 추정’이라고 적는다</td><td>한국민족문화대백과, 현지 안내판</td></tr>
+        <tr><th scope="row">신석기~청동기</th><td>신석기와 청동기 시대에 걸쳐 그려졌다는 설명. 조각기로 윤곽을 쪼고 떼 내거나 간 기법을 근거로 신석기 말~청동기로 보는 글도 있다</td><td>헤리티지위키(2022 해설), 신문 보도</td></tr>
+        <tr><th scope="row">청동기</th><td>얼굴 그림을 청동기 집단 우두머리로 보는 식으로 청동기설을 강하게 내세우는 글이 있다</td><td>언론·학계 소개(2차)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">정리하면 ‘신석기로 보는 견해가 많지만 확정되지 않았다’고 말하는 것이 안전하다. 위키백과 영어판의 ‘기원전 6000~1000년’ 같은 숫자는 근거 출처가 불명확하니 단정하지 않는다. 세계유산 등재에서는 ‘약 6천 년에 걸친 암각 전통’이 평가 요소로 소개되었다.</p>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디</strong></p>
+    <p>“연대는 학자마다 달라서 신석기라고 보는 분도, 청동기까지 내려 보는 분도 있습니다. 확실한 건 이 사람들이 고래의 종류를 구별할 만큼 오래 바다를 관찰했다는 점입니다.”</p>
+  </div>
+
+  <h3 id="s3-3">3-3. 물에 잠기는 국보: 사연댐과 보존 논쟁</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">수위</th><td>사연댐 만수위는 해발 60m, 암각화 암면은 해발 53~57m. 수위가 53m를 넘으면 잠기기 시작한다</td></tr>
+        <tr><th scope="row">침수</th><td>최근 연평균 약 38일(보도마다 40일 안팎으로 다름). 2025년 7월 등재 직후 호우로 37일간 잠겼다는 보도가 있다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">피해</th><td>표면이 생성 당시보다 약 24% 유실된 것으로 분석(경향신문 보도)</td></tr>
+        <tr><th scope="row">식수</th><td>사연댐은 울산 시민 식수의 약 40%를 공급한다. 수위를 낮추면 생활용수가 모자란다</td></tr>
+        <tr><th scope="row">현재 해법</th><td>사연댐 여수로에 수문 3개를 달아 비가 많이 올 때 물을 빨리 내보낸다. 실시설계는 2026년 4월 완료, 2030년까지 설치가 목표. 완료되면 침수가 연 1일 이내로 줄 것으로 기대한다</td></tr>
+        <tr><th scope="row">앞선 안</th><td>유로 변경 터널, 카이네틱 댐(가변형 임시 물막이), 생태제방, 다른 댐 물 공급 등이 논의되었으나 실행되지 못했다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">보존과 식수의 갈등이 핵심이다. 세계유산위원회도 사연댐 공사 경과 보고, 세계유산센터 운영, 지역 공동체의 관리 참여를 한국에 권고했다. 수위·수문 계획은 바뀔 수 있으니 숫자는 방문 전 보도·울산시 발표로 다시 확인한다.</p>
+
+  <h3 id="s3-4">3-4. 천전리 명문과 암각화: 선사의 무늬 위에 쓴 신라의 글씨</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">지정</th><td>국보 제147호, 1973년 5월 4일 지정. 현재 명칭 「울주 천전리 명문과 암각화」(2024년 2월 변경, 옛 이름 「울주 천전리 각석」) <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">위치·크기</th><td>울주군 두동면 천전리 산210-2. 대곡천 중류 강가의 적갈색 암벽, 너비 9.5m·높이 2.7m(대백과)</td></tr>
+        <tr><th scope="row">위쪽</th><td>마름모·둥근·굽은·십자·삼각무늬 등 기하무늬(청동기 시대 추정). 사슴 같은 동물, 사람 얼굴 그림, 사람 머리에 사슴 몸을 한 형상</td></tr>
+        <tr><th scope="row">아래쪽</th><td>신라 시대의 가는 선 그림(기마 행렬, 용, 배)과 글씨 800자 이상. 이름·관직명이 많아 신라 사회 연구에 쓰인다</td></tr>
+        <tr><th scope="row">원명·추명</th><td>원명은 525년(법흥왕 12년, 을사), 추명은 539년(법흥왕 26년, 기미). 원명은 법흥왕과 가까운 왕족 사부지갈문왕 일행의 방문 기록으로, 추명은 왕과 왕비가 찾은 것을 기념한 기록으로 읽는다 <span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/cheonjeon-rock.jpg" width="750" height="599" loading="lazy" alt="붉은 갈색 바위 면에 원과 마름모 무늬 등이 얕게 새겨진 천전리 바위">
+      <figcaption>천전리 바위의 기하무늬 부분.
+        <span class="credit">사진: Korea Heritage Service(국가유산청) · CC BY-SA 4.0</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/cheonjeon-view.jpg" width="900" height="600" loading="lazy" alt="계곡 옆에 비스듬히 선 큰 바위 면, 천전리 각석 전경">
+      <figcaption>천전리 바위 전경. 비스듬히 선 바위 면 전체가 새김판이다.
+        <span class="credit">사진: Amlou2518 · CC BY-SA 4.0 · 2015</span></figcaption>
+    </figure>
+  </div>
+  <div class="note col">
+    <h4>헷갈리기 쉬운 것</h4>
+    <p>대백과 항목은 원명의 해를 ‘기사년’이라 적었으나 525년의 간지는 을사년이다. 해설에서는 ‘525년’을 앞세운다. 천전리의 선사시대 무늬(청동기 추정)와 신라 글씨는 시대가 다르다. 반구대(고래·사냥)와 천전리(무늬·글씨)를 섞어 말하지 않는다.</p>
+  </div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">정차 순서는 박물관에서 시작해 반구대 → 반구서원·집청정 → 천전리로 잡는 예다. 실제 순환버스 순서와 거리는 현장 안내도와 시간표로 확인한다 <span class="tag">확인</span>. 두 암각화는 2.3km쯤 떨어져 있다.</p>
+
+  <h3 id="s4-1">① 울산암각화박물관</h3>
+  <p class="col"><strong>보이는 것:</strong> 고래 모양(향유고래)을 본뜬 2층 목조 건물과 실물 크기 복제 바위. 암각화 두 곳 사이에 있고 2008년 5월 30일 문을 열었다. <strong>앞 절과 연결:</strong> 3-1의 그림을 복제 바위에서 가까이 먼저 읽는다. <strong>이어 할 말:</strong> “실물은 강 건너라 멀리 보입니다. 여기서 본 고래를 기억하고 가세요.”</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/museum.jpg" width="1920" height="1280" loading="lazy" alt="산을 배경으로 한 둥글고 붉은 목조 건물, 울산암각화박물관 외관">
+      <figcaption>울산암각화박물관 외관.
+        <span class="credit">사진: 울산암각화박물관 · CC BY-SA 3.0 · 2010</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/museum-hall.jpg" width="1920" height="1276" loading="lazy" alt="조명을 받은 전시실의 큰 복제 암벽과 바닥의 푸른 빛 길">
+      <figcaption>전시실의 복제 암벽. 어느 암각화의 복제인지는 확인하지 못했다 <span class="tag">확인</span>.
+        <span class="credit">사진: 울산암각화박물관 · CC BY-SA 3.0 · 2010</span></figcaption>
+    </figure>
+  </div>
+  <figure>
+    <img src="photos/museum-aerial.jpg" width="1920" height="1080" loading="lazy" alt="계곡 옆 숲 속에 놓인 박물관 건물을 위에서 내려다본 모습">
+    <figcaption>하늘에서 본 박물관과 대곡천 계곡.
+      <span class="credit">사진: 울산암각화박물관 · CC BY-SA 3.0 · 2013</span></figcaption>
+  </figure>
+
+  <h3 id="s4-2">② 반구대 암각화 관람 지점(대곡천 건너)</h3>
+  <p class="col"><strong>보이는 것:</strong> 강 건너 절벽 아래의 평평한 바위 면. 맨눈으로는 그림을 찾기 어렵고 망원경이나 카메라 줌으로 고래·물고기·육지 동물을 찾는다. 현장 안내판에 중심 암면 사진과 설명이 있다. <strong>앞 절과 연결:</strong> 3-2·3-3의 연대 논쟁과 수위 이야기를 여기서 한다. <strong>이어 할 말:</strong> “이 앞 물이 불면 그림 전체가 잠깁니다. 지금 수위부터 알아볼까요?”</p>
+  <figure>
+    <img src="photos/sign.jpg" width="1920" height="1080" loading="lazy" alt="반구대 암각화 중심 암면 사진과 한국어·영어 설명이 있는 현장 안내판">
+    <figcaption>현장 안내판. 중심 암면 사진, 위치도, 국보 설명이 한국어·영어로 적혀 있다.
+      <span class="credit">사진: Dittwjfsdgkvkdjg · CC BY-SA 3.0 · 2023</span></figcaption>
+  </figure>
+
+  <h3 id="s4-3">③ 반구서원과 집청정(짧게)</h3>
+  <p class="col"><strong>보이는 것:</strong> 정몽주·이언적·정구를 모신 반구서원(1712년 건립) 강당과, 반구대 건너편에 최신기가 지은 집청정. 반구서원 주소는 울주군 언양읍 반구대안길 299로 안내된다. 반구대 일대는 「울주 반구천 일원」 명승 제120호이다 <span class="tag">확인</span>. <strong>앞 절과 연결:</strong> 같은 골짜기에 선사시대 → 조선 선비의 시간이 겹친다는 2절 줄기. <strong>이어 할 말:</strong> “이제 신라 사람이 남긴 글씨를 보러 갑니다.” 사진은 Commons와 공공누리에서 찾지 못했다.</p>
+
+  <h3 id="s4-4">④ 천전리 명문과 암각화</h3>
+  <p class="col"><strong>보이는 것:</strong> 비스듬히 선 적갈색 바위 위쪽의 기하무늬와 아래쪽의 신라 글씨. 가까이에서 볼 수 있는지, 보호 구조물·접근 제한이 있는지는 방문 전 확인한다 <span class="tag">확인</span>. <strong>앞 절과 연결:</strong> 3-4의 ‘선사 무늬 위에 쓴 525년 원명’. <strong>이어 할 말(마무리):</strong> “같은 강가에서 고래를 새긴 사람, 신라 왕족, 조선 선비가 모두 바위 곁에 흔적을 남겼습니다.”</p>
+
+  <h3 id="s4-5">⑤ (선택) 울산 남구 장생포 고래문화특구</h3>
+  <p class="col">울산 도심 쪽 별도 이동이다. 1986년 상업포경이 금지되기 전까지 고래잡이로 번성한 장생포가 2008년 8월 고래문화특구로 지정되었고, 고래박물관(2005년 5월 개관)과 고래문화마을이 있다. <strong>연결:</strong> 6천 년 전 그림의 고래가 근현대 고래잡이와 지금의 고래관광으로 이어졌다는 한 문장 정도만 한다.</p>
+  <figure>
+    <img src="photos/jangsaengpo.jpg" width="1620" height="948" loading="lazy" alt="고래 모양 간판이 달린 장생포고래박물관 입구 계단">
+    <figcaption>장생포고래박물관 입구.
+      <span class="credit">사진: 한국관광공사 이범수 · 공공누리 제1유형 · 2018</span></figcaption>
+  </figure>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+  <h3 id="s5-1">먼저 해 보기</h3>
+  <p class="col">본문을 가리고 1절의 질문에 답해 본다. 답에 들어갈 것: 고래를 새긴 사람들의 바다 관찰, 약 6천 년의 암각 전통, 세계유산 등재, 사연댐 수위와 식수, 수문 해법.</p>
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“이 골짜기에는 국보 암각화가 두 곳 있습니다. 하나는 고래와 사냥 장면을 새긴 반구대 암각화, 하나는 선사시대 무늬 위에 신라 왕족이 글씨를 남긴 천전리입니다. 둘을 묶어 2025년 7월 세계유산이 되었습니다.”</p>
+  </div>
+  <h3 id="s5-3">약 3분 해설</h3>
+  <div class="terms-box col">
+    <p>“반구대 암각화는 가로 8미터쯤 되는 바위에 약 300점의 그림이 있습니다. 고래가 가장 두드러지는데 종류를 구별할 수 있을 만큼 자세합니다. 배를 타고 고래를 잡고 고기를 나누는 장면까지 있다고 설명됩니다. <em>[줄여도 되는 대목: 동물 종류 나열]</em> 연대는 신석기로 보는 견해가 많지만 청동기까지 보는 학자도 있어 확정은 아닙니다. 이 바위는 사연댐 상류에 있어 물이 53미터를 넘으면 잠깁니다. 최근 연평균 38일쯤 잠겼고 표면의 24%가 닳아 없어졌다는 분석이 있습니다. 해법으로 댐에 수문 세 개를 다는 계획이 2030년 완료를 목표로 진행 중입니다. <em>[줄여도 되는 대목: 앞선 보존안 실패 이야기]</em> 약 2.3킬로미터 떨어진 천전리에는 위쪽에 청동기로 추정되는 기하무늬가, 아래쪽에 525년과 539년 신라 법흥왕 때의 글씨가 있습니다.”</p>
+  </div>
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답의 요점</th><th scope="col">꼬리 질문과 근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">그림이 안 보이는데요?</th><td>강 건너라 맨눈으로는 어렵다. 망원경·카메라 줌, 박물관 복제 바위로 본다</td><td>“얼마나 먼가요?” 정확한 거리는 확인하지 못했다. 현장 안내판·박물관에서 확인</td></tr>
+        <tr><th scope="row">왜 물에 잠기나요?</th><td>사연댐이 울산 식수의 약 40%를 대고, 수위 53m 이상이면 암면이 잠긴다</td><td>“그럼 댐을 없애면?” 식수 문제로 갈등이 길어졌다. 경향신문 2026. 7. 19.</td></tr>
+        <tr><th scope="row">언제 만든 건가요?</th><td>신석기로 보는 견해가 많지만 확정 아님</td><td>“청동기라는 근거는?” 3-2 표. 얼굴 그림 해석, 기법 근거</td></tr>
+        <tr><th scope="row">천전리 글씨는 무슨 내용?</th><td>525년 원명은 왕족의 방문 기록, 539년 추명은 왕과 왕비의 방문 기록</td><td>“간지가 왜 다르죠?” 대백과가 ‘기사년’이라 적었으나 525년은 을사 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">왜 세계유산인가요?</th><td>고래와 고래잡이 과정을 새긴 드문 그림, 약 6천 년 암각 전통</td><td>“고래 그림이 있는 암각화는 몇 곳?” 보도는 등재 암각화 34개 중 3곳이라 소개 <span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>부산과 비교할 때</h4>
+    <p>부산 쪽 선사 유적과 직접 비교할 수 있는 자료는 이번에 조사하지 않았다. 손님이 부산에서 왔다면 “오늘 부산에서 한 시간 남짓 와서 6천 년 전 바닷가 사람을 만나는 길”이라고만 하고, 구체 유적 비교는 ‘확인 필요’로 둔다.</p>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+  <h3 id="s6-1">예정 시간별로 가정해 보기</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">상황</th><th scope="col">보여 줄 지점</th><th scope="col">생략할 이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">충분(반나절)</th><td>박물관 → 반구대 관람 지점 → 반구서원·집청정 → 천전리</td><td>없음. 연대 논쟁과 신라 명문까지 말한다</td></tr>
+        <tr><th scope="row">20분 줄여야 할 때</th><td>박물관 → 반구대 → 천전리. 반구서원·집청정은 건너편에서 가리키기만</td><td>서원 배향 인물, 앞선 보존안 실패 이야기, 동물 종류 나열</td></tr>
+        <tr><th scope="row">침수로 반구대가 안 보일 때</th><td>박물관 복제 바위 중심, 천전리를 길게</td><td>그림 위치 짚기. 대신 수위·수문 이야기를 앞세운다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s6-2">손님 관심사별 고르기</h3>
+  <ul class="col">
+    <li>선사시대·고래: 반구대와 박물관 복제 바위를 길게. 장생포는 시간이 있으면 선택.</li>
+    <li>신라·글씨: 천전리 중심, 525년·539년.</li>
+    <li>환경·정책: 사연댐 수위와 수문 계획(3-3).</li>
+    <li>가족 동반: 박물관 위주, 걷는 길은 짧게.</li>
+  </ul>
+  <h3 id="s6-3">부산에서 가는 길과 현장 운영</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">부산 출발</th><td>자동차 소요시간, 부산~언양 대중교통 경로는 이번에 확인하지 못했다. 방문 전 지도 앱과 울산 관광 누리집(tour.ulsan.go.kr)에서 확인 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">순환버스</th><td>2026년 4월 24일부터 수~일요일, 첫차 09:50, 막차 17:50, 하루 8회, 1시간 간격, 한 바퀴 50분, 무료. 반구대암각화 주차장에서 출발해 박물관, 울산대곡박물관, 천전리 입구를 지난다. 운행 횟수는 조정될 수 있다(헤럴드경제 2026. 4. 22. 기준, 방문 전 확인)</td></tr>
+        <tr><th scope="row">박물관</th><td>09:00~18:00(입장 마감 17:30이라는 안내도 있음), 월요일·1월 1일 휴관, 입장료 무료, 052-229-4797 — 검색 결과 기준이며 출처가 엇갈린다. 공식 확인처: 울산암각화박물관(ulsan.go.kr/bangudae) <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">반구대 관람</th><td>주차장에서 걸어 5분쯤이라는 설명이 있다. 암각화 침수·수위, 휴일 운영, 관람대 개방은 울산시·박물관에 확인 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">화장실·식사</th><td>순환버스 정류지에 공중화장실이 있다. 반구대 전망대 인근 화장실이 철거되었다는 보도가 있어 현장 확인. 식사 장소는 확인하지 못했다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">우천·혼잡</th><td>큰비 뒤에는 반구대가 잠길 수 있다. 박물관과 천전리를 대안으로 쓴다. 혼잡·대기 정보는 확인하지 못했다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>하차·재집결</h4>
+    <p>대형버스 하차·주차 위치와 박물관-주차장 사이 이동 방식은 확인하지 못했다. 단체는 박물관 앞을 재집결 장소로 잡고 시간을 박물관 입구 기준으로 안내하는 것이 무난하나 현장 주차 사정은 사전 확인이 필요하다.</p>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>반구천의 암각화</td><td>Petroglyphs along the Bangucheon Stream (UNESCO 등재명)</td></tr>
+        <tr><td>울주 대곡리 반구대 암각화</td><td>Petroglyphs of Bangudae Terrace in Daegok-ri, Ulju (현지 안내판 표기)</td></tr>
+        <tr><td>울주 천전리 명문과 암각화</td><td>Inscriptions and Petroglyphs of Cheonjeon-ri, Ulju <span class="tag">확인</span></td></tr>
+        <tr><td>국보 · 명승</td><td>National Treasure · Scenic Site</td></tr>
+        <tr><td>세계유산 · 잠정목록</td><td>World Heritage Site · Tentative List</td></tr>
+        <tr><td>암각화</td><td>Petroglyph (rock carving)</td></tr>
+        <tr><td>명문 · 원명 · 추명</td><td>Inscription · the earlier inscription (525) · the later inscription (539)</td></tr>
+        <tr><td>기하무늬</td><td>Geometric patterns</td></tr>
+        <tr><td>북방긴수염고래 · 귀신고래 · 혹등고래</td><td>Northern right whale · Gray whale · Humpback whale</td></tr>
+        <tr><td>고래잡이</td><td>Whaling</td></tr>
+        <tr><td>사연댐 · 여수로</td><td>Sayeon Dam · Spillway</td></tr>
+        <tr><td>신석기 시대 · 청동기 시대</td><td>Neolithic Age · Bronze Age</td></tr>
+        <tr><td>울산암각화박물관</td><td>Ulsan Petroglyph Museum</td></tr>
+        <tr><td>장생포 고래문화특구</td><td>Jangsaengpo Whale Culture Special Zone <span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">답을 먼저 말해 본 뒤 눌러서 확인한다.</p>
+  <details class="col">
+    <summary>Q1. 반구대 암각화의 연대에 대해 어떻게 말해야 안전한가?</summary>
+    <p>신석기로 보는 견해가 많지만 신석기~청동기, 청동기설도 있어 확정되지 않았다고 말한다. 신석기설의 근거는 황성동 패총의 작살 박힌 고래뼈다(3-2).</p>
+  </details>
+  <details class="col">
+    <summary>Q2. 반구대 암각화가 잠기는 수위와 현재 해법은?</summary>
+    <p>암면은 해발 53~57m이고 댐 수위가 53m를 넘으면 잠기기 시작한다. 해법은 사연댐 여수로 수문 3개로, 2030년까지 설치가 목표다. 식수 문제가 갈등의 핵심이다(3-3).</p>
+  </details>
+  <details class="col">
+    <summary>Q3. 천전리 암각화의 원명과 추명은 언제, 무슨 기록인가?</summary>
+    <p>원명 525년(법흥왕 12), 추명 539년(법흥왕 26). 원명은 왕족의 방문 기록, 추명은 왕과 왕비가 찾은 것을 기념한 기록으로 읽는다. 대백과의 ‘기사년’ 표기는 을사년과 어긋나 확인이 필요하다(3-4).</p>
+  </details>
+  <details class="col">
+    <summary>Q4. 「반구천의 암각화」를 이루는 국보 둘의 현재 명칭과 지정 번호는?</summary>
+    <p>「울주 대곡리 반구대 암각화」 국보 제285호, 「울주 천전리 명문과 암각화」 국보 제147호(옛 「울주 천전리 각석」, 2024년 변경). 2021년 이후 지정번호 폐지 체계에서는 번호 없이 이름과 종목으로 부르는 경향이 있으니 번호는 보조로 말한다 <span class="tag">확인</span>.</p>
+  </details>
+  <details class="col">
+    <summary>Q5. 20분을 줄여야 한다면 무엇을 빼고 무엇을 남기는가?</summary>
+    <p>반구서원·집청정은 건너편에서 가리키기만 하고, 동물 종류 나열과 보존안 실패 이야기를 뺀다. 박물관, 반구대 관람 지점, 천전리는 남긴다(6절).</p>
+  </details>
+</section>
+
+<section class="sources" id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <p class="col">2026년 12월 10일에 열람했다. 직접 열람하지 못한 원문(UNESCO 목록 페이지 403, 국가유산포털 404)은 ‘검색 요약’으로 표시했고 원문 대조가 필요하다. 상세 메모는 같은 폴더 research-notes.md에 있다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>2025. 7. 12. 등재, 구성 자산, 등재 이유, 권고, 잠정목록(2010)</td><td><a href="https://www.mofa.go.kr/eng/brd/m_5676/view.do?seq=322903">외교부 영문 보도</a> · <a href="https://www.korea.kr/news/customizedNewsView.do?newsId=148946478">정책브리핑</a></td></tr>
+        <tr><td>기준 (i)(iii), 등재번호 1740, 핵심·완충구역 면적 <span class="tag">확인</span></td><td><a href="https://whc.unesco.org/en/list/1740">UNESCO 세계유산 목록</a>(직접 열람 불가, 검색 요약) · <a href="https://en.wikipedia.org/wiki/Bangudae_Petroglyphs">영어 위키백과</a></td></tr>
+        <tr><td>반구대 국보 제285호·지정일·규모·그림 내용</td><td><a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/%EC%9A%B8%EC%A3%BC_%EB%8C%80%EA%B3%A1%EB%A6%AC_%EB%B0%98%EA%B5%AC%EB%8C%80_%EC%95%94%EA%B0%81%ED%99%94">AKS 헤리티지위키 ‘울주 대곡리 반구대 암각화’</a></td></tr>
+        <tr><td>천전리 지정, 발견, 기하무늬, 명문, 원명·추명</td><td><a href="https://encykorea.aks.ac.kr/Article/E0040503">한국민족문화대백과 ‘울주 천전리 명문과 암각화’</a> · <a href="https://www.asiae.co.kr/en/article/2024022616513267256">아시아경제 영문 보도(2024. 2. 명칭 변경)</a></td></tr>
+        <tr><td>침수 수위·일수, 유실 24%, 식수, 수문 3개, 2030년</td><td><a href="https://www.khan.co.kr/article/202607191830001">경향신문 2026. 7. 19.</a> · <a href="https://m.go.seoul.co.kr/news/2022/03/29/20220329011013">서울신문 2022. 3. 29.</a></td></tr>
+        <tr><td>현지 안내판(규모·약 300점·신석기 추정), 박물관 개관·위치·방문객</td><td>사진 ‘sign’의 현지 안내판 · <a href="https://www.heraldk.com/article/2026010818260803643">헤럴드경제 2026. 1. 8.</a></td></tr>
+        <tr><td>순환버스</td><td><a href="https://www.heraldk.com/article/2026042216055052915">헤럴드경제 2026. 4. 22.</a></td></tr>
+        <tr><td>반구서원, 집청정, 명승 제120호</td><td><a href="https://encykorea.aks.ac.kr/Article/E0021431">한국민족문화대백과 ‘반고서원’</a> · <a href="https://m.seoul.co.kr/news/2017/05/04/20170504018003">서울신문 2017. 5. 4.</a> · <a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=162886381">국가법령정보센터 고시(검색 요약)</a></td></tr>
+        <tr><td>장생포 고래문화특구</td><td><a href="https://m.seoul.co.kr/news/2025/05/26/20250526024002">서울신문 2025. 5. 26.</a> 등</td></tr>
+        <tr><td>박물관 운영시간·휴관·요금</td><td>문화포털·관광 사이트 검색 요약. 공식: <a href="https://www.ulsan.go.kr/bangudae">울산암각화박물관</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s9-1">사진 출처</h3>
+  <p class="col">사진은 Wikimedia Commons에서 받았고 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 크기·주소는 photo-sources.json에 있다. 반구서원·집청정 사진은 Commons와 공공누리에서 찾지 못했다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>반구대 중심 암면</td><td>울산암각화박물관</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Bangudae3.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>반구대 일대 절벽</td><td>Korea Heritage Service</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:울주_대곡리_반구대_암각화.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>현지 안내판</td><td>Dittwjfsdgkvkdjg</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Bangudaein.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>반구대 복제</td><td>ChunjaeGirl</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Bangudae_Petroglyphs.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>천전리 기하무늬</td><td>Korea Heritage Service</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:울주_천전리_각석.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>천전리 전경</td><td>Amlou2518</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Amlou2518_울주_천전리_각석.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>박물관 외관</td><td>울산암각화박물관</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Ulsan_Petroglyph_Museum2.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>박물관 전시실</td><td>울산암각화박물관</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Ulsan_Petroglyph_Museum3.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>박물관 항공</td><td>울산암각화박물관</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Ulsan_Petroglyph_Museum5.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>장생포고래박물관</td><td>한국관광공사 이범수</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Jangsaengpo_Whale_Museum_01.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광통역안내사 교육자료 · 울산 반구천 암각화</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

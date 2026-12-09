@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="ulsan-coast">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxge3tk7">
+<script src="../app/data.js?v=mxge3tk7" defer></script>
+<script src="../app/app.js?v=mxge3tk7" defer></script>
+<title>울산 해안과 태화강 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 오륙도 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">울산 해안과 태화강</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<style>
+details { border: 1px solid var(--line); padding: 0.75rem 1rem; }
+details + details { margin-top: -0.5rem; }
+summary { cursor: pointer; font-weight: 700; font-family: var(--font-head); }
+details[open] summary { margin-bottom: 0.5rem; }
+details p + p, details ul { margin-top: 0.5rem; }
+ol.stops { margin: 0; padding-left: 1.5rem; display: flex; flex-direction: column; gap: 0.9rem; }
+ol.stops li { padding-left: 0.25rem; }
+.q { font-family: var(--font-head); font-weight: 800; font-size: clamp(1.3rem, 3.4vw, 1.6rem); line-height: 1.4; margin: 0; text-wrap: balance; }
+.memo { background: var(--accent-soft); padding: 1rem 1.25rem; }
+.memo h3 { margin-top: 0; }
+.memo ol { margin: 0.5rem 0 0; padding-left: 1.5rem; display: flex; flex-direction: column; gap: 0.35rem; }
+.script { border-left: 3px solid var(--accent); padding: 0.25rem 0 0.25rem 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.cut { color: var(--muted); font-size: 0.9rem; }
+</style>
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="ulsan-coast">
+  <div class="g-hero"><img src="photos/daewang-2018.jpg" alt=""></div>
+  <h1 class="g-q long">1962년에 공업도시의 길로 들어선 울산에서, 해안 절벽과 한때 ‘죽음의 강’이라 불린 태화강은 어떻게 지금의 관광지가 되었을까?</h1>
+  <p class="g-lede">위 사진에서 먼저 볼 곳은 맨 앞의 바위가 아니라 수평선 쪽, 바다 건너 희미하게 늘어선 공장 지대다. 이 바위 해안은 그 공장들과 같은 울산 안에 있다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>1962년 1월 27일, 울산이 공업지구로 지정되며 공업도시의 길이 열렸다.</span></summary><p>정유 1964·자동차 1968·조선소 1974년 가동.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>대왕암은 신라 문무대왕의 왕비가 호국룡이 되어 잠겼다는 전승이 붙은 바위다.</span></summary><p>경주 감포 앞바다의 문무대왕릉과는 다른 곳이다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>울기등대는 1906년에 처음 불을 밝혔고, 옛 등탑은 국가등록문화재(지금 명칭 국가등록문화유산) 제106호로 남아 있다.</span></summary></details></li><li><details><summary><span class="g-num soft">4</span><span>태화강은 1996년 ‘죽음의 강’에서 2004년 생태도시 선포를 거쳐 되살아났고, 2019년 7월 국가정원 제2호가 되었다.</span></summary></details></li><li><details><summary><span class="g-num soft">5</span><span>간절곶은 ‘육지에서 해가 가장 먼저 뜬다’는 곳이다.</span></summary><p>새해 첫날 기준 호미곶보다 약 1분 빠르다고 알려지며, 국토 전체에서는 독도가 먼저다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광통역안내사 교육자료 · 울산</p>
+  <h1>울산 해안과 태화강<small>공업도시가 된 뒤에 다시 열린 바다와 강</small></h1>
+  <figure>
+    <img src="photos/daewang-2018.jpg" width="1920" height="1440" alt="대왕암공원의 기암 해안. 파도가 부서지는 바위 너머 수평선에 공장 지대가 보인다">
+    <figcaption>대왕암공원의 바위 해안. 사진 멀리, 바다 건너편에 공장 지대가 보인다(촬영자 설명: 현대중공업).
+      <span class="credit">사진: Choi2451 · CC BY-SA 4.0 · 2018</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 다르거나 공식 자료로 직접 확인하지 못한 내용이다. 현장에서 단정하지 말고, 근거는 9절에 있다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="q col">1962년에 공업도시의 길로 들어선 울산에서, 해안 절벽과 한때 ‘죽음의 강’이라 불린 태화강은 어떻게 지금의 관광지가 되었을까?</p>
+  <p class="col">이 장을 읽으면 답할 수 있다. 울산은 한반도 동남쪽 끝 도시로, 1962년 공업지구 지정 뒤 정유·자동차·조선의 도시가 되었다. 그 과정에서 강이 오염되고 고래잡이 마을이 쇠퇴했지만, 수질 회복과 국가정원 지정(2019), 해안 공원 정비가 이어지며 울산의 얼굴이 하나 더 생겼다. 이 자료는 그 줄기를 따라 대왕암공원, 태화강 국가정원, 간절곶, 장생포를 묶는다. 장생포는 짧게, 반구천 암각화는 따로 다루는 자료가 있으므로 한 줄만 언급한다.</p>
+  <div class="memo col">
+    
+  </div>
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">해설의 줄기는 <strong>공업도시 울산(1962)</strong>이다. 공업화가 강을 망가뜨리고 포경 마을을 바꿨고, 그 뒤 되살리기가 관광지를 만들었다. 표에서 ★가 해설의 줄기가 될 사건이다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">공업화 이전</th></tr>
+        <tr><td class="year">1899</td><td>러시아 회사가 장생포에서 고래잡이를 시작. 1905년 러일전쟁 뒤 허가권이 일본으로 넘어가고 1915년 이후 장생포가 중심 포경항이 됨</td></tr>
+        <tr><td class="year">1906</td><td>러일전쟁 때 일본이 울기등대 설치(대왕암공원 공식 누리집)</td></tr>
+        <tr><td class="year">1920. 3. 26.</td><td>간절곶에 처음 등대 설치 <span class="tag">확인</span></td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">공업도시 울산</th></tr>
+        <tr><td class="year">★1962. 1. 27.</td><td>울산 일대를 공업지구로 지정. 당시 인구 약 8만 5천 명</td></tr>
+        <tr><td class="year">1964 · 1968 · 1974</td><td>정유 공장 · 자동차 공장 · 조선소가 차례로 들어섬</td></tr>
+        <tr><td class="year">★1986</td><td>국제포경위원회(IWC) 상업포경 금지로 장생포 고래잡이 중단. 이후 인근 공업단지 확장으로 주민 대부분이 떠남</td></tr>
+        <tr><td class="year">1987. 12.</td><td>울기 새 등대를 옛 자리에서 50m 떨어진 곳에 건립(공식 누리집, 해송이 불빛을 가려서). 서지에 따라 1994년이라는 기록도 있음 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">★1996</td><td>태화강 BOD 11.3mg/L, ‘죽음의 강’</td></tr>
+        <tr><td class="year">1997. 7. 15.</td><td>울산 광역시 승격</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">되살리기와 관광지</th></tr>
+        <tr><td class="year">★2004</td><td>울산시 생태도시 원년 선포, 수질 개선 사업. 대왕암공원 이름이 울기공원에서 바뀐 해로도 소개됨</td></tr>
+        <tr><td class="year">2005. 5. 31.</td><td>장생포 고래박물관 개관(2009년 고래생태체험관, 2015년 고래문화마을)</td></tr>
+        <tr><td class="year">2006. 12. 22.</td><td>간절곶 소망우체통 설치</td></tr>
+        <tr><td class="year">2007~</td><td>태화강 상·하류 모두 1등급 수질 유지</td></tr>
+        <tr><td class="year">2008</td><td>장생포 고래문화특구 지정(정확한 고시일 확인 필요) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">★2019. 7.</td><td>태화강 국가정원 지정(순천만에 이어 제2호)</td></tr>
+        <tr><td class="year">2021. 6.</td><td>대왕암공원 출렁다리 준공(공식 누리집: 2020년 8월 착공)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s2-1">전환점마다 무엇이 달라졌고 지금 무엇이 남았나</h3>
+  <ul class="col">
+    <li><strong>1962 공업지구</strong> — 8만 명대 도시가 1995년 약 97만 명, 2015년 최고 117만 명이 되었다. 지금 남은 것은 바다 건너 보이는 조선소·정유 시설과 ‘산업도시’라는 얼굴이다.</li>
+    <li><strong>1986 상업포경 금지</strong> — 고래를 잡던 항구가 고래를 보여 주는 항구로 바뀌었다. 지금 남은 것은 박물관·고래문화마을과 옛 장생포 골목이다.</li>
+    <li><strong>1996~2019 태화강</strong> — 오염된 강이 1,000여 종이 사는 강이 되었다. 지금 남은 것은 십리대숲과 철새(백로류·떼까마귀)다.</li>
+  </ul>
+  <figure>
+    <img src="photos/hhi.jpg" width="1920" height="1080" loading="lazy" alt="붉은 대형 크레인이 서 있는 조선소와 항만을 높은 곳에서 내려다본 모습">
+    <figcaption>울산 동구 쪽 조선소 전경. 공업지구 지정 뒤 1974년 조선소가 들어선 자리의 오늘이다.
+      <span class="credit">사진: Wvdp · CC0 · 2023</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>줄여 말할 때</h4>
+    <p>연도가 많으면 ‘1962(공업지구) → 1986(고래잡이 중단) → 1996(죽음의 강) → 2019(국가정원)’ 네 개만 말해도 줄기가 선다.</p>
+  </div>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">① 대왕암: 울산 전설과 감포 문무대왕릉은 다르다</h3>
+  <p class="col">대왕암공원은 울산 동구 일산동 동쪽 끝의 해안 공원이다. 바다 쪽 바위를 대왕암(용추암)이라 부르는데, 신라 문무대왕이 세상을 떠난 뒤 그 왕비도 호국룡이 되어 이 바위 아래 바다에 잠겼다는 전설이 전해 온다. 울산 동구지(1999)가 이 전설을 근거로 이름을 설명한다고 알려져 있다. 전설바위길에는 탕건암·용굴·할미바위 같은 바위 이야기가 이어진다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col"></th><th scope="col">울산 대왕암(일산동)</th><th scope="col">경주 감포 문무대왕릉(양북면 봉길 앞바다)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">이야기</th><td>문무대왕의 <strong>왕비</strong>가 호국룡이 되어 잠겼다는 전승</td><td>문무왕이 동해를 지키는 용이 되겠다며 바다에 장사 지내라 유언했다는 기록 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">성격</th><td>전설(전승). 문헌상 왕비 수장의 증거를 확인하지 못함</td><td>‘문무대왕릉으로 추정’되는 장소로 소개되는 곳. 기록과 현장의 일치는 학설이 있음 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">거리</th><td colspan="2">두 곳은 직선으로 약 38km 떨어져 있다(언론 보도). 서로 다른 곳이다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">해설에서는 “울산 대왕암은 <em>왕비</em> 전설이고, 문무왕 본인의 수중릉으로 알려진 곳은 경주 감포”라고 구분한다. 확정된 역사처럼 말하지 않고 ‘전해 온다’로 끝낸다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/daewang-day.jpg" width="1920" height="1108" loading="lazy" alt="바다로 뻗은 대왕암 기암과 바위 사이를 잇는 다리">
+      <figcaption>대왕암 일대의 바위와 다리.
+        <span class="credit">사진: Shinfull · CC BY-SA 4.0 · 2016</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/daewang-bay.jpg" width="1920" height="1273" loading="lazy" alt="일산만 쪽 바다에서 본 대왕암 일대의 바위 곶과 다리">
+      <figcaption>일산만 방향 바다에서 본 대왕암. 바위 곶 위로 다리가 보인다.
+        <span class="credit">사진: 책읽는달팽 · CC BY-SA 4.0 · 2026</span></figcaption>
+    </figure>
+  </div>
+
+  <h3 id="s3-2">② 송림과 출렁다리</h3>
+  <p class="col">입구에서 등대까지 해송이 이어지는 송림길이 있다(영문 위키백과는 약 600m라 하나 공식 확인 필요 <span class="tag">확인</span>). 출렁다리는 현수교 길이 303m, 보행로 폭 1.5m, 높이 42.55m이며 2020년 8월 착공, 2021년 6월 준공이다(공식 누리집). 강풍주의보(풍속 14m/s, 순간 20m/s)에는 통행이 금지된다.</p>
+
+  <h3 id="s3-3">③ 울기등대의 옛 등탑</h3>
+  <p class="col">등대는 1906년 러일전쟁 때 일본이 설치했다. 그 뒤 해송이 자라 불빛을 가리자 1987년 12월 50m 떨어진 곳에 새 등대를 세웠고, 옛 등탑은 남겨 두었다. 옛 등탑은 <strong>국가등록문화재 제106호</strong>(2021년 이후 명칭 ‘국가등록문화유산’)이며 등대문화유산 제9호이기도 하다(공식 누리집). 등대 이름의 한자는 처음 蔚埼였다가 2006년 蔚氣로 바뀌었다고 공식 누리집이 적는다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/ulgi-old.jpg" width="1920" height="1502" loading="lazy" alt="푸른 하늘 아래 흰 팔각 등탑과 그 뒤로 보이는 키 큰 새 등대">
+      <figcaption>흰 팔각 옛 등탑. 오른쪽 뒤에 키 큰 등탑(새 등대)이 보인다.
+        <span class="credit">사진: Korea Heritage Service · CC BY-SA 4.0</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/ulgi-new.jpg" width="1598" height="2400" loading="lazy" alt="소나무 사이에 서 있는 흰 새 등대">
+      <figcaption>소나무 사이의 새 등대.
+        <span class="credit">사진: 책읽는달팽 · CC BY-SA 3.0 · 2010</span></figcaption>
+    </figure>
+  </div>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>옛 등탑의 건립 연도와 등록 연도가 자료마다 다르다. 영문 자료는 1906년 6m 팔각 콘크리트 탑(1972년 3m 증축, 2000년 복원)이라 하고, 한국어 위키백과는 1958년 건립 조적조, 2004년 9월 4일 등록이라 한다. 새 등대도 공식 누리집은 1987년 건립, 영문 서지는 1994년 점등(높이 24m)이라 한다. 국가유산포털 상세 페이지를 열어 직접 확인하지 못했으므로 “1906년에 등대가 시작되었고, 옛 등탑이 문화재로 남아 있다”까지만 단정한다.</p>
+  </div>
+
+  <h3 id="s3-4">④ 태화강 국가정원: 공업도시의 강이 살아난 과정</h3>
+  <p class="col">울산 도심을 지나는 태화강은 공업화로 수질이 나빠져 1996년 BOD 11.3mg/L로 공업용수로도 쓰기 어려웠고 물고기가 떼죽음하기도 했다. 2004년 울산시가 생태도시 원년을 선포하며 수질 개선에 나섰고, 2007년 이후 상·하류 모두 1등급 수질이다. 연어·은어가 돌아오고 서식 생물은 1996년 약 150종에서 2018년 무렵 1,000여 종(멸종위기종 31종 포함)으로 늘었다고 한다(위키백과, 울산시 자료로 확인 필요 <span class="tag">확인</span>). 2019년 7월 순천만에 이어 두 번째 국가정원이 되었다.</p>
+  <p class="col"><strong>십리대숲</strong>은 태화강변 약 4km(십리)에 걸친 대나무 숲이다. 유래는 17세기 중반부터 문헌에 기록된 대나무 군락이라는 설명과, 일제강점기 홍수 피해를 막으려 조성했다는 설명이 함께 있다 <span class="tag">확인</span>. 철새는 여름에 백로류(3월경~10월), 겨울에 떼까마귀(10월 중순~4월 하순, 2020년 겨울 약 13만 마리 관찰)가 잠자리로 삼호대숲을 쓴다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/bamboo-walk.jpg" width="1920" height="1440" loading="lazy" alt="대나무가 빽빽한 숲 사이로 나무 데크 산책로가 이어진다">
+      <figcaption>십리대숲의 데크 산책로.
+        <span class="credit">사진: Lin Xiangru · CC BY-SA 4.0 · 2026</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/river.jpg" width="1920" height="1440" loading="lazy" alt="다리 아래로 보이는 태화강과 강변 풀밭">
+      <figcaption>다리 위에서 본 태화강.
+        <span class="credit">사진: Lin Xiangru · CC BY-SA 4.0 · 2026</span></figcaption>
+    </figure>
+  </div>
+
+  <h3 id="s3-5">⑤ 간절곶: ‘가장 먼저 해 뜨는 곳’의 조건</h3>
+  <p class="col">간절곶은 울주군 서생면 대송리의 곶이다. 2000년 1월 1일 일출이 오전 7시 31분 26초로 기록되어, 새천년준비위원회와 국립천문대가 한반도(육지)에서 가장 먼저 해가 뜨는 곳으로 발표한 것이 근거로 소개된다. 다만 조건을 붙여 말해야 한다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">곳</th><th scope="col">알려진 일출 비교(새해 첫날 기준)</th><th scope="col">조건</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">독도</th><td>국토에서 가장 이름</td><td>섬 포함 기준. 간절곶은 ‘육지’ 기준</td></tr>
+        <tr><th scope="row">간절곶(울주)</th><td>육지에서 가장 이르다고 알려짐</td><td>천문연 역서는 해발 0m 기준. 2027.1.1 일출 울산 07:32, 포항 07:33, 강릉 07:40(언론 인용) <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">호미곶(포항)</th><td>간절곶보다 약 1분 늦음</td><td>호미곶이 위치상 더 동쪽이지만 겨울에는 해가 동남쪽에서 떠 남쪽 간절곶이 먼저라는 설명. 계절에 따라 순서가 달라진다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">정동진(강릉)</th><td>간절곶보다 약 5분 늦음</td><td>같음</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">그래서 “간절곶이 한반도 육지에서 해가 가장 먼저 뜨는 곳 <em>중 하나</em>로, 특히 겨울 새해 첫날 기준으로 그렇게 알려져 있다”고 말한다. 관측 장소의 고도(해발 100m면 약 2분 빨라진다는 보도)와 날씨에 따라 체감은 다르다. 시기별 정확한 시각은 한국천문연구원 일출·일몰 자료로 방문 전에 확인한다 <span class="tag">확인</span>.</p>
+  <figure>
+    <img src="photos/ganjeolgot.jpg" width="1920" height="1440" loading="lazy" alt="바다를 향한 잔디 언덕 위의 큰 빨간 우체통과 해안 바위">
+    <figcaption>간절곶. 왼쪽 큰 우체통이 소망우체통이다. 2006년 12월 22일 설치, 높이 5m·폭 2.4m. ‘국내 최대’는 홍보 표현이라 공식 기록은 확인하지 못했다.
+      <span class="credit">사진: Choi2451 · CC BY-SA 4.0 · 2018</span></figcaption>
+  </figure>
+
+  <h3 id="s3-6">⑥ 장생포(짧게): 고래를 잡던 항구에서 고래를 보여 주는 항구로</h3>
+  <p class="col">장생포는 1899년 러시아 회사의 포경으로 시작해 일제강점기에 중심 포경항이 되었고, 1986년 IWC 상업포경 금지로 고래잡이가 끝났다. 2005년 5월 고래박물관, 2008년 고래문화특구 지정(고시일 확인 필요), 2015년 고래문화마을로 ‘보는 고래’ 관광지가 되었다. 포경 이야기를 할 때는 1986년 이후 상업포경이 금지되어 있다는 점을 함께 말한다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/oldroad.jpg" width="1920" height="1080" loading="lazy" alt="낮은 집들이 늘어선 장생포의 옛 골목길">
+      <figcaption>장생포의 옛 골목.
+        <span class="credit">사진: 신민선(울산 남구) · 공공누리 제1유형 · 2023</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/whale1.jpg" width="1620" height="948" loading="lazy" alt="장생포고래박물관 입구와 안내 간판">
+      <figcaption>장생포 고래박물관 입구.
+        <span class="credit">사진: 한국관광공사 이범수 · 공공누리 제1유형 · 2018</span></figcaption>
+    </figure>
+  </div>
+  <p class="col">참고로 울산의 다른 핵심 유산인 반구천 암각화(선사 시대 바위 그림)는 이 일정 밖이며, 별도 자료에서 다룬다.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">동구 대왕암공원 → 중구 태화강 → 울주 간절곶 → 남구 장생포 순서의 하루를 가정한다. 순서는 일정 시간과 일몰에 맞춰 바꿀 수 있다(6절).</p>
+  <ol class="stops col">
+    <li><strong>대왕암공원 송림길 입구.</strong> 보이는 것: 해송 숲과 그 뒤 바다. 연결: 해송이 자라 등대 불빛을 가린 것이 새 등대를 세운 이유다(3절 ③). <em>이어 할 말:</em> “그 불빛을 보던 등대가 저 안쪽에 두 개 서 있습니다. 하나는 문화재입니다.”</li>
+    <li><strong>울기등대(옛 등탑과 새 등대).</strong> 보이는 것: 흰 팔각 옛 등탑과 키 큰 새 등대 한 쌍(사진). 연결: 1906년 설치, 옛 등탑 등록문화재 제106호. <em>이어 할 말:</em> “등대에서 바다 쪽 바위 끝으로 내려가 볼까요. 이름이 왜 대왕암일까요?”</li>
+    <li><strong>대왕암 전망(전설바위길·다리).</strong> 보이는 것: 바위 곶과 이어진 다리. 연결: 왕비 호국룡 전설, 감포 문무대왕릉과의 구분(3절 ①). 날씨가 좋으면 출렁다리(303m)까지 연결한다. <em>이어 할 말:</em> “바위 너머 수평선에 공장이 보이시죠. 이 도시가 어떻게 이렇게 되었는지 다음 곳에서 이어 가겠습니다.”</li>
+    <li><strong>태화강 십리대숲.</strong> 보이는 것: 대나무 사이 데크 길과 강. 연결: 1996년 죽음의 강에서 1,000여 종이 사는 강으로(3절 ④), 2019년 국가정원. <em>이어 할 말:</em> “강이 살아나자 철새가 돌아왔습니다. 이번엔 해가 가장 먼저 뜬다는 바닷가로 갑니다.”</li>
+    <li><strong>간절곶.</strong> 보이는 것: 큰 우체통과 바다. 연결: ‘육지에서 가장 먼저’의 조건(3절 ⑤). <em>이어 할 말:</em> “해맞이만큼 사람이 모이던 또 다른 바닷가가 고래잡이 항구였습니다.”</li>
+    <li><strong>장생포.</strong> 보이는 것: 박물관 입구와 옛 골목. 연결: 1986년 포경 금지 이후의 변화(2절). <em>맺는 말:</em> “공장이 세워지고, 강이 죽었다 살아나고, 고래잡이가 끝난 도시가 오늘의 울산입니다.”</li>
+  </ol>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+  <h3 id="s5-1">먼저 해 보기</h3>
+  <p class="col">이 자료를 덮고 1절 질문에 소리 내어 답해 본다. 막히는 곳이 줄기(1962 → 1986 → 1996 → 2019) 가운데 어느 연도인지 표시해 두고 2절 표로 돌아간다.</p>
+  <h3 id="s5-2">30초 도입 (버스 안, 울산에 들어설 때)</h3>
+  <div class="script col">
+    <p>“울산은 1962년 공업지구가 되어 정유, 자동차, 조선의 도시가 된 곳입니다. 그런데 오늘은 그 도시의 다른 얼굴을 보러 갑니다. 용이 되었다는 왕비 전설의 바닷가, 한때 죽음의 강이라 불렸다가 국가정원이 된 강, 그리고 육지에서 해가 가장 먼저 뜬다는 곳입니다.”</p>
+  </div>
+  <h3 id="s5-3">약 3분 해설 (대왕암 전망에서)</h3>
+  <div class="script col">
+    <p>“이 바위가 대왕암입니다. 신라 문무대왕이 죽은 뒤 왕비도 호국룡이 되어 이 바위 아래 바다에 잠겼다고 전해집니다. 문무왕 본인의 수중릉으로 알려진 곳은 경주 감포로, 여기서 직선으로 약 38km 떨어져 있습니다. 어느 쪽도 같은 바람을 담고 있습니다. 바다를 지키는 용이 되어 나라를 지키겠다는 것이죠.</p>
+    <p class="cut">[줄일 대목: 아래 두 문단은 시간이 없으면 한 문장으로]</p>
+    <p>뒤편 소나무 숲 안쪽의 흰 등탑은 울기등대의 옛 등탑입니다. 1906년 일본이 세운 등대인데, 소나무가 자라 불빛을 가리자 1987년 옆에 새 등대를 세웠고 옛 탑은 문화재로 남았습니다.</p>
+    <p class="cut">바다 건너 보이는 공장 지대는 1962년 공업지구 지정 뒤 만들어진 울산의 또 다른 얼굴입니다. 이 해안은 공장 옆에서 지켜져 온 바다인 셈입니다.”</p>
+  </div>
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문과 답의 근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">대왕암이 경주 문무대왕릉인가요?</th><td>아니요. 울산 대왕암은 왕비 호국룡 전설이고, 문무대왕릉은 경주 감포 앞바다입니다.</td><td>“그럼 전설은 사실인가요?” → 전승이라 확인된 역사는 아니다. 근거: 울산 동구지(1999) 기록, 언론의 두 곳 거리(약 38km)</td></tr>
+        <tr><th scope="row">간절곶이 진짜 한국에서 제일 먼저 해 뜨는 곳인가요?</th><td>육지에서는 가장 먼저 뜬다고 알려진 곳입니다. 국토 전체는 독도가 먼저입니다.</td><td>“호미곶이 더 동쪽 아닌가요?” → 위치는 호미곶이 동쪽이지만 겨울에는 남쪽 간절곶이 약 1분 빨라진다는 설명. 계절에 따라 순서가 달라질 수 있어 천문연 자료로 확인 필요</td></tr>
+        <tr><th scope="row">태화강이 정말 죽은 강이었나요?</th><td>1996년 BOD 11.3mg/L로 공업용수로도 쓰기 어려운 시기가 있었습니다.</td><td>“어떻게 살아났나요?” → 2004년 생태도시 선포와 수질 개선 사업, 2007년 이후 1등급 수질. 근거: 위키백과(울산시 자료 확인 필요)</td></tr>
+        <tr><th scope="row">지금도 고래를 잡나요?</th><td>1986년 IWC 상업포경 금지로 고래잡이는 끝났고, 장생포는 박물관과 체험 중심입니다.</td><td>“그럼 고래고기는요?” → 이 자료에서 확인하지 못함. 확인 필요</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s5-5">부산과 비교(어울릴 때만)</h3>
+  <ul class="col">
+    <li><strong>해안 절벽과 등대:</strong> 부산 오륙도의 등대는 1937년 첫 점등(2019년 무인화), 울기등대는 1906년 설치. 둘 다 항로를 지키는 등대이자 지금은 관광지의 일부다.</li>
+    <li><strong>전설:</strong> 이기대는 두 기생(二妓) 전설, 대왕암은 왕비 호국룡 전설. 바위 이름에 이야기가 붙는 방식이 같다.</li>
+    <li><strong>도시와 바다:</strong> 해운대·광안대교 같은 도시 해안과 달리, 울산은 공장 지대가 바다 건너 보이는 해안이라는 점이 다르다.</li>
+  </ul>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+  <h3 id="s6-1">부산에서 가는 길</h3>
+  <ul class="col">
+    <li><strong>차:</strong> 부산 남항에서 간절곶까지 직선으로 약 39km(위키백과). 실제 도로 시간은 출발지·시간대에 따라 다르므로 당일 내비게이션으로 확인 <span class="tag">확인</span>.</li>
+    <li><strong>대중교통:</strong> 부산에서 울산 태화강역·울산 시외버스터미널로 가는 열차·버스의 시간표와 요금은 코레일·버스 사업자에게 확인 <span class="tag">확인</span>.</li>
+  </ul>
+  <h3 id="s6-2">시간 가정에 따라 고르기</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">가정</th><th scope="col">보여 줄 곳</th><th scope="col">생략·줄일 이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">예정 시간대로(하루)</th><td>대왕암공원(등대·전설·다리) → 태화강 십리대숲 → 간절곶 → 장생포</td><td>없음. 장생포는 박물관 입구와 골목 중심으로</td></tr>
+        <tr><th scope="row">20분 단축</th><td>대왕암공원 전망과 울기등대 + 십리대숲 데크 일부 + 간절곶</td><td>출렁다리(303m) 건너기, 장생포 박물관 내부, 전설바위길(약 30분) 생략. 장생포는 이야기로만 언급</td></tr>
+        <tr><th scope="row">우천·강풍</th><td>태화강(대나무 숲은 비 오는 날에도 걷기 쉬움), 장생포 실내</td><td>강풍주의보(풍속 14m/s)면 출렁다리 통행 금지. 간절곶 해맞이는 날씨 따라 빈손일 수 있음</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s6-3">손님 관심사별</h3>
+  <ul class="col">
+    <li><strong>역사·전설:</strong> 대왕암 전설, 울기등대 문화재, 장생포 포경사.</li>
+    <li><strong>자연·산책:</strong> 송림길, 십리대숲, 철새(여름 백로류·겨울 떼까마귀).</li>
+    <li><strong>산업·현대 한국:</strong> 바다 건너 공장 지대 이야기에 1962 줄기를 길게.</li>
+    <li><strong>해돋이:</strong> 겨울 새해 첫날 기준이라는 조건을 먼저 안내.</li>
+  </ul>
+  <h3 id="s6-4">하차·대기·재집결, 화장실·식사</h3>
+  <ul class="col">
+    <li>대왕암공원은 입구에서 등대·전망까지 걷는 길이다. 재집결 위치를 입구 주차장 또는 등대 앞으로 정하고 시간을 말해 둔다. 주차는 평일 유료화 행정예고가 공식 누리집 공지에 올라 있으니 대형버스 주차 요금·자리를 확인 <span class="tag">확인</span>.</li>
+    <li>화장실·식사 위치는 이번 조사에서 확인하지 못했다. 방문 전 각 관리처에 확인 <span class="tag">확인</span>.</li>
+  </ul>
+  <h3 id="s6-5">운영 정보와 확인처(확인일 2026-12-10)</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">대왕암공원</th><td>울산 동구 등대로 95, 052-209-3738. 출렁다리 09:00~18:00(17:40 입장 종료), 요금은 공식 누리집에 ‘무료(시범운영 중)’로 표시되어 현재 요금 확인 필요. 임시 통제 공지가 올라오는 곳이므로 방문 직전 누리집 공지 확인(예: 2026-05-12~14 통제 공지) — daewangam.donggu.ulsan.kr <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">태화강 국가정원</th><td>상시 개방, 입장료 없음(위키백과). 구체 시간·행사 일정은 울산시 누리집에서 확인 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">간절곶</th><td>운영 시간·주차·해맞이 행사 일정은 울주군 누리집에서 확인 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">장생포 고래박물관·고래문화마을</th><td>운영 시간·휴관일·요금은 울산 남구 누리집에서 확인 <span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>대왕암공원</td><td>Daewangam Park</td></tr>
+        <tr><td>울기등대</td><td>Ulgi Lighthouse</td></tr>
+        <tr><td>옛 등탑</td><td>Old lighthouse tower</td></tr>
+        <tr><td>국가등록문화유산</td><td>Registered Cultural Heritage(공식 영문 표기 확인 필요)</td></tr>
+        <tr><td>호국룡</td><td>Guardian dragon (of the nation)</td></tr>
+        <tr><td>출렁다리</td><td>Suspension bridge</td></tr>
+        <tr><td>태화강 국가정원</td><td>Taehwagang National Garden</td></tr>
+        <tr><td>십리대숲</td><td>Sipri Bamboo Grove (“Ten-ri Bamboo Forest”)</td></tr>
+        <tr><td>철새 · 백로 · 떼까마귀</td><td>Migratory birds · Egrets · Rooks</td></tr>
+        <tr><td>간절곶</td><td>Ganjeolgot Point</td></tr>
+        <tr><td>소망우체통</td><td>Wish postbox(공식 영문 표기 확인 필요)</td></tr>
+        <tr><td>해돋이 · 해맞이</td><td>Sunrise · New Year’s sunrise viewing</td></tr>
+        <tr><td>장생포 고래문화특구</td><td>Jangsaengpo Whale Culture Special Zone(공식 영문 표기 확인 필요)</td></tr>
+        <tr><td>상업포경 금지</td><td>Ban on commercial whaling</td></tr>
+        <tr><td>(울산) 특정공업지구</td><td>Special industrial district(공식 영문 표기 확인 필요)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col en">이번 조사에서 공식 영문 사이트(한국관광공사·국가유산청)를 항목별로 모두 대조하지는 못했다. ‘확인 필요’가 붙은 칸은 방문 전 대조한다.</p>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <details>
+    <summary>1. 대왕암 전설의 주인공은 누구이고, 경주 문무대왕릉과 어떻게 다른가?</summary>
+    <p>울산 대왕암은 문무대왕의 <strong>왕비</strong>가 호국룡이 되어 바위 아래 잠겼다는 전승이다(울산 동구지 1999 인용 보도). 경주 감포 앞바다의 문무대왕릉은 문무왕 본인의 수중릉으로 알려진 곳이며 두 곳은 직선으로 약 38km 떨어져 있다. 울산 쪽은 전승이라 확정된 역사가 아니다.</p>
+  </details>
+  <details>
+    <summary>2. 울기등대에 등대가 두 개 있는 까닭과, 옛 등탑의 문화유산 지위는?</summary>
+    <p>1906년 일본이 설치한 뒤 해송이 자라 불빛을 가려 1987년 12월 50m 옆에 새 등대를 세웠다(공식 누리집). 옛 등탑은 국가등록문화재 제106호(현재 명칭 국가등록문화유산)이며 등대문화유산 제9호다. 건립·등록 연도는 자료마다 달라 확인 필요.</p>
+  </details>
+  <details>
+    <summary>3. 태화강이 ‘죽음의 강’에서 국가정원이 되기까지 연도 네 개를 말해 보라.</summary>
+    <p>1962(공업지구 지정, 오염의 시작) → 1996(BOD 11.3mg/L, 죽음의 강) → 2004(생태도시 원년 선포) → 2019년 7월(국가정원 제2호). 2007년 이후 1등급 수질.</p>
+  </details>
+  <details>
+    <summary>4. ‘간절곶은 한반도에서 해가 가장 먼저 뜬다’를 손님에게 정확히 어떻게 말하겠는가?</summary>
+    <p>“육지에서는 가장 먼저 뜬다고 알려져 있고, 새해 첫날 기준 호미곶보다 약 1분, 정동진보다 약 5분 빠릅니다. 국토 전체는 독도가 먼저입니다.” 해발 0m 기준 값이며 계절·고도·날씨에 따라 달라질 수 있다고 덧붙인다.</p>
+  </details>
+  <details>
+    <summary>5. 공업도시 울산 줄기에서 1962년과 1986년은 각각 무슨 일인가?</summary>
+    <p>1962년 1월 27일 공업지구 지정으로 정유·자동차·조선의 도시가 되기 시작했고, 1986년 IWC 상업포경 금지로 장생포 고래잡이가 끝나 마을이 쇠퇴했다. 이후 박물관·고래문화마을로 관광지가 되었다.</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <p class="col">2026년 12월 10일에 열람했다. 자동 조회로 국가유산포털(heritage.go.kr) 상세 페이지의 내용을 얻지 못해, 등록 연도·건립 연도는 포털로 직접 확인하지 못했다. 같은 폴더의 research-notes.md에 주장별 출처 메모가 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>대왕암공원 주소·전화, 출렁다리(303m·42.55m·2020.8 착공·2021.6 준공·09:00~18:00·강풍 통제), 울기등대(1906·1987년 새 등대·등록문화재 제106호·등대문화유산 제9호), 전설바위길</td><td><a href="https://daewangam.donggu.ulsan.kr/Pginfo.do">대왕암공원 공식 누리집</a> · <a href="https://daewangam.donggu.ulsan.kr/Pgswaybridge.do">출렁다리</a> · <a href="https://daewangam.donggu.ulsan.kr/Pgparkprevew2.do">울기등대</a> · <a href="https://daewangam.donggu.ulsan.kr/Pgrecomend2.do">전설바위길</a></td></tr>
+        <tr><td>대왕암 전설(왕비 호국룡), 울산 동구지(1999), 감포 문무대왕릉과의 거리(약 38km)</td><td><a href="https://ko.wikipedia.org/wiki/대왕암공원">위키백과 ‘대왕암공원’</a> · <a href="https://m.go.seoul.co.kr/news/2016/04/04/20160404012002">서울신문 2016. 4. 4.</a></td></tr>
+        <tr><td>울기등대 구등탑 국가등록문화재 제106호(등록·건립 연도는 자료마다 다름)</td><td><a href="https://ko.wikipedia.org/wiki/울기등대">위키백과 ‘울기등대’</a> · <a href="https://ibiblio.org/lighthouse/krulsa.htm">Lighthouse Directory ‘Ulsan’</a> · <a href="https://www.newsis.com/view/NISX20251002_0003353405">뉴시스 2025. 10. 2.</a></td></tr>
+        <tr><td>태화강 국가정원 지정, 십리대숲, 수질·생물 변화, 철새</td><td><a href="https://ko.wikipedia.org/wiki/태화강_국가정원">위키백과 ‘태화강 국가정원’</a> · <a href="https://m.go.seoul.co.kr/news/2019/08/15/20190815012008">서울신문 2019. 8. 15.</a> · <a href="https://www.dailian.co.kr/news/view/1367514/">데일리안 ‘죽음의 강에서 울산의 심장으로’</a></td></tr>
+        <tr><td>간절곶 위치·일출 기록·등대, 호미곶 비교</td><td><a href="https://ko.wikipedia.org/wiki/간절곶">위키백과 ‘간절곶’</a> · <a href="https://ko.wikipedia.org/wiki/호미곶">‘호미곶’</a> · <a href="https://www.segye.com/newsView/20261203512090">세계일보(한국천문연구원 역서 인용)</a></td></tr>
+        <tr><td>소망우체통(2006.12.22, 5m×2.4m)</td><td><a href="https://m.go.seoul.co.kr/news/2015/12/29/20151229500268">서울신문 2015. 12. 29.</a></td></tr>
+        <tr><td>장생포 포경사, 1986 상업포경 금지, 고래박물관·고래문화마을·특구</td><td><a href="https://ko.wikipedia.org/wiki/장생포">위키백과 ‘장생포’</a> · <a href="https://m.go.seoul.co.kr/news/2010/02/06/20100206014012">서울신문 2010. 2. 6.</a> · <a href="https://m.go.seoul.co.kr/news/2015/03/23/20150323012003">2015. 3. 23.</a></td></tr>
+        <tr><td>1962 공업지구, 정유·자동차·조선소, 광역시 승격, 인구</td><td><a href="https://ko.wikipedia.org/wiki/울산광역시">위키백과 ‘울산광역시’</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s9-1">더 읽기</h3>
+  <ul class="col">
+    <li>국가유산포털 heritage.go.kr — 울기등대 구등탑 등록 정보(위 불일치 확인용).</li>
+    <li>한국천문연구원 — 지역별 일출·일몰 시각.</li>
+    <li>한국민족문화대백과사전 encykorea.aks.ac.kr — 울산 공업센터, 대왕암 항목(이번에는 직접 열람하지 못함).</li>
+  </ul>
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았다. 원본 크기·주소·해시는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>대왕암공원 바위 해안(머리)</td><td>Choi2451</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Daewangam_Park_on_August_17th,_2018.jpg">Commons</a></td></tr>
+        <tr><td>조선소 전경</td><td>Wvdp</td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Hyundai_Heavy_Industries_Ulsan_Shipyard_from_Jujeon_Beacon_Mound_-_2023-07-24.jpg">Commons</a></td></tr>
+        <tr><td>대왕암 일대 바위와 다리</td><td>Shinfull</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Daewangam_Park.jpg">Commons</a></td></tr>
+        <tr><td>일산만 방향에서 본 대왕암</td><td>책읽는달팽</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Daewangam_as_seen_from_the_direction_of_Ilsanman_Bay,_2026-12-01.jpeg">Commons</a></td></tr>
+        <tr><td>옛 등탑</td><td>Korea Heritage Service</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:UlgiLightHousOld_(2).JPG">Commons</a></td></tr>
+        <tr><td>새 등대</td><td>책읽는달팽</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:UlgiLightHousNew.JPG">Commons</a></td></tr>
+        <tr><td>십리대숲 데크</td><td>Lin Xiangru</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Boardwalk_in_the_Sipri_Bamboo_Grove,_Taehwagang_National_Garden,_Ulsan.jpg">Commons</a></td></tr>
+        <tr><td>태화강</td><td>Lin Xiangru</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Taehwa_River_seen_from_a_bridge_deck,_Ulsan.jpg">Commons</a></td></tr>
+        <tr><td>간절곶</td><td>Choi2451</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Ganjeolgot,_Ulsan_on_August_16th,_2018.jpg">Commons</a></td></tr>
+        <tr><td>장생포 옛 골목</td><td>신민선(울산 남구)</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Old_Jangsaengpo_Road.jpg">Commons</a></td></tr>
+        <tr><td>장생포 고래박물관</td><td>한국관광공사 이범수</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Jangsaengpo_Whale_Museum_01.jpg">Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광통역안내사 교육자료 · 울산 해안과 태화강</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

@@ -79,6 +79,8 @@ function parseNine(html) {
       const ps = [...box[1].matchAll(/<p(?![^>]*class="en")[^>]*>([\s\S]*?)<\/p>/g)].map((m) => strip(m[1]));
       q = (ps.find((t) => /[?？]["”']?$/.test(t)) || ps[ps.length - 1] || '').replace(/^[“"]|[”"]$/g, '');
     }
+    const qp = !q && s1.match(/<p class="q\b[^"]*">([\s\S]*?)<\/p>/); // 질문 한 단락(<p class="q">)
+    if (qp) q = strip(qp[1]).replace(/^[“"]|[”"]$/g, '');
     const p1 = s1.match(/<p class="col">([\s\S]*?)<\/p>/);
     if (p1 && /먼저 볼 곳/.test(p1[1])) { lede = strip(p1[1]).replace(/^먼저 볼 곳[.:]\s*/, ''); blocks.lede = p1[0]; }
   }
