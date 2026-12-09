@@ -81,6 +81,8 @@ function parseNine(html) {
     }
     const qp = !q && s1.match(/<p class="q\b[^"]*">([\s\S]*?)<\/p>/); // 질문 한 단락(<p class="q">)
     if (qp) q = strip(qp[1]).replace(/^[“"]|[”"]$/g, '');
+  }
+  if (!lede) {
     const p1 = s1.match(/<p class="col">([\s\S]*?)<\/p>/);
     if (p1 && /먼저 볼 곳/.test(p1[1])) { lede = strip(p1[1]).replace(/^먼저 볼 곳[.:]\s*/, ''); blocks.lede = p1[0]; }
   }

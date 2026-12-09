@@ -1,0 +1,956 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="gyeongbokgung">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgefqkc">
+<script src="../app/data.js?v=mxgefqkc" defer></script>
+<script src="../app/app.js?v=mxgefqkc" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>경복궁 해설 · 출장 전 공부용</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+.toc .toc-title { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; font-weight: 700; }
+h4 { font-family: var(--font-head); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; margin: 0.5rem 0 0; }
+.note h4 { margin: 0; }
+details { border-top: 1px solid var(--line); padding-block: 0.6rem; }
+details summary { cursor: pointer; font-weight: 700; }
+details p { margin-top: 0.5rem; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media print { details { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">경복궁</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="gyeongbokgung">
+  <div class="g-hero"><img src="img/gbg-gwanghwamun.jpg" alt=""></div>
+  <h1 class="g-q long">1395년에 지은 궁궐의 정문 앞 월대는 왜 2023년에야 다시 모습을 드러냈을까요?</h1>
+  <p class="g-lede">머리 사진에서 광화문 바로 앞, 문보다 낮게 넓게 깔린 돌 기단을 보십시오. 임금이 행차하거나 백성을 맞던 월대(月臺)입니다. 이 돌 기단은 2023년 10월에야 다시 모습을 드러냈습니다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>1395년 태조가 지은 조선의 첫 궁궐입니다.</span></summary><p>이름 경복은 &quot;큰 복을 누린다&quot;는 뜻이고, 정도전이 『시경』에서 따서 지었다고 전합니다. 조선의 법궁입니다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1592년 임진왜란 때 불탔습니다.</span></summary><p>그 뒤 273년 동안 빈터였고, 임금은 창덕궁 등에서 지냈습니다. 누가 불을 질렀는지는 기록마다 달라 지금도 논쟁 중입니다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1865년 흥선대원군이 중건을 시작했습니다.</span></summary><p>1867년 근정전에서 하례를 받았고 1868년 고종이 입궁했습니다. 본궁 330여 동, 7,225칸이었고, 지금 보는 큰 건물은 대부분 이때의 것입니다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>1895년 건청궁에서 을미사변이 일어났습니다.</span></summary><p>1896년 아관파천 뒤 경복궁은 임금이 살지 않는 궁이 되었고, 일제강점기에 대부분 헐려 해방 무렵 36동만 남았습니다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>1990년 복원이 시작되었습니다.</span></summary><p>1995~1996년 총독부 청사를 철거했고, 2010년 광화문을 목조로 제자리에, 2023년 월대를 되살렸습니다. 2차 복원은 2045년까지 이어집니다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 출장 전 공부용</p>
+  <h1>경복궁</h1>
+  <p class="lede">조선의 첫 궁궐이자 법궁. 두 번 사라졌고 지금도 되살리는 중인 궁</p>
+  <figure>
+    <img src="img/gbg-gwanghwamun.jpg" width="1280" height="853" alt="경복궁 정문 광화문과 문 앞에 넓게 깔린 돌 기단 월대">
+    <figcaption>광화문과 2023년에 복원한 월대. 문 앞에 낮고 넓게 깔린 돌 기단이 월대입니다.
+      <span class="credit">사진: *Youngjin · CC BY-SA 4.0</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <p class="toc-title">차례</p>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인 필요</span> 표시는 자료마다 다르거나 방문 전에 공식 안내로 다시 확인해야 하는 내용입니다. 근거는 9절에 있습니다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-1"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  
+  <p class="col">이 장을 다 읽으면 이 질문에 "지어졌고, 사라졌고, 되살아나는" 경복궁의 이야기로 답할 수 있습니다. 답은 5절에서 직접 말해 봅니다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">경복궁은 1395년 태조가 한양에 지은 조선의 첫 궁궐이고, 조선이 문을 닫을 때까지 나라의 법궁으로 꼽힌 궁입니다. 북악산을 등지고 남쪽으로 광화문광장을 내다보는 자리에 있어서, 서울 도심에서 조선 왕조의 중심축을 가장 또렷하게 보여 줍니다. 임진왜란 때 불탄 뒤 273년 동안 빈터였다가 1865년에 다시 짓기 시작했고, 일제강점기에 대부분 헐렸으며, 1990년부터는 복원이 이어지고 있습니다. 그래서 경복궁을 설명할 때는 건물 하나하나의 이름보다 "지어졌고, 사라졌고, 되살아나는 과정"을 한 줄로 들려주는 것이 손님에게 가장 잘 남습니다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>서울 종로구 사직로 161. 북악산 아래, 광화문광장 북쪽 끝</td></tr>
+        <tr><th scope="row">창건</th><td>1395년(태조 4). 1394년 한양 천도 이듬해</td></tr>
+        <tr><th scope="row">성격</th><td>조선의 법궁(정궁). 창덕궁보다 먼저 지었고, 다섯 궁궐 가운데 가장 격식을 갖춘 궁</td></tr>
+        <tr><th scope="row">이름의 뜻</th><td>『시경』에서 따온 "큰 복(景福)을 누린다". 정도전이 지었다고 전한다</td></tr>
+        <tr><th scope="row">규모</th><td>약 43만㎡ 안팎 <span class="tag">확인 필요</span>. 1867년 중건 때 본궁 330여 동, 7,225칸, 후원 232.5칸 (창건 때는 755칸)</td></tr>
+        <tr><th scope="row">지정</th><td>사적 제117호 <span class="tag">확인 필요</span>. 근정전·경회루는 국보, 사정전·수정전·자경전·향원정 등은 보물</td></tr>
+        <tr><th scope="row">관리</th><td>국가유산청 궁능유적본부 경복궁관리소</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-2"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">경복궁은 같은 자리에서 세 번 다른 모습이 되었습니다. 창건 때의 궁, 1867년 중건 때의 궁, 1990년 이후 되살리는 궁입니다. 먼저 여섯 전환점을 보고, 연표와 시대별 이야기로 넘어갑니다. 한 사건을 깊게 다룬 이야기는 3절에 있습니다.</p>
+
+  <h3 id="s2-1">전환점</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">전환점</th><th scope="col">무엇이</th><th scope="col">왜</th><th scope="col">지금 남은 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1395 창건</th><td>조선의 첫 궁궐이자 법궁이 섬. 정도전이 궁과 전각 이름을 올림</td><td>1394년 한양 천도 뒤 새 왕조의 중심이 필요했음</td><td>북악산에서 광화문으로 이어지는 남북 축, 근정·사정·강녕 같은 이름</td></tr>
+        <tr><th scope="row">1592 임진왜란</th><td>궁이 불타 273년 동안 빈터가 됨</td><td>전쟁, 그 뒤 바닥난 재정과 인력·목재 부족, 터가 좋지 않다는 풍수 이야기</td><td>창건 때 건물은 남지 않음. 임금은 창덕궁을 법궁처럼 씀</td></tr>
+        <tr><th scope="row">1865~1868 중건</th><td>흥선대원군이 다시 지음. 본궁 330여 동, 7,225칸</td><td>세도정치로 떨어진 왕실의 위엄을 되찾으려는 뜻이라는 해석이 일반적</td><td>근정전, 사정전, 수정전, 경회루 같은 지금의 큰 건물</td></tr>
+        <tr><th scope="row">1895~1926 을미사변과 훼철</th><td>명성황후 시해, 아관파천 뒤 빈 궁. 일제가 팔고 헐고 총독부 청사로 가림</td><td>임금이 떠난 궁을 일제가 공진회, 창덕궁 복구 자재, 청사 터로 씀</td><td>해방 무렵 36동. 광화문에서 근정전으로 이어지는 축이 끊김</td></tr>
+        <tr><th scope="row">1950~1968 전쟁과 콘크리트 광화문</th><td>광화문 문루가 불타고 철근콘크리트로 다시 세움</td><td>한국전쟁. 재건 때 원래 위치와 방향을 지키지 못함</td><td>축이 3.75도 틀어진 광화문은 2010년 복원으로 바로잡음</td></tr>
+        <tr><th scope="row">1990~ 복원</th><td>침전부터 복원. 총독부 청사 철거, 광화문 제자리 복원, 월대 복원</td><td>궁을 고종 때 모습에 가깝게 되돌리려는 정비사업</td><td>흥례문, 광화문, 월대, 침전, 동궁, 건청궁. 2045년까지 공사가 이어짐</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-2">연표</h3>
+  <p class="col"><span class="tag">줄기</span>는 해설의 줄기로 삼을 사건입니다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">조선 전기</th></tr>
+        <tr><td class="year">1392</td><td>이성계가 조선을 세움</td></tr>
+        <tr><td class="year">1394</td><td>수도를 개경에서 한양으로 옮김. 궁궐 공사 시작</td></tr>
+        <tr><td class="year">1395</td><td>경복궁 완성. 음력 10월 7일 잔치에서 정도전이 궁과 전각 이름을 올림 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1412</td><td>태종이 연못을 넓히고 경회루를 크게 다시 지음</td></tr>
+        <tr><td class="year">1420</td><td>세종이 궁 안에 집현전을 둠</td></tr>
+        <tr><td class="year">1553</td><td>큰 화재로 강녕전 등 침전 일대가 불탐. 이듬해 다시 지음</td></tr>
+        <tr><td class="year">1592</td><td>임진왜란. 선조가 피란한 뒤 궁이 불탐 <span class="tag">줄기</span></td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">폐허의 시기와 중건</th></tr>
+        <tr><td class="year">1592~1865</td><td>273년 동안 빈터. 임금은 창덕궁 등에서 지냄</td></tr>
+        <tr><td class="year">1865</td><td>신정왕후(조대비)의 명으로 흥선대원군이 중건 시작. 영건도감 설치 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1866</td><td>11월부터 당백전 발행. 물가가 크게 오름</td></tr>
+        <tr><td class="year">1867</td><td>당백전 중단. 11월 근정전에서 하례를 받음</td></tr>
+        <tr><td class="year">1868</td><td>7월 2일 고종이 새 경복궁으로 옮김</td></tr>
+        <tr><td class="year">1873</td><td>고종이 건청궁을 짓고 직접 정치를 시작함 (건청궁 완공 시기는 1873년으로 전함) <span class="tag">확인 필요</span></td></tr>
+        <tr><td class="year">1887</td><td>건청궁에서 우리나라 첫 전등이 켜짐 (1887년 1~3월 무렵)</td></tr>
+        <tr><td class="year">1891~1893</td><td>창덕궁에 있던 건물을 옮겨 집옥재 일대를 꾸밈</td></tr>
+        <tr class="era colonial"><th colspan="2" scope="colgroup">대한제국과 일제강점기</th></tr>
+        <tr><td class="year">1895</td><td>10월 8일 건청궁에서 명성황후가 시해됨(을미사변) <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1896</td><td>2월 11일 고종이 러시아공사관으로 옮김(아관파천). 이후 경복궁은 임금이 살지 않는 궁이 됨</td></tr>
+        <tr><td class="year">1915</td><td>궁 안에서 조선물산공진회 개최. 전각 4,000여 칸을 헐고 전시관을 지음</td></tr>
+        <tr><td class="year">1917~1920</td><td>창덕궁 내전 화재 복구를 구실로 강녕전·교태전 등을 해체 (1920년까지 남아 있던 강녕전이 헐림)</td></tr>
+        <tr><td class="year">1926</td><td>근정전 앞에 조선총독부 청사 완공. 광화문은 건춘문 북쪽으로 옮겨짐 (이전은 1927년으로 보는 자료도 있음) <span class="tag">줄기</span></td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">해방 이후와 복원</th></tr>
+        <tr><td class="year">1950</td><td>한국전쟁 중 광화문 문루가 불탐</td></tr>
+        <tr><td class="year">1968</td><td>광화문을 철근콘크리트로 다시 세움. 위치와 방향이 원래와 달랐음</td></tr>
+        <tr><td class="year">1990</td><td>1차 복원정비사업 시작(20년 계획). 침전 일대부터 복원 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1995</td><td>8월 15일 광복 50주년에 총독부 청사 철거 시작. 1996년 철거 완료 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2001</td><td>흥례문 복원 낙성식</td></tr>
+        <tr><td class="year">2010</td><td>1차 사업 완료(89동 복원). 8월 15일 광화문을 목조로, 제자리에 복원 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2011~</td><td>2차 복원사업 시작. 2015년 조정안으로 2045년까지, 80동 규모로 고쳐 잡음</td></tr>
+        <tr><td class="year">2023</td><td>10월 월대 복원, 검은 바탕에 금색 글자의 새 현판 공개 <span class="tag">줄기</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-3">시대별 이야기</h3>
+  <h4>조선 전기: 이름이 곧 당부였던 궁</h4>
+  <p class="col">1394년 한양으로 도읍을 옮긴 조선은 이듬해 경복궁을 완성했습니다. 정도전은 궁과 전각에 유교 경전의 뜻을 담은 이름을 붙였고, 태종은 경회루를 크게 다시 지었으며, 세종은 궁 안에 집현전을 두었습니다. 1553년 침전 일대가 불타 이듬해 다시 짓기도 했습니다. 이름과 배치의 원리는 3절에서 자세히 봅니다.</p>
+  <h4>폐허와 중건: 273년의 빈터와 대원군의 공사</h4>
+  <p class="col">1592년 임진왜란으로 불탄 궁은 273년 동안 다시 서지 못했습니다. 1865년 흥선대원군이 중건을 시작해 1868년 고종이 들어왔고, 창건 때의 약 열 배 규모였습니다. 원납전과 당백전으로 비용을 대느라 원성도 컸습니다. 고종은 1873년 무렵 건청궁을 짓고 직접 정치를 시작했고, 1887년 그곳에 우리나라 첫 전등이 켜졌습니다.</p>
+  <h4>대한제국과 일제강점기: 임금이 떠나고 궁이 헐리다</h4>
+  <p class="col">1895년 을미사변과 1896년 아관파천 뒤 경복궁은 임금이 살지 않는 궁이 되었습니다. 일제는 건물을 팔고, 1915년 공진회를 열며 전각 4,000여 칸을 헐었고, 1917년 이후 강녕전과 교태전을 뜯어 창덕궁 복구에 썼습니다. 1926년 근정전 앞에 총독부 청사가 서면서 광화문은 동쪽으로 밀려났습니다.</p>
+  <h4>해방 이후와 복원: 되살리는 중인 궁</h4>
+  <p class="col">해방 무렵 남은 건물은 36동이었고, 1950년에는 광화문 문루까지 불탔습니다. 1968년 콘크리트로 세운 광화문은 자리와 방향이 어긋나 있었습니다. 1990년 복원이 시작되어 총독부 청사가 헐리고, 2010년 광화문이 제자리에, 2023년 월대가 돌아왔습니다. 복원은 2045년까지 이어질 계획입니다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-3"><span class="num">3</span>깊이 읽기</h2>
+  <p class="col">경복궁의 고유한 주제를 나누어 읽습니다. 앞쪽은 이름과 배치, 뒤쪽은 2절의 전환점 가운데 한 사건을 깊게 다룬 이야기, 마지막은 전각·상징·생활·비교입니다.</p>
+
+  <h3 id="s3-1">이름과 터, 그리고 배치의 원리</h3>
+  <h4>경복(景福)이라는 이름 <span class="han">景福宮 Gyeongbokgung</span></h4>
+  <p class="col">태조실록에는 1395년 음력 10월 7일 새 궁궐 낙성을 기념하는 잔치에서 정도전이 궁의 이름을 지어 올렸다는 기록이 있습니다. 『시경』 「대아」의 시에서 "군자는 만년토록 큰 복을 누리리라"는 구절을 따와서 왕과 자손, 온 백성이 태평한 복을 누리기를 비는 이름이 되었습니다. 정도전은 근정전(勤政殿), 사정전(思政殿), 강녕전(康寧殿)처럼 전각 이름도 유교 경전에서 골랐다고 전합니다. 근정은 부지런히 정치하라, 사정은 깊이 생각하라, 강녕은 『서경』 오복의 하나인 편안함을 뜻합니다. 이름이 곧 임금에게 주는 당부이므로 해설할 때 이름 뜻을 꼭 붙여 주십시오.</p>
+
+  <h4>풍수와 산세 <span class="han">pungsu, geomancy</span></h4>
+  <p class="col">한양은 북쪽의 북악산(백악), 동쪽의 낙산, 서쪽의 인왕산, 남쪽의 남산(목멱산)이 둘러싼 분지입니다. 풍수에서는 북악을 주산, 낙산을 좌청룡, 인왕산을 우백호, 남산을 안산으로 봅니다. 궁궐 터를 정하는 과정에서 북악산 아래로 할지, 서쪽 무악 아래로 할지 논란이 컸고, 그 풍수 논쟁이 몇 해를 끌었다는 기록도 있습니다. 결국 북악산 남쪽 기슭에 정전 자리가 잡혔습니다. 물은 북악·인왕·낙산에서 흘러내려 궁 앞에서 모여 청계천이 되고 한강으로 빠집니다. 경복궁 안을 흐르는 금천(禁川)이 이 물길의 한 갈래입니다.</p>
+  <p class="col">이 이야기는 "풍수가 이렇다"라고 단정하기보다 "당시 사람들은 이렇게 해석했다"는 식으로 전하는 편이 정확합니다. 터 선정에 대한 해석은 자료마다 조금씩 다릅니다.</p>
+
+  <h4>앞과 뒤, 문과 마당의 단계 <span class="han">hierarchy of gates and courtyards</span></h4>
+  <p class="col">경복궁은 남북으로 곧은 축을 세우고 그 위에 문과 마당을 차례로 놓았습니다. 광화문, 흥례문, 근정문을 지나야 정전인 근정전 마당에 닿습니다. 문을 지날 때마다 마당이 닫히고 공간이 한 단계 더 높아지는 느낌을 줍니다. 근정전 뒤에는 사정전이 있어 근정전과 일직선으로 놓였는데, 창덕궁과 창경궁은 편전이 정전 옆에 있어서 이것이 경복궁의 특징으로 꼽힙니다. 더 안쪽에 강녕전과 교태전, 그 뒤에 아미산과 후원이 이어집니다.</p>
+  <ul class="col">
+    <li><strong>앞쪽(외조):</strong> 의식과 정무. 정문, 정전, 편전, 관청이 있는 공간</li>
+    <li><strong>뒤쪽(내조·침전):</strong> 임금과 왕비의 생활. 강녕전, 교태전, 대비전, 후원이 있는 공간</li>
+    <li><strong>동쪽:</strong> 세자가 지낸 동궁. 해가 뜨는 동쪽은 다음 임금의 자리라고 보았습니다</li>
+  </ul>
+  <p class="col">궁궐의 공간 구분은 "앞은 공적, 뒤는 사적"이라는 한 줄로 요약하면 손님들이 쉽게 따라옵니다.</p>
+
+  <h3 id="s3-2">임진왜란과 273년의 공백</h3>
+  <h4>한 번 불탄 궁이 다시 불탄 이유</h4>
+  <p class="col">경복궁은 임진왜란 전에도 한 번 불탄 적이 있습니다. 1553년(명종 8) 화재로 침전 일대가 불타서 이듬해 다시 지었습니다. 그러나 1592년 선조가 도성을 떠나 피란했을 때 궁궐은 큰 피해를 입었고, 이후 다시 짓지 못했습니다.</p>
+  <h4>누가 불태웠나, 기록이 엇갈립니다</h4>
+  <p class="col">일본군이 불태웠다는 설명이 널리 퍼져 있지만, 사료는 한 가지가 아닙니다. 선조수정실록 계열 기사에는 왕이 떠난 뒤 혼란에 빠진 도성에서 난민(백성)이 먼저 장례원과 형조(노비 문서를 보관한 관청)에 불을 질렀다는 취지의 기록이 있습니다. 경복궁 안에 있던 춘추관 사고도 흥분한 백성이 태웠다고 전하는 이야기가 있습니다. 반면 일본군의 소행으로 보는 서술도 함께 있어서 학계에서도 논쟁이 이어집니다. 선조실록은 전쟁 중 사초가 흩어져 부실하다는 평가도 있어 한쪽으로 단정하기 어렵습니다. 손님이 물으면 "기록마다 달라서 지금도 논쟁 중"이라고 답하시면 정확합니다.</p>
+  <h4>왜 273년 동안 다시 짓지 못했나</h4>
+  <p class="col">전쟁 뒤 나라 재정이 바닥났고, 궁을 새로 지을 인력과 목재가 없었습니다. 거기에 풍수상 경복궁 터가 좋지 않다는 이야기도 돌아서, 임금들은 창덕궁을 고쳐 쓰고 창경궁, 경희궁을 이궁으로 삼았습니다. 임진왜란 뒤 광해군이 경복궁 재건을 검토했다는 이야기도 전하지만 실현되지는 못했습니다 <span class="tag">확인 필요</span>. 그 결과 빈터가 된 지 273년 만인 1865년에 다시 공사가 시작되었습니다.</p>
+
+  <h3 id="s3-3">흥선대원군의 중건</h3>
+  <h4>왜 대원군은 경복궁을 다시 지으려 했나</h4>
+  <p class="col">1863년 어린 고종이 즉위하자 아버지 흥선대원군이 실권을 쥐었습니다. 외척 세도정치로 땅에 떨어진 왕실의 위엄을 되찾으려는 뜻에서 법궁을 다시 세우는 일이 추진되었다는 해석이 일반적입니다. 1865년 4월 대왕대비 신정왕후(조대비)가 중건을 명했고, 임시 기관인 영건도감이 공사를 맡았습니다.</p>
+  <h4>규모와 돈 문제</h4>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">공사 기간</th><td>1865년 4월 착수 → 1867년 11월 근정전 하례 → 1868년 7월 2일 고종 입궁. 영건도감은 1872년 9월 결산을 올리며 사업을 닫음</td></tr>
+        <tr><th scope="row">규모</th><td>본궁 330여 동, 7,225칸. 후원 232.5칸. 창건 때(755칸)의 약 열 배. 흔히 "500여 동"이라는 표현도 쓰는데 후원과 부속 건물을 합친 설명으로 보입니다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">원납전</th><td>자발적 기부라는 이름의 돈. 공사 시작 직후 이틀 만에 약 10만 냥이 모였고 강요가 많아 "원망하며 내는 돈(怨納錢)"이라는 별명이 붙었다고 전함</td></tr>
+        <tr><th scope="row">당백전</th><td>1866년 11월부터 찍은 고액 화폐. 상평통보 100배 가치를 내걸었으나 실제 가치가 훨씬 낮아 물가가 폭등했고 1867년 5월 중단</td></tr>
+        <tr><th scope="row">그 밖의 조달</th><td>도성 문을 드나드는 사람에게 통행세를 물렸고, 결두전 같은 세금을 새로 걷고, 승려를 일꾼으로 모았다고 전함. 1866년 3월 공사 목재를 쌓아 둔 곳에서 화재가 나 800여 칸 분량이 탄 기록도 있음</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">중건 공사는 경복궁을 지은 정도전의 공을 다시 인정하는 계기가 되었다는 설명도 있습니다. 정도전은 1398년 태종의 왕자의 난에서 죽었고, 이 중건 때 복권되었다고 전합니다. 대원군은 공사비를 대려고 백성을 쥐어짠다는 비판을 받았고, 1873년 고종이 직접 정치를 시작하면서 물러났습니다.</p>
+  <div class="terms-box col">
+    <p><strong>손님에게 이렇게 말하세요</strong></p>
+    <ul>
+      <li>지금 보는 근정전, 경회루, 사정전 같은 큰 건물은 대부분 1867년 중건 때의 것입니다. 창건 당시 건물이 아닙니다.</li>
+      <li>"조선 때 건물이냐"고 물으면 "조선 말기에 다시 지은 건물과, 1990년 이후 복원한 건물이 섞여 있다"고 답하면 정확합니다.</li>
+    </ul>
+  </div>
+
+  <h3 id="s3-4">을미사변과 아관파천</h3>
+  <p class="col">1895년 음력 8월 20일(양력 10월 8일) 새벽, 일본 공사관 관계자와 일본 군인, 낭인 등이 경복궁에 들어와 건청궁에서 명성황후를 살해했습니다. 장소는 곤녕합이라는 설과 옥호루라는 설이 자료마다 다르게 적혀 있습니다. 이 일을 을미사변이라고 합니다. 이듬해 1896년 2월 11일 고종과 세자는 러시아공사관으로 몸을 옮겼고(아관파천), 약 1년 뒤인 1897년 2월 20일 경운궁(지금의 덕수궁)으로 돌아왔습니다. 이후 고종은 경복궁으로 돌아오지 않았고, 경복궁은 이때부터 임금이 살지 않는 궁이 되었습니다.</p>
+  <div class="note col">
+    <h4>전할 때 주의</h4>
+    <p>이 대목은 민감합니다. 평가를 덧붙이지 말고 날짜와 사실만 전하십시오.</p>
+  </div>
+
+  <h3 id="s3-5">일제강점기의 훼철</h3>
+  <h4>팔고, 헐고, 가렸습니다</h4>
+  <p class="col">1910년 이후 일제는 경복궁 건물을 헐어 민간에 팔았습니다. 1915년에는 "시정 5년 기념 조선물산공진회"를 궁 안에서 열면서 전각 4,000여 칸을 헐고 그 자리에 전시관 18개를 지었습니다. 행사 뒤에는 궁과 상관없는 석탑·석등·불상 등을 옮겨 놓기도 했습니다. 1917년 창덕궁 내전이 불타자 그 복구 자재를 대려고 경복궁의 강녕전·교태전 등을 해체했고, 강녕전은 1920년까지 남아 있다가 헐렸습니다.</p>
+  <h4>총독부 청사와 광화문의 이전</h4>
+  <p class="col">1916년부터 14년 가까이 근정전 앞 흥례문 일대를 헐고 조선총독부 청사를 지었고, 1926년 완공했습니다. 이 건물은 궁을 정면에서 가로막는 위치에 섰고 광화문에서 근정전으로 이어지는 축을 끊었습니다. 청사 건립에 방해된다며 광화문을 없애려 했으나 반대 여론이 있어 동쪽 건춘문 북쪽으로 옮겨 세웠습니다. 이전 시기는 1926~1927년으로 자료에 따라 다릅니다 <span class="tag">확인 필요</span>.</p>
+  <figure>
+    <img src="img/gbg-japanese-capitol.jpg" width="1280" height="847" loading="lazy" alt="근정전 앞에서 공사 중인 석조 조선총독부 청사">
+    <figcaption>근정전 앞에서 짓고 있는 조선총독부 청사 (1920년 무렵). 이 건물이 흥례문 자리를 차지하고 광화문에서 근정전으로 가는 축을 끊었습니다.
+      <span class="credit">사진: 작가 미상 · 퍼블릭 도메인</span></figcaption>
+  </figure>
+  <h4>해방 뒤 남은 것</h4>
+  <p class="col">해방 무렵 일제강점기를 버텨 남은 건물은 36동뿐이었습니다. 한국전쟁 중 1950년에는 광화문 문루가 불타 석축만 남았습니다. 1968년 정부는 석축 위에 철근콘크리트로 광화문을 다시 세웠고, 이때는 한글 현판을 걸었습니다. 그런데 이 광화문은 근정전과 축이 3.75도 틀어졌고, 원래 자리에서 북쪽으로 약 11.2m, 동쪽으로 약 13.5m 벗어나 있었습니다. 총독부 청사는 해방 뒤 중앙청으로 쓰였고, 1986년부터는 국립중앙박물관으로도 쓰였습니다.</p>
+
+  <h3 id="s3-6">복원 사업</h3>
+  <h4>1990년부터 지금까지</h4>
+  <p class="col">복원은 1990년 침전(강녕전, 교태전 일대)에서 시작했습니다. 1995년 8월 15일 광복 50주년에 맞춰 총독부 청사 철거를 시작해 1996년에 마쳤고, 같은 해 흥례문 일대 복원도 시작되었습니다. 총독부 건물을 헐고 나서야 흥례문, 영제교 권역과 광화문을 복원할 터가 났습니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">1차 복원정비사업</th><th scope="col">2차 복원정비사업</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">기간</th><td>1990~2010 (20년)</td><td>2011~ . 당초 2030년 목표였으나 2015년 조정안으로 2045년까지 연장</td></tr>
+        <tr><th scope="row">복원 건물</th><td>89동 (일제강점기에 남은 36동과 합쳐 125동). 자료에 따라 86동이라는 서술도 있음 <span class="tag">확인 필요</span></td><td>당초 254동 계획. 조정안은 80동 안팎, 5단계로 추진. 단계별 동 수는 사업 변경에 따라 달라지므로 최신 자료 확인 필요 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">주요 권역</th><td>침전(1994) 동궁(1999) 흥례문(2001) 태원전(2005) 건청궁(2006) 광화문(2010)</td><td>소주방, 흥복전 등 궁궐 안쪽 생활 공간과 궐내각사 등</td></tr>
+        <tr><th scope="row">당시 비율</th><td>고종 때 건물의 약 25% 회복으로 소개되는 경우가 많음</td><td>최종 목표는 중건 당시의 약 3/4 수준</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h4>광화문 복원 이야기</h4>
+  <ul class="col">
+    <li><strong>2006~2010:</strong> 콘크리트 광화문을 철거하고 2006년 12월 공사를 시작해 2010년 8월 15일 목조로 제자리에 복원했습니다. 공사비는 280억 원 안팎입니다.</li>
+    <li><strong>현판:</strong> 1968년에는 한글 현판을 걸었고 2010년에는 1865년 중건 때 공사감독을 맡은 임태영의 글씨를 따라 한자 현판을 걸었습니다. 이 현판이 갈라져 논란이 되자 2023년 10월 검은 바탕에 금색 글자의 현판으로 교체했습니다.</li>
+    <li><strong>월대:</strong> 2010년에는 도로 문제로 월대까지 복원하지 못했고, 2023년 10월 월대 복원을 마쳤습니다. 발굴로 확인한 월대는 남북 약 48.7m, 동서 약 29.7m였습니다.</li>
+  </ul>
+
+  <h3 id="s3-7">전각 한눈에 보기</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">전각</th><th scope="col">성격</th><th scope="col">이름의 뜻·특징</th><th scope="col">지금 건물</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">근정전</th><td>정전(의식)</td><td>부지런히 정치하라. 중층, 이중 월대, 일월오봉도</td><td>1867년 중건, 국보</td></tr>
+        <tr><th scope="row">사정전</th><td>편전(정무)</td><td>깊이 생각하고 정치하라</td><td>1867년 중건, 보물</td></tr>
+        <tr><th scope="row">수정전</th><td>세종 때 집현전 터로 전함</td><td>벽 없이 트인 건물</td><td>1867년 중건, 보물</td></tr>
+        <tr><th scope="row">경회루</th><td>연회·접대</td><td>연못 위 누각, 기둥 48개, 잡상 11개</td><td>1867년 중건, 국보</td></tr>
+        <tr><th scope="row">강녕전</th><td>임금 침전</td><td>오복의 하나, 용마루 없음</td><td>1994년 복원</td></tr>
+        <tr><th scope="row">교태전</th><td>왕비 침전</td><td>하늘과 땅이 어울림, 용마루 없음, 뒤에 아미산</td><td>1990년대 복원</td></tr>
+        <tr><th scope="row">자경전</th><td>대비 침전</td><td>꽃담과 십장생굴뚝</td><td>1888년 재건, 보물</td></tr>
+        <tr><th scope="row">건청궁</th><td>고종의 사적 공간</td><td>단청 없는 양반집 양식, 최초 전등, 을미사변 현장</td><td>2006년 복원</td></tr>
+        <tr><th scope="row">집옥재</th><td>고종의 서재</td><td>중국식 벽돌, 지금은 도서관</td><td>1891~93년 이건</td></tr>
+        <tr><th scope="row">태원전</th><td>빈전(상례)</td><td>복도로 영사재 등과 연결</td><td>2005년 복원</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-8">상징물과 장식</h3>
+  <ul class="col">
+    <li><strong>해치(해태):</strong> 불을 막고 시비를 가리는 상상의 동물. 광화문 앞과 월대 앞에 있습니다.</li>
+    <li><strong>천록:</strong> 영제교 물가의 짐승. 나쁜 기운이 금천을 따라 들어오는 것을 막습니다.</li>
+    <li><strong>잡상:</strong> 추녀마루 위 작은 인형. 『서유기』의 삼장법사, 손오공, 저팔계 등으로 설명하면 아시아권 손님이 바로 알아봅니다. 숫자는 건물의 격과 관련이 있다고 설명하고, 홀수로 놓는다고 하지만 예외도 있습니다.</li>
+    <li><strong>드므:</strong> 물을 담아 두는 큰 그릇. 불귀신을 쫓는 상징이자 방화수입니다.</li>
+    <li><strong>품계석:</strong> 근정전 마당의 벼슬 등급 표지.</li>
+    <li><strong>일월오봉도:</strong> 임금의 자리를 나타내는 그림. 해와 달과 다섯 봉우리.</li>
+    <li><strong>단청:</strong> 건물에 칠한 오방색 무늬. 목재를 보호하고 위계를 나타냅니다. 건청궁은 단청을 하지 않아 대조됩니다.</li>
+    <li><strong>박석:</strong> 근정전 마당의 거친 돌.</li>
+  </ul>
+
+  <h3 id="s3-9">궁궐의 생활</h3>
+  <h4>임금의 하루와 수라</h4>
+  <p class="col">궁중의 하루 식사는 초조반(이른 아침 죽), 조수라(아침), 낮것상(점심 간식), 석수라(저녁), 야참의 다섯 차례로 나뉜다고 설명합니다. 정식 수라는 아침과 저녁에 올랐고, 시각은 아침 10시경, 저녁 5~7시경 정도로 자료마다 다릅니다. 수라상은 반찬 12가지를 올려 12첩 반상이라 불렀고, 상은 둥근 큰상, 작은 상, 책상반 세 개로 차렸다고 합니다. 음식은 소주방에서 만들었고 내소주방은 임금의 수라, 외소주방은 잔치 음식, 생물방은 간식을 맡았습니다. 경복궁 소주방 일대는 2차 복원사업에서 복원이 이어지는 구역입니다.</p>
+  <h4>궁녀와 내시</h4>
+  <p class="col">궁녀는 12~13세 무렵 어린 나이로 궁에 들어와 생각시로 일하다가 15년쯤 지나서야 정식 나인이 되는 것으로 전합니다. 침전과 수라, 바느질, 세숫물 등 임금과 왕비의 생활을 맡았고 일생을 궁에서 보냈습니다. 내시(환관)는 임금 곁에서 시중을 들고 궁궐 안팎의 일을 전달했습니다. 정확한 인원은 시기마다 달라서 숫자는 따로 확인해 말씀하십시오.</p>
+
+  <h3 id="s3-10">수문장 교대의식</h3>
+  <p class="col">조선 시대에는 궁궐 문마다 수문장이 있었고, 근무 순번이 되면 문을 열고 닫으며 교대했습니다. 지금의 수문장 교대의식은 그 근무 교대를 15세기 조선 전기의 복식과 무기로 재현한 행사입니다. 서울의 왕궁수문장 교대의식은 1996년 덕수궁 대한문 앞에서 시작되었고, 경복궁에서는 2002년부터 열린 것으로 소개됩니다 <span class="tag">확인 필요</span>. 장소는 흥례문 앞 광장이고 별도 입장권이 없이 볼 수 있습니다. 화요일 휴궁 때는 쉬는 것으로 안내합니다. 시간은 안내가 자주 바뀝니다 <span class="tag">확인 필요</span>.</p>
+  <figure>
+    <img src="img/gbg-guard-ceremony.jpg" width="1280" height="853" loading="lazy" alt="흥례문 앞 광장에서 조선 전기 복식을 갖춘 수문장들이 교대의식을 하는 모습">
+    <figcaption>수문장 교대의식 (2019년). 흥례문 앞 광장에서 열립니다.
+      <span class="credit">사진: Ethan Doyle White · CC BY-SA 4.0</span></figcaption>
+  </figure>
+
+  <h3 id="s3-11">궁 안 박물관 두 곳</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">국립고궁박물관</th><th scope="col">국립민속박물관</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">위치</th><td>경복궁 서남쪽, 지하철 경복궁역과 가까움</td><td>경복궁 동북쪽</td></tr>
+        <tr><th scope="row">내용</th><td>조선 왕실과 대한제국 유물. 어보, 의궤, 옥새, 일월오봉도 등</td><td>한국인의 일상과 생활 문화</td></tr>
+        <tr><th scope="row">참고</th><td>1992년 궁중유물전시관에서 출발해 2005년 이름을 바꾸고 2007년 전면 개관했다고 전함. 리모델링으로 재개관. 무료</td><td>총독부 청사를 쓰던 국립중앙박물관 이전 뒤 경복궁에 자리 잡았다고 전함 <span class="tag">확인 필요</span>. 무료</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-12">서울 다섯 궁궐 비교</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">경복궁</th><th scope="col">창덕궁</th><th scope="col">창경궁</th><th scope="col">덕수궁</th><th scope="col">경희궁</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">창건</th><td>1395년 태조</td><td>1405년 태종</td><td>1483~84년 성종 때 (정전 명정전은 1484년 창건)</td><td>선조 때 임시 거처로 쓰기 시작, 대한제국 황궁(경운궁)으로 1897년부터 <span class="tag">확인 필요</span></td><td>광해군 때 지음, 서궐 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">성격</th><td>법궁</td><td>이궁. 임진왜란 뒤 오래 법궁처럼 쓰임</td><td>창덕궁과 함께 동궐, 왕실 어른들의 거처</td><td>대한제국 황궁</td><td>이궁, 서궐</td></tr>
+        <tr><th scope="row">특징</th><td>정전·편전이 한 축, 가장 큰 규모와 격식</td><td>자연 지형에 맞춘 배치, 후원, 세계유산 <span class="tag">확인 필요</span></td><td>명정전은 동향, 옥천교 아래로 물이 흐름</td><td>석조전 등 서양식 건물이 한 궁에 공존</td><td>일제강점기에 많이 헐림, 서울시 관리</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-4"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">이 궁은 "임금의 하루"를 따라 걸으면 쉽습니다. 문을 하나씩 지날 때마다 공간의 성격이 바뀌는 구조입니다. 광화문에서 북쪽으로 의식의 공간, 일터, 생활 공간, 후원 순서로 걷고 마지막에 궁 북쪽의 건청궁과 집옥재로 갑니다. 정차 지점마다 보이는 것 하나를 앞 절 이야기에 묶었습니다. 실제 걷는 시간과 개방 구역은 출장 전에 다시 확인해야 합니다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 광화문과 월대 <span class="han">光化門 Gwanghwamun Gate</span></h3>
+  <p class="col">광화문은 경복궁의 정문이고 문이 세 칸입니다. 가운데는 임금, 양옆은 신하가 드나들었습니다. 이름은 "임금의 덕이 온 나라를 비춘다"는 뜻이라는 설명이 널리 쓰입니다. 문 앞의 월대(月臺)는 임금이 행차하거나 백성을 맞던 넓은 돌 기단입니다. 일제가 전차 길을 내면서 묻혔던 것을 발굴해 2023년에 되살렸습니다. 양쪽의 돌짐승 해치(해태)는 불을 막고 옳고 그름을 가리는 상상의 동물이며, 서울시의 상징 캐릭터이기도 합니다 <span class="tag">확인 필요</span>.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 세 칸 문, 검은 바탕에 금색 글자의 현판, 문 앞의 월대와 해치(머리 사진).</li>
+    <li><strong>이어지는 이야기:</strong> 1926년 무렵 건춘문 북쪽으로 옮겨진 광화문, 1950년 문루 소실, 3.75도 틀어진 1968년 콘크리트 광화문, 2010년 제자리 복원, 2023년 월대와 새 현판(2절 전환점, 3절 복원 사업). 1절 여는 질문의 답이 여기서 나옵니다.</li>
+    <li><strong>다음 자리로:</strong> "이 문을 지나면 마당이 하나 더 나옵니다. 그 자리에는 1996년까지 총독부 청사가 서 있었습니다."</li>
+  </ul>
+
+  <h3 id="s4-2">② 흥례문과 영제교 <span class="han">興禮門 永濟橋 Heungnyemun, Yeongjegyo</span></h3>
+  <p class="col">광화문을 지나면 흥례문 앞 넓은 마당이 나옵니다. 지금은 매표소와 수문장 교대의식이 있는 곳입니다. 흥례문은 1990년대 말부터 복원해 2001년 10월 낙성식을 했습니다. 이 일대는 일제강점기에 총독부 청사가 들어섰던 터라 복원의 상징 같은 곳입니다. 문 안쪽에는 작은 물길 금천이 흐르고 돌다리 영제교가 놓였습니다. 궁에 들어가기 전 마음과 몸을 씻는다는 뜻의 물길로 설명합니다.</p>
+  <p class="col">영제교 난간 아래 물가에는 천록(天祿)이라는 상상의 짐승이 있습니다. 금천을 타고 들어오는 나쁜 기운을 경계하는 동물이고, 한 마리는 혀를 내밀고 있습니다. 모두 네 마리로 소개하는 자료가 많습니다 <span class="tag">확인 필요</span>.</p>
+  <figure>
+    <img src="img/gbg-yeongjegyo.jpg" width="1280" height="853" loading="lazy" alt="흥례문과 근정문 사이 금천 위에 놓인 돌다리 영제교 일대">
+    <figcaption>흥례문과 근정문 사이, 영제교 일대. 다리 아래 물길이 금천입니다.
+      <span class="credit">사진: Ethan Doyle White · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 금천 위의 영제교와 물가의 천록. 혀를 내민 한 마리를 찾아보게 합니다.</li>
+    <li><strong>이어지는 이야기:</strong> 총독부 청사 터(3절 일제강점기의 훼철), 1995~1996년 청사 철거와 2001년 흥례문 복원(2절 연표), 북악·인왕·낙산에서 내려온 물길의 한 갈래인 금천(3절 풍수와 산세).</li>
+    <li><strong>다음 자리로:</strong> "물을 건너 마음을 씻었으니 이제 임금이 나라의 큰 의식을 치르던 마당으로 들어가겠습니다. 발밑의 돌을 잘 보세요."</li>
+  </ul>
+
+  <h3 id="s4-3">③ 근정문과 근정전 <span class="han">勤政殿 Geunjeongjeon Hall</span> (국보)</h3>
+  <p class="col">근정전은 경복궁의 정전입니다. 즉위식, 신하들의 조회, 외국 사신 접견 같은 큰 의식이 열렸습니다. 1985년 국보로 지정되었고 지금 건물은 1867년에 다시 지은 것입니다. 2층처럼 보이는 지붕이지만 안은 하나로 트인 중층 건물이고, 이중 기단 위에 올라가 있으며 기단 주위에 석난간을 두르고 방위에 맞춰 열두 띠 동물을 새겼습니다.</p>
+  <ul class="col">
+    <li><strong>마당의 품계석:</strong> 정1품부터 종9품까지 벼슬 등급을 새긴 돌입니다. 동쪽에 문관, 서쪽에 무관이 섰습니다. 두 줄을 합쳐 부른 말이 '양반'(兩班)입니다. 길 양옆에 정1품~정9품 품계석이 늘어서 있고, 가운데 길(어도)은 임금의 길입니다.</li>
+    <li><strong>바닥의 박석:</strong> 일부러 울퉁불퉁한 얇은 돌을 깔았습니다. 햇빛이 반사돼 눈이 부시는 것을 줄이고 비가 올 때 물이 잘 빠지게 하며 걸을 때 소리가 난다는 설명이 전해집니다. 박석은 최근 보수 중이므로 실제 모습은 방문 때 달라질 수 있습니다.</li>
+    <li><strong>어좌와 일월오봉도:</strong> 임금 자리 뒤의 그림입니다. 해와 달, 다섯 봉우리, 소나무와 물결을 그렸습니다. 임금이 앉아야 그림이 완성된다고 설명합니다. 만 원권 세종대왕 초상 뒤에도 같은 그림이 있습니다. 서울 다섯 궁궐 가운데 경복궁 것이 가장 크다는 소개도 있습니다.</li>
+    <li><strong>천장의 용:</strong> 어좌 위에 황금빛 용 두 마리가 있고 발톱이 일곱 개라고 설명합니다. 칠조룡이라 부릅니다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>드므:</strong> 건물 모서리의 큰 무쇠 그릇입니다. 물을 담아 두면 불귀신이 물에 비친 제 얼굴에 놀라 달아난다고 믿었습니다. 실제로는 불이 났을 때 쓰는 방화수 역할입니다.</li>
+    <li><strong>잡상:</strong> 지붕 추녀마루에 늘어선 작은 인형입니다. 근정전은 현재 7개이고 옛 사진과 숫자가 다르다는 기록도 있습니다.</li>
+  </ul>
+  <div class="pair">
+    <figure>
+      <img src="img/gbg-geunjeongjeon.jpg" width="1280" height="820" loading="lazy" alt="두 단의 돌 기단 위에 선 중층 지붕의 근정전">
+      <figcaption>근정전. 두 단의 돌 기단 위에 선 정전
+        <span class="credit">사진: Basile Morin · CC BY-SA 4.0</span></figcaption>
+    </figure>
+    <figure>
+      <img src="img/gbg-throne.jpg" width="1280" height="1179" loading="lazy" alt="근정전 안의 임금 자리와 그 뒤의 일월오봉도 병풍">
+      <figcaption>근정전 안의 어좌와 일월오봉도
+        <span class="credit">사진: Spike · CC BY-SA 4.0</span></figcaption>
+    </figure>
+  </div>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 품계석이 늘어선 박석 마당과 이중 기단 위의 근정전, 안쪽의 어좌와 일월오봉도.</li>
+    <li><strong>이어지는 이야기:</strong> "부지런히 정치하라"는 이름의 뜻(3절 이름), 1867년 중건 건물(3절 중건), 문과 마당을 지나 높아지는 공간(3절 배치의 원리), 잡상·드므·박석(3절 상징물과 장식).</li>
+    <li><strong>다음 자리로:</strong> "의식이 끝나면 임금은 바로 뒤의 일터로 갔습니다. 정전 바로 뒤에 편전이 있는 것이 경복궁만의 배치입니다."</li>
+  </ul>
+
+  <h3 id="s4-4">④ 사정전 <span class="han">思政殿 Sajeongjeon Hall</span> (보물)</h3>
+  <p class="col">임금이 날마다 신하들과 회의하고 정사를 보던 편전입니다. 『사정전훈의』 같은 책을 이곳에서 펴낸 기록이 세종 때에 남아 있습니다. 근정전 바로 뒤에 놓여 정전과 편전이 한 축에 있는 점이 경복궁의 특징입니다. 건물은 정면 5칸, 측면 3칸으로 1867년에 중건했고 2012년 보물로 지정되었습니다. 이름은 "생각하면 이치를 얻고 생각하지 않으면 잃는다"는 데서 따왔다고 전합니다. 근정전이 의식의 공간이라면 사정전은 일터입니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 근정전 뒤에 일직선으로 놓인 정면 5칸의 편전.</li>
+    <li><strong>이어지는 이야기:</strong> 창덕궁·창경궁은 편전이 정전 옆에 있다는 비교(3절 배치의 원리, 다섯 궁궐 비교), "깊이 생각하라"는 이름(3절 이름).</li>
+    <li><strong>다음 자리로:</strong> "임금의 일터 서쪽에는 학자들이 일하던 자리가 있었습니다. 세종과 집현전 이야기로 넘어가겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 수정전과 집현전 <span class="han">修政殿 Sujeongjeon Hall</span></h3>
+  <p class="col">수정전은 세종 때 집현전이 있던 자리로 알려져 있습니다. 집현전은 1420년 세종이 궁 안에 둔 학문 연구 기관으로, 경연과 책 편찬을 맡았고 1456년(세조 2) 사육신 사건을 계기로 없어졌습니다. 훈민정음 창제와 집현전 학자들을 연결해 설명하는 이야기가 흔하지만, 건물이 정확히 수정전 자리였는지는 학술적으로 단정하기보다 "그렇게 전한다"고 말하는 편이 안전합니다. 현재 건물은 1867년 중건 때 지은 것이고, 고종 때(1894년 12월) 의정부가 자리 잡은 일도 있었습니다. 건물은 벽 없이 훤히 트인 것이 특징입니다.</p>
+  <figure>
+    <img src="img/gbg-sujeongjeon.jpg" width="1280" height="853" loading="lazy" alt="넓은 월대 위에 선 수정전 전경">
+    <figcaption>수정전. 세종 때 집현전이 있던 자리로 전합니다.
+      <span class="credit">사진: De-Shao Liu (Terry850324) · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 벽 없이 훤히 트인 수정전.</li>
+    <li><strong>이어지는 이야기:</strong> 1420년 집현전 설치와 1456년 폐지(2절 연표), 1867년 중건(3절 중건).</li>
+    <li><strong>다음 자리로:</strong> "바로 옆 연못 위에 나라의 잔치를 열던 누각이 있습니다. 기둥 모양을 눈여겨보세요."</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 경회루 <span class="han">慶會樓 Gyeonghoeru Pavilion</span> (국보)</h3>
+  <p class="col">연못 위에 세운 2층 누각으로 나라의 잔치와 외국 사신 접대에 썼습니다. 1412년 태종이 연못을 넓히면서 크게 다시 지었고, 지금 건물은 1867년 중건 때 지은 것입니다. 정면 7칸, 측면 5칸의 중층 팔작지붕이고 돌기둥은 모두 48개입니다. 바깥쪽 24개는 네모나고 안쪽 24개는 둥글습니다. 하늘은 둥글고 땅은 네모나다는 천원지방 사상을 담았다는 설명이 있습니다. 바깥 기둥 24개는 24절기를 뜻한다는 풀이도 전합니다. 우리나라에서 가장 큰 규모의 누각으로 꼽힙니다.</p>
+  <p class="col">지붕에는 잡상이 11개가 앉아 있어서 궁궐 건물 가운데 가장 많다고 소개됩니다 <span class="tag">확인 필요</span>. 연못 흙으로 아미산을 쌓았다는 설명도 있습니다.</p>
+  <figure>
+    <img src="img/gbg-gyeonghoeru.jpg" width="1280" height="853" loading="lazy" alt="연못 위 돌기둥에 올라선 2층 누각 경회루">
+    <figcaption>경회루. 바깥 돌기둥은 네모나고 안쪽 기둥은 둥급니다.
+      <span class="credit">사진: Frank Schulenburg · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 연못 위의 누각과 돌기둥 48개, 추녀마루의 잡상 11개.</li>
+    <li><strong>이어지는 이야기:</strong> 1412년 태종의 확장(2절 연표), 천원지방과 24절기, 잡상의 숫자와 건물의 격(3절 상징물과 장식).</li>
+    <li><strong>다음 자리로:</strong> "이제 공적인 공간을 지나 임금의 침전으로 갑니다. 지붕 꼭대기를 보시면 경복궁의 수수께끼 하나가 보입니다."</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 강녕전 <span class="han">康寧殿 Gangnyeongjeon Hall</span></h3>
+  <p class="col">임금의 침전입니다. 1395년에 지었고, 『서경』 홍범편의 오복(五福) 가운데 "강녕"을 따서 정도전이 이름 붙였다고 전합니다. 1553년 불타서 이듬해 다시 지었고, 1592년 임진왜란으로 불탄 뒤 1865년 중건 때 다시 지었습니다. 그러나 1917년 창덕궁 내전 화재 뒤 그 재건 구실로 헐려 1920년 해체되었고, 1990년부터 발굴해 1994년 12월 복원 공사를 마쳤습니다. 정면 11칸, 측면 5칸의 단층입니다. 용마루가 없는 건물로 유명합니다. 임금이 곧 용이므로 그 위에 용마루를 얹지 않았다는 설명이 널리 쓰입니다. 침전 일곽에는 동소침 연생전, 서소침 경성전이 딸려 있었습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 용마루 없이 둥글게 마감한 지붕, 정면 11칸의 단층 침전.</li>
+    <li><strong>이어지는 이야기:</strong> 한 건물에 쌓인 경복궁의 모든 시대. 1395년 창건, 1553년과 1592년 화재, 1865년 중건, 1920년 해체, 1994년 복원(2절 전환점, 3절 일제강점기의 훼철과 복원 사업). 단층인 까닭은 온돌(5절 질문).</li>
+    <li><strong>다음 자리로:</strong> "임금의 침전 바로 뒤가 왕비의 침전입니다. 그 뒤에는 연못 흙으로 쌓았다는 작은 산이 있습니다."</li>
+  </ul>
+
+  <h3 id="s4-8">⑧ 교태전과 아미산 <span class="han">交泰殿, 峨嵋山 Gyotaejeon, Amisan</span></h3>
+  <p class="col">교태전은 왕비의 침전입니다. 강녕전처럼 용마루가 없고 1990년대에 복원했습니다. 교태는 『주역』의 "하늘과 땅이 어울려 크게 통한다(태)"는 뜻이라고 풀이합니다. 교태전 뒤 아미산은 경회루 연못을 파낸 흙으로 쌓았다고 전하는 계단식 후원입니다. 돌과 꽃나무로 꾸민 인공 산이고, 여기 서 있는 육각형 굴뚝 네 개에는 덩굴과 학, 박쥐, 봉황 같은 무늬를 새겼습니다. 굴뚝이 보물로 지정된 것은 아주 드문 일입니다.</p>
+  <figure>
+    <img src="img/gbg-amisan.jpg" width="1280" height="960" loading="lazy" alt="아미산 계단식 화단에 선 무늬 새긴 육각형 굴뚝">
+    <figcaption>아미산의 굴뚝. 육각형 굴뚝에 덩굴, 학, 박쥐, 봉황 무늬를 새겼습니다.
+      <span class="credit">사진: G41rn8 · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 교태전 뒤 계단식 화단과 육각형 굴뚝 네 개.</li>
+    <li><strong>이어지는 이야기:</strong> 경회루 연못 흙으로 쌓았다는 아미산(⑥과 연결), 침전의 온돌과 굴뚝, 1917~1920년 해체와 1990년대 복원(2절 연표).</li>
+    <li><strong>다음 자리로:</strong> "왕비 침전 동쪽에는 대비를 위한 집이 있습니다. 그 집 뒤 담에는 굴뚝이 하나의 그림처럼 붙어 있습니다."</li>
+  </ul>
+
+  <h3 id="s4-9">⑨ 자경전과 십장생 굴뚝 <span class="han">慈慶殿 Jagyeongjeon</span> (보물)</h3>
+  <p class="col">자경전은 대원군이 신정왕후(조대비)를 위해 교태전 동쪽에 지은 대비의 침전입니다. 창경궁의 자경전을 본뜬 건물이고, 1865년 중건 때 지었으나 화재로 불탄 뒤 1888년에 다시 세웠습니다. 뒤쪽 담에 붙은 십장생굴뚝은 1985년 보물로 지정되었습니다. 벽돌로 해, 산, 구름, 바위, 소나무, 거북, 사슴, 학, 불로초 같은 십장생 무늬를 짜 맞춘 굴뚝입니다. 길이 3.8m, 높이 2.4m쯤 되고 가운데에는 용 무늬, 아래 양옆에는 악귀를 쫓는 짐승을 두었습니다. 자경전의 꽃담도 아름답기로 유명합니다.</p>
+  <figure>
+    <img src="img/gbg-jagyeongjeon.jpg" width="1280" height="960" loading="lazy" alt="무늬 벽돌로 꽃과 글자를 짜 넣은 자경전 꽃담">
+    <figcaption>자경전 꽃담
+      <span class="credit">사진: abex · CC BY-SA 2.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 자경전 꽃담과 뒤쪽 담의 십장생굴뚝.</li>
+    <li><strong>이어지는 이야기:</strong> 중건을 명한 신정왕후(조대비)와 흥선대원군(3절 중건), 1888년 재건(3절 전각 한눈에 보기).</li>
+    <li><strong>다음 자리로:</strong> "해가 뜨는 동쪽은 다음 임금의 자리로 여겼습니다. 세자가 살던 동궁으로 가 보겠습니다." (동궁을 건너뛰면 바로 ⑪ 향원정으로 갑니다.)</li>
+  </ul>
+
+  <h3 id="s4-10">⑩ 동궁 <span class="han">東宮 Crown Prince's Residence</span></h3>
+  <p class="col">동궁은 세자가 살던 구역으로 자선당과 비현각이 중심입니다. 일제강점기에 자선당은 헐려 건물 자재가 일본으로 반출되었다가 유구가 일본 오쿠라호텔 정원에서 발견되었고, 1995년 돌아왔습니다. 반출된 지 81년 만이었다고 전합니다. 동궁 일대는 1999년 복원되었습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 자선당과 비현각.</li>
+    <li><strong>이어지는 이야기:</strong> 동쪽은 다음 임금의 자리(3절 배치의 원리), 일제강점기에 팔려 나간 건물(3절 일제강점기의 훼철), 1999년 동궁 복원(3절 복원 사업).</li>
+    <li><strong>다음 자리로:</strong> "이제 궁의 가장 북쪽, 고종이 직접 지은 공간으로 갑니다. 연못 위 정자에서 우리나라 첫 전등 이야기가 시작됩니다."</li>
+  </ul>
+
+  <h3 id="s4-11">⑪ 향원정과 건청궁 <span class="han">香遠亭, 乾淸宮 Hyangwonjeong, Geoncheonggung</span></h3>
+  <p class="col">향원정은 연못 한가운데 섬에 선 육각형 2층 정자입니다. 이름은 "향기가 멀리 퍼진다"는 뜻이고 향원정은 보물입니다. 정자 북쪽의 건청궁은 고종이 직접 정치를 시작하며 지은 곳으로 전하고, 단청을 칠하지 않은 양반집 모양입니다. 1887년 이곳에서 우리나라 첫 전등이 켜졌습니다. 에디슨 회사에 설비를 주문했고, 향원정 연못의 물을 끌어다 발전했다고 전합니다. 불빛이 자주 깜박여 "건달불"이라는 별명이 붙었고, 처음 본 사람들은 도깨비불, 물불이라고도 불렀습니다. 건청궁은 1895년 명성황후가 시해된 곳이기도 합니다. 일제가 1909년 전후로 철거했고 2006년에 복원했습니다.</p>
+  <div class="pair">
+    <figure>
+      <img src="img/gbg-hyangwonjeong.jpg" width="1280" height="853" loading="lazy" alt="연못 가운데 섬의 육각형 2층 정자 향원정과 나무다리 취향교">
+      <figcaption>향원정과 취향교
+        <span class="credit">사진: Basile Morin · CC BY-SA 4.0</span></figcaption>
+    </figure>
+    <figure>
+      <img src="img/gbg-geoncheonggung.jpg" width="1280" height="851" loading="lazy" alt="단청 없이 양반집 모양으로 지은 건청궁 전경">
+      <figcaption>건청궁 전경. 단청을 칠하지 않았습니다.
+        <span class="credit">사진: Royal Palaces and Tombs Center · KOGL Type 1</span></figcaption>
+    </figure>
+  </div>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 연못 위 향원정, 단청 없는 건청궁.</li>
+    <li><strong>이어지는 이야기:</strong> 1873년 무렵 고종의 친정(2절 연표), 1887년 첫 전등, 1895년 을미사변과 1896년 아관파천(3절 을미사변과 아관파천), 1909년 전후 철거와 2006년 복원(3절 복원 사업). 이 대목은 날짜와 사실만 전합니다.</li>
+    <li><strong>다음 자리로:</strong> "건청궁 서쪽에는 고종이 책을 모아 두던 건물이 있습니다. 경복궁에서 유일하게 중국식 벽돌로 지은 건물입니다."</li>
+  </ul>
+
+  <h3 id="s4-12">⑫ 집옥재와 태원전 <span class="han">集玉齋, 泰元殿 Jibokjae, Taewonjeon</span></h3>
+  <p class="col">건청궁 서쪽에 집옥재, 협길당, 팔우정이 나란히 있습니다. 집옥재는 고종의 서재 겸 집무실이고, 원래 창덕궁 함녕전 일대에 있던 건물을 1891~1893년 사이에 옮겨 지었다고 합니다. 경복궁 안에서 유일하게 중국식 벽돌 벽과 맞배지붕(경산지붕)을 쓴 건물입니다. 지금은 작은도서관과 북카페로 쓰입니다.</p>
+  <p class="col">궁 서북쪽의 태원전은 임금이나 왕비가 세상을 떠났을 때 빈전(장례 전까지 관을 모신 곳)으로 쓰던 건물입니다. 1867년 중건 때 지었고 2005년 복원했습니다. 신정왕후와 명성황후가 승하했을 때 쓰였다는 기록이 있습니다.</p>
+  <figure>
+    <img src="img/gbg-jipokjae.jpg" width="1280" height="512" loading="lazy" alt="벽돌 벽으로 지은 집옥재와 옆의 협길당, 팔우정">
+    <figcaption>집옥재. 경복궁에서 유일하게 중국식 벽돌 벽을 쓴 건물입니다.
+      <span class="credit">사진: Basile Morin · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 집옥재, 협길당, 팔우정이 나란한 모습과 중국식 벽돌 벽.</li>
+    <li><strong>이어지는 이야기:</strong> 1891~1893년 창덕궁에서 옮겨 온 건물(2절 연표), 태원전과 신정왕후·명성황후의 상례(3절 전각 한눈에 보기).</li>
+    <li><strong>마무리 말:</strong> "광화문에서 여기까지 걸으며 지어진 궁, 사라진 궁, 되살린 궁을 모두 보셨습니다. 경복궁은 2045년까지 복원이 이어지니, 다음에 오시면 또 다른 건물이 서 있을 겁니다."</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-5"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 "1395년에 지은 궁궐의 정문 앞 월대는 왜 2023년에야 다시 모습을 드러냈을까요?"에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 봅니다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>경복궁은 1592년 임진왜란 때 불타 273년 동안 빈터였고, 1865년 흥선대원군이 다시 지었습니다. 그런데 일제강점기에 근정전 앞에 총독부 청사가 들어서면서 광화문은 1926년 무렵 건춘문 북쪽으로 옮겨졌고, 월대는 전차 길을 내면서 땅에 묻혔습니다. 광화문 문루는 1950년 한국전쟁 때 불탔고, 1968년 콘크리트로 다시 세운 광화문은 축이 3.75도 틀어지고 자리도 북쪽 약 11.2m, 동쪽 약 13.5m 어긋나 있었습니다. 1995~1996년 총독부 청사를 헐고 나서야 복원할 터가 났고, 2010년 광화문을 목조로 제자리에 세웠지만 도로 문제로 월대는 복원하지 못했습니다. 2023년 10월에야 발굴로 확인한 월대(남북 약 48.7m, 동서 약 29.7m)를 되살리고 새 현판을 걸었습니다. (근거: 2절 연표, 3절 일제강점기의 훼철, 3절 복원 사업)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>"뒤로 보이는 문이 경복궁의 정문 광화문이고, 문 앞에 넓게 깔린 돌 기단이 월대입니다. 경복궁은 1395년에 지은 조선의 첫 궁궐인데, 두 번 사라졌고 지금도 되살리는 중입니다. 이 월대도 땅에 묻혀 있다가 2023년에야 돌아왔습니다. 왜 그랬는지, 지금부터 문을 하나씩 지나며 지어지고, 사라지고, 되살아난 궁의 이야기를 들려드리겠습니다."</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어집니다.</p>
+  <div class="terms-box col">
+    <p>"경복궁은 1395년 태조가 한양에 지은 조선의 첫 궁궐이고, 조선의 법궁입니다. 이름은 '큰 복을 누린다'는 뜻으로, 정도전이 『시경』에서 따서 지었다고 전합니다. <span class="tag">줄일 때 생략</span> 정전인 근정전은 '부지런히 정치하라', 편전인 사정전은 '깊이 생각하라'는 뜻이어서 건물 이름이 곧 임금에게 주는 당부였습니다.</p>
+    <p>그런데 이 궁은 두 번 사라졌습니다. 첫 번째는 1592년 임진왜란입니다. 궁이 불탄 뒤 273년 동안 빈터로 남았고, 임금들은 창덕궁에서 지냈습니다. <span class="tag">줄일 때 생략</span> 누가 불을 질렀는지는 기록마다 달라서 지금도 논쟁이 이어집니다.</p>
+    <p>1865년 흥선대원군이 왕실의 위엄을 되찾으려고 다시 짓기 시작했고, 1868년 고종이 이곳으로 옮겨 왔습니다. 본궁 330여 동, 7,225칸으로 창건 때의 약 열 배였습니다. 지금 보시는 근정전과 경회루 같은 큰 건물은 대부분 이때 지은 것입니다. <span class="tag">줄일 때 생략</span> 공사비를 대려고 찍은 당백전 때문에 물가가 크게 올라 원성도 컸습니다.</p>
+    <p>두 번째로 사라진 것은 근대입니다. 1895년 궁 북쪽 건청궁에서 명성황후가 시해되었고, 이듬해 고종이 러시아공사관으로 옮긴 뒤 경복궁은 임금이 살지 않는 궁이 되었습니다. 일제강점기에는 건물이 팔리고 헐렸고, 1926년 근정전 앞에 조선총독부 청사가 들어서 궁을 가로막았습니다. 광화문도 동쪽으로 옮겨졌습니다. 해방 무렵 남은 건물은 36동뿐이었습니다.</p>
+    <p>1990년부터 복원이 시작되었습니다. 1995년 광복 50주년에 총독부 청사를 헐기 시작했고, 2010년 광화문을 나무로, 제자리에 다시 세웠습니다. <span class="tag">줄일 때 생략</span> 1968년 콘크리트로 세웠던 광화문은 근정전과 축이 3.75도 틀어져 있었습니다. 그리고 2023년, 땅에 묻혀 있던 이 월대가 다시 모습을 드러냈습니다. 복원은 2045년까지 이어질 계획입니다.</p>
+    <p>이제 문을 하나씩 지나며 임금의 하루를 따라가 보겠습니다. 앞쪽은 의식과 일의 공간, 뒤쪽은 생활의 공간입니다. 문을 지날 때마다 공간의 성격이 바뀌는 것을 느껴 보십시오."</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답의 뼈대</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">언제 지었나요?</th><td>1395년. 지금 큰 건물은 1867년 중건 때의 것입니다.</td><td>2절 연표</td></tr>
+        <tr><th scope="row">└ 꼬리: 그럼 600년 된 건물은 없나요?</th><td>창건 때 건물은 임진왜란 때 불타 남지 않았습니다. 조선 말기에 다시 지은 건물과 1990년 이후 복원한 건물이 섞여 있습니다.</td><td>3절 흥선대원군의 중건</td></tr>
+        <tr><th scope="row">왜 복원 건물이 많나요?</th><td>임진왜란 소실, 일제강점기 훼철, 해방 때 36동만 남았기 때문입니다.</td><td>2절 전환점, 3절 일제강점기의 훼철</td></tr>
+        <tr><th scope="row">└ 꼬리: 복원은 언제 끝나나요?</th><td>1차는 1990~2010년 89동, 2차는 2011년에 시작해 2015년 조정안으로 2045년까지 80동 안팎을 잡았습니다. 단계별 동 수는 바뀌니 최신 자료를 확인합니다.</td><td>3절 복원 사업</td></tr>
+        <tr><th scope="row">누가 불태웠나요?</th><td>기록마다 달라서 논쟁 중입니다. 난민이 먼저 관청에 불을 질렀다는 기록과 일본군의 소행으로 보는 서술이 함께 있습니다.</td><td>3절 임진왜란과 273년의 공백</td></tr>
+        <tr><th scope="row">└ 꼬리: 그동안 임금은 어디서 지냈나요?</th><td>창덕궁을 고쳐 쓰고 창경궁, 경희궁을 이궁으로 삼았습니다.</td><td>3절 임진왜란과 273년의 공백</td></tr>
+        <tr><th scope="row">왜 지붕에 인형이 있나요?</th><td>잡상입니다. 액을 막고 건물의 격을 보입니다. 『서유기』의 삼장법사, 손오공, 저팔계로 설명합니다.</td><td>3절 상징물과 장식</td></tr>
+        <tr><th scope="row">└ 꼬리: 몇 개씩 있나요?</th><td>근정전은 현재 7개, 경회루는 11개로 궁궐 건물 가운데 가장 많다고 소개됩니다. 홀수로 놓는다고 하지만 예외도 있습니다.</td><td>4절 ③ ⑥</td></tr>
+        <tr><th scope="row">왜 근정전 마당이 울퉁불퉁한가요?</th><td>박석입니다. 눈부심을 줄이고 물이 빠지게 한다는 설명이 전합니다.</td><td>4절 ③</td></tr>
+        <tr><th scope="row">└ 꼬리: 마당에 줄지어 선 돌은 무엇인가요?</th><td>품계석입니다. 동쪽에 문관, 서쪽에 무관이 섰고, 두 줄을 합쳐 양반이라 불렀습니다. 가운데 길은 임금의 길입니다.</td><td>4절 ③</td></tr>
+        <tr><th scope="row">왜 다 단층인가요?</th><td>바닥에 불을 때는 온돌 난방이라 구조상 2층이 어렵습니다. 근정전과 경회루는 예외입니다.</td><td>6절 현장 요령</td></tr>
+        <tr><th scope="row">└ 꼬리: 강녕전 지붕 꼭대기는 왜 밋밋한가요?</th><td>용마루가 없습니다. 임금이 곧 용이라 그 위에 용마루를 얹지 않았다는 설명이 널리 쓰입니다. 왕비의 교태전도 같습니다.</td><td>4절 ⑦ ⑧</td></tr>
+        <tr><th scope="row">창덕궁과 무엇이 다른가요?</th><td>경복궁은 법궁이라 반듯한 축, 창덕궁은 지형을 따른 배치입니다. 경복궁은 정전과 편전이 한 축에 있습니다.</td><td>3절 배치의 원리, 다섯 궁궐 비교</td></tr>
+        <tr><th scope="row">└ 꼬리: 서울에는 궁궐이 몇 개인가요?</th><td>다섯입니다. 경복궁, 창덕궁, 창경궁, 덕수궁, 경희궁입니다.</td><td>3절 서울 다섯 궁궐 비교</td></tr>
+        <tr><th scope="row">명성황후가 시해된 곳은 어디인가요?</th><td>건청궁입니다. 곤녕합 또는 옥호루로 자료마다 다릅니다. 평가 없이 날짜와 사실만 전합니다.</td><td>3절 을미사변과 아관파천</td></tr>
+        <tr><th scope="row">└ 꼬리: 그 뒤 고종은 어디로 갔나요?</th><td>1896년 2월 11일 러시아공사관으로 옮겼고(아관파천), 1897년 2월 20일 경운궁(지금의 덕수궁)으로 돌아왔습니다. 경복궁으로는 돌아오지 않았습니다.</td><td>3절 을미사변과 아관파천</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-6"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">원고의 기준은 표준 동선(근정전, 사정전, 강녕전, 교태전과 아미산, 경회루) 70분, 향원정과 건청궁까지 100분입니다. 예정 100분 코스를 가정하고, 일정이 밀려 80분만 남은 경우를 함께 준비합니다. 시간 배분은 가정이며 현장에서 다시 잽니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">예정 100분(가정)</th><th scope="col">20분 단축, 80분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑥(가는 길에 ⑤를 밖에서)→⑦→⑧→⑪. 관심에 따라 ⑨ 또는 ⑫를 더함</td><td>①→②→③→④→⑥→⑦→⑧. 원고의 표준 동선 70분에 광화문 앞 도입 10분</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>① 광화문 월대 앞에서 전체 해설</td><td>① 월대 앞에서 '줄일 때 생략'을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음). 시간이 남으면 궁궐의 생활(수라·궁녀)을 ⑦에서</td><td>향원정·건청궁(첫 전등과 을미사변은 ⑧ 아미산에서 북쪽을 가리키며 한두 문장으로), 수정전과 집현전, 중건 재원(원납전·당백전), 광화문 현판 변천, 수라와 궁녀</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">고를 이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">조선 왕실·궁궐 생활</th><td>③ ④ ⑦ ⑧</td><td>이름의 뜻, 앞은 공적 뒤는 사적, 임금의 하루와 수라, 궁녀와 내시</td></tr>
+        <tr><th scope="row">근현대사</th><td>① ② ⑪</td><td>총독부 청사와 광화문 이전, 을미사변과 아관파천, 1995년 청사 철거, 2023년 월대</td></tr>
+        <tr><th scope="row">건축·상징</th><td>③ ⑥ ⑧ ⑨</td><td>박석, 품계석, 드므, 잡상, 경회루 기둥 48개, 아미산 굴뚝, 십장생굴뚝, 용마루 없는 지붕</td></tr>
+        <tr><th scope="row">아시아권 손님</th><td>③ ⑥</td><td>잡상을 『서유기』 인물로 설명하면 바로 알아봅니다</td></tr>
+        <tr><th scope="row">한글·세종</th><td>④ ⑤</td><td>1420년 집현전, 『사정전훈의』. 수정전 자리는 "그렇게 전한다"로 말합니다</td></tr>
+        <tr><th scope="row">사진·풍경</th><td>⑥ ⑪</td><td>연못 위 경회루와 향원정</td></tr>
+        <tr><th scope="row">박물관</th><td>국립고궁박물관, 국립민속박물관</td><td>왕실 유물(어보, 의궤, 일월오봉도), 한국인의 생활 문화</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">현장 요령</h3>
+  <ul class="col">
+    <li>표준 동선은 근정전, 사정전, 강녕전, 교태전과 아미산, 경회루입니다. 70분이면 됩니다. 향원정과 건청궁까지 가면 100분입니다.</li>
+    <li>처마 끝 추녀마루에 줄지어 앉은 작은 인형이 잡상입니다. 『서유기』의 삼장법사, 손오공, 저팔계라고 설명하면 아시아권 손님이 바로 알아봅니다. 건물이 중요할수록 숫자가 많고, 경회루가 11개로 가장 많다고 소개합니다.</li>
+    <li>"건물이 왜 다 단층이냐"는 질문에는 온돌을 답하세요. 바닥에 불을 때는 난방이라 2층을 올리기 어렵습니다.</li>
+    <li>궁 안에 박물관이 두 곳 있습니다. 서남쪽 국립고궁박물관, 동북쪽 국립민속박물관. 둘 다 무료이고 한파 때 대피처로 좋습니다.</li>
+    <li>임진왜란, 을미사변, 일제강점기 이야기는 평가를 덧붙이지 말고 날짜와 사실만 전하세요.</li>
+    <li>복원 중인 구역은 막힐 수 있으니 방문 전 개방 구역을 확인하세요 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-4">현장 실무</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">상태</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">단체 버스 하차·주차</th><td>하차 위치와 주차 가능 여부</td><td><span class="tag">확인 필요</span> 경복궁관리소 안내</td></tr>
+        <tr><th scope="row">대기·재집결</th><td>찾기 쉬운 곳을 하나 정해 손님에게 사진으로 보여 줍니다. 후보: 흥례문 앞 광장(매표소와 수문장 교대의식이 있는 곳)</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">우천·한파</th><td>실내 대안은 국립고궁박물관(서남쪽)과 국립민속박물관(동북쪽). 원고는 한파 때 대피처로 권합니다</td><td>박물관 운영은 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">혼잡</th><td>수문장 교대의식이 열리는 흥례문 앞 광장, 복원 공사로 막힌 구역</td><td><span class="tag">확인 필요</span> 교대의식 시간, 개방 구역</td></tr>
+        <tr><th scope="row">화장실·식사</th><td>위치와 단체 식사 가능한 곳. 쉬어 갈 곳 후보로 집옥재 작은도서관·북카페가 있습니다</td><td><span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-5">운영시간·휴무·요금·예약</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">운영시간</th><td>원고에 시간 정보가 없습니다. <span class="tag">확인 필요</span></td><td>국가유산청 궁능유적본부 경복궁관리소 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">휴무</th><td>화요일 휴궁으로 안내됩니다(원고, 수문장 교대의식 대목). <span class="tag">확인 필요</span></td><td>경복궁관리소 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">요금</th><td>경복궁 입장료는 <span class="tag">확인 필요</span>. 수문장 교대의식은 별도 입장권 없이 볼 수 있고, 국립고궁박물관과 국립민속박물관은 무료입니다(원고)</td><td>경복궁관리소 공식 안내, 각 박물관 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">예약</th><td>단체 입장·해설 예약 필요 여부 <span class="tag">확인 필요</span></td><td>경복궁관리소 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">수문장 교대의식 시간</th><td>안내가 자주 바뀝니다. 화요일 휴궁 때는 쉽니다. <span class="tag">확인 필요</span></td><td>경복궁관리소 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">개방 구역</th><td>복원 중인 구역은 막힐 수 있고, 근정전 마당 박석은 보수 중이라 모습이 달라질 수 있습니다. <span class="tag">확인 필요</span></td><td>경복궁관리소 공식 안내, 현장</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-7"><span class="num">7</span>영어 용어</h2>
+  <h3 id="s7-1">궁궐 일반</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>법궁</td><td>main royal palace</td></tr>
+        <tr><td>이궁</td><td>secondary palace</td></tr>
+        <tr><td>정전</td><td>throne hall</td></tr>
+        <tr><td>편전</td><td>council hall</td></tr>
+        <tr><td>침전</td><td>royal living quarters</td></tr>
+        <tr><td>월대</td><td>ceremonial stone platform</td></tr>
+        <tr><td>금천</td><td>palace stream</td></tr>
+        <tr><td>중건</td><td>reconstruction</td></tr>
+        <tr><td>복원</td><td>restoration</td></tr>
+        <tr><td>영건도감</td><td>Palace Construction Office</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-2">건축과 상징</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>품계석</td><td>rank stones</td></tr>
+        <tr><td>일월오봉도</td><td>Sun, Moon and Five Peaks screen</td></tr>
+        <tr><td>단청</td><td>traditional multicolored paintwork</td></tr>
+        <tr><td>잡상</td><td>roof figurines</td></tr>
+        <tr><td>드므</td><td>fire-deterring water vessel</td></tr>
+        <tr><td>해치</td><td>haechi (mythical guardian creature)</td></tr>
+        <tr><td>박석</td><td>rough paving stones</td></tr>
+        <tr><td>용마루</td><td>main roof ridge</td></tr>
+        <tr><td>온돌</td><td>underfloor heating</td></tr>
+        <tr><td>누각</td><td>pavilion</td></tr>
+        <tr><td>정자</td><td>pavilion</td></tr>
+        <tr><td>굴뚝</td><td>chimney</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-3">역사와 사건</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>을미사변</td><td>assassination of Empress Myeongseong</td></tr>
+        <tr><td>아관파천</td><td>Russian Legation refuge</td></tr>
+        <tr><td>조선총독부</td><td>Japanese Government-General</td></tr>
+        <tr><td>임진왜란</td><td>Imjin War</td></tr>
+        <tr><td>당백전</td><td>Danbaekjeon (high-denomination coin)</td></tr>
+        <tr><td>수문장 교대의식</td><td>Royal Guard Changing Ceremony</td></tr>
+        <tr><td>수라</td><td>royal meal</td></tr>
+        <tr><td>궁녀</td><td>court lady</td></tr>
+        <tr><td>내시</td><td>court eunuch</td></tr>
+        <tr><td>집현전</td><td>Hall of Worthies</td></tr>
+        <tr><td>국보</td><td>National Treasure</td></tr>
+        <tr><td>보물</td><td>Treasure</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-8"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 봅니다.</p>
+  <details class="col">
+    <summary>1. 경복궁이라는 이름의 뜻과, 누가 언제 지었다고 전하나요?</summary>
+    <p>"큰 복을 누린다"는 뜻으로, 『시경』 「대아」의 구절에서 따왔습니다. 1395년 음력 10월 7일 낙성 잔치에서 정도전이 궁과 전각 이름을 올렸다고 전합니다. (근거: 1절 개요, 3절 이름과 터)</p>
+  </details>
+  <details class="col">
+    <summary>2. 임진왜란 뒤 273년 동안 경복궁을 다시 짓지 못한 까닭은?</summary>
+    <p>전쟁 뒤 재정이 바닥났고 인력과 목재가 없었습니다. 터가 좋지 않다는 풍수 이야기도 돌아 임금들은 창덕궁을 고쳐 쓰고 창경궁, 경희궁을 이궁으로 삼았습니다. (근거: 3절 임진왜란과 273년의 공백)</p>
+  </details>
+  <details class="col">
+    <summary>3. 중건의 시작, 근정전 하례, 고종 입궁 연도와 공사비를 댄 방법은?</summary>
+    <p>1865년 4월 착수, 1867년 11월 근정전 하례, 1868년 7월 2일 고종 입궁입니다. 원납전(원망하며 내는 돈), 1866년 11월부터 찍은 당백전, 도성 문 통행세, 결두전 같은 세금으로 댔습니다. (근거: 2절 연표, 3절 흥선대원군의 중건)</p>
+  </details>
+  <details class="col">
+    <summary>4. 일제강점기에 경복궁에서 일어난 일 세 가지는?</summary>
+    <p>1915년 조선물산공진회로 전각 4,000여 칸을 헐고 전시관 18개를 지었고, 1917년 창덕궁 내전 화재 뒤 강녕전·교태전 등을 해체했으며, 1926년 근정전 앞에 총독부 청사를 완공하고 광화문을 건춘문 북쪽으로 옮겼습니다. (근거: 3절 일제강점기의 훼철)</p>
+  </details>
+  <details class="col">
+    <summary>5. 1968년 광화문은 무엇이 문제였나요?</summary>
+    <p>철근콘크리트로 지었고, 근정전과 축이 3.75도 틀어졌으며, 원래 자리에서 북쪽 약 11.2m, 동쪽 약 13.5m 벗어나 있었습니다. 2010년 목조로 제자리에 복원했습니다. (근거: 3절 일제강점기의 훼철, 복원 사업)</p>
+  </details>
+  <details class="col">
+    <summary>6. 경회루 돌기둥 48개에는 어떤 뜻이 담겼다고 설명하나요?</summary>
+    <p>바깥 24개는 네모, 안쪽 24개는 둥근 기둥으로, 하늘은 둥글고 땅은 네모나다는 천원지방을 담았다는 설명이 있습니다. 바깥 기둥 24개는 24절기를 뜻한다는 풀이도 전합니다. (근거: 4절 ⑥)</p>
+  </details>
+  <details class="col">
+    <summary>7. 경복궁 배치가 창덕궁·창경궁과 다른 점은?</summary>
+    <p>편전인 사정전이 정전인 근정전 바로 뒤에 일직선으로 놓였습니다. 창덕궁과 창경궁은 편전이 정전 옆에 있습니다. (근거: 3절 앞과 뒤, 문과 마당의 단계)</p>
+  </details>
+  <details class="col">
+    <summary>8. 건청궁에서 일어난 두 가지 일은?</summary>
+    <p>1887년 우리나라 첫 전등이 켜졌고(향원정 연못 물로 발전, 별명 건달불), 1895년 10월 8일 명성황후가 시해되었습니다(을미사변). (근거: 2절 연표, 4절 ⑪)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-9"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">원고의 출처</h3>
+  <p class="col">본문은 「서울 주요 관광지 해설 자료」의 경복궁 원고를 바탕으로 합니다. 1절의 여는 질문과 외울 것, 2절의 전환점과 시대별 이야기, 4절의 '다음 자리로', 5절의 30초 도입·3분 해설·꼬리 질문, 6절의 일정 가정과 실무 표, 8절은 공부용으로 원고의 사실만 써서 새로 썼습니다.</p>
+
+  <h3 id="s9-2">참고 자료</h3>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>경복궁 중건 날짜, 규모(7,225칸), 원납전·당백전</td><td><a href="https://mediahub.seoul.go.kr/archives/2008034">서울시 미디어허브, 경복궁 중건 이야기</a></td></tr>
+        <tr><td>광화문 역사, 1968년 복원의 위치 오차, 2010 복원, 현판, 월대</td><td><a href="https://theme.archives.go.kr/next/koreaOfRecord/Gwanghwamun.do">국가기록원, 광화문</a></td></tr>
+        <tr><td>조선물산공진회, 총독부 청사, 복원 1차 89동·남은 36동</td><td><a href="https://theme.archives.go.kr/next/koreaOfRecord/royalPalace.do">국가기록원, 경복궁</a></td></tr>
+        <tr><td>근정전 구조·지정·중건 연혁</td><td><a href="https://encykorea.aks.ac.kr/Article/E0002442">한국민족문화대백과, 경복궁 근정전</a></td></tr>
+        <tr><td>사정전 연혁과 지정</td><td><a href="https://encykorea.aks.ac.kr/Article/E0002445">한국민족문화대백과, 경복궁 사정전</a></td></tr>
+        <tr><td>강녕전 이름 뜻, 1920 해체, 1994 복원</td><td><a href="https://encykorea.aks.ac.kr/Article/E0002435">한국민족문화대백과, 경복궁 강녕전</a></td></tr>
+        <tr><td>자경전과 십장생굴뚝</td><td><a href="https://encykorea.aks.ac.kr/Article/E0002449">한국민족문화대백과, 경복궁 자경전 십장생굴뚝</a></td></tr>
+        <tr><td>경회루 규모, 기둥 48개</td><td><a href="https://encykorea.aks.ac.kr/Article/E0002438">한국민족문화대백과, 경회루</a></td></tr>
+        <tr><td>태원전의 쓰임과 건립</td><td><a href="https://encykorea.aks.ac.kr/Article/E0076893">한국민족문화대백과, 태원전</a></td></tr>
+        <tr><td>을미사변과 아관파천 날짜</td><td><a href="https://mediahub.seoul.go.kr/archives/2008739">서울시 미디어허브, 을미사변과 아관파천</a></td></tr>
+        <tr><td>건청궁 첫 전등, 향원정 발전</td><td><a href="https://theme.archives.go.kr/next/koreaOfRecord/electronic.do">국가기록원, 전기</a></td></tr>
+        <tr><td>집옥재 이건과 쓰임</td><td><a href="https://mediahub.seoul.go.kr/archives/2007678">서울시 미디어허브, 집옥재</a></td></tr>
+        <tr><td>다섯 궁궐 개요, 영제교 천록</td><td><a href="https://mediahub.seoul.go.kr/archives/2007774">서울시 미디어허브, 5대 궁궐</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-3">운영 정보</h3>
+  <p class="col">운영 정보 확인일: 2026-12-10. 6절의 운영시간·휴무·요금·예약은 원고에 있는 것만 적었고, 원고에 없거나 자주 바뀌는 것은 '확인 필요'로 두었습니다. 방문 전에 국가유산청 궁능유적본부 경복궁관리소의 공식 안내로 다시 확인합니다.</p>
+
+  <h3 id="s9-4">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 작가와 조건을 표시합니다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">작가</th><th scope="col">이용조건</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><td>광화문과 2023년에 복원한 월대</td><td>*Youngjin</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>근정전 앞에서 짓고 있는 조선총독부 청사 (1920년 무렵)</td><td>작가 미상</td><td>퍼블릭 도메인</td><td>Wikimedia Commons</td></tr>
+        <tr><td>수문장 교대의식 (2019년)</td><td>Ethan Doyle White</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>흥례문과 근정문 사이, 영제교 일대</td><td>Ethan Doyle White</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>근정전</td><td>Basile Morin</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>근정전 안의 어좌와 일월오봉도</td><td>Spike</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>수정전</td><td>De-Shao Liu (Terry850324)</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>경회루</td><td>Frank Schulenburg</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>아미산의 굴뚝</td><td>G41rn8</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>자경전 꽃담</td><td>abex</td><td>CC BY-SA 2.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>향원정과 취향교</td><td>Basile Morin</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>건청궁 전경</td><td>Royal Palaces and Tombs Center</td><td>KOGL Type 1</td><td>Wikimedia Commons</td></tr>
+        <tr><td>집옥재</td><td>Basile Morin</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 경복궁</footer>
+
+</div>
+</div>
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
+</body>
+</html>
