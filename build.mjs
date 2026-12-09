@@ -235,9 +235,14 @@ for (const m of site.materials) {
   const at = (p) => (p ? `${m.slug}/${p}` : '');
 
   let kind, mine = [];
+  const pre = [];
   if (/<article id=/.test(raw)) {
     kind = 'seoul';
-    mine = parseArticles(raw).map((a) => ({ ...a, id: a.anchor, doc: m.slug, area: areaOf(a.anchor), cover: at(a.cover) }));
+    // 9절로 옮겨 따로 페이지(같은 slug의 자료)가 생긴 장은 묶음에서 뺀다(틀 문서 '전체 9절 통일').
+    const own = new Set(site.materials.map((x) => x.slug));
+    const all = parseArticles(raw);
+    mine = all.filter((a) => !own.has(a.anchor)).map((a) => ({ ...a, id: a.anchor, doc: m.slug, area: areaOf(a.anchor), cover: at(a.cover) }));
+    if (mine.length < all.length) pre.push(`따로 페이지가 있는 장 ${all.length - mine.length}곳 뺌`);
   } else if (/<section\b[^>]*\bid="s9"/.test(raw) && /<section\b[^>]*\bid="s1"[^>]*>\s*<h2[^>]*>(?:<span class="num">1<\/span>)?사진으로 여는 질문/.test(raw)) {
     kind = 'nine';
     const p = parseNine(raw);
@@ -280,7 +285,7 @@ for (const m of site.materials) {
     사진: copied, '사진(MB)': +(bytes / 1048576).toFixed(1),
     '없는 파일': missing.length ? missing.join(', ') : '-',
     'claude.ai link': html.split('claude.ai/artifact').length - 1,
-    원본수정일: ymd(statSync(src).mtime), 처리: did.join(', ') || '-',
+    원본수정일: ymd(statSync(src).mtime), 처리: [...pre, ...did].join(', ') || '-',
   });
 }
 
