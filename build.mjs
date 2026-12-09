@@ -82,9 +82,16 @@ function parseNine(html) {
     const qp = !q && s1.match(/<p class="q\b[^"]*">([\s\S]*?)<\/p>/); // 질문 한 단락(<p class="q">)
     if (qp) q = strip(qp[1]).replace(/^[“"]|[”"]$/g, '');
   }
-  if (!lede) {
-    const p1 = s1.match(/<p class="col">([\s\S]*?)<\/p>/);
-    if (p1 && /먼저 볼 곳/.test(p1[1])) { lede = strip(p1[1]).replace(/^먼저 볼 곳[.:]\s*/, ''); blocks.lede = p1[0]; }
+  // '먼저 볼 곳'(머리 사진에서 볼 지점)이 있으면 그것이 첫 장 안내문이다.
+  // 여는 질문 상자에 질문 뒤 문장이 있었으면 그 문장은 1절 본문 단락으로 남긴다.
+  const p1 = s1.match(/<p class="col">([\s\S]*?)<\/p>/);
+  if (p1 && /먼저 볼 곳/.test(p1[1])) {
+    if (note && lede) {
+      const after = note[1].replace(/^[\s\S]*?\?\s*/, '');
+      blocks.note = [note[0], `<p class="col">${after}</p>`];
+    }
+    lede = strip(p1[1]).replace(/^먼저 볼 곳[.:]\s*/, '');
+    blocks.lede = p1[0];
   }
 
   const rem = s1.match(/<div class="note[^"]*">\s*<h4>[^<]*외울 것[^<]*<\/h4>\s*<(ol|ul)[^>]*>([\s\S]*?)<\/\1>\s*<\/div>/)
@@ -188,7 +195,7 @@ function toPage(html, m, kind, place) {
   <ol class="g-secs">${p.secs.map((s, i) => `<li><a href="#${s.id}" data-g-sec="${s.id}"><span class="g-num">${i + 1}</span>${esc(s.t)}</a></li>`).join('')}</ol>
 </div>\n`;
     h = h.replace('<header class="masthead">', '<header class="masthead g-hidden">').replace('<nav class="toc"', '<nav class="toc g-hidden"');
-    for (const b of Object.values(p.blocks)) if (b) h = h.replace(b, '');
+    for (const b of Object.values(p.blocks)) if (b) h = Array.isArray(b) ? h.replace(b[0], b[1]) : h.replace(b, '');
     did.push('9절 첫 장');
   }
 
