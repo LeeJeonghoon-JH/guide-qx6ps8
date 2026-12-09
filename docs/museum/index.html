@@ -1,0 +1,1175 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="museum">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgf7ck6">
+<script src="../app/data.js?v=mxgf7ck6" defer></script>
+<script src="../app/app.js?v=mxgf7ck6" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>국립중앙박물관 해설 · 출장 전 공부용</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+.toc .toc-title { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; font-weight: 700; }
+h4 { font-family: var(--font-head); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; margin: 0.5rem 0 0; }
+.note h4 { margin: 0; }
+details { border-top: 1px solid var(--line); padding-block: 0.6rem; }
+details summary { cursor: pointer; font-weight: 700; }
+details p { margin-top: 0.5rem; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media print { details { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">국립중앙박물관</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="museum">
+  <div class="g-hero"><img src="img/nmk-building.jpg" alt=""></div>
+  <h1 class="g-q long">1909년 창경궁에서 시작한 나라의 박물관은 왜 여러 곳을 옮겨 다닌 끝에 2005년에야 용산에 자리 잡았을까요?</h1>
+  <p class="g-lede">머리 사진에서 건물 앞에 넓게 비어 있는 열린마당을 보십시오. 이 마당은 건물 쪽에서 보면 거울못을 돌아 처음 만나는 자리이고, 현장에서는 건물 너머로 남산이 보입니다. 지금은 단체 사진을 찍는 마당이지만, 이 땅은 한때 일본군 연병장이었고 그 뒤에는 미8군 골프장이었습니다. 나라의 박물관이 이 자리에 서기까지 거쳐 온 길이 이 장의 주제입니다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>1909년 창경궁의 제실박물관이 시작입니다.</span></summary><p>순종 때 창경궁 명정전 일대의 전각에 문을 열었고, 이 해를 박물관의 시작으로 꼽습니다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1945년 12월 3일 국립박물관으로 개관했습니다.</span></summary><p>일제가 1915년 경복궁 안에 연 총독부박물관을 인수한 것입니다. 이후 덕수궁 석조전, 경복궁 안 새 건물, 옛 총독부 청사(중앙청)를 거쳤습니다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1950년 12월 유물이 부산 광복동으로 피란했습니다.</span></summary><p>전쟁 때 중요 소장품을 임시 수도 부산의 사무실에 보관했고, 1953년 8월 서울로 돌아왔습니다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>2005년 10월 28일 용산에서 개관했습니다.</span></summary><p>옛 일본군 연병장이자 미8군 골프장이던 땅에 세웠고, 중앙청을 헐고 경복궁을 되살리는 사업과 함께 추진했습니다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>다섯 점이면 됩니다.</span></summary><p>반가사유상, 신라 금관, 경천사탑, 청자 향로, 달항아리입니다. 1층은 역사, 2층은 서화·기증·사유의 방, 3층은 조각·공예와 아시아 문화입니다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 출장 전 공부용</p>
+  <h1>국립중앙박물관</h1>
+  <p class="lede">1909년 창경궁에서 시작해 2005년 용산에 자리 잡은 나라의 박물관. 한국전쟁 때는 유물을 부산으로 옮겨 지켰습니다</p>
+  <figure>
+    <img src="img/nmk-building.jpg" width="1280" height="851" alt="국립중앙박물관 건물 앞에 넓게 펼쳐진 열린마당">
+    <figcaption>국립중앙박물관 열린 마당
+      <span class="credit">사진: Tristan Surtel · CC BY-SA 4.0</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <p class="toc-title">차례</p>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인 필요</span> 표시는 자료마다 다르거나 방문 전에 공식 안내로 다시 확인해야 하는 내용입니다. 근거는 9절에 있습니다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-1"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  
+  <p class="col">이 장을 다 읽으면 이 질문에 "일제의 박물관을 이어받았고, 전쟁과 임시 청사를 거쳤고, 옛 총독부 청사를 헐면서 용산으로 왔다"는 줄기로 답할 수 있습니다. 답은 5절에서 직접 말해 봅니다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">국립중앙박물관은 용산구 서빙고로에 있는 한국의 대표 박물관입니다. 구석기 시대부터 대한제국까지 한반도의 역사를 시대순으로 걷고, 2층과 3층에서 서화, 조각, 공예, 아시아 미술을 봅니다. 건물 밖에는 남산을 바라보는 열린마당과 거울못이 있고, 정원에는 석탑과 부도가 서 있습니다. 부산에서 오신 가이드에게 이 박물관은 하나 더 의미가 있습니다. 한국전쟁 때 이곳 유물이 부산 광복동에 보관되었기 때문입니다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>서울 용산구 서빙고로 137. 이촌역에서 지하 통로(박물관 나들길, 255m 가운데 160m는 무빙워크)로 이어집니다</td></tr>
+        <tr><th scope="row">시작</th><td>1909년 제실박물관(창경궁). 국립박물관으로는 1945년 12월 3일. 지금 건물은 2005년 10월 28일 개관</td></tr>
+        <tr><th scope="row">건물</th><td>지하 1층, 지상 6층. 동서 길이 약 404m <span class="tag">확인 필요</span>. 설계 박승홍. 열린마당과 거울못은 처음 스케치부터 있던 구상</td></tr>
+        <tr><th scope="row">상설전시</th><td>상설전시관 전시 면적 27,090㎡, 3개 층. 전시 유물은 항상 12,044점 이상(공식 누리집 영문 안내)</td></tr>
+        <tr><th scope="row">소장품</th><td>2024년 말 기준 약 43만 8천 점(점 수 기준, 건수로는 약 21만 5천 건) <span class="tag">확인 필요</span>. 매체마다 15만, 31만, 150만 같은 다른 숫자가 나오니 쓰기 전에 "점 기준"인지 "건 기준"인지 확인하세요</td></tr>
+        <tr><th scope="row">관람객</th><td>2025년 6,507,483명(박물관 발표, 2026년 4월). 아트 뉴스페이퍼 집계 세계 3위</td></tr>
+        <tr><th scope="row">관람</th><td>상설전시는 현재 무료이지만 유료화 방안이 논의 중입니다 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="terms-box col">
+    <p><strong>이것만은 말하세요.</strong></p>
+    <ul>
+      <li>1층은 역사(선사·고대와 중·근세), 2층은 서화와 기증품과 사유의 방, 3층은 조각·공예와 세계 문화입니다. 시대순으로 걸으면 됩니다.</li>
+      <li>이 땅은 일본군 병영과 미군 기지의 일부였습니다. 서울시 연표는 박물관 자리를 옛 일본군 연병장이자 미8군 골프장이던 곳으로 정리합니다. 그 땅에 나라의 박물관을 세웠습니다.</li>
+      <li>1950년 12월 유물은 부산으로 피란했습니다. 광복동 사무실에 보관한 뒤 1953년 8월 서울로 돌아왔습니다.</li>
+      <li>다 보려면 하루가 모자랍니다. 다섯 점만 제대로 보는 편이 낫습니다. 반가사유상, 신라 금관, 경천사탑, 청자 향로, 달항아리를 권합니다.</li>
+    </ul>
+  </div>
+  <div class="terms-box col">
+    <p><strong>방문 전 확인할 것</strong></p>
+    <ul>
+      <li>공식 누리집은 서화관과 조각·공예관 일부 전시실이 보수로 쉬고, 2027년 1월 29일 재개관한다고 안내합니다. 달항아리와 청자 전시실이 쉬는 구역인지 방문 전에 확인하세요. <span class="tag">확인 필요</span></li>
+      <li>종이와 비단 작품(풍속도첩, 인왕제색도 같은 서화)은 보존 때문에 전시 기간이 정해져 있습니다. 오늘 보인다고 장담하지 마세요.</li>
+    </ul>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-2"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">이 박물관의 이사 역사는 나라의 사정과 겹칩니다. 황실의 박물관이 일제의 박물관이 되었고, 해방 뒤 이어받았으며, 전쟁을 피해 부산까지 내려갔다가, 임시 청사를 전전한 끝에 용산에 닿았습니다. 먼저 여섯 전환점을 보고, 연표와 시대별 이야기로 넘어갑니다. 이전 장소를 하나씩 정리한 표와 깊은 사건은 3절에 있습니다.</p>
+
+  <h3 id="s2-1">전환점</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">전환점</th><th scope="col">무엇이</th><th scope="col">왜</th><th scope="col">지금 남은 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1909 제실박물관</th><td>순종 때 창경궁 명정전 일대의 전각에 박물관이 문을 엶</td><td>황실의 재정으로 세운 박물관</td><td>이 해를 박물관의 시작으로 꼽음. 연혁의 출발점</td></tr>
+        <tr><th scope="row">1915~1945 총독부박물관과 인수</th><td>일제가 경복궁 안에 총독부박물관을 열었고, 해방 뒤 인수해 1945년 12월 3일 국립박물관으로 개관</td><td>식민 통치 아래 새로 연 박물관을 해방 직후 시설 그대로 이어받음</td><td>감산사 불상(1915년 서울로 옮김), 대동여지도 목판(1923년 구입) 같은 소장 경위</td></tr>
+        <tr><th scope="row">1950~1953 부산 피란</th><td>소장품을 부산 광복동 사무실에 보관하고 1953년 8월 서울로 복귀</td><td>한국전쟁. 1·4후퇴 직전에 급히 옮김</td><td>부산 가이드가 쓸 수 있는 이야기. 사무실이 있던 건물은 확인하지 못함</td></tr>
+        <tr><th scope="row">1955~1996 임시 청사의 시기</th><td>덕수궁 석조전, 경복궁 안 새 건물, 옛 총독부 청사(중앙청), 사회교육원으로 옮겨 다님</td><td>전시 공간 확보, 정부 부처가 옮겨 간 빈 건물 활용, 중앙청 철거에 앞선 임시 이전</td><td>1972년 새 건물은 지금의 국립민속박물관 자리, 1996년 사회교육원은 지금의 국립고궁박물관 자리</td></tr>
+        <tr><th scope="row">1997~2005 용산</th><td>1997년 10월 31일 기공, 2005년 10월 28일 개관</td><td>중앙청을 헐고 경복궁을 되살리는 사업과 함께 새 건물을 추진</td><td>열린마당, 거울못, 역사의 길 끝에 선 경천사탑</td></tr>
+        <tr><th scope="row">2011~2025 돌아오고, 모이고, 몰려옴</th><td>2011년 외규장각 의궤 반환, 2021년 이건희 기증과 사유의 방, 2025년 관람객 650만 명</td><td>약탈 문화재 반환 협상, 기증, 한국 문화에 대한 관심과 뮷즈 인기</td><td>5년 갱신 대여인 의궤, 기증관, 뮷즈 상품관, 유료화 논의</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-2">연표</h3>
+  <p class="col"><span class="tag">줄기</span>는 해설의 줄기로 삼을 사건입니다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era"><th colspan="2" scope="colgroup">대한제국과 일제강점기</th></tr>
+        <tr><td class="year">1909.11.1</td><td>순종 때 창경궁 명정전 일대의 전각에 제실박물관이 문을 열었습니다. 박물관의 시작으로 꼽습니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1910~1912</td><td>합병 뒤 이왕가박물관으로 이름이 바뀌었고, 창경궁 자경전 터에 본관을 지었습니다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td class="year">1915</td><td>일제가 경복궁 안에 조선총독부박물관을 열었습니다.</td></tr>
+        <tr class="era"><th colspan="2" scope="colgroup">해방과 한국전쟁</th></tr>
+        <tr><td class="year">1945.12.3</td><td>총독부박물관을 인수해 국립박물관으로 개관했습니다. 경복궁 안입니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1950.12</td><td>전쟁으로 소장품 일부를 부산으로 옮겨 광복동 사무실에 보관했습니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1953.8</td><td>휴전 뒤 서울로 돌아왔습니다. 남산분관으로 옮겼다는 공식 기록과, 먼저 경복궁 청사로 왔다가 1954년 1월 남산분관에서 다시 문을 열었다는 정리가 함께 있습니다.</td></tr>
+        <tr class="era"><th colspan="2" scope="colgroup">옮겨 다닌 시기</th></tr>
+        <tr><td class="year">1955.6</td><td>덕수궁 석조전으로 옮겼습니다.</td></tr>
+        <tr><td class="year">1972.7~8</td><td>7월 19일 국립중앙박물관으로 이름을 바꾸고, 8월 25일 경복궁 안 새 건물로 옮겼습니다. 지금의 국립민속박물관 자리입니다.</td></tr>
+        <tr><td class="year">1986.8.21</td><td>옛 조선총독부 청사(중앙청)를 고쳐 개관했습니다. 보수에 3년 3개월이 걸렸습니다.</td></tr>
+        <tr><td class="year">1995.8.15</td><td>중앙청 철거가 시작되었습니다.</td></tr>
+        <tr><td class="year">1996.12</td><td>경복궁 안 사회교육원(지금의 국립고궁박물관 자리)으로 임시 이전했습니다.</td></tr>
+        <tr class="era"><th colspan="2" scope="colgroup">용산 시대</th></tr>
+        <tr><td class="year">1997.10.31</td><td>용산 신축 건물 기공식.</td></tr>
+        <tr><td class="year">2004.10</td><td>이전을 위해 임시 휴관했습니다.</td></tr>
+        <tr><td class="year">2005.10.28</td><td>용산에서 개관했습니다. 처음 계획은 2003년 개관이었으나 늦어졌습니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2011.5</td><td>외규장각 의궤 297책이 145년 만에 돌아왔습니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2021.4.28</td><td>이건희 회장 유족의 문화유산 기증 발표. 국립중앙박물관 몫은 약 2만 1,600여 점입니다.</td></tr>
+        <tr><td class="year">2021.11.12</td><td>반가사유상 두 점의 방 '사유의 방' 개관. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2025</td><td>연간 관람객 6,507,483명으로 역대 최다. 박물관 상품(뮷즈) 연매출 413억 원대.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-3">시대별 이야기</h3>
+  <h4>대한제국과 일제강점기: 황실의 박물관이 총독부의 박물관이 되다</h4>
+  <p class="col">1909년 순종 때 창경궁에 문을 연 제실박물관이 시작입니다. 합병 뒤 이왕가박물관이 되었고, 1915년에는 일제가 경복궁 안에 따로 조선총독부박물관을 열었습니다. 같은 도시에 성격이 다른 두 박물관이 있었던 셈입니다.</p>
+  <h4>해방과 전쟁: 인수와 피란</h4>
+  <p class="col">해방 직후인 1945년 12월 총독부박물관을 인수해 국립박물관이 되었습니다. 5년 뒤 전쟁이 나자 중요 소장품을 부산으로 옮겼고, 휴전 뒤인 1953년 8월에 돌아왔습니다. 부산 가이드에게는 가장 쓸 만한 대목입니다.</p>
+  <h4>옮겨 다닌 시기: 덕수궁에서 중앙청까지</h4>
+  <p class="col">1955년 덕수궁 석조전, 1972년 경복궁 안 새 건물, 1986년 옛 총독부 청사로 옮겼습니다. 1995년 중앙청 철거가 시작되자 1996년 사회교육원으로 임시 이전했습니다. 한 건물에 오래 머물지 못한 시기입니다.</p>
+  <h4>용산 시대: 짓고, 돌려받고, 기증받다</h4>
+  <p class="col">1997년 기공해 2005년 10월 28일 개관했습니다. 2011년 의궤가 돌아왔고, 2021년 이건희 기증과 사유의 방이 이어졌으며, 2025년에는 관람객이 650만 명을 넘었습니다. 이 흐름은 3절에서 하나씩 자세히 봅니다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-3"><span class="num">3</span>깊이 읽기</h2>
+  <p class="col">국립중앙박물관만의 주제를 나누어 읽습니다. 앞쪽은 이사 역사와 부산, 용산 땅, 건물과 전시관의 구성이고, 가운데는 시대 구분과 유물 이야기, 뒤쪽은 반환·기증·소장처와 요즘의 박물관입니다. 2절의 전환점 가운데 한 사건을 깊게 다룬 것(부산 피란, 경천사탑, 외규장각 의궤, 이건희 기증)도 여기에 있습니다.</p>
+
+  <h3 id="s3-1">박물관이 옮겨 다닌 까닭</h3>
+  <p class="col">박물관의 이사 역사는 나라의 사정과 겹칩니다. 대한제국 황실이 세운 박물관이 일제에 넘어가 총독부박물관이 되었고, 해방 뒤에는 그 시설을 그대로 이어받았습니다. 그 뒤로는 전쟁, 임시 청사, 옛 총독부 청사 사용, 그 청사 철거가 이어졌습니다. 이전 표는 손님에게 보여줄 순서대로 정리한 것입니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">시기</th><th scope="col">장소</th><th scope="col">까닭</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1909</th><td>창경궁(제실박물관)</td><td>황실의 재정으로 세운 박물관. 순종 때입니다.</td></tr>
+        <tr><th scope="row">1915</th><td>경복궁 안(총독부박물관)</td><td>일제가 식민 통치 아래 새로 연 박물관. 좁은 임시 건물이었다고 전합니다.</td></tr>
+        <tr><th scope="row">1945</th><td>경복궁 안(국립박물관)</td><td>해방 직후 총독부박물관을 인수했습니다.</td></tr>
+        <tr><th scope="row">1950</th><td>부산 광복동 사무실</td><td>한국전쟁. 소장품 대피.</td></tr>
+        <tr><th scope="row">1953~1954</th><td>경복궁 청사, 남산분관</td><td>서울 복귀. 건물이 피해를 입어 곧바로 정상 운영이 어려웠습니다.</td></tr>
+        <tr><th scope="row">1955</th><td>덕수궁 석조전</td><td>전시 공간 확보.</td></tr>
+        <tr><th scope="row">1972</th><td>경복궁 안 새 건물(지금의 민속박물관)</td><td>국립중앙박물관으로 이름을 바꾸고 신축 건물로 이전.</td></tr>
+        <tr><th scope="row">1986</th><td>옛 총독부 청사(중앙청)</td><td>정부 부처가 옮겨 간 빈 건물을 고쳐 썼습니다.</td></tr>
+        <tr><th scope="row">1996</th><td>경복궁 안 사회교육원</td><td>중앙청 철거에 앞서 임시 이전. 소장품은 한때 벙커에 보관했습니다.</td></tr>
+        <tr><th scope="row">2005</th><td>용산</td><td>새 건물. 중앙청을 헐고 경복궁을 되살리는 사업과 함께 추진했습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-2">한국전쟁과 부산</h3>
+  <p class="col">부산에서 일하는 가이드가 이 박물관에서 가장 쓸 수 있는 이야기입니다. 아래 내용은 박물관 공식 연혁, 서울시 자료, 학술 논문 요약에서 확인한 범위입니다.</p>
+  <h4>유물을 옮긴 경위 <span class="han">1950~1953</span></h4>
+  <ul class="col">
+    <li><strong>언제:</strong> 1950년 12월입니다. 중국군이 개입해 서울을 다시 내주는 1·4후퇴 직전에 소장품을 급히 옮겼습니다.</li>
+    <li><strong>누가:</strong> 당시 국립박물관장 김재원 박사가 이끌었다는 연구가 있습니다. 미군의 차량과 철도를 지원받아 국립박물관과 덕수궁미술관의 중요 소장품을 옮겼다고 설명합니다.</li>
+    <li><strong>어디로:</strong> 임시 수도 부산입니다. 박물관 공식 연혁은 "광복동 사무실"에 보관했다고 적습니다. 광복동은 지금의 중구 광복로 일대입니다. 사무실이 있던 건물이 어디인지는 확인하지 못했습니다. <span class="tag">확인 필요</span></li>
+    <li><strong>왜 급했나:</strong> 1950년 6월부터 9월까지 서울이 북한군 치하에 있던 동안 주요 문화재가 북으로 옮겨질 뻔한 일을 겪었다는 점, 그 전에 경주분관 소장품을 미국으로 피신시킨 선례가 있다는 점이 배경이었다고 설명하는 논문이 있습니다.</li>
+    <li><strong>미국 반출 논의:</strong> 부산 도착 직후 소장품을 미국으로 보내는 방안이 논의되었으나 미국 정부의 반대로 중단되었다는 연구가 있습니다. 1951년 3월부터는 하와이 호놀룰루로 일부를 보내는 방안이 구체화되었다고 정리합니다. 설이 갈리고 세부는 논문마다 다르니 단정하지 마세요. <span class="tag">확인 필요</span></li>
+    <li><strong>부산에서 한 일:</strong> 보관만 한 것이 아니라 학술 강연회와 연구 발표회를 이어갔습니다. 정전 직전인 1953년에는 부산에서 현대미술작가초대전과 이조회화전을 열어, 피란민의 도시에 문화 행사를 이어 가려 했다고 전합니다.</li>
+    <li><strong>돌아옴:</strong> 1953년 7월 휴전 협정이 맺어지고 8월에 서울로 복귀했습니다.</li>
+  </ul>
+  <div class="terms-box col">
+    <p><strong>부산 가이드가 쓸 수 있는 한마디</strong></p>
+    <ul>
+      <li>"이 박물관의 보물들은 한국전쟁 때 우리 도시 부산 광복동에 몇 해 동안 머물렀습니다. 피란 수도 부산이 사람만 아니라 나라의 유물도 지켰습니다."</li>
+      <li>옮긴 유물의 정확한 품목과 상자 수는 확인하지 못했습니다. 숫자를 지어내지 말고 "중요 소장품"이라고만 말하세요.</li>
+    </ul>
+  </div>
+
+  <h3 id="s3-3">용산 땅의 역사</h3>
+  <p class="col">용산은 근대 이후 외국 군대가 머문 땅입니다. 일본군이 주둔했고, 해방 뒤에는 미군이 들어왔습니다. 1910년부터 1945년까지는 조선군 본부가 있었고, 1945년 9월 미군이 접수했습니다. 서울시 자료는 1952년 2월 기지를 미군에 정식으로 공여한 것으로 정리합니다.</p>
+  <ul class="col">
+    <li><strong>박물관 자리:</strong> 서울시 연표는 용산기지 안 미8군 골프장이 반환되어 옛 일본군 연병장 자리가 국립중앙박물관과 용산가족공원이 되었다고 설명합니다. 박물관은 서쪽, 공원은 동쪽입니다.</li>
+    <li><strong>1990년:</strong> 한미 양국이 기지 이전에 합의하면서 반환 논의가 시작되었습니다.</li>
+    <li><strong>1992년 11월:</strong> 골프장 부지 약 29만 7천㎡를 반환받았고 용산가족공원으로 꾸몄습니다. 미군이 일부를 계속 쓰겠다고 요청해 반환 면적은 처음 계획보다 줄었다는 연구도 있습니다.</li>
+    <li><strong>1993년 이후:</strong> 중앙청을 헐고 경복궁을 되살리는 사업과 함께 용산 신축이 확정되었습니다. 박물관 개관이 늦어진 까닭으로 헬기장 이전 문제를 꼽는 설명이 있으나 이는 보조 자료의 이야기입니다. <span class="tag">확인 필요</span></li>
+    <li><strong>반대편 이야기:</strong> 박물관 정원의 '미르'는 용(龍)을 뜻하는 옛말로, 용산이라는 지명에서 따왔습니다.</li>
+  </ul>
+
+  <h3 id="s3-4">건물과 마당</h3>
+  <p class="col">건물은 길이가 400m를 넘는 직선형입니다. 가운데가 크게 뚫려 있어 열린마당에서 건물 너머로 남산이 보입니다. 설계자 박승홍 건축가의 초기 스케치에 이미 열린마당과 거울못이 들어 있었다고 합니다. 설계 구상은 남산과 거울못 사이에 놓인 성곽 같은 건물입니다. 건물 자체를 크게 내세우기보다 주변 풍경을 건물 안으로 끌어들이는 쪽에 무게를 두었습니다.</p>
+  <h4>열린마당과 거울못 <span class="han">Open Plaza, Mirror Pond</span></h4>
+  <ul class="col">
+    <li><strong>열린마당:</strong> 거울못을 돌아 건물 앞에서 처음 만나는 마당입니다. 한옥의 마루를 본뜻으로 삼았다고 공식 누리집이 설명합니다. 방문객이 머물고 걷는 비어 있는 공간입니다.</li>
+    <li><strong>거울못:</strong> 건물이 못에 비친다고 붙은 이름입니다. 산과 물이 어우러지게 하는 전통 정원의 원리를 따랐습니다. 건물 뒤에는 산(남산), 앞에는 물이라는 배산임수의 배치입니다.</li>
+    <li><strong>청자정:</strong> 거울못 안의 정자로, 박물관 개관 100주년을 기념해 지었다고 합니다. <span class="tag">확인 필요</span></li>
+  </ul>
+  <figure>
+    <img src="img/nmk-plaza.jpg" width="1280" height="807" loading="lazy" alt="거울못 너머로 보이는 국립중앙박물관 건물 정면">
+    <figcaption>국립중앙박물관 정면
+      <span class="credit">사진: Jinah78 · CC BY-SA 3.0</span></figcaption>
+  </figure>
+  <h4>정원과 야외 전시 <span class="han">Outdoor</span></h4>
+  <ul class="col">
+    <li><strong>탑골마당:</strong> 통일신라부터 조선까지의 석탑, 석등, 부도를 배롱나무 사이에 세운 야외 전시입니다.</li>
+    <li><strong>석조물정원:</strong> 남계원 칠층석탑(국보 옛 100호)과 갈항사 동서 삼층석탑(국보 옛 99호)이 있습니다. 옛 번호는 서울시 자료에 따른 표기입니다.</li>
+    <li><strong>승탑의 길, 불상고개:</strong> 스님의 승탑과 탑비를 세운 길, 돌부처를 세운 완만한 고갯길입니다.</li>
+    <li><strong>미르폭포, 미르못, 미르다리, 미르정원:</strong> 폭포에서 흘러내린 물이 배롱나무못으로 이어집니다. 백매원, 수련못도 있습니다.</li>
+    <li><strong>양이정:</strong> 지붕에 청자 기와를 얹은 정자입니다. 『고려사』에 1157년에 비슷한 청자 기와 정자를 지었다는 기록이 있어 그것을 따랐다고 합니다. 현판 글씨도 『고려사』에서 따왔다고 합니다.</li>
+    <li><strong>옛 보신각 동종:</strong> 1985년까지 제야의 종으로 울리던 종입니다. 박물관 안내도에 보신각종이 표시되어 있습니다. 현재 놓인 자리는 방문 전에 확인하세요. <span class="tag">확인 필요</span></li>
+  </ul>
+
+  <h3 id="s3-5">전시관 구성</h3>
+  <p class="col">상설전시관은 동관에 있고, 1층 '역사의 길'이 남북 두 구역을 나누며 여러 층을 잇습니다. 서관에는 특별전시관, 어린이박물관, 극장 용, 상품관이 있습니다. 상설전시는 시대와 주제에 따라 크게 여섯 영역이고, 공식 누리집에는 사유의 방을 따로 올려 일곱 곳으로 보이기도 합니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">층</th><th scope="col">전시관</th><th scope="col">볼 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1층</th><td>선사·고대관</td><td>구석기, 신석기, 청동기, 초기철기, 삼국, 가야. 주먹도끼, 빗살무늬토기, 농경문 청동기, 금관과 금허리띠</td></tr>
+        <tr><th scope="row">1층</th><td>중·근세관</td><td>통일신라, 고려, 조선, 대한제국. 경천사 십층석탑, 외규장각 의궤, 대동여지도 목판</td></tr>
+        <tr><th scope="row">1층</th><td>역사의 길, 으뜸홀</td><td>건물 중심 통로와 안내 로비. 경천사탑이 이 통로 끝에 섭니다</td></tr>
+        <tr><th scope="row">2층</th><td>서화관</td><td>그림과 글씨. 김홍도 풍속도첩 같은 작품은 기간을 정해 전시합니다. 일부 전시실은 보수 중 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">2층</th><td>기증관</td><td>개인이 박물관에 기증한 작품을 모은 전시. 이건희 기증품도 이곳과 서화관에서 만납니다</td></tr>
+        <tr><th scope="row">2층</th><td>사유의 방</td><td>반가사유상 두 점. 2021년 개관</td></tr>
+        <tr><th scope="row">3층</th><td>조각·공예관</td><td>불교 조각, 고려청자, 분청사기, 백자. 감산사 불상, 청자 향로, 달항아리</td></tr>
+        <tr><th scope="row">3층</th><td>세계문화관(아시아)</td><td>중앙아시아, 인도(간다라), 중국, 일본, 동남아시아</td></tr>
+        <tr><th scope="row">서관 1층</th><td>어린이박물관, 특별전시관 1</td><td>한국사와 전통문화 체험, 외국 유물 같은 기획전</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h4>디지털 실감 영상관 <span class="han">Immersive Digital Gallery</span></h4>
+  <p class="col">2층 서화실 앞 휴게 공간에 있는 '명품 실감'은 100인치 8K 화면으로 소장품을 입체로 보여줍니다. 손님이 돌리고 확대할 수 있어 진열장에서는 안 보이는 뒷면과 세부를 볼 수 있습니다. 자율 관람이고, 소독과 점검 시간이 있습니다. 목록에는 주먹도끼, 금관, 청자 향로, 대동여지도, 반가사유상 등 29종이 올라 있습니다. 또 2020년 5월에 문을 연 '실감 영상관'이 경천사탑 벽면에 빛 영상을 비춘다고 안내했습니다. 상영 요일과 시간은 바뀌니 확인하세요. <span class="tag">확인 필요</span></p>
+
+  <h3 id="s3-6">한국사 시대 구분</h3>
+  <p class="col">박물관은 시대순으로 걷는 곳입니다. 아래 표를 머릿속에 넣고 시작하면 손님이 "이게 몇 년쯤 것이냐"고 물을 때 바로 답할 수 있습니다. 연도는 통설을 쓴 개략값이고 학계마다 몇백 년 차이가 있는 구간도 있습니다. 구석기와 신석기의 시작 연대는 자료마다 다릅니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">시대</th><th scope="col">시기(개략)</th><th scope="col">영어</th><th scope="col">대표 유물</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">구석기</th><td>약 70만 년 전~기원전 약 8000</td><td>Paleolithic</td><td>연천 전곡리 주먹도끼</td></tr>
+        <tr><th scope="row">신석기</th><td>기원전 약 8000~약 1500</td><td>Neolithic (Jeulmun)</td><td>빗살무늬토기</td></tr>
+        <tr><th scope="row">청동기</th><td>기원전 약 2000~1500부터</td><td>Bronze Age (Mumun)</td><td>농경문 청동기, 비파형동검</td></tr>
+        <tr><th scope="row">초기철기</th><td>기원전 약 400~기원전 1세기</td><td>Early Iron Age</td><td>다호리 1호분 유물</td></tr>
+        <tr><th scope="row">삼국</th><td>기원전 1세기~기원후 7세기</td><td>Three Kingdoms (Goguryeo, Baekje, Silla)</td><td>신라 금관, 호우명 그릇, 진흥왕 순수비</td></tr>
+        <tr><th scope="row">가야</th><td>1세기~562</td><td>Gaya confederacy</td><td>갑옷과 투구</td></tr>
+        <tr><th scope="row">통일신라</th><td>676~935</td><td>Unified Silla</td><td>감산사 불상 두 점(719)</td></tr>
+        <tr><th scope="row">발해</th><td>698~926</td><td>Balhae</td><td>(상설전시에서 짧게 다룹니다)</td></tr>
+        <tr><th scope="row">고려</th><td>918~1392</td><td>Goryeo</td><td>경천사탑(1348), 청자 향로</td></tr>
+        <tr><th scope="row">조선</th><td>1392~1897</td><td>Joseon</td><td>달항아리, 김홍도 풍속도첩, 의궤, 대동여지도(1861)</td></tr>
+        <tr><th scope="row">대한제국</th><td>1897~1910</td><td>Korean Empire</td><td>황제 어보(어새) 등 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-7">꼭 볼 유물</h3>
+  <p class="col">국립중앙박물관 누리집은 상설전시 '30선' 코스를 소개합니다. 1층에서 주먹도끼, 빗살무늬토기, 농경문 청동기, 다호리 1호분 유물, 호우명 그릇, 가야 갑옷과 투구, 금관과 금허리띠, 경천사탑, 철불, 재조대장경 인쇄본, 한글 금속활자, 김정호 지도 목판, 의궤, 황제 어보를 짚고, 2층에서 낭공대사탑비, 변상도, 손기정 투구, 3층에서 감산사 불상, 반가사유상, 청자 향로, 거북 모양 병, 달항아리, 간다라 보살상, 겐지모노가타리 화첩 등을 짚습니다. 아래는 그 가운데 손님이 반응하는 열여섯 점입니다. 소장품은 대여와 교체가 있으니 방문 전에 확인하세요.</p>
+  <h4>연천 전곡리 주먹도끼 <span class="han">Handaxe</span></h4>
+  <ul class="col">
+    <li><strong>시대와 지정:</strong> 구석기 시대. 유적은 사적(옛 제268호)입니다.</li>
+    <li><strong>어디서:</strong> 경기도 연천 전곡리. 1978년 동두천에 근무하던 미군 병사 그레그 보웬이 석기를 발견해 학계에 알렸습니다.</li>
+    <li><strong>볼 것:</strong> 한쪽 끝은 뾰족하고 반대쪽은 손에 쥐게 양면을 떼어 낸 석기입니다.</li>
+    <li><strong>손님에게:</strong> 유럽과 아프리카에서 흔한 형태의 주먹도끼가 동북아시아에서 처음 확인된 곳입니다.</li>
+  </ul>
+  <h4>빗살무늬토기 <span class="han">Comb-pattern pottery</span></h4>
+  <ul class="col">
+    <li><strong>시대:</strong> 신석기 시대. 기원전 8000년경부터 1500년경까지의 토기를 가리킵니다.</li>
+    <li><strong>볼 것:</strong> 바닥이 뾰족하거나 둥근 그릇에 빗 모양 도구로 새긴 무늬입니다. 바닥이 뾰족한 까닭은 모래나 흙에 꽂아 세우기 좋아서라는 설명이 널리 쓰입니다.</li>
+    <li><strong>부산과 잇기:</strong> 부산 영도 동삼동 패총은 신석기 시대 유적으로 사적(옛 제266호)입니다. 같은 시대 사람들이 부산 바닷가에서도 살았다고 말해 주세요.</li>
+  </ul>
+  <figure>
+    <img src="img/nmk-comb.jpg" width="1280" height="859" loading="lazy" alt="빗 모양 도구로 무늬를 새긴 신석기 시대 빗살무늬토기">
+    <figcaption>빗살무늬토기 (서울 암사동 출토)
+      <span class="credit">사진: Asfreeas · CC BY-SA 3.0</span></figcaption>
+  </figure>
+  <h4>농경문 청동기 <span class="han">Bronze ritual object with farming scenes</span></h4>
+  <ul class="col">
+    <li><strong>시대와 지정:</strong> 초기철기 시대(박물관은 기원전 5~4세기, 민족문화대백과는 기원전 3세기 무렵으로 봅니다). 보물입니다.</li>
+    <li><strong>어디서:</strong> 대전에서 나온 것으로 전합니다. 1967년 대전 괴정동 돌널무덤에서 다른 청동기가 쏟아져 나온 일과 이어서 설명하기도 합니다.</li>
+    <li><strong>볼 것:</strong> 한쪽 면은 따비로 밭을 가는 사람과 괭이질하는 사람, 다른 면은 나뭇가지에 앉은 새입니다.</li>
+    <li><strong>손님에게:</strong> 오른쪽을 봄갈이, 왼쪽을 가을걷이로 보는 해석이 있습니다. 새는 솟대를 닮았다는 풀이가 있어 제사 도구였다는 견해가 가장 설득력 있게 이야기됩니다. 용도는 아직 단정되지 않았습니다.</li>
+  </ul>
+  <h4>호우명 그릇 <span class="han">Bronze bowl with the inscription "Hou"</span></h4>
+  <ul class="col">
+    <li><strong>시대:</strong> 삼국시대. 신라 고분(경주 호우총)에서 나왔습니다.</li>
+    <li><strong>볼 것:</strong> 바닥에 새긴 글자에 고구려 광개토대왕을 가리키는 표현이 있어, 415년 무렵 고구려가 만든 그릇이 신라 무덤에 들어갔다고 해석합니다. <span class="tag">확인 필요</span></li>
+    <li><strong>손님에게:</strong> 신라와 고구려의 관계를 보여 주는 글자 있는 유물입니다. 1946년 해방 직후 우리 손으로 한 첫 발굴 가운데 하나라는 이야기가 따릅니다. <span class="tag">확인 필요</span></li>
+  </ul>
+  <h4>신라 금관과 금허리띠 <span class="han">Gold crown and gold belt</span></h4>
+  <ul class="col">
+    <li><strong>시대와 지정:</strong> 5세기 말~6세기 초 신라. 이 박물관의 금관은 경주 금령총과 서봉총에서 나온 것으로 모두 보물입니다. 국보 금관은 대부분 국립경주박물관에 있습니다. 어느 쪽이 지금 전시 중인지는 확인하세요. <span class="tag">확인 필요</span></li>
+    <li><strong>어디서:</strong> 금령총은 지름 15cm쯤 되는 작은 금관으로, 곡옥 장식이 없고 허리띠는 과판 23점, 길이 약 74cm입니다. 서봉총(경주 노서동 129호분)은 1926년 발굴 때 스웨덴 황태자 구스타프 아돌프가 참관해 이름 붙었고, 가운데에 세 마리 봉황 장식이 있어 다른 금관과 구별됩니다.</li>
+    <li><strong>볼 것:</strong> 나뭇가지 모양 세움 장식, 사슴뿔 모양 장식, 달린 곡옥과 얇은 금판 장식(달개)입니다. 성분 분석에서 신라 금관 여섯 점은 모두 금과 은의 합금이었습니다.</li>
+    <li><strong>손님에게:</strong> 실제로 머리에 썼는지, 무덤에 넣으려고 만들었는지는 학자마다 의견이 갈립니다. 현존하는 신라 금관은 여섯 점입니다.</li>
+  </ul>
+  <figure class="portrait">
+    <img src="img/nmk-crown.jpg" width="933" height="1400" loading="lazy" alt="나뭇가지 모양 세움 장식이 솟은 신라 금관">
+    <figcaption>신라 금관 (2015년 국립중앙박물관 신라실)
+      <span class="credit">사진: Gary Todd · CC0</span></figcaption>
+  </figure>
+  <h4>가야와 백제 <span class="han">Gaya, Baekje</span></h4>
+  <ul class="col">
+    <li><strong>가야:</strong> 상설전시 30선에 가야 갑옷과 투구가 들어 있습니다. 철을 잘 다룬 가야를 보여 줍니다.</li>
+    <li><strong>백제:</strong> 박물관 코스 안내에 무령왕릉 출토 금제 관식이 올라 있지만, 무령왕과 왕비의 관식은 국립공주박물관 소장품으로 알려져 있습니다. 전시되어 있다면 대여일 수 있으니 확인하세요. <span class="tag">확인 필요</span> 백제 하면 금동대향로는 부여, 무령왕릉은 공주입니다. 아래 소장처 표를 보세요.</li>
+  </ul>
+  <h4>진흥왕 순수비 <span class="han">Monument for King Jinheung's inspection tour</span></h4>
+  <ul class="col">
+    <li><strong>시대와 지정:</strong> 6세기 신라(561~568년 사이로 추정). 국보(옛 제3호).</li>
+    <li><strong>어디서:</strong> 서울 북한산 비봉 꼭대기에 서 있었습니다. 현재 높이 1.54m, 너비 69cm. 비를 지키려고 1972년에 박물관으로 옮겼고, 2006년 비봉에는 강화도 화강암으로 만든 복제비를 세웠습니다. 원래 자리는 사적(옛 제228호)입니다.</li>
+    <li><strong>손님에게:</strong> 신라가 한강 유역까지 차지했음을 보여 주는 증거입니다. 지금 북한산에 있는 것은 복제비이니, 진짜를 보려면 박물관으로 오라고 하세요. 추사 김정희가 판독했다는 이야기도 전합니다. <span class="tag">확인 필요</span></li>
+  </ul>
+  <figure class="portrait">
+    <img src="img/nmk-stele.jpg" width="1117" height="1400" loading="lazy" alt="북한산에서 옮겨 온 신라 진흥왕 순수비">
+    <figcaption>북한산 신라 진흥왕 순수비
+      <span class="credit">사진: National Museum of Korea · KOGL Type 1</span></figcaption>
+  </figure>
+
+  <h3 id="s3-8">사유의 방과 반가사유상</h3>
+  <p class="col">2021년 11월 12일 2층에 '사유의 방'이 열렸습니다. 이전 전시 공간 60㎡를 약 8배인 439㎡로 넓혔고, 건축가 최욱(원오원 아키텍스)이 설계했습니다. 어두운 미디어아트 복도에서 눈이 어둠에 익고, 바닥과 벽이 기울어 있고, 전시대는 타원형입니다. 돔 천장은 우주를 본떴고 조명 46개와 알루미늄 막대 약 2만 1천 개를 쓴 것으로 알려져 있으며, 벽은 손으로 바른 황토색 흙벽입니다. 바닥에는 눈치채기 어려운 1도 경사가 있고, 지정 관람 자리는 불상 뒤쪽 바닥보다 0.2m 높은 곳입니다. 여기서 보면 잔잔한 미소와 굽은 등이 한눈에 들어옵니다. 설명은 들어가기 전에 끝내고 안에서는 말없이 보게 하세요.</p>
+  <figure class="portrait">
+    <img src="img/nmk-pensive.jpg" width="840" height="1400" loading="lazy" alt="한쪽 다리를 무릎에 올리고 손가락을 뺨에 댄 금동 반가사유상">
+    <figcaption>금동 반가사유상
+      <span class="credit">사진: 국립중앙박물관 · KOGL Type 1</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">옛 제78호</th><th scope="col">옛 제83호</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">이름</th><td>금동미륵보살반가사유상</td><td>금동미륵보살반가사유상(삼산관 반가사유상)</td></tr>
+        <tr><th scope="row">높이</th><td>83.2cm</td><td>93.5cm</td></tr>
+        <tr><th scope="row">시기</th><td>6세기 중후반(추정)</td><td>7세기 전반(추정)</td></tr>
+        <tr><th scope="row">머리 장식</th><td>높고 화려한 보관</td><td>세 개의 둥근 산 모양을 이룬 삼산관</td></tr>
+        <tr><th scope="row">몸</th><td>상체에 옷을 두른 모습. 날씬하고 장식이 많음</td><td>상체에는 목걸이 정도. 몸이 두툼하고 튼튼하게 만들어 단순하고 균형 잡힘</td></tr>
+        <tr><th scope="row">지정</th><td>1962년 12월 20일 국보</td><td>1962년 12월 20일 국보</td></tr>
+        <tr><th scope="row">나온 곳</th><td>알려지지 않음</td><td>알려지지 않음. 덕수궁미술관에 오래 있었다고 전함</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="col">
+    <li><strong>자료 차이:</strong> 두 점의 제작 시기를 한 자료는 둘 다 7세기로 적고, 어떤 자료는 50년쯤 떨어진 두 시기로 나눕니다. 기록이 없어 모두 추정입니다.</li>
+    <li><strong>일본과의 관계:</strong> 교토 고류지의 목조 반가사유상과 닮아 일본 손님이 특히 관심을 보입니다. 닮았다는 말만 하고 어느 쪽이 먼저라고 단정하지 마세요.</li>
+    <li><strong>손님에게:</strong> 한쪽 다리를 무릎에 올리고 손가락을 뺨에 댄 채 생각에 잠긴 모습입니다. 이 상은 미륵보살, 곧 먼 미래에 부처가 될 존재가 깨달음을 앞두고 생각하는 모습으로 풉니다.</li>
+  </ul>
+  <div class="terms-box col">
+    <p><strong>번호를 쓸 때 주의</strong></p>
+    <ul>
+      <li>2021년에 국보와 보물의 지정번호가 폐지되어 지금은 이름과 종목으로 부릅니다. 손님이 가진 안내서에는 "국보 제78호" 같은 옛 번호가 있으니 옛 번호라고 알려 주세요.</li>
+    </ul>
+  </div>
+
+  <h3 id="s3-9">불상과 석탑</h3>
+  <h4>감산사 석조 미륵보살입상과 아미타여래입상 <span class="han">Gamsansa Maitreya and Amitabha</span></h4>
+  <ul class="col">
+    <li><strong>시대와 지정:</strong> 통일신라 719년. 두 점 모두 국보입니다. 옛 번호는 81호와 82호이나 자료마다 어느 쪽이 어느 번호인지 다릅니다.</li>
+    <li><strong>어디서:</strong> 경주 감산사 터. 1915년 서울로 옮겨 왔습니다.</li>
+    <li><strong>볼 것:</strong> 광배 뒷면에 새긴 명문입니다. 아미타여래는 21행 391자, 미륵보살은 22행 381자입니다. 중아찬 김지성이 돌아가신 어머니(관초리 부인)를 위해 미륵보살을, 아버지(인장 일길간)를 위해 아미타여래를 만들었다고 적었습니다. 김지성은 67세에 벼슬에서 물러나 감산사를 세웠다고 전합니다.</li>
+    <li><strong>손님에게:</strong> 부모를 위한 효심이 새겨진 불상입니다. 굽타 양식의 영향과 신라의 미의식이 함께 읽힌다고 평가합니다.</li>
+  </ul>
+  <figure class="portrait">
+    <img src="img/nmk-gamsansa.jpg" width="933" height="1400" loading="lazy" alt="통일신라 감산사 터에서 옮겨 온 석조 미륵보살입상">
+    <figcaption>감산사 석조 미륵보살입상
+      <span class="credit">사진: Korea.net · CC BY-SA 2.0</span></figcaption>
+  </figure>
+  <h4>경천사 십층석탑 <span class="han">Ten-story stone pagoda from Gyeongcheonsa Temple Site</span></h4>
+  <ul class="col">
+    <li><strong>시대와 지정:</strong> 고려 1348년(충목왕 4년). 국보(옛 제86호), 1962년 12월 20일 지정.</li>
+    <li><strong>어디서:</strong> 개성 경천사 터. 높이 13.5m, 10층, 회색 대리석입니다. 한국 석탑은 대개 화강암이라 드문 재료입니다. 첫 층 몸돌 글에 1348년이 적혀 있고, 원 황실의 장수를 비는 뜻이 있었다는 설명이 있습니다. 조선 원각사지 십층석탑의 바탕이 된 탑으로 흔히 말합니다. <span class="tag">확인 필요</span></li>
+    <li><strong>손님에게:</strong> 층마다 부처와 보살, 불교 이야기를 가득 새긴 탑입니다. 대리석이라 산성비에 약해 야외에서 실내로 들어왔습니다.</li>
+  </ul>
+  <figure class="portrait">
+    <img src="img/nmk-pagoda.jpg" width="931" height="1400" loading="lazy" alt="역사의 길에 선 회색 대리석 경천사 십층석탑">
+    <figcaption>경천사 십층석탑
+      <span class="credit">사진: Tristan Surtel · CC BY-SA 4.0</span></figcaption>
+  </figure>
+
+  <h3 id="s3-10">경천사탑이 겪은 일</h3>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era"><th colspan="2" scope="colgroup">반출과 반환</th></tr>
+        <tr><td class="year">1348</td><td>개성 경천사에 세웠습니다.</td></tr>
+        <tr><td class="year">1907</td><td>일본 궁내대신 다나카 미쓰아키가 순종의 혼례 때 방한해 탑을 해체해 일본으로 가져갔습니다.</td></tr>
+        <tr><td class="year">1907 직후</td><td>대한매일신보의 어니스트 베델과 호머 헐버트 등이 이 일을 알렸고, 국내외 여론이 불거졌다고 설명합니다. 일본 안에서도 비판이 있었습니다.</td></tr>
+        <tr><td class="year">1916</td><td>조선총독부가 불법 반출 문제를 조사했습니다.</td></tr>
+        <tr><td class="year">1918.11.15</td><td>탑이 한반도로 돌아왔습니다. 훼손이 심해 경복궁 근정전 회랑에 쌓아 두었습니다.</td></tr>
+        <tr class="era"><th colspan="2" scope="colgroup">복원</th></tr>
+        <tr><td class="year">1960</td><td>경복궁에 복원해 세웠습니다.</td></tr>
+        <tr><td class="year">1962</td><td>국보 지정.</td></tr>
+        <tr><td class="year">1995</td><td>산성비와 시멘트 때문에 대리석이 상해 해체했습니다. 10년 넘게 보존 처리를 했습니다.</td></tr>
+        <tr><td class="year">2005</td><td>국립중앙박물관 1층 '역사의 길'에 다시 세웠습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">손님에게는 이렇게 정리해 주세요. "1907년 일본 고위 관리가 가져갔고, 1918년에 돌아왔습니다. 그런데 돌려받은 탑은 거의 조각난 상태였고 복원에 반세기 가까이 걸렸습니다." 반출 과정의 책임을 평가하는 말은 하지 말고 연도와 사실만 전합니다.</p>
+
+  <h3 id="s3-11">그림, 지도, 도자기</h3>
+  <h4>고려청자 <span class="han">Celadon</span></h4>
+  <ul class="col">
+    <li><strong>청자 투각 칠보무늬 향로:</strong> 12세기 고려 전성기. 국보. 높이 15.3cm, 지름 11.5cm로 작습니다. 뚜껑에 칠보무늬 구멍을 뚫어 향 연기가 나오게 했고, 아래에서 토끼 세 마리가 향로를 받치고 있습니다. 손님에게는 "토끼 세 마리를 찾아보세요"라고 하면 됩니다.</li>
+    <li><strong>청자실:</strong> 3층 청자실에 국보 다섯 점이 있다고 소개한 보도가 있습니다. 청자의 비취색을 '비색'이라 불렀고 당시 중국에서도 으뜸으로 쳤습니다.</li>
+    <li><strong>거북 모양 병:</strong> 박물관 30선에 들어 있습니다. 거북이 모양 주전자류입니다.</li>
+  </ul>
+  <figure>
+    <img src="img/nmk-celadon.jpg" width="1280" height="960" loading="lazy" alt="뚜껑에 칠보무늬 구멍을 뚫은 고려청자 투각 향로">
+    <figcaption>청자 투각 칠보무늬 뚜껑 향로
+      <span class="credit">사진: 작가 미상 · CC BY 4.0</span></figcaption>
+  </figure>
+  <h4>분청사기 <span class="han">Buncheong ware</span></h4>
+  <ul class="col">
+    <li>고려청자의 전통이 조선 초기에 흰 흙을 바른 회청색 그릇으로 이어진 것입니다. 이 박물관에 분청사기 박지 철채 모란문 자라병(국보, 1991년 지정)과 분청사기 음각 어문 편병(국보, 1974년 지정)이 있다고 합니다. 박지는 바탕을 긁어내 무늬를 드러내는 기법입니다.</li>
+    <li>손님에게는 "자유분방하고 현대 미술 같은 그릇"이라고 말하면 반응이 좋습니다.</li>
+  </ul>
+  <h4>백자 달항아리 <span class="han">White porcelain moon jar</span></h4>
+  <ul class="col">
+    <li><strong>시대와 지정:</strong> 조선 18세기. 보물(옛 제1437호). 높이 약 41cm, 몸통 지름 약 40cm.</li>
+    <li><strong>볼 것:</strong> 흰 흙으로 위아래를 따로 빚어 붙여 완전한 원이 아닙니다. 그 어긋남을 한국 미의 상징으로 봅니다. 분청사기·백자실에서 이 한 점이 전시실의 주인공입니다.</li>
+    <li><strong>혼동 주의:</strong> 국보 달항아리(옛 제309호, 높이 44.5cm)는 삼성미술관 리움 소장입니다. 국립중앙박물관 것은 보물입니다.</li>
+  </ul>
+  <figure>
+    <img src="img/nmk-moonjar.jpg" width="1280" height="853" loading="lazy" alt="둥글고 하얀 조선 백자 달항아리">
+    <figcaption>백자 달항아리
+      <span class="credit">사진: National Museum of Korea · KOGL Type 1</span></figcaption>
+  </figure>
+  <h4>단원풍속도첩 <span class="han">Album of genre paintings by Kim Hong-do</span></h4>
+  <ul class="col">
+    <li><strong>시대와 지정:</strong> 조선 18세기 후반. 보물. 25점짜리 화첩입니다.</li>
+    <li><strong>볼 것:</strong> '씨름', '서당', '무동' 같은 일상 장면입니다. 씨름 그림은 구도가 원형으로 둘러앉은 구경꾼과 한가운데 두 사람, 엿 파는 소년까지 잘 알려져 있습니다.</li>
+    <li><strong>전시:</strong> 서화는 교체 전시입니다. 2026년 5월 4일부터 8월 2일까지는 25점 가운데 11점이 나왔습니다. 지금 걸려 있는지는 확인하세요.</li>
+  </ul>
+  <h4>대동여지도 목판 <span class="han">Daedongyeojido woodblocks</span></h4>
+  <ul class="col">
+    <li><strong>시대와 지정:</strong> 1861년 김정호가 펴낸 지도의 인쇄용 목판. 현존 12매 가운데 박물관이 11매를 갖고 있고 보물로 지정되었습니다. 1923년 총독부박물관이 구입한 것입니다.</li>
+    <li><strong>볼 것:</strong> 한반도를 남북으로 22층으로 나누고 각 층을 접어 이어 붙이는 방식으로 인쇄한 지도입니다. 2026년 2월 '역사의 길' 벽면에 영인본이 공개되었습니다. <span class="tag">확인 필요</span></li>
+  </ul>
+  <h4>손기정 기증 고대 그리스 청동 투구 <span class="han">Bronze Greek helmet donated by Son Kee-chung</span></h4>
+  <ul class="col">
+    <li><strong>시대와 지정:</strong> 기원전 6세기 코린토스식. 높이 약 23cm. 보물(옛 제904호, 1987년 지정). 서양 유물 최초의 보물 지정으로 알려져 있습니다.</li>
+    <li><strong>사연:</strong> 1936년 베를린 올림픽 마라톤 우승자에게 주기로 한 부상이었지만, IOC의 아마추어 규정으로 전달되지 않고 독일 박물관에 있었습니다. 1986년 베를린 올림픽 50주년을 맞아 손기정에게 돌아왔고, 손기정이 "우리 민족의 것"이라며 국가에 기증했다고 전합니다. 기증 연도는 자료마다 다릅니다. <span class="tag">확인 필요</span></li>
+    <li><strong>손님에게:</strong> 1936년의 일장기 이야기까지 가면 길어지니 "일제강점기에 우승했고 50년 만에 돌아온 투구"로 정리하세요.</li>
+  </ul>
+  <figure class="portrait">
+    <img src="img/nmk-helmet.jpg" width="960" height="1185" loading="lazy" alt="손기정이 기증한 고대 그리스 청동 투구">
+    <figcaption>손기정이 기증한 고대 그리스 청동 투구
+      <span class="credit">사진: National Museum of Korea · KOGL Type 1</span></figcaption>
+  </figure>
+
+  <h3 id="s3-12">외규장각 의궤의 약탈과 반환</h3>
+  <p class="col">의궤는 조선 왕실의 혼례, 장례, 즉위 같은 큰 행사를 글과 그림으로 기록한 책입니다. 외규장각은 정조가 1782년 강화도에 세운 왕실 도서관 분관이고, 왕이 보도록 만든 어람용 의궤를 많이 보관했습니다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era"><th colspan="2" scope="colgroup">약탈에서 반환까지</th></tr>
+        <tr><td class="year">1782</td><td>정조가 강화도에 외규장각을 세웠습니다.</td></tr>
+        <tr><td class="year">1866</td><td>병인양요. 프랑스 극동함대 사령관 로즈 제독의 군대가 건물을 불태우고 의궤를 포함한 340책을 가져갔습니다. 5천 권 넘는 책이 불탔다고 합니다.</td></tr>
+        <tr><td class="year">1975</td><td>프랑스 국립도서관에서 일하던 박병선 박사가 이 책들이 그곳에 있음을 밝혔습니다.</td></tr>
+        <tr><td class="year">1993</td><td>프랑스 미테랑 대통령이 방한하며 휘경원원소도감의궤 상권 1책을 돌려주고 전체 반환을 약속했지만 합의에 이르지 못했습니다.</td></tr>
+        <tr><td class="year">2010.11</td><td>서울 G20 정상회의 때 이명박 대통령과 사르코지 대통령이 5년마다 갱신하는 대여 방식으로 합의했습니다.</td></tr>
+        <tr><td class="year">2011.4~5</td><td>4월 14일 첫 도착을 시작으로 네 차례로 나누어 들어왔고 5월 27일 297책이 모두 돌아왔습니다. 145년 만이었습니다. 용산 박물관 수장고로 옮겼습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="col">
+    <li><strong>법적 성격:</strong> 영구 반환이 아니라 5년 단위 갱신 대여입니다. 정부는 사실상 영구 반환이라고 설명했고, 일시 대출이 아니냐는 우려도 있었습니다. 손님이 "완전히 돌려받았느냐"고 물으면 이 사실을 그대로 전하세요.</li>
+    <li><strong>손님에게:</strong> 박병선 박사 이야기를 곁들이면 좋습니다. 1972년 직지심체요절을 파리 전시회에 알린 분이기도 합니다. 2011년 11월에 별세했습니다. 의궤가 돌아온 해에 돌아가신 셈입니다.</li>
+    <li><strong>볼 것:</strong> 의궤는 1층 역사의 길 쪽 코스에 있습니다. 종이 책이라 전시본이 바뀝니다.</li>
+  </ul>
+
+  <h3 id="s3-13">이건희 기증</h3>
+  <ul class="col">
+    <li><strong>언제:</strong> 2021년 4월 28일 삼성가가 발표했습니다. 전체 약 2만 3천 점, 국립중앙박물관 몫은 약 2만 1,600여 점이고 국가지정문화재 60건(국보 14건, 보물 46건으로 보도)입니다. 감정 평가액은 2조~3조 원대로 보도되었습니다. <span class="tag">확인 필요</span></li>
+    <li><strong>대표작:</strong> 정선의 인왕제색도(국보), 김홍도의 추성부도(보물), 고려 불화 천수관음보살도, 금동 보살 삼존상, 고려 후기 화엄경 사경 등이 거론됩니다. 인왕제색도는 서화실에서 만납니다.</li>
+    <li><strong>손님에게:</strong> 한 사람이 모은 작품이 국가에 간 사례로는 최대 규모라고 소개했습니다. 기증 이후 박물관은 특별전과 기증관 상설전시로 보여 주고 있습니다. 새 기증관 건립 계획은 보도에 나왔으나 진행 상황은 확인하세요. <span class="tag">확인 필요</span></li>
+  </ul>
+
+  <h3 id="s3-14">여기에 없는 유물</h3>
+  <p class="col">손님이 가장 자주 하는 말은 "그거 여기 있죠?"입니다. 방문 전 소장처를 표로 익혀 두세요. 소장처는 대여와 이전이 있을 수 있습니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">유물</th><th scope="col">실제로 있는 곳</th><th scope="col">참고</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">백제 금동대향로</th><td>국립부여박물관</td><td>1993년 부여 능산리 절터에서 발굴했습니다. 국보 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">무령왕릉 유물(금제 관식 등)</th><td>국립공주박물관</td><td>왕과 왕비의 금제 관식은 국보입니다. 중앙박물관 안내에 올라 있을 수 있으니 확인</td></tr>
+        <tr><th scope="row">석굴암</th><td>경주 토함산(현지)</td><td>불국사와 함께 세계유산입니다. 박물관에는 없습니다</td></tr>
+        <tr><th scope="row">첨성대</th><td>경주(현지)</td><td>움직일 수 없는 건축물입니다</td></tr>
+        <tr><th scope="row">천마총 금관, 황남대총 금관, 금관총 금관</th><td>국립경주박물관</td><td>중앙박물관의 금관은 금령총과 서봉총 것입니다</td></tr>
+        <tr><th scope="row">성덕대왕신종(에밀레종)</th><td>국립경주박물관</td><td>마당에 있습니다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">훈민정음 해례본</th><td>간송 소장본(서울, 간송미술문화재단)</td><td>국보. 한글 이야기는 박물관의 한글 금속활자와 이웃 한글박물관에서 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">직지심체요절</th><td>프랑스 국립도서관</td><td>세계에서 가장 오래된 금속활자 인쇄본. 박병선 박사와 이어 설명</td></tr>
+        <tr><th scope="row">팔만대장경</th><td>합천 해인사</td><td>세계유산. 박물관에는 재조대장경 인쇄본이 있습니다</td></tr>
+        <tr><th scope="row">몽유도원도</th><td>일본 덴리대 도서관</td><td>안평대군의 꿈을 그린 그림. 한국에 없습니다 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-15">이웃 시설</h3>
+  <ul class="col">
+    <li><strong>어린이박물관:</strong> 서관 1층에 있고 한국사와 전통문화를 체험하는 전시실입니다. 운영 시간과 예약 여부는 확인하세요. <span class="tag">확인 필요</span></li>
+    <li><strong>국립한글박물관:</strong> 박물관 지도에 같은 구역으로 표시되는 이웃 박물관입니다. 한글박물관 누리집은 화재 피해 복구와 증축 공사로 문을 닫았고 2028년 하반기까지 휴관한다고 안내합니다. 전시와 교육은 외부 장소에서 진행합니다. <span class="tag">확인 필요</span> 손님에게 한글 이야기가 필요하면 중앙박물관의 한글 금속활자를 쓰세요.</li>
+    <li><strong>극장 용:</strong> 805석 규모의 공연장입니다. 서관에 있습니다.</li>
+    <li><strong>상품관:</strong> 세 곳입니다. 1호점은 서관 1층 으뜸홀 옆, 2호점은 상설전시관 1층 중앙, 뮷즈 브랜드관은 상설전시관 3층 중앙에 있습니다.</li>
+    <li><strong>용산어린이정원:</strong> 박물관 지도에 표시됩니다. 박물관 바깥 구역입니다.</li>
+  </ul>
+
+  <h3 id="s3-16">요즘의 박물관</h3>
+  <h4>관람객 증가 <span class="han">Visitors</span></h4>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">연도</th><th scope="col">내용</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">2023</th><td>관람객 약 418만 명(역대 최고였다고 소개). <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">2024</th><td>약 380만 명(아트 뉴스페이퍼 인용 보도). <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">2025.10.17</th><td>501만 명 돌파. 역대 최다 기록.</td></tr>
+        <tr><th scope="row">2025.12.11</th><td>600만 명 돌파.</td></tr>
+        <tr><th scope="row">2025 연간</th><td>6,507,483명. 박물관이 2026년 4월 1일 발표. 아트 뉴스페이퍼 집계로 루브르(약 904만 6천), 바티칸 박물관(약 693만 4천)에 이어 세계 3위. 대영박물관(약 644만)과 메트로폴리탄(약 598만)보다 많았습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h4>뮷즈 <span class="han">MU:DS, museum merchandise</span></h4>
+  <ul class="col">
+    <li>국립박물관문화재단이 2025년 박물관 상품(뮷즈) 연매출을 약 413억 원으로 발표했습니다. 사상 처음으로 400억 원을 넘었습니다.</li>
+    <li>2025년 상반기에는 월 20억 원대였다가 6월에 넷플릭스 애니메이션 『케이팝 데몬 헌터스』가 공개된 뒤 7월 약 49억 6천만 원, 8월 약 52억 8천만 원으로 뛰었다고 보도되었습니다. 2026년 상반기에도 약 218억 원입니다.</li>
+    <li>대표 상품은 반가사유상 미니어처입니다. 2026년 상반기에 약 1만 2천 개, 누적 약 6만 1천 개가 팔렸다고 보도되었습니다.</li>
+  </ul>
+  <div class="terms-box col">
+    <p><strong>상품과 유료화</strong></p>
+    <ul>
+      <li>인기 상품은 오전에 품절됩니다. 쇼핑 시간은 20분을 따로 주세요.</li>
+      <li>상설전시 유료화는 정부가 2027년 예산안 편성 지침에서 국립시설 이용료 현실화를 거론하면서 논의되고 있다고 보도되었습니다. 금액과 시행일은 확인하지 못했습니다. 오늘 입장이 무료인지 방문 전에 확인하세요. <span class="tag">확인 필요</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-4"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">이 박물관은 시대순으로 걷고 층을 올라가며 봅니다. 이촌역 지하 통로나 열린마당으로 들어와 1층에서 선사와 고대, 역사의 길, 중·근세를 보고, 2층에서 서화·기증품·사유의 방, 3층에서 조각·공예와 아시아 문화를 본 뒤 야외와 상품관으로 마칩니다. 원고의 관람 동선(90분·120분 코스)을 열 개 정차 지점으로 풀었고, 지점마다 보이는 것 하나를 앞 절 이야기에 묶었습니다. 전시실 일부가 보수로 쉬고 서화는 교체 전시이니, 실제 동선과 전시 여부는 출장 전에 다시 확인해야 합니다 <span class="tag">확인 필요</span>.</p>
+
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">순서</th><th scope="col">자리</th><th scope="col">핵심 한 가지</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">①</th><td>이촌역 지하 통로, 열린마당과 거울못</td><td>비어 있는 마당과 남산, 땅의 내력</td></tr>
+        <tr><th scope="row">②</th><td>1층 선사·고대관 앞부분</td><td>주먹도끼, 빗살무늬토기</td></tr>
+        <tr><th scope="row">③</th><td>1층 선사·고대관 뒷부분</td><td>농경문 청동기, 호우명 그릇, 신라 금관</td></tr>
+        <tr><th scope="row">④</th><td>1층 역사의 길</td><td>경천사 십층석탑</td></tr>
+        <tr><th scope="row">⑤</th><td>1층 중·근세관</td><td>외규장각 의궤, 대동여지도 목판</td></tr>
+        <tr><th scope="row">⑥</th><td>2층 서화관과 기증관</td><td>풍속도첩, 인왕제색도, 손기정 투구</td></tr>
+        <tr><th scope="row">⑦</th><td>2층 사유의 방</td><td>반가사유상 두 점</td></tr>
+        <tr><th scope="row">⑧</th><td>3층 조각·공예관</td><td>감산사 불상, 청자 향로, 달항아리</td></tr>
+        <tr><th scope="row">⑨</th><td>3층 세계문화관(아시아)</td><td>간다라, 중국, 일본, 동남아시아</td></tr>
+        <tr><th scope="row">⑩</th><td>야외 탑골마당, 상품관</td><td>석탑과 부도, 뮷즈</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s4-1">① 이촌역 지하 통로, 열린마당과 거울못 <span class="han">Open Plaza, Mirror Pond</span></h3>
+  <p class="col">이촌역에서는 박물관 나들길이라 부르는 지하 통로(255m 가운데 160m는 무빙워크)로 곧장 들어올 수 있습니다. 걸어 들어오는 손님은 거울못을 돌아 열린마당에서 건물을 처음 만납니다. 가능하면 들어가기 전에 이 마당 계단에서 남산을 배경으로 단체 사진을 찍고, 땅의 이야기를 한 번 짚고 들어갑니다. 건물이 400m를 넘는 직선형이라 가운데가 뚫려 있고, 그 사이로 남산이 보인다는 점이 이 박물관의 첫인상입니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 머리 사진의 넓은 열린마당과 건물 정면, 거울못에 비친 건물, 마당 너머 남산.</li>
+    <li><strong>앞 절과 이어지는 이야기:</strong> 이 자리가 일본군 연병장이자 미8군 골프장이던 땅이라는 점(3절 용산 땅의 역사), 한옥 마루를 본뜬 마당과 배산임수 배치(3절 건물과 마당), 1절 여는 질문의 마지막 답인 2005년 개관(2절 연표).</li>
+    <li><strong>다음 자리로 옮기며 할 말:</strong> "이 땅에 나라의 박물관이 서기까지 박물관은 오랫동안 이사를 다녔습니다. 안으로 들어가 가장 오래된 시대부터 시간순으로 걸어 보겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-2">② 1층 선사·고대관 앞부분 <span class="han">Paleolithic and Neolithic</span></h3>
+  <p class="col">1층 선사·고대관은 구석기에서 시작합니다. 손님에게 "이게 몇 년쯤 것이냐"는 질문이 가장 먼저 나오는 구역이므로 3절의 시대 구분 표를 머릿속에 넣고 들어옵니다. 여기서는 두 점만 짚습니다. 연천 전곡리 주먹도끼는 한쪽 끝이 뾰족하고 반대쪽은 손에 쥐게 양면을 떼어 낸 석기이고, 빗살무늬토기는 바닥이 뾰족하거나 둥근 그릇에 빗 모양 도구로 무늬를 새긴 신석기 토기입니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 한 손에 쥘 크기의 주먹도끼와 뾰족한 바닥의 빗살무늬토기. 원고에 사진이 있는 암사동 출토 토기를 찾아보게 합니다.</li>
+    <li><strong>앞 절과 이어지는 이야기:</strong> 유럽·아프리카에서 흔한 주먹도끼가 동북아시아에서 처음 확인된 전곡리(3절 꼭 볼 유물), 부산 영도 동삼동 패총과 이어지는 신석기 이야기(3절 꼭 볼 유물, 부산 비교).</li>
+    <li><strong>다음 자리로 옮기며 할 말:</strong> "신석기 사람들은 부산 바닷가에서도 살았습니다. 이제 농사를 짓고 청동을 만들며 나라가 생겨나는 시대로 넘어갑니다."</li>
+  </ul>
+
+  <h3 id="s4-3">③ 1층 선사·고대관 뒷부분 <span class="han">Bronze Age to Three Kingdoms</span></h3>
+  <p class="col">청동기와 초기철기, 삼국과 가야가 이어지는 구역입니다. 농경문 청동기는 한쪽 면에 밭을 가는 사람, 다른 면에 나뭇가지에 앉은 새를 새겼고, 제사 도구였다는 견해가 가장 많이 이야기되지만 용도는 단정되지 않았습니다. 호우명 그릇은 바닥 글자로 고구려와 신라의 관계를 보여 줍니다. 구역의 하이라이트는 신라 금관과 금허리띠입니다. 이 박물관의 금관은 금령총과 서봉총 것이고 모두 보물이며, 국보 금관 대부분은 국립경주박물관에 있다는 점을 먼저 말해 둡니다. 진흥왕 순수비와 가야 갑옷·투구도 이 시대의 이야기입니다. 전시 위치는 방문 전에 확인합니다 <span class="tag">확인 필요</span>.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 나뭇가지 모양 세움 장식과 사슴뿔 모양 장식, 달린 곡옥과 달개가 있는 금관. 서봉총 금관은 가운데 세 마리 봉황 장식이 다릅니다.</li>
+    <li><strong>앞 절과 이어지는 이야기:</strong> 금관 여섯 점이 모두 금과 은의 합금이라는 분석, 실제로 썼는지 무덤용이었는지 갈리는 견해(3절 꼭 볼 유물). 진흥왕 순수비는 1972년 북한산에서 박물관으로 옮겼다는 이야기(3절 꼭 볼 유물), 천마총·황남대총·금관총 금관의 소장처(3절 여기에 없는 유물).</li>
+    <li><strong>다음 자리로 옮기며 할 말:</strong> "이 박물관에서 가장 눈에 띄는 탑이 복도 끝에 서 있습니다. 이 탑은 한 번 일본으로 끌려갔다가 돌아왔습니다."</li>
+  </ul>
+
+  <h3 id="s4-4">④ 1층 역사의 길, 경천사 십층석탑 <span class="han">Path of History, Gyeongcheonsa pagoda</span></h3>
+  <p class="col">역사의 길은 건물 중심을 가르는 통로이고 그 끝에 경천사 십층석탑이 섭니다. 높이 13.5m의 고려 1348년 탑이며, 한국 석탑에 드문 회색 대리석입니다. 대리석이라 산성비에 약해 1995년에 해체했고 2005년 이곳 실내에 다시 세웠습니다. 손님이 가장 오래 올려다보는 자리이므로 연도와 사실만으로 이야기를 정리합니다. 시간이 되면 '실감 영상관'의 탑 벽면 영상 상영 여부도 확인합니다 <span class="tag">확인 필요</span>.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 층마다 부처와 보살, 불교 이야기를 가득 새긴 탑의 표면.</li>
+    <li><strong>앞 절과 이어지는 이야기:</strong> 1907년 반출, 1918년 귀환, 1960년 경복궁 복원, 1995년 해체, 2005년 재건립의 흐름(3절 경천사탑이 겪은 일). 2005년 개관과 함께 이 자리에 다시 선 탑이라는 점(2절 연표).</li>
+    <li><strong>다음 자리로 옮기며 할 말:</strong> "이 탑처럼 밖으로 나갔다가 돌아온 것이 또 있습니다. 프랑스에서 145년 만에 돌아온 책입니다."</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 1층 중·근세관 <span class="han">Unified Silla to Korean Empire</span></h3>
+  <p class="col">통일신라, 고려, 조선, 대한제국을 보는 구역입니다. 외규장각 의궤는 1866년 병인양요 때 프랑스에 간 책으로, 2011년 5월 297책이 5년 갱신 대여 형식으로 돌아왔습니다. 대동여지도 목판은 1861년 김정호가 낸 지도의 인쇄용 목판이고 현존 12매 가운데 11매가 이곳에 있습니다. 종이 책과 목판은 전시본이 바뀔 수 있으니 눈앞에 있는 것을 보며 말합니다. 의궤는 '한국이 완전히 돌려받았느냐'는 질문이 나오는 자리입니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 의궤의 글과 그림, 22층으로 나눈 대동여지도의 목판.</li>
+    <li><strong>앞 절과 이어지는 이야기:</strong> 박병선 박사가 1975년 프랑스 국립도서관에서 책의 소재를 밝힌 일(3절 외규장각 의궤의 약탈과 반환), 2011년 의궤 귀환(2절 연표), 1923년 총독부박물관이 목판을 구입한 소장 경위(2절 전환점).</li>
+    <li><strong>다음 자리로 옮기며 할 말:</strong> "이제 2층으로 올라가 그림과 글씨, 그리고 한 사람이 나라에 남긴 컬렉션을 보겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 2층 서화관과 기증관 <span class="han">Painting, Calligraphy, Donated Collection</span></h3>
+  <p class="col">서화는 보존 때문에 전시 기간이 정해져 있어 오늘 어떤 작품이 걸렸는지 먼저 확인합니다 <span class="tag">확인 필요</span>. 단원풍속도첩의 씨름 그림은 원형으로 둘러앉은 구경꾼과 한가운데 두 사람이 인상적이고, 인왕제색도는 이건희 기증품으로 서화실에서 만납니다. 손기정이 기증한 고대 그리스 청동 투구는 120분 코스에서 보태는 2층의 이야기입니다. 서화실 앞 휴게 공간의 '명품 실감'은 금관, 청자 향로, 반가사유상 같은 소장품을 돌려 보게 합니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 일상 장면을 담은 풍속도첩, 서화실의 인왕제색도, 코린토스식 청동 투구.</li>
+    <li><strong>앞 절과 이어지는 이야기:</strong> 이건희 기증 약 2만 1,600여 점과 국가지정문화재 60건(3절 이건희 기증), 1936년 우승과 1986년 귀환의 투구 이야기(3절 그림, 지도, 도자기).</li>
+    <li><strong>다음 자리로 옮기며 할 말:</strong> "그다음은 이야기 없이 보는 방입니다. 설명은 문 앞에서 끝내고 들어가겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 2층 사유의 방 <span class="han">Room of Quiet Contemplation</span></h3>
+  <p class="col">2021년 11월 12일 개관한 방으로, 어두운 복도를 지나 반가사유상 두 점을 만납니다. 설명은 방 밖에서 5분 안에 끝내고 안에서는 15분쯤 말없이 보게 합니다. 지정 관람 자리는 불상 뒤쪽 바닥보다 0.2m 높고, 바닥에는 1도 경사가 있습니다. 두 점이 옛 제78호와 옛 제83호이고 머리 장식으로 구별한다는 것만 문 앞에서 알려 줍니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 한쪽 다리를 무릎에 올리고 손가락을 뺨에 댄 채 생각에 잠긴 모습. 높고 화려한 보관의 상과 삼산관의 상.</li>
+    <li><strong>앞 절과 이어지는 이야기:</strong> 설계자 최욱과 공간의 장치(3절 사유의 방과 반가사유상), 두 점의 비교표와 지정번호 주의, 고류지 반가사유상과의 관계(3절 같은 절), 2021년 개관(2절 연표).</li>
+    <li><strong>다음 자리로 옮기며 할 말:</strong> "3층에서는 같은 시대를 흙과 금속으로 만든 그릇과 불상으로 봅니다. 먼저 작은 향로 하나를 찾아보겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-8">⑧ 3층 조각·공예관 <span class="han">Sculpture and Crafts</span></h3>
+  <p class="col">감산사 석조 미륵보살입상과 아미타여래입상은 719년 통일신라의 국보이고, 광배 뒷면의 명문에 부모를 위한 효심이 적혀 있습니다. 청자 투각 칠보무늬 향로는 높이 15.3cm로 작고, 아래에서 토끼 세 마리가 향로를 받치고 있습니다. 분청사기와 백자실에서는 달항아리가 주인공입니다. 3층 일부 전시실이 보수로 쉬는 중이라 달항아리와 청자 전시실이 열려 있는지 먼저 확인합니다 <span class="tag">확인 필요</span>. 막혀 있으면 열린 쪽 유물만 봅니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 토끼 세 마리가 받친 청자 향로, 위아래를 따로 빚어 붙인 달항아리의 어긋난 둥근 몸.</li>
+    <li><strong>앞 절과 이어지는 이야기:</strong> 감산사 불상의 명문과 1915년 서울 이전(3절 불상과 석탑), 청자·분청사기·달항아리 이야기와 국보 달항아리와의 혼동(3절 그림, 지도, 도자기).</li>
+    <li><strong>다음 자리로 옮기며 할 말:</strong> "같은 층 반대편에는 한국 밖의 아시아가 있습니다. 한국 유물이 어디서 영향을 받았는지 가볍게 훑고 나가겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-9">⑨ 3층 세계문화관(아시아) <span class="han">Asian Art</span></h3>
+  <p class="col">중앙아시아, 인도(간다라), 중국, 일본, 동남아시아를 보는 구역입니다. 원고의 30선에는 간다라 보살상과 겐지모노가타리 화첩이 들어 있어, 일본과 아시아권 손님이 반응하기 좋은 곳입니다. 시간이 부족한 날에는 이 구역을 건너뛰고 ⑩으로 갑니다. 한국 유물과 이어 말하고 싶다면 감산사 불상에서 말한 굽타 양식의 영향이 인도 이야기로 이어진다는 점을 한 문장만 곁들입니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 간다라 보살상과 일본, 중국, 동남아시아의 불교·공예 유물. 전시 여부는 방문 때 확인합니다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>앞 절과 이어지는 이야기:</strong> 굽타 양식의 영향을 받은 감산사 불상(3절 불상과 석탑), 고류지와 반가사유상(3절 사유의 방과 반가사유상).</li>
+    <li><strong>다음 자리로 옮기며 할 말:</strong> "마지막으로 건물 밖의 정원과 상품관을 보겠습니다. 인기 상품은 오전에 품절되니 쇼핑 시간을 따로 드리겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-10">⑩ 야외 탑골마당과 상품관 <span class="han">Outdoor Garden, Museum Shops</span></h3>
+  <p class="col">건물 밖에는 통일신라부터 조선까지의 석탑, 석등, 부도를 배롱나무 사이에 세운 탑골마당이 있고, 석조물정원에는 남계원 칠층석탑과 갈항사 동서 삼층석탑이 있습니다. 날씨가 나쁘면 야외 산책은 줄이거나 건너뜁니다. 상품관은 세 곳으로, 서관 1층 으뜸홀 옆, 상설전시관 1층 중앙, 3층 중앙의 뮷즈 브랜드관입니다. 반가사유상 미니어처가 대표 상품입니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 정원의 석탑과 부도, 승탑의 길과 불상고개, 양이정의 청자 기와 지붕.</li>
+    <li><strong>앞 절과 이어지는 이야기:</strong> 정원과 야외 전시의 구성(3절 건물과 마당), 뮷즈 연매출 413억 원과 상품 인기(3절 요즘의 박물관), 2025년 관람객 650만 명(2절 연표).</li>
+    <li><strong>마무리하며 할 말:</strong> "이 박물관은 사라질 뻔한 유물을 부산이 지켜 준 곳이기도 합니다. 오늘 본 다섯 점은 한국이 시간을 지켜 낸 방식을 보여 줍니다."</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-5"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 "1909년 창경궁에서 시작한 나라의 박물관은 왜 여러 곳을 옮겨 다닌 끝에 2005년에야 용산에 자리 잡았을까요?"에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 봅니다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>1909년 창경궁에서 연 황실의 제실박물관이 합병 뒤 일제의 손에 넘어갔고, 1915년 일제는 경복궁 안에 총독부박물관을 따로 열었습니다. 해방 뒤 1945년 12월 이 시설을 인수해 국립박물관이 되었지만 자기 건물이 없었습니다. 1950년 전쟁으로 소장품을 부산 광복동 사무실로 옮겼다가 1953년 8월에 돌아왔고, 이후 덕수궁 석조전(1955), 경복궁 안 새 건물(1972), 옛 총독부 청사인 중앙청(1986), 사회교육원(1996)으로 옮겨 다녔습니다. 중앙청을 헐고 경복궁을 되살리는 사업과 함께 용산 신축이 확정되었습니다. 옛 일본군 연병장이자 미8군 골프장이던 용산 땅을 1992년에 돌려받았고, 1997년 기공해 2005년 10월 28일 개관했습니다. (근거: 2절 연표, 3절 박물관이 옮겨 다닌 까닭, 3절 용산 땅의 역사)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>"앞에 보이는 넓은 마당이 열린마당이고, 건물 너머로 남산이 보입니다. 이 박물관은 1909년 창경궁에서 시작했지만 지금 자리에 선 것은 2005년입니다. 그사이 경복궁, 덕수궁, 옛 총독부 청사로 옮겨 다녔고, 한국전쟁 때는 유물이 우리 부산 광복동에 몇 해 머물렀습니다. 왜 그렇게 옮겨 다녔는지, 안으로 들어가 시대순으로 걸으며 들려드리겠습니다."</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어집니다.</p>
+  <div class="terms-box col">
+    <p>"국립중앙박물관은 한반도의 역사를 구석기부터 대한제국까지 시대순으로 걷는 곳입니다. 1층은 역사, 2층은 서화와 기증품, 3층은 조각과 공예입니다. <span class="tag">줄일 때 생략</span> 소장품은 약 43만 8천 점이지만 다 보려면 하루가 모자라서, 오늘은 다섯 점만 제대로 보겠습니다.</p>
+    <p>이 박물관의 시작은 1909년 창경궁의 제실박물관입니다. 일제강점기에는 경복궁 안에 총독부박물관이 따로 생겼고, 해방 뒤 1945년 12월 3일에 그것을 이어받아 국립박물관이 되었습니다. <span class="tag">줄일 때 생략</span> 그 뒤 덕수궁 석조전, 경복궁 안 새 건물, 옛 총독부 청사였던 중앙청, 사회교육원으로 옮겨 다녔습니다.</p>
+    <p>그 이사 가운데 가장 특별한 것이 부산 이야기입니다. 1950년 12월, 서울을 다시 내주기 직전에 중요한 소장품을 임시 수도 부산으로 옮겼고, 광복동의 사무실에 보관했습니다. 부산에서는 강연회와 전시도 이어 갔고, 1953년 8월 서울로 돌아왔습니다. 피란 수도 부산이 사람만 아니라 나라의 유물도 지켰습니다.</p>
+    <p>지금 건물은 2005년 10월 28일에 열었습니다. 옛 일본군 연병장이자 미8군 골프장이던 땅이고, 중앙청을 헐고 경복궁을 되살리는 사업과 함께 추진했습니다. <span class="tag">줄일 때 생략</span> 건물 앞의 열린마당과 거울못은 처음 스케치부터 있던 구상입니다.</p>
+    <p>오늘 볼 다섯 점은 반가사유상, 신라 금관, 경천사탑, 청자 향로, 달항아리입니다. 특히 경천사탑은 1907년 일본으로 반출되었다가 1918년 돌아왔고, 2005년 이곳 복도 끝에 다시 섰습니다. 2011년에는 프랑스에서 외규장각 의궤 297책이 돌아왔고, 2021년에는 이건희 기증품이 들어왔습니다.</p>
+    <p>그럼 1층에서 가장 오래된 시대부터 시간순으로 걸어 올라가 보겠습니다."</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답의 뼈대</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">입장료는요?</th><td>상설전시는 지금 무료. 유료화 논의가 있으니 방문 전 확인.</td><td>3절 요즘의 박물관, 6절 운영 정보</td></tr>
+        <tr><th scope="row">└ 꼬리: 언제부터 유료가 되나요?</th><td>정부가 2027년 예산안 지침에서 이용료 현실화를 거론했다는 보도가 있으나 금액과 시행일은 확인하지 못했습니다. 오늘 입장이 무료인지만 확인합니다.</td><td>3절 요즘의 박물관(상품과 유료화)</td></tr>
+        <tr><th scope="row">가장 유명한 유물은?</th><td>반가사유상, 신라 금관, 경천사탑, 청자 향로, 달항아리.</td><td>1절 외울 것, 4절 ③ ④ ⑦ ⑧</td></tr>
+        <tr><th scope="row">└ 꼬리: 지금 다 볼 수 있나요?</th><td>서화는 교체 전시이고 서화관과 조각·공예관 일부 전시실이 보수로 쉽니다. 달항아리와 청자 전시실이 열려 있는지 방문 전에 확인합니다.</td><td>1절 방문 전 확인할 것, 4절 ⑧</td></tr>
+        <tr><th scope="row">일본 반가사유상과 같은가요?</th><td>닮았다고 평가하지만 이 두 점은 금동입니다. 어느 쪽이 먼저인지는 말하지 않습니다.</td><td>3절 사유의 방과 반가사유상</td></tr>
+        <tr><th scope="row">└ 꼬리: 두 점은 어떻게 구별하나요?</th><td>머리 장식으로 구별합니다. 높고 화려한 보관이 옛 제78호, 세 개의 둥근 산 모양 삼산관이 옛 제83호입니다.</td><td>3절 사유의 방과 반가사유상(비교표)</td></tr>
+        <tr><th scope="row">금관을 실제로 썼나요?</th><td>학자마다 의견이 다릅니다. 장례용이라는 설과 실제로 썼다는 설이 있습니다.</td><td>3절 꼭 볼 유물(신라 금관)</td></tr>
+        <tr><th scope="row">└ 꼬리: 경주에도 금관이 있나요?</th><td>천마총, 황남대총, 금관총 금관은 국립경주박물관에 있고, 이 박물관의 금관은 금령총과 서봉총 것입니다.</td><td>3절 여기에 없는 유물</td></tr>
+        <tr><th scope="row">경천사탑은 왜 실내에 있죠?</th><td>대리석이라 산성비에 약해 1995년에 해체해 보존 처리하고 2005년 실내에 세웠습니다.</td><td>3절 경천사탑이 겪은 일</td></tr>
+        <tr><th scope="row">└ 꼬리: 일본이 가져갔다던데요?</th><td>1907년 일본 궁내대신이 해체해 가져갔고 1918년 돌아왔습니다. 책임을 평가하지 말고 연도와 사실만 전합니다.</td><td>3절 경천사탑이 겪은 일</td></tr>
+        <tr><th scope="row">의궤는 완전히 돌려받았나요?</th><td>5년 단위 갱신 대여 형식입니다. 한국에서는 사실상 영구 반환으로 설명합니다.</td><td>3절 외규장각 의궤의 약탈과 반환</td></tr>
+        <tr><th scope="row">└ 꼬리: 누가 책이 프랑스에 있다는 걸 알렸나요?</th><td>1975년 프랑스 국립도서관에서 일하던 박병선 박사가 밝혔습니다.</td><td>3절 외규장각 의궤의 약탈과 반환</td></tr>
+        <tr><th scope="row">백제 금동대향로는 어디에?</th><td>부여입니다. 국립부여박물관.</td><td>3절 여기에 없는 유물</td></tr>
+        <tr><th scope="row">한글박물관도 보나요?</th><td>휴관 안내가 있습니다. 먼저 확인.</td><td>3절 이웃 시설</td></tr>
+        <tr><th scope="row">왜 이렇게 사람이 많죠?</th><td>2025년 관람객 650만 명으로 사상 최다. 뮷즈와 한국 문화 콘텐츠 인기가 겹쳤습니다.</td><td>3절 요즘의 박물관</td></tr>
+        <tr><th scope="row">사진은요?</th><td>찍을 수 있으나 플래시와 삼각대는 안 됩니다. 전시실별 규정을 확인하세요.</td><td>6절 현장 요령</td></tr>
+        <tr><th scope="row">박물관은 언제 지었나요?</th><td>지금 건물은 2005년 10월 28일 개관입니다. 박물관의 시작은 1909년입니다.</td><td>2절 연표</td></tr>
+        <tr><th scope="row">└ 꼬리: 왜 이렇게 자주 옮겼나요?</th><td>해방 뒤 인수한 시설, 전쟁, 임시 청사, 옛 총독부 청사 철거가 이어졌기 때문입니다.</td><td>3절 박물관이 옮겨 다닌 까닭</td></tr>
+        <tr><th scope="row">부산과는 어떤 인연이 있나요?</th><td>1950년 12월 중요 소장품을 부산 광복동 사무실에 보관했고 1953년 8월 돌아왔습니다. 품목과 상자 수는 확인하지 못했으니 "중요 소장품"이라고만 말합니다.</td><td>3절 한국전쟁과 부산</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-5">부산과 이어 말하기</h3>
+  <p class="col">원고가 직접 제시하는 부산 연결은 두 가지입니다. 하나는 한국전쟁 때 유물이 부산 광복동에 머문 일이고, 다른 하나는 빗살무늬토기를 설명하며 부산 영도 동삼동 패총(신석기 시대 유적, 사적 옛 제266호)을 함께 말하는 것입니다. 두 연결 모두 4절의 ②와 3절의 해당 대목에 있습니다.</p>
+  <div class="terms-box col">
+    <p>"이 박물관의 보물들은 한국전쟁 때 우리 도시 부산 광복동에 몇 해 동안 머물렀습니다. 피란 수도 부산이 사람만 아니라 나라의 유물도 지켰습니다."</p>
+    <p>"같은 시대 사람들이 부산 바닷가에서도 살았습니다. 영도 동삼동 패총이 그 증거입니다."</p>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-6"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">원고는 90분 코스와 120분 코스를 제시합니다. 예정 120분 코스를 가정하고, 일정이 밀려 100분만 남은 경우(90분 코스에 이동 여유 10분)를 함께 준비합니다. 시간 배분은 가정이며 현장에서 다시 잽니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">예정 120분(가정)</th><th scope="col">20분 단축, 100분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤→⑥→⑦→⑧. ⑩ 상품관 20분은 따로 확보하고, ① 마당 단체 사진을 곁들임</td><td>①→③→④→⑦→⑧(원고의 90분 코스). ② ⑤ ⑥은 건너뛰고 ④ 가는 길에 말로만 짚음</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>① 열린마당에서 전체 해설</td><td>① 열린마당에서 '줄일 때 생략'을 뺀 해설</td></tr>
+        <tr><th scope="row">시간 배분</th><td>선사 구역 20분, 1층 나머지, 사유의 방 20분(설명 5분, 침묵 15분), 3층 25분 안팎</td><td>1층 25분, 사유의 방 20분, 3층 25분, 이동과 휴식 20분. 이동 여유 10분 포함</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음). 시간이 남으면 야외 탑골마당과 거울못을 10~15분 산책</td><td>외규장각 의궤와 대동여지도 목판, 손기정 투구와 풍속도첩, 감산사 명문, 용산 땅의 역사, 분청사기, 뮷즈 매출. 달항아리 전시실이 보수로 막히면 청자만 봄</td></tr>
+        <tr><th scope="row">시간이 극히 모자라면</th><td>해당 없음</td><td>원고는 20분밖에 없으면 사유의 방 한 곳만 보라고 권합니다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">원고의 관람 동선 코스</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">코스</th><th scope="col">순서</th><th scope="col">할 일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">90분</th><td>이촌역 지하 통로에서 들어와 1층 역사의 길 &rarr; 신라 금관(선사·고대관) &rarr; 경천사탑 &rarr; 2층 사유의 방 &rarr; 3층 청자 향로와 달항아리</td><td>1층 25분, 사유의 방 20분(설명 5분, 침묵 15분), 3층 25분, 이동과 휴식 20분. 달항아리 전시실이 보수로 막히면 청자만 봅니다</td></tr>
+        <tr><th scope="row">120분</th><td>90분 코스에 1층 구석기·신석기·청동기 구역과 외규장각 의궤, 대동여지도, 2층 손기정 투구, 3층 감산사 불상을 보탭니다</td><td>선사 구역 20분. 상품관 20분은 별도로 확보</td></tr>
+        <tr><th scope="row">야외 보태기</th><td>열린마당에서 남산을 배경으로 단체 사진, 거울못과 탑골마당 산책</td><td>10~15분. 날씨가 나쁘면 줄입니다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">고를 이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">한국사 전반</th><td>② ③ ④ ⑤</td><td>시대 구분 표, 주먹도끼에서 대한제국까지 시대순 해설</td></tr>
+        <tr><th scope="row">불교 미술</th><td>④ ⑦ ⑧</td><td>경천사탑, 반가사유상, 감산사 불상의 명문</td></tr>
+        <tr><th scope="row">일본 손님</th><td>⑦ ⑨</td><td>고류지 반가사유상과 닮았다는 이야기(어느 쪽이 먼저인지는 말하지 않음), 겐지모노가타리 화첩</td></tr>
+        <tr><th scope="row">근현대사와 반환 문화재</th><td>④ ⑤ ⑥</td><td>경천사탑 반출과 귀환, 외규장각 의궤와 박병선 박사, 손기정 투구</td></tr>
+        <tr><th scope="row">부산에서 온 손님·부산 이야기</th><td>① ②</td><td>한국전쟁 때 광복동 보관, 동삼동 패총</td></tr>
+        <tr><th scope="row">도자기·공예</th><td>⑧</td><td>청자 향로의 토끼 세 마리, 분청사기, 달항아리와 국보 달항아리의 구별</td></tr>
+        <tr><th scope="row">서화·컬렉션</th><td>⑥</td><td>풍속도첩, 인왕제색도, 이건희 기증. 전시 여부를 먼저 확인</td></tr>
+        <tr><th scope="row">한국 문화 팬·쇼핑</th><td>⑩</td><td>뮷즈와 반가사유상 미니어처. 쇼핑 시간 20분</td></tr>
+        <tr><th scope="row">가족·어린이</th><td>서관 어린이박물관, ① 거울못</td><td>한국사와 전통문화 체험. 운영과 예약은 확인</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-4">현장 요령</h3>
+  <ul class="col">
+    <li>90분 코스: 1층 복도로 들어가 신라 금관, 경천사탑, 2층 사유의 방, 3층 도자기 순서입니다. 지금은 전시실 일부가 보수로 쉬니 동선을 먼저 정하세요.</li>
+    <li>사유의 방은 설명을 방 밖에서 끝내세요. 안에서는 말하지 않고 보게 합니다.</li>
+    <li>사진은 찍을 수 있지만 플래시와 삼각대는 안 됩니다. <span class="tag">확인 필요</span></li>
+    <li>백제 금동대향로는 부여에, 석굴암은 경주에 있습니다. 여기서 찾는 손님이 많으니 "어디 있는지"를 바로 답하세요.</li>
+    <li>박물관 상품 가게가 인기입니다. 쇼핑 시간을 20분 따로 주세요. 인기 상품은 오전에 다 팔립니다.</li>
+    <li>단체 예약과 전시실 안 해설 규정은 누리집에서 확인하세요. <span class="tag">확인 필요</span></li>
+    <li>단체 사진은 들어가기 전 열린마당 계단에서 남산을 배경으로 찍습니다.</li>
+    <li>시간이 20분밖에 없으면 사유의 방 한 곳만 보세요.</li>
+  </ul>
+
+  <h3 id="s6-5">현장 실무</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">상태</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">단체 버스 하차·주차</th><td>하차 위치와 주차 가능 여부. 이촌역 지하 통로로 들어오는 손님과 마당으로 들어오는 손님이 갈릴 수 있습니다</td><td><span class="tag">확인 필요</span> 박물관 공식 안내</td></tr>
+        <tr><th scope="row">대기·재집결</th><td>찾기 쉬운 곳을 하나 정해 손님에게 사진으로 보여 줍니다. 후보: 열린마당 계단(단체 사진을 찍는 곳), 1층 으뜸홀</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">우천·혼잡</th><td>전시관은 실내이고 이촌역에서 지하 통로(박물관 나들길)로 이어집니다. 야외 산책(탑골마당, 거울못)은 날씨가 나쁘면 줄입니다. 관람객이 2025년 650만 명으로 많아 붐빌 수 있으니 방문 시간대를 확인합니다. 인기 상품은 오전에 품절됩니다</td><td><span class="tag">확인 필요</span> 혼잡 시간대</td></tr>
+        <tr><th scope="row">사유의 방</th><td>침묵 관람 15분. 입장 인원과 줄은 방문 때 확인합니다</td><td><span class="tag">확인 필요</span> 현장</td></tr>
+        <tr><th scope="row">화장실·식사</th><td>위치와 단체 식사 가능한 곳. 원고에는 식당 정보가 없습니다</td><td><span class="tag">확인 필요</span> 박물관 공식 안내</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-6">운영시간·휴무·요금·예약</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">운영시간</th><td>원고에 시간 정보가 없습니다. <span class="tag">확인 필요</span></td><td>국립중앙박물관 공식 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">휴무</th><td>원고에 휴관일 정보가 없습니다. <span class="tag">확인 필요</span></td><td>국립중앙박물관 공식 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">요금</th><td>상설전시는 현재 무료이나 유료화 방안이 논의 중입니다. 금액과 시행일은 확인하지 못했습니다. 특별전은 별도입니다. <span class="tag">확인 필요</span></td><td>국립중앙박물관 공식 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">예약</th><td>단체 예약과 전시실 안 해설 규정, 어린이박물관 운영·예약은 누리집에서 확인합니다. <span class="tag">확인 필요</span></td><td>국립중앙박물관 공식 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">보수로 쉬는 전시실</th><td>서화관과 조각·공예관 일부 전시실이 보수로 쉬고 2027년 1월 29일 재개관한다고 안내합니다. 달항아리와 청자 전시실이 쉬는 구역인지 확인합니다. <span class="tag">확인 필요</span></td><td>국립중앙박물관 공식 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">서화 전시 기간</th><td>종이와 비단 작품은 보존 때문에 전시 기간이 정해져 있습니다. 풍속도첩, 인왕제색도가 오늘 걸려 있는지 확인합니다. <span class="tag">확인 필요</span></td><td>국립중앙박물관 공식 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">실감 영상관 상영</th><td>경천사탑 벽면 영상의 요일과 시간은 바뀝니다. <span class="tag">확인 필요</span></td><td>국립중앙박물관 공식 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">국립한글박물관</th><td>화재 피해 복구와 증축 공사로 휴관하고 2028년 하반기까지 휴관한다고 안내합니다. 전시와 교육은 외부 장소에서 진행합니다. <span class="tag">확인 필요</span></td><td>국립한글박물관 누리집</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-7"><span class="num">7</span>영어 용어</h2>
+  <h3 id="s7-1">박물관과 건물</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>국립중앙박물관</td><td>National Museum of Korea</td></tr>
+        <tr><td>상설전시관</td><td>Permanent Exhibition Hall</td></tr>
+        <tr><td>열린마당</td><td>Open Plaza</td></tr>
+        <tr><td>거울못</td><td>Mirror Pond</td></tr>
+        <tr><td>역사의 길</td><td>Path of History</td></tr>
+        <tr><td>으뜸홀</td><td>Great Hall</td></tr>
+        <tr><td>사유의 방</td><td>Room of Quiet Contemplation</td></tr>
+        <tr><td>어린이박물관</td><td>Children's Museum</td></tr>
+        <tr><td>기증관</td><td>Donated Collection (gallery)</td></tr>
+        <tr><td>디지털 실감 영상관</td><td>Immersive Digital Gallery</td></tr>
+        <tr><td>총독부박물관</td><td>Japanese Government-General Museum</td></tr>
+        <tr><td>뮷즈</td><td>MU:DS (museum merchandise)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-2">시대와 유물</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>구석기 시대</td><td>Paleolithic period</td></tr>
+        <tr><td>신석기 시대</td><td>Neolithic period</td></tr>
+        <tr><td>청동기 시대</td><td>Bronze Age</td></tr>
+        <tr><td>삼국시대</td><td>Three Kingdoms period</td></tr>
+        <tr><td>가야</td><td>Gaya confederacy</td></tr>
+        <tr><td>통일신라</td><td>Unified Silla</td></tr>
+        <tr><td>고려</td><td>Goryeo dynasty (918-1392)</td></tr>
+        <tr><td>조선</td><td>Joseon dynasty (1392-1897)</td></tr>
+        <tr><td>대한제국</td><td>Korean Empire</td></tr>
+        <tr><td>주먹도끼</td><td>handaxe</td></tr>
+        <tr><td>빗살무늬토기</td><td>comb-pattern pottery</td></tr>
+        <tr><td>금관</td><td>gold crown</td></tr>
+        <tr><td>금허리띠</td><td>gold belt</td></tr>
+        <tr><td>반가사유상</td><td>Pensive Bodhisattva</td></tr>
+        <tr><td>순수비</td><td>monument commemorating a royal inspection tour</td></tr>
+        <tr><td>석탑</td><td>stone pagoda</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-3">도자기, 그림, 기록, 제도</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>청자</td><td>celadon</td></tr>
+        <tr><td>분청사기</td><td>Buncheong ware</td></tr>
+        <tr><td>백자 달항아리</td><td>white porcelain moon jar</td></tr>
+        <tr><td>풍속도</td><td>genre painting</td></tr>
+        <tr><td>의궤</td><td>Uigwe (royal protocols)</td></tr>
+        <tr><td>대동여지도</td><td>Daedongyeojido (Great Map of Korea)</td></tr>
+        <tr><td>국보</td><td>National Treasure</td></tr>
+        <tr><td>보물</td><td>Treasure</td></tr>
+        <tr><td>사적</td><td>Historic Site</td></tr>
+        <tr><td>기증</td><td>donation</td></tr>
+        <tr><td>반환</td><td>return, repatriation</td></tr>
+        <tr><td>약탈</td><td>looting</td></tr>
+        <tr><td>대여</td><td>loan</td></tr>
+        <tr><td>상설전시</td><td>permanent exhibition</td></tr>
+        <tr><td>특별전</td><td>special exhibition</td></tr>
+        <tr><td>유물</td><td>artifact</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-8"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 봅니다.</p>
+  <details class="col">
+    <summary>1. 박물관의 시작은 언제 어디이고, 국립박물관이 된 날은 언제인가요?</summary>
+    <p>1909년 11월 1일 순종 때 창경궁 명정전 일대에 연 제실박물관이 시작입니다. 1945년 12월 3일 경복궁 안의 총독부박물관을 인수해 국립박물관으로 개관했습니다. (근거: 2절 연표)</p>
+  </details>
+  <details class="col">
+    <summary>2. 박물관이 용산 이전까지 옮겨 다닌 장소를 순서대로 말해 보세요.</summary>
+    <p>창경궁(1909), 경복궁 안(1915 총독부박물관, 1945 국립박물관), 부산 광복동 사무실(1950), 경복궁 청사와 남산분관(1953~1954), 덕수궁 석조전(1955), 경복궁 안 새 건물(1972, 지금의 민속박물관), 중앙청(1986), 경복궁 안 사회교육원(1996), 용산(2005)입니다. (근거: 3절 박물관이 옮겨 다닌 까닭)</p>
+  </details>
+  <details class="col">
+    <summary>3. 한국전쟁 때 유물은 언제 어디로 갔고 언제 돌아왔나요?</summary>
+    <p>1950년 12월 1·4후퇴 직전에 임시 수도 부산으로 옮겨 광복동 사무실에 보관했고, 1953년 7월 휴전 협정 뒤 8월에 서울로 돌아왔습니다. 부산에서는 강연회와 연구 발표회를 이어 갔고 정전 직전인 1953년에는 현대미술작가초대전과 이조회화전을 열었습니다. 정확한 품목과 상자 수는 확인하지 못했습니다. (근거: 3절 한국전쟁과 부산)</p>
+  </details>
+  <details class="col">
+    <summary>4. 박물관이 선 용산 땅은 어떤 땅이었나요?</summary>
+    <p>일본군이 주둔했고 1910년부터 1945년까지 조선군 본부가 있었으며 1945년 9월 미군이 접수했습니다. 박물관 자리는 옛 일본군 연병장이자 미8군 골프장이었고, 1992년 11월 골프장 부지 약 29만 7천㎡를 반환받아 박물관과 용산가족공원이 되었습니다. (근거: 3절 용산 땅의 역사, 1절 외울 것)</p>
+  </details>
+  <details class="col">
+    <summary>5. 경천사탑에는 어떤 일이 있었나요?</summary>
+    <p>1348년 개성 경천사에 세웠고, 1907년 일본 궁내대신이 해체해 일본으로 가져갔다가 1918년 11월 15일 돌아왔습니다. 1960년 경복궁에 복원했고, 대리석이 산성비와 시멘트로 상해 1995년 해체해 10년 넘게 보존 처리한 뒤 2005년 역사의 길에 다시 세웠습니다. (근거: 3절 경천사탑이 겪은 일)</p>
+  </details>
+  <details class="col">
+    <summary>6. 외규장각 의궤는 언제 어떻게 돌아왔고 법적 성격은 무엇인가요?</summary>
+    <p>1866년 병인양요 때 프랑스군이 340책을 가져갔고, 1975년 박병선 박사가 프랑스 국립도서관에서 소재를 밝혔습니다. 2010년 G20 때 5년 갱신 대여 방식으로 합의했고 2011년 5월 27일 297책이 145년 만에 돌아왔습니다. 영구 반환이 아니라 5년 단위 갱신 대여입니다. (근거: 3절 외규장각 의궤의 약탈과 반환)</p>
+  </details>
+  <details class="col">
+    <summary>7. 반가사유상 두 점은 어떻게 구별하나요?</summary>
+    <p>높고 화려한 보관을 쓴 것이 옛 제78호(83.2cm, 6세기 중후반 추정), 세 개의 둥근 산 모양 삼산관을 쓴 것이 옛 제83호(93.5cm, 7세기 전반 추정)입니다. 둘 다 1962년 12월 20일 국보로 지정되었고 제작 시기는 모두 추정입니다. 번호는 2021년 폐지되어 옛 번호라고 알려 줍니다. (근거: 3절 사유의 방과 반가사유상)</p>
+  </details>
+  <details class="col">
+    <summary>8. 이 박물관의 금관은 어느 고분에서 나왔고, 국보 금관은 어디 있나요?</summary>
+    <p>금령총과 서봉총에서 나온 것이고 모두 보물입니다. 천마총, 황남대총, 금관총 금관 같은 국보 금관은 대부분 국립경주박물관에 있습니다. 어느 쪽이 지금 전시 중인지는 확인합니다. (근거: 3절 꼭 볼 유물, 3절 여기에 없는 유물)</p>
+  </details>
+  <details class="col">
+    <summary>9. 사유의 방을 안내할 때 지킬 것은 무엇인가요?</summary>
+    <p>설명은 방 밖에서 5분 안에 끝내고, 안에서는 15분쯤 말없이 보게 합니다. 지정 관람 자리는 불상 뒤쪽 바닥보다 0.2m 높고 바닥에 1도 경사가 있습니다. (근거: 3절 사유의 방과 반가사유상, 4절 ⑦, 6절 관람 동선)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-9"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">원고의 출처</h3>
+  <p class="col">본문은 「서울 주요 관광지 해설 자료」의 국립중앙박물관 원고를 바탕으로 합니다. 1절의 여는 질문과 외울 것, 2절의 전환점과 시대별 이야기, 4절의 정차 지점과 '다음 자리로 옮기며 할 말', 5절의 30초 도입·3분 해설·꼬리 질문, 6절의 일정 가정과 실무 표, 8절은 공부용으로 원고의 사실만 써서 새로 썼습니다.</p>
+
+  <h3 id="s9-2">참고 자료</h3>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>1945년 개관, 1950년 부산 광복동 사무실 보관, 1953년 남산분관</td><td><a href="https://www.museum.go.kr/ENG/contents/E0603010000.do">국립중앙박물관, History (연혁)</a></td></tr>
+        <tr><td>1909년부터 2005년까지 이전 연표</td><td><a href="https://mediahub.seoul.go.kr/archives/2013213">서울특별시 미디어허브, 국립중앙박물관 수난의 역사</a></td></tr>
+        <tr><td>용산 건립 경위, 1993년 계획, 2005년 개관</td><td><a href="https://theme.archives.go.kr/next/koreaOfRecord/centerMuseum.do">국가기록원, 국립중앙박물관</a></td></tr>
+        <tr><td>부산 이송 경위, 미국 반출 논의, 부산 시기 활동</td><td><a href="https://koreascience.kr/article/JAKO202451443265692.pdf">KCI 논문(한국전쟁기 국립박물관)</a> <span class="tag">확인 필요</span></td></tr>
+        <tr><td>야외 시설, 열린마당과 거울못의 뜻</td><td><a href="https://www.museum.go.kr/MUSEUM/contents/M0103040000.do">국립중앙박물관, 야외 시설</a></td></tr>
+        <tr><td>상설전시 구성, 12,044점, 30선 코스, 전시 면적 27,090㎡</td><td><a href="https://www.museum.go.kr/ENG/contents/E0201010000.do">국립중앙박물관, Permanent Exhibitions</a> / <a href="https://www.museum.go.kr/ENG/contents/E0201020000.do">Visitor Trails</a> / <a href="https://www.museum.go.kr/ENG/contents/E0106020000.do">Exhibition Space</a></td></tr>
+        <tr><td>디지털 실감 영상관, 경천사탑</td><td><a href="https://www.museum.go.kr/MUSEUM/contents/M0203070000.do">명품 실감</a> / <a href="https://www.museum.go.kr/MUSEUM/contents/M0203060000.do">경천사탑</a></td></tr>
+        <tr><td>사유의 방 개관, 최욱 설계, 1도 경사</td><td><a href="https://www.newsis.com/view/NISX20211111_0001647455">뉴시스, 새 전시실 공개</a> / <a href="https://www.seoul.co.kr/news/2022/01/26/20220126500092">서울신문, 반가사유상 1도 경사</a></td></tr>
+        <tr><td>반가사유상(삼산관)</td><td><a href="https://encykorea.aks.ac.kr/Article/E0007681">한국민족문화대백과, 금동 미륵보살 반가 사유상</a></td></tr>
+        <tr><td>외규장각 의궤 반환</td><td><a href="https://ko.wikipedia.org/wiki/외규장각_의궤">외규장각 의궤</a>(보조) / <a href="https://seoul.co.kr/news/life/2011/05/26/20110526800020">서울신문 2011.5.26</a></td></tr>
+        <tr><td>이건희 기증</td><td><a href="https://mobile.newsis.com/view/NISX20210428_0001422768">뉴시스 2021.4.28</a></td></tr>
+        <tr><td>관람객 650만, 세계 3위</td><td><a href="https://www.newsis.com/view/NISX20260401_0003573277">뉴시스 2026.4.1</a></td></tr>
+        <tr><td>뮷즈 매출</td><td><a href="https://view.asiae.co.kr/article/2026011305473455071">아시아경제 2026.1.13</a></td></tr>
+        <tr><td>건물 길이, 층수, 소장품 통계</td><td><a href="https://ko.wikipedia.org/wiki/국립중앙박물관">위키백과 국립중앙박물관</a>(보조) <span class="tag">확인 필요</span></td></tr>
+        <tr><td>설계자 박승홍</td><td><a href="https://design.co.kr/article/171168/">디자인 매거진 기사</a></td></tr>
+        <tr><td>한글박물관 휴관 안내</td><td><a href="https://www.hangeul.go.kr">국립한글박물관 누리집</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-3">운영 정보</h3>
+  <p class="col">운영 정보 확인일: 2026-12-10. 6절의 운영시간·휴무·요금·예약은 원고에 있는 것만 적었고, 원고에 없거나 자주 바뀌는 것은 '확인 필요'로 두었습니다. 방문 전에 국립중앙박물관 공식 누리집으로 다시 확인합니다.</p>
+
+  <h3 id="s9-4">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 작가와 조건을 표시합니다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">작가</th><th scope="col">이용조건</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><td>국립중앙박물관 열린 마당</td><td>Tristan Surtel</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>국립중앙박물관 정면</td><td>Jinah78</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>빗살무늬토기 (서울 암사동 출토)</td><td>Asfreeas</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>신라 금관 (2015년 국립중앙박물관 신라실)</td><td>Gary Todd</td><td>CC0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>북한산 신라 진흥왕 순수비</td><td>National Museum of Korea</td><td>KOGL Type 1</td><td>Wikimedia Commons</td></tr>
+        <tr><td>금동 반가사유상</td><td>국립중앙박물관(National Museum of Korea)</td><td>KOGL Type 1</td><td>Wikimedia Commons</td></tr>
+        <tr><td>감산사 석조 미륵보살입상</td><td>Korea.net</td><td>CC BY-SA 2.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>경천사 십층석탑</td><td>Tristan Surtel</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>청자 투각 칠보무늬 뚜껑 향로</td><td>작가 미상</td><td>CC BY 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>백자 달항아리</td><td>National Museum of Korea</td><td>KOGL Type 1</td><td>Wikimedia Commons</td></tr>
+        <tr><td>손기정이 기증한 고대 그리스 청동 투구</td><td>National Museum of Korea</td><td>KOGL Type 1</td><td>Wikimedia Commons</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 국립중앙박물관</footer>
+
+</div>
+</div>
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
+</body>
+</html>

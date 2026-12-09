@@ -87,6 +87,13 @@
       "source": "../교육자료/seoul-sites/namsan.html"
     },
     {
+      "slug": "museum",
+      "area": "서울",
+      "title": "국립중앙박물관",
+      "summary": "1909년 창경궁에서 시작해 여러 곳을 옮겨 다닌 끝에 2005년 용산으로. 시대 구분, 전시관 구성, 사유의 방까지 관람 동선 10곳. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
+      "source": "../교육자료/seoul-sites/museum.html"
+    },
+    {
       "slug": "hongdae",
       "area": "서울",
       "title": "홍대 일대",
