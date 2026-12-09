@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="bukchon">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgew6jd">
+<script src="../app/data.js?v=mxgew6jd" defer></script>
+<script src="../app/app.js?v=mxgew6jd" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>북촌 한옥마을 해설 · 출장 전 공부용</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+.toc .toc-title { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; font-weight: 700; }
+h4 { font-family: var(--font-head); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; margin: 0.5rem 0 0; }
+.note h4 { margin: 0; }
+details { border-top: 1px solid var(--line); padding-block: 0.6rem; }
+details summary { cursor: pointer; font-weight: 700; }
+details p { margin-top: 0.5rem; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media print { details { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">북촌 한옥마을</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="bukchon">
+  <div class="g-hero"><img src="img/bc-alley.jpg" alt=""></div>
+  <h1 class="g-q long">조선 시대 양반의 동네에 있는 이 한옥 골목은 왜 대부분 1920~30년대에 지은 집이고, 지금은 왜 관광객의 방문 시간까지 제한할까요?</h1>
+  <p class="g-lede">머리 사진은 해 질 무렵의 북촌로11길입니다. 낮은 한옥이 길을 따라 이어지고, 집 크기와 대문과 처마 모양이 서로 닮아 보이는 점을 짚어 보십시오. 이 닮은 모습이 조선 시대 양반집이 아니라 1920~30년대에 한꺼번에 지은 집이라는 증거입니다. 그리고 이 북촌로11길 일대는 지금 관광객이 들어갈 수 있는 시간을 정해 둔 구역(레드존)입니다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>북촌은 북쪽 마을이라는 뜻입니다.</span></summary><p>청계천과 종로의 북쪽이고, 조선 시대에는 궁에 출근하는 양반과 고위 관료의 동네였습니다. 반대편 남촌에는 형편이 어려운 선비와 하급 관리가 살았습니다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>지금 보는 한옥은 1920~30년대 집입니다.</span></summary><p>정세권의 건양사 같은 개발업자가 큰 양반집 터를 잘게 나눠 지은 '도시형 한옥'이고, 조선 시대 집이 아닙니다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>한옥은 마당을 중심으로 온돌과 마루를 한 집에 둡니다.</span></summary><p>겨울에는 온돌, 여름에는 마루를 씁니다. 이 한 문장이 집 구조 설명의 뼈대입니다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>2001년 한옥 정책이 막는 방식에서 지원하는 방식으로 바뀌었습니다.</span></summary><p>1990년대 규제 완화로 한옥이 헐린 뒤, 한옥 등록제와 수선비 지원이 시작되었습니다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>2024년 7월 1일 특별관리지역이 되었습니다.</span></summary><p>북촌은 민속촌이 아니라 주민이 사는 동네여서, 가장 붐비는 골목은 오전 10시부터 오후 5시까지만 관광객이 들어갈 수 있고 어기면 과태료를 냅니다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 출장 전 공부용</p>
+  <h1>북촌 한옥마을</h1>
+  <p class="lede">경복궁과 창덕궁 사이 언덕의 한옥 동네. 관광지이기 전에 지금도 사람이 사는 주거지입니다</p>
+  <figure>
+    <img src="img/bc-alley.jpg" width="1280" height="853" alt="해 질 무렵 북촌로11길을 따라 한옥이 이어지는 골목">
+    <figcaption>해 질 무렵의 북촌로11길
+      <span class="credit">사진: Basile Morin · CC BY-SA 4.0</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <p class="toc-title">차례</p>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인 필요</span> 표시는 자료마다 다르거나 방문 전에 공식 안내로 다시 확인해야 하는 내용입니다. 근거는 9절에 있습니다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-1"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  
+  <p class="col">이 장을 다 읽으면 이 질문에 "양반 동네가 개발업자의 한옥 단지로 바뀌었고, 사람이 사는 곳이라 관광을 관리한다"는 흐름으로 답할 수 있습니다. 답은 5절에서 직접 말해 봅니다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">북촌은 경복궁과 창덕궁 사이, 북악산 자락의 남향 비탈에 자리 잡은 동네입니다. 조선 시대에는 궁에 출근하는 양반 관료가 모여 살았고, 지금 눈앞에 보이는 한옥 대부분은 1920~30년대에 새로 지은 '도시형 한옥'입니다. 관광객이 몰리면서 2024년 7월 1일 국내 첫 관광 특별관리지역으로 지정되었습니다. 이 글은 북촌이 어떻게 생겼고, 무엇이 남았고, 지금 어떤 규칙 속에 있는지를 현장에서 설명할 수 있는 순서로 정리했습니다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>서울 종로구 가회동, 삼청동, 계동, 원서동, 재동, 팔판동 일대. 서울한옥포털은 율곡로와 삼청공원으로 둘러싸인 구역으로 설명하고, 범위를 소격동, 안국동, 사간동, 송현동까지 넓게 잡는 자료도 있습니다.</td></tr>
+        <tr><th scope="row">이름</th><td>청계천과 종로의 북쪽 마을이라는 뜻의 북촌(北村). 청계천 남쪽, 남산 아래 마을은 남촌(南村)이라 불렀습니다.</td></tr>
+        <tr><th scope="row">면적</th><td>서울한옥포털은 약 1,076,302㎡(약 107만㎡)로 소개합니다. 특별관리지역의 범위는 북촌 지구단위계획구역 약 112만㎡와 같다고 보도되었습니다. <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">한옥 수</th><td>시기와 기준에 따라 수치가 다릅니다. 2001년 무렵 연구는 북촌 약 1,022채, 서울시 자료는 2006년 924동 가운데 378동이 등록되었다고 전합니다. 3절 「한옥 수의 변화」 참고.</td></tr>
+        <tr><th scope="row">가까운 역</th><td>지하철 3호선 안국역(북촌문화센터는 3번 출구에서 도보 약 5분, 서울공예박물관은 1번 출구)</td></tr>
+        <tr><th scope="row">제도</th><td>관광 특별관리지역(2024.7.1 지정), 관광객 방문 시간 제한(레드존), 전세버스 통행 제한 구간</td></tr>
+        <tr><th scope="row">소요 시간</th><td>골목과 한 곳 안팎의 실내 방문을 묶어 40~60분. 언덕과 계단이 있습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-2"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">북촌은 같은 비탈에서 여러 번 다른 얼굴이 되었습니다. 양반 관료의 동네, 개화파가 모인 동네, 개발업자의 한옥 단지, 학교가 떠난 동네, 보존 정책의 동네, 과잉관광을 관리하는 동네입니다. 먼저 여섯 전환점을 보고, 하나로 합친 연표와 시대별 이야기로 넘어갑니다. 정세권과 도시형 한옥, 학교 이전의 자세한 내용은 3절에 있습니다.</p>
+
+  <h3 id="s2-1">전환점</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">전환점</th><th scope="col">무엇이</th><th scope="col">왜</th><th scope="col">지금 남은 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">조선 시대 양반 동네</th><td>궁에 출근하는 양반 관료가 모여 살았습니다. 1906년 호적에서도 북촌 가구주의 43.6%가 양반과 관료였습니다.</td><td>경복궁과 창덕궁 사이라 궁이 가깝고, 남향 비탈이라 볕이 잘 들었습니다.</td><td>지금은 한옥 골목의 위치와 '북촌'이라는 이름. 큰 양반집의 흔적은 백인제가옥, 북촌문화센터 같은 근대 한옥에서 봅니다.</td></tr>
+        <tr><th scope="row">1884 갑신정변</th><td>북촌에 집이 있던 개화파가 정변을 일으켰고 3일 만에 끝났습니다. 가담자의 집은 몰수되고 헐렸다고 전합니다.</td><td>재동 박규수의 사랑방에 모여 개화를 공부한 젊은 관료들이 있었습니다.</td><td>정독도서관의 김옥균 집터 표지석, 헌법재판소의 홍영식 집터 표지석</td></tr>
+        <tr><th scope="row">1920~30년대 도시형 한옥</th><td>개발업자가 큰 터를 나눠 작은 한옥 단지를 지었습니다.</td><td>인구가 늘어 집이 모자랐고, 기운 양반집이 큰 터를 내놓았습니다.</td><td>가회동 11번지, 31번지 등 지금 보는 한옥 골목 대부분</td></tr>
+        <tr><th scope="row">1970년대 학교 이전</th><td>도심 명문 고등학교가 강남으로 옮겨 가 큰 학교 터가 비었습니다.</td><td>서울시와 정부가 강남 개발을 촉진하려 했습니다.</td><td>옛 경기고 터의 정독도서관, 옛 풍문여고 터의 서울공예박물관</td></tr>
+        <tr><th scope="row">1999~2001 막는 방식에서 돕는 방식으로</th><td>북촌 가꾸기 사업, 한옥 등록제, 수선비 지원이 시작되었습니다.</td><td>1990년대 규제 완화로 한옥이 헐리고 다세대주택이 늘었습니다.</td><td>등록한 한옥의 수선 지원, 공공시설로 쓰는 북촌문화센터</td></tr>
+        <tr><th scope="row">2024 특별관리지역</th><td>국내 첫 관광 특별관리지역이 되고, 방문 시간 제한과 전세버스 통행 제한이 생겼습니다.</td><td>관광객이 몰려 소음, 촬영, 쓰레기 문제가 이어졌고 거주민이 떠나는 일도 있었다고 전합니다.</td><td>레드존 10:00~17:00 방문 제한, 전세버스 통행 제한 구간</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-2">연표</h3>
+  <p class="col"><span class="tag">줄기</span>는 해설의 줄기로 삼을 사건입니다. 아래 표의 연도는 서울시, 종로구, 한국민족문화대백과 등에서 확인한 값이고, 자료마다 연도가 갈리는 항목은 3절 본문에서 따로 풀었습니다. 한옥 보존 정책의 연표도 이 표 하나에 합쳤습니다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">조선 시대</th></tr>
+        <tr><td class="year">1395</td><td>경복궁 창건. 이후 궁 동쪽 비탈(지금의 북촌)에 왕족과 관료의 집이 모입니다. <span class="tag">확인 필요</span></td></tr>
+        <tr><td class="year">1405</td><td>창덕궁 완공. 경복궁과 창덕궁 사이라는 북촌의 위치가 굳어집니다. <span class="tag">확인 필요</span></td></tr>
+        <tr><td class="year">19세기</td><td>재동 박규수의 사랑방에 김옥균, 홍영식, 서광범, 박영효 등 젊은 양반 관료가 모여 개화를 공부했다고 전합니다.</td></tr>
+        <tr class="era colonial"><th colspan="2" scope="colgroup">개화기와 일제강점기</th></tr>
+        <tr><td class="year">1884</td><td>갑신정변. 김옥균, 홍영식, 박영효 등 북촌 일대에 집이 있던 개화파가 일으켰고 3일 만에 끝났습니다. 가담자의 집은 몰수되고 헐렸다고 전합니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1906</td><td>호적에서 북촌 가구주 가운데 양반과 관료가 43.6%(서울한옥포털).</td></tr>
+        <tr><td class="year">1913</td><td>한성은행 전무 한상룡이 지금의 백인제가옥을 지었습니다. 주변 가옥 십여 채를 사들여 약 900평 터를 만들었다고 전합니다.</td></tr>
+        <tr><td class="year">1919</td><td>3·1운동. 계동 중앙학교(지금의 중앙고) 숙직실이 거사 논의 장소의 하나로 알려져 있습니다.</td></tr>
+        <tr><td class="year">1920</td><td>회사령 폐지 직후 정세권이 건양사를 세워 조선집(도시형 한옥) 공급을 시작했다고 합니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1921</td><td>지금의 북촌문화센터 건물(서울 계동 근대 한옥, 등록문화재 제229호) 건립.</td></tr>
+        <tr><td class="year">1920~30년대</td><td>가회동 11번지, 31번지 등에서 큰 터를 나눠 한옥 단지를 조성. 북촌 도시형 한옥의 대부분이 이 시기에 지어졌습니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1942~43</td><td>조선어학회 사건. 정세권은 경찰 조사를 받고 이듬해 재산을 몰수당했다고 전합니다.</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">해방 뒤 변화와 한옥 규제</th></tr>
+        <tr><td class="year">1960년대</td><td>한옥 신축이 1960년대 초까지 이어졌다고 서울한옥포털은 설명합니다.</td></tr>
+        <tr><td class="year">1962</td><td>재동 백송이 천연기념물 제8호로 지정.</td></tr>
+        <tr><td class="year">1976.2</td><td>경기고등학교가 화동에서 강남구 삼성동으로 이전(한국민족문화대백과). <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1977</td><td>옛 경기고 터에 정독도서관 개관. 같은 해 3월 17일 백인제가옥이 서울특별시 민속문화재 제22호로 지정. 북촌 일대에 최고고도지구도 지정되었다고 하나 자료에 따라 연도가 다릅니다. <span class="tag">확인 필요</span></td></tr>
+        <tr><td class="year">1978</td><td>휘문고등학교가 원서동에서 대치동으로 이전. 자료에 따라 1978~79년으로 갈립니다. <span class="tag">확인 필요</span></td></tr>
+        <tr><td class="year">1981</td><td>중앙고 본관이 사적 제281호로 지정(1981.9.25로 전하는 자료). <span class="tag">확인 필요</span></td></tr>
+        <tr><td class="year">1983</td><td>북촌 일대(전역)를 제4종 미관지구로 지정해 한옥 보전을 규제(서울한옥포털). 다른 자료는 1984년 한옥보존지구 지정으로 적습니다. 도로를 넓히며 한옥이 헐리기도 했습니다.</td></tr>
+        <tr><td class="year">1991, 1994</td><td>높이 규제 완화. 1994년에는 16m, 5층까지 허용되며 한옥을 헐고 다세대·다가구 주택을 짓는 일이 늘었습니다(서울한옥포털).</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">보존과 관광의 시대</th></tr>
+        <tr><td class="year">1999</td><td>시장과 주민 대표의 합의로 북촌 가꾸기 사업 추진. 골자는 한옥 등록제, 수선비 지원, 한옥 매입. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2001</td><td>한옥 등록제와 수선 지원 사업 본격 시행(7월). 등록한 한옥은 수선비를 지원받습니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2002.10</td><td>북촌문화센터 개관. 서울시가 한옥을 사들여 공공시설로 쓰는 방식의 대표 사례.</td></tr>
+        <tr><td class="year">2006</td><td>한옥 924동 중 378동 등록, 251동 개·보수 완료(서울시 보도 인용).</td></tr>
+        <tr><td class="year">2009~2015</td><td>서울시가 2009년 백인제가옥을 인수하고, 2015년 역사가옥박물관으로 시민에게 개방.</td></tr>
+        <tr><td class="year">2020</td><td>서울 전체 한옥 8,586동(2020년 조사). 북촌만의 수치는 아닙니다.</td></tr>
+        <tr><td class="year">2021</td><td>옛 풍문여고 건물에 서울공예박물관 개관.</td></tr>
+        <tr><td class="year">2023</td><td>서울시 '서울한옥 4.0 재창조' 종합계획으로 한옥 규제와 가이드라인 완화.</td></tr>
+        <tr><td class="year">2024.7.1</td><td>종로구가 관광진흥법에 따라 북촌을 관광 특별관리지역으로 지정. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2024.11.1</td><td>레드존 방문 시간 제한 시범 운영과 계도 기간 시작(2025.2.28까지).</td></tr>
+        <tr><td class="year">2025.3.1</td><td>레드존 과태료 부과 시작(10만 원).</td></tr>
+        <tr><td class="year">2025.7.1</td><td>전세버스 통행 제한 시범 운영과 계도 기간 시작(2025.12.31까지).</td></tr>
+        <tr><td class="year">2026.1.1</td><td>전세버스 통행 제한 과태료 부과 시작.</td></tr>
+        <tr><td class="year">2026.5~11</td><td>종로구가 특별관리 성과 모니터링 연구용역 진행(보도).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-3">시대별 이야기</h3>
+  <h4>조선 시대: 궁에 출근하는 양반의 동네</h4>
+  <p class="col">북촌은 청계천과 종로의 북쪽 마을입니다. 경복궁이 1395년, 창덕궁이 1405년에 지어지면서 두 궁 사이 비탈에 왕족과 관료의 집이 모였습니다. 1906년 호적에서도 가구주의 43.6%가 양반과 관료였을 만큼 관료의 동네라는 성격은 오래 이어졌습니다. 남촌과의 차이는 3절의 비교표에서 봅니다.</p>
+  <h4>개화기: 개화파의 집터와 3·1운동</h4>
+  <p class="col">19세기 후반 북촌은 새로운 사상이 모이는 곳이기도 했습니다. 재동 박규수의 사랑방에 오경석, 유대치 같은 선배와 김옥균, 홍영식, 서광범, 박영효 같은 젊은 관료가 모여 개화를 논했다는 기록이 전합니다. 이들은 1884년 우정총국 개국 축하 자리를 거사 날짜로 잡아 갑신정변을 일으켰고, 정변은 3일 만에 끝났습니다. 가담자의 집과 재산은 몰수되고 집은 헐렸다고 전합니다.</p>
+  <ul class="col">
+    <li><strong>김옥균:</strong> 화동 260번지에 집터 표지석이 있고, 지금의 정독도서관 터로 소개됩니다. 김옥균은 1851년 태어나 1894년 상하이에서 암살되었습니다.</li>
+    <li><strong>홍영식:</strong> 재동의 헌법재판소 일대로 전합니다. 헌법재판소 안에 '홍영식 집터'를 알리는 표지석이 있으나 실제 위치와 다르다는 주장도 있어, 정확한 터는 자료마다 갈립니다. <span class="tag">확인 필요</span></li>
+    <li><strong>박영효:</strong> 인사동 경인미술관 일대로 소개되며 북촌의 서쪽 경계에 걸칩니다. <span class="tag">확인 필요</span></li>
+  </ul>
+  <p class="col">손님에게는 "한 동네 안에서 이웃으로 살던 젊은 관료들이 같은 곳에서 공부하고, 같은 곳에서 거사를 계획했다"까지만 말씀하시고 평가는 하지 마세요.</p>
+  <p class="col">북촌 동쪽 계동에는 중앙학교(지금의 중앙고등학교)가 있었습니다. 서울시 자료는 이 학교 숙직실을 3·1운동을 도모하고 추진한 장소의 하나로 소개합니다. 지금 교정에는 숙직실 건물이 남아 있지 않고 터에 기념비가 서 있으며, 본관은 사적 제281호(1981.9.25)로 전하는 자료가 있습니다. 학교 안은 일반 개방하지 않는 것으로 안내되므로 정문과 은행나무를 보는 정도로 소개하세요. <span class="tag">확인 필요</span></p>
+  <h4>일제강점기: 양반집 터가 한옥 단지로</h4>
+  <p class="col">일제강점기 서울은 인구가 빠르게 늘었고 집이 모자랐습니다. 1913년 한상룡이 지금의 백인제가옥을 지었고, 1920년 정세권이 건양사를 세워 조선집 공급을 시작했습니다. 1920~30년대에 가회동 11번지, 31번지 등에서 큰 터를 나눠 한옥 단지를 만들었고, 북촌 도시형 한옥의 대부분이 이때 지어졌습니다. 1942~43년 조선어학회 사건 때 정세권이 재산을 몰수당했다고 전합니다. 정세권과 건양사는 3절에서 자세히 봅니다.</p>
+  <h4>해방 뒤: 학교가 떠나고 규제가 오락가락하다</h4>
+  <p class="col">한옥 신축은 1960년대 초까지 이어졌습니다. 1970년대에는 도심 명문 고등학교가 강남으로 옮겨 가 큰 학교 터가 비었고, 옛 경기고 터에는 1977년 정독도서관이 문을 열었습니다. 한옥 정책은 오랫동안 '지키려는 쪽'과 '고쳐 살려는 쪽'이 부딪혔습니다. 1983년 제4종 미관지구 지정으로 규제했지만 도로를 넓히며 한옥이 헐리기도 했고, 1991년과 1994년 높이 규제를 풀자 한옥을 헐고 다세대주택을 짓는 일이 늘었습니다. 규제가 강하면 주민이 불편해하고, 규제를 풀면 한옥이 사라졌습니다.</p>
+  <h4>보존과 관광의 시대: 지원으로 바꾸고, 관광을 관리하다</h4>
+  <p class="col">2001년의 큰 변화는 막는 방식에서 지원하는 방식으로 옮긴 것입니다. 한옥 등록제는 집주인이 자율로 한옥 등록을 신청하면 수리비를 지원하고 외관 기준을 지키게 하는 제도입니다. 2005년 토론회에서는 지원과 유도 위주라 한옥이 헐리는 것을 막는 장치가 약하다는 지적이 나왔다고 서울시 자료는 전합니다. 그 뒤 서울시가 백인제가옥(2009년 인수, 2015년 개방)과 북촌문화센터(2002년 개관)처럼 한옥을 사들여 공공시설로 쓰는 일이 이어졌습니다. 2010년대에는 드라마와 SNS로 관광객이 몰렸고, 2024년 7월 1일 특별관리지역이 되었습니다. 규칙은 3절 「과잉관광과 특별관리지역」에 있습니다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-3"><span class="num">3</span>깊이 읽기</h2>
+  <p class="col">북촌의 고유한 주제를 나누어 읽습니다. 앞쪽은 이름과 지형, 남촌과의 비교, 정세권과 도시형 한옥, 한옥의 구조, 가운데는 학교 이전과 한옥 수의 변화, 뒤쪽은 특별관리지역과 주변 동네와의 비교입니다. 2절의 연표에서 짧게 지나간 사건을 여기서 깊게 풉니다.</p>
+
+  <h3 id="s3-1">북촌의 범위와 이름, 지형</h3>
+  <h4>이름과 범위 <span class="han">北村</span></h4>
+  <p class="col">북촌은 청계천과 종로의 북쪽 마을이라는 뜻입니다. 종로구는 '청계천과 종로의 뒷동네'라고 설명하고, 서울시 자료는 청계천을 경계로 북쪽이라고 정리합니다. 황현의 『매천야록』은 종각 북쪽을 북촌이라 부르고 노론이 살았으며, 남쪽 남촌에는 소론 이하 다른 당파가 살았다고 적었다고 전합니다. 이 글에서 '북촌'은 행정동 이름이 아니라 오래된 생활권의 이름이라는 점이 중요합니다.</p>
+  <p class="col">범위는 자료마다 조금 다릅니다. 서울한옥포털은 가회동, 계동, 삼청동, 원서동, 재동, 팔판동을 중심에 두고 경계를 율곡로와 삼청공원으로 설명합니다. 넓게 보면 안국동, 사간동, 소격동, 송현동, 화동까지 북촌이라 부릅니다. 손님에게는 "경복궁 동쪽, 창덕궁 서쪽 사이"라고 말하면 충분합니다.</p>
+  <h4>지형 <span class="han">Topography</span></h4>
+  <p class="col">북촌은 북악산(북쪽 산)에서 남쪽으로 흘러내린 비탈입니다. 남쪽으로 기운 사면이라 겨울에 볕이 잘 들고, 비탈이라 물이 빠지는 데 유리했습니다. 서쪽에는 경복궁, 동쪽에는 창덕궁이 있어 궁에 걸어서 출근하기 편한 위치였습니다. 북악산 쪽에서 내려오는 물은 아래의 청계천으로 모였습니다. 지금은 대부분 복개되었거나 도로 아래로 들어가서 물길을 눈으로 볼 수는 없습니다. <span class="tag">확인 필요</span></p>
+  <p class="col">언덕이라 지금도 가회동 31번지 위쪽에서는 한옥 지붕 너머로 서울 도심이 내려다보입니다. 설명할 때는 "북쪽이 높고 남쪽이 낮은 비탈"이라는 방향부터 짚으면 골목의 오르막과 내리막, 계단이 왜 많은지 자연스럽게 연결됩니다.</p>
+
+  <h3 id="s3-2">조선 시대 북촌과 남촌</h3>
+  <p class="col">조선은 한양의 집터를 신분과 직업에 따라 자연스럽게 나눴습니다. 청계천과 종로를 기준으로 북쪽은 북촌, 남쪽은 남촌, 청계천 일대는 역관과 의관 같은 중인이 모여 살았습니다. 서울시 자료는 3품 이상 관료의 자제가 과거 없이 벼슬길에 오를 수 있었다는 문음 제도를 함께 설명하는데, 이런 특권층이 궁 가까이에 사는 것이 자연스러웠습니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">북촌</th><th scope="col">남촌</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">위치</th><td>경복궁과 창덕궁 사이, 청계천 북쪽</td><td>남산 북쪽 기슭, 지금의 중구 필동 일대</td></tr>
+        <tr><th scope="row">주요 거주층</th><td>양반 관료. 조선 후기에 권력을 잡은 노론 계열이 많았다고 전합니다.</td><td>가난한 선비, 하급 관리, 몰락한 양반, 낙방 유생, 서민</td></tr>
+        <tr><th scope="row">정치 성향</th><td>노론</td><td>소론, 남인, 북인 등 권력에서 밀린 쪽</td></tr>
+        <tr><th scope="row">집의 모양</th><td>기와집. 안채와 사랑채를 나눠 남녀가 따로 생활</td><td>초가나 작은 집이 많았다고 전합니다. <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">입지의 이점</th><td>궁이 가깝고 볕이 잘 드는 남향 비탈</td><td>남산 계곡의 물과 숲</td></tr>
+        <tr><th scope="row">오늘날</th><td>북촌 한옥마을</td><td>남산골한옥마을(옛 집을 옮겨 복원)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">1906년 호적에서 북촌 가구주의 43.6%가 양반과 관료였다는 서울한옥포털의 통계는, 북촌이 실제로 관료 동네였다는 숫자 근거로 쓸 수 있습니다. 남촌은 일제강점기에 일본인이 몰리면서 남촌이 일본인 거주지, 북촌이 조선인 거주지라는 인식이 더 굳었다는 설명이 있습니다. 이 인식이 뒤에 나오는 정세권의 사업 배경입니다.</p>
+
+  <h3 id="s3-3">정세권과 건양사, 도시형 한옥의 등장</h3>
+  <h4>1920~30년대 도시형 한옥의 등장 <span class="han">Urban hanok</span></h4>
+  <p class="col">일제강점기 서울은 인구가 빠르게 늘었고, 집이 모자랐습니다. 조선 말에는 큰 양반집이 많았는데, 집안이 기울거나 집을 팔면서 큰 터가 나왔습니다. 개발업자들은 이 터를 사서 작은 필지 여러 개로 나누고 같은 형식의 작은 한옥을 지어 팔았습니다. 서울시 자료는 양반집 하나를 5, 6개로 나눠 도시형 조선집을 지었다고 설명합니다.</p>
+  <h4>정세권과 건양사 <span class="han">Jeong Se-gwon, Geonyangsa</span></h4>
+  <ul class="col">
+    <li><strong>누구:</strong> 정세권(鄭世權, 호 기농, 1888~1965). 1919년 경성에 올라와 1920년 건양사(建陽社)를 세운 개발업자로 소개됩니다. 한국 최초의 부동산 개발회사라는 설명이 많습니다.</li>
+    <li><strong>무엇을 했나:</strong> 큰 한옥 터를 사서 필지로 나누고, 설계와 시공, 분양까지 맡았습니다. 북촌의 가회동, 삼청동, 재동 외에 종로의 익선동, 혜화동, 창신동, 서대문, 왕십리 일대에도 조선집을 지었습니다. 창신동 651번지에서 한 달 사이 37채를 지었다는 사례가 소개됩니다.</li>
+    <li><strong>무엇이 달랐나:</strong> 규격화한 목재와 짧은 서까래를 써서 짓는 시간과 값을 줄였습니다. 처마에 함석 차양을 달고 홈통으로 빗물을 빼는 방식을 본격적으로 썼습니다. 서울시는 이 점을 도시형 한옥의 새로운 재료라고 설명합니다.</li>
+    <li><strong>왜 지었나:</strong> 일본인 거주지가 청계천 이북으로 넓어지는 상황에서 조선인이 살 집을 공급하겠다는 뜻이었다고 전합니다.</li>
+    <li><strong>그 밖에:</strong> 조선물산장려운동과 신간회를 후원했고, 조선어학회에 2층 양옥을 지어 기증했다고 서울시 자료는 소개합니다. 1942년 조선어학회 사건으로 고초를 겪었고 이듬해 재산을 몰수당했다고 전합니다. 1990년 건국훈장 애족장을 추서받았다는 보도가 있습니다. <span class="tag">확인 필요</span></li>
+  </ul>
+  <p class="col">왜 중요한가를 한 문장으로 하면 이렇습니다. 북촌은 양반집 한옥이 보존된 곳이 아니라, 근대 도시 개발이 만든 한옥 주거단지가 남은 곳입니다. 그래서 같은 골목에서 집 크기가 비슷하고 대문과 처마 모양이 닮아 보입니다.</p>
+
+  <h3 id="s3-4">전통 한옥과 도시형 한옥</h3>
+  <p class="col">손님이 가장 자주 하는 오해는 "여기 한옥이 조선 시대 집이냐"입니다. 아래 표로 설명하면 짧게 끝납니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">전통 한옥(양반 가옥)</th><th scope="col">도시형 한옥(1920~30년대)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">터와 규모</th><td>넓은 터에 여러 채. 행랑채, 사랑채, 안채, 별당이 마당을 따라 나뉨</td><td>작은 필지 하나에 한 채. 남쪽 마당을 가운데에 두고 ㄷ자나 ㅁ자로 방을 둘러 배치</td></tr>
+        <tr><th scope="row">공급 방식</th><td>집주인이 짓습니다.</td><td>개발업자가 터를 나누고 규격화해서 지어 팝니다.</td></tr>
+        <tr><th scope="row">구조</th><td>대들보와 큰 기둥. 집마다 설계가 다름</td><td>규격화한 목재와 짧은 서까래. 공사 기간 단축</td></tr>
+        <tr><th scope="row">재료</th><td>나무, 흙, 기와, 한지</td><td>나무와 기와에 함석 차양, 유리문 등 근대 재료가 더해짐</td></tr>
+        <tr><th scope="row">공간 쓰임</th><td>남녀와 신분에 따라 채를 나눔</td><td>한 집에 온돌방, 마루, 부엌, 마당이 압축</td></tr>
+        <tr><th scope="row">북촌에서 보는 곳</th><td>백인제가옥(1913), 북촌문화센터(1921) 같은 큰 집</td><td>가회동 11번지, 31번지, 계동 135번지 일대 골목</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="img/bc-hanok.jpg" width="1280" height="960" loading="lazy" alt="비탈길을 따라 지붕이 이어진 북촌의 도시형 한옥">
+    <figcaption>비탈길의 도시형 한옥
+      <span class="credit">사진: Basile Morin · CC BY-SA 4.0</span></figcaption>
+  </figure>
+
+  <h3 id="s3-5">한옥의 구조와 용어</h3>
+  <p class="col">북촌에서 직접 보며 설명할 수 있는 순서로 정리했습니다. 대문 밖에서는 기와와 처마와 담, 안에 들어가면 마당과 마루를 보게 됩니다.</p>
+  <h4>마당과 대청 <span class="han">Madang, Daecheong</span></h4>
+  <p class="col">마당(courtyard)은 한옥의 중심입니다. 햇빛과 바람이 들어오고, 방과 방 사이를 잇는 통로이며, 일을 하는 공간입니다. 도시형 한옥은 터가 좁아 마당도 작지만, 방들이 마당을 둘러싸는 배치는 그대로입니다. 대청(daecheong, 마루가 있는 중심 공간)은 여름에 시원하게 지내는 곳이자 제사와 손님맞이에 쓰는 공간입니다. 도시형 한옥에서는 대청을 마루로 줄여 쓰는 경우가 많습니다.</p>
+  <h4>온돌과 마루 <span class="han">Ondol, Maru</span></h4>
+  <p class="col">온돌(ondol)은 아궁이에서 때는 불의 열이 방바닥 밑 구들을 데우는 난방입니다. 마루(wooden floor)는 바닥을 띄우고 바람이 밑으로 지나게 만든 여름용 공간입니다. 한 집에 둘이 함께 있는 것은 사계절이 뚜렷한 한반도에서 겨울과 여름을 한 집으로 견디려는 구조입니다. 지금은 대부분 보일러로 바꿨지만, 구조는 남아 있습니다.</p>
+  <h4>기단과 기둥 <span class="han">Gidan</span></h4>
+  <p class="col">기단(stone base)은 땅에서 집을 띄우는 돌 받침입니다. 습기를 막고 집을 높여 보이게 합니다. 북촌 골목에서는 대문 앞과 담 아래 돌을 볼 수 있고, 도시형 한옥은 기단 위에 기둥을 세워 집을 지었습니다.</p>
+  <h4>처마와 기와 <span class="han">Eaves, Roof tile</span></h4>
+  <p class="col">처마(eaves)는 지붕이 벽 밖으로 길게 나온 부분입니다. 비를 막고, 여름 높은 해는 가리고 겨울의 낮은 해는 들입니다. 기와(roof tile)는 흙을 구워 만든 지붕 재료로, 암키와와 수키와를 번갈아 얹습니다. 도시형 한옥에서는 처마 끝에 함석 차양과 홈통을 달아 빗물을 모아 하수구로 빼는 모습이 자주 보입니다.</p>
+  <h4>창호와 한지 <span class="han">Changho</span></h4>
+  <p class="col">창호(latticed paper door or window)는 나무 살에 한지를 바른 창과 문입니다. 빛은 부드럽게 들이고 바람도 어느 정도 통합니다. 도시형 한옥에서는 문에 유리를 단 집이 보이는데, 근대 재료가 들어온 사례로 설명할 수 있습니다. <span class="tag">확인 필요</span></p>
+  <h4>꽃담 <span class="han">Kkotdam</span></h4>
+  <p class="col">꽃담(decorative wall)은 기와 조각이나 벽돌, 흙으로 무늬를 넣어 쌓은 담입니다. 경복궁 자경전 꽃담이 유명하고, 북촌 골목에서도 집집마다 담 무늬가 다릅니다. 손님이 담 앞에서 멈추면 "무늬는 장식이면서 복을 비는 뜻도 담았다"고 설명하세요.</p>
+
+  <h3 id="s3-6">학교의 이전과 터의 쓰임</h3>
+  <p class="col">1970년대에 서울시와 정부는 강남 개발을 촉진하려고 도심 명문 고등학교를 강남으로 옮겼습니다. 1972년 10월 28일 문교부가 서울 도심 고등학교의 강남 이전 방침을 발표했다고 합니다. 북촌의 큰 학교 터가 비면서 한옥 동네 안에 큰 건물이 들어서고 동네의 모양이 바뀌었습니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">학교</th><th scope="col">옛 자리</th><th scope="col">옮긴 때와 곳</th><th scope="col">그 자리에 들어선 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">경기고등학교</th><td>종로구 화동</td><td>1976년 2월 강남구 삼성동 신축 교사로 이전(1976.1.16 화동에서 마지막 졸업식)</td><td>1977년 정독도서관 개관. 서울교육박물관도 이 터에 있음</td></tr>
+        <tr><th scope="row">휘문고등학교</th><td>종로구 원서동</td><td>1978년경 강남구 대치동으로 이전(자료에 따라 1978~79). <span class="tag">확인 필요</span></td><td>계동 일대 대형 건물 부지로 쓰였다는 설명이 있으나 확인하지 못했습니다. <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">풍문여자고등학교</th><td>종로구 안국동(옛 안동별궁 터)</td><td>2017년 3월 강남구 자곡동으로 이전(보도)</td><td>2021년 서울공예박물관 개관. 학교 건물 5개 동을 다시 썼음</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">정독도서관은 이름에 '정독'(정성들여 읽는다)을 담은 도서관으로, 옛 경기고의 마당과 건물을 지금도 씁니다. 도서관 마당에는 종친부(서울 유형문화재 제9호), 김옥균 집터 표지석, 중등교육발상지 기념비 등이 함께 있어 한 곳에서 여러 시대를 설명하기 좋습니다. 사진은 4절 ②에 있습니다.</p>
+
+  <h3 id="s3-7">한옥 수의 변화</h3>
+  <p class="col">한옥 수는 누가 어떤 범위로 세었는지에 따라 다릅니다. 현장에서 숫자를 말해야 한다면 "1,000동 안팎에서 줄었다가 보존 정책으로 지금은 비슷한 수준을 유지한다"처럼 폭으로 말하고, 기준 연도를 같이 붙이세요.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">시기</th><th scope="col">수치</th><th scope="col">출처의 성격</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1960년대</th><td>지역 대부분이 한옥(수치 없음)</td><td>서울한옥포털</td></tr>
+        <tr><th scope="row">2001년 무렵</th><td>약 100만㎡ 마을에 한옥 1,022채</td><td>북촌 가꾸기 사례 연구</td></tr>
+        <tr><th scope="row">2006년</th><td>한옥 924동 중 378동 등록, 251동 개·보수</td><td>서울시 보도</td></tr>
+        <tr><th scope="row">일제강점기 이후</th><td>약 600채가 철거되고 900채 안팎이 남았다는 연구가 있음</td><td>도시형 한옥 연구 인용. <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">현재</th><td>공식 최신 수치를 찾지 못했습니다.</td><td>종로구, 서울시 한옥정책과에 확인 필요. <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-8">과잉관광과 특별관리지역</h3>
+  <h4>왜 필요했나 <span class="han">Overtourism</span></h4>
+  <p class="col">2010년대에 드라마와 SNS로 유명해지면서 북촌에 관광객이 몰렸습니다. 골목은 주민의 집 앞 길이라 큰 소리와 사진 촬영, 쓰레기, 대문 안 들여다보기가 계속 문제가 되었고 거주민이 떠나는 일도 있었다고 전합니다. 종로구는 관광진흥법에 따라 2024년 7월 1일 북촌을 특별관리지역으로 지정했습니다. 범위는 북촌 지구단위계획구역과 같다고 보도되었습니다. 이 지역은 소격동, 화동, 안국동, 삼청동, 가회동, 계동, 원서동 일대로 소개되기도 합니다.</p>
+  <h4>구역과 규칙 <span class="han">Zones</span></h4>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">구역</th><th scope="col">범위</th><th scope="col">규칙</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">레드존</th><td>북촌로11길 일대 약 34,000㎡. 삼청동과 가회동 일부, 정독도서관 뒤쪽</td><td>17:00~다음 날 10:00에 관광객 방문 금지. 방문 가능 시간 10:00~17:00. 시행 2025.3.1, 위반 시 과태료 10만 원(종로구 조례로 1/2 범위에서 경감 가능). 계도 기간 2024.11.1~2025.2.28</td></tr>
+        <tr><th scope="row">오렌지존</th><td>북촌로5가길과 계동길 일대로 보도됨. <span class="tag">확인 필요</span></td><td>종로구 공식 안내 페이지에서 규칙을 찾지 못했습니다. <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">옐로존</th><td>북촌로12길 일대. 주거지 보호를 위한 집중 모니터링 구역</td><td>과태료는 없고, 10:00~17:00 방문을 권장해 정숙 관광을 안내</td></tr>
+        <tr><th scope="row">전세버스 통행 제한 구간</th><td>북촌로, 북촌로5길, 북촌로4길, 창덕궁1길 등 약 2.3km. 초기 보도에는 안국역사거리~삼청공원 입구 1.5km로 소개되었습니다.</td><td>상시 적용(토·일·공휴일 포함). 승차정원 16인 이상 전세버스 운송사업용 승합차가 대상. 2025.7.1 시범 운영·계도, 2026.1.1 과태료 부과(1차 30만, 2차 40만, 3차 50만 원, 기한 내 납부 20% 감경)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h4>예외와 승하차 <span class="han">Exceptions</span></h4>
+  <ul class="col">
+    <li><strong>레드존 예외:</strong> 레드존 안에 주소가 있는 주민, 주민이 동행하는 가족과 지인, 상점 이용객과 상인, 단순 통행자, 숙박 예약 확인서를 제시한 투숙객, 관광 목적이 아닌 차량. 한 달 살기 같은 장기 투숙객은 주민으로 보지 않습니다.</li>
+    <li><strong>관광행위 기준:</strong> 예외 대상이라도 제한 시간에 사진·영상 촬영이나 관광 목적의 배회를 하면 과태료 대상이 될 수 있습니다.</li>
+    <li><strong>전세버스 승하차 지점:</strong> 삼청로(국립현대미술관 앞), 삼일대로(탑골공원 서측), 돈화문로(창덕궁 맞은편). 5분 이상 정차하면 과태료 대상일 수 있습니다. 경복궁 주차장과 탑골공원 주차장이 주차 거점으로 안내되며 북촌까지 도보 10~30분입니다.</li>
+    <li><strong>예외 버스:</strong> 통근버스, 통학버스, 마을버스, 공익 목적 차량 등. 사전 신청이 원칙입니다.</li>
+  </ul>
+  <h4>그 뒤 <span class="han">After the rules</span></h4>
+  <p class="col">제도가 시작된 뒤 첫 1년 동안 과태료 부과가 한 건도 없었다는 보도가 있습니다. 안내와 계도로 규칙이 자리 잡았다는 해석입니다. 이 수치는 언론 인용이므로 손님에게는 "과태료를 부과한 사례가 거의 없다고 보도되었다" 정도로 말하세요. <span class="tag">확인 필요</span> 종로구는 2026년 5월부터 11월까지 성과 모니터링 연구용역을 진행해 제도 보완 방안을 만들 계획으로 보도되었습니다. 규칙이 바뀔 수 있으니 출장 전에 종로구 관광체육과(02-2148-1853)나 서울시 안내를 확인하세요.</p>
+
+  <h3 id="s3-9">주변 동네와 비교</h3>
+  <p class="col">북촌만 걷게 하면 손님이 같은 장면을 반복해서 보게 됩니다. 동네마다 성격이 다르다는 점을 알면 일정이 짧을 때 대안을 권할 수 있습니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">북촌</th><th scope="col">삼청동</th><th scope="col">계동</th><th scope="col">서촌</th><th scope="col">익선동</th><th scope="col">남산골한옥마을</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">위치</th><td>경복궁과 창덕궁 사이</td><td>북촌 서쪽, 경복궁 동쪽 삼청로 일대</td><td>북촌 동쪽, 창덕궁 쪽</td><td>경복궁 서쪽, 인왕산 아래</td><td>종로3가 인근</td><td>중구 퇴계로34길 28, 충무로역 근처</td></tr>
+        <tr><th scope="row">성격</th><td>양반 동네에서 도시형 한옥 주거지로</td><td>갤러리, 카페, 가게가 모인 거리. 일부는 북촌에 속함</td><td>북촌문화센터와 중앙고. 옛 골목의 생활감</td><td>궁 서쪽의 오래된 주거지와 골목 상점</td><td>1920년대 정세권이 개발한 도시형 한옥 단지에 카페와 음식점이 들어옴</td><td>흩어져 있던 한옥을 옮겨 만든 한옥 체험 공원</td></tr>
+        <tr><th scope="row">한옥의 성격</th><td>실제 거주 중인 한옥</td><td>한옥과 현대 건물이 섞임</td><td>한옥 골목과 일반 주택이 섞임</td><td>한옥과 근대 주택이 섞임. <span class="tag">확인 필요</span></td><td>작은 한옥을 고쳐 상업 공간으로 활용</td><td>민속문화재 5채를 옮겨 복원(1998.4.18 조성). 원래 삼청동 등에서 온 집입니다.</td></tr>
+        <tr><th scope="row">관광 규칙</th><td>특별관리지역, 레드존 방문 시간 제한</td><td>북촌 특별관리지역 범위에 포함(삼청동 일부)</td><td>오렌지존 일부로 보도됨. <span class="tag">확인 필요</span></td><td>해당 없음. <span class="tag">확인 필요</span></td><td>한옥 밀집 지역 높이 제한 등 지구단위계획 적용(2018 기사)</td><td>무료 관람, 월요일 휴관으로 안내. <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">손님에게 권할 때</th><td>한옥 골목 사진과 설명이 목적일 때</td><td>카페와 갤러리를 원할 때</td><td>사람 적은 골목을 원할 때 북촌 대신</td><td>조용한 한옥 골목과 현지 분위기</td><td>활기찬 한옥 카페 골목을 원할 때</td><td>제한 없이 한옥 구조를 보고 싶고 사진을 마음 놓고 찍고 싶을 때</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">익선동은 2004년 재개발 가능 구역으로 지정되었다가 2010년 서울시 도시계획위원회가 한옥 보전을 위해 재개발 계획을 부결했고, 2014년경 재개발추진위원회가 해산했다고 전합니다. 뒤에 임차인들이 한옥을 고쳐 카페와 음식점으로 쓰면서 상권이 생겼습니다. 같은 도시형 한옥이 북촌에서는 주거지로, 익선동에서는 상업지로 남았다고 비교하면 손님이 이해하기 쉽습니다.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-4"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">북촌은 정해진 관람 순서가 없는 동네입니다. 원고는 동선을 '북촌 8경'(사진 찍기 좋은 전망 지점)과 '들어가 볼 수 있는 곳'으로 정리했습니다. 여기서는 이 둘을 이어 안국역에서 시작해 삼청동 돌계단길로 내려오는 일곱 정차 지점으로 바꿨습니다. 순서는 이해를 위해 짠 제안이고, 실제 걷는 시간과 거리, 개방 여부는 출장 전에 현장에서 확인해야 합니다 <span class="tag">확인 필요</span>. 정차 지점마다 보이는 것 하나를 앞 절 이야기에 묶었습니다.</p>
+
+  <h3 id="s4-1">북촌 8경</h3>
+  <p class="col">북촌 8경은 서울시와 종로구가 북촌에서 사진 찍기 좋은 곳으로 정해 소개한 전망 지점입니다. 일부 자료는 5경과 6경을 같은 가회동 31번지의 오르막과 내리막 길로 소개하고, 다른 자료는 7경을 달리 적어 번호 순서가 조금씩 다릅니다. 아래는 가장 널리 쓰이는 목록입니다. 현장에서는 재동초등학교 옆 북촌관광안내소에서 지도를 받을 수 있다고 안내됩니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">경</th><th scope="col">이름</th><th scope="col">위치와 볼 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1경</th><td>창덕궁 전경</td><td>계동·원서동 쪽 비탈에서 창덕궁 지붕이 내려다보이는 지점. <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">2경</th><td>원서동 공방길</td><td>원서동. 공방이 모여 있는 골목</td></tr>
+        <tr><th scope="row">3경</th><td>가회동 11번지 일대</td><td>1920~30년대 도시형 한옥 골목. 한옥이 밀집</td></tr>
+        <tr><th scope="row">4경</th><td>가회동 31번지 언덕(북촌 전망대)</td><td>골목에서 한옥 지붕 너머로 도심이 보이는 지점</td></tr>
+        <tr><th scope="row">5경</th><td>가회동 31번지 골목(오르막)</td><td>한옥 지붕선이 겹쳐 보이는 오르막. <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">6경</th><td>가회동 31번지 골목(내리막)</td><td>위에서 아래로 내려다보는 방향. <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">7경</th><td>가회동 골목 서울 시내 전경</td><td>지붕 뒤로 서울 시내가 보이는 곳. <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">8경</th><td>삼청동 돌계단길</td><td>북촌로5나길에서 삼청동길로 내려가는 돌계단. 큰 바위를 깎아 만든 길로 소개됩니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s4-2">들어가 볼 수 있는 곳</h3>
+  <p class="col">골목 안에서 설명을 길게 하는 대신, 집 안으로 들어가 설명할 수 있는 곳을 하나 끼워 넣으면 손님 만족도가 높습니다. 운영 시간과 예약은 자주 바뀌므로 방문 전에 확인하세요.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">곳</th><th scope="col">무엇이 있나</th><th scope="col">설명 포인트</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">북촌문화센터</th><td>계동길 37. 1921년 지은 한옥(서울 계동 근대 한옥, 등록문화재 제229호). 2002년 10월 개관. 해설사와 전시, 체험 운영</td><td>마당과 대청, 온돌 구조를 눈앞에서 설명. 화장실이 있어 일정 중간에 쓰기 좋습니다. <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">백인제가옥</th><td>북촌로7길 16. 1913년 한상룡이 지은 큰 집. 서울시 민속문화재 제22호(1977). 안채, 사랑채, 별당채와 정원. 2015년 개방</td><td>한옥에 일본식 복도와 다다미방, 붉은 벽돌과 유리창이 섞인 근대 상류층 집. 월요일과 1월 1일 휴관으로 안내되나 예약 여부는 변할 수 있어 확인.</td></tr>
+        <tr><th scope="row">서울공예박물관</th><td>율곡로3길 4(안국역 1번 출구). 옛 풍문여고 터. 2021년 개관</td><td>옛 안동별궁 터(1881년 별궁 건립, 1882년 순종 가례)였고 학교 건물을 고쳐 박물관으로 썼습니다.</td></tr>
+        <tr><th scope="row">정독도서관, 서울교육박물관</th><td>옛 경기고 터. 1977년 도서관 개관. 종친부와 비석 여러 개</td><td>벚꽃 철에 유명. 개화파 김옥균 집터와 경기고 이전 이야기를 한 곳에서 풀 수 있습니다.</td></tr>
+        <tr><th scope="row">재동 백송</th><td>헌법재판소 안. 천연기념물 제8호(1962)</td><td>수령은 약 600년이라 전해지지만 정확한 값은 확인되지 않은 추정입니다. 중국에서 사신이 가져다 심었다고 전합니다. 헌법재판소 안이라 개방 조건을 확인해야 합니다. <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">가회동성당</th><td>북촌로 57. 1층에 한국 천주교회와 가회동성당의 역사 전시실</td><td>건립 연도와 건축 양식은 확인하지 못했습니다. <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">한옥 지원 시설과 북촌 라운지, 북촌한옥역사관</th><td>서울시 공공한옥. 북촌 라운지는 2024년 2월 9일 개관으로 안내</td><td>공공한옥 야간 개방 행사에 북촌문화센터, 배렴가옥, 북촌 라운지, 북촌한옥역사관 등이 참여한 사례가 있습니다. <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s4-3">① 안국역과 서울공예박물관 <span class="han">安國 Anguk Station, Seoul Museum of Craft Art</span></h3>
+  <p class="col">출발점은 지하철 3호선 안국역입니다. 서울공예박물관은 1번 출구 쪽 율곡로3길 4에 있고, 북촌문화센터는 3번 출구에서 도보 약 5분입니다. 전세버스는 북촌 안으로 들어올 수 없으므로 삼청로(국립현대미술관 앞), 삼일대로(탑골공원 서측), 돈화문로(창덕궁 맞은편)의 지정 승하차 지점에서 내려 걸어옵니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 학교 건물 5개 동을 다시 쓴 서울공예박물관. 옛 풍문여고 건물이라는 점이 눈에 들어옵니다.</li>
+    <li><strong>이어지는 이야기:</strong> 이 터는 옛 안동별궁이었고 1881년 별궁이 세워졌으며 1882년 순종 가례가 열렸습니다. 풍문여고는 2017년 3월 강남으로 옮겼고 2021년 박물관이 되었습니다(3절 학교의 이전과 터의 쓰임, 2절 전환점의 1970년대 학교 이전).</li>
+    <li><strong>다음 자리로:</strong> "이 자리에도 학교가 있었는데, 조금만 걸으면 학교가 도서관이 된 곳이 나옵니다. 그곳에는 이 동네에 살던 개화파의 집터도 있습니다."</li>
+  </ul>
+
+  <h3 id="s4-4">② 정독도서관과 김옥균 집터 <span class="han">正讀 Jeongdok Library</span></h3>
+  <p class="col">정독도서관은 옛 경기고등학교의 마당과 건물을 그대로 쓰는 도서관입니다. 경기고는 1976년 2월 강남구 삼성동으로 옮겼고, 이듬해인 1977년 도서관이 열렸습니다. 마당에는 종친부(서울 유형문화재 제9호), 김옥균 집터 표지석(화동 260번지), 중등교육발상지 기념비가 함께 있습니다. 벚꽃 철에 특히 이름난 곳입니다. 레드존이 도서관 뒤쪽 북촌로11길 쪽으로 이어지므로 이곳에서 골목 규칙을 먼저 알려 둡니다.</p>
+  <figure>
+    <img src="img/bc-jeongdok.jpg" width="1280" height="720" loading="lazy" alt="옛 경기고등학교 건물을 쓰는 정독도서관의 모습">
+    <figcaption>정독도서관. 옛 경기고등학교 건물
+      <span class="credit">사진: EllalineSeoul · CC0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 학교 건물의 모습과 마당의 표지석, 종친부 건물.</li>
+    <li><strong>이어지는 이야기:</strong> 김옥균은 1851년 태어나 1894년 상하이에서 암살되었고, 갑신정변 가담자의 집은 몰수되고 헐렸다고 전합니다(2절 시대별 이야기의 개화기). 경기고가 강남으로 옮긴 배경은 3절 학교의 이전입니다. 한 곳에서 개화기와 1970년대를 함께 설명할 수 있습니다.</li>
+    <li><strong>다음 자리로:</strong> "개화파의 다른 집터 하나는 재동에 있다고 전합니다. 그 옆에는 천연기념물 나무도 있습니다."</li>
+  </ul>
+
+  <h3 id="s4-5">③ 재동 백송과 헌법재판소 일대 <span class="han">Jaedong White-barked Pine</span></h3>
+  <p class="col">재동 백송은 헌법재판소 안에 있는 천연기념물 제8호(1962)입니다. 수령은 약 600년이라 전해지지만 정확한 값은 확인되지 않은 추정이고, 중국에서 사신이 가져다 심었다고 전합니다. 헌법재판소 안이라 들어가서 볼 수 있는지는 방문 때 개방 조건을 확인해야 합니다 <span class="tag">확인 필요</span>. 재동초등학교 옆에는 북촌관광안내소가 있어 지도를 받을 수 있다고 안내됩니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 백송의 흰 줄기와 헌법재판소 일대. 안에 '홍영식 집터' 표지석이 있으나 실제 위치와 다르다는 주장도 있어 "그렇게 전합니다"로 말합니다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>이어지는 이야기:</strong> 재동은 박규수의 사랑방이 있던 곳이고 홍영식의 집터로 전하는 동네입니다(2절 연표의 19세기, 1884).</li>
+    <li><strong>다음 자리로:</strong> "이제 동쪽 계동으로 가서 이 동네 한옥 집 안으로 직접 들어가 보겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-6">④ 북촌문화센터와 계동 <span class="han">Bukchon Cultural Center, Gye-dong</span></h3>
+  <p class="col">북촌문화센터는 계동길 37에 있는 1921년 한옥입니다. 서울 계동 근대 한옥(등록문화재 제229호)이고 2002년 10월에 개관했습니다. 서울시가 한옥을 사들여 공공시설로 쓴 대표 사례입니다. 해설사와 전시, 체험이 운영되고 화장실이 있어 일정 중간에 쉬기 좋습니다 <span class="tag">확인 필요</span>. 계동 쪽 비탈에서는 1경 창덕궁 전경을 볼 수 있다고 소개되며, 원서동에는 2경 공방길이 있습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 마당을 가운데 두고 둘러싼 방, 대청, 온돌 구조. 도시형 한옥의 집 구조를 눈앞에서 설명하기 좋습니다.</li>
+    <li><strong>이어지는 이야기:</strong> 마당과 대청, 온돌과 마루의 구조(3절 한옥의 구조와 용어), 2001년 이후 한옥을 사들이고 지원하는 방식(2절 연표, 보존과 관광의 시대). 계동 중앙학교 숙직실이 3·1운동 논의 장소의 하나로 전하며, 본관은 사적 제281호로 전하지만 학교 안은 일반 개방하지 않는 것으로 안내됩니다. 정문과 은행나무를 보는 정도로 소개합니다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>다음 자리로:</strong> "작은 집을 봤으니 이번에는 같은 시기에 지은 아주 큰 집으로 가 보겠습니다. 한 집이 약 900평이었다고 전합니다."</li>
+  </ul>
+
+  <h3 id="s4-7">⑤ 백인제가옥 <span class="han">Baek In-je House</span></h3>
+  <p class="col">백인제가옥은 북촌로7길 16에 있는 1913년 한상룡의 집입니다. 주변 가옥 십여 채를 사들여 약 900평 터를 만들었다고 전합니다. 1977년 서울특별시 민속문화재 제22호로 지정되었고 2009년 서울시가 인수해 2015년 역사가옥박물관으로 개방했습니다. 안채, 사랑채, 별당채와 정원이 있습니다. 월요일과 1월 1일 휴관으로 안내되지만 예약 여부는 변할 수 있어 확인해야 합니다.</p>
+  <figure>
+    <img src="img/bc-baekinje.jpg" width="1280" height="960" loading="lazy" alt="백인제가옥의 안마당과 둘러싼 건물">
+    <figcaption>백인제가옥 안마당
+      <span class="credit">사진: 스피드웨권 · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 한옥에 일본식 복도와 다다미방, 붉은 벽돌과 유리창이 섞인 근대 상류층 집의 모습.</li>
+    <li><strong>이어지는 이야기:</strong> 도시형 한옥이 작은 필지에 한 채씩 지어졌다면 이 집은 전통 한옥의 큰 터를 닮았습니다. 같은 시기에 두 가지 집이 함께 있었다는 점이 3절 전통 한옥과 도시형 한옥 비교표의 근거입니다.</li>
+    <li><strong>다음 자리로:</strong> "이제 큰 집에서 나와 작은 한옥이 빽빽한 골목을 걷겠습니다. 여기서부터는 주민 집 앞이니 목소리를 낮춰 주세요."</li>
+  </ul>
+
+  <h3 id="s4-8">⑥ 가회동 11번지와 31번지 골목 <span class="han">Gahoe-dong 11 and 31</span></h3>
+  <p class="col">북촌 한옥 골목 사진의 중심이 되는 곳입니다. 3경 가회동 11번지 일대는 1920~30년대 도시형 한옥이 밀집한 골목이고, 4경 가회동 31번지 언덕(북촌 전망대)에서는 한옥 지붕 너머로 도심이 보입니다. 5경 오르막, 6경 내리막, 7경 시내 전경도 같은 가회동 31번지 일대에서 소개됩니다. 머리 사진의 북촌로11길도 이 일대이고, 레드존(약 34,000㎡)에 걸립니다. 10시 이전과 17시 이후에는 관광객이 들어갈 수 없으며, 예외 대상이라도 제한 시간에 사진·영상 촬영이나 관광 목적의 배회를 하면 과태료 대상이 될 수 있습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 닮은 크기의 집, 대문과 처마 모양, 처마 끝의 함석 차양과 홈통, 오르막과 내리막 너머의 도심 전망(1절 머리 사진).</li>
+    <li><strong>이어지는 이야기:</strong> 정세권의 건양사가 큰 터를 나눠 지은 한옥 단지(2절 연표의 1920, 1920~30년대, 3절 정세권과 건양사), 지금도 사람이 사는 집이라 방문 시간을 제한한다는 점(3절 과잉관광과 특별관리지역). 1절 여는 질문의 두 부분이 모두 이 골목에서 만납니다.</li>
+    <li><strong>다음 자리로:</strong> "마지막으로 이 비탈을 내려가 삼청동 쪽으로 빠져나가겠습니다. 바위를 깎아 만든 돌계단길이 있습니다."</li>
+  </ul>
+
+  <h3 id="s4-9">⑦ 삼청동 돌계단길 <span class="han">Samcheong-dong Stone Steps</span></h3>
+  <p class="col">8경 삼청동 돌계단길은 북촌로5나길에서 삼청동길로 내려가는 돌계단입니다. 큰 바위를 깎아 만든 길로 소개됩니다. 삼청동은 갤러리, 카페, 가게가 모인 거리이고 일부가 북촌 특별관리지역에 포함됩니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 바위를 깎아 낸 돌계단과 비탈의 높낮이.</li>
+    <li><strong>이어지는 이야기:</strong> 북악산에서 남쪽으로 흘러내린 비탈이라 오르막, 내리막, 계단이 많다는 설명(3절 지형). 북촌 다음에 카페와 갤러리를 원하는 손님은 삼청동으로, 조용한 골목을 원하면 서촌이나 익선동으로 이어 줄 수 있습니다(3절 주변 동네와 비교).</li>
+    <li><strong>마무리:</strong> "오늘 걸은 길을 한 줄로 말씀드리면, 양반의 동네가 개발업자의 한옥 단지가 되었고, 사람이 사는 곳이라 지금은 관광을 관리하는 동네입니다." 이어서 가까운 지하철역이나 승하차 지점으로 안내합니다.</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-5"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 "조선 시대 양반의 동네에 있는 이 한옥 골목은 왜 대부분 1920~30년대에 지은 집이고, 지금은 왜 관광객의 방문 시간까지 제한할까요?"에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 봅니다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>조선 시대 북촌은 궁에 출근하는 양반과 관료의 동네였지만, 일제강점기 서울의 인구가 늘고 집이 모자라자 집안이 기운 양반집의 큰 터가 나왔습니다. 정세권의 건양사 같은 개발업자가 그 터를 작은 필지로 나눠 규격화한 한옥을 지었고, 가회동 11번지와 31번지처럼 1920~30년대에 지은 도시형 한옥이 지금 보는 골목의 대부분이 되었습니다. 해방 뒤에는 규제와 완화가 오가며 한옥이 줄었고, 2001년 한옥 등록제와 수선비 지원으로 정책이 바뀌었습니다. 2010년대에 드라마와 SNS로 관광객이 몰리자 큰 소리, 촬영, 쓰레기 문제가 이어져, 주민이 사는 동네를 지키려고 2024년 7월 1일 특별관리지역이 되었습니다. 그래서 레드존은 17시부터 다음 날 10시까지 관광객 방문이 금지되고, 위반하면 과태료 10만 원입니다. (근거: 2절 전환점과 연표, 3절 정세권과 건양사, 3절 과잉관광과 특별관리지역)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>"지금 보시는 이 골목이 북촌입니다. 북촌은 청계천과 종로의 북쪽 마을이라는 뜻이고, 조선 시대에는 궁에 출근하는 양반의 동네였습니다. 그런데 지금 보이는 한옥은 대부분 조선 시대가 아니라 1920년대와 30년대에 개발업자가 지은 집입니다. 그리고 이곳은 지금도 사람이 사는 동네여서, 가장 붐비는 골목은 오전 10시부터 오후 5시까지만 관광객이 들어올 수 있습니다. 왜 그런지, 걸으면서 이야기해 드리겠습니다."</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어집니다.</p>
+  <div class="terms-box col">
+    <p>"북촌은 경복궁과 창덕궁 사이, 북악산 자락의 남향 비탈에 있는 동네입니다. 청계천과 종로의 북쪽 마을이라 북촌이라 불렀고, 남쪽의 남촌과 대비되었습니다. 북촌에는 궁에 걸어서 출근하는 양반 관료가 살았고, 남촌에는 형편이 어려운 선비와 하급 관리가 살았습니다. <span class="tag">줄일 때 생략</span> 1906년 호적에서도 북촌 가구주의 43.6%가 양반과 관료였습니다.</p>
+    <p>그런데 여기 보이는 한옥은 조선 시대 집이 아닙니다. 일제강점기에 서울 인구가 늘어 집이 모자랐고, 기운 양반집의 큰 터가 나왔습니다. 1920년 정세권이 건양사를 세워 이 터를 작은 필지로 나누고, 규격화한 목재와 짧은 서까래로 빠르게 한옥을 지었습니다. 처마에 함석 차양을 달아 빗물을 빼는 방식도 이때 본격적으로 쓰였습니다. 그래서 집 크기와 대문과 처마 모양이 서로 닮았습니다. <span class="tag">줄일 때 생략</span> 정세권은 조선어학회 사건 뒤 재산을 몰수당했다고 전합니다.</p>
+    <p>한옥의 구조는 한 문장으로 말할 수 있습니다. 마당을 가운데 두고, 겨울에는 온돌, 여름에는 마루를 한 집에 둡니다. 큰 집의 모습은 1913년 한상룡이 지은 백인제가옥과 1921년 건물인 북촌문화센터에서 볼 수 있습니다.</p>
+    <p>이 동네는 1970년대에 강남 개발을 위해 경기고 같은 학교가 떠나면서 큰 터가 비었고, 1990년대 규제 완화 때는 한옥을 헐고 다세대주택을 짓는 일이 늘었습니다. <span class="tag">줄일 때 생략</span> 그래서 2001년부터 한옥 등록제와 수선비 지원으로 정책이 바뀌었습니다.</p>
+    <p>마지막으로, 북촌은 민속촌이 아니라 주민이 사는 동네입니다. 2010년대에 관광객이 몰리면서 소음과 촬영, 쓰레기 문제가 커졌고, 2024년 7월 1일 국내 첫 관광 특별관리지역이 되었습니다. 가장 붐비는 북촌로11길 일대 레드존은 오전 10시부터 오후 5시까지만 관광객이 들어올 수 있고, 어기면 과태료 10만 원입니다. 지금부터는 주민 집 앞 골목이니 목소리를 낮추고, 대문 안은 들여다보거나 찍지 않도록 부탁드립니다."</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답의 뼈대</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">이 집들은 조선 시대 건물인가요?</th><td>대부분 아닙니다. 1920~30년대 정세권의 건양사 같은 업자가 큰 양반집 터를 나눠 지은 도시형 한옥입니다. 조선 시대 큰 집의 흔적은 백인제가옥(1913), 북촌문화센터(1921) 같은 근대 한옥에서 봅니다.</td><td>3절 정세권과 건양사, 3절 전통 한옥과 도시형 한옥</td></tr>
+        <tr><th scope="row">└ 꼬리: 왜 집들이 서로 닮았나요?</th><td>개발업자가 큰 터를 5, 6개 필지로 나눠 같은 형식의 작은 한옥을 규격화한 목재로 지었기 때문입니다.</td><td>3절 정세권과 건양사</td></tr>
+        <tr><th scope="row">왜 북촌이라고 부르나요?</th><td>청계천과 종로의 북쪽 마을이라는 뜻입니다. 남쪽은 남촌입니다.</td><td>3절 북촌의 범위와 이름, 3절 북촌과 남촌</td></tr>
+        <tr><th scope="row">└ 꼬리: 북촌과 남촌은 무엇이 달랐나요?</th><td>북촌은 노론 계열 양반 관료의 기와집 동네, 남촌은 가난한 선비와 하급 관리가 사는 초가나 작은 집이 많은 동네로 전합니다. 오늘날 남촌의 흔적은 남산골한옥마을입니다.</td><td>3절 조선 시대 북촌과 남촌</td></tr>
+        <tr><th scope="row">지금도 사람이 사나요?</th><td>네. 주민이 사는 주거지이고, 그래서 방문 시간 제한 제도가 생겼습니다.</td><td>3절 과잉관광과 특별관리지역</td></tr>
+        <tr><th scope="row">└ 꼬리: 언제부터 제한했나요?</th><td>2024년 7월 1일 특별관리지역으로 지정했고, 레드존은 2024.11.1 시범 운영과 계도 뒤 2025.3.1부터 과태료를 부과합니다.</td><td>2절 연표, 3절 과잉관광과 특별관리지역</td></tr>
+        <tr><th scope="row">밤이나 이른 아침에 가도 되나요?</th><td>레드존(북촌로11길 일대)은 17시부터 다음 날 10시까지 관광객 방문이 금지되어 10시부터 17시까지만 들어갈 수 있습니다. 위반 시 과태료 10만 원입니다.</td><td>3절 과잉관광과 특별관리지역</td></tr>
+        <tr><th scope="row">└ 꼬리: 주민이 아니면 절대 못 들어가나요?</th><td>상점 이용객, 단순 통행자, 숙박 예약 확인서를 제시한 투숙객 등은 예외입니다. 그래도 제한 시간에 사진·영상 촬영이나 관광 목적의 배회를 하면 과태료 대상이 될 수 있습니다.</td><td>3절 예외와 승하차</td></tr>
+        <tr><th scope="row">버스로 바로 갈 수 있나요?</th><td>전세버스는 북촌로 등 약 2.3km 구간에 상시 통행이 제한됩니다. 삼청로, 삼일대로, 돈화문로의 지정 승하차 지점에서 내려 걸어야 합니다.</td><td>3절 구역과 규칙, 예외와 승하차</td></tr>
+        <tr><th scope="row">└ 꼬리: 어긴 버스는 어떻게 되나요?</th><td>2026.1.1부터 과태료입니다(1차 30만, 2차 40만, 3차 50만 원). 5분 이상 정차해도 과태료 대상일 수 있습니다.</td><td>3절 구역과 규칙</td></tr>
+        <tr><th scope="row">한옥에서 하룻밤 잘 수 있나요?</th><td>한옥 숙박 시설이 있습니다. 숙박 예약 확인서가 있는 투숙객은 레드존 시간 제한의 예외입니다. 예약 방법은 다른 문서를 보세요.</td><td>3절 예외와 승하차</td></tr>
+        <tr><th scope="row">왜 한옥에 온돌과 마루가 둘 다 있나요?</th><td>겨울에는 온돌이 방을 데우고, 여름에는 마루가 바람을 통하게 합니다. 사계절이 뚜렷한 곳의 구조입니다.</td><td>3절 한옥의 구조와 용어</td></tr>
+        <tr><th scope="row">└ 꼬리: 지금도 아궁이에 불을 때나요?</th><td>지금은 대부분 보일러로 바꿨지만 구조는 남아 있습니다.</td><td>3절 온돌과 마루</td></tr>
+        <tr><th scope="row">북촌 한옥은 모두 보호받는 문화유산인가요?</th><td>아닙니다. 지구 지정과 한옥 등록제로 관리하는 주거용 한옥이 대부분이고, 백인제가옥(서울시 민속문화재), 북촌문화센터 건물(등록문화재) 같은 개별 지정은 일부입니다.</td><td>2절 연표, 4절 ④ ⑤</td></tr>
+        <tr><th scope="row">└ 꼬리: 한옥은 지금 몇 채나 남았나요?</th><td>기준에 따라 다릅니다. 2001년 무렵 약 1,022채, 2006년 924동 가운데 378동 등록입니다. 공식 최신 수치는 찾지 못했으니 폭으로 말합니다.</td><td>3절 한옥 수의 변화</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-5">부산과 잇는 이야기</h3>
+  <p class="col">부산 감천문화마을이나 보수동 책방골목처럼, 사람이 사는 동네가 관광지가 되면서 주민 생활과 관광이 부딪히는 점은 두 도시 모두 같은 숙제입니다. 손님이 부산을 안다면 이 비교로 설명을 시작할 수 있습니다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-6"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">원고의 기준은 골목과 한 곳 안팎의 실내 방문을 묶어 40~60분입니다. 예정 60분 코스를 가정하고, 일정이 밀려 40분만 남은 경우를 함께 준비합니다. 시간 배분은 가정이며 현장에서 다시 잽니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">예정 60분(가정)</th><th scope="col">20분 단축, 40분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>⑥ 가회동 골목과 전망을 중심으로, 실내 한 곳(④ 북촌문화센터, ⑤ 백인제가옥, ① 서울공예박물관 중 하나)을 끼웁니다. 시간이 남으면 ② 정독도서관이나 ⑦ 돌계단길을 더합니다.</td><td>⑥ 가회동 골목과 전망만 걷고, 실내 방문은 뺍니다. 필요하면 ⑦ 돌계단길로 내려가며 끝냅니다.</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>골목에 들어가기 전 넓은 곳에서 전체 해설</td><td>같은 자리에서 '줄일 때 생략'을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음). 시간이 남으면 학교 이전(경기고, 정독도서관)이나 주변 동네 비교를 더합니다.</td><td>개화파 집터(김옥균, 홍영식, 박영효), 학교 이전, 한옥 수의 변화, 한옥 등록제 세부, 남촌과의 비교. 정세권과 도시형 한옥, 특별관리지역 규칙은 남깁니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">고를 이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">한옥 구조·집 안</th><td>④ 북촌문화센터, ⑤ 백인제가옥</td><td>마당과 대청, 온돌과 마루, 근대 상류층 집의 일본식 복도와 붉은 벽돌</td></tr>
+        <tr><th scope="row">역사</th><td>② 정독도서관, ③ 재동</td><td>개화파와 갑신정변, 3·1운동 중앙학교, 학교 이전, 정세권과 조선어학회 사건</td></tr>
+        <tr><th scope="row">사진·풍경</th><td>⑥ 가회동 31번지, ⑦ 돌계단길</td><td>8경 가운데 4경 전망대와 8경 돌계단. 한복을 빌려 입은 손님은 경복궁과 묶으면 사진 만족도가 높습니다.</td></tr>
+        <tr><th scope="row">조용한 골목</th><td>서촌, 익선동</td><td>조용한 한옥 골목과 현지 분위기는 서촌, 활기찬 한옥 카페 골목은 익선동</td></tr>
+        <tr><th scope="row">카페·갤러리</th><td>삼청동</td><td>갤러리와 카페가 모인 거리. 일부는 북촌 특별관리지역에 포함</td></tr>
+        <tr><th scope="row">한옥 체험을 제한 없이</th><td>남산골한옥마을</td><td>옮겨 복원한 한옥 5채를 사진 제한 없이 볼 수 있음. 월요일 휴관으로 안내 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">관광 규칙·지속가능 관광</th><td>⑥ 가회동 골목</td><td>특별관리지역, 레드존, 전세버스 통행 제한, 부산 감천문화마을과의 비교</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결, 우천·혼잡 대안, 화장실·식사</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">상태</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">단체 버스 하차·주차</th><td>전세버스는 삼청로(국립현대미술관 앞), 삼일대로(탑골공원 서측), 돈화문로(창덕궁 맞은편)의 지정 승하차 지점에서 내립니다. 5분 이상 정차하면 과태료 대상일 수 있어 하차는 짧게 합니다. 경복궁 주차장과 탑골공원 주차장이 주차 거점으로 안내되며 북촌까지 도보 10~30분입니다.</td><td><span class="tag">확인 필요</span> 종로구 안내, 방문 때 현장</td></tr>
+        <tr><th scope="row">대기·재집결</th><td>찾기 쉬운 곳을 하나 정해 손님에게 사진으로 보여 줍니다. 골목 안에서는 서 있지 않으므로, 후보는 설명을 마치는 넓은 곳(안국역 일대, 정독도서관 앞, 북촌문화센터)입니다. 대문과 계단 앞에는 앉지 않게 합니다.</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">우천·한파</th><td>실내 대안은 북촌문화센터, 백인제가옥, 서울공예박물관, 정독도서관과 서울교육박물관. 언덕과 계단이 있고 겨울에는 응달에 얼음이 남습니다.</td><td>각 시설 운영은 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">혼잡</th><td>레드존에는 10시 이전에 도착하지 않도록 일정을 짭니다. 제한 시간에 관광행위를 하면 주민이 아니라도 예외가 되지 않습니다. 설명은 골목에 들어가기 전 넓은 곳에서 끝내고 골목 안에서는 말하지 않습니다.</td><td><span class="tag">확인 필요</span> 규칙 변경 여부</td></tr>
+        <tr><th scope="row">화장실·식사</th><td>공중화장실이 드뭅니다. 북촌문화센터나 정독도서관에서 미리 다녀오게 합니다. 단체 식사 장소는 원고에 없습니다.</td><td><span class="tag">확인 필요</span> 식사 장소</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-4">현장 요령</h3>
+  <div class="terms-box col">
+    <p><strong>주민 사이에서 일한다는 점을 잊지 마세요.</strong></p>
+    <ul>
+      <li>설명은 골목에 들어가기 전 넓은 곳에서 끝냅니다. 골목 안에서는 말하지 않습니다.</li>
+      <li>대문 안을 들여다보거나 찍지 않게 하고, 계단과 대문 앞에 앉지 않게 하세요.</li>
+      <li>공중화장실이 드뭅니다. 북촌문화센터나 정독도서관에서 미리 다녀오게 하세요.</li>
+      <li>전세버스는 지정 승하차 지점에서 내립니다. 5분 이상 정차하면 과태료 대상이 될 수 있어 하차는 짧게 하세요.</li>
+      <li>레드존에는 10시 이전에 도착하지 않도록 일정을 짭니다. 제한 시간에 관광행위를 하면 주민이 아니라도 예외가 되지 않습니다.</li>
+    </ul>
+  </div>
+  <ul class="col">
+    <li>40~60분. 언덕과 계단이 있고 겨울에는 응달에 얼음이 남습니다.</li>
+    <li>한복을 빌려 입은 손님은 이곳과 경복궁을 묶으면 사진 만족도가 높습니다.</li>
+    <li>조용한 한옥 골목을 원하는 손님에게는 서촌이나 익선동을 권할 수 있습니다.</li>
+    <li>집 안으로 들어가 설명하고 싶으면 북촌문화센터(마당), 백인제가옥(근대 상류층 집), 서울공예박물관(옛 별궁 터) 중 하나를 고릅니다.</li>
+  </ul>
+
+  <h3 id="s6-5">운영시간·휴무·요금·예약</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">골목 방문 시간(레드존)</th><td>10:00~17:00만 관광객 방문 가능. 17:00~다음 날 10:00 금지. 위반 시 과태료 10만 원. 오렌지존 규칙은 공식 안내에서 찾지 못했습니다. <span class="tag">확인 필요</span></td><td>종로구 북촌 특별관리지역 안내, 서울시 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">전세버스 통행 제한</th><td>상시 적용(토·일·공휴일 포함). 승차정원 16인 이상 대상. 2026.1.1부터 과태료. 규칙이 바뀔 수 있습니다. <span class="tag">확인 필요</span></td><td>종로구 관광체육과 02-2148-1853</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">제도 보완</th><td>종로구가 2026년 5월부터 11월까지 성과 모니터링 연구용역을 진행해 보완 방안을 만들 계획으로 보도되었습니다. 결과는 <span class="tag">확인 필요</span></td><td>종로구 관광체육과, 서울시 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">백인제가옥 운영시간·휴무·요금·예약</th><td>월요일과 1월 1일 휴관으로 안내되나 예약 여부는 변할 수 있습니다. 운영시간과 요금은 원고에 없습니다. <span class="tag">확인 필요</span></td><td>백인제가옥 공식 안내(서울시 역사가옥박물관)</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">북촌문화센터 운영시간·휴무·요금·예약</th><td>해설사, 전시, 체험을 운영한다고 하나 시간과 예약, 요금은 원고에 없습니다. <span class="tag">확인 필요</span></td><td>북촌문화센터 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">서울공예박물관, 정독도서관, 서울교육박물관</th><td>운영시간, 휴관, 요금, 예약은 원고에 없습니다. <span class="tag">확인 필요</span></td><td>각 기관 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">재동 백송 개방</th><td>헌법재판소 안이라 개방 조건을 확인해야 합니다. <span class="tag">확인 필요</span></td><td>헌법재판소 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">북촌관광안내소, 가회동성당 전시실, 공공한옥</th><td>안내소는 재동초등학교 옆으로 안내됩니다. 운영시간과 개방은 원고에 없습니다. <span class="tag">확인 필요</span></td><td>종로구 안내, 각 기관</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">남산골한옥마을</th><td>무료 관람, 월요일 휴관으로 안내됩니다. <span class="tag">확인 필요</span></td><td>서울시 남산골한옥마을 안내</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-7"><span class="num">7</span>영어 용어</h2>
+  <h3 id="s7-1">동네와 역사</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>북촌</td><td>Bukchon (northern village)</td></tr>
+        <tr><td>남촌</td><td>Namchon (southern village)</td></tr>
+        <tr><td>양반</td><td>yangban (aristocrats)</td></tr>
+        <tr><td>주거지</td><td>residential neighborhood</td></tr>
+        <tr><td>개화파</td><td>enlightenment faction (reformers)</td></tr>
+        <tr><td>갑신정변</td><td>Gapsin Coup of 1884</td></tr>
+        <tr><td>3·1운동</td><td>March First Independence Movement</td></tr>
+        <tr><td>일제강점기</td><td>Japanese colonial period</td></tr>
+        <tr><td>개발업자</td><td>developer</td></tr>
+        <tr><td>필지</td><td>land lot (parcel)</td></tr>
+        <tr><td>건양사</td><td>Geonyangsa (a real-estate development company)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-2">한옥 구조</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>한옥</td><td>hanok (traditional Korean house)</td></tr>
+        <tr><td>도시형 한옥</td><td>urban hanok</td></tr>
+        <tr><td>마당</td><td>courtyard</td></tr>
+        <tr><td>대청</td><td>daecheong (main wooden-floored hall)</td></tr>
+        <tr><td>마루</td><td>wooden-floored hall</td></tr>
+        <tr><td>온돌</td><td>ondol (underfloor heating)</td></tr>
+        <tr><td>아궁이</td><td>fireplace for ondol (hearth)</td></tr>
+        <tr><td>처마</td><td>eaves</td></tr>
+        <tr><td>기단</td><td>stone foundation base</td></tr>
+        <tr><td>기와</td><td>roof tile</td></tr>
+        <tr><td>창호</td><td>lattice window or door with hanji (paper)</td></tr>
+        <tr><td>한지</td><td>hanji (traditional Korean paper)</td></tr>
+        <tr><td>꽃담</td><td>decorative wall (kkotdam)</td></tr>
+        <tr><td>사랑채</td><td>men's quarters</td></tr>
+        <tr><td>안채</td><td>inner quarters (women's quarters)</td></tr>
+        <tr><td>별당</td><td>detached annex</td></tr>
+        <tr><td>함석</td><td>galvanized sheet metal (zinc-coated)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-3">보존과 관광 정책</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>과잉관광</td><td>overtourism</td></tr>
+        <tr><td>특별관리지역</td><td>special management area</td></tr>
+        <tr><td>방문 시간 제한</td><td>restricted visiting hours</td></tr>
+        <tr><td>레드존</td><td>red zone</td></tr>
+        <tr><td>과태료</td><td>fine (administrative penalty)</td></tr>
+        <tr><td>계도 기간</td><td>grace period (warning period)</td></tr>
+        <tr><td>전세버스</td><td>chartered tour bus</td></tr>
+        <tr><td>한옥 등록제</td><td>hanok registration system</td></tr>
+        <tr><td>등록문화재</td><td>registered cultural heritage</td></tr>
+        <tr><td>민속문화재</td><td>folklore cultural property</td></tr>
+        <tr><td>천연기념물</td><td>natural monument</td></tr>
+        <tr><td>공공한옥</td><td>public hanok</td></tr>
+        <tr><td>지구단위계획</td><td>district unit plan</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-8"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 봅니다.</p>
+  <details class="col">
+    <summary>1. 북촌이라는 이름의 뜻과, 조선 시대 북촌과 남촌에 누가 살았나요?</summary>
+    <p>청계천과 종로의 북쪽 마을이라는 뜻입니다. 북촌에는 궁에 출근하는 양반 관료(노론 계열이 많았다고 전함)가 살았고, 남촌에는 가난한 선비, 하급 관리, 몰락한 양반이 살았습니다. 1906년 호적에서 북촌 가구주의 43.6%가 양반과 관료였습니다. (근거: 3절 북촌의 범위와 이름, 3절 조선 시대 북촌과 남촌)</p>
+  </details>
+  <details class="col">
+    <summary>2. 지금 보는 북촌 한옥은 언제, 누가, 어떤 방식으로 지었나요?</summary>
+    <p>1920~30년대에 정세권의 건양사 같은 개발업자가 큰 양반집 터를 5, 6개 필지로 나눠 규격화한 목재와 짧은 서까래로 지은 도시형 한옥입니다. 처마에 함석 차양과 홈통을 단 것도 특징입니다. (근거: 2절 연표, 3절 정세권과 건양사)</p>
+  </details>
+  <details class="col">
+    <summary>3. 전통 한옥과 도시형 한옥은 터와 공급 방식에서 어떻게 다른가요?</summary>
+    <p>전통 한옥은 넓은 터에 집주인이 여러 채를 지었고, 도시형 한옥은 작은 필지 하나에 개발업자가 규격화해 지어 팔았습니다. 북촌에서 큰 집은 백인제가옥(1913)과 북촌문화센터(1921)이고, 도시형 한옥은 가회동 11번지, 31번지 일대에서 봅니다. (근거: 3절 전통 한옥과 도시형 한옥, 4절 ④ ⑤ ⑥)</p>
+  </details>
+  <details class="col">
+    <summary>4. 한옥에 온돌과 마루가 함께 있는 까닭은?</summary>
+    <p>사계절이 뚜렷한 한반도에서 겨울에는 온돌이 방바닥을 데우고, 여름에는 바닥을 띄운 마루로 바람을 통하게 해 한 집으로 두 계절을 견디려는 구조입니다. 한옥은 마당을 중심으로 둘러싸는 배치입니다. (근거: 3절 한옥의 구조와 용어)</p>
+  </details>
+  <details class="col">
+    <summary>5. 1970년대에 북촌에서 학교가 떠난 일과 그 자리에 들어선 것은?</summary>
+    <p>서울시와 정부가 강남 개발을 촉진하려고 도심 명문 고등학교를 강남으로 옮겼습니다. 경기고는 1976년 2월 삼성동으로 옮겨 그 터에 1977년 정독도서관이 열렸고, 풍문여고는 2017년 3월 옮겨 2021년 서울공예박물관이 되었습니다. (근거: 2절 연표, 3절 학교의 이전과 터의 쓰임, 4절 ① ②)</p>
+  </details>
+  <details class="col">
+    <summary>6. 한옥 정책이 2001년에 어떻게 바뀌었나요?</summary>
+    <p>1983년 제4종 미관지구 지정으로 규제했고, 1991년과 1994년 높이 규제를 풀자 한옥이 헐리고 다세대주택이 늘었습니다. 1999년 북촌 가꾸기 사업 합의를 거쳐 2001년 한옥 등록제와 수선 지원이 본격 시행되며 막는 방식에서 지원하는 방식으로 옮겼습니다. 다만 2005년 토론회에서는 한옥이 헐리는 것을 막는 장치가 약하다는 지적이 나왔습니다. (근거: 2절 연표, 2절 시대별 이야기)</p>
+  </details>
+  <details class="col">
+    <summary>7. 북촌이 특별관리지역이 된 때와 레드존 규칙, 전세버스 규칙은?</summary>
+    <p>2024년 7월 1일 국내 첫 관광 특별관리지역으로 지정되었습니다. 레드존(북촌로11길 일대 약 34,000㎡)은 17:00~다음 날 10:00 관광객 방문 금지이고 2025.3.1부터 위반 시 과태료 10만 원입니다. 전세버스는 약 2.3km 구간에서 상시 통행이 제한되고 2026.1.1부터 과태료(1차 30만, 2차 40만, 3차 50만 원)입니다. (근거: 2절 연표, 3절 과잉관광과 특별관리지역)</p>
+  </details>
+  <details class="col">
+    <summary>8. 개화파와 3·1운동은 북촌과 어떻게 이어지나요?</summary>
+    <p>재동 박규수의 사랑방에 김옥균, 홍영식, 서광범, 박영효 같은 젊은 관료가 모여 개화를 공부했고 1884년 갑신정변을 일으켰으며 정변은 3일 만에 끝났습니다. 김옥균 집터 표지석은 정독도서관 마당에 있습니다. 3·1운동은 계동 중앙학교 숙직실이 거사 논의 장소의 하나로 알려져 있습니다. (근거: 2절 시대별 이야기의 개화기, 4절 ② ③ ④)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-9"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">원고의 출처</h3>
+  <p class="col">본문은 「서울 주요 관광지 해설 자료」의 북촌 한옥마을 원고를 바탕으로 합니다. 1절의 여는 질문과 외울 것, 2절의 전환점, 4절의 정차 지점과 '다음 자리로', 5절의 30초 도입·3분 해설·꼬리 질문, 6절의 일정 가정과 실무 표, 8절은 공부용으로 원고의 사실만 써서 새로 썼습니다. 원고의 연표 둘(역사 연표와 한옥 보존 정책의 변천)은 2절 연표 하나로 합쳤고, 북촌 8경과 들어가 볼 수 있는 곳은 4절로 옮겼습니다.</p>
+
+  <h3 id="s9-2">참고 자료</h3>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>특별관리지역 지정일(2024.7.1), 레드존 범위와 규칙, 옐로존, 전세버스 통행 제한 구간·일정·과태료, 예외 대상</td><td><a href="https://culture.jongno.go.kr/media/ko/conts/111/web.do">종로구, 북촌 특별관리지역 안내</a></td></tr>
+        <tr><td>레드존 방문 시간 제한 시행 기간(2024.11.1 시범, 2025.3.1 과태료), 면적 34,000㎡</td><td><a href="https://news.seoul.go.kr/culture/archives/526017">서울시, 북촌 특별관리지역 관광객 방문시간 제한 안내</a></td></tr>
+        <tr><td>구역 구분과 특별관리지역 범위, 오렌지존 위치(보도 수준)</td><td><a href="https://mediahub.seoul.go.kr/archives/2012688">서울시 미디어허브, 북촌 특별관리지역 관련 기사</a></td></tr>
+        <tr><td>2026 성과 모니터링 연구용역</td><td><a href="https://www.sijung.co.kr/news/articleView.html?idxno=436741">시정일보, 북촌 특별관리지역 성과 모니터링 연구용역</a></td></tr>
+        <tr><td>북촌 범위, 1906 호적 통계, 1983 제4종 미관지구, 1991·1994 규제 완화, 2001 한옥 등록제</td><td><a href="https://hanok.seoul.go.kr/front/kor/town/town01.do">서울한옥포털, 한옥마을 북촌</a></td></tr>
+        <tr><td>북촌과 남촌의 비교(거주층, 노론과 소론)</td><td><a href="https://opengov.seoul.go.kr/seoullove/10248328">서울시, 북촌과 남촌 그리고 청계천 사람들</a></td></tr>
+        <tr><td>정세권, 건양사, 도시형 한옥의 재료와 방식, 조선어학회 지원</td><td><a href="https://mediahub.seoul.go.kr/archives/1226054">서울시 미디어허브, 한옥을 지킨 건축왕 정세권 그리고 북촌</a></td></tr>
+        <tr><td>1999 북촌 가꾸기, 2001 한옥 등록제, 2006 한옥 924동 등록 현황</td><td><a href="https://mediahub.seoul.go.kr/archives/172261">서울시 미디어허브, 북촌 한옥마을 서울다움 창조</a></td></tr>
+        <tr><td>백인제가옥 1913 건립, 1977 민속문화재 지정, 2009 인수, 2015 개방</td><td><a href="https://mediahub.seoul.go.kr/archives/2010309">서울시 미디어허브, 북촌한옥마을을 가다</a></td></tr>
+        <tr><td>경기고 1976 이전, 학교 이전 배경</td><td><a href="https://encykorea.aks.ac.kr/Article/E0002311">한국민족문화대백과사전, 경기고등학교</a></td></tr>
+        <tr><td>정독도서관 터(김옥균 집터, 종친부, 경기고 터)</td><td><a href="https://mediahub.seoul.go.kr/archives/180339">서울시 미디어허브, 정독도서관 마당에 이렇게 많은 유적이?</a></td></tr>
+        <tr><td>북촌문화센터(1921 건물, 등록문화재 제229호, 2002.10 개관)</td><td><a href="https://mediahub.seoul.go.kr/archives/2010602">서울시 미디어허브, 계동마님 북촌 나들이</a></td></tr>
+        <tr><td>서울공예박물관 터(안동별궁, 풍문여고)</td><td><a href="https://seoul.co.kr/news/plan/2022/01/24/20220124024008">서울신문, 안동별궁의 풍경, 풍문여고의 추억</a></td></tr>
+        <tr><td>남산골한옥마을(1998.4.18, 한옥 5채)</td><td><a href="https://news.seoul.go.kr/culture/archives/66">서울시, 남산골한옥마을 소개</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-3">운영 정보</h3>
+  <p class="col">운영 정보 확인일: 2026-12-10. 6절의 운영시간·휴무·요금·예약은 원고에 있는 것만 적었고, 원고에 없거나 자주 바뀌는 것은 '확인 필요'로 두었습니다. 방문 전에 종로구 관광체육과(02-2148-1853)와 각 시설의 공식 안내로 다시 확인합니다.</p>
+
+  <h3 id="s9-4">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 작가와 조건을 표시합니다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">작가</th><th scope="col">이용조건</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><td>해 질 무렵의 북촌로11길</td><td>Basile Morin</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>비탈길의 도시형 한옥</td><td>Basile Morin</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>정독도서관. 옛 경기고등학교 건물</td><td>EllalineSeoul</td><td>CC0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>백인제가옥 안마당</td><td>스피드웨권</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 북촌 한옥마을</footer>
+
+</div>
+</div>
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
+</body>
+</html>

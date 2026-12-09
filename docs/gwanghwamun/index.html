@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="gwanghwamun">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgew6jd">
+<script src="../app/data.js?v=mxgew6jd" defer></script>
+<script src="../app/app.js?v=mxgew6jd" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>광화문광장 해설 · 출장 전 공부용</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+.toc .toc-title { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; font-weight: 700; }
+h4 { font-family: var(--font-head); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; margin: 0.5rem 0 0; }
+.note h4 { margin: 0; }
+details { border-top: 1px solid var(--line); padding-block: 0.6rem; }
+details summary { cursor: pointer; font-weight: 700; }
+details p { margin-top: 0.5rem; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media print { details { break-inside: avoid; } }
+</style>
+
+</head>
+<body>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">광화문광장</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="gwanghwamun">
+  <div class="g-hero"><img src="img/ghm-square.jpg" alt=""></div>
+  <h1 class="g-q long">조선의 관청이 늘어섰던 이 자리는 어떻게 두 번에 걸쳐 시민의 광장이 되었고, 땅속에는 무엇이 남아 있을까요?</h1>
+  <p class="g-lede">머리 사진에서 광장 한가운데 넓게 트인 걷는 공간을 보십시오. 2009년에는 차도 한가운데 섬처럼 놓였던 광장이었고, 2022년에 서쪽 차도를 없애 사람이 걷는 공간을 두 배 가까이 넓혔습니다. 이 땅은 조선 시대에 나라의 가장 높은 관청이 늘어선 길이었습니다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>광장 자리는 육조거리였습니다.</span></summary><p>조선 시대 의정부와 육조 같은 관청이 양쪽에 늘어섰던 길이고, 600년 넘게 나라의 중심 길이었습니다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>광장은 2009년 8월 1일에 처음 열었습니다.</span></summary><p>왕복 16차로를 10차로로 줄이고 폭 34m, 길이 557m의 중앙 광장을 만들었습니다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>2022년 8월 6일에 두 배로 넓혀 다시 열었습니다.</span></summary><p>총면적 40,300㎡로 이전의 약 2.1배이고, 광화문과 이어진 공원 같은 광장이 되었습니다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>동상 두 개는 이순신과 세종입니다.</span></summary><p>이순신 장군(1968)과 세종대왕(2009)은 한국인이 가장 존경하는 두 사람으로, 나라를 지킨 장군과 글자를 만든 임금입니다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>광장은 땅 위의 광장이자 발굴 현장입니다.</span></summary><p>공사 중 나온 사헌부·의정부 터를 일부 그대로 보여 주고, 남쪽 끝 청계광장에서 청계천이 시작됩니다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 출장 전 공부용</p>
+  <h1>광화문광장</h1>
+  <p class="lede">조선의 관청 거리에서 시민의 광장으로</p>
+  <figure>
+    <img src="img/ghm-square.jpg" width="1280" height="685" alt="2022년 넓혀 다시 연 광화문광장 전경">
+    <figcaption>2022년 넓혀 다시 연 광화문광장. 차도 한가운데 섬이던 2009년의 광장이 사람이 걷는 광장으로 넓어졌습니다.
+      <span class="credit">사진: Republic of Korea · CC BY-SA 2.0</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <p class="toc-title">차례</p>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인 필요</span> 표시는 자료마다 다르거나 방문 전에 공식 안내로 다시 확인해야 하는 내용입니다. 근거는 9절에 있습니다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-1"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  
+  <p class="col">이 장을 다 읽으면 이 질문에 "관청 거리, 자동차 길, 광장, 넓힌 광장"으로 이어지는 땅의 이야기로 답할 수 있습니다. 답은 5절에서 직접 말해 봅니다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">광화문광장은 경복궁 정문 광화문 앞에서 남쪽으로 뻗은 세종대로 한가운데에 있는 광장입니다. 조선 시대에는 나라의 가장 높은 관청과 육조가 늘어선 육조거리였고, 지금은 세종대왕과 이순신 장군의 동상이 서 있는 서울의 대표 광장입니다. 광장 남쪽 끝 청계광장에서 청계천이 시작되므로 청계천 장과 한 코스로 이어 설명할 수 있습니다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>광화문 앞에서 남쪽으로 약 550m(옛 육조거리 길이). 남쪽 끝이 청계광장입니다.</td></tr>
+        <tr><th scope="row">광장 개장</th><td>2009년 8월 1일 첫 개장(폭 34m, 길이 557m). 2020년 11월 착공, 2022년 8월 6일 재개장(총면적 40,300㎡, 이전의 약 2.1배).</td></tr>
+        <tr><th scope="row">동상</th><td>이순신 장군(1968년 4월 27일), 세종대왕(2009년 10월 9일 한글날)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-2"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">이 땅은 관청 거리, 자동차가 중심인 큰 길, 도로 한가운데의 광장, 넓힌 광장으로 네 번 얼굴을 바꾸었습니다. 먼저 여섯 전환점을 보고, 연표와 시대별 이야기로 넘어갑니다. 육조거리의 관청 배치, 두 광장의 비교, 발굴 유적처럼 깊게 읽을 이야기는 3절에 있습니다.</p>
+
+  <h3 id="s2-1">전환점</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">전환점</th><th scope="col">무엇이</th><th scope="col">왜</th><th scope="col">지금 남은 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1395 육조거리</th><td>경복궁 정문 앞에 관청 거리가 만들어짐. 광화문에서 황토현까지 약 550m, 평균 폭 약 58m</td><td>왕이 궁에서 길로 행차하면 모든 관청이 길가에 있어 일을 처리하기 쉬웠음</td><td>길의 방향과 길이. 의정부 터, 사헌부 문터 같은 관청 터가 땅속에 남아 발굴됨</td></tr>
+        <tr><th scope="row">1926~1927 총독부 청사와 광화문 이전</th><td>경복궁 안에 총독부 신청사가 완성되고 광화문이 건춘문 북쪽으로 옮겨짐. 월대는 철거됨</td><td>일제강점기에 관청 거리는 광화문통으로 불렸고 관청은 헐렸음. 월대는 전차 선로를 놓으면서 철거됨</td><td>광화문 월대는 2023년 복원 행사로 되돌아옴</td></tr>
+        <tr><th scope="row">1946~1950년대 세종로</th><td>광화문통이 세종로가 되고, 길이 폭 100m 안팎으로 넓어짐</td><td>해방 뒤 일제가 붙인 이름을 고침. 이름은 세종이 태어난 곳이 가깝다는 이유가 전해짐</td><td>세종로라는 이름의 흔적. 한때 왕복 16차로에 이순신 동상이 차도 한가운데 섬처럼 놓였음</td></tr>
+        <tr><th scope="row">2009 첫 광장</th><td>왕복 16차로를 10차로로 줄이고 폭 34m, 길이 557m의 중앙 광장을 엶</td><td>자동차 중심 길을 시민이 걷고 모이는 자리로 바꾸려는 사업</td><td>세종대왕 동상, 분수, 지하 전시관 세종이야기</td></tr>
+        <tr><th scope="row">2010·2023 광화문과 월대 복원</th><td>2010년 광화문 복원 공개, 2023년 월대와 현판 복원 행사</td><td>일제강점기에 옮기고 철거한 것을 되돌리는 문화유산 복원</td><td>광화문, 월대, 월대 앞쪽으로 옮겨진 해치상</td></tr>
+        <tr><th scope="row">2022 재개장</th><td>서쪽 차도를 없애 동쪽 차도에 합치고 총면적 40,300㎡로 넓힘</td><td>섬 같은 광장을 궁(광화문)과 연결된 공원 같은 광장으로 바꾸려는 재구조화</td><td>역사물길, 육조마당, 발굴 유구 전시, 녹지 9,367㎡</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-2">연표</h3>
+  <p class="col"><span class="tag">줄기</span>는 해설의 줄기로 삼을 사건입니다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">조선</th></tr>
+        <tr><td class="year">1395</td><td>경복궁이 완성되고 정문 앞에 관청 거리가 만들어졌습니다. 육조거리는 광화문에서 황토현(지금의 광화문 네거리 일대)까지 약 550m, 평균 폭 약 58m였다고 설명합니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1865~1868</td><td>흥선대원군의 경복궁 중건 때 육조거리 관청도 정비됐습니다. 이때 예조 터에 삼군부가 다시 자리했습니다.</td></tr>
+        <tr class="era colonial"><th colspan="2" scope="colgroup">대한제국과 일제강점기</th></tr>
+        <tr><td class="year">1902</td><td>고종 즉위 40년을 기념하는 칭경기념비와 비각(기념비전)이 세워졌습니다.</td></tr>
+        <tr><td class="year">1926~1927</td><td>경복궁 안에 조선총독부 신청사가 완성됐습니다. 광화문은 건춘문 북쪽으로 옮겨졌고 월대는 철거됐습니다. <span class="tag">줄기</span></td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">해방 이후</th></tr>
+        <tr><td class="year">1946</td><td>10월 1일 일제의 정·통 이름을 동·로·가로 바꾸면서 광화문통 일대가 세종로로 이름 붙었습니다.</td></tr>
+        <tr><td class="year">1950년대</td><td>세종로가 폭 100m 안팎으로 넓어졌습니다(1952년 또는 1953년으로 자료가 갈립니다). <span class="tag">확인 필요</span></td></tr>
+        <tr><td class="year">1968</td><td>4월 27일 세종로에 이순신 장군 동상 제막.</td></tr>
+        <tr><td class="year">1970</td><td>정부종합청사(지금의 정부서울청사)가 준공됐습니다.</td></tr>
+        <tr><td class="year">1978</td><td>세종문화회관 개관. 1972년 화재로 소실된 시민회관 자리입니다.</td></tr>
+        <tr><td class="year">1995~1996</td><td>경복궁 안 옛 조선총독부 청사 철거. <span class="tag">확인 필요</span></td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">광장 조성</th></tr>
+        <tr><td class="year">2008~2009</td><td>2008년 4월 23일 광화문광장 착공, 2009년 8월 1일 개장. 세종로 16차로가 10차로로 줄었습니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2009</td><td>10월 9일 한글날 세종대왕 동상 제막, 지하 전시관 '세종이야기' 운영.</td></tr>
+        <tr><td class="year">2010</td><td>8월 15일 복원된 광화문 공개. 해치상도 자리를 옮겼습니다. <span class="tag">확인 필요</span></td></tr>
+        <tr><td class="year">2020~2022</td><td>2020년 11월 16일 광장 재구조화 착공. 2022년 8월 6일 재개장(공사 약 1년 9개월). <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2023</td><td>10월 광화문 월대와 현판 복원 행사(10월 15일). 해치상이 월대 앞쪽으로 옮겨졌습니다. <span class="tag">줄기</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-3">시대별 이야기</h3>
+  <h4>조선: 나라의 가장 높은 관청이 늘어선 길</h4>
+  <p class="col">경복궁 정문 앞에서 남쪽으로 뻗은 이 길은 조선의 정치 1번지였습니다. 의정부와 육조, 사헌부, 한성부 같은 관청이 길 양쪽에 줄지어 서서 육조거리라고 불렀습니다. 육조(六曹)는 이조·호조·예조·병조·형조·공조로, 오늘의 정부 부처에 해당합니다. 관청의 배치와 맡은 일은 3절에서 표로 봅니다.</p>
+  <h4>대한제국과 일제강점기: 관청이 헐리고 광화문이 밀려난 길</h4>
+  <p class="col">1902년 고종 즉위 40년을 기념하는 칭경기념비전이 길목에 세워졌습니다. 일제강점기에 이 길은 광화문통으로 불렸고 관청은 헐렸습니다. 1926년 경복궁 안에 조선총독부 신청사가 완성되면서 광화문은 이듬해 건춘문 북쪽으로 옮겨졌고, 월대도 철거됐습니다. 이 시기의 이야기는 사실과 날짜만 짧게 전합니다.</p>
+  <h4>해방 뒤: 자동차가 중심인 세종로</h4>
+  <p class="col">해방 뒤 1946년 10월 1일 이름을 세종로로 고쳤습니다. 세종이 태어난 곳이 가깝다는 이유가 전해집니다. 1950년대에 길이 100m 안팎으로 넓어졌고, 그 뒤 오랫동안 자동차가 중심인 큰 길이었습니다. 한때 왕복 16차로였고, 이순신 장군 동상은 차도 한가운데 섬처럼 놓여 있었습니다. 2010년에 태평로와 합쳐 지금의 세종대로가 됐습니다.</p>
+  <h4>광장 조성: 도로의 섬에서 궁과 이어진 광장으로</h4>
+  <p class="col">2009년 8월 1일 첫 광장이 열렸지만 도로 한가운데의 섬 같은 광장이었습니다. 2020년 착공해 2022년 8월 6일 다시 열면서 서쪽 차도를 없애 광화문과 이어진 공원 같은 광장이 되었습니다. 공사 전 발굴에서 사헌부 문터와 의정부 터가 나왔고, 2023년 10월에는 광화문 월대와 현판이 복원됐습니다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-3"><span class="num">3</span>깊이 읽기</h2>
+  <p class="col">광화문광장의 고유한 주제를 나누어 읽습니다. 앞쪽은 땅의 역사(육조거리, 두 광장, 발굴 유적, 월대), 가운데는 두 동상과 두 인물, 뒤쪽은 주변 건물과 광장의 현대사입니다.</p>
+
+  <h3 id="s3-1">육조거리의 관청 배치 <span class="han">Street of Six Ministries</span></h3>
+  <p class="col">광화문에서 남쪽을 바라보고 섰을 때를 기준으로 합니다. 시기에 따라 배치가 조금씩 달랐고, 아래는 흔히 쓰는 정리입니다. 자료마다 기로소 같은 세부 관청의 위치가 다르니 손님에게는 큰 틀만 말하는 편이 안전합니다. 왕이 궁에서 나와 길로 행차하면 모든 관청이 이 길가에 있어 일을 처리하기 쉬웠습니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">동쪽(왼쪽)</th><th scope="col">서쪽(오른쪽)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">관청</th><td>의정부, 이조, 한성부, 호조(기로소를 이쪽에 두는 자료도 있습니다)</td><td>예조(뒤에 삼군부), 중추부, 사헌부, 병조, 형조, 공조</td></tr>
+        <tr><th scope="row">오늘의 흔적</th><td>의정부 터가 광화문 동편에서 발굴돼 '의정부지 역사유적광장'으로 열렸습니다.</td><td>세종문화회관 앞 세종로공원에 사헌부 문터가 전시돼 있고, 병조·형조·공조 터는 휴식 공간으로 꾸며졌습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">관청</th><th scope="col">맡은 일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">의정부</th><td>조선 최고 행정 기구. 영의정·좌의정·우의정 삼정승이 육조를 지휘했습니다.</td></tr>
+        <tr><th scope="row">이조</th><td>관리 인사(임명·평가)</td></tr>
+        <tr><th scope="row">호조</th><td>재정, 세금, 호적</td></tr>
+        <tr><th scope="row">예조</th><td>의례, 외교, 교육, 과거</td></tr>
+        <tr><th scope="row">병조</th><td>군사, 무관 인사</td></tr>
+        <tr><th scope="row">형조</th><td>법, 재판, 노비 관련 사무</td></tr>
+        <tr><th scope="row">공조</th><td>건설, 수공업, 도로·하천</td></tr>
+        <tr><th scope="row">사헌부</th><td>관리를 감찰하고 잘못을 따지는 기관</td></tr>
+        <tr><th scope="row">한성부</th><td>도성(서울)의 행정과 치안</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-2">광화문광장 2009년 개장과 2022년 재개장</h3>
+  <h4>2009년 첫 개장</h4>
+  <p class="col">2008년 4월 착공해 2009년 8월 1일 문을 열었습니다. 세종대로 한가운데에 폭 34m, 길이 557m의 중앙 광장을 만들었고 왕복 16차로를 10차로로 줄였습니다. 서울시 자료의 면적 표기는 약 18,000㎡대(18,014㎡ 등)이고, 재개장 자료는 이전 면적을 18,840㎡로 적어 숫자가 조금 다릅니다. <span class="tag">확인 필요</span> 이때 세종대왕 동상과 지하 전시관, 분수, 옛 육조거리를 본뜬 바닥 표시와 해치상 이전이 함께 이뤄졌습니다.</p>
+  <h4>2022년 재개장</h4>
+  <p class="col">2020년 11월 착공해 약 1년 9개월 만인 2022년 8월 6일 다시 열었습니다. 광장 서쪽의 차도를 없애 동쪽 차도에 합치고, 사람이 걷는 광장을 넓혔습니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">2009년</th><th scope="col">2022년 재개장</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">총면적</th><td>약 18,840㎡(자료에 따라 18,014㎡)</td><td>40,300㎡(약 2.1배)</td></tr>
+        <tr><th scope="row">폭</th><td>34~35m</td><td>약 60m</td></tr>
+        <tr><th scope="row">녹지</th><td>2,830㎡</td><td>9,367㎡(약 3.3배, 광장의 약 1/4)</td></tr>
+        <tr><th scope="row">성격</th><td>도로 한가운데 섬 같은 광장</td><td>궁(광화문)과 연결된 공원 같은 광장</td></tr>
+        <tr><th scope="row">새 요소</th><td>세종대왕 동상, 분수, 세종이야기</td><td>역사물길 212m, 육조마당, 발굴 유구 전시, 나무 약 5,000그루 식재 계획</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="col">
+    <li><strong>역사물길:</strong> 깊이 10cm쯤 되는 얕은 물길에 1392년부터 2022년까지 한국과 서울의 사건을 새겼습니다. 더운 날 발을 담글 수 있습니다.</li>
+    <li><strong>육조마당:</strong> 육조거리를 본뜬 공간입니다. 병조·형조·공조 터에는 정원과 쉼터, 놀이마당이 있습니다.</li>
+    <li><strong>광화화첩:</strong> 천·지·인을 주제로 한 미디어 파사드입니다.</li>
+  </ul>
+
+  <h3 id="s3-3">공사 중 발굴된 유적</h3>
+  <p class="col">광장 공사 전에 문화재 발굴이 먼저 있었습니다. 2020년 10월 26일부터 정밀 발굴이 이뤄졌고 조사 면적은 약 14,600㎡였습니다. 서울시는 상태가 좋은 일부 유구를 발굴된 모습 그대로 땅속 공간에 전시했습니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">유적</th><th scope="col">확인된 것</th><th scope="col">지금 볼 수 있는 곳</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">사헌부 문터</th><td>문터, 담장, 행랑, 우물, 배수로</td><td>세종문화회관 앞 세종로공원 쪽. 유리벽 너머로 볼 수 있습니다.</td></tr>
+        <tr><th scope="row">의정부 터</th><td>정본당·협선당·석회당 세 건물이 나란히 선 3당 병립 구조, 후원의 연못과 정자 흔적. 2016년부터 8년 가까이 조사했고 2020년 국가 사적으로 지정됐습니다. 터에는 1910년 일제가 지은 경기도청 건물 터도 겹쳐 있습니다.</td><td>광화문 동편(종로구 세종로 76-14). 2024년 시범 개방을 거쳐 '의정부지 역사유적광장'이 됐습니다.</td></tr>
+        <tr><th scope="row">육조 관청 터</th><td>병조·형조·공조 터 등</td><td>광장 쉼터와 놀이마당 아래·주변</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">발굴 유적은 보존을 위해 개방 시간과 방식이 바뀝니다. 전시 장소와 개방 여부는 현장에서 한 번 더 확인하세요. <span class="tag">확인 필요</span></p>
+
+  <h3 id="s3-4">광화문 월대와 해치</h3>
+  <p class="col">월대는 궁궐 정문 앞에 쌓은 넓은 단입니다. 일제강점기에 전차 선로를 놓으면서 철거됐고, 2023년 10월 복원 행사를 열었습니다(문화재청 주도). 해치(해태)상은 철거 뒤 방치되었다가 총독부 앞으로, 1968년 광화문 옆으로 옮겨졌고, 월대 복원 뒤 월대 앞쪽에 자리합니다. 해치는 옳고 그름을 가려 불을 막는다고 믿던 상상의 동물입니다.</p>
+
+  <h3 id="s3-5">세종대왕과 훈민정음</h3>
+  <h4>세종은 어떤 임금이었나 <span class="han">King Sejong the Great</span></h4>
+  <p class="col">세종(이름 이도)은 태종의 셋째 아들로 1418년 임금이 되어 1450년까지 32년 동안 나라를 다스린 조선의 네 번째 임금입니다. 집현전을 세워 학자를 길렀고, 농사·천문·음악·법·의학 같은 분야의 책과 기구를 만들었습니다. 그 가운데 가장 널리 알려진 것이 훈민정음입니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">분야</th><th scope="col">대표 업적</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">문자</th><td>훈민정음 창제(1443), 반포(1446). 『용비어천가』 같은 한글 책 간행</td></tr>
+        <tr><th scope="row">학문</th><td>1420년 집현전 설치. 학자들이 편찬 사업을 맡았습니다.</td></tr>
+        <tr><th scope="row">과학 기구</th><td>해시계 앙부일구, 자동 물시계 자격루(1434), 천문 기구 혼천의·간의, 측우기(1441~1442)</td></tr>
+        <tr><th scope="row">농업·역법</th><td>『농사직설』(1429), 우리 하늘에 맞춘 역법 『칠정산』</td></tr>
+        <tr><th scope="row">음악</th><td>박연이 율관을 정해 편종·편경 같은 아악기를 정비, 세종이 직접 「정대업」·「보태평」 등을 작곡, 정간보 제작</td></tr>
+        <tr><th scope="row">영토·국방</th><td>최윤덕의 4군(압록강), 김종서의 6진(두만강) 개척. 오늘의 국경선 틀이 이때 갖춰졌다고 설명합니다.</td></tr>
+        <tr><th scope="row">제도·세법</th><td>전분 6등법·연분 9등법(1443~1444, 자료마다 다름). 토지의 좋고 나쁨과 풍흉에 따라 세금을 매겼습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h4>훈민정음 <span class="han">Hunminjeongeum</span></h4>
+  <ul class="col">
+    <li><strong>창제와 반포:</strong> 1443년(세종 25년) 창제, 1446년 반포라고 흔히 설명합니다. 다만 1446년 9월 기록을 반포일로 보지 않고 해례본 원고 완성을 알리는 기록으로 보는 해석도 있습니다.</li>
+    <li><strong>만든 원리:</strong> 자음은 소리를 낼 때 발음 기관의 모양을 본떴습니다. 기본 자음 ㄱ·ㄴ·ㅁ·ㅅ·ㅇ에 획을 더해 다른 자음을 만듭니다. 모음은 하늘(ㆍ), 땅(ㅡ), 사람(ㅣ)의 모양을 바탕으로 합니다. 처음에는 28자였고 지금은 24자를 씁니다.</li>
+    <li><strong>『훈민정음』 해례본:</strong> 글자의 원리와 용례를 설명한 책입니다. 1962년 국보 제70호로 지정됐고 1997년 유네스코 세계기록유산에 올랐습니다. 1940년 경북 안동에서 발견됐다고 해서 안동본이라고도 하며 간송미술관이 소장합니다.</li>
+    <li><strong>한글날:</strong> 해례본 끝의 '정통 11년 9월 상한(上澣)'이라는 기록이 근거입니다. 상한은 초하루부터 10일까지이므로 음력 9월 10일로 보고 양력으로 바꿔 10월 9일이 됐습니다. 정확한 반포일이 아니라 추정이라는 점도 알아 두세요.</li>
+  </ul>
+  <p class="col">손님에게는 이렇게 말하면 좋습니다. 한글은 만든 사람, 만든 때, 만든 원리가 기록으로 남은 드문 문자입니다. 그전에는 한자를 빌려 썼고 백성 대부분은 글을 읽지 못했습니다.</p>
+
+  <h4>세종대왕 동상</h4>
+  <p class="col">2009년 10월 9일 한글날에 제막했습니다. 조각가는 김영원이고, 청동 좌상으로 동상 높이 6.2m, 무게 약 20t입니다. 훈민정음 해례본을 든 모습이며, 얼굴은 세종 표준 영정과 만원권 지폐의 초상을 참고했다고 합니다. 기단까지 합친 높이는 발표 때 9.5m, 제막 뒤 보도에서는 10.4m(기단 4.2m)로 달라서 단정하지 않는 편이 안전합니다. <span class="tag">확인 필요</span> 이순신 장군 동상에서 뒤쪽으로 약 210~250m(자료마다 다름) 떨어진 세종문화회관 맞은편에 있습니다.</p>
+  <ul class="col">
+    <li><strong>앞의 기구:</strong> 세종 때 만든 해시계(앙부일구), 측우기, 천문 기구 모형이 놓여 있습니다. <span class="tag">확인 필요</span></li>
+    <li><strong>뒤의 기둥:</strong> 세종의 업적을 새긴 청동판이 있는 기둥 여섯 개가 서 있습니다.</li>
+    <li><strong>지하 전시관 '세종이야기':</strong> 동상 뒤쪽 계단으로 내려갑니다. 훈민정음과 세종의 업적을 소개하는 전시관입니다.</li>
+    <li><strong>한글분수:</strong> 훈민정음 28자를 형상화한 분수가 광장에 있습니다. <span class="tag">확인 필요</span></li>
+  </ul>
+  <figure>
+    <img src="img/ghm-sejong.jpg" width="1280" height="797" loading="lazy" alt="광화문광장의 세종대왕 동상">
+    <figcaption>세종대왕 동상. 훈민정음 해례본을 든 청동 좌상입니다.
+      <span class="credit">사진: Republic of Korea · CC BY-SA 2.0</span></figcaption>
+  </figure>
+
+  <h3 id="s3-6">이순신과 동상</h3>
+  <h4>이순신은 누구인가 <span class="han">Admiral Yi Sun-sin</span></h4>
+  <p class="col">이순신(1545~1598)은 서울에서 태어나 1576년 무과에 급제했고, 임진왜란 직전인 1591년 전라좌수사가 되어 수군을 준비했습니다. 1597년 모함으로 파직되어 백의종군했으나, 칠천량 해전에서 조선 수군이 무너지자 다시 삼도수군통제사로 임명됐습니다. 1598년 11월 19일 노량해전에서 전사했습니다. 전쟁 중에 쓴 『난중일기』는 유네스코 세계기록유산입니다. <span class="tag">확인 필요</span></p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">이순신의 주요 해전(날짜는 음력)</th></tr>
+        <tr><td class="year">1592.5</td><td><strong>옥포해전.</strong> 첫 출전에서 왜선 26척을 깼습니다. 이순신의 첫 승리입니다. 같은 달 사천해전에서 거북선이 처음 실전에 쓰였다고 전합니다.</td></tr>
+        <tr><td class="year">1592.7</td><td><strong>한산도대첩.</strong> 학익진으로 일본 수군을 유인해 크게 이겼습니다. 임진왜란 3대첩의 하나로 꼽힙니다. 바닷길을 지켜 일본의 서쪽 진출을 막았다고 평가합니다.</td></tr>
+        <tr><td class="year">1592.9</td><td><strong>부산포해전.</strong> 일본군의 근거지 부산 앞바다를 직접 쳤습니다. 부산 가이드가 덧붙일 만한 싸움입니다. 격파한 적선 수는 자료마다 달라 숫자는 말하지 않는 편이 낫습니다. <span class="tag">확인 필요</span></td></tr>
+        <tr><td class="year">1597.9</td><td><strong>명량해전.</strong> 정유재란 때 남은 12척으로 울돌목의 좁은 물목과 센 조류를 이용해 일본 함대 133척과 싸워 31척을 깼다고 설명합니다.</td></tr>
+        <tr><td class="year">1598.11</td><td><strong>노량해전.</strong> 임진왜란의 마지막 큰 싸움입니다. 이순신은 승세를 굳히던 중 탄환을 맞고 전사했습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h4>이순신 장군 동상</h4>
+  <p class="col">1968년 4월 27일 제막했습니다. 조각가는 김세중(1928~1986)이고 제작에 13개월쯤 걸렸다고 합니다. 동상과 좌대를 합친 높이는 약 17m로 자료가 대체로 일치합니다. 서울시 공공미술 기록은 동상 6.5m와 좌대 10.5m로 적고, 다른 기사는 수치가 다릅니다. <span class="tag">확인 필요</span> 칼을 쥐고 바다를 향해 선 모습으로 읽히며, 오랫동안 세종로 한가운데 서 있었습니다.</p>
+  <p class="col">동상 앞 '12·23 분수'는 숫자에 뜻이 있습니다. 12는 "신에게는 아직 12척의 배가 있습니다"라는 말로 전하는 명량해전을, 23은 23전 23승의 불패 기록을 가리킨다고 서울시가 설명합니다. 12척의 의미를 놓고 해군 교재의 기록을 근거로 논란이 있었고, 개장 때 12월 23일을 가리키는 것 아니냐는 의혹도 나왔지만 서울시는 위 설명을 유지합니다. 재개장 뒤에는 큰 분수 12개와 작은 분수 23개, 돌 표석 23개가 둘러싸고 있습니다. 동상 아래 지하에는 '충무공이야기' 전시 공간이 있습니다.</p>
+  <figure>
+    <img src="img/ghm-yi.jpg" width="1280" height="720" loading="lazy" alt="이순신 장군 동상과 뒤로 보이는 광화문, 북악산">
+    <figcaption>이순신 장군 동상. 뒤로 광화문과 북악산이 보입니다.
+      <span class="credit">사진: Brücke-Osteuropa · CC0</span></figcaption>
+  </figure>
+
+  <h3 id="s3-7">광장 주변 건물</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">건물</th><th scope="col">내용</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">세종문화회관</th><td>광장 서쪽. 1978년 4월 개관한 서울의 대표 공연장입니다. 1972년 불탄 시민회관 자리에 지었습니다.</td></tr>
+        <tr><th scope="row">정부서울청사</th><td>1970년 준공. 처음 이름은 정부종합청사. 정부 부처가 모여 있습니다.</td></tr>
+        <tr><th scope="row">대한민국역사박물관</th><td>2012년 개관. 옛 문화체육관광부 청사를 고쳤고, 근현대 한국의 역사를 다룹니다.</td></tr>
+        <tr><th scope="row">교보빌딩·교보문고</th><td>광장 동쪽 큰 건물. 지하 서점이 유명합니다. 준공 연도는 자료를 확인하지 못했습니다. <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">고종 즉위 40년 칭경기념비와 비각(기념비전)</th><td>세종대로 사거리 북동쪽 모퉁이. 1902년(광무 6년)에 세웠고, 고종의 즉위 40년, 기로소 입소, 대한제국 황제 칭호를 기념합니다. 현판의 '기념비전'은 일반 비각보다 높은 이름입니다. 사적 제171호(1969년 지정)입니다.</td></tr>
+        <tr><th scope="row">경복궁과 광화문</th><td>광장 북쪽. 광화문은 2010년 8월 복원됐고, 월대는 2023년에 복원됐습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="img/ghm-gojong.jpg" width="1280" height="853" loading="lazy" alt="세종대로 사거리 모퉁이의 고종 즉위 40년 칭경기념비전">
+    <figcaption>고종 즉위 40년 칭경기념비전. 1902년에 세운 비각입니다.
+      <span class="credit">사진: Bcody80 · 퍼블릭 도메인</span></figcaption>
+  </figure>
+
+  <h3 id="s3-8">광장의 현대사</h3>
+  <p class="col">큰 일이 있을 때 사람들이 모이는 곳이라 이 일대에서 일어난 사건이 많습니다. 아래는 확인되는 사건과 연도만 적었습니다. 평가는 하지 않습니다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr><td class="year">2002</td><td>월드컵 때 광화문 일대에서 대규모 거리 응원이 열렸습니다.</td></tr>
+        <tr><td class="year">2004</td><td>대통령 탄핵 반대 촛불집회가 열렸고, 이 모습이 이후 촛불집회의 원형으로 거론됩니다.</td></tr>
+        <tr><td class="year">2008</td><td>미국산 쇠고기 수입에 반대하는 촛불집회가 청계광장에서 시작돼 광화문 일대로 이어졌습니다. <span class="tag">확인 필요</span></td></tr>
+        <tr><td class="year">2014</td><td>8월 16일 프란치스코 교황이 광화문에서 순교자 124위 시복미사를 집전했습니다. <span class="tag">확인 필요</span></td></tr>
+        <tr><td class="year">2016~2017</td><td>2016년 말부터 대통령 퇴진을 요구하는 촛불집회가 이어졌고, 2017년 3월 10일 헌법재판소가 탄핵을 인용했습니다.</td></tr>
+        <tr><td class="year">2022</td><td>재개장 직후 월드컵 거리 응원이 열렸습니다.</td></tr>
+        <tr><td class="year">2023</td><td>광화문 책마당(야외 도서관)이 문을 열었습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="terms-box col"><p><strong>집회 앞에서 손님이 놀라면</strong></p><ul>
+    <li>"한국에서는 법이 정한 틀 안에서 의견을 모으는 집회가 흔합니다"라고 사실만 전합니다. 어느 편인지는 말하지 않습니다.</li>
+    <li>주말에는 도로가 막히는 날이 많아 팀의 이동 시간을 넉넉히 잡습니다.</li>
+  </ul></div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-4"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">원고의 동선은 광화문 앞에서 시작해 세종대왕과 이순신 동상을 보고 지하 전시를 선택한 뒤, 광장 남쪽 끝에서 청계광장으로 가는 순서입니다. 아래 순서는 이 동선에 칭경기념비전을 선택 지점으로 끼운 것입니다. 정차 지점마다 보이는 것 하나를 앞 절 이야기에 묶었습니다. 지점 사이 실제 걷는 시간은 현장에서 다시 잽니다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 광화문 앞 <span class="han">Gwanghwamun Gate</span></h3>
+  <p class="col">광장의 북쪽 끝이자 육조거리가 시작되던 자리입니다. 여기서 남쪽을 바라보면 약 550m의 옛 육조거리가 눈앞에 펼쳐집니다. 광화문은 2010년 8월에 복원됐고, 월대와 현판은 2023년 10월에 복원 행사를 열었습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 문 앞에 낮고 넓게 놓인 월대와 그 앞쪽으로 옮겨진 해치상.</li>
+    <li><strong>이어지는 이야기:</strong> 1926~1927년 광화문 이전과 월대 철거, 2010년 광화문 복원, 2023년 월대 복원(2절 전환점, 3절 월대와 해치).</li>
+    <li><strong>다음 자리로:</strong> "이제 문을 등지고 남쪽으로 걸으면 600년 전 관청들이 서 있던 길을 따라가게 됩니다. 먼저 길 오른쪽에서 한글을 만든 임금을 만나겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-2">② 세종대왕 동상과 세종이야기 <span class="han">King Sejong Statue</span></h3>
+  <p class="col">세종문화회관 맞은편에 있는 청동 좌상입니다. 2009년 10월 9일 한글날에 제막했고, 훈민정음 해례본을 든 모습입니다. 동상 뒤쪽 계단으로 내려가면 지하 전시관 세종이야기가 있습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 동상 앞의 앙부일구·측우기·천문 기구 모형과 뒤쪽의 청동판 기둥 여섯 개.</li>
+    <li><strong>이어지는 이야기:</strong> 2009년 첫 광장의 새 요소(2절 전환점), 훈민정음 창제와 한글날의 근거(3절 세종대왕과 훈민정음).</li>
+    <li><strong>다음 자리로:</strong> "한글은 만든 사람과 때와 원리가 남은 글자입니다. 그런데 이 광장 아래에는 같은 시대 관청의 흔적이 남아 있습니다. 발밑을 보며 걷겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-3">③ 육조마당과 발굴 유적 <span class="han">Yukjo Madang, excavated remains</span></h3>
+  <p class="col">재개장 뒤 육조거리를 본뜬 공간입니다. 병조·형조·공조 터에는 정원과 쉼터, 놀이마당이 있습니다. 사헌부 문터는 세종문화회관 앞 세종로공원 쪽에 유리벽 너머로 전시돼 있고, 의정부 터는 광화문 동편에 '의정부지 역사유적광장'으로 열렸습니다. 개방 여부는 현장에서 확인합니다 <span class="tag">확인 필요</span>.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 유리벽 너머의 문터, 담장, 우물, 배수로. 그리고 얕은 역사물길.</li>
+    <li><strong>이어지는 이야기:</strong> 육조거리의 관청 배치(3절), 2020년 10월 26일부터의 발굴과 일부 유구 전시(3절 공사 중 발굴된 유적), 2022년 재개장(2절).</li>
+    <li><strong>다음 자리로:</strong> "이 길의 관청들이 사라진 뒤 자동차가 차지했던 길에서, 이제 우리나라에서 가장 유명한 장군을 만나러 가겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-4">④ 이순신 장군 동상과 12·23 분수 <span class="han">Admiral Yi Sun-sin Statue</span></h3>
+  <p class="col">1968년 4월 27일 제막한 동상으로, 칼을 쥐고 바다를 향해 선 모습입니다. 오랫동안 세종로 한가운데 차도에 섬처럼 놓여 있었고, 재개장 뒤에는 큰 분수 12개와 작은 분수 23개, 돌 표석 23개가 동상을 둘러쌉니다. 동상 아래 지하에는 충무공이야기 전시 공간이 있습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 동상 뒤로 이어지는 광화문과 북악산 방향의 조망(사진), 그리고 동상 앞 12·23 분수.</li>
+    <li><strong>이어지는 이야기:</strong> 12척과 23전 23승의 뜻(3절 이순신과 동상), 차도 한가운데 섬이던 동상(2절 전환점).</li>
+    <li><strong>다음 자리로:</strong> "장군 뒤로 광화문이 보입니다. 이 방향에서 보면 길과 궁이 한 줄로 이어집니다. 이제 사거리 모퉁이의 작은 비각을 보고 마무리하겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 칭경기념비전 (선택) <span class="han">Monument Hall</span></h3>
+  <p class="col">세종대로 사거리 북동쪽 모퉁이의 비각입니다. 1902년(광무 6년)에 고종의 즉위 40년, 기로소 입소, 대한제국 황제 칭호를 기념해 세웠습니다. 현판의 '기념비전'은 일반 비각보다 높은 이름이고, 사적 제171호(1969년 지정)입니다. 동선과 시간이 모자라면 생략합니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 현판의 '기념비전' 글자와 높은 격의 비각 지붕.</li>
+    <li><strong>이어지는 이야기:</strong> 1902년 대한제국 시기의 길목(2절 연표), 주변 건물들(3절 광장 주변 건물).</li>
+    <li><strong>다음 자리로:</strong> "광장은 여기까지입니다. 남쪽 끝 청계광장에서 청계천이 시작되니, 물길을 따라 이어 걷겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 광장 남쪽 끝, 청계광장 쪽 <span class="han">Cheonggyegwangjang</span></h3>
+  <p class="col">광장 남쪽 끝 청계광장에서 청계천이 시작됩니다. 경복궁에서 광장, 청계천으로 걸어서 이어집니다. 청계천 이야기는 청계천 장의 동선으로 넘깁니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 광장과 청계광장이 맞닿는 남쪽 끝.</li>
+    <li><strong>이어지는 이야기:</strong> 2008년 촛불집회가 청계광장에서 시작돼 광화문 일대로 이어진 일(3절 광장의 현대사).</li>
+    <li><strong>다음 자리로:</strong> "여기서부터는 물길을 따라 걷는 시간입니다. 광화문광장 이야기는 육조거리에서 시작해 이곳에서 마칩니다."</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-5"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 "조선의 관청이 늘어섰던 이 자리는 어떻게 두 번에 걸쳐 시민의 광장이 되었고, 땅속에는 무엇이 남아 있을까요?"에 1분 동안 소리 내어 답한 뒤 펼쳐서 맞춰 봅니다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>조선 시대 이 자리는 의정부와 육조가 늘어선 육조거리였습니다. 일제강점기에 관청이 헐리고 광화문이 옮겨졌고, 해방 뒤에는 세종로라는 자동차 중심의 큰 길이 되어 한때 왕복 16차로가 됐습니다. 2009년 8월 1일 16차로를 10차로로 줄여 도로 한가운데 첫 광장을 열었고, 2022년 8월 6일 서쪽 차도를 없애 총면적 40,300㎡, 이전의 약 2.1배로 넓혀 다시 열었습니다. 재개장 전 발굴에서 사헌부 문터와 의정부 터 같은 관청 유구가 나왔고, 상태가 좋은 일부를 땅속에 그대로 전시했습니다. (근거: 2절 전환점·연표, 3절 2009년 개장과 2022년 재개장, 3절 공사 중 발굴된 유적)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>"지금 서 계신 이 길은 조선 시대에 나라의 가장 높은 관청이 늘어섰던 육조거리입니다. 오늘의 정부 부처에 해당하는 육조가 이 길 양쪽에 있었습니다. 지금은 한글을 만든 세종대왕과 임진왜란의 이순신 장군이 서 계신 서울의 대표 광장이고, 2022년에 두 배로 넓혀 다시 열었습니다. 걸으면서 발밑에 남은 관청의 흔적도 함께 보겠습니다."</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어집니다.</p>
+  <div class="terms-box col">
+    <p>"경복궁 정문 광화문 앞에서 남쪽으로 약 550m 뻗은 이 길이 조선의 육조거리입니다. 의정부와 육조, 사헌부, 한성부 같은 관청이 길 양쪽에 줄지어 서 있었고, 육조는 이조·호조·예조·병조·형조·공조로 오늘의 정부 부처에 해당합니다. <span class="tag">줄일 때 생략</span> 왕이 궁에서 나와 행차하면 모든 관청이 길가에 있어 일을 처리하기 쉬웠습니다.</p>
+    <p>일제강점기에 이 길은 광화문통이 되었고 관청은 헐렸습니다. 1926년 경복궁 안에 조선총독부 청사가 완성되면서 광화문은 옮겨졌고 월대는 철거됐습니다. 해방 뒤 1946년에 세종로라는 이름이 붙었고, 오랫동안 자동차가 중심인 큰 길이었습니다. 한때 왕복 16차로였고 이순신 장군 동상은 차도 한가운데 섬처럼 서 있었습니다. <span class="tag">줄일 때 생략</span> 이 시기의 이야기는 사실과 날짜만 전합니다.</p>
+    <p>2009년 8월 1일 16차로를 10차로로 줄이고 이 자리에 첫 광장을 열었습니다. 그리고 2022년 8월 6일 서쪽 차도를 없애 총면적 40,300㎡, 이전의 약 2.1배로 넓혀 다시 열었습니다. <span class="tag">줄일 때 생략</span> 얕은 역사물길에는 1392년부터 2022년까지의 사건이 새겨져 있어 더운 날 발을 담글 수 있습니다.</p>
+    <p>공사 전에 발굴을 먼저 했습니다. 사헌부 문터와 의정부 터 같은 관청 유구가 나왔고, 상태가 좋은 일부를 발굴된 모습 그대로 땅속에 전시했습니다. 이 광장은 땅 위의 광장이자 발굴 현장입니다.</p>
+    <p>광장에는 두 분이 서 계십니다. 1968년에 세운 이순신 장군은 임진왜란 때 바다를 지킨 장군이고, 2009년 한글날에 제막한 세종대왕은 훈민정음을 만든 임금입니다. <span class="tag">줄일 때 생략</span> 이순신 장군 앞 12·23 분수의 12는 명량해전의 12척, 23은 23전 23승을 뜻한다고 서울시가 설명합니다. 광장 남쪽 끝 청계광장에서 청계천이 시작되니, 이제 경복궁에서 광장, 청계천으로 이어 걸어 보겠습니다."</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답의 뼈대</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">이 광장은 언제 만들었나요?</th><td>2009년 8월 1일 첫 개장, 2022년 8월 6일 두 배로 넓혀 재개장했습니다.</td><td>2절 연표</td></tr>
+        <tr><th scope="row">└ 꼬리: 얼마나 넓어졌나요?</th><td>총면적 40,300㎡로 이전의 약 2.1배입니다. 이전 면적은 자료에 따라 18,840㎡ 또는 18,014㎡라 "약"을 붙입니다.</td><td>3절 2009년 개장과 2022년 재개장</td></tr>
+        <tr><th scope="row">앞의 동상은 누구인가요?</th><td>북쪽 이순신 장군(1968), 안쪽 세종대왕(2009). 임진왜란의 수군 장군과 한글을 만든 임금입니다.</td><td>3절 세종대왕과 훈민정음, 이순신과 동상</td></tr>
+        <tr><th scope="row">└ 꼬리: 동상 높이는 얼마인가요?</th><td>자료마다 달라 "약"을 붙여 말합니다. 이순신 동상은 좌대까지 약 17m, 세종 동상은 동상 높이 6.2m입니다.</td><td>3절 동상 설명, 6절 현장 요령</td></tr>
+        <tr><th scope="row">왜 거기 집회가 많나요?</th><td>정부 청사와 광화문이 가까운 상징적 장소여서 사람들이 모입니다. 사실만 전합니다.</td><td>3절 광장의 현대사</td></tr>
+        <tr><th scope="row">└ 꼬리: 어느 편이냐고 물으면요?</th><td>어느 편인지는 말하지 않고 "법이 정한 틀 안에서 의견을 모으는 집회가 흔합니다"라고만 전합니다.</td><td>3절 광장의 현대사</td></tr>
+        <tr><th scope="row">땅속의 유적은 무엇인가요?</th><td>조선 시대 사헌부 터 같은 관청 유구입니다. 공사 중 발견돼 일부를 전시했습니다.</td><td>3절 공사 중 발굴된 유적</td></tr>
+        <tr><th scope="row">└ 꼬리: 의정부 터는 어디서 보나요?</th><td>광화문 동편의 '의정부지 역사유적광장'입니다. 2024년 시범 개방을 거쳤고, 개방 여부는 방문 전 확인합니다.</td><td>3절 공사 중 발굴된 유적, 6절 운영 정보</td></tr>
+        <tr><th scope="row">한글은 누가 언제 만들었나요?</th><td>세종이 1443년 창제, 1446년 반포했다고 설명합니다. 한글날은 10월 9일입니다.</td><td>3절 세종대왕과 훈민정음</td></tr>
+        <tr><th scope="row">└ 꼬리: 10월 9일이 정확한 반포일인가요?</th><td>정확한 반포일이 아니라 해례본 끝의 '상한' 기록을 음력 9월 10일로 보고 양력으로 바꾼 추정입니다.</td><td>3절 훈민정음</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-5">부산과 잇는 이야기</h3>
+  <p class="col">부산 사람에게는 부산포해전과 용두산공원의 이순신 동상이 가깝습니다. 서울 동상 앞에서 "이 장군이 1592년 가을 부산 바다를 쳤습니다"라고 한마디 하면 반응이 좋습니다. 부산포해전의 적선 격파 수는 자료마다 달라 숫자는 말하지 않습니다. (근거: 3절 이순신의 주요 해전)</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-6"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">원고의 기준은 광장 30분입니다. 예정 30분 코스를 가정하고, 일정이 밀려 10분만 남은 경우를 함께 준비합니다. 시간 배분은 가정이며 현장에서 다시 잽니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">예정 30분(가정)</th><th scope="col">20분 단축, 10분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④. 시간이 남으면 지하 전시나 ⑤ 칭경기념비전을 더함</td><td>① 광화문 앞에서 육조거리 조망, ② 세종대왕 동상, ④ 이순신 동상. ③은 걸어가며 한 문장</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>① 광화문 앞에서 전체 해설</td><td>① 앞에서 '줄일 때 생략'을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음). 시간이 남으면 훈민정음의 원리나 12·23 분수 이야기를 더함</td><td>지하 전시(세종이야기·충무공이야기), 관청 표 설명, 훈민정음 원리, 광장의 현대사, 칭경기념비전</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">고를 이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">조선 역사</th><td>① ③</td><td>육조거리 관청 배치, 사헌부 문터와 의정부 터 발굴, 월대와 해치</td></tr>
+        <tr><th scope="row">한글·세종</th><td>②</td><td>훈민정음의 원리와 한글날의 근거, 세종이야기 전시</td></tr>
+        <tr><th scope="row">임진왜란·이순신</th><td>④</td><td>한산도대첩과 명량해전, 12·23 분수의 뜻, 부산포해전</td></tr>
+        <tr><th scope="row">근현대사</th><td>① ④ ⑤</td><td>일제강점기의 광화문 이전, 세종로의 변화, 광장의 현대사, 대한민국역사박물관</td></tr>
+        <tr><th scope="row">부산에서 온 손님</th><td>④</td><td>부산포해전과 용두산공원 이순신 동상</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">현장 요령</h3>
+  <ul class="col">
+    <li>광장은 30분 잡습니다. 경복궁과 붙이거나 저녁 산책으로 넣습니다.</li>
+    <li>동선은 광화문 앞에서 시작해 세종대왕과 이순신 동상을 보고 지하 전시를 선택한 뒤, 광장 남쪽 끝에서 청계광장으로 가는 순서가 자연스럽습니다.</li>
+    <li>동상과 광장의 높이·수치는 자료마다 달라 숫자 질문이 오면 "약"을 붙여 말합니다.</li>
+    <li>광장 남쪽 끝 청계광장에서 청계천 장의 동선으로 이어집니다.</li>
+    <li>집회 앞에서 손님이 놀라면 사실만 전하고 어느 편인지는 말하지 않습니다. 주말에는 도로가 막히는 날이 많아 팀의 이동 시간을 넉넉히 잡습니다.</li>
+  </ul>
+
+  <h3 id="s6-4">현장 실무</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">상태</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">단체 버스 하차·주차</th><td>하차 위치와 주차 가능 여부</td><td><span class="tag">확인 필요</span> 서울시 공식 안내, 현장 답사</td></tr>
+        <tr><th scope="row">대기·재집결</th><td>찾기 쉬운 곳을 하나 정해 손님에게 사진으로 보여 줍니다. 후보: 세종대왕 동상 앞이나 이순신 동상 앞</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">우천·혼잡</th><td>실내 대안은 동상 아래 지하 전시(세종이야기, 충무공이야기)와 대한민국역사박물관입니다. 집회나 행사가 있으면 광장 일부가 막힐 수 있어 이동 시간을 넉넉히 잡습니다</td><td>전시 운영은 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">화장실·식사</th><td>위치와 단체 식사 가능한 곳. 주변에 교보문고, 세종문화회관 같은 큰 건물이 있습니다</td><td><span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-5">운영시간·휴무·요금·예약</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">광장 이용시간·요금</th><td>원고에 정보가 없습니다. <span class="tag">확인 필요</span></td><td>서울시 광화문광장 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">지하 전시관(세종이야기·충무공이야기)</th><td>운영시간·휴관일·요금이 원고에 없습니다. <span class="tag">확인 필요</span></td><td>전시관 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">의정부지 역사유적광장</th><td>2024년 시범 개방을 거쳐 열렸고, 개방 시간과 방식이 바뀝니다. <span class="tag">확인 필요</span></td><td>서울시, 종로구 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">사헌부 문터 전시</th><td>세종로공원 쪽 유리벽 전시. 개방 여부는 현장 확인. <span class="tag">확인 필요</span></td><td>서울시 공식 안내, 현장</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">집회·행사로 인한 통제</th><td>일정이 수시로 바뀝니다. <span class="tag">확인 필요</span></td><td>서울시 공식 안내, 경찰 공지</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">대한민국역사박물관</th><td>운영시간·휴관일·요금이 원고에 없습니다. <span class="tag">확인 필요</span></td><td>박물관 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">예약</th><td>단체 해설 예약 필요 여부. <span class="tag">확인 필요</span></td><td>서울시 공식 안내</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-7"><span class="num">7</span>영어 용어</h2>
+  <h3 id="s7-1">광장과 조선</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>광화문광장</td><td>Gwanghwamun Square</td></tr>
+        <tr><td>육조거리</td><td>Street of Six Ministries</td></tr>
+        <tr><td>의정부</td><td>State Council</td></tr>
+        <tr><td>사헌부</td><td>Office of the Inspector General</td></tr>
+        <tr><td>한성부</td><td>Hanseong (Seoul) municipal office</td></tr>
+        <tr><td>월대</td><td>raised stone platform (woldae)</td></tr>
+        <tr><td>해치(해태)</td><td>haechi, mythical guardian beast</td></tr>
+        <tr><td>발굴 유구</td><td>excavated remains</td></tr>
+        <tr><td>칭경기념비</td><td>monument commemorating King Gojong's 40th year on the throne</td></tr>
+        <tr><td>집회</td><td>rally / demonstration</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-2">세종과 이순신</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>동상</td><td>statue</td></tr>
+        <tr><td>세종대왕</td><td>King Sejong the Great</td></tr>
+        <tr><td>훈민정음</td><td>Hunminjeongeum, "The Correct Sounds for the Instruction of the People"</td></tr>
+        <tr><td>한글</td><td>Hangeul, the Korean alphabet</td></tr>
+        <tr><td>훈민정음 해례본</td><td>Hunminjeongeum Haerye (explanatory edition)</td></tr>
+        <tr><td>한글날</td><td>Hangeul Day (October 9)</td></tr>
+        <tr><td>집현전</td><td>Hall of Worthies</td></tr>
+        <tr><td>앙부일구</td><td>sundial (Angbuilgu)</td></tr>
+        <tr><td>자격루</td><td>self-striking water clock</td></tr>
+        <tr><td>측우기</td><td>rain gauge</td></tr>
+        <tr><td>4군 6진</td><td>Four Forts and Six Garrisons</td></tr>
+        <tr><td>이순신 장군</td><td>Admiral Yi Sun-sin</td></tr>
+        <tr><td>임진왜란</td><td>Japanese invasions of 1592~1598 (Imjin War)</td></tr>
+        <tr><td>거북선</td><td>turtle ship</td></tr>
+        <tr><td>학익진</td><td>crane-wing formation</td></tr>
+        <tr><td>삼도수군통제사</td><td>Commander of the Three Provincial Navies</td></tr>
+        <tr><td>백의종군</td><td>serving as a common soldier (after dismissal)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-8"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 봅니다.</p>
+  <details class="col">
+    <summary>1. 광화문광장 자리는 조선 시대에 무엇이었고, 그 길이는 얼마였나요?</summary>
+    <p>의정부와 육조 같은 관청이 양쪽에 늘어선 육조거리였고, 광화문에서 황토현까지 약 550m, 평균 폭 약 58m였다고 설명합니다. (근거: 2절 연표, 3절 육조거리의 관청 배치)</p>
+  </details>
+  <details class="col">
+    <summary>2. 광장의 첫 개장과 재개장 날짜, 면적 변화는?</summary>
+    <p>2009년 8월 1일 첫 개장(폭 34m, 길이 557m), 2022년 8월 6일 재개장입니다. 총면적은 40,300㎡로 이전의 약 2.1배이고, 녹지는 2,830㎡에서 9,367㎡가 됐습니다. (근거: 1절 개요, 3절 2009년 개장과 2022년 재개장)</p>
+  </details>
+  <details class="col">
+    <summary>3. 2022년 재개장에서 무엇이 달라졌나요?</summary>
+    <p>서쪽 차도를 없애 동쪽 차도에 합치고 사람이 걷는 공간을 넓혔습니다. 섬 같은 광장이 궁과 연결된 공원 같은 광장이 됐고, 역사물길 212m와 육조마당, 발굴 유구 전시가 새로 생겼습니다. (근거: 3절 2009년 개장과 2022년 재개장)</p>
+  </details>
+  <details class="col">
+    <summary>4. 공사 중 발굴된 유적 두 가지와 볼 수 있는 곳은?</summary>
+    <p>사헌부 문터는 세종문화회관 앞 세종로공원 쪽 유리벽 너머에서, 의정부 터는 광화문 동편의 '의정부지 역사유적광장'에서 볼 수 있습니다. 개방 여부는 현장에서 확인합니다. (근거: 3절 공사 중 발굴된 유적)</p>
+  </details>
+  <details class="col">
+    <summary>5. 일제강점기에 광화문과 월대는 어떻게 됐고 언제 되돌렸나요?</summary>
+    <p>1926~1927년 광화문은 건춘문 북쪽으로 옮겨졌고 월대는 철거됐습니다. 2010년 8월 광화문이 복원됐고 2023년 10월 월대와 현판 복원 행사를 열었습니다. (근거: 2절 연표, 3절 월대와 해치)</p>
+  </details>
+  <details class="col">
+    <summary>6. 훈민정음은 언제 창제·반포됐고, 한글날은 왜 10월 9일인가요?</summary>
+    <p>1443년 창제, 1446년 반포라고 흔히 설명합니다. 해례본 끝의 '정통 11년 9월 상한' 기록을 음력 9월 10일로 보고 양력으로 바꿔 10월 9일이 됐으며, 정확한 반포일이 아니라 추정입니다. (근거: 3절 세종대왕과 훈민정음)</p>
+  </details>
+  <details class="col">
+    <summary>7. 이순신 동상 앞 12·23 분수의 숫자는 무엇을 뜻한다고 설명하나요?</summary>
+    <p>12는 "신에게는 아직 12척의 배가 있습니다"로 전하는 명량해전을, 23은 23전 23승의 불패 기록을 가리킨다고 서울시가 설명합니다. 12척의 의미를 놓고 논란이 있었지만 서울시는 이 설명을 유지합니다. (근거: 3절 이순신과 동상)</p>
+  </details>
+  <details class="col">
+    <summary>8. 광화문광장 이야기를 부산 손님과 어떻게 잇나요?</summary>
+    <p>이순신 동상 앞에서 1592년 9월 부산포해전과 용두산공원의 이순신 동상을 한마디로 잇습니다. 적선 격파 수는 자료마다 달라 말하지 않습니다. (근거: 3절 이순신의 주요 해전, 5절 부산과 잇는 이야기)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-9"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">원고의 출처</h3>
+  <p class="col">본문은 「서울 주요 관광지 해설 자료」의 광화문광장 원고를 바탕으로 합니다. 1절의 여는 질문과 외울 것, 2절의 전환점과 시대별 이야기, 4절의 정차 지점과 '다음 자리로', 5절의 30초 도입·3분 해설·꼬리 질문, 6절의 일정 가정과 실무 표, 8절은 공부용으로 원고의 사실만 써서 새로 썼습니다. 청계천 이야기는 청계천 장에서 다룹니다.</p>
+
+  <h3 id="s9-2">참고 자료</h3>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>2022 재개장 면적·녹지·역사물길·발굴 유구 전시</td><td><a href="https://mediahub.seoul.go.kr/archives/2005100">서울시 미디어허브, 광화문광장, 녹지 품고 두 배 넓어졌다</a></td></tr>
+        <tr><td>재개장 광장 구성(역사물길, 육조 터, 동상 분수)</td><td><a href="https://mediahub.seoul.go.kr/archives/2005306">서울시 미디어허브, 광화문광장 속 숨은 이야기</a></td></tr>
+        <tr><td>2009 개장 규모, 2020~2022 연혁</td><td><a href="https://mediahub.seoul.go.kr/archives/2013741">서울시 미디어허브, 광화문광장 변천사</a></td></tr>
+        <tr><td>의정부 터 발굴과 유구</td><td><a href="https://mediahub.seoul.go.kr/archives/2011499">서울시 미디어허브, 의정부의 흔적이 되살아나다</a></td></tr>
+        <tr><td>육조거리 관청 배치</td><td><a href="https://ko.wikipedia.org/wiki/%EC%9C%A1%EC%A1%B0%EA%B1%B0%EB%A6%AC">위키백과, 육조거리</a> (보조 자료)</td></tr>
+        <tr><td>세종대왕 동상 제막, 규격</td><td><a href="https://en.wikipedia.org/wiki/Statue_of_King_Sejong_(Gwanghwamun)">Wikipedia, Statue of King Sejong (Gwanghwamun)</a> (보조 자료)</td></tr>
+        <tr><td>훈민정음 해례본, 한글날 근거</td><td><a href="https://www.korean.go.kr/hangeul/origin/001.html">국립국어원, 한글 이야기</a></td></tr>
+        <tr><td>고종 즉위 40년 칭경기념비</td><td><a href="https://encykorea.aks.ac.kr/Article/E0003945">한국민족문화대백과, 서울 고종 어극 40년 칭경기념비</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-3">운영 정보</h3>
+  <p class="col">운영 정보 확인일: 2026-12-10. 6절의 운영시간·휴무·요금·예약은 원고에 있는 것만 적었고, 원고에 없거나 자주 바뀌는 것은 '확인 필요'로 두었습니다. 방문 전에 서울시와 각 시설의 공식 안내로 다시 확인합니다.</p>
+
+  <h3 id="s9-4">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 작가와 조건을 표시합니다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">작가</th><th scope="col">이용조건</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><td>2022년 넓혀 다시 연 광화문광장</td><td>Republic of Korea</td><td>CC BY-SA 2.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>세종대왕 동상</td><td>Republic of Korea</td><td>CC BY-SA 2.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>이순신 장군 동상, 뒤로 광화문과 북악산</td><td>Brücke-Osteuropa</td><td>CC0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>고종 즉위 40년 칭경기념비전</td><td>Bcody80</td><td>퍼블릭 도메인</td><td>Wikimedia Commons</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 광화문광장</footer>
+
+</div>
+</div>
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
+</body>
+</html>

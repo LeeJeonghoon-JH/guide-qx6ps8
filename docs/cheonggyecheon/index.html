@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="cheonggyecheon">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgew6jd">
+<script src="../app/data.js?v=mxgew6jd" defer></script>
+<script src="../app/app.js?v=mxgew6jd" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>청계천 해설 · 출장 전 공부용</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+.toc .toc-title { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; font-weight: 700; }
+h4 { font-family: var(--font-head); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; margin: 0.5rem 0 0; }
+.note h4 { margin: 0; }
+details { border-top: 1px solid var(--line); padding-block: 0.6rem; }
+details summary { cursor: pointer; font-weight: 700; }
+details p { margin-top: 0.5rem; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media print { details { break-inside: avoid; } }
+</style>
+</head>
+
+<body>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">청계천</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="cheonggyecheon">
+  <div class="g-hero"><img src="img/cgc-stream.jpg" alt=""></div>
+  <h1 class="g-q">도심 한가운데를 흐르는 이 물은 어디서 오고, 왜 한때 덮여 있었을까요?</h1>
+  <p class="g-lede">머리 사진에서 물이 흐르는 바닥과 양옆의 둑을 보십시오. 지금 이 물은 비가 와서 고인 것도, 산에서 저절로 내려온 것도 아닙니다. 한강 물과 처리수를 끌어 올려 흘리는 물입니다. 이 물길은 한때 콘크리트 아래에 덮여 있었습니다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>조선 시대 이름은 개천입니다.</span></summary><p>태종이 바닥을 파고 돌로 둑을 쌓았고, 영조가 1760년 57일 동안 크게 준천했습니다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1955~1977년에 청계천을 덮었습니다.</span></summary><p>판자촌과 오염 때문에 덮었고, 1967~1971년에 그 위에 청계고가도로(5.6km)를 올렸습니다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>2005년 10월 1일 다시 열렸습니다.</span></summary><p>2003년 7월 1일 착공해 약 5.8km 구간을 복원했고, 서울이 자동차 중심에서 사람 중심으로 바뀐 상징입니다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>광통교 아래에는 정릉의 돌이 거꾸로 박혀 있습니다.</span></summary><p>태종이 새어머니를 미워했다는 이야기와, 석재를 재활용했다는 다른 해석을 함께 말합니다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>지금의 물은 인공 급수입니다.</span></summary><p>자연히 흐르는 것이 아니라 한강 물과 처리수, 지하수를 끌어 올려 흘리며 평균 수심은 약 40cm입니다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 출장 전 공부용</p>
+  <h1>청계천</h1>
+  <p class="lede">도성의 물길을 덮었다가 다시 열다</p>
+  <figure>
+    <img src="img/cgc-stream.jpg" width="1280" height="853" alt="도심을 가로지르는 청계천 물길">
+    <figcaption>청계천. 도심 한가운데를 서쪽에서 동쪽으로 흐르는 물길입니다.
+      <span class="credit">사진: Basile Morin · CC BY-SA 4.0</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <p class="toc-title">차례</p>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인 필요</span> 표시는 자료마다 다르거나 방문 전에 공식 안내로 다시 확인해야 하는 내용입니다. 근거는 9절에 있습니다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-1"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  
+  <p class="col">이 장을 다 읽으면 이 질문에 "도성의 하수로, 덮인 하천으로, 다시 열린 인공 하천으로" 바뀐 청계천의 이야기로 답할 수 있습니다. 답은 5절에서 직접 말해 봅니다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">청계천은 조선 도성 한가운데를 서쪽에서 동쪽으로 흐르던 물길입니다. 조선 시대에는 개천이라 부르며 도성의 빗물과 하수를 내보내는 데 썼습니다. 1950~70년대에 덮고 그 위에 고가도로를 올렸다가, 2003~2005년에 걷어내고 다시 열었습니다. 광화문광장 남쪽 끝 청계광장에서 시작하므로 광화문광장과 한 코스로 이어 걷기 좋습니다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>광화문광장 남쪽 끝 청계광장에서 동쪽으로 흘러 중랑천에 합류합니다.</td></tr>
+        <tr><th scope="row">청계천 복원</th><td>2003년 7월 착공, 2005년 10월 1일 개방. 도심 약 5.8km 구간, 다리 22개, 총공사비 약 3,870억 원 안팎</td></tr>
+        <tr><th scope="row">청계천 전체 길이</th><td>약 10.8~10.9km(자료마다 다름). 복원한 구간은 청계광장에서 신답철교까지입니다. <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-2"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">청계천은 같은 자리에서 세 번 다른 모습이 되었습니다. 도성의 물길이던 개천, 덮여서 도로가 된 청계천, 다시 열린 인공 하천입니다. 먼저 여섯 전환점을 보고, 연표와 시대별 이야기로 넘어갑니다. 다리와 복원 사업처럼 깊게 다룬 이야기는 3절에 있습니다.</p>
+
+  <h3 id="s2-1">전환점</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">전환점</th><th scope="col">무엇이</th><th scope="col">왜</th><th scope="col">지금 남은 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1406~1412 태종의 개천 공사</th><td>바닥을 파고 양안을 돌로 쌓고 광통교·혜정교를 돌다리로 놓음</td><td>도성 한가운데로 물이 모여 장마에 넘치기 쉬웠고, 빗물과 하수를 내보내야 했음</td><td>광통교의 옛 석재, 개천이라는 이름</td></tr>
+        <tr><th scope="row">1441 수표 설치와 1760 영조의 준천</th><td>수위를 재는 표석을 세우고, 57일 동안 바닥을 크게 쳐 냄</td><td>토사가 쌓여 물길이 막히지 않게 관리하려는 것. 준천사를 두어 이어 관리함</td><td>수표(보물), 수표교에 새긴 '경진지평'이라는 기준 글자의 전통</td></tr>
+        <tr><th scope="row">1950년대 판자촌</th><td>피란민의 판잣집이 청계천변에 들어서고 하천이 크게 오염됨</td><td>한국전쟁 뒤 피란민과 시골에서 올라온 사람들이 살 곳이 필요했음</td><td>청계천박물관의 판자촌 모형, 평화시장 일대의 기억</td></tr>
+        <tr><th scope="row">1955~1977 복개와 1967~1971 고가도로</th><td>하천을 덮고 그 위에 청계고가도로(5.6km, 폭 16m)를 올림</td><td>오염 하천을 가리고 도심 도로를 늘리려는 것. 산업화 시기 서울의 자랑이었음</td><td>무학교 인근의 교각 3개</td></tr>
+        <tr><th scope="row">2003~2005 복원</th><td>고가도로를 걷어내고 물길을 되살림. 2005년 10월 1일 개방</td><td>낡은 고가도로의 안전 문제와 도시 환경 개선</td><td>약 5.8km 구간, 다리 22개, 인공 급수 방식</td></tr>
+        <tr><th scope="row">2005~ 문화와 축제의 장소</th><td>청계천문화관 개관, 스프링 설치, 서울빛초롱축제 시작</td><td>복원한 하천을 산책과 문화 공간으로 쓰려는 것</td><td>청계천박물관, 청계광장의 스프링, 해마다 열리는 축제</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-2">연표</h3>
+  <p class="col"><span class="tag">줄기</span>는 해설의 줄기로 삼을 사건입니다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">조선</th></tr>
+        <tr><td class="year">1406~1412</td><td>태종이 청계천 바닥을 파고 둑을 쌓았습니다. 1411년 12월 임시 기구 개천도감을 두었고, 1412년 1월 15일부터 한 달간 52,800명을 동원해 양안을 돌로 쌓고 광통교·혜정교를 돌다리로 놓았습니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1441</td><td>세종 때 마전교 곁에 수위를 재는 표석(수표)을 세웠고, 이후 마전교를 수표교라 불렀습니다.</td></tr>
+        <tr><td class="year">1760</td><td>영조가 2월 18일부터 4월 15일까지 57일 동안 청계천 바닥을 크게 쳐 내는 준천을 했습니다. 연인원 약 20만 명이 동원됐고, 이후 준천사를 두어 물길을 관리했습니다. <span class="tag">줄기</span></td></tr>
+        <tr class="era colonial"><th colspan="2" scope="colgroup">대한제국과 일제강점기</th></tr>
+        <tr><td class="year">1907</td><td>청계천의 오간수문이 훼손돼 사라졌습니다.</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">해방 이후</th></tr>
+        <tr><td class="year">1950년대</td><td>한국전쟁 뒤 피란민의 판잣집이 청계천변에 들어섰습니다.</td></tr>
+        <tr><td class="year">1955~1977</td><td>청계천 복개. 1955년 광통교 상류 약 136m가 처음 덮였고, 본격 복개는 1958년부터 구간별로 1977년까지 이어졌습니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1967~1971</td><td>청계고가도로(광교~마장동 5.6km, 폭 16m) 건설. 1967년 8월 15일 착공, 1971년 8월 15일 완공.</td></tr>
+        <tr><td class="year">1970</td><td>11월 13일 평화시장 앞에서 전태일이 분신했습니다.</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">복원 이후</th></tr>
+        <tr><td class="year">2003~2005</td><td>청계천 복원. 2003년 7월 1일 착공, 2005년 9월 30일 준공, 10월 1일 시민에게 개방. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2005</td><td>9월 26일 청계천문화관 개관. 2015년 청계천박물관으로 이름을 바꿨습니다.</td></tr>
+        <tr><td class="year">2006</td><td>청계광장에 조형물 '스프링'이 설치됐습니다.</td></tr>
+        <tr><td class="year">2009</td><td>'서울등축제'로 등 축제가 시작됐습니다. 2014년부터 서울빛초롱축제라는 이름을 씁니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-3">시대별 이야기</h3>
+  <h4>조선: 도성의 물을 내보내는 개천</h4>
+  <p class="col">서울은 사방이 산으로 둘러싸여 물이 도성 한가운데로 모입니다. 태종은 1406~1412년에 바닥을 파고 돌로 둑을 쌓았고, 세종은 1441년 수표를 세웠으며, 영조는 1760년 57일 동안 크게 준천했습니다. 이름의 뜻과 관리 방식은 3절에서 자세히 봅니다.</p>
+  <h4>일제강점기와 해방 직후: 판자촌과 오염</h4>
+  <p class="col">1907년 도성의 수문인 오간수문이 훼손돼 사라졌습니다. 한국전쟁 뒤에는 피란민과 시골에서 올라온 사람들이 청계천변에 판잣집을 지었고, 생활 하수가 그대로 흘러 하천이 크게 오염됐습니다.</p>
+  <h4>복개와 고가도로: 덮인 하천</h4>
+  <p class="col">서울시는 1955년 광통교 상류 약 136m를 처음 덮었고, 1958년부터 구간별로 1977년까지 덮었습니다. 1967년 8월 착공해 1971년 8월 완공한 청계고가도로가 그 위를 지났습니다. 1970년 11월 13일에는 평화시장 앞에서 전태일이 분신했습니다.</p>
+  <h4>복원 이후: 되살린 하천</h4>
+  <p class="col">2003년 7월 1일 착공해 2005년 10월 1일 개방했습니다. 개방 뒤 한 달 동안 약 627만 명이 찾았다고 기록합니다. 청계천문화관(지금의 청계천박물관)이 문을 열었고, 2006년 청계광장에 스프링이 놓였으며, 2009년부터 등 축제가 이어집니다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-3"><span class="num">3</span>깊이 읽기</h2>
+  <p class="col">청계천의 고유한 주제를 나누어 읽습니다. 앞쪽은 이름과 조선의 관리, 다리, 광통교의 돌이고, 가운데는 덮이고 다시 열리기까지, 마지막은 복원 사업과 평가, 광화문광장과의 비교입니다.</p>
+
+  <h3 id="s3-1">청계천의 옛 이름과 조선의 관리</h3>
+  <p class="col">서울은 사방이 산으로 둘러싸여 물이 도성 한가운데로 모입니다. 평소에는 말라 있다가 여름 장마에 넘치기 쉬웠습니다. 조선 시대에는 이 물길을 '개천(開川)'이라고 불렀습니다. 개천은 원래 물길을 새로 내고 정비하는 공사를 가리켰는데, 태종의 공사 뒤 이 하천의 이름이 됐습니다. '청계천(맑은 시내)'이라는 이름은 일제강점기 무렵부터 널리 쓰였다고 설명합니다. <span class="tag">확인 필요</span></p>
+  <ul class="col">
+    <li><strong>태종의 개천 공사:</strong> 1406~1407년 바닥을 쳐내고 둑을 쌓았고, 1412년에 52,800명을 동원해 양안을 돌로 쌓고 광통교 등을 돌다리로 만들었습니다.</li>
+    <li><strong>세종:</strong> 지류를 정비하고 1441년 수표를 세웠습니다. 청계천을 풍수의 명당수로 깨끗이 두자는 의견과 도성의 오물을 내보내는 하수도로 쓰자는 의견이 맞섰는데, 세종은 후자를 택했다고 설명합니다.</li>
+    <li><strong>영조의 준천:</strong> 1760년 2월 18일부터 4월 15일까지 57일간 연인원 약 20만 명(자료에 따라 21만 명대)이 바닥의 토사를 쳐 냈습니다. 비용은 돈 3만 5천여 냥과 쌀 2,300여 포로 전합니다. 공사 뒤 수표교에 '경진지평(庚辰地平)'이라는 글자를 새겨 이 높이를 준설의 기준으로 삼았고, 물길을 관리하는 관청 준천사를 두었습니다.</li>
+  </ul>
+
+  <h3 id="s3-2">청계천의 다리들</h3>
+  <p class="col">복원된 청계천에는 다리가 22개 있습니다. 인도교 7개와 차도교 15개로 설명합니다. 옛 이름과 사연을 가진 다리가 많아 걸으며 설명하기 좋습니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">다리</th><th scope="col">이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">모전교</th><td>상류 쪽 첫 다리. 조선 시대에 놓았습니다.</td></tr>
+        <tr><th scope="row">광통교</th><td>상류 두 번째. 조선 도성에서 큰 다리였고 정월 대보름에 다리를 밟는 놀이를 했습니다. 다음 소제목에서 자세히 설명합니다.</td></tr>
+        <tr><th scope="row">수표교</th><td>원래 마전교였고 세종 때 수표를 세우며 이름이 바뀌었습니다. 1959년 복개 때 장충단공원으로 옮겨졌고, 복원 때 원위치로 돌리려 했으나 폭이 맞지 않아 어려웠다고 합니다. 수표는 보물입니다.</td></tr>
+        <tr><th scope="row">오간수교</th><td>도성의 수문인 오간수문(수문 다섯 칸) 자리. 1907년 훼손돼 사라졌고, 복원 중 발견된 유적을 바탕으로 2004년 재현했습니다.</td></tr>
+        <tr><th scope="row">버들다리(전태일다리)</th><td>상류에서 열세 번째. 왕버들이 많아 붙은 이름입니다. 2010년 흉상이 놓인 뒤 두 이름을 함께 씁니다.</td></tr>
+        <tr><th scope="row">영도교</th><td>1457년 단종이 영월로 유배 갈 때 정순왕후가 이 다리까지 배웅해 이별했다고 전하는 곳입니다. 현재 다리는 복원 때 새로 놓았습니다.</td></tr>
+        <tr><th scope="row">무학교</th><td>근처에 청계고가도로 교각 세 개를 남겨 두었습니다.</td></tr>
+        <tr><th scope="row">두물다리</th><td>청계천과 정릉천이 만나는 곳. 청계천 다리 가운데 유일한 사장교입니다.</td></tr>
+        <tr><th scope="row">고산자교</th><td>마지막 다리. 『대동여지도』를 만든 김정호의 호에서 이름을 땄습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-3">광통교와 신덕왕후의 돌</h3>
+  <p class="col">광통교는 청계천의 대표 돌다리입니다. 1410년(태종 10년) 큰비로 흙다리가 무너지자 돌다리로 다시 세웠고, 이때 정릉의 돌들을 가져다 썼다고 합니다. 정릉은 태조 이성계의 두 번째 부인 신덕왕후 강씨의 무덤입니다. 다리 아래 교대에는 문양이 새겨진 신장석이 거꾸로 박혀 있습니다.</p>
+  <ul class="col">
+    <li><strong>전해 오는 이야기:</strong> 태종이 새어머니를 미워해 능의 돌을 사람들이 밟는 다리에 썼다고 합니다.</li>
+    <li><strong>다른 해석:</strong> 당시 석재 수요가 갑자기 늘어 재활용했을 가능성을 제시하는 연구도 있습니다. 두 설을 함께 말하면 신뢰를 얻습니다.</li>
+    <li><strong>위치:</strong> 복원 때 다리를 지금 자리로 옮겼다는 기록이 있습니다. 광통교 복원은 2003년 9월부터 2005년 8월 23일까지 진행됐습니다.</li>
+  </ul>
+  <figure>
+    <img src="img/cgc-gwangtonggyo.jpg" width="1280" height="854" loading="lazy" alt="청계천 위의 돌다리 광통교">
+    <figcaption>광통교 (2015년). 다리 아래 교대에 정릉의 돌이 거꾸로 박혀 있다고 전합니다.
+      <span class="credit">사진: 문화재청 · KOGL Type 1</span></figcaption>
+  </figure>
+
+  <h3 id="s3-4">청계천이 덮이고 다시 열리기까지</h3>
+  <h4>판자촌과 복개 <span class="han">covering over</span></h4>
+  <p class="col">한국전쟁 뒤 피란민과 시골에서 올라온 사람들이 청계천변에 판잣집을 지었습니다. 일부는 땅 위에, 일부는 물 위에 걸쳐 짓다 보니 생활 하수가 그대로 흘러 하천이 크게 오염됐습니다. 서울시는 1955년 광통교 상류 약 136m를 처음 덮었고, 1958년부터 본격적으로 덮었습니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">복개 구간</th><th scope="col">기간</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">광교~동대문운동장(청계 6가)</th><td>1958년 5월~1961년 12월</td></tr>
+        <tr><th scope="row">청계 6가~신동(청계 8가)</th><td>1965~1967년</td></tr>
+        <tr><th scope="row">청계 8가~신답철교</th><td>1970~1977년</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">이 과정에서 주민들은 봉천동, 신림동, 상계동 등으로 강제 이주됐습니다.</p>
+  <h4>청계고가도로 <span class="han">elevated highway</span></h4>
+  <p class="col">덮은 하천 위에 1967년 8월 15일 착공해 1971년 8월 15일 완공한 청계고가도로를 올렸습니다. 광교에서 마장동까지 총 길이 5.6km(5.65km로 적은 자료도 있음), 폭 16m였습니다. 산업화 시기 서울의 자랑이었으나 수십 년이 지나 낡아 안전 문제가 커졌습니다.</p>
+
+  <h3 id="s3-5">2003~2005 청계천 복원 사업</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">기간</th><td>2003년 7월 1일 착공, 2005년 9월 말 준공, 10월 1일 개방(약 2년 3개월)</td></tr>
+        <tr><th scope="row">구간</th><td>청계광장에서 신답철교까지 약 5.8km. 크게 세 구간으로 나눠 공사했습니다. 시점~광장시장 약 2km는 역사·전통, 청계광장~난계로 2.1km는 문화·현대, 신답철교까지 1.7km는 자연·미래를 주제로 삼았습니다.</td></tr>
+        <tr><th scope="row">사업비</th><td>공사 전 추정 3,494억 원, 설계 변경과 물가 변동을 반영해 2005년 기준 3,867억 원(백과는 약 3,800억 원)</td></tr>
+        <tr><th scope="row">다리</th><td>22개(인도교 7, 차도교 15)</td></tr>
+        <tr><th scope="row">물 공급</th><td>원래는 장마철에만 물이 흐르는 건천이었습니다. 한강 물을 주로 끌어오고 중랑하수처리장의 처리수를 보태며, 지하철역의 지하수를 우선 활용합니다. 평균 수심은 약 40cm입니다.</td></tr>
+        <tr><th scope="row">개방 뒤</th><td>한 달 동안 약 627만 명이 찾았다고 기록합니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h4>평가와 비판</h4>
+  <ul class="col">
+    <li><strong>평가:</strong> 도심에 물과 산책로를 만들어 서울의 이미지를 바꿨고, 자동차 중심 도시를 되돌리는 사례로 해외에서도 자주 언급됩니다.</li>
+    <li><strong>비판:</strong> 자연 하천이 아니라 펌프로 물을 올려 흘리는 인공 하천이라는 점, 생태 다양성이 부족하다는 점, 훼손된 문화재를 완전히 되살리지 못했다는 점이 한계로 지적됩니다. 상인 이주 문제와 서두른 공정을 지적하는 목소리도 있었습니다. <span class="tag">확인 필요</span></li>
+    <li><strong>손님에게:</strong> "복원이지만 물은 사람이 공급합니다"라고 사실대로 말하고, 비판도 함께 소개하면 설명이 깊어집니다.</li>
+  </ul>
+
+  <h3 id="s3-6">남겨 둔 교각과 전태일</h3>
+  <h4>남겨 둔 교각</h4>
+  <p class="col">무학교 인근에 철거하지 않고 고가도로 교각 3개를 남겨 두었습니다. 덮여 있던 시절을 기억하게 하는 흔적입니다.</p>
+  <h4>전태일과 평화시장</h4>
+  <p class="col">청계천 동쪽 평화시장은 봉제 공장이 모인 곳이었습니다. 1970년 11월 13일 재단사 전태일은 "근로기준법을 준수하라", "우리는 기계가 아니다"라고 외치며 분신했습니다. 앞서 1969년 '바보회'를 만들고 노동청에 진정을 냈으나 받아들여지지 않았습니다. 그의 죽음은 이후 노동 운동이 퍼지는 계기가 됐습니다. 청계천 버들다리에는 흉상이 있어 전태일다리라고도 부르고, 인근에 전태일기념관이 있습니다.</p>
+
+  <h3 id="s3-7">서울빛초롱축제</h3>
+  <p class="col">2009년 '서울등축제'로 시작해 2014년부터 서울빛초롱축제라는 이름으로 열립니다. 청계천과 청계광장 일대(2023년은 광화문광장)에서 열리며, 열리는 달은 해마다 다릅니다. 2026년은 서울윈터페스티벌의 하나로 12월 11일에 열여덟 번째 축제가 시작됐습니다. 끝나는 날과 장소는 해마다 공지를 보세요. <span class="tag">확인 필요</span></p>
+  <figure>
+    <img src="img/cgc-lantern.jpg" width="1280" height="960" loading="lazy" alt="청계천 일대에 켠 서울빛초롱축제의 등">
+    <figcaption>서울빛초롱축제 (2015년). 해마다 청계천과 청계광장 일대를 등으로 밝힙니다.
+      <span class="credit">사진: Misokkkim · CC BY-SA 4.0</span></figcaption>
+  </figure>
+
+  <h3 id="s3-8">광화문광장과 나란히 보기</h3>
+  <p class="col">청계광장에서 광화문광장이 이어지므로 두 곳을 한 코스로 잡을 때 쓰는 비교입니다. 광화문광장 자체의 이야기는 그 장에서 다룹니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">광화문광장</th><th scope="col">청계천</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">조선 시대</th><td>육조거리(관청가)</td><td>개천(도성 하수와 빗물 배수)</td></tr>
+        <tr><th scope="row">20세기 변화</th><td>넓은 자동차 도로(세종로)</td><td>복개와 고가도로</td></tr>
+        <tr><th scope="row">되돌림</th><td>2009년, 2022년 광장화</td><td>2003~2005년 복원</td></tr>
+        <tr><th scope="row">핵심 인물</th><td>세종, 이순신</td><td>태종, 영조, 전태일</td></tr>
+        <tr><th scope="row">지금의 쓰임</th><td>집회, 응원, 문화 행사, 산책</td><td>산책, 야간 경관, 축제</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-4"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">청계천은 물길을 따라 상류인 청계광장에서 하류 쪽으로 걷습니다. 다리가 이정표가 되므로 다리 이름으로 설명하면 쉽습니다. 청계광장에서 광통교까지는 20분을 잡습니다. 정차 지점마다 보이는 것 하나를 앞 절 이야기에 묶었습니다. 다리의 정확한 순서와 걷는 시간은 출장 전에 지도로 다시 확인해야 합니다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 청계광장과 조형물 '스프링' <span class="han">Cheonggye Plaza, Spring</span></h3>
+  <p class="col">물길이 시작되는 곳입니다. 클래스 올덴버그와 쿠제 반 브뤼헌(Coosje van Bruggen)의 작품 '스프링(Spring)'은 다슬기 모양의 나선형 탑으로, 높이 약 20m입니다. 붉은색과 푸른색이 어우러졌고 샘물이 솟는다는 뜻을 담았으며 2006년에 설치됐습니다. 총비용 약 340만 달러를 KT가 기부했다고 전합니다. 약속 장소로 자주 쓰입니다. 설치 때 도시 분위기와 맞지 않는다는 비판도 있었습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 붉은색과 푸른색의 나선형 탑 스프링과, 그 앞에서 시작되는 물길.</li>
+    <li><strong>이어지는 이야기:</strong> 2005년 복원으로 이 자리에서 물이 시작됩니다. 이 물은 한강 물과 처리수를 끌어 올린 것입니다(3절 복원 사업, 1절 여는 질문의 답).</li>
+    <li><strong>다음 자리로:</strong> "샘물이 솟는다는 탑에서 물이 시작되지만, 이 물길에는 600년이 넘는 이야기가 있습니다. 첫 번째와 두 번째 다리를 보러 가겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-2">② 모전교와 광통교 <span class="han">Mojeongyo, Gwangtonggyo</span></h3>
+  <p class="col">모전교는 상류 첫 다리이고 광통교는 두 번째입니다. 광통교는 조선 도성에서 큰 다리였고 정월 대보름에 다리를 밟는 놀이를 했습니다. 다리 아래 교대에 정릉에서 가져왔다고 전하는 돌이 거꾸로 박혀 있습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 교대의 문양이 새겨진 돌(신장석)이 거꾸로 놓인 모습.</li>
+    <li><strong>이어지는 이야기:</strong> 1410년 흙다리가 큰비에 무너져 돌다리로 다시 세웠다는 이야기, 태종이 새어머니를 미워했다는 설과 석재를 재활용했다는 해석(3절 광통교와 신덕왕후의 돌). 1412년 태종의 개천 공사(2절 연표).</li>
+    <li><strong>다음 자리로:</strong> "돌 하나에도 이렇게 사연이 있습니다. 이제 벽에 그려진 행렬을 보면서 물길을 따라 내려가겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-3">③ 정조 반차도 벽화 <span class="han">Banchado Mural</span></h3>
+  <p class="col">청계천 한쪽 벽에 길이 약 192m, 높이 약 2.4m의 도자 타일 벽화가 이어집니다. 1795년 정조가 어머니 혜경궁 홍씨의 회갑을 맞아 화성(수원)으로 행차하는 8일간의 행렬을 그린 『정조대왕 능행도』의 반차도를 옮긴 것입니다. 반차(班次)는 행렬의 순서를 그린 그림입니다. 벽화의 정확한 위치는 현장에서 확인합니다 <span class="tag">확인 필요</span>.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 도자 타일로 이어진 긴 행렬 그림.</li>
+    <li><strong>이어지는 이야기:</strong> 청계천이 조선 도성의 물길이었다는 점(3절 옛 이름과 조선의 관리). 복원 구간의 세 주제 가운데 역사·전통 구간의 이야기입니다(3절 복원 사업).</li>
+    <li><strong>다음 자리로:</strong> "조선의 행렬을 보았으니, 이제 20세기로 넘어가겠습니다. 이 물길이 덮여 있던 시절을 보여 주는 곳으로 갑니다."</li>
+  </ul>
+
+  <h3 id="s4-4">④ 버들다리(전태일다리)와 평화시장 <span class="han">Beodeul Bridge, Pyeonghwa Market</span></h3>
+  <p class="col">버들다리는 상류에서 열세 번째 다리이고, 왕버들이 많아 붙은 이름입니다. 2010년 전태일 흉상이 놓인 뒤 전태일다리라고도 부릅니다. 청계천 동쪽 평화시장은 봉제 공장이 모인 곳이었고, 인근에 전태일기념관이 있습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 다리 위의 흉상.</li>
+    <li><strong>이어지는 이야기:</strong> 1970년 11월 13일 평화시장 앞의 분신, 판자촌과 복개의 시대(2절 연표, 3절 남겨 둔 교각과 전태일). 평가를 덧붙이지 않고 날짜와 사실만 전합니다.</li>
+    <li><strong>다음 자리로:</strong> "덮여 있던 시절은 이 물길 위에 도로가 놓였던 시기이기도 합니다. 그 흔적을 보러 가겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 영도교와 무학교의 교각 <span class="han">Yeongdogyo, Remaining Piers</span></h3>
+  <p class="col">영도교는 1457년 단종이 영월로 유배 갈 때 정순왕후가 이 다리까지 배웅해 이별했다고 전하는 곳입니다. 현재 다리는 복원 때 새로 놓았습니다. 무학교 인근에는 철거하지 않고 청계고가도로 교각 3개를 남겨 두었습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 물길 위에 남은 고가도로 교각 3개(무학교 인근).</li>
+    <li><strong>이어지는 이야기:</strong> 1967~1971년 고가도로 건설과 2003년 철거, 5.6km·폭 16m(2절 전환점, 3절 청계고가도로).</li>
+    <li><strong>다음 자리로:</strong> "이 위로 차가 달렸다는 것을 기억하며 보시면 됩니다. 시간이 허락하면 이 물길의 변화를 모아 둔 박물관으로 갑니다."</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 청계천박물관 <span class="han">Cheonggyecheon Museum</span> (선택)</h3>
+  <p class="col">2005년 9월 26일 '청계천문화관'으로 열었고 2006년 서울역사박물관의 분관이 됐습니다. 이름은 2015년 청계천박물관으로 바꿨습니다. 성동구 청계천로 530에 있어 광화문에서는 한참 동쪽입니다. 판자촌 모형 등으로 청계천의 변화를 보여 줍니다. 동선에 넣을지는 시간으로 정합니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 판자촌 모형.</li>
+    <li><strong>이어지는 이야기:</strong> 1950년대 판자촌과 복개(2절 전환점, 3절 판자촌과 복개).</li>
+    <li><strong>다음 자리로:</strong> "청계천을 따라 더 동쪽으로 가면 광장시장, 동대문, DDP로 이어집니다."</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 밤의 청계천: 서울빛초롱축제 <span class="han">Seoul Lantern Festival</span> (축제 기간)</h3>
+  <p class="col">청계천과 청계광장 일대에서 열리는 등 축제입니다. 축제 기간 밤에는 사람이 몰려 팀이 흩어지기 쉽습니다. 날짜와 장소는 해마다 확인합니다 <span class="tag">확인 필요</span>.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 물길 위와 광장의 등.</li>
+    <li><strong>이어지는 이야기:</strong> 2009년 서울등축제로 시작해 2014년부터 서울빛초롱축제(2절 연표, 3절 서울빛초롱축제).</li>
+    <li><strong>마무리 말:</strong> "도성의 하수로에서 덮인 하천을 거쳐 야경 산책로가 된 물길입니다."</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-5"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 "도심 한가운데를 흐르는 이 물은 어디서 오고, 왜 한때 덮여 있었을까요?"에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 봅니다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>지금의 물은 자연히 흐르는 것이 아니라 한강 물을 주로 끌어오고 중랑하수처리장의 처리수를 보태며, 지하철역의 지하수를 우선 활용해 흘리는 것입니다. 청계천은 원래 장마철에만 물이 흐르는 건천이었고, 조선 시대에는 도성의 빗물과 하수를 내보내는 개천이었습니다. 한국전쟁 뒤 판자촌이 들어서 하천이 오염되자 1955년부터 1977년까지 덮었고, 1967~1971년에 그 위에 청계고가도로를 올렸습니다. 고가도로가 낡아 안전 문제가 커지자 2003년 7월 착공해 2005년 10월 1일 다시 열었습니다. (근거: 2절 전환점과 연표, 3절 덮이고 다시 열리기까지, 3절 복원 사업)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>"지금 보시는 이 물길이 청계천입니다. 조선 시대에는 개천이라 부르며 도성의 빗물과 하수를 내보내던 물길이었습니다. 그런데 한국전쟁 뒤 판자촌과 오염 때문에 덮였고, 그 위로 고가도로가 지나갔습니다. 2005년에 이 고가도로를 걷어내고 물길을 다시 열었습니다. 그런데 지금 흐르는 물은 자연의 물이 아닙니다. 왜 그런지, 걸으면서 이야기해 드리겠습니다."</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어집니다.</p>
+  <div class="terms-box col">
+    <p>"청계천은 조선 도성 한가운데를 서쪽에서 동쪽으로 흐르던 물길입니다. 서울은 사방이 산으로 둘러싸여 물이 도성 한가운데로 모이고, 여름 장마에 넘치기 쉬웠습니다. 그래서 태종이 바닥을 파고 돌로 둑을 쌓았고, 조선 시대에는 이 물길을 개천이라 불렀습니다. <span class="tag">줄일 때 생략</span> 영조는 1760년 57일 동안 연인원 약 20만 명을 동원해 바닥의 토사를 쳐 냈습니다.</p>
+    <p>이 물길에는 사연 있는 돌다리가 많습니다. 광통교 아래에는 태조의 두 번째 부인 신덕왕후의 무덤 정릉의 돌이 거꾸로 박혀 있습니다. 태종이 새어머니를 미워해 사람들이 밟는 다리에 썼다는 이야기가 전해지지만, 석재 수요가 갑자기 늘어 재활용했다는 해석도 있습니다. <span class="tag">줄일 때 생략</span> 영도교는 단종이 유배 갈 때 정순왕후가 배웅했다고 전하는 다리입니다.</p>
+    <p>한국전쟁 뒤 피란민들이 청계천변에 판잣집을 지었고, 생활 하수가 그대로 흘러 하천이 오염됐습니다. 서울시는 1955년부터 1977년까지 구간별로 청계천을 덮었고, 1967년부터 1971년까지 그 위에 청계고가도로를 올렸습니다. 산업화 시기 서울의 자랑이었지만 수십 년이 지나 낡아 안전 문제가 커졌습니다. <span class="tag">줄일 때 생략</span> 1970년 평화시장 앞에서 전태일이 분신한 곳도 이 청계천 변입니다.</p>
+    <p>2003년 7월 고가도로를 걷어내고 복원을 시작해 2005년 10월 1일 다시 열었습니다. 도심 약 5.8km 구간에 다리 22개를 놓았고, 개방 뒤 한 달 동안 약 627만 명이 찾았다고 기록합니다. 그런데 이 물은 자연히 흐르는 것이 아니라 한강 물과 처리수, 지하수를 끌어 올려 흘리는 것입니다. 평균 수심은 약 40cm입니다. <span class="tag">줄일 때 생략</span> 그래서 인공 하천이라는 비판도 있습니다.</p>
+    <p>청계천 복원은 서울이 자동차 중심에서 사람 중심으로 바뀐 상징으로 해외에서도 자주 언급됩니다. 이제 물길을 따라 걸으며 다리와 흔적을 하나씩 보겠습니다."</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답의 뼈대</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">청계천 물은 진짜인가요?</th><td>한강 물과 지하수를 끌어 올려 흘립니다. 복원이지만 인공 급수입니다.</td><td>3절 복원 사업</td></tr>
+        <tr><th scope="row">└ 꼬리: 원래는 물이 흐르지 않았나요?</th><td>원래는 장마철에만 물이 흐르는 건천이었습니다. 지하철역의 지하수를 우선 활용하고 한강 물과 중랑하수처리장의 처리수를 보탭니다. 평균 수심은 약 40cm입니다.</td><td>3절 복원 사업</td></tr>
+        <tr><th scope="row">왜 덮었다가 다시 열었나요?</th><td>1950~70년대 판자촌과 오염, 도로 확장 때문에 덮었고, 낡은 고가도로와 도시 환경을 고쳐 2005년에 열었습니다.</td><td>2절 전환점, 3절 덮이고 다시 열리기까지</td></tr>
+        <tr><th scope="row">└ 꼬리: 덮을 때 살던 사람들은 어떻게 됐나요?</th><td>주민들은 봉천동, 신림동, 상계동 등으로 강제 이주됐습니다. 복원 때도 상인 이주 문제를 지적하는 목소리가 있었습니다.</td><td>3절 판자촌과 복개, 평가와 비판</td></tr>
+        <tr><th scope="row">다리의 거꾸로 박힌 돌은 무엇인가요?</th><td>광통교 아래 정릉에서 가져온 돌입니다. 사연을 전하되 다른 해석도 덧붙입니다.</td><td>3절 광통교와 신덕왕후의 돌</td></tr>
+        <tr><th scope="row">└ 꼬리: 정릉은 누구의 무덤인가요?</th><td>태조 이성계의 두 번째 부인 신덕왕후 강씨의 무덤입니다. 1410년 큰비로 흙다리가 무너져 돌다리로 다시 세울 때 돌을 가져다 썼다고 합니다.</td><td>3절 광통교와 신덕왕후의 돌</td></tr>
+        <tr><th scope="row">청계천은 얼마나 긴가요?</th><td>전체 길이는 자료마다 약 10.8~10.9km로 다릅니다. 복원한 구간은 청계광장에서 신답철교까지 약 5.8km입니다.</td><td>1절 개요, 3절 복원 사업</td></tr>
+        <tr><th scope="row">└ 꼬리: 다리는 몇 개인가요?</th><td>22개이고 인도교 7개, 차도교 15개입니다. 숫자는 자료마다 달라 "약"을 붙여 말합니다.</td><td>3절 청계천의 다리들</td></tr>
+        <tr><th scope="row">청계천에서 전태일은 왜 나오나요?</th><td>동쪽 평화시장 앞에서 1970년 11월 13일 분신했습니다. 버들다리를 전태일다리라고도 부르고 인근에 전태일기념관이 있습니다. 평가 없이 날짜와 사실만 전합니다.</td><td>2절 연표, 3절 남겨 둔 교각과 전태일</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-6"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">원고의 기준은 청계광장에서 광통교까지 20분입니다. 예정 시간은 가정으로 정했습니다. 예정 60분 코스와, 일정이 밀려 40분만 남은 경우를 함께 준비합니다. 시간 배분은 현장에서 다시 잽니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">예정 60분(가정)</th><th scope="col">20분 단축, 40분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>① 청계광장 → ② 모전교와 광통교 → ③ 정조 반차도 벽화 → ④ 버들다리까지. 관심에 따라 ⑤ 또는 ⑥을 더함</td><td>① → ② (광통교까지 20분 코스) → ③. 나머지는 말로만 소개</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>① 청계광장 스프링 앞에서 전체 해설</td><td>① 스프링 앞에서 '줄일 때 생략'을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음). 시간이 남으면 다리 이야기(수표교, 오간수교, 영도교)를 더함</td><td>영조의 준천, 영도교와 단종 이야기, 사업비 숫자, 평가와 비판의 세부, 청계천박물관, 전태일과 평화시장(질문이 오면 한두 문장으로)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">고를 이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">조선 역사</th><td>② ③</td><td>개천 공사와 영조의 준천, 광통교와 정릉의 돌, 정조 반차도</td></tr>
+        <tr><th scope="row">근현대사·도시 변화</th><td>① ④ ⑤</td><td>판자촌, 복개와 고가도로, 2005년 복원과 서울의 변화, 전태일</td></tr>
+        <tr><th scope="row">도시계획·환경</th><td>① ⑤</td><td>인공 급수 방식, 평가와 비판, 자동차 중심에서 사람 중심으로</td></tr>
+        <tr><th scope="row">사진·야경</th><td>① ⑦</td><td>스프링, 광통교, 서울빛초롱축제</td></tr>
+        <tr><th scope="row">산책·여유</th><td>① ② ⑦</td><td>물길을 따라 걷는 코스, 야간 경관</td></tr>
+        <tr><th scope="row">박물관</th><td>⑥ 청계천박물관</td><td>판자촌 모형 등 청계천의 변화(위치가 동쪽으로 멀어 시간으로 정함)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">현장 요령</h3>
+  <ul class="col">
+    <li>청계광장에서 광통교까지 20분 잡습니다. 광화문광장 다음이나 저녁 산책으로 넣습니다.</li>
+    <li>물은 자연히 흐르는 것이 아니라 한강 물과 지하수를 펌프로 올려 흘립니다. 손님이 물으면 사실대로 답하세요. 복원이 인공적이라는 비판도 함께 소개하면 설명이 깊어집니다.</li>
+    <li>축제 기간(2026년은 12월 11일부터) 밤에는 청계천에 사람이 몰립니다. 사람에 밀려 팀이 흩어지기 쉬우니 다리 이름으로 집합 장소를 정하세요. 날짜와 장소는 확인하세요. <span class="tag">확인 필요</span></li>
+    <li>청계천을 따라 동쪽으로 가면 광장시장, 동대문, DDP로 이어집니다.</li>
+    <li>다리와 조형물의 높이·수치는 자료마다 달라 숫자 질문이 오면 "약"을 붙여 말합니다.</li>
+  </ul>
+
+  <h3 id="s6-4">현장 실무</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">상태</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">단체 버스 하차·주차</th><td>청계광장 인근 하차 위치와 주차 가능 여부</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">대기·재집결</th><td>다리 이름이나 스프링 앞처럼 찾기 쉬운 곳을 하나 정해 손님에게 사진으로 보여 줍니다. 후보: 청계광장의 스프링(약속 장소로 자주 쓰입니다)</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">우천·혼잡</th><td>원고에 실내 대안은 없습니다. 청계천박물관이 후보이지만 광화문에서 동쪽으로 멉니다. 축제 기간 밤에는 사람이 몰립니다</td><td><span class="tag">확인 필요</span> 현장 답사, 박물관 운영</td></tr>
+        <tr><th scope="row">화장실·식사</th><td>위치와 단체 식사 가능한 곳. 동쪽으로 가면 광장시장이 이어집니다</td><td><span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-5">운영시간·휴무·요금·예약</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">청계천 개방</th><td>원고에 시간 정보가 없습니다. <span class="tag">확인 필요</span></td><td>서울시설공단 청계천 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">청계천박물관 운영시간·휴관</th><td>원고에 없습니다. <span class="tag">확인 필요</span></td><td>청계천박물관 공식 안내(서울역사박물관 분관)</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">요금</th><td>청계천 산책은 원고에 요금 정보가 없습니다. 박물관 요금도 <span class="tag">확인 필요</span></td><td>서울시설공단, 청계천박물관 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">예약</th><td>단체 해설·박물관 단체 관람 예약 필요 여부 <span class="tag">확인 필요</span></td><td>청계천박물관 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">서울빛초롱축제 일정</th><td>2026년은 12월 11일에 열여덟 번째 축제가 시작됩니다(원고). 끝나는 날과 장소는 <span class="tag">확인 필요</span></td><td>서울시 미디어허브, 서울윈터페스티벌 공식 안내</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-7"><span class="num">7</span>영어 용어</h2>
+  <h3 id="s7-1">물길과 다리</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>청계천</td><td>Cheonggyecheon Stream</td></tr>
+        <tr><td>개천</td><td>Gaecheon, the Joseon-era name of the stream</td></tr>
+        <tr><td>하천 복원</td><td>stream restoration</td></tr>
+        <tr><td>준설(준천)</td><td>dredging</td></tr>
+        <tr><td>광통교</td><td>Gwangtonggyo Bridge</td></tr>
+        <tr><td>수표교</td><td>Supyogyo Bridge (with a water-level marker)</td></tr>
+        <tr><td>수표</td><td>water-level gauge stone</td></tr>
+        <tr><td>오간수문</td><td>Five-Arch Floodgate</td></tr>
+        <tr><td>사장교</td><td>cable-stayed bridge</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-2">덮인 시절과 오늘</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>복개</td><td>covering over (a stream)</td></tr>
+        <tr><td>고가도로</td><td>elevated highway</td></tr>
+        <tr><td>교각</td><td>bridge pier</td></tr>
+        <tr><td>판자촌</td><td>shantytown</td></tr>
+        <tr><td>반차도</td><td>procession painting</td></tr>
+        <tr><td>평화시장</td><td>Pyeonghwa Market</td></tr>
+        <tr><td>등불 축제</td><td>lantern festival</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-8"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 봅니다.</p>
+  <details class="col">
+    <summary>1. 조선 시대 청계천의 이름과 쓰임은 무엇이었나요?</summary>
+    <p>개천(開川)이라 불렀고, 도성의 빗물과 하수를 내보내는 데 썼습니다. 개천은 원래 물길을 새로 내고 정비하는 공사를 가리키는 말이었는데 태종의 공사 뒤 하천의 이름이 됐습니다. (근거: 1절 개요, 3절 옛 이름과 조선의 관리)</p>
+  </details>
+  <details class="col">
+    <summary>2. 태종, 세종, 영조는 청계천에 각각 무엇을 했나요?</summary>
+    <p>태종은 1406~1412년 바닥을 파고 돌로 둑을 쌓았고 광통교 등을 돌다리로 놓았습니다. 세종은 1441년 수표를 세웠습니다. 영조는 1760년 2월 18일부터 4월 15일까지 57일 동안 준천했고 이후 준천사를 두었습니다. (근거: 2절 연표, 3절 옛 이름과 조선의 관리)</p>
+  </details>
+  <details class="col">
+    <summary>3. 광통교 아래 거꾸로 박힌 돌에 대해 두 가지 설명은?</summary>
+    <p>태종이 새어머니 신덕왕후를 미워해 정릉의 돌을 사람들이 밟는 다리에 썼다는 이야기가 전합니다. 한편 당시 석재 수요가 갑자기 늘어 재활용했을 가능성을 제시하는 연구도 있습니다. 두 설을 함께 말합니다. (근거: 3절 광통교와 신덕왕후의 돌)</p>
+  </details>
+  <details class="col">
+    <summary>4. 청계천을 덮은 까닭과 덮은 시기, 그 위에 올린 것은?</summary>
+    <p>한국전쟁 뒤 판자촌의 생활 하수로 하천이 오염됐고 도로도 필요했습니다. 1955년 광통교 상류 약 136m를 처음 덮었고 본격 복개는 1958년부터 1977년까지였습니다. 그 위에 1967년 8월 15일부터 1971년 8월 15일까지 청계고가도로(5.6km, 폭 16m)를 올렸습니다. (근거: 2절 전환점, 3절 판자촌과 복개, 청계고가도로)</p>
+  </details>
+  <details class="col">
+    <summary>5. 청계천 복원 사업의 기간, 구간, 다리, 사업비를 말해 보세요.</summary>
+    <p>2003년 7월 1일 착공해 2005년 10월 1일 개방했습니다. 청계광장에서 신답철교까지 약 5.8km이고 다리는 22개(인도교 7, 차도교 15)입니다. 사업비는 2005년 기준 3,867억 원(백과는 약 3,800억 원)입니다. (근거: 3절 복원 사업)</p>
+  </details>
+  <details class="col">
+    <summary>6. 지금 청계천 물은 어디서 오나요?</summary>
+    <p>한강 물을 주로 끌어오고 중랑하수처리장의 처리수를 보태며, 지하철역의 지하수를 우선 활용합니다. 평균 수심은 약 40cm입니다. 원래는 장마철에만 물이 흐르는 건천이었습니다. (근거: 3절 복원 사업)</p>
+  </details>
+  <details class="col">
+    <summary>7. 복원 사업에 대한 평가와 비판을 각각 하나씩 말해 보세요.</summary>
+    <p>평가: 도심에 물과 산책로를 만들어 서울의 이미지를 바꿨고 자동차 중심 도시를 되돌리는 사례로 해외에서도 언급됩니다. 비판: 펌프로 물을 올려 흘리는 인공 하천이라는 점, 생태 다양성 부족, 훼손된 문화재를 완전히 되살리지 못한 점이 지적됩니다. (근거: 3절 평가와 비판)</p>
+  </details>
+  <details class="col">
+    <summary>8. 광화문광장과 청계천의 20세기 변화와 되돌림을 비교하면?</summary>
+    <p>광화문광장은 넓은 자동차 도로(세종로)였다가 2009년, 2022년에 광장화했고, 청계천은 복개와 고가도로였다가 2003~2005년에 복원했습니다. (근거: 3절 광화문광장과 나란히 보기)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-9"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">원고의 출처</h3>
+  <p class="col">본문은 「서울 주요 관광지 해설 자료」의 청계천 원고를 바탕으로 합니다. 1절의 여는 질문과 외울 것, 2절의 전환점과 시대별 이야기, 4절의 '다음 자리로', 5절의 30초 도입·3분 해설·꼬리 질문, 6절의 일정 가정과 실무 표, 8절은 공부용으로 원고의 사실만 써서 새로 썼습니다.</p>
+
+  <h3 id="s9-2">참고 자료</h3>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>청계천 복원 사업 개요(기간, 구간, 다리, 사업비)</td><td><a href="https://encykorea.aks.ac.kr/Article/E0068490">한국민족문화대백과, 청계천 복원 사업</a></td></tr>
+        <tr><td>청계천 복원 사업비, 물 공급 방식</td><td><a href="https://www.sisul.or.kr/open_content/cheonggye/intro/restoration.jsp">서울시설공단, 청계천 복원사업</a></td></tr>
+        <tr><td>태종의 개천 공사, 세종 때 수표</td><td><a href="https://www.sisul.or.kr/open_content/cheonggye/intro/history.jsp">서울시설공단, 청계천 역사</a></td></tr>
+        <tr><td>복개 시기, 청계고가도로 규모</td><td><a href="https://sisul.or.kr/open_content/cheonggye/intro/after1950.jsp">서울시설공단, 1950년대 이후 청계천</a></td></tr>
+        <tr><td>영조 준천(1760) 일정과 규모</td><td><a href="https://www.sisul.or.kr/open_content/cheonggye/intro/yeongjo.jsp">서울시설공단, 영조 개천을 치다</a></td></tr>
+        <tr><td>청계천 다리 22개</td><td><a href="https://mediahub.seoul.go.kr/archives/2015530">서울시 미디어허브, 청계천 22개 다리</a></td></tr>
+        <tr><td>청계천박물관 개관과 연혁</td><td><a href="https://mediahub.seoul.go.kr/archives/154089">서울시 미디어허브, 청계천의 역사와 문화를 한눈에</a></td></tr>
+        <tr><td>서울빛초롱축제 연혁</td><td><a href="https://mediahub.seoul.go.kr/archives/175812">서울시 미디어허브, 청계천 빛의 무릉도원</a> · <a href="https://mediahub.seoul.go.kr/archives/2020167">서울시 미디어허브, 2026 서울윈터페스티벌(12월 11일 개막)</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-3">운영 정보</h3>
+  <p class="col">운영 정보 확인일: 2026-12-10. 6절의 운영시간·휴무·요금·예약은 원고에 있는 것만 적었고, 원고에 없거나 자주 바뀌는 것은 '확인 필요'로 두었습니다. 방문 전에 서울시설공단과 청계천박물관의 공식 안내로 다시 확인합니다.</p>
+
+  <h3 id="s9-4">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 작가와 조건을 표시합니다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">작가</th><th scope="col">이용조건</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><td>청계천</td><td>Basile Morin</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>광통교 (2015년)</td><td>문화재청</td><td>KOGL Type 1</td><td>Wikimedia Commons</td></tr>
+        <tr><td>서울빛초롱축제 (2015년)</td><td>Misokkkim</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 청계천</footer>
+</div>
+</div>
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
+</body>
+</html>

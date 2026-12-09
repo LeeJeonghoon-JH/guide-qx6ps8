@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="gwangjang">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgew6jd">
+<script src="../app/data.js?v=mxgew6jd" defer></script>
+<script src="../app/app.js?v=mxgew6jd" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>광장시장·을지로 해설 · 출장 전 공부용</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+.toc .toc-title { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; font-weight: 700; }
+h4 { font-family: var(--font-head); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; margin: 0.5rem 0 0; }
+.note h4 { margin: 0; }
+details { border-top: 1px solid var(--line); padding-block: 0.6rem; }
+details summary { cursor: pointer; font-weight: 700; }
+details p { margin-top: 0.5rem; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media print { details { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">광장시장·을지로</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="gwangjang">
+  <div class="g-hero"><img src="img/gj-market-gate.jpg" alt=""></div>
+  <h1 class="g-q long">1905년에 한국인 자본으로 세운 포목 시장은 어떻게 지금 외국인 손님이 줄을 서는 먹자골목이 되었을까요?</h1>
+  <p class="g-lede">머리 사진에서 입구 위의 큰 간판 아래, 안쪽으로 이어지는 통로에 걸린 옷 가게를 보십시오. 광장시장은 빈대떡과 김밥으로 줄을 서는 먹자골목으로 알려졌지만, 본래 이 시장은 포목과 한복 원단, 주단, 이불을 파는 시장이었습니다. 1905년에 한국인 상인과 관료가 세운 상설시장이 입구에서부터 옷과 천으로 시작하는 까닭을 이 장에서 따라갑니다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>1905년 한국인 상인과 관료가 광장시장을 세웠습니다.</span></summary><p>일본 상인이 서울 상권을 넓혀 가던 때에 만든 한국인 자본의 상설시장입니다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>시장의 본업은 포목과 한복 원단입니다.</span></summary><p>1990년대 포목 점포가 1천여 곳이었고, 먹자골목은 그 사이에 자란 상권입니다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>광장이라는 이름은 광교와 장교 사이에서 왔다고 전합니다.</span></summary><p>처음에 청계천 광교와 장교 사이를 덮어 시장을 만들려던 계획에서 나왔고, '널리 모아 간직한다'는 한자 뜻풀이도 함께 전합니다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>1946년 황금정이 을지로가 되었습니다.</span></summary><p>일제강점기의 이름을 고치면서 고구려 장군 을지문덕의 이름을 땄습니다. 인쇄·조명·공구가 모인 산업 골목입니다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>세운상가는 1960년대 후반에 지은 한국 최초의 대형 주상복합 단지입니다.</span></summary><p>지금은 재생과 재개발 사이에 서 있습니다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 출장 전 공부용</p>
+  <h1>광장시장·을지로</h1>
+  <p class="lede">1905년에 문을 연 한국인 자본의 상설시장과, 그 남쪽에서 인쇄·조명·공구·기계로 도심 산업을 받쳐 온 을지로 골목을 함께 걷는 코스입니다.</p>
+  <figure>
+    <img src="img/gj-market-gate.jpg" width="960" height="640" alt="광장시장 입구. 한글과 영문 간판 아래로 옷 가게가 보이는 통로가 이어진다">
+    <figcaption>광장시장 입구
+      <span class="credit">사진: Bgag · CC0 (Wikimedia Commons)</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <p class="toc-title">차례</p>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인 필요</span> 표시는 자료마다 다르거나 방문 전에 공식 안내로 다시 확인해야 하는 내용입니다. 근거는 9절에 있습니다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-1"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  
+  <p class="col">이 장을 다 읽으면 이 질문에 시장 안의 변화와, 시장 남쪽의 세운상가와 을지로가 겪은 변화를 함께 엮어 답할 수 있습니다. 답은 5절에서 직접 말해 봅니다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">광장시장은 종로4가와 종로5가 사이, 청계천 광교와 장교 사이에 자리한 시장입니다. 1905년에 세워진 광장회사(광장주식회사)가 뿌리이며, 한국인 상인과 관료의 자본으로 만든 상설시장이라는 점이 가장 큰 특징입니다. 지금은 먹자골목 덕분에 외국인 손님이 줄을 서지만, 본래는 포목과 한복 원단, 주단, 이불을 파는 시장이었습니다.</p>
+  <p class="col">을지로는 광장시장에서 청계천을 건너 남쪽으로 내려가면 만나는 거리입니다. 인쇄소, 조명 가게, 타일과 위생도기 상점, 공구와 기계 부품 가게가 모여 있어 "없는 것이 없고 못 만드는 것이 없다"는 말을 듣는 도심 산업 지대입니다. 낡은 공장 건물에 카페와 술집이 들어서면서 '힙지로'라는 별칭도 얻었습니다. 두 곳 사이에 세운상가가 놓여 있어, 이 장에서는 세 곳을 한 줄로 묶어 설명합니다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>광장시장은 서울 종로구 종로4가·5가 일대(청계천 광교와 장교 사이). 을지로 산업 골목은 중구 을지로3가·4가 일대. 세운상가는 두 곳 사이의 종로~청계천~을지로 축</td></tr>
+        <tr><th scope="row">시작</th><td>광장시장 1905년 광장회사 설립. 1909년 3월 현재 자리에 정착(한국민족문화대백과)</td></tr>
+        <tr><th scope="row">성격</th><td>한국인 자본의 상설시장. 포목·한복 원단·구제 의류·먹자골목</td></tr>
+        <tr><th scope="row">먹자골목</th><td>빈대떡, 마약김밥, 육회, 칼국수, 순대, 족발 등. 먹거리 가게가 100여 곳이라는 서울시 소개가 있음</td></tr>
+        <tr><th scope="row">점포 수</th><td>2024년 기준 5,628개라는 보도가 있음 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">가는 길</th><td>지하철 1호선 종로5가역 8번 출구가 가장 가깝습니다. 을지로3가역(2호선·3호선)에서 세운상가 쪽으로 걸어 올라가는 길도 좋습니다</td></tr>
+        <tr><th scope="row">영업 시간</th><td>서울시 소개 기준으로 일반 점포는 오전 9시~오후 6시, 구제상가는 오전 10시~오후 7시(일요일 휴무), 먹자골목은 오전 9시~오후 11시 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">소요 시간</th><td>광장시장 1시간, 세운상가 30분, 을지로 골목 1시간 정도</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-2"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">이 코스는 세 곳의 시간이 겹칩니다. 조선 시전에서 이어진 광장시장, 해방 뒤에 지어져 전자 상가로 컸다가 쇠락한 세운상가, 인쇄·조명으로 자란 을지로입니다. 먼저 여섯 전환점을 보고, 연표와 시대별 이야기로 넘어갑니다. 한 주제를 깊게 다룬 이야기는 3절에 있습니다.</p>
+
+  <h3 id="s2-1">전환점</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">전환점</th><th scope="col">무엇이</th><th scope="col">왜</th><th scope="col">지금 남은 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1905 광장회사</th><td>한국인 자본의 상설시장이 섬. 1909년 현재 자리에 정착</td><td>일본 상인이 서울 상권을 넓혀 가던 때, 한국인 상인과 관료가 힘을 모음</td><td>종로5가·청계천 사이의 시장 터, 광교·장교에서 왔다는 이름</td></tr>
+        <tr><th scope="row">1953~1959 재건</th><td>한국전쟁으로 폐허가 된 시장을 다시 지음</td><td>전쟁 피해. 재건위원회를 꾸려 1959년에 마침</td><td>포목·주단·이불 가게, 전쟁 뒤 갈라진 의류 상권(구제상가)</td></tr>
+        <tr><th scope="row">1960년대 세운상가</th><td>종로에서 청계천을 지나 을지로로 이어지는 대형 주상복합 단지가 섬</td><td>피란민 판잣집이 들어섰던 소개 도로 터를 정부와 서울시가 정비함</td><td>세운상가와 보행 데크, 다시세운광장</td></tr>
+        <tr><th scope="row">1980년대 전자 상가의 이전</th><td>세운상가의 전기·전자 상인이 용산전자상가로 옮김</td><td>상권 이동. 이어 외환위기가 겹침</td><td>비어 가던 건물, 기술자 골목의 부품·공구 가게</td></tr>
+        <tr><th scope="row">2008~2017 철거에서 재생</th><td>2008년 철거 계획, 2012년 취소, 2014~2017년 다시·세운 프로젝트</td><td>금융위기와 종묘 쪽 문화재 심의로 철거가 진척되지 못함</td><td>보행 데크, 다시세운광장(2016년), 청계천 위 보행교(2017년)</td></tr>
+        <tr><th scope="row">2019~ 관광지가 된 시장</th><td>넷플릭스 방영과 외국인 유동인구 증가로 시장의 중심이 포목에서 음식으로 옮겨 감</td><td>사철한복과 직물 회사의 지방 판매로 포목 장사가 줄고, 외국인 손님이 늘어남</td><td>먹자골목 100여 곳, 비어 가는 2층 구제상가, 바가지 요금 개선 캠페인</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-2">연표</h3>
+  <p class="col"><span class="tag">줄기</span>는 해설의 줄기로 삼을 사건입니다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">조선</th></tr>
+        <tr><td class="year">1403</td><td>태종 때 주자소를 설치했다고 전합니다. 을지로 인쇄 이야기를 이 전통과 잇는 설명이 많습니다.</td></tr>
+        <tr><td class="year">조선 초기</td><td>종로 양편에 시전 행랑을 지어 상인에게 빌려 줍니다. 사람이 구름처럼 모인다 하여 운종가(雲從街)라 불렀습니다.</td></tr>
+        <tr><td class="year">조선 후기</td><td>배오개(이현) 시장이 '도성 삼대시'의 하나로 꼽힙니다.</td></tr>
+        <tr><td class="year">1883</td><td>박문국이 을지로2가 일대에 세워지고 이듬해 광인사가 설립되었다는 기록이 있습니다. 근대 인쇄의 출발로 설명합니다. <span class="tag">확인 필요</span></td></tr>
+        <tr class="era colonial"><th colspan="2" scope="colgroup">대한제국·일제강점기</th></tr>
+        <tr><td class="year">1905</td><td>7월에 광장회사가 설립됩니다. 한국민족문화대백과는 한국 최초의 사설 시장 경영 회사로 설명합니다. 같은 해 11월에 김종한, 박승직, 장두현 등이 광장주식회사를 세웠다는 다른 기술도 있습니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1909</td><td>3월에 현재 자리에 시장이 자리를 잡습니다.</td></tr>
+        <tr><td class="year">1911</td><td>조선회사령에 따라 광장주식회사로 인가를 받습니다.</td></tr>
+        <tr><td class="year">1912</td><td>주주총회에서 상인들이 경영권을 잡습니다. 이후 박승직, 김한규가 대표를 맡았습니다.</td></tr>
+        <tr><td class="year">1914</td><td>행정 구역 개편으로 지금의 을지로 일대가 황금정으로 불리게 됩니다.</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">해방 이후</th></tr>
+        <tr><td class="year">1946</td><td>10월 1일 일제식 지명을 고치면서 황금정이 을지로가 됩니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1953~1959</td><td>한국전쟁으로 폐허가 된 시장을 재건위원회를 꾸려 다시 짓고 1959년에 재건을 마쳤다고 합니다.</td></tr>
+        <tr><td class="year">1960년대</td><td>세운상가 계획과 건설. 1967~1968년에 세운상가와 현대상가가 들어섭니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1972</td><td>청계상가, 대림상가, 삼풍상가, 신성상가, 진양상가 등이 이어서 들어서 세운상가군이 완성됩니다.</td></tr>
+        <tr><td class="year">1980년대</td><td>세운상가는 전자·컴퓨터 부품의 중심지가 됩니다. 1987년 무렵 전기·전자 상인이 용산전자상가로 옮겨 갑니다.</td></tr>
+        <tr><td class="year">1990년대</td><td>광장시장 포목 점포가 1천여 곳이던 시절입니다. 이후 사철한복이 퍼지면서 매기가 줄었습니다.</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">2000년대 이후</th></tr>
+        <tr><td class="year">2008</td><td>서울시가 세운상가를 헐고 도심 녹지축을 만드는 계획을 발표하고 현대상가부터 철거합니다.</td></tr>
+        <tr><td class="year">2012</td><td>12월에 전면 철거 계획이 취소되고 재생 쪽으로 방향이 바뀝니다.</td></tr>
+        <tr><td class="year">2014~2017</td><td>'다시·세운 프로젝트'로 보행 데크, 다시세운광장(2016년 10월), 청계천 위 보행교(2017년 2월)를 정비합니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2019</td><td>넷플릭스 「길 위의 셰프들」 서울 편에 광장시장 칼국수 노점이 나옵니다.</td></tr>
+        <tr><td class="year">2025</td><td>11월 서울시가 세운4구역 최고 높이를 종로변 98.7m, 청계천변 141.9m로 올리는 계획을 고시하고 국가유산청이 반발합니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-3">시대별 이야기</h3>
+  <h4>1905년의 상설시장: 왜 시장을 만들었나 (廣藏)</h4>
+  <p class="col">1905년은 러일전쟁이 끝난 해이고, 일본 상인이 서울의 상권을 빠르게 넓혀 가던 때입니다. 한국민족문화대백과는 남대문 근처의 선혜청 창내장이 옮겨 간다는 소문이 돌자 고위 관리와 상인들이 힘을 모아 시장 회사를 세웠다고 설명합니다. 서울시 자료도 한국인 자본으로 일본 상인의 상권 장악에 맞섰다는 맥락에서 이 시장을 소개합니다.</p>
+  <p class="col">처음 계획은 청계천 광교와 장교 사이를 덮어 그 위에 시장을 짓는 것이었습니다. 그런데 공사 중 큰비가 와서 자재가 떠내려갔고, 계획을 바꿔 배오개 시장 근처에 시장을 세웠습니다. 서울시는 시장 이름이 광교와 장교 사이에 있었던 데서 왔다고 설명하고, 대백과는 회사 이름이 '널리 모아 간직한다'는 뜻의 광장(廣藏)으로 바뀌었다고 적습니다. 이름 풀이는 자료마다 조금씩 다르므로, 손님에게는 "다리 이름에서 왔다는 설명과 한자 뜻풀이가 함께 전합니다"라고 말씀하시면 안전합니다.</p>
+  <h4>설립 시기가 자료마다 다릅니다</h4>
+  <p class="col">대백과는 1905년 7월에 회사 인가를 청원해 바로 인가를 받았다고 씁니다. 반면 같은 해 11월에 김종한, 박승직, 장두현 등이 동대문시장을 관리하려고 광장주식회사를 세웠다는 기술도 있습니다. 공식 기관 값을 따라 1905년으로 말하되, 월은 "7월에 인가를 청원했다"고 하는 편이 정확합니다. 주식회사로 정식 인가를 받은 때는 1911년입니다.</p>
+  <h4>개설 당시의 모습</h4>
+  <p class="col">개설 당시 시장에는 기와집 모양의 창고 건물 50여 곳과 함석 지붕을 얹은 노점이 많았고, 입점 상인은 200여 명이었다고 합니다. 흙담을 두르고 문을 네 개 만들어 해가 지면 닫았습니다. 지금 시장 안을 걸으면서 "원래는 담과 문이 있는 닫힌 시장이었다"고 말씀하시면 구조를 상상하기 쉽습니다.</p>
+  <h4>일제강점기부터 한국전쟁까지</h4>
+  <p class="col">광장시장은 일제강점기에도 한국인 상인이 경영권을 가진 시장이었습니다. 1912년 주주총회에서 상인들이 경영을 맡았고, 박승직과 김한규가 대표를 이었습니다. 박승직은 훗날 두산 그룹의 뿌리가 되는 박승직상점을 연 인물로 알려져 있습니다. <span class="tag">확인 필요</span></p>
+  <p class="col">한국전쟁 때 시장은 큰 피해를 입었습니다. 1953년 동대문시장 재건위원회를 꾸려 재건에 들어갔고 1959년에 마쳤다는 설명이 있습니다. 전쟁 뒤 동대문 일대에는 구호물자와 미군 물자가 흘러들어 의류 상권이 커졌고, 서울시는 1960년대 초 광장시장이 분리되었다고 설명합니다. 다만 두 시장이 공식적으로 갈라진 시점은 확인하지 못했습니다. <span class="tag">확인 필요</span></p>
+  <h4>포목, 한복, 주단의 시장</h4>
+  <p class="col">1993년 서울신문 기사는 광장시장을 국내 최대의 한복 원단 시장으로 소개했습니다. 광장주식회사 상가 2층의 광장포목부에만 점포 400개가 있었고, 다른 포목부까지 합치면 1천 개가 넘었습니다. 한때는 전국에서 거래되는 주단 물량의 60%를 차지했다고 합니다. 혼수 이불과 한복을 맞추러 전국의 손님이 올라오던 시장입니다.</p>
+  <p class="col">이후 한복을 철마다 사 입는 사철한복이 퍼지고 직물 회사가 지방 판매를 늘리면서 장사가 줄었습니다. 최근에는 한복·이불 가게 상인이 어려움을 호소하는 한편, 외국인 손님이 늘면서 이불 골목을 찾는 사람도 있다는 보도가 엇갈립니다. 상인회장이 침체를 인정한 보도도 있습니다.</p>
+  <h4>구제상가</h4>
+  <p class="col">2층의 구제상가는 외국에서 들어온 헌 옷과 중고 의류를 파는 곳으로, 한때 150개 안팎이던 점포가 최근에는 30개 안팎으로 줄었다는 보도가 있습니다. 1층은 북적이는데 2층은 비어 간다는 점이 지금 광장시장의 두 얼굴로 자주 언급됩니다. <span class="tag">확인 필요</span></p>
+  <h4>먹자골목의 성장</h4>
+  <p class="col">시장 안 먹거리는 장보러 온 상인과 손님이 끼니를 해결하던 데서 시작했습니다. 지금은 먹거리 가게가 100여 곳으로 소개됩니다. 외국인 손님이 늘면서 시장의 중심이 포목에서 음식으로 옮겨 갔고, 서울AI재단이 분석한 2025년 외국인 유동인구에서 광장시장은 1년 새 10.4% 늘어난 곳으로 나왔습니다. 2026년 3월 보도에서는 상인회장이 바가지 요금, 현금 유도, 위생 문제를 고치기 위해 상인 교육과 캠페인을 하고 있다고 밝혔습니다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-3"><span class="num">3</span>깊이 읽기</h2>
+  <p class="col">2절이 시간 순서였다면, 3절은 이 코스의 주제를 하나씩 깊게 읽습니다. 종로의 시전 전통, 을지로의 이름과 산업 골목, 힙지로, 세운상가와 세운4구역, 세 곳의 비교 순서입니다.</p>
+
+  <h3 id="s3-1">종로와 광장시장: 시전, 운종가, 피맛골</h3>
+  <h4>시전과 운종가 (雲從街)</h4>
+  <p class="col">조선은 한양을 세우면서 종로 양편에 관청이 지은 상설 점포를 두었습니다. 이를 시전 행랑이라 하고, 태종 때 2,633칸을 지었다는 기록이 인용됩니다. 시전 상인은 나라에 물품을 대는 대신 독점 판매권을 얻었는데, 이 특권이 금난전권입니다. 여섯 가지 품목을 맡은 육의전이 그중 중심이었고, 금난전권은 조선 후기에 폐지되었습니다.</p>
+  <p class="col">종로는 사람이 구름처럼 모여든다고 해서 운종가라고 불렀습니다. 광장시장은 이 시전 거리의 동쪽 끝, 배오개 일대에 자리 잡은 것입니다. 광장시장이 한국인 상인의 시장이라는 점을 설명하려면, 조선 시대 시전 상인의 전통까지 한 줄로 이어 주는 것이 좋습니다.</p>
+  <h4>피맛골 (避馬)</h4>
+  <p class="col">피맛골은 말을 피한다는 뜻입니다. 종로는 궁궐과 가까워 높은 관리의 행차가 잦았습니다. 서민은 큰길에서 말을 만나면 절을 하거나 비켜서야 했기에 큰길 양편의 좁은 골목으로 다녔고, 그 골목에 국밥집과 주점이 들어섰습니다. 개발로 대부분 사라졌고, 2026년 7월에 종로2가 옛 피맛골 자리의 인사도시유적전시관이 정식 운영을 시작해 발굴된 시전과 피맛길 유적을 볼 수 있습니다. <span class="tag">확인 필요</span></p>
+
+  <h3 id="s3-2">을지로: 이름과 거리의 역사</h3>
+  <h4>구리개에서 황금정으로, 을지로로</h4>
+  <p class="col">지금의 을지로1가와 2가 사이에는 본래 진흙이 누렇게 번쩍이는 낮은 언덕이 있었고, 사람들이 '구리개'라 불렀습니다. 일제강점기에는 이를 한자로 옮겨 황금정(黃金町, 고가네마치)이라 불렀습니다. 1946년 10월 1일 일제식 이름을 고칠 때 고구려의 장수 을지문덕의 이름을 따서 을지로로 정했습니다. 손님에게는 "을지문덕은 612년 살수대첩으로 수나라 군대를 물리친 고구려 장군입니다"라고 덧붙이면 이해가 쉽습니다.</p>
+  <h4>길의 성격</h4>
+  <p class="col">을지로는 시청 앞에서 동대문 쪽으로 이어지는 큰 길이고, 지하철 2호선이 아래를 지납니다. 중구의 업무 지구와 청계천 쪽 산업 골목이 만나는 길이어서, 큰길 뒤편으로 들어가면 작은 공장과 가게가 빽빽한 구역이 나옵니다. 큰길에서 보이는 모습과 골목 안의 모습이 크게 다르다는 점을 알려 주십시오.</p>
+
+  <h3 id="s3-3">을지로의 산업 골목</h3>
+  <h4>인쇄 골목 (Printing Street)</h4>
+  <p class="col">을지로3가와 4가 일대는 인쇄소가 몰려 있습니다. 조선 초 주자소 이야기와 근대 인쇄가 시작된 1883년 박문국을 이 골목의 뿌리로 설명하는 자료가 많습니다. 한국 최초의 영화관 설립 이후에는 영화 포스터와 전단을 찍는 인쇄소가 늘었다는 설명도 있습니다. 2018년 코리아헤럴드 기사는 지금도 약 3,000곳이 영업하고, 많을 때는 5,500곳까지 있었다고 전합니다. 서울시 자료로는 전국 인쇄 업체의 67% 이상이 을지로 주변에 있다고 소개했습니다. <span class="tag">확인 필요</span></p>
+  <p class="col">인쇄는 종이 자르기, 판 만들기, 인쇄하기, 접기, 제본하기가 골목 안 가게마다 나누어 맡아 이어집니다. "한 골목 안에서 책 한 권이 완성되는 구조입니다"라고 설명하시면 이해하기 쉽습니다.</p>
+  <figure class="col">
+    <img src="img/gj-euljiro-print-alley.jpg" width="960" height="720" loading="lazy" alt="을지로 인쇄 골목의 종이 도매상">
+    <figcaption>을지로 인쇄 골목의 종이 도매상
+      <span class="credit">사진: Aaaatu · CC BY-SA 4.0 (Wikimedia Commons)</span></figcaption>
+  </figure>
+  <h4>조명 골목 (Lighting District)</h4>
+  <p class="col">을지로3가·4가의 조명 상가는 1960년대부터 전국에 전등을 대던 곳으로 알려져 있습니다. 대림상가와 청계상가에 조명 가게가 모여 있고, 샹들리에, 형광등, LED, 무대 조명까지 팝니다. 대림상가 3층에는 중구가 도심 산업을 알리려고 만든 복합 공간 '을'이 있습니다. 조명 제품과 입주 작가의 작품을 전시했는데, 2023년 말 이후 개보수로 한동안 닫았다는 안내가 있어 운영 여부는 가기 전에 확인하셔야 합니다. <span class="tag">확인 필요</span></p>
+  <figure class="col">
+    <img src="img/gj-euljiro-lighting.jpg" width="960" height="640" loading="lazy" alt="을지로의 조명 가게">
+    <figcaption>을지로의 조명 가게
+      <span class="credit">사진: Aaaatu · CC BY-SA 4.0 (Wikimedia Commons)</span></figcaption>
+  </figure>
+  <h4>타일·도기·가구·공구</h4>
+  <p class="col">한국전쟁 뒤 복구 공사가 한창이던 때 을지로3가역 근처에 타일과 위생도기 가게가 모였습니다. 을지로4가에서 중구청 사이에는 가구 거리가 있고, 그 뿌리는 조선 후기 중부시장 근처 목재 가게에 닿아 있다고 합니다. 을지로4가와 배오개다리 근처에는 재봉틀과 부품 가게가 있습니다. 공구와 철물, 기계 가공 공장이 골목마다 이어지는 것도 을지로의 특징입니다.</p>
+
+  <h3 id="s3-4">'힙지로': 낡은 골목이 유행이 된 과정</h3>
+  <p class="col">'힙지로'는 힙(hip)과 을지로를 합친 별칭입니다. 서울시 소개에 따르면 최근 몇 해 사이 젊은 문화예술인이 오래된 공장과 가게 사이에 둥지를 틀면서 옛것과 새것이 한곳에 있는 풍경이 만들어졌고, 복고풍 유행을 따라 젊은 손님이 찾아오고 있습니다. 간판 없는 맥주집이나 카페가 인쇄소와 철공소 건물 사이에 숨어 있는 것이 전형적인 모습입니다.</p>
+  <p class="col">이 변화의 한쪽에는 임대료 상승과 소음 갈등이 있습니다. 가게 주인과 기술자는 일터이고, 방문객에게는 구경거리라는 차이가 있습니다. 가이드는 골목 안에서 사진을 찍기 전에 작업 중인 가게 앞을 막지 않도록 손님에게 부탁해야 합니다.</p>
+
+  <h3 id="s3-5">세운상가: 한국 최초의 대형 주상복합</h3>
+  <h4>건설과 설계 (世運)</h4>
+  <p class="col">세운상가는 종로에서 청계천을 지나 을지로, 퇴계로 쪽으로 이어진 긴 건물군입니다. '세상의 기운이 다 모여라'는 뜻으로 김현옥 서울시장이 이름을 지었다고 합니다. 일제강점기에 만든 소개 도로 터는 한국전쟁 뒤 피란민의 판잣집과 사창가가 들어선 곳이 되었고, 1960년대에 정부와 서울시가 이 일대를 정비하며 상가를 지었습니다.</p>
+  <p class="col">설계는 건축가 김수근이 맡았습니다. 보행자 길과 공중 정원, 입체도시를 생각한 계획이었지만, 건설사별로 건물을 따로 지으면서 원래 뜻이 많이 달라졌다는 평가가 있습니다. 준공 연도는 서울시 자료가 1968년, 한국민족문화대백과 쪽 설명이 1967년 7월로 달라 "1960년대 후반"이라고 말하는 것이 안전합니다. 1972년까지 청계상가, 대림상가, 삼풍상가, 신성상가, 진양상가가 이어 들어섰습니다. <span class="tag">확인 필요</span></p>
+  <h4>전성기와 쇠락</h4>
+  <p class="col">세운상가는 1970~80년대에 전자·전기 부품과 가전, 컴퓨터의 중심지였습니다. 기술자의 솜씨가 뛰어나 "미사일도 잠수함도 만들 수 있다"는 말이 돌았습니다. 삼보컴퓨터, 한글과컴퓨터, 코맥스 같은 회사가 이곳에서 시작했습니다. 주말마다 부품을 사러 오던 청소년은 '세운상가 키드'로 불렸습니다.</p>
+  <p class="col">1980년대 후반 전기·전자 상인이 용산전자상가로 옮겨 가면서 쇠락이 시작되었고, 외환위기가 겹쳐 상인이 떠났습니다. 2000년대에는 비어 가는 건물로 남았습니다.</p>
+  <h4>철거에서 재생으로 (Dasi-Sewoon)</h4>
+  <p class="col">2008년 서울시는 세운상가를 헐고 종묘에서 남산까지 이어지는 녹지축을 만들겠다고 발표하고 현대상가부터 철거했습니다. 금융위기와 종묘 쪽 문화재 심의로 사업이 진척되지 못했고, 2012년 12월 전면 철거 계획이 취소되었습니다. 이후 '다시·세운 프로젝트'가 시작되어 보행 데크, 다시세운광장(2016년 10월), 청계천 위 보행교(2017년 2월), 옥상 전망대를 갖추었고, 기술자와 청년 창업자를 잇는 '세운 마이스터' 사업을 했습니다. 서울시는 하루 유동인구를 2,314명에서 13,000명으로 늘리겠다는 목표를 내놓았습니다.</p>
+  <figure class="col">
+    <img src="img/gj-sewoon-deck.jpg" width="960" height="720" loading="lazy" alt="세운상가">
+    <figcaption>세운상가
+      <span class="credit">사진: Bykim2012 · CC0 (Wikimedia Commons)</span></figcaption>
+  </figure>
+  <h4>세운4구역과 종묘 (Jongmyo view)</h4>
+  <p class="col">세운상가 북쪽의 세운4구역은 유네스코 세계유산인 종묘와 마주 보는 땅입니다. 2025년 11월 서울시는 이 구역의 최고 높이를 종로변 55m에서 98.7m로, 청계천변 71.9m에서 141.9m로 바꾸는 계획을 고시했습니다. 서울시는 종묘에서 약 180m 떨어져 있어 세계유산법의 보존지역(100m) 밖이라고 설명하고, 국가유산청은 유네스코 권고 절차를 거치지 않았다며 반대했습니다. 2026년 1월에는 영향평가 자료를 요구하며 회신이 없으면 유네스코에 현장 실사를 요청하겠다고 밝혔습니다. 이후 경과는 확인하지 못했으니 손님에게는 "높이를 두고 서울시와 정부의 입장이 다릅니다"라고만 설명하십시오. 종묘 자체는 종묘 장에서 다룹니다. <span class="tag">확인 필요</span></p>
+
+  <h3 id="s3-6">비교: 광장시장, 세운상가, 을지로 골목</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">광장시장</th><th scope="col">세운상가</th><th scope="col">을지로 산업 골목</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">시작</th><td>1905년 광장회사</td><td>1960년대 후반 건설</td><td>조선 후기부터 상공업 지역, 한국전쟁 뒤 복구 수요로 성장</td></tr>
+        <tr><th scope="row">본업</th><td>포목, 한복 원단, 이불, 구제 의류</td><td>전자·전기 부품, 컴퓨터, 기계 기술</td><td>인쇄, 조명, 타일, 가구, 공구</td></tr>
+        <tr><th scope="row">지금의 손님</th><td>외국인 관광객과 내국인 먹자골목 손님</td><td>기술자, 메이커, 청년 창업자, 보행 이용자</td><td>사업자와 젊은 방문객</td></tr>
+        <tr><th scope="row">변화의 계기</th><td>외국인 관광객 증가, 먹자골목, 넷플릭스 방영</td><td>용산 이전, 외환위기, 철거와 재생 사이의 갈등</td><td>복고 유행, 젊은 예술가의 입주</td></tr>
+        <tr><th scope="row">설명 포인트</th><td>한국인 자본의 상설시장</td><td>입체도시, 한국 최초 주상복합</td><td>한 골목 안에서 제품이 완성되는 구조</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-4"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">추천 순서는 종로5가역 8번 출구, 광장시장, 청계천변, 세운상가 보행 데크, 을지로3가 쪽 인쇄·조명 골목입니다. 오전에 시장을 보고 점심은 시장 밖에서 먹는 방법도 있습니다. 정차 지점마다 보이는 것 하나를 앞 절 이야기에 묶었습니다. 실제 걷는 시간과 가게 위치는 출장 전에 다시 확인해야 합니다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 종로5가 쪽 입구와 1층 먹자골목 <span class="han">Food Alley</span></h3>
+  <p class="col">종로5가역 8번 출구에서 나오면 곧바로 시장 입구입니다. 좁은 통로 양쪽에 가게가 줄지어 있고 의자가 통로로 나와 있습니다. 걸음을 멈추기 어려우니, 설명은 입구 바깥 인도에서 먼저 끝내고 들어가십시오. 입구에서 2분 동안 1905년에 한국인 상인과 관료가 세웠다는 점, 이름이 광교와 장교 사이에서 왔다는 설명, 본업이 포목이라는 점을 말합니다.</p>
+  <ul class="col">
+    <li><strong>빈대떡:</strong> 녹두를 갈아 기름에 부치는 전입니다. 큰 철판에서 굽는 모습이 눈에 들어옵니다. 손님에게는 "녹두를 갈아서 부치는 한국식 팬케이크입니다"라고 설명합니다.</li>
+    <li><strong>마약김밥:</strong> 손가락 굵기의 작은 김밥에 겨자 소스를 찍어 먹습니다. 한번 먹으면 계속 생각난다고 해서 붙은 이름이라고 서울시가 소개합니다. 이름 때문에 오해하는 손님이 있으니 "약물과 관계없는 별명입니다"라고 먼저 말씀하십시오. '원조' 가게는 언론이 부르는 이름일 뿐 공식 확인된 것은 아닙니다.</li>
+    <li><strong>육회:</strong> 생 소고기를 양념해 배와 계란 노른자를 곁들입니다. 날고기에 익숙하지 않은 손님에게는 미리 알리고, 못 먹는 손님에게는 육회 대신 순대나 전을 권합니다.</li>
+    <li><strong>칼국수:</strong> 손으로 민 면을 멸치나 닭 육수에 끓입니다. 2019년 넷플릭스 「길 위의 셰프들」 서울 편에 이 시장의 칼국수 노점이 소개되어 외국에도 알려졌습니다.</li>
+  </ul>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 철판 위의 빈대떡과 통로로 나온 의자. 먹자골목의 100여 곳 가운데 몇 곳이 한눈에 들어옵니다.</li>
+    <li><strong>이어지는 이야기:</strong> 장보러 온 상인과 손님의 끼니에서 시작한 먹거리, 2019년 넷플릭스 방영, 외국인 유동인구 10.4% 증가(2절 먹자골목의 성장).</li>
+    <li><strong>다음 자리로:</strong> "이 골목이 시장의 전부는 아닙니다. 안쪽으로 몇 걸음만 더 들어가면 이 시장이 원래 무엇을 팔던 곳인지 보입니다."</li>
+  </ul>
+
+  <h3 id="s4-2">② 가운데 통로의 포목·한복 원단 <span class="han">Fabric</span></h3>
+  <p class="col">먹자골목을 지나 더 안쪽으로 들어가면 한복 원단, 명주, 이불을 쌓아 둔 가게가 이어집니다. 이곳이 시장의 본래 얼굴입니다. 비단 필을 만져 보게 하고, "예전에는 전국 주단 물량의 60%가 여기서 거래됐다고 합니다"라고 말씀하시면 손님이 시장을 달리 보게 됩니다. 이 자리에서 2분 동안 한복 원단과 이불 가게를 보여 주며 전국 주단 물량의 60%라는 숫자를 말합니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 쌓아 둔 비단 필과 이불, 한복 원단.</li>
+    <li><strong>이어지는 이야기:</strong> 1993년 서울신문의 국내 최대 한복 원단 시장 소개, 포목 점포 1천여 곳, 사철한복에 밀린 장사(2절 포목, 한복, 주단의 시장).</li>
+    <li><strong>다음 자리로:</strong> "포목으로 가득했던 이 시장에서 줄어든 가게가 어디인지, 위층에서 보시겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-3">③ 2층 구제상가 <span class="han">Vintage clothes</span></h3>
+  <p class="col">계단이나 에스컬레이터로 2층에 오르면 구제 의류 가게가 있습니다. 1990년대 동대문 패션 상권의 한 갈래였던 곳입니다. 점포가 줄어 한산하지만, 시장이 어떻게 변했는지 보여 주는 장면입니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 헌 옷과 중고 의류를 걸어 둔 가게와 빈 점포.</li>
+    <li><strong>이어지는 이야기:</strong> 150개 안팎이던 점포가 30개 안팎으로 줄었다는 보도, 1층은 북적이고 2층은 비어 가는 두 얼굴(2절 구제상가). 한국전쟁 뒤 구호물자와 미군 물자가 흘러들어 의류 상권이 커졌다는 설명(2절 일제강점기부터 한국전쟁까지).</li>
+    <li><strong>다음 자리로:</strong> "시장 이름이 어디서 나왔는지, 이제 청계천 쪽으로 나가서 확인하겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-4">④ 청계천 쪽 출구와 광교·장교</h3>
+  <p class="col">시장 바깥쪽 청계천변으로 나오면 광교와 장교 자리가 있습니다. 시장 이름이 여기서 나왔다는 설명을 하기 좋은 곳입니다. 청계천 자체의 복원 이야기는 청계천 장에서 다룹니다. 청계천변에서 2분 동안 광교와 장교 자리를 가리키며 시장 이름의 유래를 정리합니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 청계천과 광교·장교가 놓인 자리.</li>
+    <li><strong>이어지는 이야기:</strong> 처음에 광교와 장교 사이를 덮어 시장을 지으려다 큰비로 자재가 떠내려가 계획을 바꾼 일, 이름 풀이가 자료마다 다르다는 점(2절 1905년의 상설시장).</li>
+    <li><strong>다음 자리로:</strong> "시장은 여기까지입니다. 청계천을 따라 남쪽으로 건너가면 한국 최초의 대형 주상복합이 나옵니다."</li>
+  </ul>
+  <div class="terms-box col"><p><strong>시장 안 안내 요령</strong></p>
+    <ul>
+      <li>통로가 좁아 3~4명씩 끊어서 이동합니다. 설명은 멈추지 않는 곳에서만 짧게 하십시오.</li>
+      <li>손님이 음식을 사 먹으려고 하면 가격을 먼저 확인하도록 알려 줍니다. 가격표가 없거나 가격이 달라지는 경우가 있다는 보도가 있었습니다.</li>
+      <li>카드 결제가 안 되고 현금만 받는 가게가 있어 현금을 준비하도록 안내합니다. <span class="tag">확인 필요</span></li>
+    </ul>
+  </div>
+
+  <h3 id="s4-5">⑤ 세운상가 보행 데크 <span class="han">Sewoon Arcade</span></h3>
+  <p class="col">세운상가 데크에서는 4분 동안 김수근의 설계, 1970~80년대 전자 상가, 용산 이전, 재생 사업을 이어서 말합니다. 위쪽 종묘 방향을 가리키며 세운4구역의 높이 논쟁은 한 문장으로만 설명합니다. 데크는 계단과 경사가 있어 거동이 불편한 손님에게는 엘리베이터 위치를 미리 확인해 주십시오.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 종로에서 청계천을 건너 이어진 긴 건물군과 보행 데크, 종묘 쪽 방향.</li>
+    <li><strong>이어지는 이야기:</strong> 1960년대 후반의 건설, "미사일도 잠수함도 만들 수 있다"는 전성기, 용산 이전과 쇠락, 2012년 철거 취소와 다시·세운 프로젝트(3절 세운상가).</li>
+    <li><strong>다음 자리로:</strong> "세운상가에서 만들던 부품과 기계의 이웃이, 남쪽 을지로의 인쇄소와 조명 가게입니다. 이름부터 이야기하겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 을지로3가 인쇄 골목 <span class="han">Printing Street</span></h3>
+  <p class="col">을지로 골목에서는 4분 동안 이름의 유래(을지문덕, 황금정), 인쇄·조명 골목, 힙지로의 변화를 말합니다. 골목은 지게차와 오토바이가 다니니 길을 막지 않도록 안내합니다. 종이 자르기에서 제본까지 가게마다 나누어 맡는 모습을 보여 주십시오.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 종이 도매상, 인쇄소 간판, 지게차와 오토바이(3절 사진의 종이 도매상).</li>
+    <li><strong>이어지는 이야기:</strong> 구리개에서 황금정, 1946년 을지로로 바뀐 이름, 주자소와 1883년 박문국, "한 골목 안에서 책 한 권이 완성되는 구조"(3절 을지로).</li>
+    <li><strong>다음 자리로:</strong> "인쇄가 끝났으니 이제 불을 밝혀 줄 가게가 모인 곳으로 가 보겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 대림상가·청계상가 조명 골목 <span class="han">Lighting District</span></h3>
+  <p class="col">대림상가와 청계상가에 조명 가게가 모여 있습니다. 샹들리에, 형광등, LED, 무대 조명까지 파는 것을 보여 줍니다. 대림상가 3층의 복합 공간 '을'은 운영 여부를 가기 전에 확인해야 합니다 <span class="tag">확인 필요</span>.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 천장까지 매달린 조명 제품(3절 사진의 조명 가게).</li>
+    <li><strong>이어지는 이야기:</strong> 1960년대부터 전국에 전등을 대던 곳, 1972년까지 이어 들어선 청계상가와 대림상가(2절 연표).</li>
+    <li><strong>다음 자리로:</strong> "이 오래된 일터 사이에 간판 없는 카페가 숨어 있습니다. 그 변화를 이야기하며 마무리하겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-8">⑧ 힙지로 골목 <span class="han">Hipjiro</span></h3>
+  <p class="col">인쇄소와 철공소 건물 사이에 간판 없는 맥주집이나 카페가 숨어 있는 것이 전형적인 모습입니다. 가게 위치는 매번 달라 지도 앱으로 확인합니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 공장 건물에 들어선 카페와 술집, 일하는 가게 앞의 방문객.</li>
+    <li><strong>이어지는 이야기:</strong> 젊은 문화예술인의 입주, 복고풍 유행, 임대료 상승과 소음 갈등(3절 힙지로).</li>
+    <li><strong>마무리로:</strong> "일터이자 구경거리인 이 골목에서는 작업 중인 가게 앞을 막지 않고 조용히 지나가 주십시오."</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-5"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 "1905년에 한국인 자본으로 세운 포목 시장은 어떻게 지금 외국인 손님이 줄을 서는 먹자골목이 되었을까요?"에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 봅니다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>광장시장은 1905년 한국인 상인과 관료가 만든 상설시장으로, 본업은 포목과 한복 원단이었습니다. 1990년대에는 포목 점포가 1천여 곳이었고 전국 주단 물량의 60%를 차지했다고 합니다. 그 뒤 사철한복이 퍼지고 직물 회사가 지방 판매를 늘리면서 포목 장사가 줄었습니다. 반면 장보러 온 사람들의 끼니에서 시작한 먹거리 가게는 100여 곳으로 늘었고, 2019년 넷플릭스 방영과 외국인 유동인구 증가(2025년 1년 새 10.4%)로 시장의 중심이 음식으로 옮겨 갔습니다. 2층 구제상가가 150개 안팎에서 30개 안팎으로 줄어든 모습이 그 이면입니다. (근거: 2절 전환점, 2절 포목, 한복, 주단의 시장, 2절 먹자골목의 성장)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>"뒤로 보이는 곳이 광장시장입니다. 지금은 빈대떡과 마약김밥으로 줄을 서는 먹자골목으로 유명하지만, 1905년에 한국인 상인과 관료가 세운 상설시장이고 본래는 한복 원단과 이불을 파는 시장이었습니다. 이 시장을 나와 청계천을 건너면 한국 최초의 대형 주상복합 세운상가가 나오고, 그 남쪽이 인쇄와 조명의 골목 을지로입니다. 오늘은 세 곳이 어떻게 변해 왔는지 한 줄로 걸으며 들려드리겠습니다."</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어집니다.</p>
+  <div class="terms-box col">
+    <p>"광장시장은 종로5가와 청계천 사이에 있는 시장이고, 1905년에 광장회사가 세워지면서 시작되었습니다. 일본 상인이 서울 상권을 넓혀 가던 때에 한국인 상인과 관료가 자본을 모아 만든 상설시장입니다. <span class="tag">줄일 때 생략</span> 설립 시기와 이름 유래는 자료마다 조금씩 다릅니다. 다리 이름 광교와 장교에서 왔다는 설명과 '널리 모아 간직한다'는 한자 뜻풀이가 함께 전합니다.</p>
+    <p>이 시장의 본업은 포목입니다. 1990년대에는 포목 점포가 1천여 곳이었고, 한때 전국 주단 물량의 60%가 거래되었다고 합니다. 사철한복이 퍼지면서 장사가 줄었고, 그 자리를 먹거리가 채웠습니다. 지금은 먹거리 가게가 100여 곳이고, 2019년 넷플릭스에 칼국수 노점이 나오면서 외국인 손님이 더 늘었습니다. <span class="tag">줄일 때 생략</span> 위층의 구제상가는 점포가 150개 안팎에서 30개 안팎으로 줄었다는 보도가 있습니다.</p>
+    <p>청계천을 건너 남쪽으로 가면 세운상가가 나옵니다. 1960년대 후반에 지은 한국 최초의 대형 주상복합 단지이고, 1970~80년대에는 전자 부품과 컴퓨터의 중심지였습니다. 1980년대 후반 상인들이 용산으로 옮겨 가며 쇠락했고, 2008년 철거 계획이 나왔다가 2012년에 취소되고 재생 사업으로 바뀌었습니다. <span class="tag">줄일 때 생략</span> 북쪽 세운4구역의 높이를 두고 서울시와 정부의 입장이 다릅니다.</p>
+    <p>세운상가 남쪽이 을지로입니다. 1946년에 일제강점기의 황금정을 고치면서 고구려 장군 을지문덕의 이름을 땄고, 인쇄소와 조명 가게, 공구와 기계 가게가 모여 있습니다. 한 골목 안에서 종이 자르기부터 제본까지 끝나는 구조입니다. 요즘은 낡은 공장 사이에 카페가 들어서 '힙지로'라고도 부릅니다. 이제 걸으면서 이 세 곳을 직접 보겠습니다."</p>
+  </div>
+
+  <h3 id="s5-4">이야기 구성: 15분 설명 틀</h3>
+  <p class="col">시장 입구에서 서서 말할 수 있는 시간은 길어야 5분입니다. 아래는 하루 코스에 나누어 쓸 수 있는 설명 틀입니다. 지점은 4절의 번호와 같습니다.</p>
+  <ul class="col">
+    <li><strong>입구에서 2분(4절 ①):</strong> 1905년에 한국인 상인과 관료가 세웠다는 점, 이름이 광교와 장교 사이에서 왔다는 설명, 본업이 포목이라는 점을 말합니다.</li>
+    <li><strong>먹자골목 앞에서 1분(4절 ①):</strong> 빈대떡, 마약김밥, 육회를 영어로 풀어 주고 가격을 확인하라고 알려 줍니다.</li>
+    <li><strong>포목 통로에서 2분(4절 ②):</strong> 한복 원단과 이불 가게를 보여 주며 전국 주단 물량의 60%라는 숫자를 말합니다.</li>
+    <li><strong>청계천변에서 2분(4절 ④):</strong> 광교와 장교 자리를 가리키며 시장 이름의 유래를 정리하고, 청계천 복원 이야기는 청계천 장으로 넘깁니다.</li>
+    <li><strong>세운상가 데크에서 4분(4절 ⑤):</strong> 김수근의 설계, 1970~80년대 전자 상가, 용산 이전, 재생 사업을 이어서 말합니다. 위쪽 종묘 방향을 가리키며 세운4구역의 높이 논쟁은 한 문장으로만 설명합니다.</li>
+    <li><strong>을지로 골목에서 4분(4절 ⑥ ⑦ ⑧):</strong> 이름의 유래(을지문덕, 황금정), 인쇄·조명 골목, 힙지로의 변화를 말합니다.</li>
+  </ul>
+  <div class="terms-box col"><p><strong>말이 길어질 때</strong></p>
+    <ul>
+      <li>연도는 한 문단에 세 개를 넘기지 않습니다. 손님은 숫자를 기억하지 못합니다.</li>
+      <li>자료마다 값이 다른 것(광장시장 설립 월, 세운상가 준공 연도, 시장 이름 유래)은 "자료마다 다릅니다"라고 한 번만 말하고 넘어갑니다.</li>
+      <li>이 장에 없는 이야기를 손님이 물으면 모른다고 말하고 나중에 확인해 알려 드린다고 약속합니다.</li>
+    </ul>
+  </div>
+
+  <h3 id="s5-5">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답의 뼈대</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">광장시장은 언제 생겼나요?</th><td>1905년에 광장회사가 세워졌고, 1909년에 현재 자리에 정착했습니다. 한국인 자본으로 만든 상설시장입니다.</td><td>2절 연표</td></tr>
+        <tr><th scope="row">└ 꼬리: 월까지 정확히 말해 주세요.</th><td>자료마다 다릅니다. 7월에 인가를 청원했다는 설명과 11월에 광장주식회사를 세웠다는 기술이 함께 있어 "7월에 인가를 청원했다"고 말하는 편이 정확합니다. 정식 인가는 1911년입니다.</td><td>2절 설립 시기가 자료마다 다릅니다</td></tr>
+        <tr><th scope="row">왜 이름이 '광장'인가요?</th><td>청계천 광교와 장교 사이에 있었다는 설명과, 한자 뜻풀이가 함께 전합니다. 둘 다 말씀하십시오.</td><td>2절 1905년의 상설시장</td></tr>
+        <tr><th scope="row">└ 꼬리: 광교와 장교 사이에 시장을 지었나요?</th><td>처음 계획은 그 사이를 덮어 시장을 짓는 것이었으나 큰비에 자재가 떠내려가 배오개 시장 근처로 바꿨습니다.</td><td>2절 1905년의 상설시장</td></tr>
+        <tr><th scope="row">마약김밥은 약이 들어갔나요?</th><td>아닙니다. 한번 먹으면 계속 먹게 된다는 뜻의 별명입니다.</td><td>4절 ①</td></tr>
+        <tr><th scope="row">└ 꼬리: 원조 가게는 어디인가요?</th><td>'원조'는 언론이 부르는 이름이고 공식 확인된 것은 아닙니다. 특정 가게는 추천하지 않습니다.</td><td>4절 ①, 6절 현장 요령</td></tr>
+        <tr><th scope="row">육회는 안전한가요?</th><td>한국식 생고기 요리입니다. 못 드시면 전이나 순대를 권합니다. 위생과 알레르기는 손님이 판단하시도록 알려 줍니다.</td><td>4절 ①</td></tr>
+        <tr><th scope="row">한복을 살 수 있나요?</th><td>한복 원단과 옷을 파는 가게가 있습니다. 상인이 외국어를 조금씩 하는 곳도 있으나 가격은 미리 확인하십시오.</td><td>4절 ②</td></tr>
+        <tr><th scope="row">└ 꼬리: 왜 포목 가게가 줄었나요?</th><td>사철한복이 퍼지고 직물 회사가 지방 판매를 늘렸기 때문입니다. 외국인 손님 덕에 이불 골목을 찾는 사람도 있다는 보도가 엇갈립니다.</td><td>2절 포목, 한복, 주단의 시장</td></tr>
+        <tr><th scope="row">을지로는 무슨 뜻인가요?</th><td>고구려 장군 을지문덕의 성을 딴 이름입니다. 1946년에 일제강점기의 황금정을 고쳤습니다.</td><td>3절 구리개에서 황금정으로, 을지로로</td></tr>
+        <tr><th scope="row">└ 꼬리: 그 전에는 무엇이라 불렀나요?</th><td>진흙이 누렇게 번쩍이던 언덕이라 구리개, 일제강점기에는 황금정(고가네마치)이었습니다.</td><td>3절 구리개에서 황금정으로, 을지로로</td></tr>
+        <tr><th scope="row">세운상가는 왜 유명한가요?</th><td>한국 최초의 대형 주상복합 단지이자 1970~80년대 전자 부품의 중심이었고, 지금은 재생 사업의 대상입니다.</td><td>3절 세운상가</td></tr>
+        <tr><th scope="row">└ 꼬리: 왜 전자 상가가 떠났나요?</th><td>1980년대 후반 전기·전자 상인이 용산전자상가로 옮겨 갔고 외환위기가 겹쳤습니다.</td><td>3절 전성기와 쇠락</td></tr>
+        <tr><th scope="row">힙지로는 어디인가요?</th><td>을지로3가·4가 인쇄·조명 골목 사이에 있는 카페와 술집 밀집 구역입니다. 가게 위치는 매번 달라 지도 앱으로 확인하십시오.</td><td>3절 힙지로, 4절 ⑧</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-6">부산과 잇는 이야기</h3>
+  <p class="col">부산 손님이나 부산에서 온 동료에게는 국제시장과 부평깡통시장, 자갈치시장을 광장시장과 견주어 보여 줄 수 있습니다. 국제시장은 광복 뒤 일본인이 떠난 자리에서 시작하고 한국전쟁 때 피란민이 키웠다는 이야기로 알려져 있습니다. 광장시장은 한국인 자본이 1905년에 세운 시장이어서 출발점이 다릅니다. 두 시장 모두 먹거리 노점이 외국인 손님을 끌고 있고, 포목과 의류가 본업이었다가 상권이 바뀐 점이 닮았습니다. 부산 시장의 구체적 연도는 이 자료에서 확인하지 않았으므로, 비교하실 때는 부산 장의 내용을 따로 확인하십시오. <span class="tag">확인 필요</span></p>
+  <p class="col">세운상가와 을지로는 부산의 전자 부품·공구 상권과 인쇄 골목에 견줄 수 있지만, 한곳에 이만큼 업종이 모인 곳은 드뭅니다. "한 도시 안에서 제품을 설계하고 부품을 사고 인쇄하고 포장까지 끝낼 수 있는 곳"이라고 설명하면 과장 없이 특색이 전달됩니다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-6"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">원고의 소요 시간은 광장시장 1시간, 세운상가 30분, 을지로 골목 1시간입니다. 합쳐 2시간 30분을 예정으로 가정하고, 일정이 밀려 20분이 줄어 2시간 10분만 남은 경우를 함께 준비합니다. 시간 배분은 가정이며 현장에서 다시 잽니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">예정 2시간 30분(가정)</th><th scope="col">20분 단축, 2시간 10분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤→⑥→⑦→⑧. 시장 1시간, 세운상가 30분, 을지로 골목 1시간</td><td>①→②→④→⑤→⑥→⑧. 시장은 40분, 세운상가 30분, 을지로 1시간 안팎으로 줄여 ③ 구제상가와 ⑦ 조명 골목은 지나가며 한 문장으로 말함</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>① 입구 바깥 인도에서 전체 해설</td><td>① 입구 바깥 인도에서 '줄일 때 생략'을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음). 시간이 남으면 피맛골과 시전 이야기를 ④에서 덧붙임</td><td>설립 월의 자료 차이, 박승직과 두산 이야기, 피맛골과 시전, 인쇄 업체 수 통계, 세운4구역 높이 논쟁(한 문장만)</td></tr>
+        <tr><th scope="row">줄이지 말 이야기</th><td>1905년 한국인 자본, 포목이 본업, 세운상가 건설과 재생, 을지로 이름의 유래</td><td>같음. 5줄 외울 것을 먼저 지킴</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">고를 이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">음식·길거리 음식</th><td>① ②</td><td>빈대떡, 마약김밥, 육회, 칼국수 설명과 영어 풀이, 가격 확인</td></tr>
+        <tr><th scope="row">역사·상업사</th><td>① ④</td><td>1905년 광장회사, 시전과 운종가, 피맛골, 이름 유래</td></tr>
+        <tr><th scope="row">기술·도시 재생</th><td>⑤ ⑥ ⑦</td><td>세운상가의 설계와 전성기, 용산 이전, 다시·세운 프로젝트, 인쇄·조명의 분업</td></tr>
+        <tr><th scope="row">젊은 문화·사진</th><td>⑥ ⑧</td><td>힙지로, 인쇄 골목과 조명 골목, 작업 중인 가게 앞 예절</td></tr>
+        <tr><th scope="row">한복·전통 직물</th><td>②</td><td>포목·주단의 시장, 전국 주단 물량 60%, 혼수 이불</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">같은 길을 걸어도 손님에 따라 궁금해하는 것이 다릅니다. 서울AI재단이 분석한 2025년 외국인 유동인구 자료에서 광장시장과 명동은 일본과 중국 손님 비중이 높은 곳으로 나왔습니다. 이 자료는 뉴시스가 2026년 7월 22일에 보도했습니다. 아래 정리는 그 경향과 현장 경험을 바탕으로 한 설명 순서의 제안입니다.</p>
+  <h4>일본·중국 손님</h4>
+  <p class="col">시장 구조와 음식 이야기를 먼저 하는 편이 좋습니다. 일본 손님에게는 '한국에도 100년이 넘은 서민 시장이 있다'는 점을, 중국 손님에게는 음식 이름의 유래와 먹는 순서를 알려 주면 반응이 좋습니다. 일제강점기 상권 이야기는 사실과 날짜만 말하고 평가는 하지 않습니다.</p>
+  <h4>미주·유럽 손님</h4>
+  <p class="col">넷플릭스 방영과 길거리 음식 이야기에 관심이 많습니다. 이름을 모르는 음식을 영어로 풀어 주는 것이 가장 도움이 됩니다. 빈대떡은 mung bean pancake, 육회는 Korean beef tartare, 마약김밥은 mini gimbap with mustard sauce라고 하면 대부분 이해합니다.</p>
+  <h4>한국 손님과 동료 가이드</h4>
+  <p class="col">내국인 손님은 어릴 적 시장 기억과 혼수 이불, 한복 이야기를 꺼내는 경우가 많습니다. 1990년대 포목 점포 수와 전국 주단 물량 비율을 알려 드리면 흥미를 보입니다. 동료 가이드에게는 설립 시기가 자료마다 다르다는 점을 먼저 말해 주면 서로 다른 설명을 하지 않게 됩니다.</p>
+  <h4>학생 단체와 가족</h4>
+  <p class="col">세운상가의 '세운상가 키드' 이야기와 을지로 인쇄 골목의 '책이 만들어지는 과정'이 이해하기 쉽습니다. 한 골목 안의 가게가 서로 일을 나눠 맡는다는 설명은 분업이라는 개념을 보여 주는 예로 쓸 수 있습니다.</p>
+
+  <h3 id="s6-3">현장 요령</h3>
+  <div class="terms-box col"><p><strong>동선과 혼잡</strong></p>
+    <ul>
+      <li>추천 순서는 종로5가역 8번 출구, 광장시장, 청계천변, 세운상가 보행 데크, 을지로3가 쪽 인쇄·조명 골목입니다. 오전에 시장을 보고 점심은 시장 밖에서 먹는 방법도 있습니다.</li>
+      <li>점심과 주말 저녁에는 먹자골목이 극도로 붐빕니다. 손님이 흩어지지 않게 집합 시각과 장소를 먼저 정하십시오.</li>
+      <li>일요일에는 일반 점포가 쉬는 곳이 많아 시장 본연의 모습을 보기 어렵습니다. <span class="tag">확인 필요</span></li>
+      <li>세운상가 보행 데크는 계단과 경사가 있어 거동이 불편한 손님에게는 엘리베이터 위치를 미리 확인해 주십시오.</li>
+      <li>을지로 골목은 지게차와 오토바이가 다닙니다. 사진을 찍느라 길을 막지 않도록 안내합니다.</li>
+      <li>화장실은 시장 안이 부족한 편이어서 이동 전에 안내합니다.</li>
+    </ul>
+  </div>
+  <div class="terms-box col"><p><strong>말하기 조심할 점</strong></p>
+    <ul>
+      <li>일제강점기, 재개발 갈등 같은 민감한 주제는 날짜와 사실만 말합니다.</li>
+      <li>특정 가게를 추천하지 않고 "여러 가게가 있습니다"라고 말씀하십시오.</li>
+      <li>세운4구역 높이 문제는 진행 중인 사안이므로 최신 상황을 모른다고 솔직히 말씀하십시오.</li>
+    </ul>
+  </div>
+
+  <h3 id="s6-4">현장 실무</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">상태</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">단체 버스 하차</th><td>원고에 하차 위치 정보가 없습니다. 가는 길은 지하철 1호선 종로5가역 8번 출구, 2호선·3호선 을지로3가역입니다</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">대기·재집결</th><td>찾기 쉬운 곳을 하나 정해 손님에게 사진으로 보여 줍니다. 후보는 입구 바깥 인도(설명을 먼저 끝내는 자리)이고, 시장 안 통로는 좁아 재집결에 맞지 않습니다</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">우천·혼잡 대안</th><td>시장 통로는 좁고 붐빕니다. 세운상가 보행 데크는 야외 구간이 있어 비가 오면 설명을 시장 안 짧은 구간과 을지로 골목 입구 처마 아래로 옮기는 방안을 생각합니다. 원고에 실내 대안 시설은 따로 없습니다</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">화장실·식사</th><td>화장실은 시장 안이 부족한 편입니다. 점심은 시장 밖에서 먹는 방법도 있습니다</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-5">운영시간·휴무·요금·예약</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">일반 점포 영업 시간</th><td>서울시 소개 기준 오전 9시~오후 6시 <span class="tag">확인 필요</span></td><td>서울시 미디어허브 소개, 광장시장 상인회 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">구제상가 영업 시간</th><td>서울시 소개 기준 오전 10시~오후 7시 <span class="tag">확인 필요</span></td><td>서울시 미디어허브 소개, 광장시장 상인회 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">먹자골목 영업 시간</th><td>서울시 소개 기준 오전 9시~오후 11시 <span class="tag">확인 필요</span></td><td>서울시 미디어허브 소개, 광장시장 상인회 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">휴무</th><td>일요일 휴무(서울시 소개의 구제상가 기준). 일반 점포도 일요일에 쉬는 곳이 많습니다 <span class="tag">확인 필요</span></td><td>서울시 미디어허브 소개, 광장시장 상인회 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">요금</th><td>시장 입장료 정보가 원고에 없습니다. 음식 가격은 가게마다 다르므로 먼저 확인하도록 안내합니다 <span class="tag">확인 필요</span></td><td>광장시장 상인회 공식 안내, 현장 가격표</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">결제 수단</th><td>카드 결제가 안 되고 현금만 받는 가게가 있어 현금을 준비하도록 안내합니다 <span class="tag">확인 필요</span></td><td>현장 확인</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">복합 공간 '을'(대림상가 3층)</th><td>2023년 말 이후 개보수로 한동안 닫았다는 안내가 있습니다. 운영 여부는 가기 전에 확인합니다 <span class="tag">확인 필요</span></td><td>중구청 또는 '을' 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">인사도시유적전시관(종로2가)</th><td>2026년 7월 정식 운영을 시작했다는 보도가 있습니다. 운영 시간은 원고에 없습니다 <span class="tag">확인 필요</span></td><td>종로구청 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">세운상가 보행 데크와 엘리베이터</th><td>계단과 경사가 있어 엘리베이터 위치를 미리 확인합니다 <span class="tag">확인 필요</span></td><td>현장 답사, 서울시 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">예약</th><td>단체 방문에 예약이 필요한지는 원고에 정보가 없습니다 <span class="tag">확인 필요</span></td><td>광장시장 상인회 공식 안내</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-7"><span class="num">7</span>영어 용어</h2>
+  <h3 id="s7-1">시장과 시전</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>시장</td><td>traditional market</td></tr>
+        <tr><td>상설시장</td><td>permanent market</td></tr>
+        <tr><td>시전</td><td>state-licensed shops (sijeon)</td></tr>
+        <tr><td>육의전</td><td>the six licensed shops (Yukuijeon)</td></tr>
+        <tr><td>금난전권</td><td>monopoly right to ban unlicensed trade</td></tr>
+        <tr><td>운종가</td><td>Unjongga, the street where crowds gathered</td></tr>
+        <tr><td>피맛골</td><td>Pimatgol, the alley to avoid horses</td></tr>
+        <tr><td>포목</td><td>textiles and fabrics</td></tr>
+        <tr><td>구제상가</td><td>vintage clothing arcade</td></tr>
+        <tr><td>광장주식회사</td><td>Gwangjang Company (joint-stock company)</td></tr>
+        <tr><td>광교, 장교</td><td>Gwanggyo Bridge, Janggyo Bridge</td></tr>
+        <tr><td>상인회</td><td>merchants' association</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-2">음식</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>먹자골목</td><td>food alley</td></tr>
+        <tr><td>빈대떡</td><td>mung bean pancake (bindaetteok)</td></tr>
+        <tr><td>마약김밥</td><td>mayak gimbap, "addictive" mini rice rolls</td></tr>
+        <tr><td>육회</td><td>yukhoe, Korean beef tartare</td></tr>
+        <tr><td>칼국수</td><td>knife-cut noodle soup (kalguksu)</td></tr>
+        <tr><td>순대</td><td>Korean blood sausage (sundae)</td></tr>
+        <tr><td>족발</td><td>braised pig's trotters (jokbal)</td></tr>
+        <tr><td>떡볶이</td><td>spicy rice cakes (tteokbokki)</td></tr>
+        <tr><td>막걸리</td><td>makgeolli, rice wine</td></tr>
+        <tr><td>노점</td><td>street stall</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-3">을지로와 세운상가</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>을지로</td><td>Euljiro (named after General Eulji Mundeok)</td></tr>
+        <tr><td>황금정</td><td>Ogane-machi, "Golden Town" in the colonial period</td></tr>
+        <tr><td>구리개</td><td>Gurigae, the yellow-clay hill</td></tr>
+        <tr><td>인쇄 골목</td><td>printing street</td></tr>
+        <tr><td>조명 상가</td><td>lighting district</td></tr>
+        <tr><td>공구 상가</td><td>tool and hardware shops</td></tr>
+        <tr><td>힙지로</td><td>Hipjiro, "hip Euljiro"</td></tr>
+        <tr><td>주상복합</td><td>mixed-use residential-commercial complex</td></tr>
+        <tr><td>보행 데크</td><td>pedestrian deck</td></tr>
+        <tr><td>도시 재생</td><td>urban regeneration</td></tr>
+        <tr><td>재개발</td><td>redevelopment</td></tr>
+        <tr><td>세운상가</td><td>Sewoon Arcade (Sewoon Sangga)</td></tr>
+        <tr><td>다시·세운 프로젝트</td><td>Dasi-Sewoon Project</td></tr>
+        <tr><td>세계유산영향평가</td><td>heritage impact assessment</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-8"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 봅니다.</p>
+  <details class="col">
+    <summary>1. 광장시장은 누가 언제 세웠고, 무엇이 가장 큰 특징인가요?</summary>
+    <p>1905년에 한국인 상인과 관료가 자본을 모아 세운 광장회사가 뿌리이고, 1909년 현재 자리에 정착했습니다. 한국인 자본의 상설시장이라는 점이 가장 큰 특징입니다. (근거: 1절 개요, 2절 1905년의 상설시장)</p>
+  </details>
+  <details class="col">
+    <summary>2. 시장 이름 '광장'은 어디서 왔다고 전하며, 설명이 어떻게 갈리나요?</summary>
+    <p>처음에 청계천 광교와 장교 사이를 덮어 시장을 지으려 했던 데서 왔다는 서울시 설명과, 회사 이름이 '널리 모아 간직한다'는 광장(廣藏)으로 바뀌었다는 대백과 설명이 함께 전합니다. 손님에게는 둘 다 말합니다. (근거: 2절 1905년의 상설시장)</p>
+  </details>
+  <details class="col">
+    <summary>3. 광장시장의 본업은 무엇이고, 그것이 얼마나 컸나요?</summary>
+    <p>포목과 한복 원단, 주단, 이불입니다. 1993년 서울신문은 국내 최대의 한복 원단 시장으로 소개했고, 포목 점포가 1천 개가 넘었으며, 한때 전국 주단 물량의 60%를 차지했다고 합니다. (근거: 2절 포목, 한복, 주단의 시장)</p>
+  </details>
+  <details class="col">
+    <summary>4. 시장의 중심이 포목에서 음식으로 옮겨 간 까닭 두 가지는?</summary>
+    <p>사철한복이 퍼지고 직물 회사가 지방 판매를 늘려 포목 장사가 줄었고, 외국인 손님과 넷플릭스 방영(2019년)으로 먹자골목이 커졌습니다. 2층 구제상가가 150개 안팎에서 30개 안팎으로 줄어든 것이 그 이면입니다. (근거: 2절 전환점, 2절 구제상가, 2절 먹자골목의 성장)</p>
+  </details>
+  <details class="col">
+    <summary>5. 을지로라는 이름은 언제 어떻게 정해졌나요?</summary>
+    <p>본래 진흙이 누런 언덕 구리개였고 일제강점기에는 황금정이었습니다. 1946년 10월 1일 일제식 이름을 고치면서 고구려 장군 을지문덕의 이름을 따서 을지로로 정했습니다. (근거: 2절 연표, 3절 구리개에서 황금정으로, 을지로로)</p>
+  </details>
+  <details class="col">
+    <summary>6. 을지로 인쇄 골목을 "책 한 권이 완성되는 구조"라고 하는 까닭은?</summary>
+    <p>종이 자르기, 판 만들기, 인쇄하기, 접기, 제본하기를 골목 안 가게마다 나누어 맡아 이어 가기 때문입니다. (근거: 3절 인쇄 골목)</p>
+  </details>
+  <details class="col">
+    <summary>7. 세운상가는 언제 지었고, 이후 어떤 길을 걸었나요?</summary>
+    <p>1960년대 후반(1967년 또는 1968년, 자료마다 다름)에 지은 한국 최초의 대형 주상복합 단지입니다. 1970~80년대 전자 부품의 중심이었다가 1980년대 후반 용산으로 상인이 옮기면서 쇠락했고, 2008년 철거 계획이 2012년에 취소된 뒤 다시·세운 프로젝트로 재생을 추진했습니다. (근거: 2절 연표, 3절 세운상가)</p>
+  </details>
+  <details class="col">
+    <summary>8. 세운4구역 높이 논란을 손님에게 어떻게 설명하나요?</summary>
+    <p>2025년 11월 서울시가 최고 높이를 종로변 98.7m, 청계천변 141.9m로 올리는 계획을 고시했고 국가유산청이 반대했습니다. 이후 경과는 확인하지 못했으므로 "높이를 두고 서울시와 정부의 입장이 다릅니다"라고만 말합니다. (근거: 3절 세운4구역과 종묘, 6절 현장 요령)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-9"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">원고의 출처</h3>
+  <p class="col">본문은 「서울 주요 관광지 해설 자료」의 광장시장·을지로 원고를 바탕으로 합니다. 1절의 여는 질문과 외울 것, 2절의 전환점, 4절의 정차 지점별 '보이는 것'과 '다음 자리로', 5절의 30초 도입·3분 해설·꼬리 질문, 6절의 일정 가정과 실무·운영 정보 표, 8절은 공부용으로 원고의 사실만 써서 새로 썼습니다.</p>
+
+  <h3 id="s9-2">참고 자료</h3>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>1905년 설립 경위, 1909·1911·1912년 변천, 인물, 개설 당시 모습</td><td><a href="https://encykorea.aks.ac.kr/Article/E0078008">한국학중앙연구원, 한국민족문화대백과 「광장회사」</a></td></tr>
+        <tr><td>먹거리, 영업 시간, 시장 이름 유래, 한국전쟁 후 분리</td><td><a href="https://mediahub.seoul.go.kr/archives/1267641">서울시 미디어허브, 고소한 빈대떡, 마약김밥…광장시장의 무한 매력</a></td></tr>
+        <tr><td>빈대떡, 육회, 마약김밥 소개</td><td><a href="https://mediahub.seoul.go.kr/archives/2002730">서울시 미디어허브, 먹거리 천국 광장시장 나들이</a></td></tr>
+        <tr><td>1993년 포목 점포 수, 전국 주단 물량 60%</td><td><a href="https://www.seoul.co.kr/news/1993/01/08/19930108014002">서울신문 1993.1.8, 국내최대의 한복원단 시장</a></td></tr>
+        <tr><td>구제상가 점포 감소</td><td><a href="https://v.daum.net/v/pNWLQ6AiDM">다음 뉴스, 광장시장 상권의 두 얼굴</a></td></tr>
+        <tr><td>넷플릭스 「길 위의 셰프들」 서울 편 칼국수</td><td><a href="https://v.daum.net/v/20231025043110166">다음 뉴스, 시장서 줄 서 칼국수 먹은 샘 스미스</a></td></tr>
+        <tr><td>시전, 운종가, 피맛골</td><td><a href="https://mediahub.seoul.go.kr/archives/2000664">서울시 미디어허브, 서울 종로에서 조선의 숨결 느껴볼까</a></td></tr>
+        <tr><td>세운상가 연혁, 재개발 변천, 다시세운</td><td><a href="https://mediahub.seoul.go.kr/archives/993766">서울시 미디어허브, 세운상가는 사라지지 않는다</a></td></tr>
+        <tr><td>세운상가 건물 구성, 설계, 쇠락</td><td><a href="https://mediahub.seoul.go.kr/archives/1114751">서울시 미디어허브, 세운상가 몰락과 재생의 역사</a></td></tr>
+        <tr><td>1968년 준공, 보행 재생 사업과 목표</td><td><a href="https://mediahub.seoul.go.kr/archives/955872">서울시 미디어허브, 1968년생 세운상가</a></td></tr>
+        <tr><td>을지로 지명 유래</td><td><a href="https://mediahub.seoul.go.kr/archives/2009931">서울시 미디어허브, 을지로 속 특별한 공간 '을'</a></td></tr>
+        <tr><td>을지로 인쇄 골목 규모</td><td><a href="https://www.koreaherald.com/article/1717623">Korea Herald, Decades-old print shop avenue in Euljiro</a></td></tr>
+        <tr><td>세운4구역 높이 고시와 논란</td><td><a href="https://www.newsis.com/view/NISX20251102_0003386601">뉴시스 2025.11.2, 국가유산청 세운4구역 고시 유감</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-3">운영 정보</h3>
+  <p class="col">운영 정보 확인일: 2026-12-10. 6절의 운영 시간·휴무·요금·예약은 원고에 있는 것만 적었고, 원고에 없거나 자주 바뀌는 것은 '확인 필요'로 두었습니다. 방문 전에 광장시장 상인회와 서울시, 중구청, 종로구청의 공식 안내로 다시 확인합니다.</p>
+
+  <h3 id="s9-4">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 작가와 조건을 표시합니다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">작가</th><th scope="col">이용조건</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><td>광장시장 입구</td><td>Bgag</td><td>CC0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>을지로 인쇄 골목의 종이 도매상</td><td>Aaaatu</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>을지로의 조명 가게</td><td>Aaaatu</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>세운상가</td><td>Bykim2012</td><td>CC0</td><td>Wikimedia Commons</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 광장시장·을지로</footer>
+
+</div>
+</div>
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
+</body></html>

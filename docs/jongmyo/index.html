@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="jongmyo">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgew6jd">
+<script src="../app/data.js?v=mxgew6jd" defer></script>
+<script src="../app/app.js?v=mxgew6jd" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>종묘 해설 · 출장 전 공부용</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+.toc .toc-title { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; font-weight: 700; }
+h4 { font-family: var(--font-head); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; margin: 0.5rem 0 0; }
+.note h4 { margin: 0; }
+details { border-top: 1px solid var(--line); padding-block: 0.6rem; }
+details summary { cursor: pointer; font-weight: 700; }
+details p { margin-top: 0.5rem; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media print { details { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">종묘</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="jongmyo">
+  <div class="g-hero"><img src="img/jm-jeongjeon.jpg" alt=""></div>
+  <h1 class="g-q long">임금도 밟지 않는 가운데 돌길 끝의 건물에는 왜 시신이 아니라 나무패가 모셔져 있을까요?</h1>
+  <p class="g-lede">머리 사진에서 정전 앞 한가운데로 곧게 난, 다른 길보다 조금 높고 넓은 돌길을 보십시오. 신로(神路)라고 부르는 길로, 임금도 밟지 않고 비워 두었습니다. 이 길이 향하는 건물 안에는 시신이 아니라 나무패가 모셔져 있습니다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>종묘는 조선 왕과 왕비의 신주를 모신 사당입니다.</span></summary><p>유교에서는 혼은 하늘로, 몸은 땅으로 간다고 봅니다. 몸은 왕릉에 묻고, 혼이 깃든 나무패인 신주는 종묘에 모셨습니다. 그래서 여기에는 시신이 없습니다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1395년 정전은 7칸으로 시작했습니다.</span></summary><p>임금이 늘 때마다 옆으로 이어 붙여 1546년 11칸, 1726년 15칸, 1836년 19칸, 정면 101m가 되었습니다. 건물이 유난히 긴 까닭입니다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>정전에 49위, 영녕전에 34위를 모십니다.</span></summary><p>공이 큰 임금과 가까운 대수의 임금이 정전에 남고, 대수가 지난 신주는 영녕전으로 옮깁니다. 쫓겨난 연산군과 광해군은 두 곳 어디에도 없습니다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>1592년 임진왜란에 불탔고 1608년에 다시 지었습니다.</span></summary><p>정전 11칸, 영녕전 10칸으로 세웠고, 지금 건물은 이때를 바탕으로 늘린 것입니다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>1995년 세계유산, 2001년 무형유산 걸작입니다.</span></summary><p>건물은 1995년에 올랐고 제사와 음악은 2001년에 선정되었습니다. 건물과 의례가 함께 남은 점이 이곳의 값입니다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 출장 전 공부용</p>
+  <h1>종묘</h1>
+  <p class="lede">조선 왕과 왕비의 혼을 모신 사당. 무덤이 아니라 신주를 모신 곳이고, 제사와 음악이 600년 넘게 이어진 곳</p>
+  <figure>
+    <img src="img/jm-jeongjeon.jpg" width="1280" height="681" alt="종묘 정전 앞 가운데로 난 돌길">
+    <figcaption>종묘 정전과 가운데로 난 돌길
+      <span class="credit">사진: Cultural Heritage Administration · KOGL Type 1</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <p class="toc-title">차례</p>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인 필요</span> 표시는 자료마다 다르거나 방문 전에 공식 안내로 다시 확인해야 하는 내용입니다. 근거는 9절에 있습니다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-1"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  
+  <p class="col">이 장을 다 읽으면 이 질문에 "몸은 왕릉에, 혼은 종묘에"라는 유교의 생각으로 답할 수 있습니다. 답은 5절에서 직접 말해 봅니다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">종묘(宗廟)는 조선 왕조의 역대 임금과 왕비의 신주를 모시고 제사를 지내는 왕실 사당입니다. 정전과 영녕전 두 사당을 중심으로 재궁, 향대청, 전사청, 공신당 같은 제사 시설이 함께 있습니다. 건물이 길고 장식이 거의 없어 처음 온 손님은 "볼 것이 없다"고 느끼기 쉽습니다. 그래서 들어가기 전에 이곳이 무엇을 위한 공간인지 먼저 말해 두는 것이 이 해설의 핵심입니다.</p>
+
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>서울 종로구 종로 157. 창경궁 남쪽, 종로3가역에서 걸어서 5분 안팎</td></tr>
+        <tr><th scope="row">성격</th><td>유교식 왕실 사당. 시신을 묻은 무덤이 아니라 혼령이 깃든다고 본 신주를 모신 곳</td></tr>
+        <tr><th scope="row">창건</th><td>1394년 12월 공사를 시작해 1395년 9월 정전 7칸이 완성되었습니다. 현재 건물은 임진왜란 뒤 1608년에 다시 지은 것을 바탕으로 합니다.</td></tr>
+        <tr><th scope="row">규모</th><td>정전 19칸(신실 19실, 정면 길이 101m), 영녕전 16칸. 정전에 신주 49위, 영녕전에 34위가 모셔져 있습니다.</td></tr>
+        <tr><th scope="row">국내 지정</th><td>사적(1963), 정전 국보(1985), 영녕전 보물. 종묘제례악 1964년, 종묘제례 1975년에 중요무형문화재(현 국가무형유산)로 지정 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">유네스코</th><td>1995년 세계유산(기준 iv). 종묘제례와 종묘제례악은 2001년 인류구전및무형유산 걸작으로 선정되고 2008년 인류무형문화유산 대표목록에 올랐습니다.</td></tr>
+        <tr><th scope="row">관람</th><td>평일 해설 관람, 주말과 공휴일 자유 관람, 화요일 휴관. 시간과 요금은 바뀌므로 출발 전에 확인합니다. <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-2"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">종묘는 지어지고, 불타고, 늘어나고, 끊겼다가 다시 이어진 사당입니다. 먼저 여섯 전환점을 보고, 연표와 시대별 이야기로 넘어갑니다. 건물과 제례를 주제별로 깊게 다룬 이야기는 3절에 있습니다.</p>
+
+  <h3 id="s2-1">전환점</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">전환점</th><th scope="col">무엇이</th><th scope="col">왜</th><th scope="col">지금 남은 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1394~1395 창건</th><td>한양에 종묘가 서고 정전 7칸에 태조의 4대조 신주를 모심</td><td>도읍을 옮긴 새 왕조가 조상 제사와 좌묘우사의 도성 원칙을 갖추려 함</td><td>경복궁 동쪽 터, 종묘와 사직의 짝</td></tr>
+        <tr><th scope="row">1421 영녕전</th><td>정전 서쪽에 별묘를 지어 옮겨 모시는 제도가 시작됨</td><td>정종의 신주를 모실 자리가 모자랐고, 세종은 정전을 늘리는 대신 사당을 따로 지음</td><td>지금 16칸의 영녕전과 조천 제도</td></tr>
+        <tr><th scope="row">1592~1608 임진왜란과 재건</th><td>정전과 영녕전이 불탔고 1608년에 정전 11칸, 영녕전 10칸으로 다시 지음</td><td>임진왜란</td><td>지금 건물의 바탕</td></tr>
+        <tr><th scope="row">1726~1836 증축</th><td>정전이 15칸, 19칸으로 늘고 영녕전은 16칸이 됨</td><td>임금이 늘수록 신실이 더 필요했음</td><td>정면 101m의 긴 건물, 기둥에 남은 증축 흔적</td></tr>
+        <tr><th scope="row">1931~1932 도로와 2022 복원</th><td>창경궁과 종묘 사이에 도로가 나 담장이 끊겼다가 2022년 7월 22일 지하화로 다시 이어짐</td><td>일제강점기의 도로 건설, 이후 두 곳을 다시 잇는 복원 사업</td><td>담장길과 녹지(담장 503m, 담장길 340m)</td></tr>
+        <tr><th scope="row">1995~2025 세계유산과 보수</th><td>1995년 세계유산 등재, 2020년 정전 보수 시작, 2025년 4월 20일 신주 환안</td><td>유산의 가치 인정, 지붕과 바닥을 포함한 대규모 수리</td><td>보수를 마친 정전과 49위의 신주</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-2">연표</h3>
+  <p class="col"><span class="tag">줄기</span>는 해설의 줄기로 삼을 사건입니다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">조선 건국과 창건</th></tr>
+        <tr><td class="year">1394.10</td><td>태조가 한양으로 도읍을 옮깁니다(10월 25일 단행). 개경에서 짓던 종묘 공사는 중단되었다고 전합니다.</td></tr>
+        <tr><td class="year">1394.12</td><td>한양 종묘 공사를 시작합니다. 같은 달 경복궁도 개기제를 지내고 공사에 들어갑니다.</td></tr>
+        <tr><td class="year">1395.9</td><td>정전 7칸이 완성되고 태조의 4대조(목조, 익조, 도조, 환조) 신주를 모십니다. 경복궁도 같은 달에 준공됩니다. <span class="tag">줄기</span></td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">조선 전기</th></tr>
+        <tr><td class="year">1421</td><td>세종 3년. 정종의 신주를 모실 자리가 모자라 정전 서쪽에 별묘 영녕전을 짓습니다. 태조의 4대조를 이곳으로 옮겨 모십니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1463~1464</td><td>세조가 세종이 만든 보태평과 정대업을 손질해 종묘제례악으로 채택합니다(1464년 무렵).</td></tr>
+        <tr><td class="year">1474</td><td>『국조오례의』에 종묘 제사의 절차가 규정됩니다.</td></tr>
+        <tr><td class="year">1546</td><td>명종 때 정전이 11칸으로 늘어납니다.</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">임진왜란과 재건, 증축</th></tr>
+        <tr><td class="year">1592</td><td>임진왜란으로 정전과 영녕전이 불탑니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1608</td><td>광해군 즉위년에 다시 짓습니다. 정전 11칸, 영녕전 10칸.</td></tr>
+        <tr><td class="year">1667</td><td>현종 8년. 영녕전 양쪽에 협실을 1칸씩 보태 12칸이 됩니다.</td></tr>
+        <tr><td class="year">1725~1726</td><td>영조 때 정전을 4칸 늘려 15칸으로 만듭니다(1726년 상량).</td></tr>
+        <tr><td class="year">1835~1836</td><td>헌종 때 정전을 4칸 더 늘려 19칸, 영녕전을 16칸으로 만듭니다. 현재의 규모입니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1870</td><td>신주를 옮겼다가 다시 모시는 환안 의례를 마지막으로 치른 해입니다. 2025년 환안제는 155년 만이었습니다.</td></tr>
+        <tr class="era colonial"><th colspan="2" scope="colgroup">일제강점기와 광복 뒤</th></tr>
+        <tr><td class="year">1928</td><td>순종의 신주를 종묘에 모십니다.</td></tr>
+        <tr><td class="year">1931~1932</td><td>창경궁과 종묘 사이에 도로(현 율곡로)를 내고 육교로 이었습니다. 자료에 따라 1931년 또는 1932년으로 적습니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1945</td><td>왕실 제사가 중단됩니다.</td></tr>
+        <tr><td class="year">1963</td><td>사적으로 지정됩니다.</td></tr>
+        <tr><td class="year">1964</td><td>종묘제례악이 중요무형문화재로 지정됩니다.</td></tr>
+        <tr><td class="year">1969~1971</td><td>1969년 10월 1일 제례를 다시 시작하고, 1971년부터 5월 첫째 일요일로 정합니다.</td></tr>
+        <tr><td class="year">1975</td><td>종묘제례가 중요무형문화재로 지정됩니다.</td></tr>
+        <tr><td class="year">1985</td><td>정전이 국보로 지정됩니다.</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">세계유산 이후</th></tr>
+        <tr><td class="year">1995</td><td>유네스코 세계유산에 등재됩니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2001, 2008</td><td>종묘제례와 종묘제례악이 유네스코 걸작으로 선정(2001)되고 대표목록에 오릅니다(2008).</td></tr>
+        <tr><td class="year">2020</td><td>정전 보수 공사를 시작합니다.</td></tr>
+        <tr><td class="year">2022.7.22</td><td>율곡로를 지하화하고 창경궁과 종묘 사이 담장길을 복원해 시민에게 열었습니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2025.4.20</td><td>보수를 마치고 신주 49위를 정전에 다시 모시는 환안제와 고유제를 올립니다. <span class="tag">줄기</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-3">시대별 이야기</h3>
+  <h4>태조의 7칸 <span class="han">1394~1395</span></h4>
+  <p class="col">1394년 12월 한양 종묘 공사가 시작되어 이듬해 9월 정전 7칸이 완성되었습니다. 처음 모신 신주는 태조 이성계의 4대조인 목조, 익조, 도조, 환조였습니다. 조선이 아직 임금 한 사람뿐이던 때여서 7칸이면 충분했습니다. 경복궁이 1395년 9월 25일에 준공되었다는 자료가 있으니, 종묘와 궁궐은 같은 시기에 마무리된 셈입니다. 흔히 "종묘가 궁궐보다 먼저 지어졌다"고 말하지만 이 자료들로는 확인되지 않습니다. 도읍을 정한 뒤 종묘, 사직, 궁궐을 한꺼번에 세웠다고 말하는 편이 안전합니다.</p>
+  <h4>영녕전의 탄생 <span class="han">1421</span></h4>
+  <p class="col">1421년 정종이 세상을 떠나 신주를 모실 때 태실(정전의 신실)이 모자랐습니다. 세종은 정전을 늘리는 대신 서쪽에 별도의 사당을 지었습니다. 처음에는 가운데 4칸에 양쪽 협실이 각 2칸으로, 모두 8칸이었습니다. 이 사당이 영녕전입니다. 이후 정전에서 옮겨 온 신주가 이곳에 모십니다. 이름은 「조상의 혼이 오래도록 평안하기를」이라는 뜻으로 풀이됩니다.</p>
+  <h4>임진왜란과 1608년의 재건 <span class="han">1592~1608</span></h4>
+  <p class="col">1592년 임진왜란 때 정전과 영녕전은 불에 탔습니다. 전쟁이 끝나기 전부터 재건 이야기가 있었고, 공사는 1608년 1월에 시작해 광해군이 즉위한 해인 1608년에 마무리되었다는 설명이 가장 일관됩니다. 이때 정전은 11칸, 영녕전은 정전 4칸에 양쪽 협실 각 3칸을 더한 10칸이었습니다. 신주는 전쟁 중 화를 피해 옮겨졌다고 전합니다. <span class="tag">확인 필요</span></p>
+  <p class="col">"전쟁 뒤 궁궐보다 종묘를 먼저 지었다"는 말을 가이드북에서 볼 수 있으나, 같은 시기 창덕궁 중건이 함께 진행되었으므로 선후를 단정하지 않는 편이 낫습니다. 종묘를 서둘러 다시 세운 것은 사실이고, 그만큼 조상 제사를 우선한 나라였다는 점만 말하면 됩니다.</p>
+  <h4>늘어난 정전 <span class="han">1726~1836</span></h4>
+  <p class="col">임진왜란 뒤 다시 지은 정전은 11칸이었고, 영조 때 15칸, 헌종 때 19칸이 되었습니다. 어느 임금 때 몇 칸이 되었는지는 3절의 증축 표에 모았습니다.</p>
+  <h4>일제강점기의 단절과 2022년 복원 <span class="han">1931~2022</span></h4>
+  <p class="col">종묘와 창경궁은 원래 한 줄기 숲으로 이어진 땅이었습니다. 일제강점기인 1931~1932년 사이 두 곳을 가르는 도로(현 율곡로)가 나면서 담장이 끊겼고, 도로 위에 육교를 놓아 오갔습니다. 궁능유적본부는 육교가 1931년 놓였다고 적고, 서울시 자료는 1932년으로 적습니다. 이 때문에 연도는 "1931~1932년 무렵"이라고 말하면 틀리지 않습니다.</p>
+  <p class="col">서울시는 율곡로 일부를 지하로 넣고 그 위를 녹지로 만들어 두 곳을 다시 이었습니다. 2022년 7월 22일 시민에게 열었습니다. 복원한 궁궐 담장은 503m이고, 새 담장길은 340m이며 녹지는 약 8,000㎡입니다. 사업은 첫 삽을 뜬 지 12년 만에 끝났습니다. 일제강점기에 놓았던 구름다리 형태의 육교는 철거되어 일부가 서울역사박물관에 남아 있다고 서울시 자료는 전합니다. 손님에게는 날짜와 거리만 말하고, 평가는 덧붙이지 않습니다.</p>
+  <h4>2020~2025년 정전 보수와 신주 환안 <span class="han">2020~2025</span></h4>
+  <p class="col"><strong>보수 공사.</strong> 정전은 2014년 점검을 거쳐 2020년에 대규모 수리를 시작했습니다. 1991년 이후 가장 큰 수리라고 합니다. 원래 2022년에 끝낼 예정이었으나 지붕을 해체해 보니 부재 상태가 좋지 않아 범위가 넓어지면서 5년이 걸렸습니다. 앞쪽은 공장에서 만든 기와, 뒤쪽은 손으로 만든 기와여서 무게가 한쪽으로 쏠렸는데, 이를 바로잡으려고 수제 기와 약 7만 장을 새로 만들어 모두 교체했습니다. 정전 앞 시멘트 모르타르 바닥을 걷어 내고 수제 전돌을 깔았으며, 단청도 전통 재료와 기법으로 새로 했습니다. 월대 석축 일부와 서월랑도 고쳤고, 서월랑에서는 흰개미 피해가 확인되어 방재 작업을 했습니다. 공사비는 약 200억 원이라고 합니다. <span class="tag">확인 필요</span></p>
+  <p class="col"><strong>환안제.</strong> 공사 동안 신주 49위는 창덕궁 옛 선원전에 모셨습니다. 2025년 4월 20일 신주를 정전으로 다시 모시는 환안제가 열렸습니다. 출발 전 창덕궁에서 고동가제(신주가 가마로 떠남을 알리는 제사)를 올리고, 광화문과 세종대로, 종각을 거쳐 종묘에 이르렀습니다. 종묘에서는 신주가 무사히 돌아왔음을 알리는 고유제와 기념식을 열었습니다. 1870년 이후 155년 만의 환안이었고, 헌종 때 의궤를 바탕으로 재현했습니다. 광화문에서 종묘까지 약 3.5km를 가마 28기와 말 7필이 행진했고 약 1,100명이 참여했다고 합니다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-3"><span class="num">3</span>깊이 읽기</h2>
+  <p class="col">종묘의 고유한 주제를 나누어 읽습니다. 사당의 뜻과 도성에서의 자리, 정전의 증축과 두 사당의 비교, 신주를 옮기는 원칙, 제례와 음악, 유네스코, 왕릉과의 짝, 건축가 평가라는 말의 근거 순서입니다.</p>
+
+  <h3 id="s3-1">종묘는 무엇인가</h3>
+  <h4>사당과 무덤은 다릅니다 <span class="han">廟와 陵</span></h4>
+  <p class="col">가장 먼저 풀어 줄 오해는 "종묘에 왕이 묻혀 있느냐"는 질문입니다. 유교에서는 사람이 죽으면 정신인 혼(魂)은 하늘로 올라가고 몸의 기운인 백(魄)은 땅으로 돌아간다고 봅니다. 그래서 시신은 땅에 묻어 무덤(능)을 만들고, 혼이 머물 자리는 나무패(신주)로 만들어 사당에 모셨습니다. 왕실에서 그 사당이 종묘입니다. 같은 임금을 두 곳에서 기리는 셈이어서, 종묘와 왕릉은 짝으로 보면 이해가 쉽습니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">종묘</th><th scope="col">조선 왕릉</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">모시는 것</th><td>혼이 깃든 신주</td><td>시신(몸)</td></tr>
+        <tr><th scope="row">성격</th><td>사당(조상에게 제사하는 집)</td><td>무덤</td></tr>
+        <tr><th scope="row">위치</th><td>도성 안, 경복궁 동쪽</td><td>도성 밖 여러 곳</td></tr>
+        <tr><th scope="row">제사</th><td>종묘제례(종묘대제)</td><td>각 능에서 지내는 능제</td></tr>
+        <tr><th scope="row">세계유산</th><td>1995년</td><td>2009년, 40기 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>신주 <span class="han">神主, spirit tablet</span></h4>
+  <p class="col">신주는 죽은 이의 혼령이 깃들어 머무는 나무패입니다. 한국민족문화대백과는 단단한 밤나무로 만들고, 구하기 어려우면 뽕나무를 쓴다고 설명합니다. 몸체(주신)와 받침(부)으로 이루어지고, 글자를 쓰기 전에는 주자(主子), 쓴 뒤에는 신주라고 부릅니다. 완성한 신주는 비단으로 싸서 독(櫝)이라는 함에 넣고 사당의 감실에 모십니다. 신주를 쓰는 것은 천자부터 제후까지 높은 신분에게만 허용된 예였다고 전합니다.</p>
+  <p class="col">종묘에서는 임금과 왕비가 각각 한 위입니다. 한 신실에 임금과 왕비가 함께 모셔지는 것이 기본이고, 정전 49위는 임금 19위와 왕비 30위로 이루어집니다.</p>
+
+  <h4>효와 국가 <span class="han">孝, filial piety</span></h4>
+  <p class="col">조상을 모시는 일은 유교 국가에서 왕조의 정통성을 보여 주는 일이었습니다. 「종묘사직」이라는 말이 곧 나라를 뜻하게 된 까닭입니다. 그만큼 종묘를 짓고 지키는 일이 나라의 기본 일로 여겨졌습니다.</p>
+
+  <h3 id="s3-2">도성 계획에서의 자리</h3>
+  <h4>좌묘우사 <span class="han">左廟右社</span></h4>
+  <p class="col">태조는 한양에 도읍을 정하면서 중국 고전 『주례』에 나오는 도성의 원칙을 따랐습니다. 궁궐을 중심으로 왼쪽에 종묘, 오른쪽에 사직단을 둔다는 원칙입니다. 임금이 남쪽을 보고 앉았을 때 왼쪽이 동쪽이므로, 경복궁 동쪽에 종묘가, 서쪽에 사직단이 자리합니다. 다만 한양은 북악산에서 내려오는 산줄기를 따라 땅을 쓰다 보니 베이징처럼 궁궐과 종묘가 바싹 붙어 있지는 않습니다. 종묘는 궁에서 꽤 떨어진 동쪽 언덕 아래에 있습니다.</p>
+  <p class="col">풍수로는 북한산을 주산으로 삼고 인왕산과 낙산이 좌우를 감싸는 자리라는 설명이 있습니다. 종묘 남쪽에는 터의 허한 곳을 보완하려고 인공 언덕을 쌓았다고 합니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">종묘</th><th scope="col">사직단</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">모시는 대상</th><td>역대 임금과 왕비의 신주(조상)</td><td>토지의 신(사, 社)과 곡식의 신(직, 稷)</td></tr>
+        <tr><th scope="row">의미</th><td>왕조의 혈통과 정통성</td><td>백성을 먹이는 땅과 농사</td></tr>
+        <tr><th scope="row">경복궁 기준</th><td>동쪽(왼쪽)</td><td>서쪽(오른쪽)</td></tr>
+        <tr><th scope="row">형태</th><td>건물이 있는 사당</td><td>사단과 직단이라는 두 제단. 사단은 동쪽, 직단은 서쪽</td></tr>
+        <tr><th scope="row">지금의 위치</th><td>종로구 종로 157</td><td>종로구 사직동 1-28. 경복궁역 1번 출구에서 걸어서 3분 안팎</td></tr>
+        <tr><th scope="row">국내 지정</th><td>사적(1963)</td><td>사적 제121호(1963)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">두 곳을 합쳐 「종묘사직」이라 불렀습니다. 부산 손님에게는 "경복궁 한쪽에는 조상, 다른 쪽에는 땅과 곡식을 모셨다"고 한 문장으로 말하면 충분합니다.</p>
+
+  <h3 id="s3-3">정전 증축의 역사</h3>
+  <p class="col">정전은 임금이 늘 때마다 신실을 옆으로 이어 붙이며 지금의 길이가 되었습니다. 궁능유적본부의 연혁표와 한국민족문화대백과, 실록사전이 같은 숫자를 줍니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">연도</th><th scope="col">때</th><th scope="col">정전</th><th scope="col">영녕전</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1395</th><td>태조 4년</td><td>7칸 준공</td><td>없음</td></tr>
+        <tr><th scope="row">1421</th><td>세종 3년</td><td>7칸</td><td>8칸 창건(태실 4칸, 협실 각 2칸)</td></tr>
+        <tr><th scope="row">1546</th><td>명종 초</td><td>11칸으로 증축</td><td>8칸</td></tr>
+        <tr><th scope="row">1592</th><td>임진왜란</td><td>소실</td><td>소실</td></tr>
+        <tr><th scope="row">1608</th><td>광해군 즉위년</td><td>11칸으로 재건</td><td>10칸(태실 4칸, 협실 각 3칸)</td></tr>
+        <tr><th scope="row">1667</th><td>현종 8년</td><td>11칸</td><td>12칸(협실 각 1칸 증설)</td></tr>
+        <tr><th scope="row">1726</th><td>영조 2년</td><td>15칸(4칸 증축, 1725.8~1726.4 공사)</td><td>12칸</td></tr>
+        <tr><th scope="row">1836</th><td>헌종 2년</td><td>19칸(4칸 증축)</td><td>16칸(협실 각 2칸 증설)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="terms-box col">
+    <p><strong>헷갈리는 두 임금</strong></p>
+    <ul>
+      <li>1667년 영녕전을 늘린 임금은 현종(顯宗), 1836년에 정전과 영녕전을 모두 늘린 임금은 헌종(憲宗)입니다. 이름이 비슷해 책마다 바뀌어 적히는 일이 있습니다.</li>
+      <li>정전이 19칸이 된 때를 고종 때로 적은 옛 문헌이 있다고 학술 논문이 지적합니다. 최종 증축은 1836년(헌종 2년)입니다.</li>
+    </ul>
+  </div>
+  <p class="col">2023년 4월 19일 정전을 해체 수리하던 중 종도리(지붕 맨 위 도리) 아래에서 영조 때의 상량문이 발견되었습니다. 종이를 접어 홈에 끼워 둔 것으로, 영조 때 작성된 『종묘개수도감의궤』의 내용과 같았습니다. 1726년 2월 19일 상량했고 글은 대제학 이의현이 지었습니다. 영조 때 증축은 한쪽 방향으로 4칸을 늘린 공사였습니다.</p>
+  <p class="col">증축 부분의 구조 차이가 지금도 눈에 보입니다. 한 건축 칼럼은 11칸 부분의 기둥에서는 배흘림이 보이고, 이후에 덧붙인 부분은 민흘림에 가깝다고 설명합니다. 손님이 기둥을 유심히 보도록 권하면 "같은 건물이 한 번에 지어지지 않았다"는 사실을 눈으로 확인시킬 수 있습니다.</p>
+
+  <h3 id="s3-4">정전과 영녕전</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">정전(正殿)</th><th scope="col">영녕전(永寧殿)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">별칭</th><td>태묘(太廟)</td><td>별묘(別廟)</td></tr>
+        <tr><th scope="row">칸 수</th><td>19칸(신실 19실)</td><td>16칸(태실 4칸, 협실 좌우 각 6칸)</td></tr>
+        <tr><th scope="row">누가 모셔져 있나</th><td>공이 크거나 가까운 대수의 임금과 왕비</td><td>정전에서 옮겨 온 임금과 왕비, 그리고 태조의 4대조</td></tr>
+        <tr><th scope="row">위 수</th><td>49위(임금 19, 왕비 30)</td><td>34위(자료에 따라 32위, 33위로도 집계) <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">구성</th><td>왕 19위에 왕비 30위(대한제국 황제와 황후 포함)</td><td>임금 15위, 왕비 17위, 의민황태자(영친왕)와 태자비</td></tr>
+        <tr><th scope="row">지붕</th><td>길게 이어진 맞배지붕. 높이가 일정</td><td>가운데 4칸 지붕이 높고 양쪽 협실이 낮은 3단 구성</td></tr>
+        <tr><th scope="row">창건</th><td>1395년</td><td>1421년</td></tr>
+        <tr><th scope="row">국내 지정</th><td>국보(1985) <span class="tag">확인 필요</span></td><td>보물 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">길이</th><td>정면 101m</td><td>정전보다 짧음</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">위 수는 출처마다 조금씩 다릅니다. 서울시 자료와 일반 안내는 34위, 한국민족문화대백과와 실록사전은 임금 15위, 왕비 17위, 의민황태자(와 태자비)로 적고 제16실까지 합계를 32위로 말하는 곳도 있습니다. 손님에게는 "30여 위"라고 말하고, 정확한 숫자는 국가유산청 공지로 확인하는 편이 안전합니다.</p>
+
+  <h3 id="s3-5">누가 정전에 남고 누가 영녕전으로 가는가</h3>
+  <h4>조천과 세실 <span class="han">祧遷, 世室</span></h4>
+  <p class="col">임금이 승하하면 3년상을 마친 뒤 신주를 종묘에 모십니다. 이를 부묘(祔廟)라고 합니다. 그런데 정전의 신실은 한정되어 있습니다. 중국 고전의 예에 따르면 일정한 대수가 지난 신주는 사당에서 내어 땅에 묻어야 했습니다. 조선은 그것을 차마 하지 못하고 영녕전에 옮겨 모셨습니다. 이를 조천이라고 합니다.</p>
+  <p class="col">다만 나라에 큰 공이 있다고 평가받은 임금은 대수가 지나도 옮기지 않고 정전에 영원히 모셨습니다. 이런 임금의 신실을 세실(世室)이라 하고, 옮기지 않는다는 뜻으로 불천위(不遷位)라고도 합니다. 조선 전기에는 4대가 지난 뒤 공적을 따져 세실을 정했습니다. 후기에는 효종처럼 4대가 지나기 전에 미리 세실로 정하는 일이 생겼습니다. 한 자료는 조선 초에 5대를 모시는 원칙이었다고 설명하는데, 대수를 세는 방식이 때에 따라 달랐으므로 숫자로 단정하지는 않는 편이 낫습니다. <span class="tag">확인 필요</span></p>
+  <h4>종묘에 없는 임금</h4>
+  <p class="col">조선 임금은 27명입니다. 이 가운데 연산군과 광해군은 신하들에게 쫓겨났기 때문에 묘호가 없고 신주도 종묘에 모셔지지 않았습니다. 그래서 종묘에 모셔진 임금은 25명에 추존된 임금 9명이 더해진 34명입니다. 정전 19위와 영녕전 15위를 합한 숫자와 맞습니다.</p>
+  <p class="col">이 이야기는 손님이 "모든 왕이 다 있느냐"고 물을 때 쓰기 좋습니다. 다만 정치적 평가는 덧붙이지 않습니다. 사실은 두 임금이 각각 중종반정(1506년)과 인조반정(1623년)으로 물러났고, 그래서 묘호 대신 왕자 때 호칭인 군으로 불린다는 것입니다.</p>
+  <h4>추존된 임금 <span class="han">追尊</span></h4>
+  <p class="col">살아서 왕위에 오르지 못했지만 아들이나 후손이 왕이 되면서 임금으로 높여 모신 분들입니다. 영녕전에는 태조의 4대조(목조, 익조, 도조, 환조)와 덕종(성종의 아버지), 원종(인조의 아버지), 진종(영조의 맏아들), 장조(사도세자)가 모셔져 있습니다. 효명세자는 문조로 추존되어 정전 쪽에 있습니다. <span class="tag">확인 필요</span></p>
+  <h4>두 곳의 임금을 나누어 보면</h4>
+  <ul class="col">
+    <li><strong>영녕전의 임금:</strong> 목조, 익조, 도조, 환조(가운데 4실), 서쪽 제5실부터 정종, 문종, 단종, 덕종, 예종, 인종, 명종, 원종, 경종, 진종, 장조, 의민황태자(영친왕) 순서입니다. 각 임금은 왕비와 함께 모셔집니다.</li>
+    <li><strong>정전의 임금:</strong> 영녕전에 없는 나머지. 태조, 태종, 세종, 세조, 성종, 중종, 선조, 인조, 효종, 현종, 숙종, 영조, 정조, 순조, 문조(추존), 헌종, 철종, 고종, 순종으로 정리됩니다. 영녕전 명단에서 거꾸로 맞춘 것이므로 실별 배열은 해설사 안내나 국가유산청 자료로 확인하세요. <span class="tag">확인 필요</span></li>
+    <li><strong>신실 순서:</strong> 정전은 서쪽이 상석입니다. 제1실에 태조가 모셔져 있고 동쪽 끝이 가장 나중에 모신 임금입니다.</li>
+  </ul>
+
+  <h3 id="s3-6">종묘제례</h3>
+  <p class="col">종묘제례(종묘대제)는 조선 시대에 나라가 지내던 큰 제사(대사)의 하나입니다. 지금은 국가무형유산이며, 전주 이씨 대종회가 중심이 되어 이어 갑니다. 조선 시대에는 계절마다 한 번씩 연 4회와 납일에 큰 제사를 올렸고, 설, 추석, 단오, 한식과 매달 초하루와 보름에도 간단한 제사가 있었습니다. 원칙은 임금이 직접 첫 잔을 올리는 것이었으나 실제로는 대신이나 세자가 대신하는 일이 흔했습니다.</p>
+  <p class="col">요즘은 5월 첫째 일요일에 종묘대제를 올립니다. 국내 보도는 11월 첫째 토요일에도 올린다고 전하지만, 유네스코 설명은 5월 첫째 일요일 연 1회로 적습니다. 관람 일정에 걸리는 날은 미리 확인해야 합니다. <span class="tag">확인 필요</span> 1945년 중단된 제사는 1969년 10월 1일 되살아났고 1971년부터 5월 첫째 일요일로 정했습니다.</p>
+  <h4>절차를 순서대로</h4>
+  <p class="col">제사는 크게 신을 맞이하는 신관(영신, 전폐)과 음식을 올리는 궤식(진찬부터 망예까지)으로 나뉩니다. 한국민족문화대백과의 설명을 기준으로 하되, 국가유산청이 소개하는 이름은 취위, 영신례, 신관례, 궤식례, 초헌례, 아헌례, 종헌례, 철변두, 송신례로 조금 다르게 묶입니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">순서</th><th scope="col">절차</th><th scope="col">뜻</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">시작</th><td>취위(就位)</td><td>악사, 일무원, 제관이 자리에 섭니다.</td></tr>
+        <tr><th scope="row">1</th><td>영신(迎神)</td><td>신을 맞이하며 네 번 절합니다.</td></tr>
+        <tr><th scope="row">2</th><td>전폐(奠幣)</td><td>신이 오셨다고 보고 각 신실에 폐백을 올립니다.</td></tr>
+        <tr><th scope="row">3</th><td>진찬(進饌)</td><td>따뜻한 음식을 올립니다.</td></tr>
+        <tr><th scope="row">4</th><td>초헌(初獻)</td><td>첫 잔을 올리고 축문을 읽습니다. 가장 중요한 절차입니다.</td></tr>
+        <tr><th scope="row">5</th><td>아헌(亞獻)</td><td>둘째 잔을 올립니다.</td></tr>
+        <tr><th scope="row">6</th><td>종헌(終獻)</td><td>셋째 잔을 올립니다.</td></tr>
+        <tr><th scope="row">7</th><td>음복(飮福)</td><td>신이 감응했다고 보고 복주를 마시고 고기를 받습니다.</td></tr>
+        <tr><th scope="row">8</th><td>철변두(撤籩豆)</td><td>제기를 상징적으로 거두어 마무리합니다.</td></tr>
+        <tr><th scope="row">9</th><td>송신(送神)</td><td>네 번 절하며 신을 보냅니다.</td></tr>
+        <tr><th scope="row">끝</th><td>망예(望瘞), 망료(望燎)</td><td>축문과 폐백을 땅에 묻던 것을 영조 때 태우는 방식으로 바꾸었습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">이 순서마다 정해진 음악과 춤이 따릅니다. 초헌례가 가장 무겁고 복잡한 절차라고 합니다. 의례의 틀은 1474년 『국조오례의』에 정해졌고, 15세기에 확정된 순서가 대부분 그대로 남아 있다는 점이 유네스코 평가의 한 근거였습니다.</p>
+
+  <h3 id="s3-7">종묘제례악</h3>
+  <h4>보태평과 정대업 <span class="han">保太平, 定大業</span></h4>
+  <p class="col">종묘제례악은 제사 때 연주하는 기악과 노래, 춤을 모두 합쳐 부르는 이름입니다. 중심은 세종이 만든 두 곡입니다. 보태평(保太平)은 조상의 학문과 덕을 기리는 곡, 정대업(定大業)은 나라를 지키고 세운 무공을 기리는 곡입니다. 세종은 이 곡을 처음에는 잔치 음악(회례악)으로 썼습니다. 세조가 가사를 줄이고 곡을 간추려 1464년 무렵 종묘제례악으로 채택했습니다. 두 곡은 각각 11곡으로 정리되었다고 합니다. <span class="tag">확인 필요</span></p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">보태평</th><th scope="col">정대업</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">기리는 것</th><td>조상의 학문과 덕(문덕)</td><td>조상의 무공(무덕)</td></tr>
+        <tr><th scope="row">춤</th><td>문무(文舞)</td><td>무무(武舞)</td></tr>
+        <tr><th scope="row">움직임</th><td>왼쪽으로 먼저 내딛고 양(陽)을 뜻함</td><td>오른쪽으로 움직이고 음(陰)을 뜻함</td></tr>
+        <tr><th scope="row">연주 시점</th><td>주로 초헌례</td><td>아헌례와 종헌례</td></tr>
+        <tr><th scope="row">분위기</th><td>잔잔하고 온화</td><td>힘차고 긴장감 있음</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">보태평이 주로 초헌에 쓰이고 정대업이 아헌·종헌에 쓰인다는 구분은 일반 해설서의 설명입니다. 연주 시점은 국가유산청 자료로 확인하세요. <span class="tag">확인 필요</span></p>
+  <figure>
+    <img src="img/jm-jerye.jpg" width="1280" height="772" loading="lazy" alt="국립국악원이 연주하는 종묘제례악 공연 장면">
+    <figcaption>종묘제례악 연주 (국립국악원 공연)
+      <span class="credit">사진: Republic of Korea · CC BY-SA 2.0</span></figcaption>
+  </figure>
+  <h4>일무 <span class="han">佾舞</span></h4>
+  <p class="col">제사 때 추는 춤을 일무라고 합니다. 종묘에서는 8줄 8명, 모두 64명이 줄을 맞춰 춥니다. 이를 팔일무라고 합니다. 줄을 이루는 수는 임금에게 걸맞은 격이었습니다. 유네스코는 이 64명을 음과 양이 어우러지는 질서의 상징으로 설명합니다. 문무는 보태평에, 무무는 정대업에 맞춥니다.</p>
+  <h4>악기와 소리</h4>
+  <p class="col">유네스코는 징, 종, 현악기, 관악기를 쓴다고 소개합니다. 편종과 편경 같은 타악기, 거문고 같은 현악기, 피리와 대금 같은 관악기가 어우러집니다. 느리고 낮은 소리가 이어지는 것이 특징이라 손님에게는 "빠른 음악이 아니라 일부러 느린 음악"이라고 먼저 말해 두는 것이 좋습니다. <span class="tag">확인 필요</span></p>
+  <p class="col">이 의례가 오래 남은 이유를 한 줄로 말하면 "조상을 맞이하고 보내는 순서를 15세기에 정하고 그대로 지켰기 때문"입니다. 유네스코는 이 의례가 중국에서는 더 이상 지내지 않는다는 점도 적어 두었습니다.</p>
+
+  <h3 id="s3-8">유네스코 세계유산과 무형유산</h3>
+  <h4>1995년 세계유산</h4>
+  <p class="col">종묘는 1995년 세계유산 목록에 올랐고, 기준은 (iv)입니다. 이 기준은 인류 역사의 중요한 단계를 보여 주는 건축물이나 건축군의 뛰어난 사례라는 뜻입니다. 궁능유적본부는 종묘를 유교 사당의 훌륭한 사례로 소개하며, 조선 왕조의 신주를 모시는 건물과 제사, 음악이 원래 모습대로 잘 남아 있다는 점을 높이 평가합니다. 같은 해 2월 이코모스 조사단이 현장을 방문했고, 보도에 따르면 최고의 건축적 업적이라고 평가했습니다. <span class="tag">확인 필요</span> 등재 때 종묘 주변에 경관을 해칠 고층 건물 허가를 제한하라는 권고가 있었다고 합니다.</p>
+  <h4>2001년 무형유산</h4>
+  <p class="col">종묘제례와 종묘제례악은 2001년 인류구전및무형유산 걸작으로 선정되었고, 2008년 인류무형문화유산 대표목록에 올랐습니다. 유네스코 설명은 이 의례를 조선 왕실 조상을 기리는 유교 의례로 소개하면서 노래, 춤, 음악이 함께하고 영혼의 영원한 평안을 비는 기도가 들어 있다고 적습니다. 의례를 이어 가는 사람들은 전주 이씨 왕실 후손이 중심입니다.</p>
+  <h4>손님이 주변 개발을 물으면</h4>
+  <p class="col">2025년 10월 30일 서울시가 세운4구역 정비 계획의 건물 높이를 고시했습니다. 종로변은 55m에서 98.7m, 청계천변은 71.9m에서 141.9m로 높아졌습니다. 국가유산청은 유네스코 권고 절차인 세계유산영향평가가 먼저 있어야 했다며 우려를 밝혔고, 이후 서울시와 국가유산청 사이에 논의가 이어지고 있습니다. 계속 바뀌는 사안이므로 현장에서는 "등재 때의 권고와 지금의 개발 계획 사이에 논의가 있다"는 정도로만 말하고 최근 보도를 확인하세요. <span class="tag">확인 필요</span></p>
+
+  <h3 id="s3-9">종묘와 조선왕릉</h3>
+  <p class="col">종묘는 신주를, 왕릉은 몸을 모십니다. 그래서 왕릉 답사와 종묘 답사는 한 이야기의 앞뒷면입니다. 예를 들어 영조의 능은 구리 동구릉의 원릉이고, 신주는 종묘 정전의 신실에 있습니다. 조선왕릉은 2009년 40기가 세계유산에 올랐고, 종묘제례는 그 왕릉과 짝을 이루는 의례로 이어집니다. <span class="tag">확인 필요</span> 같은 날 서울 밖의 왕릉 코스와 종묘를 묶을 때는 "혼은 종묘, 몸은 왕릉"이라는 한 문장이 길잡이가 됩니다.</p>
+
+  <h3 id="s3-10">해외 건축가들의 평가로 전해지는 말의 근거</h3>
+  <p class="col">종묘를 소개하는 글에는 "세계적인 건축가들이 감탄했다"는 말이 자주 나옵니다. 이번 조사에서 실명과 원문 발언이 있는 근거는 찾지 못했습니다. 손님에게 말할 때는 아래 수준에 맞춰 표현을 고르세요.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">전해지는 말</th><th scope="col">확인된 근거</th><th scope="col">쓰는 법</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">외국의 세계적 건축가가 극찬했다</th><td>실명과 원문이 없음. 한 칼럼은 외국의 유명 건축가가 감탄했다는 소식이 전해진다고만 적고, 이를 호들갑으로 보는 시각도 함께 소개</td><td>"극찬했다고 전해진다"로 쓰지 말고 아예 쓰지 않는 편이 안전</td></tr>
+        <tr><th scope="row">미니멀리즘의 정수, 동양의 판테온</th><td>수사로 쓰이는 표현. 출처가 확인되지 않음</td><td>손님에게 "그렇게 비유하는 사람도 있다"로 한 번만</td></tr>
+        <tr><th scope="row">이코모스가 최고의 건축적 업적으로 평가했다</th><td>1995년 2월 현장 조사단 방문. 평가 문구는 언론 보도 인용</td><td>"등재 심사에서 높이 평가받았다" 정도 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">세계에서 가장 긴 단일 목조 건물</th><td>대백과는 당시 가장 큰 단일 목조 건물이라고 소개, 근거 미확인</td><td>"한 동의 목조 건물로는 매우 긴 편" <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">일본 방문객이 감탄했다</th><td>건축가라고 밝히지 않은 방문객에 대한 한 기사의 언급</td><td>건축가 평가로 쓰지 않음</td></tr>
+        <tr><th scope="row">조선 건축 가운데 가장 정제되고 장엄하다</th><td>국내 건축 칼럼의 평가</td><td>"한국 건축가들이 꼽는다"로 출처 수준을 밝혀 말함</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-4"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">종묘는 "임금이 제사 전에 걷던 순서"를 따라 걸으면 쉽습니다. 입구의 연못에서 향대청과 재궁을 지나 신로를 따라 정전에 이르고, 영녕전과 부속 건물로 마무리합니다. 정차 지점마다 보이는 것 하나를 앞 절 이야기에 묶었습니다. 실제 걷는 순서와 개방 구역, 해설 관람의 동선은 출장 전에 다시 확인해야 합니다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 외대문과 연못 <span class="han">外大門 Oedaemun Gate, pond</span></h3>
+  <p class="col">종묘 입구에서 먼저 외대문(바깥 대문)을 지나고, 길 한편에 연못 둘이 있습니다. 서울신문 기사는 네모난 연못이 땅, 가운데의 둥근 섬이 하늘을 뜻한다고 설명합니다. 섬에는 소나무가 아니라 향나무가 자랍니다. 연못은 화재에 대비한 물 저장 구실도 했다고 합니다.</p>
+  <figure>
+    <img src="img/jm-pond.jpg" width="1280" height="960" loading="lazy" alt="종묘 입구 쪽 네모난 연못과 가운데의 둥근 섬">
+    <figcaption>종묘 연못
+      <span class="credit">사진: G41rn8 · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 네모난 연못 가운데의 둥근 섬과 향나무.</li>
+    <li><strong>이어지는 이야기:</strong> 땅은 네모나고 하늘은 둥글다는 생각, 도성 동쪽 언덕 아래에 자리한 종묘의 터(3절 도성 계획에서의 자리).</li>
+    <li><strong>다음 자리로:</strong> "이제 임금이 제사 전에 먼저 들르던 건물로 가겠습니다. 향과 축문을 준비하던 곳입니다."</li>
+  </ul>
+
+  <h3 id="s4-2">② 향대청과 망묘루 <span class="han">香大廳, 望廟樓 Hyangdaecheong</span></h3>
+  <p class="col">향대청은 제사에 쓸 향과 축문, 제물을 보관하고 준비하던 곳입니다. 안내 자료에 따르면 종묘 건물 가운데 거의 유일하게 내부까지 볼 수 있는 곳이라서, 신실의 배치를 그린 그림 같은 설명물이 함께 놓여 있습니다. 망묘루는 향대청 구역의 누마루 건물입니다. 이름은 "사당을 바라보는 누각"이라는 뜻이지만, 임금이 실제로 이곳에서 제사를 지켜보았는지는 의문이라고 보는 시각도 있습니다. 향대청 뒤쪽에는 공민왕 신당이 있습니다.</p>
+  <figure>
+    <img src="img/jm-hyangdaecheong.jpg" width="1280" height="857" loading="lazy" alt="향대청과 망묘루가 있는 구역 전경">
+    <figcaption>향대청 일대
+      <span class="credit">사진: Naturehead · 퍼블릭 도메인</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 내부까지 볼 수 있는 향대청과 신실 배치를 그린 설명물.</li>
+    <li><strong>이어지는 이야기:</strong> 정전 19실과 영녕전 16칸의 배치(3절 정전과 영녕전), 제사에 쓰는 향과 축문(3절 종묘제례의 축문).</li>
+    <li><strong>다음 자리로:</strong> "제사 전날 임금과 세자가 하룻밤 머물며 몸과 마음을 가다듬던 곳으로 이어 가겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-3">③ 재궁 <span class="han">齋宮 Jaegung</span></h3>
+  <p class="col">제사 전날 임금과 세자가 머물며 몸과 마음을 정갈하게 하던 곳입니다. 재궁에서 하룻밤을 지낸 임금과 세자는 재궁 서문으로 나와 정전 동문으로 들어갔습니다. 가운데 건물이 임금의 방이라서 다른 건물보다 기와와 세부가 정성스럽게 만들어져 있습니다. 재궁 쪽에서는 정전의 기둥 사이로 건물 전체가 비스듬히 보이도록 동쪽 월랑을 비워 두었다는 건축 칼럼의 해석이 있습니다.</p>
+  <figure>
+    <img src="img/jm-jaegung.jpg" width="1280" height="960" loading="lazy" alt="재궁 문 쪽에서 본 임금의 방 어재실">
+    <figcaption>재궁 문에서 본 어재실
+      <span class="credit">사진: 올리브 가지 · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 재궁 문에서 바라본 가운데 건물, 임금의 방(어재실).</li>
+    <li><strong>이어지는 이야기:</strong> 임금이 직접 첫 잔을 올리는 것이 원칙이었던 제사(3절 종묘제례), 재궁 서문에서 정전 동문으로 가던 길.</li>
+    <li><strong>다음 자리로:</strong> "제사 날 아침, 임금은 이 문을 나와 돌길로 들어섰습니다. 그 길이 세 갈래로 나뉘어 있는 것을 보세요."</li>
+  </ul>
+
+  <h3 id="s4-4">④ 세 갈래 돌길 <span class="han">神路 Sinro</span></h3>
+  <p class="col">정전 쪽으로 들어서면 거친 돌을 깐 길이 세 줄로 나뉩니다. 가운데는 약간 높고 폭이 넓은 신로, 나머지 둘은 임금의 길과 세자의 길입니다. 서울신문 기사는 들어가는 방향에서 왼쪽을 어로, 오른쪽을 세자로라고 설명합니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">길</th><th scope="col">이름</th><th scope="col">누가 다니는가</th><th scope="col">손님에게</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">가운데</th><td>신로(神路)</td><td>신주와 조상의 혼령</td><td>밟지 말고 가장자리로 걷습니다</td></tr>
+        <tr><th scope="row">한쪽</th><td>어로(御路)</td><td>임금</td><td>지금은 관람객이 걸을 수 있습니다</td></tr>
+        <tr><th scope="row">다른 쪽</th><td>세자로</td><td>왕세자</td><td>지금은 관람객이 걸을 수 있습니다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="terms-box col">
+    <p><strong>방향은 단정하지 않습니다</strong></p>
+    <ul>
+      <li>초안에는 동쪽이 임금, 서쪽이 세자라고 적혀 있었으나, 동서 방위를 직접 확인한 자료를 찾지 못했습니다. 서울신문은 어로가 왼쪽, 세자로가 오른쪽이라고 적습니다. 현장에서는 "가운데 높은 길이 신로"만 확실히 말하세요.</li>
+      <li>길이 거친 박석으로 되어 있는 까닭을 한 칼럼은 걸음을 신중하게 하고 햇빛의 난반사를 줄이려는 뜻이라고 설명합니다. 높은 사람도 천천히 걸으라는 뜻으로 풀이하기도 합니다.</li>
+    </ul>
+  </div>
+  <figure>
+    <img src="img/jm-path.jpg" width="1280" height="512" loading="lazy" alt="문 사이로 멀리 보이는 정전과 돌길">
+    <figcaption>문 사이로 본 정전
+      <span class="credit">사진: 문화재청 · KOGL Type 1</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 가운데 높은 신로와 양옆의 두 길. 머리 사진의 돌길과 같은 길입니다.</li>
+    <li><strong>이어지는 이야기:</strong> 몸은 왕릉에, 혼은 종묘에 모신다는 생각(1절 여는 질문, 3절 사당과 무덤은 다릅니다). 신로는 혼령이 다니는 길이라 임금도 가장자리 길을 걸었습니다.</li>
+    <li><strong>다음 자리로:</strong> "이 길의 끝에서 한 동의 긴 건물을 만납니다. 신실이 몇 칸인지 세어 보며 가겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 정전 <span class="han">正殿 Jeongjeon Hall</span> (국보)</h3>
+  <p class="col">정전은 월대 위에 길게 앉아 있는 건물입니다. 정면 길이는 101m로, 한 동의 목조 건물로는 매우 깁니다. 한국민족문화대백과는 당시 세계에서 가장 큰 단일 목조 건물 가운데 하나라고 소개하나, 이 표현의 근거 자료는 확인하지 못했습니다. <span class="tag">확인 필요</span> 안내할 때는 "우리나라에서 가장 긴 목조 건물 가운데 하나"라는 정도로 말하는 편이 안전합니다.</p>
+  <figure>
+    <img src="img/jm-wolde.jpg" width="1280" height="960" loading="lazy" alt="정전 앞에 넓게 쌓은 돌 기단 월대">
+    <figcaption>정전 앞 월대
+      <span class="credit">사진: sean · CC BY-SA 2.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>월대(月臺):</strong> 건물 앞에 낮게 쌓은 넓은 돌 기단입니다. 하월대는 좌우 109m, 앞뒤 69m라고 합니다. 인간의 영역과 신의 영역을 가르는 경계로 풀이합니다.</li>
+    <li><strong>신실:</strong> 신실 하나가 한 칸이고 구조가 매우 단순합니다. 같은 칸이 19번 되풀이되어 길고 수평적인 건물이 됩니다. 다만 칸마다 신주를 놓는 감실, 신주를 얹는 구조는 이 자료들로 자세히 확인하지 못했습니다. <span class="tag">확인 필요</span></li>
+    <li><strong>문:</strong> 정전에는 문이 세 곳입니다. 신문은 신주가 드나들 때만 여는 문이고 가운데 신로와 이어집니다. 나머지 둘은 제사 때 쓰는 출입문이며, 동문은 임금이 재궁에서 몸을 씻은 뒤 들어가던 문입니다.</li>
+    <li><strong>지붕:</strong> 합각이나 화려한 공포 없이 긴 맞배지붕을 얹었습니다. 한국민족문화대백과는 정전과 영녕전 모두 이익공 양식의 맞배지붕이라고 적습니다.</li>
+    <li><strong>기둥:</strong> 붉은 기둥이 같은 간격으로 되풀이됩니다. 세대가 이어진다는 뜻으로 읽는 해석이 있습니다.</li>
+  </ul>
+  <h4>왜 장식이 없는가</h4>
+  <p class="col">건물의 격으로 보면 궁궐 정전만큼 화려한 장식이 어울리지만, 이곳은 조상에게 제사하는 엄숙한 자리라서 색과 무늬를 아꼈다고 풀이합니다. 신문에서 정전을 바라보면 한눈에 다 들어오지 않도록 배치해, 사람이 건물 크기에 압도되도록 했다고 보는 시각도 있습니다. 화려한 궁을 보고 온 손님에게 "왜 여기는 장식이 없을까"를 먼저 묻고 시작하면 대화가 쉽게 풀립니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 19칸이 되풀이되는 긴 지붕선과 같은 간격의 붉은 기둥. 기둥의 흘림이 11칸 부분과 덧붙인 부분에서 다릅니다.</li>
+    <li><strong>이어지는 이야기:</strong> 7칸에서 19칸으로 늘어난 증축(2절 연표, 3절 정전 증축의 역사), 101m와 49위(1절 외울 것).</li>
+    <li><strong>다음 자리로:</strong> "정전 앞 하월대 양옆에도 작은 건물이 있습니다. 임금과 함께 이 마당에 모셔진 사람들의 집입니다."</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 공신당과 칠사당 <span class="han">功臣堂, 七祀堂</span></h3>
+  <p class="col">정전 앞 하월대의 동쪽에는 공신당이 있습니다. 16칸 건물에 나라에 공을 세운 신하 83위의 신주를 모십니다. 임금이 모셔진 같은 마당에 신하가 함께 모셔지는 것은 큰 영예였습니다. 서울시 자료는 임금 한 분마다 2명에서 7명의 공신이 짝지어졌고, 그 예로 황희와 이황을 듭니다. 공신당은 정전이 늘어날 때마다 같이 늘어나 지금의 16칸이 되었습니다.</p>
+  <p class="col">하월대 서쪽의 칠사당은 공신당보다 작은 건물입니다. 사명(司命), 사호(司戶) 같은 일곱 신에게 제사 올리는 곳으로, 민간 신앙에서 온 신들이 국가 제사에 들어온 사례로 설명합니다. 위치를 공신당 서쪽 회랑으로 적는 안내도 있어 설명이 조금 엇갈립니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 하월대 동쪽의 긴 16칸 건물과 서쪽의 작은 건물.</li>
+    <li><strong>이어지는 이야기:</strong> 정전이 늘어날 때 함께 늘어난 건물(3절 정전 증축의 역사).</li>
+    <li><strong>다음 자리로:</strong> "정전 서쪽 문으로 나가면 또 하나의 사당이 이어집니다. 정전에 다 모시지 못한 분들의 집입니다."</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 영녕전 <span class="han">永寧殿 Yeongnyeongjeon Hall</span></h3>
+  <p class="col">정전 서쪽 문으로 나가면 영녕전으로 이어집니다. 가운데 태실 4칸에는 태조의 4대조와 왕비들이 모셔져 있고, 그 양쪽으로 협실이 각각 6칸씩 늘어서 모두 16칸입니다. 가운데 4칸의 지붕이 높고 양쪽이 한 단 낮아, 정전보다 위계가 있는 모양새입니다.</p>
+  <figure>
+    <img src="img/jm-yeongnyeongjeon.jpg" width="1280" height="806" loading="lazy" alt="가운데 네 칸의 지붕이 높은 영녕전">
+    <figcaption>영녕전. 가운데 네 칸의 지붕이 높습니다
+      <span class="credit">사진: Bgag · CC0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 가운데 4칸이 높고 양쪽이 한 단 낮은 3단 지붕.</li>
+    <li><strong>이어지는 이야기:</strong> 1421년 정종의 신주를 모실 자리가 모자라 세종이 지은 별묘(2절 연표), 조천으로 옮겨 온 임금들(3절 누가 정전에 남고 누가 영녕전으로 가는가).</li>
+    <li><strong>다음 자리로:</strong> "제사에 쓸 음식은 어디서 만들었을까요? 정전 북동쪽의 건물로 가 보겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-8">⑧ 전사청과 제기고 <span class="han">典祀廳</span></h3>
+  <p class="col">전사청은 제사 음식을 준비하고 제기를 보관하던 곳으로, 정전 북동쪽에 있습니다. 안마당을 둘러싼 네모난 구조이고 제물로 쓸 짐승을 잡고 살피는 시설이 함께 있었습니다. 제기고는 영녕전 북동쪽에 있습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 안마당을 둘러싼 ㅁ자 구조.</li>
+    <li><strong>이어지는 이야기:</strong> 진찬과 철변두 같은 음식 올리고 거두는 절차(3절 종묘제례의 절차 표).</li>
+    <li><strong>다음 자리로:</strong> "마지막으로 조선 왕실의 사당 안에 앞 왕조 임금을 모신 작은 건물이 있습니다. 향대청 뒤쪽입니다."</li>
+  </ul>
+
+  <h3 id="s4-9">⑨ 공민왕 신당 <span class="han">恭愍王神堂</span></h3>
+  <p class="col">향대청 뒤쪽에 있는 작은 맞배지붕 건물입니다. 정식 이름은 「고려 공민왕 영정 봉안지당」으로, 안쪽 감실에 공민왕과 노국대장공주의 영정을 모셔 두었습니다. 종묘를 지을 때 함께 세웠다고 전하고, 임진왜란 때 불탄 뒤 다시 지었습니다. 조선 왕실의 사당에 앞 왕조의 임금이 있는 까닭은 설이 갈립니다. 고려 왕통을 이어 개혁을 시도한 마지막 임금에게 예를 표했다는 해석, 조선을 연 사람들이 공민왕 때 힘을 얻었기 때문이라는 해석이 있고, 한 자료는 이를 단정할 수 없다고 합니다. 1994년부터는 지역 주민 단체가 해마다 이곳에서 추모 제사를 지냅니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 작은 맞배지붕 건물과 안쪽 영정(말 타는 그림의 휘장은 복제).</li>
+    <li><strong>이어지는 이야기:</strong> 종묘를 지을 때 함께 세웠다는 전승과 임진왜란 뒤 재건(2절 임진왜란과 1608년의 재건).</li>
+    <li><strong>다음 자리로:</strong> "이것으로 종묘를 한 바퀴 돌았습니다. 마지막으로 이 건물과 의례가 어떻게 세계유산이 되었는지 말씀드리며 마치겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-10">건물 한눈에 보기</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">건물</th><th scope="col">쓰임</th><th scope="col">볼 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">외대문, 연못</th><td>입구</td><td>네모난 연못과 둥근 섬(땅과 하늘)</td></tr>
+        <tr><th scope="row">향대청, 망묘루</th><td>향, 축문, 제물 보관과 준비</td><td>신실 배치도, 누마루</td></tr>
+        <tr><th scope="row">재궁</th><td>제사 전날 임금과 세자의 재계</td><td>임금 방, 정전 동문으로 가는 길</td></tr>
+        <tr><th scope="row">정전</th><td>역대 임금과 왕비 49위</td><td>월대, 19칸 지붕선, 기둥</td></tr>
+        <tr><th scope="row">공신당</th><td>공신 83위(16칸)</td><td>하월대 동쪽</td></tr>
+        <tr><th scope="row">칠사당</th><td>일곱 소신에게 제사</td><td>하월대 서쪽</td></tr>
+        <tr><th scope="row">영녕전</th><td>조천된 임금과 왕비 34위(자료에 따라 다름)</td><td>가운데 4칸이 높은 지붕</td></tr>
+        <tr><th scope="row">전사청, 제기고</th><td>제사 음식과 제기</td><td>ㅁ자 구조</td></tr>
+        <tr><th scope="row">공민왕 신당</th><td>고려 공민왕과 노국대장공주 영정</td><td>말 타는 그림의 휘장(복제)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 id="h2-5"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 "임금도 밟지 않는 가운데 돌길 끝의 건물에는 왜 시신이 아니라 나무패가 모셔져 있을까요?"에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 봅니다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>유교에서는 사람이 죽으면 혼(魂)은 하늘로 올라가고 백(魄)은 땅으로 돌아간다고 봅니다. 그래서 시신은 왕릉에 묻고, 혼이 깃든다고 본 나무패 신주를 종묘에 모셨습니다. 가운데 높은 돌길 신로는 그 신주와 혼령이 다니는 길이어서 임금과 세자도 양옆의 어로와 세자로로 걸었습니다. 끝에 있는 정전에는 49위, 영녕전에는 34위가 모셔져 있고, 정전은 처음 7칸이던 것이 임금이 늘 때마다 이어 붙어 1836년에 19칸, 101m가 되었습니다. (근거: 3절 사당과 무덤은 다릅니다, 3절 정전 증축의 역사, 4절 ④)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>"앞에 보이는 긴 건물이 종묘 정전입니다. 이곳에 왕이 묻혀 있다고 생각하기 쉽지만 무덤이 아닙니다. 유교에서는 몸은 땅으로, 혼은 하늘로 간다고 봅니다. 몸은 왕릉에 묻고, 혼이 깃든 나무패 신주를 이곳에 모셨습니다. 그래서 가운데 돌길은 신주와 혼령이 다니는 길이어서 밟지 않습니다. 왜 이 건물이 이렇게 길고 장식이 없는지, 지금부터 걸으며 이야기해 드리겠습니다."</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어집니다.</p>
+  <div class="terms-box col">
+    <p>"종묘는 조선 왕조의 역대 임금과 왕비의 신주를 모시고 제사를 지내던 왕실 사당입니다. 1394년 한양으로 도읍을 옮긴 태조가 이듬해 9월 정전 7칸을 완성했고, 경복궁 동쪽에 종묘, 서쪽에 사직단을 두는 좌묘우사의 원칙을 따랐습니다. <span class="tag">줄일 때 생략</span> 종묘와 사직을 합쳐 부른 말이 나라를 뜻하는 종묘사직입니다.</p>
+    <p>이 건물이 길어진 까닭은 임금이 늘 때마다 옆으로 이어 붙였기 때문입니다. 처음 7칸이 1546년 11칸, 1726년 15칸, 1836년 19칸이 되어 정면이 101m입니다. 기둥을 보면 덧붙인 부분의 모양이 조금 다릅니다. <span class="tag">줄일 때 생략</span> 1421년에는 정종의 신주를 모실 자리가 모자라 세종이 서쪽에 영녕전을 따로 지었습니다.</p>
+    <p>정전에는 공이 큰 임금과 가까운 대수의 임금이 남고, 대수가 지나면 영녕전으로 옮깁니다. 조선 임금은 27명인데 쫓겨난 연산군과 광해군의 신주는 두 곳 어디에도 없습니다. 정전에 49위, 영녕전에 34위가 모셔져 있습니다.</p>
+    <p>1592년 임진왜란 때 정전과 영녕전이 모두 불탔고, 1608년에 다시 지었습니다. <span class="tag">줄일 때 생략</span> 근대에는 일제강점기에 창경궁과 종묘 사이에 도로가 나 담장이 끊겼다가, 2022년 7월 22일 도로를 지하로 넣어 다시 이었습니다. 2020년부터 5년 걸린 정전 보수를 마치고 2025년 4월 20일 신주를 정전으로 다시 모시는 환안제가 열렸습니다.</p>
+    <p>이곳의 값은 건물과 의례가 함께 남았다는 점입니다. 건물은 1995년 세계유산, 제사와 음악은 2001년 유네스코 무형유산 걸작으로 선정되었습니다. 이제 신로 양옆 길로 들어가 정전과 영녕전을 차례로 보겠습니다. 큰 소리 대신 낮은 목소리로 걸어 주십시오."</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답의 뼈대</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">여기에 왕이 묻혀 있나요</th><td>아닙니다. 몸은 왕릉, 혼이 깃든 신주는 종묘. 유교의 혼과 백 이야기로 시작합니다.</td><td>3절 사당과 무덤은 다릅니다</td></tr>
+        <tr><th scope="row">└ 꼬리: 신주는 무엇으로 만드나요?</th><td>단단한 밤나무로 만들고 구하기 어려우면 뽕나무를 쓴다고 합니다. 완성하면 비단으로 싸서 독이라는 함에 넣어 감실에 모십니다.</td><td>3절 신주</td></tr>
+        <tr><th scope="row">왜 이렇게 건물이 길죠</th><td>임금이 늘 때마다 옆으로 이어 붙였습니다. 7칸(1395) → 11칸(1546) → 15칸(1726) → 19칸(1836).</td><td>3절 정전 증축의 역사</td></tr>
+        <tr><th scope="row">└ 꼬리: 증축한 흔적이 보이나요?</th><td>한 건축 칼럼은 11칸 부분의 기둥에 배흘림이 보이고 덧붙인 부분은 민흘림에 가깝다고 설명합니다.</td><td>3절 정전 증축의 역사</td></tr>
+        <tr><th scope="row">조선 임금이 모두 있나요</th><td>연산군과 광해군은 쫓겨나 신주가 없습니다. 27명 가운데 25명과 추존 9명이 정전과 영녕전에 나뉘어 모셔져 있습니다.</td><td>3절 종묘에 없는 임금</td></tr>
+        <tr><th scope="row">└ 꼬리: 추존된 임금은 누구인가요?</th><td>태조의 4대조(목조, 익조, 도조, 환조), 덕종, 원종, 진종, 장조가 영녕전에 있고, 효명세자는 문조로 추존되어 정전 쪽에 있습니다.</td><td>3절 추존된 임금</td></tr>
+        <tr><th scope="row">왜 장식이 없죠</th><td>조상에게 제사하는 엄숙한 곳이라 색과 무늬를 아꼈습니다. 월대와 박석과 반복되는 기둥으로 분위기를 만듭니다.</td><td>4절 ⑤</td></tr>
+        <tr><th scope="row">가운데 길을 걸어도 되나요</th><td>아닙니다. 신로는 신주와 혼령이 다니는 길입니다. 양옆 어로와 세자로로 걷습니다.</td><td>4절 ④</td></tr>
+        <tr><th scope="row">└ 꼬리: 어로는 어느 쪽인가요?</th><td>자료로 방위를 확인하지 못했습니다. 서울신문은 들어가는 방향에서 왼쪽이 어로, 오른쪽이 세자로라고 적습니다.</td><td>4절 ④</td></tr>
+        <tr><th scope="row">왜 세계유산인가요</th><td>유교 왕실 사당의 훌륭한 사례(기준 iv)이고, 건물과 제사와 음악이 함께 남았습니다.</td><td>3절 유네스코 세계유산과 무형유산</td></tr>
+        <tr><th scope="row">지금도 제사를 지내나요</th><td>네. 5월 첫째 일요일에 종묘대제를 봉행합니다. 11월 제사 여부와 일정은 확인이 필요합니다. <span class="tag">확인 필요</span></td><td>3절 종묘제례</td></tr>
+        <tr><th scope="row">└ 꼬리: 어떤 음악이 연주되나요?</th><td>세종이 만든 보태평(문덕)과 정대업(무덕)이 중심입니다. 64명이 추는 팔일무가 함께합니다.</td><td>3절 종묘제례악</td></tr>
+        <tr><th scope="row">영녕전은 정전과 뭐가 다르죠</th><td>정전은 공이 큰 임금과 가까운 대수의 임금, 영녕전은 대수가 지나 옮겨 온 임금과 태조 4대조입니다.</td><td>3절 정전과 영녕전</td></tr>
+        <tr><th scope="row">└ 꼬리: 영녕전에는 몇 위가 모셔져 있나요?</th><td>34위로 안내하는 곳이 많지만 자료에 따라 32위, 33위로도 적습니다. 손님에게는 "30여 위"라고 말합니다.</td><td>3절 정전과 영녕전</td></tr>
+        <tr><th scope="row">세계적인 건축가가 극찬했다던데 누구죠</th><td>실명이 확인되는 자료를 찾지 못했습니다. "그렇게 전하기도 한다"로 두거나 말하지 않습니다.</td><td>3절 해외 건축가들의 평가로 전해지는 말의 근거</td></tr>
+        <tr><th scope="row">종묘와 창경궁이 이어졌다던데요</th><td>1931~1932년 무렵 도로로 끊겼다가 2022년 7월 22일 도로를 지하로 넣고 담장길로 다시 이었습니다.</td><td>2절 시대별 이야기</td></tr>
+        <tr><th scope="row">└ 꼬리: 신주는 공사 동안 어디에 있었나요?</th><td>창덕궁 옛 선원전에 모셨다가 2025년 4월 20일 환안제로 정전에 다시 모셨습니다. 155년 만의 환안이었습니다.</td><td>2절 시대별 이야기</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-5">부산과 이어 말하기</h3>
+  <p class="col">부산에서 온 손님이라면 1592년 임진왜란이 부산진과 동래성에서 시작되었다는 이야기와 이어 말할 수 있습니다. 같은 전쟁에서 이곳 종묘도 불탔고 1608년에 다시 지었습니다. 집안 제사의 가장 큰 모양이 종묘라고 비교하는 것도 쉽습니다. (근거: 2절 시대별 이야기)</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-6"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">원고의 관람 시간은 50~60분입니다. 평일은 정해진 시각에 해설사와 함께 들어가고 주말과 공휴일은 자유 관람이므로, 아래는 자유 관람일 기준의 가정입니다. 해설 관람일에는 해설사의 동선을 따르는지 확인합니다. 시간 배분은 가정이며 현장에서 다시 잽니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">예정 60분(가정)</th><th scope="col">20분 단축, 40분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤→⑥→⑦. 관심에 따라 ⑧ ⑨를 겉에서 짚음</td><td>①→④→⑤→⑦. ② ③은 지나가며 한 문장</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>④ 신로 앞에서 30초 도입, ⑤ 정전 월대 앞에서 3분 해설</td><td>④ 신로 앞에서 '줄일 때 생략'을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음). 시간이 남으면 보태평과 정대업을 ⑤에서</td><td>공신당과 칠사당, 전사청, 공민왕 신당, 추존 임금 명단, 정전 증축의 세부 연도, 세운4구역 개발 이야기, 건축가 평가 이야기</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">고를 이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">조선 왕실·유교 문화</th><td>④ ⑤ ⑦</td><td>혼과 백, 신주, 부묘와 조천, 종묘에 없는 연산군과 광해군</td></tr>
+        <tr><th scope="row">건축</th><td>⑤ ③</td><td>7칸에서 19칸으로 늘어난 증축, 월대와 박석, 장식 없는 건물, 맞배지붕</td></tr>
+        <tr><th scope="row">음악·무형유산</th><td>⑤ 앞 마당</td><td>종묘제례 절차, 보태평과 정대업, 팔일무 64명, 2001년 선정</td></tr>
+        <tr><th scope="row">근현대사·도시</th><td>④ 입구 쪽</td><td>1931~1932년 도로로 끊긴 담장, 2022년 복원, 2025년 환안제</td></tr>
+        <tr><th scope="row">세계유산 관심</th><td>⑤ ⑦</td><td>1995년 기준 (iv), 건물과 의례가 함께 남은 점, 왕릉과의 짝</td></tr>
+        <tr><th scope="row">부산에서 온 손님</th><td>⑤</td><td>임진왜란에 불타 1608년 재건한 이야기, 집안 제사와의 비교</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">현장 요령</h3>
+  <ul class="col">
+    <li><strong>시간:</strong> 50~60분. 평일은 정해진 시각에 해설사와 함께 들어가고, 주말과 공휴일은 자유 관람입니다. 화요일은 쉽니다. 시간대와 요금은 자주 바뀌므로 출발 전에 확인하세요. <span class="tag">확인 필요</span></li>
+    <li><strong>"모든 왕이 다 있느냐":</strong> 연산군과 광해군의 신주는 없다는 답을 준비하세요. 평가는 덧붙이지 않고 사실만 말합니다.</li>
+    <li><strong>볼거리가 적다고 느끼는 손님:</strong> 들어가기 전에 "혼과 몸" 이야기를 해 두면 빈 마당이 다르게 보입니다. 정전 앞에서는 "이 건물이 처음엔 7칸이었다"를 먼저 말하세요.</li>
+    <li><strong>조용히:</strong> 큰 소리로 설명하지 말고 마당 가장자리에 모아 짧게 말합니다. 신로는 밟지 않도록 한 번 더 일러 줍니다.</li>
+    <li><strong>숫자는 쉬운 것만:</strong> 101m, 19칸, 49위만 기억해도 충분합니다. 영녕전의 위 수는 자료마다 달라 "30여 위"라고 말하는 편이 안전합니다.</li>
+    <li><strong>창경궁과 묶기:</strong> 2022년 이후 창경궁에서 종묘까지 걸을 수 있습니다. 순서는 창경궁을 먼저 보고 담장길로 종묘에 가는 편이 이야기가 이어집니다.</li>
+  </ul>
+
+  <h3 id="s6-4">현장 실무</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">상태</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">단체 버스 하차·주차</th><td>하차 위치와 주차 가능 여부</td><td><span class="tag">확인 필요</span> 종묘 공식 안내</td></tr>
+        <tr><th scope="row">대기·재집결</th><td>찾기 쉬운 곳을 하나 정해 손님에게 사진으로 보여 줍니다. 후보: 입구 연못 앞(4절 ①)</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">우천·혼잡</th><td>실내 대안과 해설 관람 시각별 인원</td><td><span class="tag">확인 필요</span> 종묘 공식 안내, 원고에 없음</td></tr>
+        <tr><th scope="row">화장실·식사</th><td>위치와 단체 식사 가능한 곳</td><td><span class="tag">확인 필요</span> 원고에 없음</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-5">운영시간·휴무·요금·예약</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">운영시간</th><td>평일 해설 관람, 주말과 공휴일 자유 관람. 시간대는 바뀌므로 <span class="tag">확인 필요</span></td><td>국가유산청 궁능유적본부 종묘 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">휴무</th><td>화요일 휴관으로 안내됩니다(원고). <span class="tag">확인 필요</span></td><td>국가유산청 궁능유적본부 종묘 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">요금</th><td>원고에 금액이 없습니다. <span class="tag">확인 필요</span></td><td>국가유산청 궁능유적본부 종묘 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">예약</th><td>평일 해설 관람의 예약 필요 여부와 단체 관람 방법 <span class="tag">확인 필요</span></td><td>국가유산청 궁능유적본부 종묘 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">종묘대제 일정</th><td>5월 첫째 일요일 연 1회(유네스코 설명). 국내 보도의 11월 제사는 <span class="tag">확인 필요</span></td><td>국가유산청 공지, UNESCO ICH</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">개방 구역·보수</th><td>정전 보수는 2025년 4월에 마무리되었습니다. 현재 개방 구역은 <span class="tag">확인 필요</span></td><td>국가유산청 궁능유적본부 종묘 공식 안내, 현장</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-7"><span class="num">7</span>영어 용어</h2>
+  <h3 id="s7-1">건물과 공간</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>종묘</td><td>Jongmyo Shrine, Royal Ancestral Shrine</td></tr>
+        <tr><td>정전</td><td>Jeongjeon, Main Hall</td></tr>
+        <tr><td>영녕전</td><td>Yeongnyeongjeon, Hall of Eternal Peace</td></tr>
+        <tr><td>신실</td><td>spirit chamber</td></tr>
+        <tr><td>월대</td><td>raised stone platform, terrace</td></tr>
+        <tr><td>신로</td><td>spirit path</td></tr>
+        <tr><td>어로</td><td>king's path</td></tr>
+        <tr><td>세자로</td><td>crown prince's path</td></tr>
+        <tr><td>공신당</td><td>Hall of Meritorious Subjects</td></tr>
+        <tr><td>칠사당</td><td>Hall of the Seven Deities</td></tr>
+        <tr><td>재궁</td><td>Jaegung, ritual purification hall</td></tr>
+        <tr><td>향대청</td><td>Hyangdaecheong, incense and offerings hall</td></tr>
+        <tr><td>전사청</td><td>Jeonsacheong, ritual food preparation hall</td></tr>
+        <tr><td>맞배지붕</td><td>gable roof</td></tr>
+        <tr><td>사직단</td><td>altar to the gods of earth and grain</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-2">개념</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>신주</td><td>spirit tablet</td></tr>
+        <tr><td>혼과 백</td><td>soul (hon) and corporeal spirit (baek)</td></tr>
+        <tr><td>유교</td><td>Confucianism</td></tr>
+        <tr><td>효</td><td>filial piety</td></tr>
+        <tr><td>좌묘우사</td><td>shrine on the left, altar on the right</td></tr>
+        <tr><td>종묘사직</td><td>royal shrine and altars, a name for the state</td></tr>
+        <tr><td>부묘</td><td>enshrinement of a tablet in the shrine</td></tr>
+        <tr><td>조천</td><td>transfer of a tablet to Yeongnyeongjeon</td></tr>
+        <tr><td>세실, 불천위</td><td>tablet kept permanently in the main hall</td></tr>
+        <tr><td>추존</td><td>posthumous elevation to kingship</td></tr>
+        <tr><td>묘호</td><td>temple name</td></tr>
+        <tr><td>환안제</td><td>ceremony of returning the tablets</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-3">제례와 음악, 유산</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>종묘제례</td><td>Jongmyo Jerye, royal ancestral ritual</td></tr>
+        <tr><td>종묘제례악</td><td>Jongmyo Jeryeak, ritual music</td></tr>
+        <tr><td>보태평</td><td>Botaepyeong, music of preserving peace</td></tr>
+        <tr><td>정대업</td><td>Jeongdaeop, music of establishing the great enterprise</td></tr>
+        <tr><td>일무</td><td>ritual line dance</td></tr>
+        <tr><td>초헌, 아헌, 종헌</td><td>first, second, final offering of wine</td></tr>
+        <tr><td>음복</td><td>drinking the blessed wine</td></tr>
+        <tr><td>축문</td><td>prayer text</td></tr>
+        <tr><td>세계유산</td><td>World Heritage Site</td></tr>
+        <tr><td>인류무형문화유산</td><td>Intangible Cultural Heritage of Humanity</td></tr>
+        <tr><td>조선왕릉</td><td>Royal Tombs of the Joseon Dynasty</td></tr>
+        <tr><td>국보, 사적</td><td>National Treasure, Historic Site</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-8"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 봅니다.</p>
+  <details class="col">
+    <summary>1. 종묘에는 왜 왕의 시신이 없나요?</summary>
+    <p>유교에서는 혼은 하늘로, 몸(백)은 땅으로 간다고 봅니다. 몸은 왕릉에 묻고 혼이 깃든 나무패인 신주를 종묘에 모십니다. (근거: 1절 외울 것, 3절 사당과 무덤은 다릅니다)</p>
+  </details>
+  <details class="col">
+    <summary>2. 정전은 몇 칸에서 몇 칸으로 늘었고, 어느 해에 늘었나요?</summary>
+    <p>1395년 7칸에서 시작해 1546년 11칸, 1592년 불탄 뒤 1608년 11칸 재건, 1726년 15칸, 1836년 19칸(정면 101m)이 되었습니다. (근거: 2절 연표, 3절 정전 증축의 역사)</p>
+  </details>
+  <details class="col">
+    <summary>3. 영녕전은 누가 언제 왜 지었나요?</summary>
+    <p>1421년 세종 때 정종의 신주를 모실 자리가 모자라 정전을 늘리는 대신 서쪽에 따로 지었습니다. 처음에는 8칸이었고 지금은 16칸입니다. (근거: 2절 시대별 이야기, 3절 정전 증축의 역사)</p>
+  </details>
+  <details class="col">
+    <summary>4. 종묘에 신주가 없는 임금은 누구이고 왜 없나요?</summary>
+    <p>연산군과 광해군입니다. 신하들에게 쫓겨나 묘호가 없고 신주도 종묘에 모셔지지 않았습니다. 각각 중종반정(1506년)과 인조반정(1623년)으로 물러났습니다. (근거: 3절 종묘에 없는 임금)</p>
+  </details>
+  <details class="col">
+    <summary>5. 신로, 어로, 세자로는 각각 누가 다니는 길이고 손님에게 무엇을 일러 주나요?</summary>
+    <p>가운데 높은 신로는 신주와 혼령의 길이라 밟지 않고, 어로는 임금, 세자로는 왕세자의 길입니다. 방위는 단정하지 않고 "가운데 높은 길이 신로"만 확실히 말합니다. (근거: 4절 ④)</p>
+  </details>
+  <details class="col">
+    <summary>6. 종묘제례악의 두 곡과 춤의 특징은?</summary>
+    <p>세종이 만든 보태평(조상의 학문과 덕, 문무)과 정대업(조상의 무공, 무무)입니다. 세조가 1464년 무렵 종묘제례악으로 채택했고, 일무는 8줄 8명 64명이 춥니다. (근거: 3절 종묘제례악)</p>
+  </details>
+  <details class="col">
+    <summary>7. 종묘가 세계유산이 된 해와 기준, 무형유산이 된 해는?</summary>
+    <p>1995년 세계유산(기준 iv), 2001년 인류구전및무형유산 걸작 선정, 2008년 인류무형문화유산 대표목록 등재입니다. (근거: 3절 유네스코 세계유산과 무형유산)</p>
+  </details>
+  <details class="col">
+    <summary>8. 창경궁과 종묘 사이에는 무슨 일이 있었나요?</summary>
+    <p>1931~1932년 무렵 도로가 나 담장이 끊겼고, 서울시가 도로를 지하로 넣어 2022년 7월 22일 담장길로 다시 이었습니다. (근거: 2절 시대별 이야기)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-9"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">원고의 출처</h3>
+  <p class="col">본문은 「서울 주요 관광지 해설 자료」의 종묘 원고를 바탕으로 합니다. 1절의 여는 질문과 외울 것, 2절의 전환점, 4절의 '다음 자리로', 5절의 30초 도입·3분 해설·꼬리 질문, 6절의 일정 가정과 실무 표, 8절은 공부용으로 원고의 사실만 써서 새로 썼습니다.</p>
+
+  <h3 id="s9-2">참고 자료</h3>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>정전 7칸(1395), 11칸(1546), 15칸(1726), 19칸(1836)과 영녕전 8칸, 10칸, 12칸, 16칸, 부속 건물, 1928, 1945, 1969, 1971, 1964, 1975, 1995, 2001 연표</td><td><a href="https://royal.khs.go.kr/ENG/contents/E105010000.do">궁능유적본부, Explore Heritage (Jongmyo)</a></td></tr>
+        <tr><td>세계유산 기준 (iv), 종묘 평가 문구</td><td><a href="https://royal.khs.go.kr/ENG/contents/E105030000.do">궁능유적본부, Jongmyo Shrine 소개</a></td></tr>
+        <tr><td>창건 1394.12~1395.9, 1608 재건, 좌묘우사, 정전과 영녕전 신위 수, 조천</td><td><a href="https://encykorea.aks.ac.kr/Article/E0052928">한국민족문화대백과, 종묘</a></td></tr>
+        <tr><td>정전 국보(1985), 19칸, 수리 2020~2025</td><td><a href="https://encykorea.aks.ac.kr/Article/E0052932">한국민족문화대백과, 종묘 정전</a></td></tr>
+        <tr><td>영녕전 1421, 1608, 1667, 1836, 실별 모신 임금</td><td><a href="https://encykorea.aks.ac.kr/Article/E0052930">한국민족문화대백과, 종묘 영녕전</a></td></tr>
+        <tr><td>종묘제례 절차, 시기, 1975 지정, 망예와 망료</td><td><a href="https://encykorea.aks.ac.kr/Article/E0052933">한국민족문화대백과, 종묘제례</a></td></tr>
+        <tr><td>종묘제례악, 세종 창제, 세조 채택(1464), 일무 64명, 1964 지정</td><td><a href="https://encykorea.aks.ac.kr/Article/E0052934">한국민족문화대백과, 종묘제례악</a></td></tr>
+        <tr><td>신주의 재료, 구조, 독과 감실</td><td><a href="https://encykorea.aks.ac.kr/Article/E0033386">한국민족문화대백과, 신주</a></td></tr>
+        <tr><td>증축 연혁, 공신당 83위, 칠사당, 부묘와 조천, 세실</td><td><a href="https://dh.aks.ac.kr/sillokwiki/index.php/종묘(宗廟)">조선왕조실록사전, 종묘</a></td></tr>
+        <tr><td>유네스코 무형유산 설명(2001 선정, 2008 대표목록), 연 1회 5월 첫째 일요일, 일무 64명</td><td><a href="https://ich.unesco.org/en/RL/jongmyo-jerye-and-jongmyo-jeryeak-00016">UNESCO ICH, Royal ancestral ritual in the Jongmyo Shrine and its music</a></td></tr>
+        <tr><td>건축 특징(월대 109m×69m, 신문, 박석, 배흘림과 민흘림)</td><td><a href="https://www.seoul.co.kr/news/2019/04/16/20190416030008">서울신문, 최세일의 건축이야기 종묘 정전을 중심으로</a></td></tr>
+        <tr><td>신로, 어로, 세자로, 재궁, 향대청, 연못</td><td><a href="https://m.seoul.co.kr/news/2019/04/15/20190415500110">서울신문, 세계문화유산 종묘 으뜸이 되는 사당</a></td></tr>
+        <tr><td>공신당 16칸 83위, 칠사당, 관람 방식</td><td><a href="https://mediahub.seoul.go.kr/archives/2014707">서울시 미디어허브, 종묘 한 바퀴 관람 팁</a></td></tr>
+        <tr><td>공민왕 신당의 이름과 유래</td><td><a href="https://dh.aks.ac.kr/Edu/wiki/index.php/공민왕신당">한국학중앙연구원 교육위키, 공민왕신당</a></td></tr>
+        <tr><td>사직단 위치와 형태, 종묘 주소</td><td><a href="https://mediahub.seoul.go.kr/archives/2001509">서울시 미디어허브, 종묘와 사직단</a></td></tr>
+        <tr><td>영조 때 증축 상량문(2023.4.19), 1725.8~1726.4 공사</td><td><a href="https://www.newsis.com/view/NISX20250418_0003144212">뉴시스, 종묘 정전 수리 중 영조 때 증축 기록 상량문</a></td></tr>
+        <tr><td>보수 내용(수제 기와 약 7만 장), 환안제 규모</td><td><a href="https://www.hankyung.com/article/2025042033497">한국경제, 5년 만에 수리 마친 종묘 정전 고유제</a></td></tr>
+        <tr><td>환안제 경로, 임시 봉안처, 155년 만</td><td><a href="https://www.newsis.com/view/NISX20250420_0003146231">뉴시스, 종묘 정전 환안 고유제</a></td></tr>
+        <tr><td>창경궁과 종묘 연결 복원(2022.7.22, 담장 503m)</td><td><a href="https://mediahub.seoul.go.kr/archives/2005123">서울시 미디어허브, 창경궁 종묘 90년 만에 연결</a></td></tr>
+        <tr><td>세운4구역 높이 계획과 1995년 권고(최근 쟁점)</td><td><a href="https://www.newsis.com/view/NISX20251107_0003394172">뉴시스, 종묘 세계유산 지위 상실 위기</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-3">운영 정보</h3>
+  <p class="col">운영 정보 확인일: 2026-12-10. 6절의 운영시간·휴무·요금·예약은 원고에 있는 것만 적었고, 원고에 없거나 자주 바뀌는 것은 '확인 필요'로 두었습니다. 방문 전에 국가유산청 궁능유적본부의 종묘 공식 안내로 다시 확인합니다.</p>
+
+  <h3 id="s9-4">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 작가와 조건을 표시합니다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">작가</th><th scope="col">이용조건</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><td>종묘 정전과 가운데로 난 돌길</td><td>Cultural Heritage Administration</td><td>KOGL Type 1</td><td>Wikimedia Commons</td></tr>
+        <tr><td>정전 앞 월대</td><td>sean</td><td>CC BY-SA 2.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>영녕전. 가운데 네 칸의 지붕이 높습니다</td><td>Bgag</td><td>CC0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>종묘 연못</td><td>G41rn8</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>향대청 일대</td><td>Naturehead</td><td>퍼블릭 도메인</td><td>Wikimedia Commons</td></tr>
+        <tr><td>재궁 문에서 본 어재실</td><td>올리브 가지</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>문 사이로 본 정전</td><td>문화재청</td><td>KOGL Type 1</td><td>Wikimedia Commons</td></tr>
+        <tr><td>종묘제례악 연주 (국립국악원 공연)</td><td>Republic of Korea</td><td>CC BY-SA 2.0</td><td>Wikimedia Commons</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 종묘</footer>
+
+</div>
+</div>
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
+</body>
+</html>
