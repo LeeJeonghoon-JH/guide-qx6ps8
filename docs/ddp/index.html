@@ -185,6 +185,14 @@ footer { color: var(--muted); font-size: 0.8125rem; }
   h2, h3 { break-after: avoid; }
   .toc a, .sources a { color: inherit; border: 0; }
 }
+.toc .toc-title { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; font-weight: 700; }
+h4 { font-family: var(--font-head); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; margin: 0.5rem 0 0; }
+.note h4 { margin: 0; }
+details { border-top: 1px solid var(--line); padding-block: 0.6rem; }
+details summary { cursor: pointer; font-weight: 700; }
+details p { margin-top: 0.5rem; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media print { details { break-inside: avoid; } }
 </style>
 <style>.site-home{max-width:52rem;margin:0 auto;padding:14px 16px 0;font-size:.875rem}.site-home a{color:var(--accent,#1b3fa8);text-decoration:none}@media print{.site-home{display:none}}</style>
 <div class="site-home"><a href="../">← 교육자료 목록</a></div>
@@ -194,7 +202,7 @@ footer { color: var(--muted); font-size: 0.8125rem; }
 <div class="sheet">
 
 <header class="masthead">
-  <p class="eyebrow">관광가이드 교육자료</p>
+  <p class="eyebrow">관광가이드 교육자료 · 출장 전 공부용</p>
   <h1>동대문디자인플라자(DDP)<small>서울의 과거와 현재, 미래가 공존하는 공간</small></h1>
   <figure>
     <img src="photos/ddp-night-panorama.jpg" width="2400" height="800" alt="밤에 조명이 켜진 DDP 전경과 주변 도심">
@@ -204,26 +212,34 @@ footer { color: var(--muted); font-size: 0.8125rem; }
 </header>
 
 <nav class="toc" aria-label="차례">
-  <h2>차례</h2>
+  <p class="toc-title">차례</p>
   <ol>
-    <li><a href="#s1">개요</a></li>
-    <li><a href="#s2">600년 연표</a></li>
-    <li><a href="#s3">조선시대: 한양도성과 군사시설</a></li>
-    <li><a href="#s4">일제강점기: 경성운동장</a></li>
-    <li><a href="#s5">광복 이후: 운동장에서 풍물시장까지</a></li>
-    <li><a href="#s6">동대문은 어떻게 패션산업의 중심지가 되었나</a></li>
-    <li><a href="#s7">DDP 건립: 운동장에서 디자인플라자로</a></li>
-    <li><a href="#s8">설계 개념: 환유의 풍경</a></li>
-    <li><a href="#s9">건축적 특징과 건설 기술</a></li>
-    <li><a href="#s10">발굴 유적과 동대문역사문화공원</a></li>
-    <li><a href="#s11">주요 시설과 행사</a></li>
-    <li><a href="#s12">주요 영어 용어</a></li>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
   </ol>
-  <p class="added-label">점선 테두리와 <span class="tag">보충</span> 표시는 받은 원문에 없어 서울시 자료 등으로 보충한 내용이다. 근거는 문서 끝 ‘보충 자료 출처’에 있다.</p>
+  <p class="added-label">점선 테두리와 <span class="tag">보충</span> 표시는 받은 원문에 없어 서울시 자료 등으로 보충한 내용이다. 근거는 9절에 있다.</p>
 </nav>
 
 <section id="s1">
-  <h2><span class="num">1</span>개요</h2>
+  <h2><span class="num">1</span>사진으로 여는 질문</h2>
+  <figure>
+    <img src="photos/floodlight-towers.jpg" width="1920" height="1440" alt="공원 너머로 보이는 옛 동대문운동장 조명탑 두 기">
+    <figcaption>사진 오른쪽에 선 철탑 두 기를 먼저 보자. 동대문역사문화공원에 남아 있는 옛 동대문운동장의 조명탑이다.
+      <span class="credit">사진: Nelson Pérez · CC BY-SA 3.0 · 2013</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>여는 질문</h4>
+    <p>세계적인 디자인 건축물 바로 옆에 왜 옛 경기장의 조명탑이 남아 있을까? 이 장을 다 읽으면 이 질문에 600년의 이야기로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+  </div>
+
+  <h3>개요</h3>
   <p class="col">동대문디자인플라자(Dongdaemun Design Plaza, DDP)는 디자인, 패션, 예술, 건축, 전시 등 다양한 문화 활동이 이루어지는 복합문화공간이다. 미래적인 건축물로 유명하지만, 이 자리에는 조선시대부터 일제강점기, 산업화와 현대 서울의 발전에 이르는 600년 이상의 역사가 담겨 있다.</p>
   <div class="table-wrap col">
     <table class="facts">
@@ -237,54 +253,123 @@ footer { color: var(--muted); font-size: 0.8125rem; }
       </tbody>
     </table>
   </div>
-  <figure>
-    <img src="photos/ddp-fashion-town.jpg" width="1920" height="1440" loading="lazy" alt="DDP의 곡면 외벽과 길 건너 고층 쇼핑몰 건물들">
-    <figcaption>DDP의 곡면 외벽과 길 건너 동대문 패션타운 건물들.
-      <span class="credit">사진: Dwxn · CC BY-SA 4.0 · 2024</span></figcaption>
-  </figure>
+
+  <h3>이 장에서 외울 것 5줄</h3>
+  <ol class="col">
+    <li><strong>1396년</strong> 한양도성 축조. DDP 자리는 흥인지문과 광희문 사이의 평지라 방어시설과 군영(훈련원·하도감)이 모인 군사 거점이었다.</li>
+    <li><strong>1925년</strong> 경성운동장 개장. 우리나라 최초의 근대식 종합운동장이며, 이때 성벽 일부가 헐리고 이간수문이 땅에 묻혔다.</li>
+    <li><strong>1982년</strong> 프로야구 출범 개막전(서울운동장). 1985년 동대문운동장으로 이름을 바꾸었고 2007년 철거가 시작되었다.</li>
+    <li><strong>2007년</strong> 자하 하디드(2004년 여성 최초 프리츠커 건축상)의 ‘환유의 풍경’ 당선, <strong>2014년</strong> 개관. 외벽은 알루미늄 패널 45,133장이다.</li>
+    <li><strong>한 문장 정의:</strong> DDP는 군사 거점, 운동장, 시장으로 쓰임이 바뀌어 온 땅에 발굴 유적과 함께 세운 3차원 비정형 건축물이자 복합문화공간이다.</li>
+  </ol>
 </section>
 
 <section id="s2">
-  <h2><span class="num">2</span>600년 연표</h2>
-  <p class="col">이 자리는 시대마다 다른 역할을 맡아 왔다. 오늘날에는 조선시대의 성곽과 수문, 대한민국 스포츠의 흔적, 현대 건축물, 활발한 패션산업을 한자리에서 만날 수 있다.</p>
+  <h2><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">이 자리는 시대마다 다른 역할을 맡아 왔다. 먼저 다섯 전환점을 보고, 연표와 시대별 이야기로 넘어간다.</p>
+
+  <h3>다섯 전환점</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">전환점</th><th scope="col">무엇이 왜 달라졌나</th><th scope="col">지금 남은 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1396~ 도성의 군사 거점</th><td>산이 없는 평지라 방어가 약해 치성, 옹성, 수문과 군영을 두었다</td><td>복원 성곽, 이간수문, 유구전시장, 동대문역사관 유물</td></tr>
+        <tr><th scope="row">1907~1925 공원과 운동장</th><td>군대 해산으로 훈련원이 폐지되고 공원이 되었다가 경성운동장이 들어섰다. 이때 유적이 묻혔다</td><td>동대문운동장기념관의 기록</td></tr>
+        <tr><th scope="row">1945~1985 스포츠의 중심</th><td>서울운동장으로 전국체전, 고교야구, 프로야구 개막전의 무대가 되었다. 잠실이 생기며 쇠퇴했다</td><td>조명탑 2기, 성화대</td></tr>
+        <tr><th scope="row">1950~2002 주변의 패션타운</th><td>피란민의 옷 장사가 평화시장으로, 다시 대형 패션몰과 관광특구로 커졌다</td><td>평화시장, 전태일다리, 패션몰</td></tr>
+        <tr><th scope="row">2003~2014 시장에서 DDP로</th><td>운동장이 풍물시장이 되었다가 철거되고, 발굴을 거쳐 DDP가 세워졌다</td><td>DDP, 동대문역사문화공원</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>연표</h3>
+  <p class="col"><span class="tag">줄기</span>는 해설의 줄기로 삼을 사건이다. 각 시대 끝에 그때의 모습을 보여 주는 사진을 붙였다.</p>
   <div class="table-wrap col">
     <table class="timeline">
       <tbody>
         <tr class="era joseon"><th colspan="2" scope="colgroup">조선: 수도 방어의 중심지</th></tr>
         <tr><td class="year">1394</td><td>한양으로 수도를 옮김</td></tr>
-        <tr><td class="year">1396</td><td>한양도성 축조, 흥인지문 건립</td></tr>
+        <tr><td class="year">1396</td><td>한양도성 축조, 흥인지문 건립 <span class="tag">줄기</span></td></tr>
         <tr><td class="year">1593</td><td>임진왜란 중 훈련도감 설치</td></tr>
         <tr><td class="year">1869</td><td>흥인지문 개축(지금의 건물)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/heunginjimun-ongseong.jpg" width="1920" height="1277" loading="lazy" alt="위에서 내려다본 흥인지문과 성문 앞의 반원형 옹성">
+    <figcaption>1869년에 고쳐 지은 흥인지문과 옹성. 도성 동쪽의 방어를 지금도 볼 수 있는 곳이다.
+      <span class="credit">사진: Tristan Surtel · CC BY-SA 4.0 · 2019</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
         <tr class="era colonial"><th colspan="2" scope="colgroup">대한제국 · 일제강점기: 근대 운동장</th></tr>
         <tr><td class="year">1905</td><td>광장시장 설립</td></tr>
         <tr><td class="year">1907</td><td>대한제국 군대 강제 해산, 훈련원 폐지. 이후 훈련원공원 조성</td></tr>
-        <tr><td class="year">1925. 10. 15.</td><td>경성운동장 개장</td></tr>
-        <tr class="era korea"><th colspan="2" scope="colgroup">대한민국: 스포츠, 시장, 디자인</th></tr>
+        <tr><td class="year">1925. 10. 15.</td><td>경성운동장 개장. 성벽 일부 훼손, 이간수문 매몰 <span class="tag">줄기</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era korea"><th colspan="2" scope="colgroup">광복 이후: 운동장과 시장</th></tr>
         <tr><td class="year">1945</td><td>광복. 서울운동장으로 이름 변경</td></tr>
         <tr><td class="year">1950</td><td>한국전쟁. 피란민이 청계천 주변에 정착해 옷을 만들어 팔기 시작</td></tr>
         <tr><td class="year">1962</td><td>평화시장 건물 건립</td></tr>
         <tr><td class="year">1970. 11. 13.</td><td>평화시장 재단사 전태일 분신. 같은 달 청계피복노동조합 결성 <span class="tag">보충</span></td></tr>
-        <tr><td class="year">1982. 3. 27.</td><td>프로야구 출범 개막전</td></tr>
+        <tr><td class="year">1982. 3. 27.</td><td>프로야구 출범 개막전 <span class="tag">줄기</span></td></tr>
         <tr><td class="year">1984</td><td>잠실종합운동장 주경기장 개장</td></tr>
         <tr><td class="year">1985</td><td>동대문운동장으로 이름 변경</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/stadium-aerial-2005.jpg" width="1600" height="1070" loading="lazy" alt="하늘에서 내려다본 동대문운동장의 야구장과 축구장">
+    <figcaption>2005년의 동대문운동장. 왼쪽이 야구장, 오른쪽이 축구장이다. 축구장 안에는 이미 차량과 천막이 들어차 있다.
+      <span class="credit">사진: 서울시 사진기록화사업 2005 · CC BY 2.0 KR</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era korea"><th colspan="2" scope="colgroup">운동장에서 DDP로</th></tr>
         <tr><td class="year">1998~1999</td><td>밀리오레, 두산타워 등 대형 패션 쇼핑몰 개장 <span class="tag">보충</span></td></tr>
         <tr><td class="year">2002</td><td>동대문패션타운 관광특구 지정 <span class="tag">보충</span></td></tr>
         <tr><td class="year">2003</td><td>청계천 복원사업. 운동장 축구장에 동대문풍물벼룩시장 형성</td></tr>
-        <tr><td class="year">2007</td><td>8월 설계경기에서 자하 하디드의 ‘환유의 풍경’ 당선. 12월 야구장 철거 시작 <span class="tag">보충</span></td></tr>
-        <tr><td class="year">2008</td><td>운동장 철거와 발굴 과정에서 이간수문 발견. 신설동에 서울풍물시장 개장</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/stadium-flea-market.jpg" width="1024" height="768" loading="lazy" alt="동대문운동장 외벽에 걸린 풍물벼룩시장 현수막">
+      <figcaption>2007년. 운동장 외벽에 걸린 동대문풍물벼룩시장 현수막.
+        <span class="credit">사진: madmarv00 · CC BY 2.0 · 2007</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/seoul-folk-flea-market.jpg" width="1920" height="910" loading="lazy" alt="신설동 서울풍물시장 건물">
+      <figcaption>2008년 신설동으로 옮겨 간 서울풍물시장(2013년 모습).
+        <span class="credit">사진: Korea.net(해외문화홍보원) · CC BY-SA 2.0 · 2013</span></figcaption>
+    </figure>
+  </div>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr><td class="year">2007</td><td>8월 설계경기에서 자하 하디드의 ‘환유의 풍경’ 당선. 12월 야구장 철거 시작 <span class="tag">줄기</span> <span class="tag">보충</span></td></tr>
+        <tr><td class="year">2008</td><td>철거와 발굴 과정에서 이간수문 발견 <span class="tag">줄기</span>. 신설동에 서울풍물시장 개장</td></tr>
         <tr><td class="year">2008~2009</td><td>운동장 부지 발굴조사</td></tr>
         <tr><td class="year">2009. 4.</td><td>DDP 착공 <span class="tag">보충</span></td></tr>
-        <tr><td class="year">2014</td><td>DDP 개관</td></tr>
+        <tr><td class="year">2014</td><td>DDP 개관 <span class="tag">줄기</span></td></tr>
         <tr><td class="year">2019</td><td>서울라이트 DDP 시작</td></tr>
       </tbody>
     </table>
   </div>
-</section>
+  <figure>
+    <img src="photos/ddp-fashion-town.jpg" width="1920" height="1440" loading="lazy" alt="DDP의 곡면 외벽과 길 건너 고층 쇼핑몰 건물들">
+    <figcaption>2024년. DDP의 곡면 외벽과 길 건너 동대문 패션타운 건물들.
+      <span class="credit">사진: Dwxn · CC BY-SA 4.0 · 2024</span></figcaption>
+  </figure>
 
-<section id="s3">
-  <h2><span class="num">3</span>조선시대: 한양도성과 군사시설</h2>
-
-  <h3>한양도성</h3>
+  <h3>조선: 한양도성과 군사시설</h3>
   <p class="col">1392년 조선을 건국한 태조 이성계는 1394년 한양으로 수도를 옮기고, 새 수도를 지키기 위해 1396년 한양도성을 쌓았다. 북악산, 낙산, 남산, 인왕산 네 산을 이어 쌓았으며 전체 길이는 약 18.6km이다. 사람이 드나드는 4대문과 4소문을 두었고, 도성 안의 물을 밖으로 내보내는 수문도 만들었다.</p>
   <p class="col">DDP 자리는 도성의 동쪽, 흥인지문과 광희문 사이다. 산을 따라 성곽을 쌓은 다른 구간과 달리 비교적 낮고 평탄한 지형이어서 외부 침입에 대비한 방어시설이 중요했다. 성곽과 성문만 있던 곳이 아니라 수도를 지키는 군사 거점이었다.</p>
   <figure>
@@ -292,20 +377,11 @@ footer { color: var(--muted); font-size: 0.8125rem; }
     <figcaption>흥인지문 북쪽, 낙산 방향으로 이어지는 한양도성 성곽(흥인지문공원).
       <span class="credit">사진: Tristan Surtel · CC BY-SA 4.0 · 2019</span></figcaption>
   </figure>
-
-  <h3>흥인지문 <span class="han">興仁之門</span></h3>
-  <p class="col">한양도성의 동쪽 대문으로 흔히 동대문이라고 부른다. 1396년 처음 세웠고, 지금의 건물은 고종 때인 1869년에 고쳐 지은 것이다.</p>
-  <p class="col">4대문 가운데 유일하게 <strong>옹성(甕城)</strong>을 갖추고 있다. 옹성은 성문 바깥쪽에 반원형으로 두른 성벽으로, 적이 성문을 직접 공격하기 어렵게 하고 방어하는 군사들이 여러 방향에서 적을 공격할 수 있게 한다.</p>
-  <figure>
-    <img src="photos/heunginjimun-ongseong.jpg" width="1920" height="1277" loading="lazy" alt="위에서 내려다본 흥인지문과 성문 앞의 반원형 옹성">
-    <figcaption>흥인지문. 성문 앞을 반원형으로 두른 옹성이 보인다.
-      <span class="credit">사진: Tristan Surtel · CC BY-SA 4.0 · 2019</span></figcaption>
-  </figure>
-
-  <h3>치성 <span class="han">雉城</span></h3>
+  <h4>흥인지문 <span class="han">興仁之門</span></h4>
+  <p class="col">한양도성의 동쪽 대문으로 흔히 동대문이라고 부른다. 1396년 처음 세웠고, 지금의 건물은 고종 때인 1869년에 고쳐 지은 것이다. 4대문 가운데 유일하게 <strong>옹성(甕城)</strong>을 갖추고 있다. 옹성은 성문 바깥쪽에 반원형으로 두른 성벽으로, 적이 성문을 직접 공격하기 어렵게 하고 방어하는 군사들이 여러 방향에서 적을 공격할 수 있게 한다.</p>
+  <h4>치성 <span class="han">雉城</span></h4>
   <p class="col">성벽의 일부를 바깥쪽으로 돌출시킨 방어시설이다. 성벽이 일직선이면 바로 아래까지 다가온 적을 공격하기 어렵다. 일부를 돌출시키면 정면뿐 아니라 측면에서도 공격할 수 있다. 흥인지문과 광희문 사이에 다섯 곳이 있었던 것으로 추정되며, 동대문운동장 철거 이후 발굴조사에서 그 흔적이 확인되었다.</p>
-
-  <h3>훈련원과 훈련도감</h3>
+  <h4>훈련원과 훈련도감</h4>
   <p class="col">이름이 비슷하지만 서로 다른 기관이다.</p>
   <div class="table-wrap col">
     <table class="compare">
@@ -318,60 +394,30 @@ footer { color: var(--muted); font-size: 0.8125rem; }
       </tbody>
     </table>
   </div>
-</section>
 
-<section id="s4">
-  <h2><span class="num">4</span>일제강점기: 경성운동장</h2>
+  <h3>일제강점기: 경성운동장</h3>
   <p class="col">군대 해산 이후 훈련원 일대는 군사적 기능을 잃었고, 근대식 공원인 훈련원공원이 조성되었다. 일제는 1924년 당시 일본 황태자였던 히로히토(훗날 쇼와 천황)의 결혼을 기념한다는 명목으로 훈련원공원 일부에 대규모 운동장을 지었다. 이렇게 지은 경성운동장이 1925년 10월 15일 개장했다. 경성(京城)은 일제강점기에 서울을 부르던 이름이다.</p>
   <ul class="col">
     <li>우리나라 최초의 근대식 종합운동장으로 알려져 있다. 야구장과 육상, 축구 경기를 위한 시설을 갖추었다.</li>
     <li>건설 과정에서 한양도성의 일부와 군사시설이 훼손되었고, 이간수문을 비롯한 여러 유적이 땅속에 묻혔다.</li>
     <li>일제가 지었지만 조선인들이 축구와 야구 등 근대 스포츠를 즐기는 장소이기도 했다. 서울과 평양의 축구팀이 맞붙는 경평축구대항전(京平戰)이 열려 많은 관중이 찾았다.</li>
   </ul>
-</section>
 
-<section id="s5">
-  <h2><span class="num">5</span>광복 이후: 운동장에서 풍물시장까지</h2>
-
-  <h3>서울운동장 (1945~1985)</h3>
+  <h3>광복 이후: 운동장에서 풍물시장까지</h3>
+  <h4>서울운동장 (1945~1985)</h4>
   <p class="col">1945년 광복 이후 서울운동장으로 이름이 바뀌었다. 전국체육대회, 축구 경기, 고교야구대회, 국제경기와 각종 국가적 행사가 열리며 대한민국을 대표하는 스포츠시설이 되었다. 1960~1970년대에는 고교야구의 인기가 매우 높아 전국적인 관심을 받았고, 수많은 시민이 모여 응원하는 장소였다.</p>
   <p class="col">1982년 3월 27일에는 프로야구 출범 개막전이 열렸다. MBC 청룡과 삼성 라이온즈가 맞붙었고, MBC 청룡의 이종도가 연장 10회 끝내기 만루홈런을 쳤다. 한국 프로야구의 역사가 시작된 곳이다.</p>
-
-  <h3>동대문운동장 (1985~2008)</h3>
+  <h4>동대문운동장 (1985~2008)</h4>
   <p class="col">1986년 서울아시안게임과 1988년 서울올림픽을 위해 잠실 일대에 대규모 종합운동장이 지어졌다. 1984년 잠실종합운동장 주경기장이 개장하면서 서울운동장의 중요성은 점차 줄었고, 1985년 동대문운동장으로 이름이 바뀌었다. 이후에도 야구와 축구 경기가 열렸지만 새 시설의 등장과 시설 노후화로 기능이 점차 축소되었다.</p>
-  <figure>
-    <img src="photos/stadium-aerial-2005.jpg" width="1600" height="1070" loading="lazy" alt="하늘에서 내려다본 동대문운동장의 야구장과 축구장">
-    <figcaption>2005년의 동대문운동장. 왼쪽이 야구장, 오른쪽이 축구장이다. 축구장 안에는 차량과 천막이 들어차 있다.
-      <span class="credit">사진: 서울시 사진기록화사업 2005 · CC BY 2.0 KR</span></figcaption>
-  </figure>
+  <h4>운동장에서 풍물시장으로</h4>
+  <p class="col">2003년 이명박 서울시장 재임 당시 서울시는 청계천 복원사업을 추진했다. 청계천을 덮고 있던 복개도로와 고가도로를 철거하고 하천을 되살리는 과정에서 주변 노점상들은 자리를 떠나야 했다. 이들 중 일부가 동대문운동장 축구장으로 옮기면서 동대문풍물벼룩시장이 생겼다. 골동품, 중고 물품, 의류, 생활용품을 파는 시장이 운영되면서 운동장은 스포츠시설에서 상업시설로 바뀌었다. DDP 건설계획에 따라 운동장이 철거되자 상인들은 다시 신설동으로 옮겼고, 2008년 지금의 서울풍물시장이 문을 열었다.</p>
 
-  <h3>운동장에서 풍물시장으로</h3>
-  <p class="col">2003년 이명박 서울시장 재임 당시 서울시는 청계천 복원사업을 추진했다. 청계천을 덮고 있던 복개도로와 고가도로를 철거하고 하천을 되살리는 과정에서 주변 노점상들은 자리를 떠나야 했다. 이들 중 일부가 동대문운동장 축구장으로 옮기면서 동대문풍물벼룩시장이 생겼다. 골동품, 중고 물품, 의류, 생활용품을 파는 시장이 운영되면서 운동장은 스포츠시설에서 상업시설로 바뀌었다.</p>
-  <p class="col">DDP 건설계획에 따라 운동장이 철거되자 상인들은 다시 신설동으로 옮겼고, 2008년 지금의 서울풍물시장이 문을 열었다.</p>
-  <div class="pair">
-    <figure>
-      <img src="photos/stadium-flea-market.jpg" width="1024" height="768" loading="lazy" alt="동대문운동장 외벽에 걸린 풍물벼룩시장 현수막">
-      <figcaption>동대문운동장 외벽에 걸린 동대문풍물벼룩시장 현수막.
-        <span class="credit">사진: madmarv00 · CC BY 2.0 · 2007</span></figcaption>
-    </figure>
-    <figure>
-      <img src="photos/seoul-folk-flea-market.jpg" width="1920" height="910" loading="lazy" alt="신설동 서울풍물시장 건물">
-      <figcaption>신설동 서울풍물시장.
-        <span class="credit">사진: Korea.net(해외문화홍보원) · CC BY-SA 2.0 · 2013</span></figcaption>
-    </figure>
-  </div>
-</section>
-
-<section id="s6">
-  <h2><span class="num">6</span>동대문은 어떻게 패션산업의 중심지가 되었나</h2>
+  <h3>주변의 변화: 동대문은 어떻게 패션산업의 중심지가 되었나</h3>
   <p class="col">DDP가 왜 동대문에 지어졌는지 이해하려면 이 일대의 상업과 패션산업이 어떻게 발전했는지 알아야 한다.</p>
-
-  <h3>1905년 광장시장</h3>
+  <h4>1905년 광장시장</h4>
   <p class="col">동대문 일대의 근대적 상권은 1905년 설립된 광장시장에서 출발했다. 직물, 포목, 한복, 의류 등을 파는 전통시장으로 성장했고, 이후 동대문 일대 섬유·의류산업 발전의 기반이 되었다.</p>
-
-  <h3>한국전쟁 이후 평화시장</h3>
-  <p class="col">1950년 한국전쟁으로 북한에서 많은 피란민이 내려왔다. 이들 중 일부는 청계천 주변에 정착해 생계를 위해 옷을 만들어 팔기 시작했다. 미군 군복 등을 재활용해 옷을 만들거나 작은 봉제시설에서 만든 옷을 파는 일이 점차 늘었고, 이를 바탕으로 평화시장이 형성되었다. 1962년 시장 건물이 들어서면서 본격적인 의류 도매시장으로 발전했다.</p>
-  <p class="col">평화시장은 한 건물 안에서 의류 생산과 판매가 함께 이루어지는 구조였다. 아래층에는 옷을 파는 상점이, 위층에는 봉제공장이 들어섰다.</p>
+  <h4>한국전쟁 이후 평화시장</h4>
+  <p class="col">1950년 한국전쟁으로 북한에서 많은 피란민이 내려왔다. 이들 중 일부는 청계천 주변에 정착해 생계를 위해 옷을 만들어 팔기 시작했다. 미군 군복 등을 재활용해 옷을 만들거나 작은 봉제시설에서 만든 옷을 파는 일이 점차 늘었고, 이를 바탕으로 평화시장이 형성되었다. 1962년 시장 건물이 들어서면서 본격적인 의류 도매시장으로 발전했다. 평화시장은 한 건물 안에서 의류 생산과 판매가 함께 이루어지는 구조였다. 아래층에는 옷을 파는 상점이, 위층에는 봉제공장이 들어섰다.</p>
   <div class="pair">
     <figure>
       <img src="photos/gwangjang-market.jpg" width="1920" height="1280" loading="lazy" alt="광장시장 간판이 걸린 건물 입구">
@@ -384,10 +430,9 @@ footer { color: var(--muted); font-size: 0.8125rem; }
         <span class="credit">사진: Stck w · CC BY-SA 4.0 · 2020</span></figcaption>
     </figure>
   </div>
-
   <div class="added">
     <p class="added-label">보충 · 원문은 평화시장 설명 도중(“위층에는 봉제공장이 들어서면서 생…”)에서 끊긴다</p>
-    <h3>전태일과 노동운동</h3>
+    <h4>전태일과 노동운동</h4>
     <p>평화시장의 성장 뒤에는 봉제노동자들의 열악한 노동 환경이 있었다. 노동자 대부분은 어린 여성이었고, 환기가 되지 않고 허리도 펴기 어려운 좁은 다락방에서 장시간 재봉틀을 돌렸다.</p>
     <p>평화시장의 재단사 전태일(1948~1970)은 근로기준법을 혼자 공부하며 정부와 사업주, 언론에 근로조건 개선을 요구했지만 받아들여지지 않았다. 1970년 11월 13일 그는 평화시장 앞에서 “근로기준법을 준수하라”, “우리는 기계가 아니다”라고 외치며 분신했다. 같은 달 27일 청계피복노동조합이 결성되었고, 그의 죽음은 이후 한국 노동운동에 큰 영향을 미쳤다.</p>
     <p><strong>현장에서 볼 수 있는 곳:</strong> 평화시장 입구에 분신 현장 표지석이 있다. 평화시장 앞 청계천의 버들다리는 전태일다리로도 불리며 전태일 동상이 서 있다. 청계천 수표교 근처에는 2019년 문을 연 전태일기념관이 있다.</p>
@@ -396,8 +441,7 @@ footer { color: var(--muted); font-size: 0.8125rem; }
       <figcaption>전태일다리의 전태일 동상.
         <span class="credit">사진: Dalgial · CC BY-SA 3.0 · 2008</span></figcaption>
     </figure>
-
-    <h3>패션타운의 형성</h3>
+    <h4>패션타운의 형성</h4>
     <p>전태일 사건을 계기로 단속이 심해지자 평화시장에 있던 많은 봉제공장이 주변으로 옮겨 갔고, 가까운 창신동이 의류 생산 지역이 되었다. 창신동은 지금도 동대문 패션타운의 배후 생산기지다.</p>
     <p>1990년대 후반에는 밀리오레(1998년), 두산타워(1999년) 같은 현대식 대형 패션 쇼핑몰이 잇따라 문을 열었다. 도매 중심이던 상권에 소매 중심의 대형몰이 더해지면서 일반 소비자와 관광객이 찾는 쇼핑 명소가 되었고, 2002년에는 동대문패션타운 관광특구로 지정되었다.</p>
     <p>원단과 부자재를 파는 동대문종합시장, 창신동의 봉제공장, 도매와 소매 상가가 가까이 모여 있어 동대문은 패션산업 집적지로 불린다.</p>
@@ -408,19 +452,16 @@ footer { color: var(--muted); font-size: 0.8125rem; }
     </figure>
   </div>
   <p class="col">산업화와 경제성장 과정에서 동대문은 섬유와 의류산업의 중심지로 발전했고, 이후 대규모 패션 쇼핑타운이 형성되었다.</p>
-</section>
 
-<section id="s7">
-  <h2><span class="num">7</span>DDP 건립: 운동장에서 디자인플라자로</h2>
+  <h3>DDP 건립: 운동장에서 디자인플라자로</h3>
   <p class="col">2000년대에 들어 노후화된 운동장 부지를 활용해 새로운 디자인·문화산업 중심지를 조성하는 도시재생사업이 추진되었고, 그 결과 2014년 DDP가 개관했다.</p>
   <div class="added">
     <p class="added-label">보충 · 원문에서 통째로 빠진 구간</p>
-    <h3>건립 배경</h3>
+    <h4>건립 배경</h4>
     <p>동대문운동장은 시설이 낡고 잠실운동장 건립 이후 기능이 줄었다. 축구장은 2003년 3월 경기장 기능을 접고 풍물시장과 임시주차장으로 쓰였고, 야구장도 노후했다. 운동장 주변은 노점과 차량으로 혼잡했다. 이 때문에 1990년대 후반부터 운동장 부지를 다른 용도로 바꾸는 문제가 논의되었다.</p>
     <p>서울시는 과밀하고 복잡한 지역에 녹지와 휴식공간을 만들고, 디자인·패션 산업을 지원해 지역경제를 살린다는 방향으로 ‘동대문운동장 공원화사업’을 추진했다. 기본방향은 공원 조성, 디자인플라자 건립, 역사 보존, 지하공간 활용, 교통환경 개선이었다.</p>
     <p>운동장 철거를 두고 야구계와 풍물시장 상인들과의 협의가 필요했다. 서울시는 구로구 고척동에 대체 야구장(지금의 고척스카이돔)을 짓기로 야구계와 합의했고, 풍물시장은 신설동으로 옮겼다. 운동장의 역사를 잇기 위해 축구장 조명탑 2기는 제자리에 보존하고 성화대는 옮겨 보존하기로 했다.</p>
-
-    <h3>설계 공모와 추진 경과</h3>
+    <h4>설계 공모와 추진 경과</h4>
     <p>서울시는 2007년 국내외 건축가 8명을 지명 초청해 현상설계경기를 열었고, 그해 8월 자하 하디드의 ‘환유의 풍경(Metonymic Landscape)’을 1등으로 선정했다. 2등은 한국 건축가 조성룡, 3등은 미국 건축가 스티븐 홀의 작품이었다. 심사위원장 조나단 바넷은 녹지와 건축물의 조화가 뛰어나고 어느 지점에서 보아도 일관된 이미지를 연출한다고 평했다.</p>
     <div class="table-wrap">
       <table class="timeline">
@@ -433,8 +474,7 @@ footer { color: var(--muted); font-size: 0.8125rem; }
         </tbody>
       </table>
     </div>
-
-    <h3>설계자 자하 하디드</h3>
+    <h4>설계자 자하 하디드</h4>
     <p>자하 하디드(Zaha Hadid, 1950~2016)는 이라크 바그다드에서 태어난 영국 건축가다. 베이루트에서 수학을 공부한 뒤 1972년 런던으로 가 영국건축협회 건축학교(AA School)에서 건축을 배웠고, 1980년 런던에 자신의 사무소를 열었다. 2004년에는 ‘건축계의 노벨상’으로 불리는 프리츠커 건축상을 여성 최초로 받았다. 곡선과 곡면, 비대칭과 비정형이 그의 건축 언어다.</p>
     <figure class="portrait">
       <img src="photos/zaha-hadid.jpg" width="1280" height="1358" loading="lazy" alt="강연 중인 자하 하디드">
@@ -444,10 +484,13 @@ footer { color: var(--muted); font-size: 0.8125rem; }
   </div>
 </section>
 
-<section id="s8">
-  <h2><span class="num">8</span>설계 개념: 환유의 풍경</h2>
+<section id="s3">
+  <h2><span class="num">3</span>깊이 읽기</h2>
+  <p class="col">DDP에서 따로 깊이 볼 주제는 넷이다. 설계 개념, 건축 기술, 발굴 유적, 공간과 행사.</p>
+
+  <h3>주제 1. 설계 개념: 환유의 풍경</h3>
   <div class="added">
-    <p class="added-label">보충 · 원문은 이 장의 뒷부분만 남아 있다</p>
+    <p class="added-label">보충 · 원문은 이 주제의 뒷부분만 남아 있다</p>
     <p>설계안의 이름은 ‘환유의 풍경’이다. 환유(換喩)는 어떤 대상을 직접 말하지 않고 그것과 관련된 다른 것으로 나타내는 표현법이다. 하디드는 동대문이 가진 역사적, 문화적, 도시적, 사회적, 경제적 요소들을 환유적으로 통합해 하나의 풍경을 만들고자 했다.</p>
     <ul>
       <li>청계천 물의 흐름과 운동장 주변 사람들의 흐름을 시간대별로 분석했고, 이 흐름이 디자인의 바탕이 되었다.</li>
@@ -455,7 +498,7 @@ footer { color: var(--muted); font-size: 0.8125rem; }
       <li>주변 건물이 고층인 점을 감안해 건물을 낮게 계획하고 건물 위까지 공원을 넓혀, 부지 전체가 공원으로 쓰이도록 했다.</li>
     </ul>
   </div>
-  <h3>동대문의 역동성을 건축물로 표현하다</h3>
+  <h4>동대문의 역동성을 건축물로 표현하다</h4>
   <p class="col">동대문은 오랜 역사와 문화가 쌓인 곳이면서 시장, 패션산업, 상업 활동이 활발한 역동적인 지역이다. 자하 하디드는 이러한 역사적 층위와 도시의 흐름을 건축물에 담고자 했다.</p>
   <ul class="col">
     <li>건물과 공원, 주변 도시 공간이 나뉘지 않고 하나의 풍경처럼 이어지도록 설계했다.</li>
@@ -475,15 +518,11 @@ footer { color: var(--muted); font-size: 0.8125rem; }
         <span class="credit">사진: Nestor Lacle · CC BY 2.0 · 2014</span></figcaption>
     </figure>
   </div>
-</section>
 
-<section id="s9">
-  <h2><span class="num">9</span>건축적 특징과 건설 기술</h2>
-
-  <h3>비정형 건축 <span class="han">Free-form Architecture</span></h3>
+  <h3>주제 2. 건축적 특징과 건설 기술</h3>
+  <h4>비정형 건축 <span class="han">Free-form Architecture</span></h4>
   <p class="col">직사각형이나 원형 같은 규칙적인 기하학 형태에서 벗어나 자유롭고 복잡한 형태를 가진 건축을 말한다. 일반적인 건축물은 지붕과 벽, 바닥의 경계가 뚜렷하다. DDP는 건물 전체가 하나의 거대한 조각 작품 같은 형태이고, 보는 위치에 따라 모습이 다르게 나타난다. 서울시는 건립 당시 DDP를 세계 최대 규모의 3차원 비정형 건축물로 소개했다.</p>
-
-  <h3>알루미늄 외장 패널</h3>
+  <h4>알루미늄 외장 패널</h4>
   <dl class="stats col">
     <div><dt>알루미늄 패널 수</dt><dd>45,133장</dd></div>
     <div><dt>외장 패널 전체 면적</dt><dd>약 33,228㎡</dd></div>
@@ -504,20 +543,14 @@ footer { color: var(--muted); font-size: 0.8125rem; }
     <figcaption>밤에 본 알루미늄 외장 패널.
       <span class="credit">사진: lumoplank · CC0</span></figcaption>
   </figure>
-
-  <h3>BIM <span class="han">Building Information Modeling, 건축정보모델링</span></h3>
+  <h4>BIM <span class="han">Building Information Modeling, 건축정보모델링</span></h4>
   <p class="col">건축물의 형태뿐 아니라 구조 부재의 크기, 위치, 재료 등 다양한 정보를 3차원 디지털 모델로 통합해 관리하는 기술이다. 평면도, 단면도 같은 2차원 도면 중심의 기존 방식만으로는 DDP처럼 복잡한 곡면 건축물을 설계하고 시공하기 어렵다. DDP에서는 BIM으로 수많은 외장 패널의 형태와 설치 위치를 정밀하게 정하고 설계와 제작, 시공 과정을 연결했다.</p>
-
-  <h3>기둥을 최소화한 내부 공간</h3>
+  <h4>기둥을 최소화한 내부 공간</h4>
   <p class="col">메가트러스(Mega-truss)는 넓은 공간을 지탱하기 위한 대형 구조체이고, 스페이스프레임(Space Frame)은 여러 구조 부재를 입체적으로 연결해 하중을 분산시키는 방식이다. 이 기술로 내부 기둥을 최소화해 대규모 전시회, 패션쇼, 국제회의를 열 수 있는 개방적인 공간을 확보했다.</p>
-</section>
 
-<section id="s10">
-  <h2><span class="num">10</span>발굴 유적과 동대문역사문화공원</h2>
+  <h3>주제 3. 발굴 유적: 이간수문과 오간수문</h3>
   <p class="col">동대문운동장을 철거한 뒤 2008~2009년 발굴조사가 이루어졌고, 일제강점기에 훼손되거나 땅속에 묻혔던 조선시대 유적이 드러났다. 서울시는 이를 보존하고 시민에게 공개하기 위해 DDP와 함께 동대문역사문화공원을 조성했다. 일부 유적은 발견된 자리에 보존했고, 일부는 옮기거나 복원해 전시한다.</p>
   <p class="col"><strong>발견된 주요 유적:</strong> 한양도성의 성벽, 치성, 이간수문, 하도감 관련 건물터, 우물터와 아궁이, 집수시설, 철기 생산 관련 유물, 각종 도자기와 생활유물.</p>
-
-  <h3>이간수문과 오간수문</h3>
   <p class="col">한양은 산으로 둘러싸여 있어 산에서 흘러내린 물이 낮은 도심으로 모이는 지형이다. 그래서 도성을 쌓을 때 빗물과 하천수가 성 밖으로 빠져나갈 배수시설이 필요했다. 도성 동쪽의 두 수문은 도성 안의 침수를 막는 배수시설이면서 성곽 방어체계의 일부였다.</p>
   <div class="table-wrap col">
     <table class="compare">
@@ -542,31 +575,12 @@ footer { color: var(--muted); font-size: 0.8125rem; }
         <span class="credit">사진: 문화재청 · 공공누리 제1유형 · 2015</span></figcaption>
     </figure>
   </div>
-
-  <h3>공원에서 볼 수 있는 곳</h3>
-  <div class="table-wrap col">
-    <table>
-      <tbody>
-        <tr><th scope="row">동대문역사관</th><td>발굴된 조선시대 유적과 유물을 전시한다. 한양도성, 훈련원, 하도감 등 이 일대의 군사적 기능과 당시 사람들의 생활상을 볼 수 있다. 도자기, 기와, 금속 유물이 있다.</td></tr>
-        <tr><th scope="row">동대문운동장기념관</th><td>경성운동장에서 서울운동장, 동대문운동장으로 이어진 한국 스포츠의 역사를 전시한다. 옛 운동장의 모습과 주요 경기, 고교야구, 프로야구 출범 관련 사진과 자료가 있다.</td></tr>
-        <tr><th scope="row">동대문유구전시장</th><td>운동장 부지에서 발견된 건물터, 우물터, 아궁이 등 조선시대 유구를 보여 주는 야외 공간이다.</td></tr>
-        <tr><th scope="row">조명탑과 성화대</th><td>옛 동대문운동장을 기억하기 위해 남겨 두었다. 현대 건축물 곁에서 이 장소가 겪은 변화를 보여 준다.</td></tr>
-      </tbody>
-    </table>
-  </div>
   <div class="terms-box col">
     <p><strong>유구(遺構)</strong>: 건물터, 우물터, 성벽처럼 과거의 건축물이나 시설이 있던 자리에 남은 구조적 흔적.</p>
     <p><strong>유물(遺物)</strong>: 도자기, 금속제품, 생활용품처럼 과거에 쓰던 물건.</p>
   </div>
-  <figure>
-    <img src="photos/floodlight-towers.jpg" width="1920" height="1440" loading="lazy" alt="공원 너머로 보이는 옛 동대문운동장 조명탑 두 기">
-    <figcaption>공원에 남아 있는 옛 동대문운동장 조명탑.
-      <span class="credit">사진: Nelson Pérez · CC BY-SA 3.0 · 2013</span></figcaption>
-  </figure>
-</section>
 
-<section id="s11">
-  <h2><span class="num">11</span>주요 시설과 행사</h2>
+  <h3>주제 4. 공간 구성과 행사</h3>
   <p class="col">개관 당시 알림터, 배움터, 살림터, 디자인장터, 동대문역사문화공원의 다섯 권역으로 구성되었다. 전시, 창작, 교육, 산업 지원, 상업, 휴식 기능을 함께 갖춘 복합문화시설이다.</p>
   <div class="table-wrap col">
     <table>
@@ -576,6 +590,7 @@ footer { color: var(--muted); font-size: 0.8125rem; }
         <tr><th scope="row">살림터 <span class="en">Design Lab</span></th><td>디자이너의 창작 활동과 디자인산업을 지원하고, 디자인 제품과 아이디어를 소개한다.</td></tr>
         <tr><th scope="row">디자인장터 <span class="en">Design Market</span></th><td>디자인 관련 상품과 상업시설, 식음료 및 편의시설이 있다.</td></tr>
         <tr><th scope="row">어울림광장</th><td>지하철역과 DDP의 주요 시설을 잇는 개방형 광장이다. 야외 문화행사가 열리기도 한다.</td></tr>
+        <tr><th scope="row">동대문역사문화공원</th><td>동대문역사관(발굴 유물), 동대문운동장기념관(운동장의 역사), 동대문유구전시장(야외 유구), 조명탑과 성화대가 있다. 역사관과 기념관은 서울역사박물관 분관이다.</td></tr>
       </tbody>
     </table>
   </div>
@@ -584,22 +599,177 @@ footer { color: var(--muted); font-size: 0.8125rem; }
     <figcaption>개관 무렵의 살림터 내부.
       <span class="credit">사진: Exj · CC BY-SA 3.0 · 2014</span></figcaption>
   </figure>
-
-  <h3>서울패션위크 <span class="han">Seoul Fashion Week</span></h3>
+  <h4>서울패션위크 <span class="han">Seoul Fashion Week</span></h4>
   <p class="col">국내 디자이너들이 새로운 패션 컬렉션을 발표하고 국내외 패션 관계자, 바이어와 교류하는 행사다. 2014년 DDP 개관 당시에도 함께 열렸다. 패션쇼뿐 아니라 국내 디자이너와 해외 바이어의 비즈니스 상담을 통해 한국 패션산업의 해외 진출을 지원한다. 기존 동대문의 패션산업과 현대적인 디자인문화가 이어지는 행사다.</p>
   <figure>
     <img src="photos/seoul-fashion-week.jpg" width="1920" height="1280" loading="lazy" alt="관객 사이 런웨이를 걷는 모델">
     <figcaption>DDP에서 열린 서울패션위크 2027 S/S(2026년 9월).
       <span class="credit">사진: 대한민국 정부 공식 사진(문화체육관광부) · CC BY-SA 4.0 · 2026</span></figcaption>
   </figure>
-
-  <h3>서울라이트 DDP <span class="han">Seoul Light DDP</span></h3>
-  <p class="col">2019년 시작한 빛과 미디어아트 행사다. 약 222m 규모의 곡면 외벽을 거대한 스크린처럼 써서 영상과 예술작품을 보여 준다. 이런 기법을 <strong>미디어 파사드(Media Facade)</strong>라고 한다. 파사드(Facade)는 건축물의 외관 또는 정면을 뜻하고, 미디어 파사드는 외벽에 영상이나 조명을 입혀 새로운 시각 효과를 만드는 기술이다.</p>
-  <p class="col">직선형 건축물과 달리 거대한 곡면이어서 빛과 영상이 건축물의 형태와 결합하는 표현이 가능하다. 건축, 디자인, 디지털 기술, 미디어아트가 결합된 행사다.</p>
+  <h4>서울라이트 DDP <span class="han">Seoul Light DDP</span></h4>
+  <p class="col">2019년 시작한 빛과 미디어아트 행사다. 약 222m 규모의 곡면 외벽을 거대한 스크린처럼 써서 영상과 예술작품을 보여 준다. 이런 기법을 <strong>미디어 파사드(Media Facade)</strong>라고 한다. 파사드(Facade)는 건축물의 외관 또는 정면을 뜻하고, 미디어 파사드는 외벽에 영상이나 조명을 입혀 새로운 시각 효과를 만드는 기술이다. 직선형 건축물과 달리 거대한 곡면이어서 빛과 영상이 건축물의 형태와 결합하는 표현이 가능하다.</p>
 </section>
 
-<section id="s12">
-  <h2><span class="num">12</span>주요 영어 용어</h2>
+<section id="s4">
+  <h2><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">지하철역에서 내려 공원의 유적을 먼저 보고, 건물 안팎을 지나 마무리하는 순서를 가정했다. 정차 지점마다 보이는 것 하나를 앞 절 이야기에 묶는다. 실제 동선과 걷는 시간은 출장 전에 지도와 현장 안내도로 확인해야 한다(<span class="tag">확인 필요</span>).</p>
+
+  <h3>① 동대문역사문화공원역 연결 통로와 어울림광장</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 역에서 올라오며 처음 만나는 곡면 노출 콘크리트 구조와 은빛 외벽.</li>
+    <li><strong>이어지는 이야기:</strong> 모양이 모두 다른 알루미늄 패널 45,133장, 패널 세 종류(3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “이 미래형 건물 바로 뒤에 600년 전 성벽이 있습니다. 먼저 그쪽으로 가 보겠습니다.”</li>
+  </ul>
+
+  <h3>② 이간수문과 복원 성곽</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 두 개의 아치(홍예)와 그 사이의 돌 구조. 아치 윗부분과 아랫부분의 돌 색이 조금 다르다. 훼손된 윗부분을 복원했기 때문이다.</li>
+    <li><strong>이어지는 이야기:</strong> 평지라 방어가 중요했던 도성 동쪽(2절 조선), 1925년 경성운동장 공사로 묻혔다가 2008년 발굴(2절 연표), 오간수문과의 비교(3절 주제 3). 비 오는 날에는 수문으로 물길이 내려오는 모습을 볼 수 있다.</li>
+    <li><strong>다음 자리로:</strong> “이 수문 말고도 땅 밑에서 군영 터와 무기 공방이 나왔습니다. 그 유물을 보러 가겠습니다.”</li>
+  </ul>
+
+  <h3>③ 동대문역사관과 동대문유구전시장</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 역사관 바닥에 새긴 발굴 도면, 야외의 건물터·우물터·아궁이.</li>
+    <li><strong>이어지는 이야기:</strong> 훈련원과 하도감의 차이(2절 비교표), 하도감 터의 철기 생산 유물, 유구와 유물의 차이(3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “군대가 해산된 뒤 이 땅에는 무엇이 들어섰을까요? 저기 보이는 철탑이 힌트입니다.”</li>
+  </ul>
+
+  <h3>④ 동대문운동장기념관과 조명탑·성화대</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 축구장 자리에 남긴 조명탑 2기(1절 사진)와 옮겨 보존한 성화대.</li>
+    <li><strong>이어지는 이야기:</strong> 경성운동장, 경평축구대항전, 고교야구, 1982년 프로야구 개막전, 풍물시장(2절 일제강점기·광복 이후). 1절 여는 질문의 답이 여기서 나온다.</li>
+    <li><strong>다음 자리로:</strong> “운동장을 헐고 무엇을 지을지 세계에 물었습니다. 그 답이 저 은빛 건물입니다. 안으로 들어가 보겠습니다.”</li>
+  </ul>
+
+  <h3>⑤ DDP 내부: 디자인 둘레길과 계단</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 직선이 거의 없는 곡면 벽과 비정형 노출 콘크리트 계단. 둘레길은 통로이면서 전시 공간이다.</li>
+    <li><strong>이어지는 이야기:</strong> 메가트러스와 스페이스프레임으로 기둥을 줄인 내부(3절 주제 2), 알림터·배움터·살림터(3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “이번에는 건물 밖에서 지붕을 보겠습니다. 이 건물에는 지붕 위에 공원이 있습니다.”</li>
+  </ul>
+
+  <h3>⑥ 패널 아치 아래 길과 잔디 지붕</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 머리 위로 휘어 넘어가는 패널 아치, 잔디로 덮인 지붕.</li>
+    <li><strong>이어지는 이야기:</strong> 환유의 풍경, 건물과 공원을 나누지 않은 설계, 낮게 지어 부지 전체를 공원으로 쓰게 한 발상(3절 주제 1).</li>
+    <li><strong>다음 자리로(연장할 때):</strong> “길 건너가 한국 패션의 심장 동대문 패션타운입니다. 이 건물이 왜 하필 여기 섰는지 시장에서 이어서 말씀드리겠습니다.”</li>
+  </ul>
+
+  <h3>⑦ 연장 코스: 흥인지문, 평화시장과 전태일다리</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 흥인지문의 반원형 옹성, 청계천 변의 평화시장과 전태일 동상.</li>
+    <li><strong>이어지는 이야기:</strong> 4대문 중 유일한 옹성(2절 조선), 피란민의 옷 장사에서 패션타운까지, 전태일(2절 주변의 변화).</li>
+    <li>DDP에서 걸어갈 거리와 시간은 <span class="tag">확인 필요</span>.</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3>먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “세계적인 디자인 건축물 바로 옆에 왜 옛 경기장의 조명탑이 남아 있을까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>이 땅은 조선시대 도성 방어의 군사 거점이었고, 1925년 경성운동장이 들어선 뒤 80여 년 동안 서울운동장, 동대문운동장으로 한국 스포츠의 중심이었다. 서울시는 2007년 운동장을 헐고 DDP를 지으면서 운동장의 역사를 잇기 위해 축구장 조명탑 2기를 제자리에 남기고 성화대를 옮겨 보존했다. 그래서 성곽, 운동장의 흔적, 현대 건축물이 한자리에 있다. (근거: 2절 연표, 2절 DDP 건립)</p>
+  </details>
+
+  <h3>30초 도입</h3>
+  <div class="terms-box col">
+    <p>“뒤에 보이는 은빛 건물이 동대문디자인플라자, DDP입니다. 세계적인 건축가 자하 하디드가 설계해 2014년에 문을 열었습니다. 그런데 이 건물 곁에는 조선시대 성벽과 수문, 그리고 옛 야구장의 조명탑이 함께 있습니다. 미래형 건물 옆에 왜 600년 전 성벽과 운동장의 흔적이 남아 있을까요? 지금부터 이 땅의 이야기를 들려드리겠습니다.”</p>
+  </div>
+
+  <h3>약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“이곳은 600년 동안 쓰임이 여러 번 바뀐 땅입니다. 조선이 1396년 한양도성을 쌓을 때, 이 부근은 산이 없는 평지라 도성에서 방어가 약한 곳이었습니다. 그래서 성벽을 바깥으로 내민 치성을 쌓고, 군사를 뽑고 훈련시키는 훈련원과 훈련도감의 군영인 하도감을 두었습니다. 공원에 있는 이간수문은 남산에서 내려온 물을 성 밖으로 빼내던 수문입니다. <span class="tag">줄일 때 생략</span> 흥인지문이 4대문 가운데 유일하게 반원형 옹성을 두른 것도 같은 이유입니다.</p>
+    <p>1907년 대한제국 군대가 해산되면서 훈련원은 사라졌고, 1925년 일제는 이 자리에 경성운동장을 지었습니다. 우리나라 최초의 근대식 종합운동장입니다. 이때 성벽 일부가 헐리고 이간수문은 땅속에 묻혔습니다.</p>
+    <p>광복 뒤에는 서울운동장으로 이름을 바꾸고 전국체전과 고교야구의 무대가 되었습니다. 1982년에는 프로야구 개막전이 여기서 열렸습니다. <span class="tag">줄일 때 생략</span> MBC 청룡 이종도 선수의 연장 10회 끝내기 만루홈런으로 끝난 경기입니다. 1985년 동대문운동장으로 이름이 바뀐 뒤 잠실에 새 경기장이 생기면서 기능을 잃었고, 2000년대에는 청계천에서 옮겨 온 노점상들의 풍물시장이 들어섰습니다.</p>
+    <p>그사이 주변은 한국 패션의 중심지가 되었습니다. 한국전쟁 피란민들이 청계천 변에서 옷을 만들어 팔던 것이 평화시장으로 자랐고, 지금은 대형 패션 쇼핑몰이 늘어선 패션타운이 되었습니다. <span class="tag">줄일 때 생략</span> 1970년 평화시장 재단사 전태일의 분신은 한국 노동운동의 큰 전환점이 되었습니다.</p>
+    <p>서울시는 2007년 운동장을 헐고 디자인과 패션 산업을 위한 공간을 짓기로 했고, 설계 공모에서 자하 하디드의 ‘환유의 풍경’이 뽑혔습니다. 하디드는 여성 최초로 프리츠커 건축상을 받은 건축가입니다. 철거 뒤 발굴에서 묻혀 있던 성벽과 이간수문, 하도감 터가 나왔고, 이 유적들을 살려 2014년 지금의 DDP가 문을 열었습니다.</p>
+    <p>은빛 외벽은 모양이 모두 다른 알루미늄 패널 45,133장으로 덮여 있습니다. <span class="tag">줄일 때 생략</span> 지붕에는 잔디를 깔아 건물과 공원이 하나의 풍경으로 이어지게 했습니다. 그리고 저 조명탑 두 기는 운동장의 기억으로 남겨 둔 것입니다. 성곽과 운동장과 미래형 건물이 한자리에 있는 곳, 그것이 DDP입니다.”</p>
+  </div>
+
+  <h3>자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답의 요점</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">왜 동대문구가 아닌데 ‘동대문’인가요?</th><td>행정구역은 중구다. 가까이에 흥인지문(동대문)이 있어 붙은 이름이다.</td><td>1절 개요</td></tr>
+        <tr><th scope="row">└ 꼬리: 동대문만 성문 앞에 둥근 벽이 있던데요?</th><td>옹성이다. 4대문 중 유일하다. 평지라 방어를 보강했다.</td><td>2절 조선</td></tr>
+        <tr><th scope="row">패널이 정말 모두 다른가요?</th><td>서울시는 동일한 모양이 하나도 없는 45,133장이라고 밝혔다. 평판, 1차 곡면판, 2차 곡면판 세 종류다.</td><td>3절 주제 2, 9절</td></tr>
+        <tr><th scope="row">└ 꼬리: 하나가 깨지면 어떻게 고치나요?</th><td>패널마다 고유 번호가 있고 디자인 파일을 보관해 같은 패널을 다시 만들 수 있다고 소개된다.</td><td>9절(서울시 시민기자 기사)</td></tr>
+        <tr><th scope="row">운동장 흔적은 남아 있나요?</th><td>축구장 조명탑 2기, 성화대, 동대문운동장기념관이 있다.</td><td>2절 DDP 건립, 3절 주제 4</td></tr>
+        <tr><th scope="row">└ 꼬리: 야구장은 어디로 갔나요?</th><td>서울시가 구로구 고척동에 대체 야구장을 짓기로 야구계와 합의했다. 지금의 고척스카이돔이다.</td><td>2절 DDP 건립(보충)</td></tr>
+        <tr><th scope="row">‘환유의 풍경’이 무슨 뜻인가요?</th><td>동대문의 역사, 문화, 도시, 경제 요소를 직접 재현하지 않고 연상되는 하나의 풍경으로 묶었다는 뜻이다.</td><td>3절 주제 1(보충)</td></tr>
+        <tr><th scope="row">└ 꼬리: 그래서 어디가 풍경인가요?</th><td>건물과 공원이 나뉘지 않고 이어지며, 지붕에 잔디를 깔아 부지 전체가 공원처럼 쓰인다. 정차 지점 ⑥에서 보여 준다.</td><td>3절 주제 1, 4절 ⑥</td></tr>
+        <tr><th scope="row">동대문은 왜 패션 중심지인가요?</th><td>광장시장(1905)과 피란민의 옷 장사에서 출발한 평화시장(1962)이 기반이 되었고, 1990년대 후반 대형 패션몰이 들어섰다.</td><td>2절 주변의 변화</td></tr>
+        <tr><th scope="row">└ 꼬리: 옛날 시장 노동 환경은 어땠나요?</th><td>좁은 다락방에서 장시간 재봉 노동을 했다. 1970년 전태일의 분신이 노동운동의 계기가 되었다.</td><td>2절(보충)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3>예정 시간과 20분 단축</h3>
+  <p class="col">예정 60분 코스를 가정하고, 일정이 밀려 40분만 남은 경우를 함께 준비한다. 지점별 시간은 가정이며 현장에서 다시 잰다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 60분(가정)</th><th scope="col">20분 단축, 40분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤→⑥ 순서. ③과 ⑤는 실내 관람 포함</td><td>①→②→④→⑥. ④는 밖에서 조명탑만 보고, ⑤는 건너뛴다</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>④ 조명탑 앞에서 전체 해설</td><td>② 이간수문 앞에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>옹성, 프로야구 개막전 일화, 전태일, 패널 세 종류, BIM과 구조 기술, 유구와 유물의 구분</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">고를 이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">역사·문화유산</th><td>② ③</td><td>도성 방어, 훈련원과 하도감, 이간수문과 오간수문</td></tr>
+        <tr><th scope="row">건축·디자인</th><td>① ⑤ ⑥</td><td>환유의 풍경, 비정형 건축, 패널, BIM. DDP 건축투어 이용을 검토(아래 확인 필요)</td></tr>
+        <tr><th scope="row">쇼핑·패션</th><td>⑥ 뒤 ⑦ 연장</td><td>평화시장에서 패션타운까지, 서울패션위크</td></tr>
+        <tr><th scope="row">스포츠·야구</th><td>④</td><td>경평축구대항전, 고교야구, 1982년 개막전, 고척 대체 구장</td></tr>
+        <tr><th scope="row">근현대사·노동</th><td>⑦ 평화시장·전태일다리</td><td>피란민의 옷 장사, 전태일과 노동운동</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>현장 실무</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">상태</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">지하철</th><td>동대문역사문화공원역(2·4·5호선)과 연결된다</td><td>일반 정보</td></tr>
+        <tr><th scope="row">단체 버스 하차·주차</th><td>하차 위치와 주차 가능 여부</td><td><span class="tag">확인 필요</span> DDP 공식 누리집 교통 안내</td></tr>
+        <tr><th scope="row">대기·재집결</th><td>찾기 쉬운 곳을 하나 정해 손님에게 사진으로 보여 준다(후보: 어울림광장)</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">우천</th><td>비 오는 날 이간수문으로 물길이 내려오는 모습이 볼거리다. 실내 대안은 DDP 건물 안 둘레길과 전시, 동대문역사관</td><td>이간수문은 서울시 기사 근거, 실내 운영은 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">혼잡</th><td>서울패션위크, 서울라이트 등 행사 기간에는 붐빌 수 있다</td><td><span class="tag">확인 필요</span> DDP 누리집 행사 일정</td></tr>
+        <tr><th scope="row">화장실·식사</th><td>위치와 단체 식사 가능한 곳</td><td><span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>운영시간·휴무·요금·예약</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">대상</th><th scope="col">알려진 내용</th><th scope="col">확인처 · 확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">DDP 건물·전시</th><td>시설과 전시마다 다르다</td><td><span class="tag">확인 필요</span> DDP 공식 누리집</td></tr>
+        <tr><th scope="row">동대문역사관·동대문운동장기념관</th><td>10:00~18:00, 월요일·1월 1일·설과 추석 당일 휴관, 무료. 문의 02-2153-0200(역사관), 02-2153-0201(기념관)</td><td>서울시 시민기자 기사(작성일 미확인), 2026-12-10 열람. <span class="tag">확인 필요</span> 서울역사박물관 누리집</td></tr>
+        <tr><th scope="row">DDP 건축투어</th><td>무료, 전문 해설사 동행. 월요일을 제외하고 매일 3회(한국어 2회, 영어 1회), 사전예약 또는 잔여석 현장 신청</td><td>서울시 시민기자 기사(작성일 미확인), 2026-12-10 열람. <span class="tag">확인 필요</span> DDP 공식 누리집</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2><span class="num">7</span>영어 용어</h2>
   <h3>역사 · 성곽 · 유적</h3>
   <div class="table-wrap col">
     <table class="terms">
@@ -652,42 +822,42 @@ footer { color: var(--muted); font-size: 0.8125rem; }
   </div>
 </section>
 
-<section class="sources" id="sources">
-  <h2>사진 출처</h2>
-  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
-      <tbody>
-        <tr><td>밤의 DDP 전경</td><td>Eugene Lim</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Dongdaemun_Design_Plaza_at_night,_Seoul,_Korea.jpg">Wikimedia Commons</a></td></tr>
-        <tr><td>DDP와 동대문 패션타운</td><td>Dwxn</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:20240601_144028_Dongdaemun_Design_Plaza,_Seoul_08.jpg">Wikimedia Commons</a></td></tr>
-        <tr><td>한양도성 성곽</td><td>Tristan Surtel</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Heunginjimun_Park,_Seoul.jpg">Wikimedia Commons</a></td></tr>
-        <tr><td>흥인지문과 옹성</td><td>Tristan Surtel</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Heunginjimun,_Seoul_02.jpg">Wikimedia Commons</a></td></tr>
-        <tr><td>2005년 동대문운동장</td><td>서울시 사진기록화사업 2005</td><td><a href="https://creativecommons.org/licenses/by/2.0/kr/deed.en">CC BY 2.0 KR</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Dongdaemun_Stadium_2005_01.jpg">Wikimedia Commons</a></td></tr>
-        <tr><td>동대문풍물벼룩시장 현수막</td><td>madmarv00</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Korea-Seoul-Dongdaemun_Stadium.jpg">Wikimedia Commons</a></td></tr>
-        <tr><td>신설동 서울풍물시장</td><td>Korea.net / Korean Culture and Information Service</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:KOCIS_Korea_SeoulFolkFleaMarket_14_(8641373889).jpg">Wikimedia Commons</a></td></tr>
-        <tr><td>광장시장 입구</td><td>Bgag</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Gwangjang_Market,_Seoul_01.jpg">Wikimedia Commons</a></td></tr>
-        <tr><td>평화시장 건물</td><td>Stck w</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Pyoung_Hwa_Fashion_Plaza,_Seoul_2020-02-01.jpg">Wikimedia Commons</a></td></tr>
-        <tr><td>DDP 지붕 녹지</td><td>Tristan Surtel</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Dongdaemun_Design_Plaza_grass.jpg">Wikimedia Commons</a></td></tr>
-        <tr><td>DDP 보행공간</td><td>Nestor Lacle</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Dongdaemun_Design_Plaza_%26_Park_-_13461828345.jpg">Wikimedia Commons</a></td></tr>
-        <tr><td>알루미늄 외장 패널</td><td>lumoplank</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Dongdaemun_Design_Plaza_-_DDP2369.jpg">Wikimedia Commons</a></td></tr>
-        <tr><td>이간수문</td><td>오모군</td><td><a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Igansumun_Gate.JPG">Wikimedia Commons</a></td></tr>
-        <tr><td>오간수문 터</td><td>문화재청</td><td><a href="http://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EC%98%A4%EA%B0%84%EC%88%98%EB%AC%B8%EC%A7%802_(%EC%B4%AC%EC%98%81%EB%85%84%EB%8F%84_2015%EB%85%84).jpg">Wikimedia Commons</a></td></tr>
-        <tr><td>옛 운동장 조명탑</td><td>Nelson Pérez</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Se%C3%BAl,_Corea_Del_Sur_-_panoramio_(17).jpg">Wikimedia Commons</a></td></tr>
-        <tr><td>살림터 내부</td><td>Exj</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Design_Lab_and_Kia_Soul_exhibition_in_Dongdaemun_Design_Plaza_%26_Park.jpg">Wikimedia Commons</a></td></tr>
-        <tr><td>서울패션위크</td><td>Republic of Korea (문화체육관광부)</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Seoul_Fashion_Week_2027_SS_03.jpg">Wikimedia Commons</a></td></tr>
-        <tr><td>전태일 동상 <span class="tag">보충</span></td><td>Dalgial</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EC%A0%84%ED%83%9C%EC%9D%BC_%ED%9D%89%EC%83%81.jpg">Wikimedia Commons</a></td></tr>
-        <tr><td>두산타워 <span class="tag">보충</span></td><td>Tjrdbsjung</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Dongdaemun_doota.png">Wikimedia Commons</a></td></tr>
-        <tr><td>자하 하디드 <span class="tag">보충</span></td><td>Columbia GSAPP</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Zaha_Hadid_-_Presentation_%27What_is_new%3F%27_(cropped).jpg">Wikimedia Commons</a></td></tr>
-      </tbody>
-    </table>
-  </div>
+<section id="s8">
+  <h2><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. DDP 자리가 조선시대에 군사적으로 중요했던 까닭은?</summary>
+    <p>산을 따라 성곽을 쌓은 다른 구간과 달리 낮고 평탄한 지형이라 방어가 약했다. 그래서 치성과 옹성, 수문을 두고 훈련원과 하도감 같은 군사시설이 모였다. (근거: 2절 조선)</p>
+  </details>
+  <details class="col">
+    <summary>2. 이 땅의 이름이 바뀐 순서를 연도와 함께 말해 보자.</summary>
+    <p>훈련원(조선) → 1907년 이후 훈련원공원 → 1925년 경성운동장 → 1945년 서울운동장 → 1985년 동대문운동장 → 2003년부터 축구장에 풍물시장 → 2014년 DDP. (근거: 2절 연표)</p>
+  </details>
+  <details class="col">
+    <summary>3. 이간수문은 남았는데 오간수문은 왜 원래 모습이 없을까?</summary>
+    <p>오간수문은 일제강점기 초기 도성 정비 때 철거되었다. 이간수문은 경성운동장 아래에 묻혀 있었기 때문에 2008년 발굴로 다시 드러났다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>4. 훈련원과 훈련도감은 무엇이 다른가?</summary>
+    <p>훈련원은 군사를 선발하고 무예를 훈련시키는 기관(1907년 폐지), 훈련도감은 1593년 설치되어 실제 군대를 운영하며 수도를 지킨 군영이다. 하도감은 훈련도감 소속 군영 시설이다. (근거: 2절 비교표)</p>
+  </details>
+  <details class="col">
+    <summary>5. DDP 외벽 패널의 수와 종류는?</summary>
+    <p>45,133장, 전체 면적 약 33,228㎡. 평판, 1차 곡면판(한 방향), 2차 곡면판(두 방향) 세 종류다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>6. 평화시장 건물은 어떤 구조였고, 1970년 무슨 일이 있었나?</summary>
+    <p>아래층은 옷을 파는 상점, 위층은 봉제공장이었다. 1970년 11월 13일 재단사 전태일이 근로기준법 준수를 외치며 분신했고, 같은 달 청계피복노동조합이 결성되었다. (근거: 2절 주변의 변화)</p>
+  </details>
 </section>
 
-<section class="sources" id="refs">
-  <h2>보충 자료 출처</h2>
-  <p class="col">점선 테두리 안의 내용은 아래 자료에서 가져왔다.</p>
-  <div class="table-wrap">
+<section id="s9">
+  <h2><span class="num">9</span>근거와 더 읽기</h2>
+  <h3>원고의 출처</h3>
+  <p class="col">본문은 받은 원고 「동대문디자인플라자(DDP): 서울의 과거와 현재, 미래가 공존하는 공간」을 바탕으로 한다. 원고는 5장 평화시장 설명 중간에서 9장 설계 설명 중간까지가 빠져 있어, 그 구간은 아래 자료로 보충하고 점선 테두리로 표시했다. 1절의 여는 질문과 외울 것, 4~6절과 8절은 공부용으로 새로 썼다.</p>
+
+  <h3>보충 자료 출처</h3>
+  <div class="table-wrap sources">
     <table>
       <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
       <tbody>
@@ -699,8 +869,41 @@ footer { color: var(--muted); font-size: 0.8125rem; }
         <tr><td>설계경기 결과, 심사평, 환유의 풍경 설명</td><td><a href="https://mediahub.seoul.go.kr/archives/168128">서울시 내 손안에 서울, 국제설계경기 1등 선정 기사(2007. 8. 13.)</a></td></tr>
         <tr><td>철거 일정, 대체 야구장, 조명탑·성화대 보존</td><td><a href="https://mediahub.seoul.go.kr/archives/170180">서울시 내 손안에 서울, 동대문운동장 철거 시작 기사(2007. 12.)</a></td></tr>
         <tr><td>착공</td><td><a href="https://www.seoul.go.kr/news/news_report.do?nttNo=2200">서울시 보도자료, 동대문디자인플라자&amp;파크 착공(2009. 4. 27.)</a></td></tr>
-        <tr><td>공사 완료일, 개관일, 연면적, 동대문의 역동성</td><td><a href="https://news.seoul.go.kr/citybuild/archives/214657">서울시, 세계 최대 3차원 비정형 건축물 DDP 위용 드러내</a></td></tr>
+        <tr><td>공사 완료일, 개관일, 연면적, 동일한 모양이 없는 패널, 동대문의 역동성</td><td><a href="https://news.seoul.go.kr/citybuild/archives/214657">서울시, 세계 최대 3차원 비정형 건축물 DDP 위용 드러내</a></td></tr>
         <tr><td>자하 하디드 약력, 프리츠커 건축상</td><td><a href="https://www.pritzkerprize.com/laureates/2004">The Pritzker Architecture Prize, 2004 Laureate</a></td></tr>
+        <tr><td>이간수문 아치의 복원 흔적, 패널 고유 번호, 디자인 둘레길, 건축투어 <span class="tag">4~6절</span></td><td><a href="https://mediahub.seoul.go.kr/archives/2009553">서울시 내 손안에 서울, 서울청년크루 DDP 건축투어 기사</a></td></tr>
+        <tr><td>역사관 바닥의 발굴 도면, 하도감 철기 조업, 서울역사박물관 분관 <span class="tag">4절</span></td><td><a href="https://mediahub.seoul.go.kr/archives/2015106">서울시 내 손안에 서울, 동대문역사관·동대문운동장기념관 기사(2025. 7. 21.)</a></td></tr>
+        <tr><td>비 오는 날 이간수문 물길, 역사관·기념관 운영시간 <span class="tag">6절</span></td><td><a href="https://mediahub.seoul.go.kr/archives/2006245">서울시 내 손안에 서울, ‘동대문역사문화공원’ 기사</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>밤의 DDP 전경</td><td>Eugene Lim</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Dongdaemun_Design_Plaza_at_night,_Seoul,_Korea.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>옛 운동장 조명탑</td><td>Nelson Pérez</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Se%C3%BAl,_Corea_Del_Sur_-_panoramio_(17).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>흥인지문과 옹성</td><td>Tristan Surtel</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Heunginjimun,_Seoul_02.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>2005년 동대문운동장</td><td>서울시 사진기록화사업 2005</td><td><a href="https://creativecommons.org/licenses/by/2.0/kr/deed.en">CC BY 2.0 KR</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Dongdaemun_Stadium_2005_01.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>동대문풍물벼룩시장 현수막</td><td>madmarv00</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Korea-Seoul-Dongdaemun_Stadium.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>신설동 서울풍물시장</td><td>Korea.net / Korean Culture and Information Service</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:KOCIS_Korea_SeoulFolkFleaMarket_14_(8641373889).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>DDP와 동대문 패션타운</td><td>Dwxn</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:20240601_144028_Dongdaemun_Design_Plaza,_Seoul_08.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>한양도성 성곽</td><td>Tristan Surtel</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Heunginjimun_Park,_Seoul.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>광장시장 입구</td><td>Bgag</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Gwangjang_Market,_Seoul_01.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>평화시장 건물</td><td>Stck w</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Pyoung_Hwa_Fashion_Plaza,_Seoul_2020-02-01.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>전태일 동상</td><td>Dalgial</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EC%A0%84%ED%83%9C%EC%9D%BC_%ED%9D%89%EC%83%81.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>두산타워</td><td>Tjrdbsjung</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Dongdaemun_doota.png">Wikimedia Commons</a></td></tr>
+        <tr><td>자하 하디드</td><td>Columbia GSAPP</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Zaha_Hadid_-_Presentation_%27What_is_new%3F%27_(cropped).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>DDP 지붕 녹지</td><td>Tristan Surtel</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Dongdaemun_Design_Plaza_grass.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>DDP 보행공간</td><td>Nestor Lacle</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Dongdaemun_Design_Plaza_%26_Park_-_13461828345.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>알루미늄 외장 패널</td><td>lumoplank</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Dongdaemun_Design_Plaza_-_DDP2369.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>이간수문</td><td>오모군</td><td><a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Igansumun_Gate.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>오간수문 터</td><td>문화재청</td><td><a href="http://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EC%98%A4%EA%B0%84%EC%88%98%EB%AC%B8%EC%A7%802_(%EC%B4%AC%EC%98%81%EB%85%84%EB%8F%84_2015%EB%85%84).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>살림터 내부</td><td>Exj</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Design_Lab_and_Kia_Soul_exhibition_in_Dongdaemun_Design_Plaza_%26_Park.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>서울패션위크</td><td>Republic of Korea (문화체육관광부)</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Seoul_Fashion_Week_2027_SS_03.jpg">Wikimedia Commons</a></td></tr>
       </tbody>
     </table>
   </div>

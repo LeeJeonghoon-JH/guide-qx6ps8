@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>해운대 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 해운대 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<style>.site-home{max-width:52rem;margin:0 auto;padding:14px 16px 0;font-size:.875rem}.site-home a{color:var(--accent,#1b3fa8);text-decoration:none}@media print{.site-home{display:none}}</style>
+<div class="site-home"><a href="../">← 교육자료 목록</a></div>
+
+
+<div class="page">
+<div class="sheet">
+
+<header class="masthead">
+  <p class="eyebrow">관광가이드 교육자료 · 부산</p>
+  <h1>해운대<small>최치원의 바다 구름에서 대한민국 대표 해수욕장으로</small></h1>
+  <figure>
+    <img src="photos/night-view.jpg" width="1200" height="801" alt="해 질 녘 불이 켜진 해안 도로와 고층 건물, 바다 쪽으로 튀어나온 숲">
+    <figcaption>해 질 녘의 해운대. 왼쪽 바다 쪽 숲이 동백섬이다.
+      <span class="credit">사진: 부산광역시 해운대구 · CC BY 4.0 · 2019</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc" aria-label="차례">
+  <h2>차례</h2>
+  <ol>
+    <li><a href="#s1">개요</a></li>
+    <li><a href="#s2">이름의 유래: 최치원과 해운대 석각</a></li>
+    <li><a href="#s3">연표</a></li>
+    <li><a href="#s4">해운대해수욕장</a></li>
+    <li><a href="#s5">동백섬과 누리마루 APEC하우스</a></li>
+    <li><a href="#s6">해운대 온천</a></li>
+    <li><a href="#s7">달맞이길, 블루라인파크, 청사포</a></li>
+    <li><a href="#s8">축제: 모래축제, 북극곰축제, 빛축제</a></li>
+    <li><a href="#s9">방문 실무</a></li>
+    <li><a href="#s10">주요 영어 용어</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 날짜가 달라 현장에서 단정하지 말아야 할 내용이다. 행사·요금은 해마다 바뀌므로 2026년 기준으로 적고 연도를 함께 밝혔다.</p>
+</nav>
+
+<section id="s1">
+  <h2><span class="num">1</span>개요</h2>
+  <p class="col">해운대는 부산 해운대구의 해수욕장과 그 둘레 일대를 함께 부르는 이름이다. 1965년 해수욕장으로 문을 연 뒤 한국을 대표하는 해수욕장이 되었고, 1994년 관광특구로 지정되었다. 서쪽 끝에는 동백섬과 누리마루 APEC하우스, 동쪽 끝에는 미포와 달맞이길이 있고, 그 너머로 옛 철길을 바꾼 블루라인파크가 청사포·송정까지 이어진다. 2026년 여름에는 해운대 해수욕장에만 1천만 명 넘게 다녀갔다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>부산광역시 해운대구 해운대해변로 일대(중동·우동). 도시철도 2호선 해운대역</td></tr>
+        <tr><th scope="row">백사장</th><td>길이 약 1.5km. 폭과 넓이는 모래를 보충하며 달라져 왔다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">개장</th><td>1965년. 1994년 관광특구 지정</td></tr>
+        <tr><th scope="row">기록</th><td>2008년 파라솔 7,937개로 기네스북에 올랐다. 2026년 여름 방문객 1천만 명 돌파</td></tr>
+        <tr><th scope="row">둘레</th><td>동백섬·누리마루 APEC하우스(서쪽), 미포·달맞이길·블루라인파크·청사포(동쪽), 해운대 온천과 구남로(뒤쪽)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/summer-parasols.jpg" width="1180" height="680" loading="lazy" alt="파란 파라솔이 줄지어 선 여름 백사장과 해수욕객, 뒤편의 고층 건물">
+      <figcaption>여름의 해운대해수욕장.
+        <span class="credit">사진: 부산광역시 · 공공누리 제1유형 · 2024</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/beach-lct.jpg" width="1920" height="1280" loading="lazy" alt="넓은 모래사장 끝에 선 초고층 건물 세 동과 언덕">
+      <figcaption>백사장 동쪽 끝의 초고층 건물(엘시티)과 달맞이 언덕.
+        <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2020</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="num">2</span>이름의 유래: 최치원과 해운대 석각</h2>
+  <p class="col">해운대(海雲臺)라는 이름은 신라 말의 학자 최치원에게서 나왔다고 전한다. 최치원은 당나라에서 과거에 급제해 이름을 떨친 뒤 신라로 돌아왔으나 뜻을 펴지 못하고 전국을 떠돌았는데, 이곳을 지나다 경치에 반해 동백섬 바위에 자신의 또 다른 이름(자) ‘해운(海雲)’을 따 ‘海雲臺’ 세 글자를 새겼다는 것이다. 『삼국사기』도 그의 자를 고운(孤雲) 또는 해운(海雲)이라 적는다.</p>
+  <p class="col">이 글씨 <strong>해운대 석각</strong>은 지금도 동백섬 산책로 아래 해안 바위에 남아 있으며, 1999년 부산시 기념물로 지정되었다. 동백섬 꼭대기에는 최치원 동상과 그의 시를 새긴 시비가 있다.</p>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디</strong></p>
+    <p>“해운대는 ‘바다 구름의 언덕’이라는 뜻인데, 사실은 1,100여 년 전 이곳을 사랑한 시인 최치원의 호 같은 이름입니다. 이 해변은 한 사람의 이름을 지명으로 쓰고 있는 셈이죠.”</p>
+  </div>
+  <div class="note col">
+    <h4>석각을 보여 줄 때</h4>
+    <p>석각은 동백섬 산책로 아래 해안 바위에 있어 가까이 내려가 볼 수 없는 경우가 많다(한국민족문화대백과사전은 일반인 출입이 금지된 곳이라 적는다). 산책로의 안내판 위치에서 설명한다. 국가유산포털에는 ‘해운대 동백섬’ 기념물이 2024년 9월 지정 해제된 것으로 나오는데, 석각과의 관계와 해제 사유는 확인하지 못했다. 지정 번호는 말하지 않는다.</p>
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="num">3</span>연표</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">신라 · 조선: 이름과 온천</th></tr>
+        <tr><td class="year">신라</td><td>구남온천으로 알려진 온천에 귀족들이 다녀감(진성여왕 전설)</td></tr>
+        <tr><td class="year">신라 말</td><td>최치원이 동백섬 바위에 ‘海雲臺’를 새겼다고 전함</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">근대: 온천과 철길</th></tr>
+        <tr><td class="year">1905</td><td>일본인이 근대식 온천 개발 시작</td></tr>
+        <tr><td class="year">1934</td><td>동해남부선 부산진~해운대 구간 개통 <span class="tag">확인</span></td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">현대: 해수욕장과 관광특구</th></tr>
+        <tr><td class="year">1965</td><td>해운대해수욕장 개장</td></tr>
+        <tr><td class="year">1980</td><td>동래구에서 나뉘어 해운대구 출범</td></tr>
+        <tr><td class="year">1994</td><td>해운대 관광특구 지정</td></tr>
+        <tr><td class="year">1999</td><td>해운대 석각 부산시 기념물 지정</td></tr>
+        <tr><td class="year">2002</td><td>도시철도 2호선 개통</td></tr>
+        <tr><td class="year">2005</td><td>6월 제1회 해운대 모래축제. 11월 동백섬 누리마루에서 APEC 정상회의</td></tr>
+        <tr><td class="year">2008</td><td>파라솔 7,937개로 기네스북 등재</td></tr>
+        <tr><td class="year">2013. 12.</td><td>동해남부선 해운대~송정 옛 철길 폐선</td></tr>
+        <tr><td class="year">2014~2017</td><td>모래를 실어 와 백사장을 넓히는 복원 사업</td></tr>
+        <tr><td class="year">2017</td><td>청사포 다릿돌전망대 개장</td></tr>
+        <tr><td class="year">2019. 12.</td><td>엘시티(최고 411.6m) 준공</td></tr>
+        <tr><td class="year">2020. 10.</td><td>옛 철길에 해운대블루라인파크 개장</td></tr>
+        <tr><td class="year">2026</td><td>여름 방문객 1천만 명 돌파. 11월 제13회 해운대 빛축제 개막</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s4">
+  <h2><span class="num">4</span>해운대해수욕장</h2>
+  <p class="col">완만하게 휘어진 약 1.5km의 백사장에 평균 수심 1m 남짓의 얕은 바다가 이어져, 한꺼번에 많은 사람이 해수욕을 할 수 있다. 다만 해마다 모래가 깎여 나가 1947~2004년 사이 백사장 넓이가 절반 이상 줄었다. 부산시는 2014년부터 모래를 실어 와 백사장 폭을 평균 36m에서 72m로 넓히는 사업을 벌였다.</p>
+  <h3>2026년 운영</h3>
+  <p class="col">2026년에는 다른 부산 해수욕장보다 이른 6월 26일 개장해 9월 15일까지 운영했다(다른 해수욕장은 7월 1일~8월 31일). 운영 시간은 대체로 09:00~18:00이다. 해파리 차단망이 설치되고, 국립해양조사원이 개장 기간 이안류 정보를 낸다.</p>
+  <div class="note col">
+    <h4>이안류 안내</h4>
+    <p>이안류는 해안에서 바다 쪽으로 빠르게 빠져나가는 좁은 물흐름이다. 해운대는 이안류가 자주 생기는 곳으로 알려져 있다. 휩쓸리면 해안 쪽으로 거슬러 헤엄치지 말고 해안과 나란히, 또는 비스듬히 헤엄쳐 흐름을 벗어나도록 안내하고, 물놀이는 안전요원이 있는 구역에서만 하게 한다.</p>
+  </div>
+  <figure>
+    <img src="photos/dalmaji-end.jpg" width="1920" height="1277" loading="lazy" alt="해변 끝 언덕 위로 빽빽이 들어선 건물들과 그 앞의 파도">
+    <figcaption>해수욕장 동쪽 끝, 미포와 달맞이 언덕 쪽(2006년).
+      <span class="credit">사진: frakorea · CC BY 2.0 · 2006</span></figcaption>
+  </figure>
+</section>
+
+<section id="s5">
+  <h2><span class="num">5</span>동백섬과 누리마루 APEC하우스</h2>
+  <p class="col">해수욕장 서쪽 끝의 동백섬은 이름은 섬이지만 지금은 육지와 이어져 있다. 원래 바다에 떨어진 섬이었는데, 하천이 실어 온 모래가 쌓여 육지와 연결되었다. 이런 섬을 육계도라고 한다. 이름 그대로 동백나무와 소나무가 우거져 있고, 섬을 한 바퀴 도는 해안 산책로(약 1km) <span class="tag">확인</span>를 따라 출렁다리, 해운대 석각, 황옥공주 인어상, 최치원 동상을 볼 수 있다. 24시간 열려 있고 무료다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/dongbaek-path.jpg" width="1920" height="1280" loading="lazy" alt="소나무 사이로 난 돌길과 바다가 보이는 잔디밭">
+      <figcaption>동백섬의 소나무 숲길.
+        <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2020</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/dongbaek-bridge.jpg" width="1920" height="1280" loading="lazy" alt="붉은 기둥이 선 숲속 출렁다리">
+      <figcaption>동백섬 해안 산책로의 출렁다리.
+        <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2020</span></figcaption>
+    </figure>
+  </div>
+  <h3>누리마루 APEC하우스</h3>
+  <p class="col">2005년 11월 19일 아시아·태평양 경제협력체(APEC) 21개 회원국 정상들이 회의를 연 건물이다. 한국 전통 건축의 정자를 현대식으로 풀어, 지붕은 동백섬 능선을 본뜨고 바깥에는 비스듬한 기둥 12개를 세웠다. 지금은 회의장과 APEC 기념관으로 쓰이며, 안을 관람할 수 있다.</p>
+  <figure>
+    <img src="photos/nurimaru.jpg" width="1920" height="1280" loading="lazy" alt="바닷가 바위 위의 둥근 지붕 유리 건물과 그 앞의 정자">
+    <figcaption>누리마루 APEC하우스. 멀리 광안대교가 보인다.
+      <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2020</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>누리마루 관람 시간은 09:00~17:00(비짓부산)과 09:00~18:00(입장 17:00 마감)으로 다르게 안내된다. 국가 행사가 있으면 관람이 제한되니 단체 방문 전 확인한다. 동백섬 산책로 길이도 930m·950m·약 1km로 엇갈린다.</p>
+  </div>
+</section>
+
+<section id="s6">
+  <h2><span class="num">6</span>해운대 온천</h2>
+  <p class="col">해운대는 해수욕장이 생기기 훨씬 전부터 온천으로 알려졌다. 신라 때는 ‘구남온천’이라 불렸고, 진성여왕이 어릴 적 천연두를 이 온천물로 고쳤다는 이야기가 전한다. 왜구의 침입으로 오래 버려졌다가, 1905년 일본인이 근대식 온천을 개발하면서 다시 이름이 났다. 물은 무색투명한 약알칼리성 염천으로, 온도는 32~59℃다. 지금도 해수욕장 뒤편 우동·중동 일대가 온천 보호구역이며, 해운대 관광안내소 옆에는 무료 족욕장이 있다(2010년 개장).</p>
+</section>
+
+<section id="s7">
+  <h2><span class="num">7</span>달맞이길, 블루라인파크, 청사포</h2>
+  <h3>달맞이길과 문탠로드</h3>
+  <p class="col">해수욕장 동쪽 끝 미포에서 와우산 중턱을 따라 송정 쪽으로 이어지는 언덕길이다. 굽이가 많아 ‘15곡도’라고도 불렸다고 하며, 해월정에서 바다 위로 떠오르는 달을 보는 풍경이 이름났다. 해운대구는 2008년 이 언덕의 숲속 산책로를 ‘문탠로드(Moontan Road)’로 꾸몄다. 햇볕에 피부를 태우는 선탠(suntan)처럼 달빛을 쬐며 걷는 길이라는 뜻이다.</p>
+  <h3>해운대블루라인파크</h3>
+  <p class="col">2013년 12월 동해남부선이 새 선로로 옮겨 가면서 남은 해안 옛 철길을 관광용으로 바꾼 곳이다. 2020년 10월 문을 열었다. 바다 쪽 창을 향해 앉는 <strong>해변열차</strong>가 미포~청사포~송정 4.8km를, 2~4인승 작은 객차인 <strong>스카이캡슐</strong>이 7~10m 높이 공중 레일로 미포~청사포 2km를 달린다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">정거장</th><td>미포(달맞이길62번길 13), 청사포, 송정. 해변열차는 중간 간이역에도 선다</td></tr>
+        <tr><th scope="row">운영</th><td>계절마다 다르다. 겨울(11~2월) 해변열차 09:00~19:00, 스카이캡슐 08:30~18:00</td></tr>
+        <tr><th scope="row">요금</th><td>해변열차 1회권 1만 원(청사포 출발 8천 원), 스카이캡슐 2인승 편도 5만 원(공식 요금 페이지) <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">문의</th><td>051-701-5548</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/sky-capsule.jpg" width="1920" height="1440" loading="lazy" alt="바다를 배경으로 공중 레일 위를 달리는 노란 소형 객차">
+    <figcaption>스카이캡슐. 아래로 해변열차 선로가 나란히 지난다.
+      <span class="credit">사진: VN.NguyenDucDuy · CC BY-SA 4.0 · 2026</span></figcaption>
+  </figure>
+  <h3>청사포</h3>
+  <p class="col">달맞이 언덕 너머의 작은 어촌이다. 이름은 바다에 나간 남편을 기다리던 여인에게 용왕이 푸른 뱀(靑蛇)을 보냈다는 전설에서 왔다고도, ‘푸른 모래(靑沙)’라는 뜻이라고도 한다. 방파제 끝에 흰 등대와 빨간 등대가 마주 서 있다. 마을 옆 해안 절벽에는 바다 위 20m 높이로 72.5m를 뻗은 <strong>다릿돌전망대</strong>(2017년 개장, 무료)가 있어, 앞바다 다섯 개의 암초 ‘다릿돌’을 내려다볼 수 있다.</p>
+  <figure>
+    <img src="photos/cheongsapo.jpg" width="1920" height="1081" loading="lazy" alt="산 아래 작은 포구와 방파제 끝의 빨간 등대">
+    <figcaption>청사포 포구와 방파제 등대.
+      <span class="credit">사진: Andrewssi2 · CC BY-SA 3.0 · 2014</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>블루라인파크 요금은 같은 공식 홈페이지 안에서도 페이지마다 다르게 적혀 있다(해변열차 1회 8천 원, 스카이캡슐 4만 원이라 적은 곳도 있다). 단체 예약 전 반드시 확인한다. 청사포 이름의 두 유래는 공식 문헌으로 확인하지 못했다. 다릿돌전망대 개장일은 2017년 8월 17일과 9월 17일로 엇갈린다.</p>
+  </div>
+</section>
+
+<section id="s8">
+  <h2><span class="num">8</span>축제: 모래축제, 북극곰축제, 빛축제</h2>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">축제</th><th scope="col">시기</th><th scope="col">내용</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">해운대 모래축제</th><td>5~6월</td><td>백사장에 대형 모래 조각을 전시한다. 2005년 APEC 정상회의를 앞두고 시작. 2026년에는 5월 15~18일(전시는 6월 14일까지)</td></tr>
+        <tr><th scope="row">해운대 북극곰축제</th><td>겨울</td><td>한겨울 바다에 뛰어드는 겨울 바다 수영 대회. 2026년 1월 17~18일. 1988년 시작으로 소개된다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">해운대 빛축제</th><td>11월 말~1월</td><td>구남로·해운대광장·해수욕장에 조명을 설치한다. 제13회가 2026년 11월 28일~2027년 1월 10일, 18:00~23:00, 무료</td></tr>
+        <tr><th scope="row">부산바다축제</th><td>7월</td><td>여름 해변 공연과 행사</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/sand-festival.jpg" width="1600" height="1067" loading="lazy" alt="밤 조명을 받은 대형 모래 조각들 사이를 걷는 사람들">
+      <figcaption>해운대 모래축제(2023).
+        <span class="credit">사진: 부산광역시 해운대구 · 공공누리 제1유형 · 2023</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/polar-bear.jpg" width="1920" height="1091" loading="lazy" alt="겨울 바다로 함께 뛰어드는 수영 대회 참가자들">
+      <figcaption>북극곰 겨울 바다 수영 대회(2018).
+        <span class="credit">사진: 부산광역시 · CC BY-SA 4.0 · 2018</span></figcaption>
+    </figure>
+  </div>
+  <p class="col">부산국제영화제(BIFF)의 주 상영관 영화의전당은 해운대구 센텀시티에 있다. 해수욕장 자체의 행사는 아니지만, 영화제 기간에는 해운대 일대가 영화 손님으로 붐빈다.</p>
+</section>
+
+<section id="s9">
+  <h2><span class="num">9</span>방문 실무</h2>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">도시철도</th><td>2호선 해운대역 3·5번 출구에서 해수욕장까지 걸어서 10~15분. 동백섬은 동백역 1번 출구에서 약 17분</td></tr>
+        <tr><th scope="row">관광안내소</th><td>해운대해변로 264(부산아쿠아리움 옆), 08:30~19:00</td></tr>
+        <tr><th scope="row">주차</th><td>공영주차장 여러 곳(해운대광장 164면, 동백공원 127면, 미포 97면, 문탠로드 98면 등). 대부분 10분 300원, 해운대광장 10분 500원(2026년 8월 기준)</td></tr>
+        <tr><th scope="row">해운대시장</th><td>구남로 쪽 전통시장(구남로41번길)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>안내 요령</h3>
+  <ul class="col">
+    <li>반나절 기본 동선: 해운대역 → 구남로 → 해수욕장 → 동백섬 한 바퀴(누리마루 포함 1시간 남짓). 하루 일정이면 미포에서 블루라인파크로 청사포·송정까지 간다.</li>
+    <li>블루라인파크는 주말·성수기에 붐빈다. 단체는 미리 예약하고 미포 정거장 집합으로 잡는다.</li>
+    <li>여름에는 이안류 경보와 입수 통제를 확인하고, 겨울에는 빛축제와 함께 야간 일정을 짠다.</li>
+    <li>엘시티, 마린시티의 초고층 건물은 관광객이 많이 묻는다. 엘시티는 2019년 준공, 최고 411.6m로 소개한다.</li>
+  </ul>
+</section>
+
+<section id="s10">
+  <h2><span class="num">10</span>주요 영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>해운대해수욕장</td><td>Haeundae Beach</td></tr>
+        <tr><td>관광특구</td><td>Special tourist zone</td></tr>
+        <tr><td>동백섬</td><td>Dongbaekseom Island (Camellia Island)</td></tr>
+        <tr><td>육계도</td><td>Tied island (land-tied island)</td></tr>
+        <tr><td>누리마루 APEC하우스</td><td>Nurimaru APEC House</td></tr>
+        <tr><td>해운대 석각</td><td>Haeundae stone inscription by Choe Chi-won</td></tr>
+        <tr><td>인어상</td><td>Mermaid statue (Princess Hwangok)</td></tr>
+        <tr><td>해운대블루라인파크</td><td>Haeundae Blueline Park</td></tr>
+        <tr><td>해변열차 · 스카이캡슐</td><td>Haeundae Beach Train · Haeundae Sky Capsule</td></tr>
+        <tr><td>달맞이길 · 문탠로드</td><td>Dalmaji-gil Road · Moontan Road</td></tr>
+        <tr><td>이안류</td><td>Rip current</td></tr>
+        <tr><td>해파리 차단망</td><td>Jellyfish net</td></tr>
+        <tr><td>온천</td><td>Hot spring</td></tr>
+        <tr><td>모래축제 · 빛축제</td><td>Haeundae Sand Festival · Haeundae Light Festival</td></tr>
+        <tr><td>북극곰축제</td><td>Polar Bear Festival (winter sea swimming contest)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sources" id="sources">
+  <h2>사진 출처</h2>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>해 질 녘의 해운대</td><td>부산광역시 해운대구</td><td><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Haeundae_Beach_NightView.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>여름의 해수욕장</td><td>부산광역시</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Busan_City_Haeundae_Beach.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>백사장 동쪽 끝</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Haeundae_Beach_20200522_005.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>미포와 달맞이 언덕(2006)</td><td>frakorea</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Korea-Busan-Haeundae-Beach-04.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>동백섬 숲길</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Dongbaek_Island_20200522_021.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>동백섬 출렁다리</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Dongbaek_Island_Chulleong_Bridge_20200522_002.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>누리마루 APEC하우스</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Nurimaru_APEC_House_20200522_002.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>스카이캡슐</td><td>VN.NguyenDucDuy</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Sky_Capsule_train_at_Haeundae_Blueline_Park,_Busan.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>청사포</td><td>Andrewssi2</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Cheongsapo.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>모래축제(2023)</td><td>부산광역시 해운대구</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Haeundae_Sand_Festival_in_Busan,_South_Korea.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>북극곰 수영 대회(2018)</td><td>부산광역시</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Busan_Polar_Bear_Swimming_Contest.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sources" id="refs">
+  <h2>참고 자료 출처</h2>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문의 노란 상자에 적었다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>해수욕장 개장·규모·기네스 기록·관광특구, 최치원 석각 전승</td><td><a href="https://encykorea.aks.ac.kr/Article/E0062680">한국민족문화대백과사전 ‘해운대해수욕장’</a></td></tr>
+        <tr><td>해운대 석각, 동백섬</td><td><a href="https://encykorea.aks.ac.kr/Article/E0074976">한국민족문화대백과사전 ‘해운대 석각’</a> · <a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaKdcd=23&amp;ccbaAsno=00460000&amp;ccbaCtcd=21&amp;pageNo=1_1_1_0">국가유산포털 ‘해운대 동백섬’</a></td></tr>
+        <tr><td>해운대구 출범, 지명 유래, 2호선</td><td><a href="https://encykorea.aks.ac.kr/Article/E0067026">한국민족문화대백과사전 ‘해운대구’</a></td></tr>
+        <tr><td>해운대 온천</td><td><a href="https://encykorea.aks.ac.kr/Article/E0062679">한국민족문화대백과사전 ‘해운대 온천’</a> · <a href="https://www.busan.go.kr/eng/bsnews01/797127">부산시 영문 족욕장 안내</a></td></tr>
+        <tr><td>백사장 복원 사업</td><td><a href="https://www.busan.go.kr/news/totalnews01/view?dataNo=43919">부산시 보도자료(2014. 4. 7.)</a></td></tr>
+        <tr><td>2026년 운영·방문객</td><td><a href="https://www.busan.go.kr/nbtnewsBU/1754657">부산시 보도자료(2026. 9. 17.)</a> · 해수욕장 개장 계획 보도(2026. 5. 26.)</td></tr>
+        <tr><td>동백섬 안내</td><td><a href="https://visitbusan.net/index.do?lang_cd=ko&amp;menuCd=DOM_000000201001001000&amp;uc_seq=2274">비짓부산 ‘동백섬’</a> · <a href="https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=81541">한국관광공사 영문</a></td></tr>
+        <tr><td>누리마루 APEC하우스</td><td><a href="https://www.busan.go.kr/nurimaru/english/Design/sub0101.jsp">누리마루 APEC하우스 영문 사이트</a></td></tr>
+        <tr><td>달맞이길·문탠로드</td><td><a href="https://visitbusan.net/index.do?lang_cd=ko&amp;menuCd=DOM_000000201001001000&amp;uc_seq=1169">비짓부산 ‘달맞이길’</a> · <a href="https://www.busan.go.kr/eng/bsnews01/796526">부산시 영문 기사(2015)</a></td></tr>
+        <tr><td>블루라인파크 구간·요금·운영</td><td><a href="https://www.bluelinepark.com/fare.do">해운대블루라인파크 요금 안내</a> · <a href="https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=34413">한국관광공사 영문</a></td></tr>
+        <tr><td>다릿돌전망대</td><td><a href="https://www.haeundae.go.kr/tour/board/view.do?boardId=BBS_0000103&amp;menuCd=DOM_000000301001000000&amp;dataSid=3004344">해운대구청 관광명소</a></td></tr>
+        <tr><td>모래축제 연혁·2026년</td><td><a href="https://www.haeundae.go.kr/tour/index.do?menuCd=DOM_000000309005001000">해운대구청 모래축제</a></td></tr>
+        <tr><td>빛축제(2026)</td><td><a href="https://www.busan.go.kr/eng/bsnews01/1765134">부산시 영문 보도자료(2026. 11. 26.)</a></td></tr>
+        <tr><td>북극곰축제</td><td><a href="https://www.visitbusan.net/index.do?menuCd=DOM_000000201005001000&amp;uc_seq=503&amp;lang_cd=ko">비짓부산 ‘해운대 북극곰축제’</a></td></tr>
+        <tr><td>공영주차장(2026. 8.)</td><td><a href="https://www.haeundae.go.kr/index.do?menuCd=DOM_000000102005001003">해운대구청 주차장 안내</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 부산 해운대</footer>
+
+</div>
+</div>
