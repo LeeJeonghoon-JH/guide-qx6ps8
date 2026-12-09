@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>오륙도 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 오륙도 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<style>.site-home{max-width:52rem;margin:0 auto;padding:14px 16px 0;font-size:.875rem}.site-home a{color:var(--accent,#1b3fa8);text-decoration:none}@media print{.site-home{display:none}}</style>
+<div class="site-home"><a href="../">← 교육자료 목록</a></div>
+
+
+<div class="page">
+<div class="sheet">
+
+<header class="masthead">
+  <p class="eyebrow">관광가이드 교육자료 · 부산</p>
+  <h1>오륙도(五六島)<small>부산항 입구를 지키는 다섯, 혹은 여섯 개의 바위섬</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="2400" height="1549" alt="부산항 입구 바다 위에 줄지어 선 오륙도의 바위섬들">
+    <figcaption>등대섬과 오륙도등대. 부산항을 드나드는 배가 그 곁을 지난다.
+      <span class="credit">사진: 부산광역시 · 공공누리 제1유형 · 2019</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc" aria-label="차례">
+  <h2>차례</h2>
+  <ol>
+    <li><a href="#s1">개요</a></li>
+    <li><a href="#s2">이름의 유래: 다섯인가, 여섯인가</a></li>
+    <li><a href="#s3">여섯 개의 섬</a></li>
+    <li><a href="#s4">연표</a></li>
+    <li><a href="#s5">지질: 12만 년 전에는 육지였다</a></li>
+    <li><a href="#s6">오륙도등대</a></li>
+    <li><a href="#s7">승두말과 오륙도 스카이워크</a></li>
+    <li><a href="#s8">해파랑길의 시작점, 이기대 해안산책로</a></li>
+    <li><a href="#s9">방문 실무</a></li>
+    <li><a href="#s10">주요 영어 용어</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 설명이 달라 현장에서 단정하지 말아야 할 내용이다. 어느 출처가 무엇이라고 하는지는 각 장의 노란 상자와 문서 끝 ‘참고 자료 출처’에 있다.</p>
+</nav>
+
+<section id="s1">
+  <h2><span class="num">1</span>개요</h2>
+  <p class="col">오륙도는 부산 남구 용호동 앞바다, 부산만 입구에 줄지어 선 바위섬 무리다. 육지 쪽 승두말에서 바다 쪽으로 방패섬·솔섬·수리섬·송곳섬·굴섬·등대섬이 차례로 늘어서 있다. 부산항을 드나드는 배는 모두 이 섬들 곁을 지나기 때문에, 오랫동안 부산항의 관문이자 부산의 상징으로 여겨졌다. 2007년 국가 명승으로 지정되었고, 2013년 인증된 부산 국가지질공원의 지질명소이기도 하다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>부산광역시 남구 용호동, 부산만 입구. 섬 전체 넓이 약 0.019㎢</td></tr>
+        <tr><th scope="row">섬</th><td>방패섬, 솔섬, 수리섬, 송곳섬, 굴섬, 등대섬(육지에서 가까운 순서). 방패섬과 솔섬은 아래가 붙어 있어 함께 ‘우삭도’라고도 한다</td></tr>
+        <tr><th scope="row">지정</th><td>국가 명승(2007년 10월 1일, 옛 지정번호 제24호). 그 전에는 부산시 기념물(1972년). 해양보호구역</td></tr>
+        <tr><th scope="row">지질공원</th><td>부산 국가지질공원 지질명소(2013년 인증)</td></tr>
+        <tr><th scope="row">사람이 사는 섬</th><td>없다. 등대섬의 등대도 2019년 7월부터 무인으로 운영한다</td></tr>
+        <tr><th scope="row">함께 볼 곳</th><td>승두말의 오륙도 스카이워크, 오륙도해맞이공원(해파랑길 출발점), 이기대 해안산책로</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/aerial.jpg" width="1920" height="1078" loading="lazy" alt="하늘에서 내려다본 오륙도와 육지 끝의 공원, 스카이워크">
+    <figcaption>하늘에서 본 승두말 일대. 해안 절벽이 이기대 방향으로 이어진다.
+      <span class="credit">사진: 부산광역시 · 공공누리 제1유형 · 2018</span></figcaption>
+  </figure>
+</section>
+
+<section id="s2">
+  <h2><span class="num">2</span>이름의 유래: 다섯인가, 여섯인가</h2>
+  <p class="col">‘오륙도(五六島)’는 ‘다섯 또는 여섯 개의 섬’이라는 뜻이다. 왜 섬 수가 둘로 말해지는지에 대해 두 가지 설명이 전한다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">설명</th><th scope="col">내용</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보는 방향</th><td>동쪽에서 보면 봉우리가 여섯, 서쪽에서 보면 다섯으로 보인다</td><td>『동래부지』(1740) 산천조. “절영도(영도) 동쪽에 있다”고 적었다</td></tr>
+        <tr><th scope="row">밀물과 썰물</th><td>방패섬과 솔섬은 아랫부분이 거의 붙어 있어, 썰물 때는 한 섬(우삭도)으로 보여 다섯, 밀물 때는 물이 가운데를 채워 여섯이 된다</td><td>근대 이후의 설명. 한국민족문화대백과사전은 19세기 일본인의 잘못된 기록에서 비롯한 오해라는 주장도 함께 소개한다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">관광 안내에서는 밀물·썰물 설이 훨씬 많이 쓰이지만, 가장 오래된 기록은 『동래부지』의 ‘보는 방향’ 설이다. 두 설을 함께 소개하고, 배를 타고 지나가거나 해안을 걸으며 각도에 따라 섬 수가 달라지는 것을 직접 세어 보게 하면 좋다.</p>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디</strong></p>
+    <p>“오륙도, ‘다섯-여섯 섬’이라는 이름입니다. 옛 기록은 어디서 보느냐에 따라 다섯이었다가 여섯이 된다고 했고, 요즘은 물때에 따라 섬 두 개가 붙었다 떨어진다고 설명합니다. 지금 여기서는 몇 개로 보이시나요?”</p>
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="num">3</span>여섯 개의 섬</h2>
+  <p class="col">육지에서 가까운 순서대로 적는다. 높이는 한국민족문화대백과사전 기준이며, 방패섬과 솔섬은 우삭도 하나로 묶어 높이를 적는다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">섬</th><th scope="col">높이</th><th scope="col">이름과 특징</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">방패섬</th><td rowspan="2">32m<br>(우삭도)</td><td>거센 비바람과 파도를 방패처럼 막아 준다는 데서 온 이름. 육지에 가장 가깝다</td></tr>
+        <tr><th scope="row">솔섬</th><td>꼭대기에 소나무가 자라 붙은 이름. 방패섬과 아래가 이어져 있고 사이에 폭 1m쯤의 해식동굴이 있다</td></tr>
+        <tr><th scope="row">수리섬</th><td>33m</td><td>갈매기를 노리는 독수리(수리)가 모여들었다는 이야기에서 온 이름</td></tr>
+        <tr><th scope="row">송곳섬</th><td>37m</td><td>작고 끝이 송곳처럼 뾰족하다</td></tr>
+        <tr><th scope="row">굴섬</th><td>68m</td><td>여섯 섬 가운데 가장 크다. 큰 굴이 있어 붙은 이름</td></tr>
+        <tr><th scope="row">등대섬</th><td>28m</td><td>맨 바깥쪽 섬. 등대가 있어 붙은 이름이며, 꼭대기가 평평해 ‘밭섬’이라고도 했다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/near-islands.jpg" width="1920" height="1281" loading="lazy" alt="스카이워크 입구 광장의 조형물과 바로 앞 바다의 섬 두 개">
+    <figcaption>스카이워크 입구 광장. 육지에서 가까운 섬들이 바로 앞에 보인다.
+      <span class="credit">사진: 부산광역시 · 공공누리 제1유형 · 2023</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/islands.jpg" width="1920" height="1080" loading="lazy" alt="바다 위에 차례로 늘어선 오륙도의 섬들">
+    <figcaption>멀리서 본 오륙도. 오른쪽 끝, 흰 등대가 선 섬이 등대섬이다. 보는 자리에 따라 섬이 겹쳐 수가 달라 보인다.
+      <span class="credit">사진: Garam · 저작자 표시 · 2018</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>섬 이름 풀이의 근거</h4>
+    <p>섬 이름의 순서와 등대섬의 유래는 부산시 자료로 확인했다. 수리섬·송곳섬·굴섬의 유래는 관광 안내에서 널리 쓰이는 풀이이고 공식 문헌 근거는 찾지 못했다. ‘Shield Island’ 같은 섬별 영어 번역도 공식 표기는 없고, 공식 자료는 로마자(Bangpaeseom 등)만 쓴다. ‘밭섬’이라는 다른 이름은 2013년 부산지방해양항만청 교재에 나온다.</p>
+  </div>
+</section>
+
+<section id="s4">
+  <h2><span class="num">4</span>연표</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">땅의 시간</th></tr>
+        <tr><td class="year">약 8천만 년 전</td><td>백악기 후기 화산 활동으로 오륙도를 이루는 화산암이 쌓임</td></tr>
+        <tr><td class="year">약 12만 년 전</td><td>육지와 이어진 작은 반도였다가, 파도에 깎이며 섬으로 떨어져 나감</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">기록과 등대</th></tr>
+        <tr><td class="year">1740</td><td>『동래부지』에 ‘동쪽에서 보면 여섯, 서쪽에서 보면 다섯’이라는 이름 풀이가 실림</td></tr>
+        <tr><td class="year">1937. 11.</td><td>등대섬에 오륙도등대 첫 점등(높이 6.2m)</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">현대: 명승과 관광지</th></tr>
+        <tr><td class="year">1972</td><td>부산시 기념물 지정</td></tr>
+        <tr><td class="year">1998. 12.</td><td>등대를 지금의 높이 약 27.5m 등탑으로 새로 지음</td></tr>
+        <tr><td class="year">2007. 10. 1.</td><td>국가 명승 지정</td></tr>
+        <tr><td class="year">2013. 10. 18.</td><td>승두말에 오륙도 스카이워크 개장</td></tr>
+        <tr><td class="year">2013. 11.</td><td>부산 국가지질공원 인증. 오륙도가 지질명소에 포함</td></tr>
+        <tr><td class="year">2016</td><td>해파랑길 개통. 오륙도해맞이공원이 출발점</td></tr>
+        <tr><td class="year">2019. 7. 1.</td><td>오륙도등대 무인화. 80여 년 이어진 등대지기 상주가 끝남</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s5">
+  <h2><span class="num">5</span>지질: 12만 년 전에는 육지였다</h2>
+  <p class="col">오륙도의 바위는 약 8천만 년 전(백악기 후기) 화산이 터지며 쌓인 안산암질 화산각력암과 응회암이다. 약 12만 년 전까지 오륙도는 승두말에서 바다로 뻗은 작은 반도의 끝이었다. 바위에 난 단층과 금(절리)을 따라 파도가 깎아 들어가면서 반도가 끊어져 지금의 섬들이 되었다. 그 뒤 땅이 몇 차례 솟아오르며, 섬 둘레에는 파도가 깎은 평평한 바위면(파식대)이 계단처럼 남았다.</p>
+  <p class="col">섬마다 깎아지른 해식애(바다 절벽)와 파도가 파 놓은 해식동굴이 있다. 방패섬과 솔섬 사이의 좁은 굴, 굴섬의 큰 굴이 그 예다. 맞은편 이기대 해안에서도 같은 화산암과 파식대를 볼 수 있어, 두 곳이 함께 지질명소로 묶여 있다.</p>
+  <figure>
+    <img src="photos/coast-rocks.jpg" width="1920" height="1280" loading="lazy" alt="파도에 깎인 바위 절벽과 그 너머 바다 위의 섬들">
+    <figcaption>오륙도 일대 해안의 화산암 갯바위.
+      <span class="credit">사진: Suchan1905 · CC BY-SA 4.0 · 2019</span></figcaption>
+  </figure>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디</strong></p>
+    <p>“저 섬들은 원래 우리가 서 있는 이 땅과 이어져 있었습니다. 파도가 수만 년 동안 바위의 금을 따라 깎아 들어가 끊어 낸 것이죠. 섬 아래 바위가 계단처럼 평평한 것도 파도가 깎은 자국입니다.”</p>
+  </div>
+</section>
+
+<section id="s6">
+  <h2><span class="num">6</span>오륙도등대</h2>
+  <p class="col">등대섬 꼭대기의 하얀 등대다. 1937년 11월 높이 6.2m의 등대로 처음 불을 밝혔고, 1998년 12월 지금의 높이 약 27.5m 원형 콘크리트 등탑으로 다시 지었다. 10초에 한 번 빛을 내며 부산항으로 들어오는 배를 안내한다. 육지에서 약 1.5km 떨어져 있다.</p>
+  <p class="col">오랫동안 등대지기가 섬에 살며 등대를 지켰지만, 2019년 7월 1일부터 무인으로 운영한다. 그래서 오륙도에는 이제 사람이 사는 섬이 없다. 오래된 안내 자료에 남은 “유일한 유인도”라는 설명은 쓰지 않는다.</p>
+  <figure>
+    <img src="photos/lighthouse.jpg" width="1920" height="1277" loading="lazy" alt="평평한 바위섬 위에 선 하얀 등대">
+    <figcaption>등대섬과 1998년에 새로 지은 등탑.
+      <span class="credit">사진: Wonho E · CC BY-SA 3.0 · 2010</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>등탑 높이는 27.5m(한국관광공사)와 27.55m(언론)로 다르게 적힌다. 2017년 보도는 “2018년 말 무인화 예정”이라 했으나 실제 무인 운영은 2019년 7월 1일부터다(부산시). 관광객이 등대섬에 내릴 수 있는지는 비짓부산이 “유일하게 들어가 볼 수 있는 섬”이라 하지만 운항·상륙 규정은 확인하지 못했다. 단체 일정에 넣기 전에 유람선 회사에 확인한다.</p>
+  </div>
+</section>
+
+<section id="s7">
+  <h2><span class="num">7</span>승두말과 오륙도 스카이워크</h2>
+  <p class="col">오륙도와 마주한 육지 끝을 승두말이라고 한다. 지형이 말안장을 닮아 ‘승두마’라 하던 것이 승두말이 되었고, 해녀와 주민들은 ‘잘록개’라고도 불렀다. 이 승두말 해안절벽 35m 위에 2013년 10월 18일 오륙도 스카이워크가 문을 열었다. 절벽 밖으로 말발굽 모양으로 뻗은 다리로, 바닥이 유리로 되어 있어 발아래 바다를 내려다보며 오륙도를 정면으로 볼 수 있다. 부산의 첫 공중 보행로이며, 2020년 기준 해마다 100만 명 넘게 찾는다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">규모</th><td>길이 16.5m·폭 4.5m, 그중 유리 구간 15m <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">운영</th><td>09:00~18:00(17:50 입장 마감), 6~9월 09:00~19:00. 설날·추석 당일은 12:00부터. 날씨에 따라 닫는다(남구청)</td></tr>
+        <tr><th scope="row">요금</th><td>무료(비짓부산)</td></tr>
+        <tr><th scope="row">규정</th><td>유리 보호용 덧신을 신는다. 지팡이·우산·양산·셀카봉은 들고 들어갈 수 없다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/skywalk.jpg" width="1920" height="1440" loading="lazy" alt="절벽 끝에서 바다 쪽으로 뻗은 유리 바닥 전망 다리">
+      <figcaption>승두말 절벽 끝에서 바다 쪽으로 뻗은 스카이워크.
+        <span class="credit">사진: Choi2451 · CC0 · 2019</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/skywalk-deck.jpg" width="1920" height="1280" loading="lazy" alt="스카이워크 위에서 바다와 섬을 바라보는 사람들">
+      <figcaption>스카이워크 위. 바닥 가운데가 유리다.
+        <span class="credit">사진: 부산광역시 · 공공누리 제1유형 · 2023</span></figcaption>
+    </figure>
+  </div>
+  <div class="note col">
+    <h4>안내할 때</h4>
+    <p>유리 위가 무섭다는 손님이 많다. 가장자리 난간 쪽으로 걸어도 된다고 미리 말해 준다. 덧신은 입구에서 받고 나올 때 반납한다. 길이는 유리 구간(15m)과 전체(16.5m)가 섞여 쓰이니 “15m 남짓”이라고 말한다. 휴관일 표기도 자료마다 달라(연중무휴/공휴일 휴관), 방문 전 남구청 공지를 본다.</p>
+  </div>
+</section>
+
+<section id="s8">
+  <h2><span class="num">8</span>해파랑길의 시작점, 이기대 해안산책로</h2>
+  <h3>오륙도해맞이공원</h3>
+  <p class="col">스카이워크 뒤 언덕의 공원이다. 동해안을 따라 강원도 고성 통일전망대까지 이어지는 해파랑길(약 770km, 2016년 개통)이 여기서 시작하고, 남해안을 따라 전남 해남까지 가는 남파랑길(1,463km)도 여기서 만난다. 해파랑길 1코스는 이곳에서 해운대 미포까지 17.8km다.</p>
+  <h3>이기대 해안산책로</h3>
+  <p class="col">오륙도에서 서쪽 광안리 방향으로 이어지는 해안 절벽 길이다. 군사 지역이라 막혀 있다가 1993년 시민에게 개방되었다. 출렁다리를 건너며 오륙도와 같은 화산암 절벽과 파식대를 가까이에서 볼 수 있다. 이름의 유래로는 임진왜란 때 수영성을 점령한 왜군의 잔치에서 기생 두 사람이 왜장을 끌어안고 바다에 뛰어들었다는 이야기가 가장 널리 알려져 있고, 『동래영지』(1850)는 이곳에 두 기생의 무덤이 있어 이기대(二妓臺)라 한다고 적었다.</p>
+  <figure>
+    <img src="photos/igidae.jpg" width="1920" height="1283" loading="lazy" alt="바다를 끼고 이어지는 해안 절벽 산책로">
+    <figcaption>이기대 해안산책로.
+      <span class="credit">사진: travel oriented · CC BY-SA 2.0 · 2014</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>거리와 시간</h4>
+    <p>이기대 해안산책로 길이는 4.7km·약 2시간 30분(비짓부산)과 3.95km·약 2시간(부산 국가지질공원)으로 다르게 안내된다. 걷기 일정은 오륙도선착장에서 동생말까지 2시간 30분을 기준으로 넉넉히 잡는다.</p>
+  </div>
+</section>
+
+<section id="s9">
+  <h2><span class="num">9</span>방문 실무</h2>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">대중교통</th><td>도시철도 2호선 경성대·부경대역에서 버스 27·131번. 정류장 이름은 ‘오륙도 SK뷰 후문’, ‘오륙도스카이워크’ 등으로 안내가 엇갈린다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">주소</th><td>스카이워크 남구 오륙도로 137, 오륙도등대 오륙도로 130</td></tr>
+        <tr><th scope="row">유람선</th><td>대형버스 주차장 아래 오륙도 선착장에서 탄다. 운항 시간과 요금은 이번에 확인하지 못했다</td></tr>
+        <tr><th scope="row">주차</th><td>공영주차장(유료), 대형버스·장애인 주차장 있음</td></tr>
+        <tr><th scope="row">오륙도홍보관</th><td>09:00~18:00, 무인 운영</td></tr>
+        <tr><th scope="row">문의</th><td>해파랑길 관광안내소 051-607-6395</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>안내 요령</h3>
+  <ul class="col">
+    <li>기본 동선은 주차장 → 스카이워크(20~30분) → 해맞이공원 언덕(오륙도 전망) 순으로 1시간이면 된다. 이기대 산책로를 더하면 반나절이다.</li>
+    <li>바람이 강한 날에는 스카이워크가 닫히고 유람선이 뜨지 않는다. 대체 일정으로 해맞이공원 전망을 준비해 둔다.</li>
+    <li>섬 수를 세어 보는 이야기는 해맞이공원 언덕처럼 섬이 비스듬히 겹쳐 보이는 자리에서 하면 효과가 좋다.</li>
+  </ul>
+</section>
+
+<section id="s10">
+  <h2><span class="num">10</span>주요 영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>오륙도</td><td>Oryukdo Islets (the “Five or Six Islands”)</td></tr>
+        <tr><td>명승</td><td>Scenic Site</td></tr>
+        <tr><td>부산 국가지질공원</td><td>Busan National Geopark</td></tr>
+        <tr><td>방패섬 · 솔섬 · 수리섬</td><td>Bangpaeseom · Solseom · Suriseom</td></tr>
+        <tr><td>송곳섬 · 굴섬 · 등대섬</td><td>Songgotseom · Gulseom · Deungdaeseom</td></tr>
+        <tr><td>오륙도등대</td><td>Oryukdo Lighthouse</td></tr>
+        <tr><td>무인등대</td><td>Unmanned lighthouse</td></tr>
+        <tr><td>오륙도 스카이워크</td><td>Oryukdo Skywalk (glass-floored observation bridge)</td></tr>
+        <tr><td>밀물 · 썰물</td><td>High tide · Low tide</td></tr>
+        <tr><td>해식애 · 해식동굴</td><td>Sea cliff · Sea cave</td></tr>
+        <tr><td>파식대</td><td>Wave-cut platform</td></tr>
+        <tr><td>화산각력암 · 응회암</td><td>Volcanic breccia · Tuff</td></tr>
+        <tr><td>해파랑길</td><td>Haeparang Trail (East Coast trail of the Korea Dulle-gil)</td></tr>
+        <tr><td>해안산책로</td><td>Coastal walking trail</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sources" id="sources">
+  <h2>사진 출처</h2>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>등대섬과 배</td><td>부산광역시</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Oryukdo,_Busan,_South_Korea_03.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>하늘에서 본 승두말</td><td>부산광역시</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Oryukdo,_Busan,_South_Korea_04.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>스카이워크 입구 광장</td><td>부산광역시</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Oryukdo,_Busan,_South_Korea_02.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>멀리서 본 오륙도</td><td>Garam</td><td><a href="https://commons.wikimedia.org/wiki/File:Oryukdo_in_2018.jpg">저작자 표시</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Oryukdo_in_2018.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>해안 갯바위</td><td>Suchan1905</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Busan_Oryukdo.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>오륙도등대</td><td>Wonho E</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:DeungDae(Lighthouse)_Island,_Oryukdo_-_panoramio_(1).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>스카이워크 옆모습</td><td>Choi2451</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Oryukdo_Skywalk_in_Busan,_South_Korea.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>스카이워크 위</td><td>부산광역시</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Oryukdo,_Busan,_South_Korea_01.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>이기대 해안산책로</td><td>travel oriented</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Igidae_Trail_in_Busan.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sources" id="refs">
+  <h2>참고 자료 출처</h2>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문의 노란 상자에 적었다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>위치, 명승 지정, 섬 높이, 우삭도, 지질, 이름 유래 두 설</td><td><a href="https://encykorea.aks.ac.kr/Article/E0038203">한국민족문화대백과사전 ‘오륙도’</a></td></tr>
+        <tr><td>지질공원 해설, 밀물·썰물 설과 동래부지 설, 이기대 유래·산책로</td><td><a href="https://www.busan.go.kr/geopark_en/oryukdo">부산 국가지질공원 ‘Oryukdo’</a> · <a href="http://www.busan.go.kr/geopark_en/igidae">‘Igidae’</a></td></tr>
+        <tr><td>등대섬 유래, 등대 무인화, 해양보호구역</td><td><a href="https://www.busan.go.kr/news/totalnews01/view?dataNo=64632&amp;curPage=1">부산시 뉴스(2020. 8. 28.)</a></td></tr>
+        <tr><td>스카이워크 개장, 규모, 운영시간, 규정, 승두말</td><td><a href="https://www.bsnamgu.go.kr/index.namgu?menuCd=DOM_000000601006007000">부산 남구청 ‘오륙도 스카이워크’</a></td></tr>
+        <tr><td>섬 순서, 요금, 덧신, 버스, 선착장, 이기대 산책로</td><td><a href="https://www.visitbusan.net/kr/index.do?menuCd=DOM_000000201001001000&amp;uc_seq=278&amp;lang_cd=ko">비짓부산 ‘오륙도 스카이워크’</a></td></tr>
+        <tr><td>해파랑길·남파랑길, 해맞이공원, 스카이워크 방문객 수</td><td>부산시 뉴스 ‘해파랑길과 남파랑길이 만나는 곳’(2020. 4. 7.)</td></tr>
+        <tr><td>등대 주소, 등탑 높이, 영문 명칭</td><td><a href="https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=81575">한국관광공사 영문 ‘Oryukdo Lighthouse’</a></td></tr>
+        <tr><td>1937년 점등, 육지에서의 거리, 무인화 계획</td><td>서울신문 보도(2017. 11. 1.)</td></tr>
+        <tr><td>섬 이름·밭섬, 동래부지 설과 일본 기록 설, 12만 년 전</td><td>부산지방해양항만청 『바다와 부산을 바로 알기 프로젝트』(2013), ‘부산항의 관문, 오륙도’</td></tr>
+        <tr><td>영문 로마자 표기</td><td><a href="https://en.wikipedia.org/wiki/Oryukdo">영어 위키백과 ‘Oryukdo’</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 부산 오륙도</footer>
+
+</div>
+</div>
