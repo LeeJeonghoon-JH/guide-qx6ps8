@@ -1,0 +1,8 @@
+[
+  { "a": "gyeongbokgung", "b": "changdeokgung", "q": "경복궁과 창덕궁에서 손님에게 각각 무엇을 보여 줄까?" },
+  { "a": "gyeongbokgung", "b": "jongmyo", "q": "왕이 살던 경복궁과 왕의 신주를 모신 종묘, 무엇이 다를까?" },
+  { "a": "gyeongbokgung", "b": "bukchon", "q": "왕이 살던 곳에서 양반이 살던 마을로, 두 곳을 어떻게 이어 말할까?" },
+  { "a": "deoksugung", "b": "gyeongbokgung", "q": "대한제국 이야기는 덕수궁에서, 조선 법궁 이야기는 경복궁에서. 각각 무엇을 짚을까?" },
+  { "a": "ddp", "b": "cheonggyecheon", "q": "DDP의 이간수문과 청계천의 오간수문 터, 옛 물길과 성곽을 어떻게 이어 말할까?" },
+  { "a": "haeundae", "b": "gwangalli", "q": "부산 바다를 처음 보는 손님에게 해운대와 광안리는 각각 무엇을 들려줄까?" }
+]

@@ -1,28 +1,130 @@
 // 교육자료 홈페이지 build.
-// materials.json에 적힌 자료(HTML 한 장 + 그 옆의 사진)를 docs/<slug>/ 로 옮기고 목록 페이지 docs/index.html을 만든다.
+// materials.json에 적힌 자료(HTML 한 장 + 그 옆의 사진)를 docs/<slug>/ 로 옮기고,
+// 앱 화면 4개(공부방·관광지·출장 준비·복습)와 그 화면이 읽는 docs/app/data.js 를 만든다.
+// 화면 디자인 기준: design/mockup/codex/01~05 (2026-12-10 사용자가 고른 시안).
 // 원본 파일은 읽기만 한다. docs/ 는 매번 지우고 새로 만든다.
 //
 // 실행: node build.mjs   (이 폴더에서)
-import { readFileSync, writeFileSync, rmSync, mkdirSync, copyFileSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, rmSync, mkdirSync, copyFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const out = join(root, 'docs');
+const appSrc = join(root, 'app');
 const site = JSON.parse(readFileSync(join(root, 'materials.json'), 'utf8'));
+const pairs = JSON.parse(readFileSync(join(appSrc, 'pairs.json'), 'utf8'));
 
 const CHARSET = '<meta charset="utf-8">';
 const VIEWPORT = '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">';
 const ROBOTS = '<meta name="robots" content="noindex, nofollow">';
-const HOME = `<style>.site-home{max-width:52rem;margin:0 auto;padding:14px 16px 0;font-size:.875rem}.site-home a{color:var(--accent,#1b3fa8);text-decoration:none}@media print{.site-home{display:none}}</style>
-<div class="site-home"><a href="../">← 교육자료 목록</a></div>
-`;
+const VER = Date.now().toString(36); // css·js 캐시 무효화용
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const strip = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const firstSentence = (t) => (t.match(/^(.+?[.?!])(?:\s|$)/) || [, t])[1];
 
-// 자료 한 장을 혼자 열리는 웹페이지로 바꾼다.
-function toPage(html, m) {
+// ---------- 하단 4탭 ----------
+const ICON = {
+  home: '<svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg>',
+  places: '<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg>',
+  trip: '<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg>',
+  review: '<svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg>',
+};
+const TABS = [['home', '공부방', './'], ['places', '관광지', 'places/'], ['trip', '출장 준비', 'trip/'], ['review', '복습', 'review/']];
+const tabbar = (rel, cur) => `<nav class="g-tabs" aria-label="메뉴">${TABS.map(([k, label, href]) =>
+  `<a href="${rel}${href}"${k === cur ? ' aria-current="page"' : ''}>${ICON[k]}<span>${label}</span></a>`).join('')}</nav>`;
+const headTags = (rel) => `<meta name="g-root" content="${rel}">
+<link rel="stylesheet" href="${rel}app/app.css?v=${VER}">
+<script src="${rel}app/data.js?v=${VER}" defer></script>
+<script src="${rel}app/app.js?v=${VER}" defer></script>`;
+
+// ---------- 자료에서 공부 데이터 뽑기 ----------
+// 영어 용어 표: 칸이 2개 이상인 줄의 앞 두 칸. 머리줄(th)은 건너뛴다. 묶음 이름은 바로 앞 h3.
+function termsFrom(html) {
+  const terms = [];
+  let group = '';
+  for (const m of html.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>|<tr[^>]*>([\s\S]*?)<\/tr>/g)) {
+    if (m[1] !== undefined) { group = strip(m[1]); continue; }
+    if (/<th/i.test(m[2])) continue;
+    const cells = [...m[2].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((c) => strip(c[1]));
+    if (cells.length >= 2 && cells[0] && cells[1]) terms.push({ ko: cells[0], en: cells[1], g: /영어/.test(group) ? '' : group });
+  }
+  return terms;
+}
+
+// 9절 틀 자료(교육자료/_틀/관광지-9절-틀.md).
+function parseNine(html) {
+  const secs = [...html.matchAll(/<section id="(s[1-9])">\s*<h2[^>]*>(?:<span class="num">\d<\/span>)?([\s\S]*?)<\/h2>/g)].map((m) => ({ id: m[1], t: strip(m[2]) }));
+  const sec = (id) => (html.match(new RegExp(`<section id="${id}">([\\s\\S]*?)</section>`)) || [, ''])[1];
+  const s1 = sec('s1');
+  const note = s1.match(/<div class="note[^"]*">\s*<h4>여는 질문<\/h4>\s*<p>([\s\S]*?)<\/p>\s*<\/div>/);
+  const noteText = note ? strip(note[1]) : '';
+  const qm = noteText.match(/^(.+?\?)\s*(.*)$/);
+  const rem = s1.match(/<h3[^>]*>[^<]*외울 것[^<]*<\/h3>\s*<ol[^>]*>([\s\S]*?)<\/ol>/);
+  const remember = rem ? [...rem[1].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => {
+    const full = strip(m[1]);
+    const short = firstSentence(full);
+    return { short, rest: full.slice(short.length).trim() };
+  }) : [];
+  const recall = [...sec('s8').matchAll(/<details[^>]*>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)]
+    .map((m) => ({ q: strip(m[1]).replace(/^\d+\.\s*/, ''), a: strip(m[2]) }));
+  const hero = (html.match(/<header class="masthead">[\s\S]*?<img src="([^"]+)"/) || [, ''])[1];
+  return {
+    nine: true, secs, end: 's9', q: qm ? qm[1] : '', lede: qm ? qm[2] : noteText, remember, recall,
+    terms: termsFrom(sec('s7')), hero, cover: hero,
+    blocks: { note: note ? note[0] : '', remember: rem ? rem[0] : '' },
+  };
+}
+
+// 부산 자료 틀(section id="sN" + h2 번호, 9절 이전 구성).
+function parseSections(html) {
+  const secs = [...html.matchAll(/<section id="(s\d+)">\s*<h2[^>]*>(?:<span class="num">\d+<\/span>)?([\s\S]*?)<\/h2>/g)].map((m) => ({ id: m[1], t: strip(m[2]) }));
+  const termSec = secs.find((s) => /영어/.test(s.t));
+  const termHtml = termSec ? (html.match(new RegExp(`<section id="${termSec.id}">([\\s\\S]*?)</section>`)) || [, ''])[1] : '';
+  const cover = (html.match(/<header class="masthead">[\s\S]*?<img src="([^"]+)"/) || html.match(/<img src="([^"]+)"/) || [, ''])[1];
+  const tag = strip((html.match(/<h1[^>]*>[\s\S]*?<small>([\s\S]*?)<\/small>/) || [, ''])[1]);
+  return { nine: false, secs, end: secs.length ? secs[secs.length - 1].id : '', terms: termsFrom(termHtml), cover, tag, recall: [], remember: [] };
+}
+
+// 서울 자료(한 HTML 안에 article 여러 개, 절은 h3).
+function parseArticles(html) {
+  const photos = {};
+  for (const m of html.matchAll(/"([\w-]+)":\s*\{\s*"src":\s*"([^"]+)"/g)) photos[m[1]] = m[2];
+  return [...html.matchAll(/<article id="([^"]+)">([\s\S]*?)<\/article>/g)].map(([, id, body]) => {
+    const secs = [...body.matchAll(/<h3 id="([^"]+)"[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => ({ id: m[1], t: strip(m[2]) }));
+    const ti = secs.findIndex((s) => /영어/.test(s.t));
+    let termHtml = '';
+    if (ti >= 0) {
+      const from = body.indexOf(`id="${secs[ti].id}"`);
+      const to = ti + 1 < secs.length ? body.indexOf(`id="${secs[ti + 1].id}"`) : body.length;
+      termHtml = body.slice(from, to).replace(/^[^>]*>[\s\S]*?<\/h3>/, '');
+    }
+    // 대표 사진: 이 장의 사진 이름 앞머리(gbg- 등)로 사진 목록에서 처음 나오는 것(원고가 처음 고른 사진).
+    const slotKeys = [...body.matchAll(/data-photo="([^"]+)"/g)].map((k) => k[1]);
+    const prefix = (slotKeys[0] || '').split('-')[0] + '-';
+    const key = Object.keys(photos).find((k) => k.startsWith(prefix)) || slotKeys.find((k) => photos[k]) || '';
+    return {
+      anchor: id, title: strip((body.match(/<h2[^>]*>([\s\S]*?)<\/h2>/) || [, id])[1]),
+      tag: strip((body.match(/<p class="tag">([\s\S]*?)<\/p>/) || [, ''])[1]),
+      nine: false, secs, end: id, terms: termsFrom(termHtml), cover: photos[key] || '', recall: [], remember: [],
+    };
+  });
+}
+
+// 제목에 id 붙이기: 서울 article 안 h3 → <article>-<n>, section 안 h3 → <section>-<n>, id 없는 h2 → h2-<n>.
+function addIds(h) {
+  let box = 'x', n = 0, h2n = 0;
+  return h.replace(/<(article|section)\b([^>]*)\bid="([^"]+)"([^>]*)>|<h3(?![^>]*\bid=)([^>]*)>|<h2(?![^>]*\bid=)([^>]*)>/g, (all, tag, a, id, b, h3attr, h2attr) => {
+    if (tag) { box = id; n = 0; return all; }
+    if (h3attr !== undefined) return `<h3 id="${box}-${++n}"${h3attr}>`;
+    return `<h2 id="h2-${++h2n}"${h2attr}>`;
+  });
+}
+
+// ---------- 자료 한 장을 앱 안의 페이지로 ----------
+function toPage(html, m, kind, place) {
   let h = html.replace(/^﻿/, '');
   const did = [];
 
@@ -30,30 +132,59 @@ function toPage(html, m) {
     const n = h.split(from).length - 1;
     if (n) { h = h.split(from).join(to); did.push(`link ${n}곳 바꿈`); }
   }
-
   if (!/<!doctype/i.test(h)) { h = `<!doctype html>\n<html lang="ko">\n${h}`; did.push('문서 뼈대 추가'); }
 
   const hasCharset = /<meta\s+charset=/i.test(h);
   const add = [];
   if (!hasCharset) add.push(CHARSET);
   if (!/<meta\s+name="viewport"/i.test(h)) add.push(VIEWPORT);
-  add.push(ROBOTS);
-  // <head> 만 찾는다(<header> 는 아님).
-  const HEAD = /<head(?:\s[^>]*)?>/i;
+  add.push(ROBOTS, `<meta name="g-doc" content="${m.slug}">`, '<script>document.documentElement.classList.add("g-doc")</script>', headTags('../'));
+  const HEAD = /<head(?:\s[^>]*)?>/i; // <header> 는 아님
   const anchor = hasCharset ? /<meta\s+charset=[^>]*>/i : (HEAD.test(h) ? HEAD : /<html[^>]*>/i);
   h = h.replace(anchor, (tag) => `${tag}\n${add.join('\n')}`);
 
-  if (/<body[^>]*>/i.test(h)) h = h.replace(/<body[^>]*>/i, (tag) => `${tag}\n${HOME}`);
-  else if (h.includes('</style>')) h = h.replace('</style>', `</style>\n${HOME}`);
-  else throw new Error(`${m.slug}: 목록으로 가는 link를 넣을 자리를 못 찾음(<body>도 </style>도 없음)`);
+  h = addIds(h);
 
+  // 위 막대: 돌아갈 곳 · 제목 · 글자 크기
+  const back = kind === 'notes' ? ['../trip/', '출장 준비'] : ['../places/', '관광지'];
+  const top = `<header class="g-top"><a class="back" href="${back[0]}">${back[1]}</a><div class="t" id="g-top-title">${esc(m.title)}</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>\n`;
+
+  // 9절 자료: 시안 01의 첫 장(큰 사진·여는 질문·외울 것·읽음·절 목록)을 원고 머리 대신 놓는다.
+  let cover = '';
+  if (kind === 'nine') {
+    const p = place;
+    cover = `<div class="g-cover" data-place="${p.id}">
+  <div class="g-hero"><img src="${esc(p.hero)}" alt=""></div>
+  <h1 class="g-q">${esc(p.q)}</h1>
+  ${p.lede ? `<p class="g-lede">${esc(p.lede)}</p>` : ''}
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol>${p.remember.map((r, i) => `<li><details><summary><span class="g-num soft">${i + 1}</span><span>${esc(r.short)}</span></summary>${r.rest ? `<p>${esc(r.rest)}</p>` : ''}</details></li>`).join('')}</ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / ${p.secs.length}</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs">${p.secs.map((s, i) => `<li><a href="#${s.id}" data-g-sec="${s.id}"><span class="g-num">${i + 1}</span>${esc(s.t)}</a></li>`).join('')}</ol>
+</div>\n`;
+    h = h.replace('<header class="masthead">', '<header class="masthead g-hidden">').replace('<nav class="toc"', '<nav class="toc g-hidden"');
+    if (p.blocks.note) h = h.replace(p.blocks.note, '');
+    if (p.blocks.remember) h = h.replace(p.blocks.remember, '');
+    did.push('9절 첫 장');
+  }
+
+  if (/<body[^>]*>/i.test(h)) h = h.replace(/<body[^>]*>/i, (tag) => `${tag}\n${top}`);
+  else if (h.includes('</style>')) h = h.replace('</style>', `</style>\n${top}`);
+  else throw new Error(`${m.slug}: 위 막대를 넣을 자리를 못 찾음(<body>도 </style>도 없음)`);
+  if (cover) {
+    if (h.includes('<header class="masthead g-hidden">')) h = h.replace('<header class="masthead g-hidden">', `${cover}<header class="masthead g-hidden">`);
+    else throw new Error(`${m.slug}: 첫 장을 넣을 자리(masthead)를 못 찾음`);
+  }
+
+  const tabs = tabbar('../', kind === 'notes' ? 'trip' : 'places');
+  h = /<\/body>/i.test(h) ? h.replace(/<\/body>/i, `${tabs}\n</body>`) : `${h}\n${tabs}\n`;
   return { html: h, did };
 }
 
 // 페이지가 가리키는 같은 폴더 안의 파일(사진 등).
 function localRefs(html) {
   const refs = new Set();
-  // 태그 속성(src="…")과, script 안의 사진 목록("src": "…") 둘 다 본다.
   for (const [, v] of html.matchAll(/(?:\b(?:src|href|poster)=|"src":\s*)"([^"]+)"/g)) {
     if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#|\.\.\/)/i.test(v)) continue;
     const clean = decodeURI(v.split(/[?#]/)[0]);
@@ -62,11 +193,16 @@ function localRefs(html) {
   return [...refs];
 }
 
+// ---------- 시작 ----------
 rmSync(out, { recursive: true, force: true });
-mkdirSync(out, { recursive: true });
+mkdirSync(join(out, 'app'), { recursive: true });
 writeFileSync(join(out, '.nojekyll'), '');
+for (const f of readdirSync(appSrc)) if (/\.(css|js)$/.test(f) && f !== 'sw.js') copyFileSync(join(appSrc, f), join(out, 'app', f));
+writeFileSync(join(out, 'sw.js'), readFileSync(join(appSrc, 'sw.js'), 'utf8').replace('__VER__', VER));
 
 const rows = [];
+const places = [];
+const notes = [];
 let failed = false;
 
 for (const m of site.materials) {
@@ -75,8 +211,29 @@ for (const m of site.materials) {
   const srcDir = dirname(src);
   const dstDir = join(out, m.slug);
   mkdirSync(dstDir, { recursive: true });
+  const raw = addIds(readFileSync(src, 'utf8').replace(/^﻿/, ''));
+  const areaOf = (id) => m.areas?.[id] ?? m.area;
+  const at = (p) => (p ? `${m.slug}/${p}` : '');
 
-  const { html, did } = toPage(readFileSync(src, 'utf8'), m);
+  let kind, mine = [];
+  if (/<article id=/.test(raw)) {
+    kind = 'seoul';
+    mine = parseArticles(raw).map((a) => ({ ...a, id: a.anchor, doc: m.slug, area: areaOf(a.anchor), cover: at(a.cover) }));
+  } else if (/<section id="s9">/.test(raw) && /<section id="s1">\s*<h2[^>]*>(?:<span class="num">1<\/span>)?사진으로 여는 질문/.test(raw)) {
+    kind = 'nine';
+    const p = parseNine(raw);
+    mine = [{ ...p, id: m.slug, doc: m.slug, title: m.title, area: m.area, tag: m.summary, cover: at(p.cover), heroRel: p.hero }];
+  } else if (/<section id="s1">/.test(raw)) {
+    kind = 'sections';
+    const p = parseSections(raw);
+    mine = [{ ...p, id: m.slug, doc: m.slug, title: m.title, area: m.area, tag: p.tag || m.summary, cover: at(p.cover) }];
+  } else {
+    kind = 'notes';
+    for (const n of raw.matchAll(/<h2 id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)) notes.push({ id: n[1], t: strip(n[2]), doc: m.slug });
+  }
+
+  const place = mine[0] && kind === 'nine' ? { ...mine[0], hero: mine[0].heroRel } : null;
+  const { html, did } = toPage(raw, m, kind, place);
   writeFileSync(join(dstDir, 'index.html'), html);
 
   const missing = [];
@@ -92,85 +249,55 @@ for (const m of site.materials) {
   }
   if (missing.length) failed = true;
 
-  m.updated = ymd(statSync(src).mtime);
+  for (const p of mine) {
+    delete p.blocks; delete p.heroRel; delete p.hero;
+    if (!p.cover) { missing.push(`${p.id}: 대표 사진 없음`); }
+    places.push(p);
+  }
   rows.push({
-    slug: m.slug,
-    'HTML(KB)': Math.round(Buffer.byteLength(html) / 1024),
-    사진: copied,
-    '사진(MB)': +(bytes / 1048576).toFixed(1),
+    slug: m.slug, 갈래: kind, 장소: mine.length || '-',
+    절: mine.map((p) => p.secs.length).join('/') || notes.filter((n) => n.doc === m.slug).length,
+    용어: mine.reduce((s, p) => s + p.terms.length, 0), 회상: mine.reduce((s, p) => s + p.recall.length, 0),
+    사진: copied, '사진(MB)': +(bytes / 1048576).toFixed(1),
     '없는 파일': missing.length ? missing.join(', ') : '-',
     'claude.ai link': html.split('claude.ai/artifact').length - 1,
-    원본수정일: m.updated,
-    처리: did.join(', ') || '-',
+    원본수정일: ymd(statSync(src).mtime), 처리: did.join(', ') || '-',
   });
 }
 
-// 목록 페이지
-const areas = [...new Set(site.materials.map((m) => m.area))];
-const sections = areas.map((area) => `
-<section>
-  <h2>${esc(area)}</h2>
-  <ul class="list">${site.materials.filter((m) => m.area === area && m.updated).map((m) => `
-    <li><a href="${esc(m.slug)}/">
-      <span class="t">${esc(m.title)}</span>
-      <span class="s">${esc(m.summary)}</span>
-      <span class="d">${esc(m.updated)} 고침</span>
-    </a></li>`).join('')}
-  </ul>
-</section>`).join('\n');
+for (const pr of pairs) for (const k of ['a', 'b']) if (!places.some((p) => p.id === pr[k])) { console.error(`짝 비교: 없는 장소 ${pr[k]}`); failed = true; }
 
-writeFileSync(join(out, 'index.html'), `<!doctype html>
-<html lang="ko">
+writeFileSync(join(out, 'app', 'data.js'), `window.GUIDE=${JSON.stringify({ title: site.title, built: ymd(new Date()), places, notes, pairs })};\n`);
+
+// ---------- 앱 화면 4개 ----------
+const SCREENS = [
+  ['home', '', '공부방'],
+  ['places', 'places/', '관광지'],
+  ['trip', 'trip/', '출장 준비'],
+  ['review', 'review/', '복습'],
+];
+for (const [key, dir, label] of SCREENS) {
+  const rel = dir ? '../' : '';
+  mkdirSync(join(out, dir), { recursive: true });
+  writeFileSync(join(out, dir, 'index.html'), `<!doctype html>
+<html lang="ko" class="g-app">
 <head>
 ${CHARSET}
 ${VIEWPORT}
 ${ROBOTS}
-<title>${esc(site.title)}</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<style>
-/* 배치: DDP 자료와 같은 은빛 바탕·흰 종이 한 장. 지역별로 묶은 자료 목록, 한 줄이 통째로 눌린다. */
-:root {
-  --bg: #eceef2; --paper: #ffffff; --ink: #171a24; --muted: #596070; --line: #d2d6de; --accent: #1b3fa8;
-  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
-  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442; --accent: #93aaff; color-scheme: dark; }
-}
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; }
-.page { max-width: 44rem; margin-inline: auto; padding-block: 2.5rem 4rem; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.sheet { background: var(--paper); border: 1px solid var(--line); padding: clamp(1.25rem, 4vw, 3rem); display: flex; flex-direction: column; gap: 2.5rem; }
-header { display: flex; flex-direction: column; gap: 0.75rem; }
-.eyebrow { font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--accent); margin: 0; }
-h1 { font-family: var(--font-head); font-weight: 800; font-size: clamp(2rem, 6vw, 2.75rem); line-height: 1.15; letter-spacing: -0.02em; margin: 0; }
-.lede { color: var(--muted); margin: 0; }
-h2 { font-family: var(--font-head); font-weight: 800; font-size: 1.25rem; margin: 0; border-top: 3px solid var(--ink); padding-top: 0.9rem; }
-.list { list-style: none; margin: 0; padding: 0; }
-.list li { border-bottom: 1px solid var(--line); }
-.list a { display: block; padding: 1.1rem 0; color: inherit; text-decoration: none; }
-.list span { display: block; }
-.list .t { font-family: var(--font-head); font-weight: 800; font-size: 1.25rem; line-height: 1.35; }
-.list a:hover .t { color: var(--accent); }
-.list a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.list .s { color: var(--muted); font-size: 0.9688rem; margin-top: 0.3rem; }
-.list .d { color: var(--muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; margin-top: 0.4rem; }
-</style>
+<meta name="theme-color" content="#faf6f0">
+<title>${esc(label)} · ${esc(site.title)}</title>
+${headTags(rel)}
 </head>
 <body>
-<div class="page">
-<div class="sheet">
-<header>
-  <p class="eyebrow">자료 ${rows.length}건</p>
-  <h1>${esc(site.title)}</h1>
-  <p class="lede">${esc(site.lede)}</p>
-</header>
-${sections}
-</div>
-</div>
+<main class="g-wrap" id="g-main" data-screen="${key}"><noscript>이 화면은 JavaScript가 켜져 있어야 보입니다.</noscript></main>
+${tabbar(rel, key)}
 </body>
 </html>
 `);
+}
 
 console.table(rows);
+console.log(`장소 ${places.length}곳(9절 ${places.filter((p) => p.nine).length}) · 실무 노트 ${notes.length}개 · 영어 용어 ${places.reduce((s, p) => s + p.terms.length, 0)}개 · 짝 비교 ${pairs.length}개`);
 if (failed) { console.error('실패: 없는 원본 또는 없는 파일이 있음'); process.exit(1); }
-console.log(`완료: docs/ 에 목록 1장 + 자료 ${rows.length}건`);
+console.log(`완료: docs/ 에 앱 화면 4개 + 자료 ${rows.length}건`);

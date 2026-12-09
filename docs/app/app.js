@@ -1,0 +1,310 @@
+// 교육자료 홈페이지 화면 동작. 서버 없이 휴대폰(브라우저) 안에 이름별로 저장한다.
+// 저장 열쇠: g:users(이름 목록) · g:user(지금 이름) · g:fs(글자 크기) · g:d:<이름>(진도·다시 볼 대목·복습·코스).
+(() => {
+  'use strict';
+  const D = window.GUIDE || { places: [], notes: [], pairs: [] };
+  const ROOT = document.querySelector('meta[name="g-root"]')?.content ?? '';
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const url = (p) => ROOT + p;
+  const placeById = Object.fromEntries(D.places.map((p) => [p.id, p]));
+  const placeHref = (p, sec) => url(`${p.doc}/${sec ? `#${sec}` : (p.anchor ? `#${p.anchor}` : '')}`);
+
+  // ---------- 저장 ----------
+  const ls = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* 저장 공간 없음 */ } },
+  };
+  let user = ls.get('g:user', null);
+  const blank = () => ({ prog: {}, last: null, marks: [], known: {}, course: { items: [], cut: '' } });
+  let data = user ? { ...blank(), ...ls.get(`g:d:${user}`, {}) } : blank();
+  const save = () => { if (user) ls.set(`g:d:${user}`, data); };
+  const readOf = (p) => (data.prog[p.id]?.read || []).filter((id) => p.secs.some((s) => s.id === id));
+
+  // ---------- 글자 크기(가가) ----------
+  const applyFs = () => { document.documentElement.dataset.fs = String(ls.get('g:fs', 0)); };
+  applyFs();
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.g-fsbtn')) return;
+    ls.set('g:fs', (ls.get('g:fs', 0) + 1) % 3); applyFs();
+    toast(['글자 보통', '글자 크게', '글자 아주 크게'][ls.get('g:fs', 0)]);
+  });
+
+  // ---------- 공통 조각 ----------
+  const RIBBON = '<svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>';
+  function toast(msg) {
+    $('.g-toast')?.remove();
+    const t = Object.assign(document.createElement('div'), { className: 'g-toast', textContent: msg });
+    document.body.append(t); setTimeout(() => t.remove(), 1600);
+  }
+  function sheet(html, onReady) {
+    const bg = document.createElement('div');
+    bg.className = 'g-sheetbg';
+    bg.innerHTML = `<div class="g-sheet" role="dialog" aria-modal="true">${html}</div>`;
+    const close = () => bg.remove();
+    bg.addEventListener('click', (e) => { if (e.target === bg && !bg.dataset.lock) close(); });
+    document.body.append(bg);
+    onReady?.($('.g-sheet', bg), close, bg);
+    return close;
+  }
+
+  // ---------- 누가 공부하나(이름 고르기) ----------
+  function pickUser(force) {
+    const names = ls.get('g:users', []);
+    sheet(`<h2>누가 공부하나요?</h2><p>진도와 표시는 이 휴대폰 안에 이름별로 따로 저장됩니다. 비밀번호는 없습니다.</p>
+      <div class="opts">${names.map((n) => `<button class="opt" type="button" data-n="${esc(n)}">${esc(n)}${n === user ? ' · 지금' : ''}</button>`).join('')}</div>
+      <form class="new"><input name="n" maxlength="12" placeholder="새 이름 (예: 아내)" autocomplete="off"><button class="g-btn square" type="submit">시작</button></form>`,
+    (el, close, bg) => {
+      if (!force) bg.dataset.lock = '1';
+      const use = (n) => {
+        n = n.trim(); if (!n) return;
+        if (!names.includes(n)) { names.push(n); ls.set('g:users', names); }
+        user = n; ls.set('g:user', n);
+        data = { ...blank(), ...ls.get(`g:d:${n}`, {}) };
+        close(); render();
+      };
+      $$('.opt', el).forEach((b) => b.addEventListener('click', () => use(b.dataset.n)));
+      $('form', el).addEventListener('submit', (e) => { e.preventDefault(); use(e.target.n.value); });
+    });
+  }
+  document.addEventListener('click', (e) => { if (e.target.closest('.g-who')) pickUser(true); });
+
+  // ---------- 화면 그리기 ----------
+  const main = $('#g-main');
+  const screen = main?.dataset.screen;
+  const head = (title, cls = 'bar') => `<div class="g-head"><h1 class="g-title ${cls}">${title}</h1><span>${user ? `<button class="g-who" type="button">${esc(user)} · 바꾸기</button>` : ''}<button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></span></div>`;
+  const progOf = (p) => `${readOf(p).length}/${p.secs.length}`;
+
+  function renderHome() {
+    const last = data.last && placeById[data.last.place];
+    const lp = last || placeById.ddp || D.places[0];
+    const lsec = last ? lp.secs.find((s) => s.id === data.last.sec) : null;
+    const li = lsec ? lp.secs.indexOf(lsec) + 1 : 1;
+    const started = D.places.filter((p) => readOf(p).length || p.nine);
+    const marks = data.marks.slice().reverse();
+    main.innerHTML = `${head('공부방', 'teal')}
+      <a class="g-card g-resume" href="${placeHref(lp, lsec?.id)}" style="text-decoration:none;color:inherit">
+        <img src="${url(lp.cover)}" alt="">
+        <div><div class="k">${last ? '이어 읽기' : '처음 읽기'}</div><div class="t">${esc(lp.title)}</div>
+          <div class="s"><span class="g-num">${li}</span><span>${esc((lsec || lp.secs[0])?.t || '')}</span></div>
+          <span class="g-btn">${last ? '이어서 읽기' : '읽기 시작'}</span></div>
+      </a>
+      <h2 class="g-h2">관광지별 진도</h2>
+      <ol class="g-prog">${started.map((p, i) => {
+        const r = readOf(p).length;
+        const short = (p.title.match(/\(([^)]+)\)$/) || [, p.title])[1];
+        return `<li><a href="${placeHref(p)}"><span class="g-num">${i + 1}</span><span class="n">${esc(short)}</span><span class="g-bar"><i style="width:${(r / p.secs.length) * 100}%"></i></span><span class="c">${r}/${p.secs.length}</span></a></li>`;
+      }).join('')}</ol>
+      <p class="g-sub" style="margin-top:8px"><a href="${url('places/')}">관광지 전체 보기 ›</a></p>
+      <h2 class="g-h2">다시 볼 대목 ${marks.length}</h2>
+      <div class="g-marks">${marks.length ? marks.map((m) => {
+        const p = placeById[m.place];
+        if (!p) return '';
+        return `<div class="g-card" style="display:flex"><a class="g-markrow" href="${url(`${p.doc}/#${m.hid}`)}">${RIBBON}<span><span class="t" style="display:block">${esc(p.title)} · ${esc(m.title)}</span>${m.memo ? `<span class="m" style="display:block">— ${esc(m.memo)}</span>` : ''}</span></a><button class="x" type="button" data-del="${esc(m.hid)}" aria-label="표시 지우기">×</button></div>`;
+      }).join('') : '<p class="g-empty">자료를 읽다가 소제목 오른쪽 책갈피를 누르면 여기에 모입니다.</p>'}</div>`;
+    $$('[data-del]', main).forEach((b) => b.addEventListener('click', () => {
+      data.marks = data.marks.filter((m) => m.hid !== b.dataset.del); save(); render();
+    }));
+  }
+
+  let area = sessionStorage.getItem('g:area') || '서울';
+  let query = '';
+  function renderPlaces() {
+    const areas = ['서울', '서울 밖', '부산'];
+    main.innerHTML = `${head('관광지')}
+      <label class="g-search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input type="search" placeholder="장소·용어 검색" value="${esc(query)}" aria-label="장소·용어 검색"></label>
+      <div class="g-seg" role="group" aria-label="지역">${areas.map((a) => `<button type="button" aria-pressed="${!query && a === area}" data-a="${a}">${a}</button>`).join('')}</div>
+      <div class="g-places"></div>`;
+    const list = $('.g-places', main);
+    const draw = () => {
+      const q = query.trim().toLowerCase();
+      const hit = D.places.filter((p) => q
+        ? [p.title, p.q, p.tag, ...p.terms.flatMap((t) => [t.ko, t.en])].some((s) => String(s || '').toLowerCase().includes(q))
+        : p.area === area);
+      list.innerHTML = hit.length ? hit.map((p) => `<a class="g-card g-place" href="${placeHref(p)}">
+          <img src="${url(p.cover)}" alt="" loading="lazy">
+          <span class="b"><span class="t">${esc(p.title)}</span><span class="q">${esc(p.q || p.tag)}</span>
+          <span class="p${p.nine ? '' : ' old'}">${p.nine ? progOf(p) : `${progOf(p)} · 9절 정리 전`}</span></span></a>`).join('')
+        : '<p class="g-empty">찾는 장소가 없습니다.</p>';
+      $$('.g-seg button', main).forEach((b) => b.setAttribute('aria-pressed', String(!q && b.dataset.a === area)));
+    };
+    $$('.g-seg button', main).forEach((b) => b.addEventListener('click', () => {
+      area = b.dataset.a; sessionStorage.setItem('g:area', area); query = ''; $('input', main).value = ''; draw();
+    }));
+    $('input', main).addEventListener('input', (e) => { query = e.target.value; draw(); });
+    draw();
+  }
+
+  const fmtMin = (m) => (m >= 60 ? `${Math.floor(m / 60)}시간${m % 60 ? ` ${m % 60}분` : ''}` : `${m}분`);
+  function renderTrip() {
+    const c = data.course;
+    const total = c.items.reduce((s, it) => s + it.min, 0);
+    main.innerHTML = `${head('출장 준비', '')}
+      <h2 class="g-h2">내 코스${c.items.length ? ` · ${fmtMin(total)}` : ''}</h2>
+      ${c.items.length ? `<ol class="g-course">${c.items.map((it, i) => {
+        const p = placeById[it.place];
+        if (!p) return '';
+        return `<li><span class="g-num">${i + 1}</span>
+          <div class="row"><a class="nm" href="${placeHref(p)}" style="color:inherit;text-decoration:none">${esc(p.title)}</a><span>·</span><button class="min" type="button" data-min="${i}">${it.min}분</button>
+            <span class="tools"><button type="button" data-up="${i}" aria-label="위로"${i ? '' : ' disabled'}>↑</button><button type="button" data-down="${i}" aria-label="아래로"${i < c.items.length - 1 ? '' : ' disabled'}>↓</button><button type="button" data-rm="${i}" aria-label="빼기">×</button></span></div>
+          ${i < c.items.length - 1 ? `<textarea class="g-bubble" rows="1" data-link="${i}" placeholder="다음 장소로 이어 할 말">${esc(it.link || '')}</textarea>` : ''}</li>`;
+      }).join('')}</ol>
+      <div class="g-cut"><b>⌛ 20분 줄면:</b><input data-cut value="${esc(c.cut)}" placeholder="뺄 곳·줄일 이야기를 적어 두기"></div>`
+        : '<p class="g-empty">아직 담은 장소가 없습니다. 방문할 곳을 순서대로 담고, 장소 사이에 이어 할 말을 적어 보세요.</p>'}
+      <button class="g-add" type="button">+ 장소 담기</button>
+      <h2 class="g-h2">실무 노트</h2>
+      <ul class="g-links">${D.notes.map((n) => `<li><a href="${url(`${n.doc}/#${n.id}`)}">${esc(n.t)}${/휴무/.test(n.t) ? '<span class="g-chip">방문일 확인</span>' : ''}</a></li>`).join('')}</ul>`;
+    const redraw = () => { save(); renderTrip(); };
+    $('.g-add', main).addEventListener('click', () => sheet(`<h2>장소 담기</h2><p>코스 끝에 붙습니다.</p><div class="opts">${D.places.map((p) => `<button class="opt" type="button" data-p="${p.id}">${esc(p.title)} <small style="color:var(--g-muted);font-weight:400">${esc(p.area)}</small></button>`).join('')}</div>`,
+      (el, close) => $$('.opt', el).forEach((b) => b.addEventListener('click', () => { c.items.push({ place: b.dataset.p, min: 60, link: '' }); close(); redraw(); }))));
+    $$('[data-min]', main).forEach((b) => b.addEventListener('click', () => {
+      const i = +b.dataset.min;
+      sheet(`<h2>머무는 시간</h2><div class="opts">${[20, 30, 40, 60, 90, 120, 150, 180].map((m) => `<button class="opt" type="button" data-m="${m}">${fmtMin(m)}</button>`).join('')}</div>`,
+        (el, close) => $$('.opt', el).forEach((o) => o.addEventListener('click', () => { c.items[i].min = +o.dataset.m; close(); redraw(); })));
+    }));
+    const move = (i, d) => { const [x] = c.items.splice(i, 1); c.items.splice(i + d, 0, x); redraw(); };
+    $$('[data-up]', main).forEach((b) => b.addEventListener('click', () => move(+b.dataset.up, -1)));
+    $$('[data-down]', main).forEach((b) => b.addEventListener('click', () => move(+b.dataset.down, 1)));
+    $$('[data-rm]', main).forEach((b) => b.addEventListener('click', () => { c.items.splice(+b.dataset.rm, 1); redraw(); }));
+    $$('[data-link]', main).forEach((t) => t.addEventListener('input', () => { c.items[+t.dataset.link].link = t.value; save(); }));
+    $('[data-cut]', main)?.addEventListener('input', (e) => { c.cut = e.target.value; save(); });
+  }
+
+  // 복습: 회상 질문 / 외울 것 / 영어 카드 / 짝 비교
+  let mode = sessionStorage.getItem('g:mode') || 'terms';
+  let only = '';
+  let pos = 0, flipped = false;
+  function deck() {
+    const cards = [];
+    for (const p of D.places) {
+      if (only && p.id !== only) continue;
+      if (mode === 'recall') p.recall.forEach((r, i) => cards.push({ id: `r:${p.id}:${i}`, p, k: `${p.title} · 회상 질문 ${i + 1}`, front: r.q, back: r.a, size: '' }));
+      if (mode === 'remember') p.remember.forEach((r, i) => cards.push({ id: `m:${p.id}:${i}`, p, k: `${p.title} · 외울 것 ${i + 1}`, front: r.short.replace(/\d{3,4}(?=년)/g, '____'), back: `${r.short} ${r.rest}`, size: '' }));
+      if (mode === 'terms') p.terms.forEach((t, i) => cards.push({ id: `t:${p.id}:${i}`, p, k: `${p.title} · ${t.g || '영어 용어'}`, front: t.ko, back: t.en, size: t.ko.length <= 6 ? 'big' : t.ko.length <= 12 ? 'mid' : '', en: true }));
+    }
+    if (mode === 'pairs') D.pairs.forEach((pr, i) => {
+      const a = placeById[pr.a], b = placeById[pr.b];
+      if (only && only !== pr.a && only !== pr.b) return;
+      cards.push({ id: `p:${i}`, p: a, k: `짝 비교 · ${a.title}과 ${b.title}`, front: pr.q, pair: [a, b], size: '' });
+    });
+    // 아직 모르는 카드가 앞에 온다.
+    return cards.filter((c) => !data.known[c.id]).concat(cards.filter((c) => data.known[c.id]));
+  }
+  function renderReview() {
+    const modes = [['recall', '회상 질문'], ['remember', '외울 것'], ['terms', '영어 카드'], ['pairs', '짝 비교']];
+    const cards = deck();
+    if (pos >= cards.length) pos = 0;
+    const c = cards[pos];
+    const known = cards.filter((x) => data.known[x.id]).length;
+    const withItems = D.places.filter((p) => (mode === 'recall' ? p.recall.length : mode === 'remember' ? p.remember.length : mode === 'terms' ? p.terms.length : D.pairs.some((x) => x.a === p.id || x.b === p.id)));
+    const pairTeaser = D.pairs[0] && mode !== 'pairs' ? D.pairs[0] : null;
+    main.innerHTML = `${head('복습')}
+      <div class="g-seg" role="group" aria-label="복습 갈래">${modes.map(([k, l]) => `<button type="button" aria-pressed="${k === mode}" data-mode="${k}">${l}</button>`).join('')}</div>
+      <div class="g-filter">${[['', '전체'], ...withItems.map((p) => [p.id, p.title])].map(([id, t]) => `<button type="button" aria-pressed="${id === only}" data-only="${id}">${esc(t)}</button>`).join('')}</div>
+      ${c ? `<div class="g-card g-flash" role="button" tabindex="0" aria-label="눌러서 뒤집기">
+          <div class="k">${RIBBON}${esc(c.k)}</div>
+          ${!flipped ? `<div class="f ${c.size}">${esc(c.front)}</div>`
+            : c.pair ? `<div class="f back"><span>먼저 소리 내어 답한 뒤, 두 장을 펼쳐 비교해 보세요.<br><br>${c.pair.map((p) => `<a href="${placeHref(p)}">${esc(p.title)} 펼치기 ›</a>`).join('<br>')}</span></div>`
+            : `<div class="f back">${c.en ? `<span><span class="en">${esc(c.back)}</span>${esc(c.front)}</span>` : `<span>${esc(c.back)}</span>`}</div>`}
+          <div class="hint">${flipped ? '다시 누르면 앞면' : '눌러서 뒤집기'}</div>
+        </div>
+        <div class="g-count">${pos + 1} / ${cards.length}</div>
+        <div class="g-two"><button class="g-btn line" type="button" data-again>다시 볼래요</button><button class="g-btn" type="button" data-know>알아요</button></div>
+        <p class="g-sub" style="text-align:center;margin-top:10px">외운 카드 ${known}장${known ? ' · <button class="g-who" type="button" data-reset>처음부터</button>' : ''}</p>`
+        : '<p class="g-empty">이 갈래에는 아직 카드가 없습니다. 9절로 정리된 자료부터 회상 질문·외울 것이 생깁니다.</p>'}
+      ${pairTeaser ? `<button class="g-card g-pair" type="button" data-mode="pairs" style="width:100%;text-align:left;cursor:pointer"><div class="k">${RIBBON}짝 비교</div><div class="q">${esc(pairTeaser.q)}</div></button>` : ''}`;
+    $$('[data-mode]', main).forEach((b) => b.addEventListener('click', () => { mode = b.dataset.mode; sessionStorage.setItem('g:mode', mode); only = ''; pos = 0; flipped = false; renderReview(); }));
+    $$('[data-only]', main).forEach((b) => b.addEventListener('click', () => { only = b.dataset.only; pos = 0; flipped = false; renderReview(); }));
+    const flip = () => { flipped = !flipped; renderReview(); };
+    const card = $('.g-flash', main);
+    card?.addEventListener('click', (e) => { if (!e.target.closest('a')) flip(); });
+    card?.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+    $('[data-know]', main)?.addEventListener('click', () => { data.known[c.id] = 1; save(); flipped = false; renderReview(); });
+    $('[data-again]', main)?.addEventListener('click', () => { delete data.known[c.id]; save(); pos = (pos + 1) % Math.max(cards.length, 1); flipped = false; renderReview(); });
+    $('[data-reset]', main)?.addEventListener('click', () => { for (const x of cards) delete data.known[x.id]; save(); pos = 0; flipped = false; renderReview(); });
+  }
+
+  // ---------- 자료 페이지: 읽은 절·이어 읽기·책갈피 ----------
+  function initDoc() {
+    const slug = document.querySelector('meta[name="g-doc"]')?.content;
+    const mine = D.places.filter((p) => p.doc === slug);
+    if (!mine.length) return;
+    // 절 시작 요소 목록(문서 순서)
+    const secs = [];
+    for (const p of mine) p.secs.forEach((s, i) => { const el = document.getElementById(s.id); if (el) secs.push({ p, s, el, i, last: i === p.secs.length - 1 }); });
+    const endOf = (x) => document.getElementById(x.p.end) || x.el;
+    const paint = () => {
+      for (const p of mine) {
+        const r = readOf(p);
+        $$(`[data-g-sec]`).forEach((a) => a.classList.toggle('done', r.includes(a.dataset.gSec)));
+        const n = $('[data-g-read]'); if (n && p.nine) n.textContent = r.length;
+        const bar = $('[data-g-readbar]'); if (bar && p.nine) bar.style.width = `${(r.length / p.secs.length) * 100}%`;
+      }
+    };
+    let ticking = false, lastTitle = '';
+    const check = () => {
+      ticking = false;
+      if (!user) return;
+      const vh = innerHeight;
+      let cur = null, changed = false;
+      // 화면에 펼쳐진 절만 본다(서울 자료는 한 번에 한 장만 보이고 나머지는 숨겨져 있다).
+      const vis = secs.filter((x) => x.el.getClientRects().length);
+      vis.forEach((x, k) => {
+        const top = x.el.getBoundingClientRect().top;
+        if (top < vh * 0.35) cur = x;
+        const next = vis[k + 1];
+        const done = x.last ? endOf(x).getBoundingClientRect().bottom < vh - 40 : next && next.p === x.p && next.el.getBoundingClientRect().top < vh * 0.5;
+        if (done) {
+          const pr = (data.prog[x.p.id] ||= { read: [] });
+          if (!pr.read.includes(x.s.id)) { pr.read.push(x.s.id); changed = true; }
+        }
+      });
+      if (cur && (data.last?.sec !== cur.s.id)) { data.last = { place: cur.p.id, sec: cur.s.id }; changed = true; }
+      const title = cur ? cur.p.title : mine[0].title;
+      if (mine.length > 1 && title !== lastTitle) { const t = $('#g-top-title'); if (t) t.textContent = title; lastTitle = title; }
+      if (changed) { save(); paint(); }
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(check); } }, { passive: true });
+    setTimeout(check, 400);
+    paint();
+
+    // 책갈피: 절 안 소제목(h3)과 절 제목 옆
+    const placeOf = (el) => { let hit = null; for (const x of secs) if (x.el.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING || x.el === el || x.el.contains(el)) hit = x; return hit; };
+    const MARK = '<svg viewBox="0 0 18 23"><path d="M1 1h16v21l-8-5-8 5z"/></svg>';
+    for (const h of $$('h3[id], section[id^="s"] > h2')) {
+      const x = placeOf(h);
+      if (!x || h.closest('.g-cover, .toc')) continue;
+      const hid = h.id || h.parentElement.id;
+      h.classList.add('g-markable');
+      const b = Object.assign(document.createElement('button'), { type: 'button', className: 'g-mark', innerHTML: MARK });
+      b.setAttribute('aria-label', '다시 볼 대목으로 표시');
+      const sync = () => b.setAttribute('aria-pressed', String(data.marks.some((m) => m.hid === hid)));
+      sync();
+      b.addEventListener('click', () => {
+        if (!user) return pickUser(false);
+        if (data.marks.some((m) => m.hid === hid)) { data.marks = data.marks.filter((m) => m.hid !== hid); save(); sync(); toast('표시를 지웠습니다'); return; }
+        const t = h.textContent.trim();
+        const title = h.tagName === 'H2' ? `${x.i + 1} ${x.s.t}` : `${x.i + 1} ${t}`;
+        sheet(`<h2>다시 볼 대목</h2><p>${esc(x.p.title)} · ${esc(title)}</p><textarea placeholder="왜 다시 볼까요? (비워도 됩니다) 예: 중건 연도가 헷갈림"></textarea><div class="acts"><button class="g-btn line" type="button" data-cancel>취소</button><button class="g-btn" type="button" data-ok>표시</button></div>`,
+          (el, close) => {
+            $('[data-cancel]', el).addEventListener('click', close);
+            $('[data-ok]', el).addEventListener('click', () => { data.marks.push({ place: x.p.id, hid, title, memo: $('textarea', el).value.trim() }); save(); sync(); close(); toast('공부방에 모았습니다'); });
+          });
+      });
+      h.append(b);
+    }
+  }
+
+  function render() {
+    if (screen === 'home') renderHome();
+    else if (screen === 'places') renderPlaces();
+    else if (screen === 'trip') renderTrip();
+    else if (screen === 'review') renderReview();
+  }
+
+  render();
+  if (document.documentElement.classList.contains('g-doc')) initDoc();
+  if (!user) pickUser(false);
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register(url('sw.js')).catch(() => {});
+})();
