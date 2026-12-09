@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="deoksugung">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgeyu7d">
+<script src="../app/data.js?v=mxgeyu7d" defer></script>
+<script src="../app/app.js?v=mxgeyu7d" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>덕수궁 해설 · 출장 전 공부용</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+.toc .toc-title { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; font-weight: 700; }
+h4 { font-family: var(--font-head); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; margin: 0.5rem 0 0; }
+.note h4 { margin: 0; }
+details { border-top: 1px solid var(--line); padding-block: 0.6rem; }
+details summary { cursor: pointer; font-weight: 700; }
+details p { margin-top: 0.5rem; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media print { details { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">덕수궁</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="deoksugung">
+  <div class="g-hero"><img src="img/dsg-daehanmun.jpg" alt=""></div>
+  <h1 class="g-q long">1896년 경복궁을 빠져나간 고종은 왜 경복궁이 아니라 이 궁으로 돌아와 황제가 되었을까요?</h1>
+  <p class="g-lede">머리 사진에서 대한문 앞의 넓은 큰길을 보십시오. 이 문은 원래 궁의 동쪽 문 대안문이었고, 1906년에 이름을 대한문으로 바꾸며 정문이 됐습니다. 태평로를 넓히느라 1970년에 약 33m 안쪽으로 물러나 지금 자리에 섰습니다. 처음부터 황궁으로 지은 궁이 아니라 임시로 쓰던 궁이 황제의 궁으로 커졌다는 이야기가 이 문에서 시작됩니다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>1897년 2월 20일 고종이 이 궁으로 환궁했습니다.</span></summary><p>1896년 2월 러시아공사관으로 피한 지 1년 만이고, 그해 10월 12일 환구단에서 황제에 올라 나라 이름을 대한제국으로 바꿨습니다. 덕수궁은 그 황제의 궁입니다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>경복궁이 아닌 이 궁을 택한 까닭은 공사관입니다.</span></summary><p>궁 옆에 미국, 영국, 러시아 같은 나라의 공사관이 있어 그 보호를 받을 수 있었다고 설명합니다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1905년 을사늑약은 중명전 일대에서 맺어졌습니다.</span></summary><p>일본군에 둘러싸인 채 강제로 맺어졌고, 대한제국은 외교권을 잃었습니다. 날짜는 17일 밤에서 18일 새벽으로 말합니다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>1907년 고종이 물러나면서 궁 이름이 덕수궁이 됐습니다.</span></summary><p>헤이그 특사 사건을 구실로 한 강제 퇴위였고, 덕수는 장수를 비는 뜻의 궁호입니다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>1919년 1월 21일 고종이 함녕전에서 세상을 떠났습니다.</span></summary><p>장례를 앞두고 3월 1일 독립선언이 있었습니다. 사실과 날짜만 말하고 평가는 손님에게 맡깁니다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 출장 전 공부용</p>
+  <h1>덕수궁</h1>
+  <p class="lede">대한제국의 황궁. 전통 전각과 서양식 석조 건물이 한 마당에 선 곳이자, 정동 근대 거리의 중심</p>
+  <figure>
+    <img src="img/dsg-daehanmun.jpg" width="1280" height="853" alt="덕수궁 정문 대한문과 문 앞 큰길">
+    <figcaption>대한문. 원래 이름은 대안문이었고 1906년에 이름을 바꿔 정문이 됐습니다.
+      <span class="credit">사진: Youkseo · CC BY-SA 4.0</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <p class="toc-title">차례</p>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인 필요</span> 표시는 자료마다 다르거나 방문 전에 공식 안내로 다시 확인해야 하는 내용입니다. 근거는 9절에 있습니다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-1"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  
+  <p class="col">이 장을 다 읽으면 이 질문에 정동의 공사관, 대한제국의 선포, 이어진 국권 상실의 순서로 답할 수 있습니다. 답은 5절에서 직접 말해 봅니다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">덕수궁은 서울시청 맞은편에 있는 궁궐입니다. 처음 이름은 경운궁이고, 임진왜란 뒤 선조가 임시 궁으로 쓰면서 궁궐의 역사가 시작됩니다. 그러나 손님에게 꼭 들려줄 이야기는 1897년부터 1910년까지, 고종이 대한제국의 황제로서 이 궁에서 나라를 이끌던 13년에 모여 있습니다. 같은 담장 안에 한옥 전각과 영국식 석조 건물이 나란히 서 있는 것도, 궁 바로 옆에 각국 공사관이 모여 있던 정동의 사정 때문입니다.</p>
+  <p class="col">덕수궁 해설은 날짜가 많고 무거운 이야기가 많습니다. 그래서 연표를 머릿속에 먼저 세워 두고, 건물 앞에서는 그 건물과 이어진 사건 하나만 말하는 방식이 가장 잘 통합니다. 이 자료도 전환점과 연표, 깊이 읽기, 건물별 정차 지점, 정동 거리 순서로 짜 두었습니다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>서울 중구 세종대로 99 (정동). 시청역 1번 출구 바로 앞</td></tr>
+        <tr><th scope="row">옛 이름</th><td>정릉동 행궁(선조), 경운궁(1611년부터), 서궁(광해군 때 인목대비가 갇혀 있던 시기의 별칭), 덕수궁(1907년부터)</td></tr>
+        <tr><th scope="row">성격</th><td>대한제국(1897~1910)의 황궁. 1897년 2월 환궁부터 1907년 퇴위까지 고종이 정궁으로 썼고, 퇴위 뒤에도 1919년 승하까지 머문 곳</td></tr>
+        <tr><th scope="row">지정</th><td>사적. 1963년 1월 18일 지정. 면적 93,843.1㎡(국가유산청 국가유산포털). 중화전과 중화문, 함녕전은 1985년 보물로 지정</td></tr>
+        <tr><th scope="row">관리</th><td>국가유산청 덕수궁관리소(궁능유적본부 소속)</td></tr>
+        <tr><th scope="row">같이 보는 곳</th><td>정동길, 덕수궁 돌담길, 고종의 길, 중명전, 구 러시아공사관 터, 환구단(황궁우)</td></tr>
+        <tr><th scope="row">운영</th><td>화~일요일 오전 9시~오후 9시(입장 마감 1시간 전), 월요일 휴관. 요금과 해설 시간은 바뀌므로 출발 전에 확인합니다. <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-2"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">덕수궁은 임시 궁에서 황궁이 되었다가 나라를 잃은 궁이 되었고, 지금은 되살리는 중인 궁입니다. 먼저 여섯 전환점을 보고, 연표와 시대별 이야기로 넘어갑니다. 한 사건을 깊게 다룬 이야기(아관파천, 대한제국의 황궁 건설, 1904년 화재, 을사늑약, 헤이그 특사와 퇴위)는 3절에 있습니다.</p>
+
+  <h3 id="s2-1">전환점</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">전환점</th><th scope="col">무엇이</th><th scope="col">왜</th><th scope="col">지금 남은 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1593~1611 임시 궁에서 경운궁으로</th><td>월산대군 후손의 집이 선조의 정릉동 행궁이 되었고, 광해군이 1611년 경운궁이라는 궁호를 내림</td><td>임진왜란으로 한양의 궁궐이 모두 불타 지낼 곳이 없었음</td><td>살림집의 흔적이 있는 즉조당과 석어당, 지명 정동</td></tr>
+        <tr><th scope="row">1897 환궁과 황제 즉위 <span class="tag">줄기</span></th><td>고종이 아관파천 1년 만에 이 궁으로 돌아왔고, 10월 12일 환구단에서 황제에 오름</td><td>공사관의 보호를 받을 수 있는 정동의 궁이었고, 환궁 요구도 이어졌음</td><td>중화전, 석조전, 정관헌, 중명전 같은 황궁의 건물과 환구단의 황궁우</td></tr>
+        <tr><th scope="row">1904~1905 화재와 을사늑약 <span class="tag">줄기</span></th><td>큰불로 중심 전각이 타고, 이듬해 중명전 일대에서 을사늑약이 맺어짐</td><td>고종이 편전을 중명전으로 옮겼고, 일본은 러일전쟁에 이기며 지배권을 굳힘</td><td>단층으로 줄여 다시 지은 중화전, 담 밖에 있는 중명전</td></tr>
+        <tr><th scope="row">1907 퇴위와 덕수궁 <span class="tag">줄기</span></th><td>헤이그 특사 사건을 구실로 고종이 강제 퇴위하고 궁호가 덕수궁이 됨</td><td>일본이 특사 사건을 구실로 압박했고, 퇴위한 임금의 궁에는 장수를 비는 궁호를 붙이는 관례가 있었음</td><td>덕수궁이라는 이름(2011년 되돌리자는 논의가 있었으나 지금 사적 이름)</td></tr>
+        <tr><th scope="row">1919 고종 승하</th><td>1월 21일 고종이 함녕전에서 세상을 떠나고 3월 1일 독립선언이 있었음</td><td>큰 병의 기록이 없어 독살설이 돌았고 사인은 확정되지 않음</td><td>보물 함녕전, 제자리로 돌아온 광명문</td></tr>
+        <tr><th scope="row">1933~2023 축소와 복원</th><td>일제가 땅을 나눠 팔고 공원으로 만들었고, 2007년부터 복원이 이어짐</td><td>주인을 잃은 궁을 일제가 줄이고 바꿨고, 해방 뒤에는 도로 확장이 겹침</td><td>복원한 중명전, 석조전 대한제국역사관, 고종의 길, 광명문, 돈덕전</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-2">연표</h3>
+  <p class="col">날짜가 자료마다 하루씩 다른 곳은 본문에서 따로 설명합니다. 괄호 안은 근거가 갈리는 부분입니다. <span class="tag">줄기</span>는 해설의 줄기로 삼을 사건입니다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">조선 전기와 중기: 월산대군의 집에서 행궁으로</th></tr>
+        <tr><td class="year">조선 초</td><td>성종의 형 월산대군의 집이 있던 자리. 그 앞은 태조의 두 번째 왕비 신덕왕후의 능(정릉)이 있던 곳이라 정릉동이라 불렸습니다.</td></tr>
+        <tr><td class="year">1592</td><td>임진왜란. 한양의 궁궐이 모두 불에 탔습니다.</td></tr>
+        <tr><td class="year">1593</td><td>환도한 선조가 월산대군 후손의 집과 이웃 민가를 묶어 임시 궁으로 삼았습니다. 정릉동 행궁입니다. (자료에 따라 시작을 1592년으로도 적습니다.) <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1608</td><td>선조가 행궁에서 세상을 떠나고 광해군이 이곳에서 즉위했습니다.</td></tr>
+        <tr><td class="year">1611</td><td>광해군이 '경운궁'이라는 궁호를 내려 정식 궁궐이 됐습니다. 1613년에는 창덕궁으로 거처를 옮겼습니다.</td></tr>
+        <tr><td class="year">1618</td><td>광해군이 선조의 왕비 인목대비를 이곳에 가뒀습니다. 이때부터 궁을 '서궁'으로 낮춰 불렀습니다.</td></tr>
+        <tr><td class="year">1623</td><td>인조반정. 인조가 경운궁에서 즉위한 뒤 건물 대부분을 원래 주인에게 돌려주고 즉조당과 석어당만 남겼습니다.</td></tr>
+        <tr class="era"><th colspan="2" scope="colgroup">개항기에서 대한제국까지</th></tr>
+        <tr><td class="year">1895</td><td>10월 8일 을미사변(명성황후 시해).</td></tr>
+        <tr><td class="year">1896</td><td>2월 11일 새벽 고종과 왕세자가 경복궁을 빠져나가 러시아공사관으로 옮겼습니다. 아관파천입니다.</td></tr>
+        <tr><td class="year">1897</td><td>2월 20일 경운궁으로 환궁. 10월 12일 환구단에서 황제 즉위, 국호 대한, 연호 광무. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1898</td><td>정전의 이름을 태극전에서 중화전으로 바꿨습니다. 9월에는 통역관 김홍륙이 연루된 독다(毒茶) 사건이 있었습니다.</td></tr>
+        <tr><td class="year">1899</td><td>대한국국제 반포. 환구단 옆 황궁우 준공.</td></tr>
+        <tr><td class="year">1900</td><td>석조전 착공. 석조전은 1898년 영국인 하딩이 설계했다고 전합니다.</td></tr>
+        <tr><td class="year">1902</td><td>고종 즉위 40주년 행사를 준비하며 중층 정전과 서양식 영빈관 돈덕전을 지었습니다(돈덕전 건립 연도는 1902~1903년께로 추정).</td></tr>
+        <tr><td class="year">1904</td><td>큰불로 중화전, 즉조당, 석어당, 함녕전 등 중심 전각 대부분이 탔습니다. 고종은 중명전을 편전으로 쓰게 됩니다.</td></tr>
+        <tr class="era colonial"><th colspan="2" scope="colgroup">국권 상실과 덕수궁</th></tr>
+        <tr><td class="year">1905</td><td>11월 17일 밤부터 18일 새벽 사이 을사늑약. 대한제국은 외교권을 잃었습니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1906</td><td>단층으로 줄여 다시 지은 중화전 완성. 대안문을 고쳐 대한문으로 이름을 바꾸고 정문으로 삼았습니다.</td></tr>
+        <tr><td class="year">1907</td><td>6월 헤이그 특사가 도착, 7월 중순 고종 강제 퇴위(18~20일, 자료마다 다름), 7월 24일 정미7조약, 7월 31일 군대 해산, 8월 27일 순종이 돈덕전에서 즉위. 이 무렵 궁호가 덕수궁이 됐습니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1910</td><td>석조전 준공. 8월 29일 병합조약이 공포돼 대한제국이 끝났습니다.</td></tr>
+        <tr><td class="year">1919</td><td>1월 21일 고종이 함녕전에서 승하. 3월 1일 독립선언, 3월 3일 장례(인산). <span class="tag">확인 필요</span></td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">일제강점기 이후</th></tr>
+        <tr><td class="year">1933</td><td>궁이 공원이 되고, 가을부터 석조전에 일본 근대미술이 전시되기 시작했습니다. 1938년에는 서쪽에 지은 신관과 석조전을 이왕가미술관으로 합쳤습니다.</td></tr>
+        <tr><td class="year">1946~47</td><td>석조전에서 제1·2차 미소공동위원회 개최. 1947년에는 국제연합한국위원회가 들어왔습니다.</td></tr>
+        <tr><td class="year">1950~53</td><td>6·25전쟁 중 석조전 내부가 불에 탔습니다.</td></tr>
+        <tr><td class="year">1963</td><td>1월 18일 사적 지정.</td></tr>
+        <tr><td class="year">1968~70</td><td>태평로 확장으로 담장(1968)과 대한문(1970)이 안쪽으로 물러났습니다.</td></tr>
+        <tr><td class="year">1985</td><td>중화전·중화문, 함녕전 보물 지정.</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">복원</th></tr>
+        <tr><td class="year">2007~</td><td>덕수궁 복원공사 시작. 2007년 2월 중명전이 궁역에 편입됐습니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2010</td><td>8월 29일 중명전 복원 개방.</td></tr>
+        <tr><td class="year">2014</td><td>10월 13일 석조전 대한제국역사관 개관.</td></tr>
+        <tr><td class="year">2018~19</td><td>2018년 고종의 길 개방, 광명문 제자리 찾기(2018년 6월 시작, 2019년 3월 준공).</td></tr>
+        <tr><td class="year">2023</td><td>9월 26일 돈덕전 재건 개관.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-3">시대별 이야기</h3>
+  <p class="col">시대마다 무엇이, 왜, 지금 무엇이 남았는지만 짧게 봅니다. 사건의 자세한 내용은 3절의 소제목에 있습니다.</p>
+  <h4>조선 전기와 중기: 월산대군의 집에서 경운궁으로</h4>
+  <p class="col">정릉동의 월산대군 후손 집이 임진왜란 뒤 선조의 임시 궁이 됐고, 1611년 광해군이 경운궁이라는 이름을 내렸습니다. 인조 즉위 뒤에는 즉조당과 석어당만 남아 오랫동안 작은 궁으로 있었고, 지금도 두 건물에 살림집의 흔적이 있습니다. 터의 내력은 3절 「터의 내력」에서 읽습니다.</p>
+  <h4>개항기와 대한제국: 황궁이 된 궁</h4>
+  <p class="col">을미사변과 아관파천을 거쳐 고종이 1897년 2월 20일 이 궁으로 환궁했고, 10월 12일 환구단에서 황제에 올랐습니다. 공사관의 보호와 자주 독립국의 선포가 까닭이고, 지금은 중화전, 석조전, 정관헌과 환구단의 황궁우가 남았습니다. 3절 「아관파천과 경운궁 환궁」, 「환구단의 즉위식과 황궁의 건설」에 있습니다.</p>
+  <h4>1904년 화재에서 국권 상실까지</h4>
+  <p class="col">1904년 큰불로 중심 전각이 탔고 고종은 중명전을 편전으로 썼습니다. 일본의 지배가 굳어지는 가운데 1905년 을사늑약과 1907년 강제 퇴위가 이어졌고 궁호가 덕수궁이 됐습니다. 지금은 단층으로 줄여 다시 지은 중화전과 덕수궁이라는 이름이 남았습니다. 3절 「1904년 대화재」, 「을사늑약」, 「헤이그 특사와 고종 강제 퇴위」에 있습니다.</p>
+  <h4>고종의 죽음과 일제강점기</h4>
+  <p class="col">1919년 1월 21일 고종이 함녕전에서 세상을 떠났고 3월 1일 독립선언이 있었습니다. 이후 일제가 땅을 나눠 팔고 궁을 공원으로 만들어 궁이 줄었고, 석조전은 미술관이 됐습니다. 해방 뒤에는 미소공동위원회와 6·25전쟁을 겪었습니다. 지금 남은 규모와 건물 배치에 그 흔적이 있습니다. 3절 「고종의 죽음과 3·1운동」, 「일제강점기의 축소와 공원화, 해방 뒤」에 있습니다.</p>
+  <h4>복원</h4>
+  <p class="col">2007년부터 복원공사가 이어져 중명전, 석조전 대한제국역사관, 고종의 길, 광명문, 돈덕전이 차례로 열렸습니다. 지금 보는 건물이 복원된 것인지 원래 건물인지 구분해서 말해야 합니다. 대상별 내용은 3절 「복원」의 표에 있습니다.</p>
+</section>
+
+
+<section id="s3">
+  <h2 id="h2-3"><span class="num">3</span>깊이 읽기</h2>
+  <p class="col">덕수궁의 고유한 주제를 소제목으로 나누어 읽습니다. 앞쪽은 2절 전환점의 시대별 이야기를 깊게 다룬 것(터의 내력, 아관파천, 황궁 건설, 화재, 을사늑약, 퇴위, 고종의 죽음, 일제강점기, 복원), 뒤쪽은 비교표와 정동, 커피 이야기입니다. 걷는 순서의 건물 해설은 4절에 있습니다.</p>
+
+  <h3 id="s3-1">터의 내력: 월산대군의 집에서 경운궁까지</h3>
+  <h4>이름 이전의 땅 <span class="han">정릉동</span></h4>
+  <p class="col">덕수궁 일대는 조선 초 태조의 두 번째 왕비 신덕왕후의 무덤이 있던 곳이라 정릉동으로 불렸습니다. 태조가 죽고 왕자의 난을 거친 뒤 태종 때 능이 도성 밖으로 옮겨졌고, 지명만 정동으로 남았습니다. 오늘 정동길이라는 이름이 여기서 나왔습니다. 그 뒤 이 자리는 성종의 형인 월산대군의 집이 됐고, 후손이 계속 살았습니다.</p>
+
+  <h4>선조의 임시 궁</h4>
+  <p class="col">1592년 임진왜란으로 경복궁, 창덕궁, 창경궁이 모두 불탔습니다. 서울로 돌아온 선조는 지낼 곳이 마땅치 않아 월산대군 후손의 집과 둘레 민가를 합쳐 임시 궁으로 삼았습니다. 국가유산청은 1593년부터 이 행궁을 썼다고 적고, 서울시 자료는 1593년 10월 정릉동 행궁에 머문 것으로 설명합니다. 궁궐처럼 짓지 않은 집이어서 지금도 즉조당과 석어당에는 살림집의 흔적이 남았다고 말합니다. 석어당 이름은 '옛 임금이 머물던 곳'이라는 뜻으로 풀이합니다. 선조는 1608년 2월 이곳에서 세상을 떠났다고 전합니다.</p>
+
+  <h4>광해군과 경운궁이라는 이름</h4>
+  <p class="col">선조가 승하하자 광해군이 행궁 서청(지금의 즉조당)에서 즉위했습니다. 그 뒤 창덕궁이 다시 지어지자 1611년 행궁에 경운궁이라는 궁호를 붙여 정식 별궁으로 두고 1613년 창덕궁으로 옮겼습니다. 경운(慶運)은 '경사스러운 운수'라는 뜻입니다.</p>
+
+  <h4>인목대비 유폐와 인조의 즉위</h4>
+  <p class="col">광해군은 선조의 왕비 인목대비를 1618년 이 궁에 가뒀고, 그때부터 경운궁은 '서궁'으로 낮춰 불렸습니다. 1623년 서인 세력이 반정을 일으켜 광해군을 몰아내자, 인조는 인목대비의 승인을 받아 경운궁에서 즉위했습니다. 즉위식 장소는 즉조당으로 추정합니다. 이름 '즉조(卽祚)'가 '왕위에 오른다'는 뜻이라, 이 건물은 그 일 때문에 지금의 이름으로 불리게 됐다고 풀이합니다. 인조는 이후 대부분의 건물을 원래 주인에게 돌려줬습니다.</p>
+  <figure>
+    <img src="img/dsg-seokeodang.jpg" width="1280" height="850" loading="lazy" alt="단청을 하지 않은 2층 전각 석어당">
+    <figcaption>석어당. 덕수궁에서 유일한 2층 전각이고 단청을 하지 않았습니다.
+      <span class="credit">사진: karendotcom127 (a flickr user) · CC BY 2.0</span></figcaption>
+  </figure>
+
+  <h4>270년의 공백</h4>
+  <p class="col">이후 경운궁은 즉조당과 석어당 두 건물만 남은 작은 곳이었습니다. 1773년 영조가 선조의 환도 180주년을 기념해 이곳을 찾았다는 기록이 있을 뿐, 왕실의 관심은 적었습니다. 이 긴 공백을 알아 두면, 1897년 이후 빠르게 커진 모습이 왜 급조된 궁처럼 보이는지도 설명됩니다. 새로 지은 전각과 서양식 건물이 많고 배치가 정연하지 않은 것은 이 때문입니다.</p>
+
+
+  <h3 id="s3-2">아관파천과 경운궁 환궁</h3>
+  <h4>경복궁을 떠난 까닭</h4>
+  <p class="col">1895년 10월 8일 을미사변으로 명성황후가 일본인 무리에게 시해되자, 조정은 친일 성향의 김홍집 내각이 장악했습니다. 이 내각이 단발령을 강행하자 전국에서 의병이 일어났고, 지방과 도성의 군대를 진압에 보내면서 수도 경비가 허술해졌습니다. 1895년 11월 28일에는 고종을 궁에서 빼내려던 춘생문 사건이 실패했고, 이때 모였던 세력이 이듬해 다시 움직입니다.</p>
+  <h4>1896년 2월 11일의 탈출</h4>
+  <p class="col">2월 10일 러시아 해병 135명이 공사관 보호를 이유로 서울에 들어왔습니다. 이튿날 새벽 고종과 왕세자는 궁녀의 가마를 타고 경복궁 영추문을 빠져나가 정동의 러시아공사관으로 갔습니다. 이것이 아관파천입니다. 아관(俄館)은 러시아공사관을 줄여 부르는 말입니다. 곧 김홍집과 정병하가 백성에게 살해되고 박정양 내각이 들어섰습니다. 한 해 가까이 고종은 공사관에서 정사를 봤고, 러시아의 영향력이 커졌습니다.</p>
+  <figure>
+    <img src="img/dsg-russian-legation.jpg" width="960" height="1280" loading="lazy" alt="구 러시아공사관에 남은 3층 탑">
+    <figcaption>옛 러시아공사관 탑. 6·25전쟁으로 파괴돼 3층 탑만 남은 것을 1973년 복원했습니다.
+      <span class="credit">사진: Lawinc82 · CC BY-SA 3.0</span></figcaption>
+  </figure>
+  <h4>왜 경복궁이 아니라 경운궁이었나</h4>
+  <p class="col">고종은 파천 직후 내린 조칙에서 환궁할 곳으로 경복궁이 아닌 경운궁을 약속했습니다. 한국민족문화대백과사전은 그 이유를 둘로 정리합니다. 경운궁을 수리하는 동안 환궁 시기를 늦출 수 있었고, 무엇보다 궁 부근에 있는 미국, 영국, 러시아 등 구미 공사관의 보호를 받을 수 있었다는 점입니다. 경운궁은 러시아공사관과 걸어서 갈 수 있는 거리였고, 정동 안에 있어서 다른 나라 공사관에서도 눈에 띄는 곳이었습니다. 여기에 경복궁은 왕후가 시해된 곳이라 돌아가기 꺼렸을 것이라는 해석을 흔히 덧붙이는데, 이는 해석이고 사료로 입증된 이유는 아닙니다.</p>
+  <h4>환궁</h4>
+  <p class="col">고종이 공사관에 오래 머물면서 이권이 외국에 넘어가고 주권이 손상되자, 독립협회와 전국 유생의 상소, 시전 철시 같은 환궁 요구가 이어졌습니다. 고종은 파천 1년 만인 1897년 2월 20일 경운궁으로 환궁했습니다. 그해 영친왕 이은이 이 궁에서 태어났습니다.</p>
+
+  <h3 id="s3-3">환구단의 즉위식과 황궁의 건설</h3>
+  <p class="col">1897년 10월 12일 고종은 지금의 소공동 환구단(조선호텔 자리)에서 하늘에 제사를 올리고 황제 자리에 올랐습니다. 국호는 대한(大韓), 연호는 광무(光武)입니다. 중국 황제만이 하는 것으로 여겨진 제천 의례를 직접 한 것은 중국과의 사대 관계에서 벗어난 자주 독립국임을 밝힌 일이었습니다. 환구단은 1913년 일제가 철거했고 지금은 황궁우(1899년 준공, 태조의 신위를 모신 팔각 건물)와 석고, 석조 대문만 남아 호텔 경내에 있습니다. 환구단 터는 사적 제157호입니다. 서울시 자료는 대한제국 선포일을 10월 13일로 적기도 하는데, 즉위식이 10월 12일이고 이튿날 국호를 반포한 것으로 이해하면 됩니다. <span class="tag">확인 필요</span></p>
+  <figure>
+    <img src="img/dsg-hwangungu.jpg" width="1280" height="720" loading="lazy" alt="환구단 터에 남은 팔각 건물 황궁우">
+    <figcaption>환구단의 황궁우. 환구단은 1913년 철거되고 이 건물과 석고, 석조 대문만 남았습니다.
+      <span class="credit">사진: 올리브 가지 · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <p class="col">환궁 뒤 경운궁에는 즉조당과 석어당 외에 많은 건물이 들어섰습니다. 1897~98년 즉조당 자리를 정전으로 삼아 태극전이라 부르다가 이듬해 중화전으로 바꿨고, 1902년에 중층 정전을 올렸습니다. 서쪽에는 중명전, 정관헌 같은 서양식 건물이 섰고 1900년에는 석조전을 착공했습니다.</p>
+  <p class="col">이어서 광무개혁과 황궁 건설을 봅니다.</p>
+  <h4>광무개혁</h4>
+  <p class="col">대한제국의 근대화 정책을 광무개혁이라 부릅니다. 이념은 구본신참(舊本新參)입니다. 옛 제도를 바탕으로 삼고 새 제도를 참고한다는 뜻으로, 갑오개혁이 외세에 기댔다는 반성이 깔려 있습니다. 학계에서는 이를 복고적이라고 보는 시각과 점진적 개혁이라고 보는 시각이 갈립니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">분야</th><th scope="col">내용</th><th scope="col">한계</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">황제권</th><td>1899년 대한국국제를 반포해 입법, 행정, 군통수, 외교 등 모든 권한이 황제에게 있다고 정했습니다.</td><td>백성의 권리와 의회에 관한 조항이 없습니다. 의회 설립을 요구한 독립협회는 해산됐습니다.</td></tr>
+        <tr><th scope="row">토지</th><td>1898년 양지아문을 설치하고 1899년부터 양전을 했습니다. 전국 토지의 약 3분의 2인 218개 군을 측량했고 토지 소유 증서인 지계를 발급했습니다.</td><td>지주 중심의 토지 소유는 그대로 두었습니다. 러일전쟁으로 중단됐습니다.</td></tr>
+        <tr><th scope="row">재정과 산업</th><td>궁내부와 내장원이 재원을 관리하며 철도, 전차, 광산, 은행, 회사 설립을 추진했습니다. 1899년 서울에 전차가 개통됐습니다. <span class="tag">확인 필요</span></td><td>재원이 내장원에 몰리고 탁지부 재정은 어려워졌습니다.</td></tr>
+        <tr><th scope="row">외교</th><td>벨기에와 수호통상조약을 맺고 1904년 러일전쟁 직전 전시 중립을 선언했습니다.</td><td>중립은 일본이 인정하지 않았습니다.</td></tr>
+        <tr><th scope="row">도시</th><td>경운궁을 중심으로 방사상 도로망을 열어 길을 넓혔습니다.</td><td>경운궁 일대에 한정된 정비였습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h4>궁을 황궁으로 키우다</h4>
+  <p class="col">환궁 뒤 경운궁에는 즉조당과 석어당 외에 많은 건물이 들어섰습니다. 1897~98년 즉조당 자리를 정전으로 삼아 태극전이라 부르다가 이듬해 중화전으로 바꿨고, 1902년에 중층 정전을 올렸습니다. 서쪽에는 중명전, 정관헌 같은 서양식 건물이 섰고 1900년에는 석조전을 착공했습니다. 이 서양식 건물은 외국 사절을 맞기 위한 외교 공간이기도 했습니다. 중명전(수옥헌)과 돈덕전이 대표적입니다. 궁궐 한가운데 외국식 건물이 들어선 것은 황제의 나라로서 서양 열강과 대등하게 교류한다는 뜻을 건축으로 보인 것입니다.</p>
+
+  <h3 id="s3-4">조선의 왕과 대한제국의 황제는 무엇이 달라졌나</h3>
+  <p class="col">손님이 가장 자주 묻는 것이 "왕궁과 황궁이 어떻게 다르냐"입니다. 건물 형식은 같은 궁궐이지만 상징이 달라졌습니다. 아래 표에서 근거가 확인된 것과 일반적으로 설명되는 것을 구분했습니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">조선의 왕(예: 경복궁 근정전)</th><th scope="col">대한제국의 황제(덕수궁 중화전)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">나라와 연호</th><td>조선. 개항 뒤에는 개국 기년과 건양 같은 연호를 쓰기도 했습니다.</td><td>대한제국. 연호 광무(1897~1907), 융희(1907~1910).</td></tr>
+        <tr><th scope="row">군주 칭호</th><td>왕, 경칭은 전하.</td><td>황제, 경칭은 폐하. 황태자, 황후 등으로 격이 올랐습니다.</td></tr>
+        <tr><th scope="row">하늘 제사</th><td>하늘 제사(환구제)는 중국 황제의 몫으로 보아 오랫동안 올리지 않았습니다.</td><td>환구단에서 직접 천제를 올리고 즉위했습니다.</td></tr>
+        <tr><th scope="row">정전 장식</th><td>근정전 월대 계단 가운데 답도에 봉황이 새겨져 있습니다.</td><td>중화전 이중 월대의 답도에 쌍룡이 새겨져 있고, 천장에도 용 두 마리 조각이 있습니다(국가유산청).</td></tr>
+        <tr><th scope="row">정전 규모</th><td>2층 월대 위 중층 건물(근정전).</td><td>원래 중층으로 지었으나 1904년 불탄 뒤 단층으로 줄여 다시 지었습니다.</td></tr>
+        <tr><th scope="row">복식과 색</th><td>붉은 곤룡포에 9줄 면류관이라고 설명합니다. <span class="tag">확인 필요</span></td><td>황색 곤룡포에 12줄 면류관을 갖췄다고 설명합니다. <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">권한</th><td>유교적 군신 관계 안의 왕권.</td><td>대한국국제(1899)로 입법, 행정, 군통수, 외교 모두 황제에게 속한다고 규정.</td></tr>
+        <tr><th scope="row">서양 요소</th><td>궁궐에 서양식 건물을 짓는 일은 드물었습니다.</td><td>석조전, 정관헌, 중명전, 돈덕전. 외교 의례를 서양식으로 맞춤.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="terms-box col"><b>복식 이야기는 조심해서</b><ul>
+    <li>황색 곤룡포와 12줄 면류관은 환구단 즉위식 재현 행사와 설명 자료에서 흔히 나오는 설명이지만, 이번 조사에서 1차 사료(『고종대례의궤』 등)나 국가유산청 설명으로 직접 확인하지는 못했습니다. 손님에게는 "일반적으로 황제는 황색, 12줄 면류관으로 높였다고 설명합니다" 정도로 말하는 것이 안전합니다.</li>
+    <li>용의 발톱 수로 황제와 왕을 가르는 이야기는 자료마다 설명이 달라 확정해서 말하지 않습니다.</li>
+  </ul></div>
+
+  <h3 id="s3-5">1904년 대화재와 재건</h3>
+  <p class="col">1904년 큰불이 나서 중화전, 즉조당, 석어당, 함녕전, 준명당 등 중심 전각 대부분이 탔습니다. 한국민족문화대백과사전이 정리한 재건 순서는 이렇습니다. 1905년에 즉조당, 석어당, 준명전, 함녕전 등을 다시 짓고 중화문과 조원문을 세웠으며, 1906년에 정전 중화전이 완성됐습니다. 원래 2층 지붕에 이중 월대의 웅장한 건물이었으나 단층으로 줄었고, 주변 행각도 지어지지 않았습니다. 불이 시작된 곳은 함녕전 쪽이라고 전하고 원인은 온돌 과열로 보는 설명이 있습니다. <span class="tag">확인 필요</span></p>
+  <p class="col">이 화재의 영향이 큽니다. 당시 고종이 지내던 곳이 불타 편전 기능을 서쪽의 중명전으로 옮겼고, 이것이 이듬해 을사늑약의 장소가 된 배경입니다. 그리고 1904년은 러일전쟁이 시작된 해입니다. 일본군이 서울에 주둔하며 한일의정서(1904)로 간섭을 넓히던 때에, 황궁은 불에 탄 상태로 다시 지어지고 있었습니다.</p>
+
+  <h3 id="s3-6">을사늑약: 중명전에서 일어난 일</h3>
+  <h4>배경</h4>
+  <p class="col">러일전쟁에서 이긴 일본은 미국(가쓰라-태프트 각서), 영국(제2차 영일동맹), 러시아(포츠머스 조약)로부터 한국에 대한 지배권을 인정받았습니다. 1905년 11월 9일 이토 히로부미가 서울에 도착해 고종을 만나 조약안에 동의하라고 요구했습니다.</p>
+  <h4>1905년 11월 17일 밤</h4>
+  <p class="col">11월 17일 대신 회의에서 조약안은 일단 거부됐습니다. 그러자 일본 공사관과 일본 군경이 궁을 에워싸고 압박을 높였고, 그날 밤 조약에 찬성하는 대신들이 문구를 조금 고쳐 받아들였습니다. 조인이 날짜를 넘겼기 때문에 한국민족문화대백과사전은 11월 17일, 우리역사넷은 11월 18일로 적습니다. 해설에서는 "17일 밤에 시작해 18일 새벽에 도장이 찍혔다"고 말하면 어느 쪽과도 어긋나지 않습니다.</p>
+  <p class="col">외부대신 박제순과 일본 공사 하야시 곤스케의 이름으로 조인됐고, 찬성한 박제순, 이지용, 이근택, 이완용, 권중현을 을사오적이라 부릅니다. 참정대신 한규설은 끝까지 반대했고, 일본 헌병에게 끌려 나갔다고 전합니다. 조약의 내용은 일본이 한국의 외교를 맡고, 서울에 통감을 둔다는 것입니다. 통감부는 1906년 2월 문을 열었고 초대 통감이 이토입니다.</p>
+  <h4>왜 늑약인가</h4>
+  <p class="col">'늑약(勒約)'은 억지로 맺은 조약이라는 뜻입니다. 한국 학계가 늑약이라 부르는 근거는 형식에 있습니다. 고종은 조약을 비준하지 않았고, 우리역사넷은 외부(外部)의 관인을 일본이 가져가 찍은 점을 불법성의 근거로 듭니다. 고종은 이후 이 조약이 무효라고 선언하려 했고, 그 가운데 하나가 1907년의 헤이그 특사입니다. 조약에 따라 대한제국의 재외공관은 문을 닫았고 각국 공사관도 서울에서 철수했습니다. 손님에게는 날짜, 장소, 서명자, 비준이 없었다는 사실만 말하면 충분합니다.</p>
+  <h4>중명전이라는 장소</h4>
+  <p class="col">중명전은 지금 덕수궁 담 밖 정동 골목에 있지만 당시에는 경운궁 안이었고, 1904년 화재 뒤 고종이 편전으로 쓰던 곳입니다. 조약 회의가 정확히 중명전 안 어디에서 열렸는지는 자료마다 설명이 조금씩 다르므로, "고종이 머물던 중명전 일대에서 일본군에 둘러싸여 진행됐다" 정도로 말하는 것이 안전합니다. 건물은 지하 1층, 지상 2층 벽돌집이고, 1층 아치창과 2층 서쪽 베란다가 특징입니다. 건립 연도는 국가유산청이 1897년, 한국민족문화대백과사전은 1901년으로 적어 서로 다릅니다. 처음 이름은 수옥헌(漱玉軒)이고 황실 도서관이었으며, 1904년 이후 중명전(重明殿)으로 불렸습니다.</p>
+  <figure>
+    <img src="img/dsg-jungmyeongjeon.jpg" width="1280" height="853" loading="lazy" alt="아치창이 있는 벽돌 건물 중명전">
+    <figcaption>중명전. 1층 아치창과 2층 서쪽 베란다가 특징인 벽돌 건물입니다.
+      <span class="credit">사진: Black207 · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <p class="col">이후 사연도 깁니다. 1915년 외국인에게 임대돼 1960년대까지 경성구락부(서울유니언클럽)로 쓰였고, 1925년 화재로 내부가 크게 훼손됐습니다. 여러 번 주인이 바뀌었고 1976년 민간에 팔렸습니다. 문화재청이 2006년 소유권을 넘겨받아 2007년 2월 덕수궁에 편입하고 복원공사를 해 2010년 8월 29일 시민에게 열었습니다. 지금은 1층에 연혁, 을사늑약, 주권 회복 노력, 헤이그 특사를 다룬 전시가 있고 2층에는 고종의 집무 공간을 재현했습니다.</p>
+
+  <h3 id="s3-7">헤이그 특사와 고종 강제 퇴위, 덕수궁이 된 까닭</h3>
+  <h4>헤이그 특사</h4>
+  <p class="col">1907년 고종은 네덜란드 헤이그의 제2회 만국평화회의에 이상설, 이준, 이위종을 보내 을사늑약이 강제로 맺어진 것이므로 무효임을 알리려 했습니다. 세 사람은 블라디보스토크와 러시아를 거쳐 6월 25일 헤이그에 도착했지만 일본의 방해로 회의장에 들어가지 못했습니다. 이위종이 각국 기자단 모임에서 한국의 처지를 알렸고, 이준은 7월 14일 헤이그에서 숨졌습니다.</p>
+  <h4>강제 퇴위</h4>
+  <p class="col">일본은 이 일을 구실로 고종을 압박했습니다. 이토는 7월 18일 하야시 다다스를 서울로 불렀고, 이완용과 송병준의 내각이 고종에게 황태자가 대리하게 하라는 조칙을 요구했습니다. 한국민족문화대백과사전 '융희' 항목은 7월 18일 밤 중명전에서 압박이 있었다고 전합니다. 이 퇴위 날짜는 자료마다 7월 18일, 19일, 20일로 갈립니다. 해설에서는 "7월 중순, 18일부터 20일 사이에"라고 말하면 됩니다. 순종은 8월 27일 돈덕전에서 즉위했고, 8월 2일 연호를 융희로 정했습니다.</p>
+  <p class="col">이어 7월 24일 정미7조약으로 일본이 내정을 맡는 통감 정치가 시작됐고, 7월 31일 군대 해산령이 내려졌습니다.</p>
+  <h4>경운궁이 덕수궁이 된 까닭</h4>
+  <p class="col">퇴위한 고종은 태황제가 되어 경운궁에 머물렀습니다. 상왕이나 퇴위한 임금이 머무는 궁에는 장수를 비는 뜻의 궁호를 붙이는 관례가 있습니다. 덕수(德壽)는 '덕이 높고 오래 사시라'는 뜻이며, 순종이 아버지의 장수를 빌며 붙였다고 설명합니다. 순종은 곧 창덕궁으로 옮겼습니다. 덕수궁이라는 이름이 이렇게 퇴위와 함께 생겼기 때문에 이름을 되돌리자는 의견이 있습니다. 2011년 문화재청이 시민 의견을 모아 문화재위원회에서 검토하기로 했는데, 이때 유지 쪽은 100년 넘게 쓰여 정착됐고 바꾸면 사회적 비용이 크다고 했고, 회복 쪽은 경운궁이 300년 가까이 쓰인 이름이며 1907년의 개칭이 일본 압력에 따른 것이라 했습니다. 현재 국가유산포털의 사적 명칭은 덕수궁입니다.</p>
+
+  <h3 id="s3-8">고종의 죽음과 3·1운동</h3>
+  <p class="col">고종은 1919년 1월 21일 함녕전에서 세상을 떠났습니다. 1907년 이후 약 13년을 함녕전에서 지낸 셈입니다. 큰 병이 있었다는 기록이 없어 당시부터 독살설이 돌았고, 사인은 지금도 확정되지 않았습니다. 이 소문이 독립운동의 열기를 높였다는 설명이 우리역사넷에 있습니다.</p>
+  <p class="col">3월 1일 독립선언이 있었고, 고종의 국장(인산)은 3월 3일에 치러졌습니다. <span class="tag">확인 필요</span> 정동제일교회 교인 2명이 민족대표 33인에 들었다는 점도 같이 알려 주면 정동과 3·1운동을 이을 수 있습니다. 해설에서는 독살설을 사실처럼 말하지 않고 "당시 그런 소문이 퍼졌다"고 말합니다.</p>
+
+  <h3 id="s3-9">일제강점기의 축소와 공원화, 해방 뒤</h3>
+  <h4>일제강점기의 축소와 공원화</h4>
+  <p class="col">고종 사후 궁은 비어 버렸고 일제는 땅을 나눠 팔고 건물을 헐었습니다. 여러 자료가 전하는 큰 줄기는 이렇습니다. 도로가 새로 나면서 땅이 잘렸고, 일부 건물은 창덕궁 등으로 옮겨졌으며, 돈덕전은 1921~1926년 사이에 철거된 것으로 추정됩니다. 1931년 공원화 계획을 발표하고 1932~33년 조경공사를 거쳐 1933년 일반에 공개했습니다. 1933년 10월 1일 석조전에 덕수궁미술관이 열렸으나 조선 미술품도 함께 전시한다는 계획과 달리 일본 근대미술만 걸렸습니다. 석조전 남쪽에 연못이 생기고 본래의 분수 정원이 크게 바뀌었습니다.</p>
+  <p class="col">1938년에는 1936년에 설계한 서쪽 신관을 지어 석조전과 합치고 이왕가미술관이라고 불렀습니다. 설계는 일본인 건축가 나카무라 요시헤이입니다. 이 서쪽 건물이 지금의 석조전 서관입니다. 함녕전의 정문이었던 광명문도 1938년 덕수궁미술관 쪽으로 옮겨졌습니다.</p>
+
+  <h4>해방 뒤</h4>
+  <ul class="col">
+    <li><strong>미소공동위원회:</strong> 해방 뒤 한반도 임시정부 수립을 논의하려는 미국과 소련의 회의가 1946년과 1947년 석조전에서 열렸습니다. 신탁통치 문제는 1945년 12월 모스크바 3상회의에서 먼저 나왔고, 석조전에서는 그 후속 논의를 이어갔다고 설명하면 정확합니다.</li>
+    <li><strong>유엔한국위원회:</strong> 1947년 국제연합한국위원회가 궁에 들어왔습니다.</li>
+    <li><strong>6·25전쟁:</strong> 석조전 내부가 불탔습니다. 궁이 포격을 피했다는 이야기가 전하는데, 근거가 위키백과 수준이라 이번 조사에서 공식 자료로 확인하지 못했습니다. <span class="tag">확인 필요</span></li>
+    <li><strong>이후:</strong> 석조전은 국립박물관, 국립현대미술관으로 쓰이다가 2014년 대한제국역사관이 됐습니다. 1963년 사적 지정, 1968년 담장과 1970년 대한문이 안쪽으로 이전했습니다.</li>
+  </ul>
+
+  <h3 id="s3-10">복원: 오늘 보는 덕수궁이 만들어진 순서</h3>
+  <p class="col">국가유산청 연표는 2007년부터 덕수궁 복원공사가 시작됐다고 적고, 2015년부터는 복원정비사업이 이어졌습니다. 해설할 때는 지금 보는 건물이 복원된 것인지 원래 건물인지를 구분해서 말하는 것이 좋습니다. 대상별 복원 내용은 3절의 표에 있습니다. 대상별로 나누면 다음과 같습니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">대상</th><th scope="col">연도</th><th scope="col">내용</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">중명전</th><td>2006년 인수, 2007년 12월 복원 시작, 2010년 8월 29일 개방</td><td>1925년 화재 뒤 바뀐 모습을 원형에 가깝게 되돌렸고 아치형 벽돌 구조, 벽난로, 앞마당 우물을 살렸습니다. 지금은 전시관으로 씁니다.</td></tr>
+        <tr><th scope="row">석조전</th><td>2009년 공사 시작, 2014년 10월 13일 개관</td><td>대한제국역사관. 황제와 황후의 생활 공간을 재현하고, 완공 당시 가구 약 130점 중 43점이 원형으로 보존된 것으로 소개합니다. 내부 관람은 예약 해설로 운영합니다.</td></tr>
+        <tr><th scope="row">고종의 길</th><td>2018년 8월 시범, 10월 정식 개방</td><td>덕수궁 서북쪽 돌담길에서 정동공원, 구 러시아공사관으로 이어지는 약 120m. 선원전 터가 2011년 미국과의 토지 교환으로 국가 소유가 되면서 가능해졌습니다.</td></tr>
+        <tr><th scope="row">광명문</th><td>2018년 6월 시작, 2019년 3월 준공</td><td>1938년 석조전 쪽으로 옮겨졌던 함녕전의 문을 본래 자리인 함녕전 앞으로 되돌렸습니다.</td></tr>
+        <tr><th scope="row">돈덕전</th><td>2017년 발굴, 2019년 공사 시작(자료에 따라 2018년), 2022년 말 준공, 2023년 9월 26일 개관</td><td>대한제국 외교와 영빈 공간을 주제로 한 전시관. 현판은 국립고궁박물관 소장 원본을 실측해 복제했습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="img/dsg-gwangmyeongmun.jpg" width="1280" height="720" loading="lazy" alt="함녕전 앞 제자리로 돌아온 광명문">
+    <figcaption>광명문 (2020년). 1938년에 옮겨졌다가 2019년 본래 자리로 돌아왔습니다.
+      <span class="credit">사진: 문화재청 · KOGL Type 1</span></figcaption>
+  </figure>
+
+  <h3 id="s3-11">전통 전각과 서양식 건물 비교</h3>
+  <p class="col">덕수궁에서 가장 눈에 띄는 것은 한 궁 안에서 양식이 다른 건물을 같이 보는 점입니다. 아래 표는 같이 놓고 보게 해 주는 기준입니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">전통 전각(중화전, 즉조당, 함녕전)</th><th scope="col">서양식 건물(석조전, 정관헌, 중명전, 돈덕전)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">재료</th><td>목조, 기와지붕, 단청</td><td>석재와 벽돌, 아치, 기둥, 유리창</td></tr>
+        <tr><th scope="row">배치</th><td>남북 축을 따라 문, 마당, 정전이 이어짐</td><td>궁궐의 축과 맞지 않게 앉음(한국민족문화대백과사전은 석조전이 궁의 공간 규범을 깼다고 평가)</td></tr>
+        <tr><th scope="row">쓰임</th><td>의례, 정무, 침전, 선왕을 모시는 공간</td><td>접견, 연회, 외교, 도서관, 휴식. 의례 중심에서 외교 중심으로</td></tr>
+        <tr><th scope="row">설계와 시공</th><td>전통 장인이 『경운궁중건도감의궤』 같은 기록으로 재건</td><td>외국인 건축가가 설계(석조전은 하딩, 정관헌과 중명전은 러시아인 사바틴으로 소개되나 불확실)</td></tr>
+        <tr><th scope="row">대표 장식</th><td>용과 봉황, 일월오봉도, 모루단청</td><td>신고전주의 기둥, 대리석 식탁, 정관헌의 전통 문양 난간(절충)</td></tr>
+        <tr><th scope="row">황제와의 관계</th><td>고종이 실제로 거처하고 정무를 본 곳</td><td>석조전은 쓰지 못했고, 중명전은 편전, 돈덕전은 순종 즉위식이 열림</td></tr>
+        <tr><th scope="row">오늘의 쓰임</th><td>궁궐 관람 대상</td><td>대한제국역사관, 미술관, 전시관</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-12">정동 근대 거리</h3>
+  <p class="col">덕수궁 서쪽 정동은 1880년대부터 각국 공사관이 들어서고, 선교사들이 학교와 교회를 세운 서울의 근대 1번지입니다. 국가유산청 월간 소개는 정동길을 대한문 앞부터 새문안로 정동사거리까지 약 842m로 안내합니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">장소</th><th scope="col">핵심 사실</th><th scope="col">덕수궁과의 연결</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">구 러시아공사관 <span class="han">Former Russian Legation</span></th><td>1890년 사바틴이 설계한 르네상스풍 벽돌 건물이라고 소개합니다. 6·25전쟁으로 파괴돼 3층 탑만 남은 것을 1973년 복원했고 1977년 사적으로 지정됐습니다. 사적 제253호로 알려져 있으나 번호는 확인이 필요합니다. <span class="tag">확인 필요</span></td><td>고종이 1896년 2월부터 1년을 머문 곳. 공사관 부지는 현재 정동공원입니다.</td></tr>
+        <tr><th scope="row">정동제일교회 <span class="han">Chungdong First Methodist Church</span></th><td>1885년 아펜젤러가 세운 한국 최초 개신교 감리교회. 벧엘예배당은 1898년 준공(국가유산청). 사적 제256호(1977년 11월 22일 지정). 현존하는 19세기 교회 건물로 소개됩니다.</td><td>교인 2명이 3·1운동 민족대표 33인에 들었습니다.</td></tr>
+        <tr><th scope="row">배재학당 <span class="han">Pai Chai Hakdang</span></th><td>1885년 8월 3일 아펜젤러가 세운 한국 최초의 서양식 근대 교육기관. 1887년 고종이 '유용한 인재를 기르는 집'이라는 뜻의 이름을 내렸습니다. 역사박물관 건물은 서울시 기념물 제16호(1916년 준공).</td><td>고종이 이름을 직접 내림.</td></tr>
+        <tr><th scope="row">이화학당 <span class="han">Ewha Haktang</span></th><td>1886년 5월 31일 스크랜턴 부인이 세운 한국 최초의 여성 교육기관. 1887년 고종이 이름을 내렸습니다.</td><td>같은 시기 선교사 교육과 왕실의 연결.</td></tr>
+        <tr><th scope="row">손탁호텔 터 <span class="han">Sontag Hotel site</span></th><td>이화여고 100주년 기념관 자리에 있던 서양식 호텔입니다. 건립은 1902년께로 전하나 확인하지 못했습니다. <span class="tag">확인 필요</span></td><td>외교관과 외국인이 모이던 장소. 고종과 커피 이야기에서 같이 나옵니다.</td></tr>
+        <tr><th scope="row">정동구락부 <span class="han">Jeongdong Club</span></th><td>국가유산청 월간 소개에서 우리나라 최초의 커피숍으로 소개합니다.</td><td>정동의 서양 문화 교류 공간.</td></tr>
+        <tr><th scope="row">서울시립미술관(구 대법원 청사) <span class="han">Seoul Museum of Art</span></th><td>옛 대법원 건물을 쓰는 미술관으로, 정동길에서 눈에 띄는 근대 건물입니다.</td><td>정동길 가운데에 있어 덕수궁에서 걸어서 이어집니다.</td></tr>
+        <tr><th scope="row">환구단과 황궁우 <span class="han">Hwangungu</span></th><td>사적 제157호. 1913년 철거되고 황궁우, 석고, 석조 대문만 남았습니다.</td><td>1897년 고종이 황제로 즉위한 곳.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">정동이라는 이름은 정릉동에서 왔습니다. 신덕왕후의 능이 도성 밖으로 옮겨진 뒤 지명이 줄어든 것입니다. 정동의 외국 공관에 대해 한국민족문화대백과사전은 1884년 갑신정변 뒤 영국, 미국, 러시아 공관 터가 궁 가까이에 들어선 것을 변화의 시작으로 봅니다. 서울시청 서소문별관 13층 정동전망대는 주말과 공휴일에만 열려 덕수궁을 내려다볼 수 있다고 소개합니다. 개방일은 바뀌므로 확인합니다. <span class="tag">확인 필요</span></p>
+
+  <h3 id="s3-13">고종과 커피: 어디까지 확인되는가</h3>
+  <p class="col">덕수궁 해설에서 가장 인기 있는 이야기지만, 사료와 후대 이야기가 섞여 있습니다. 네 단계로 나눠 말하면 틀리지 않습니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">이야기</th><th scope="col">근거 수준</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">고종이 아관파천 때 러시아공사관에서 처음 커피를 마셨다</th><td>널리 퍼졌으나 근거가 약합니다. 1884년 서양인 기록과 1895년 『서유견문』에 이미 커피가 나오고, 1880년대 중반 궁중에서 커피를 마셨다는 지적이 있어 파천 이전에 접했을 가능성이 높다고 봅니다.</td></tr>
+        <tr><th scope="row">손탁이 고종에게 커피를 권했다</th><td>전해 오는 이야기로만 소개됩니다. 사료로 확인하지 못했습니다.</td></tr>
+        <tr><th scope="row">1898년 9월 김홍륙이 고종의 차(커피)에 독을 탔다</th><td>『고종실록』과 『매천야록』에 기록된 실제 사건입니다. 세부(누가 마셨는지, 독이 아편이었는지, 사건의 정치적 배경)는 자료마다 다르고, 황권 강화 과정에서 김홍륙을 제거한 사건이라고 보는 논문도 있습니다.</td></tr>
+        <tr><th scope="row">고종이 정관헌에서 커피를 즐겼다</th><td>이번 조사에서 사료 근거를 찾지 못했습니다. 정관헌의 쓰임에 대해서는 다과와 음악 감상이라는 설명과 어진 임시 봉안 기록이 있습니다.</td></tr>
+        <tr><th scope="row">고종은 우리 역사에서 첫 커피 애호가</th><td>첫 번째라고 단정할 근거를 확인하지 못했습니다. 사용하지 않습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">그래서 손님에게는 "고종이 커피를 좋아했다고 전하고, 1898년에는 커피(차)에 독을 탄 사건이 실제로 있었습니다. 정관헌에서 마셨다는 이야기는 전해 오는 말입니다" 정도로 설명합니다. 한국 커피 역사가 재미있게 느껴지는 대목이라 손님 반응이 좋지만, 단정은 하지 않는 편이 안전합니다.</p>
+</section>
+
+
+<section id="s4">
+  <h2 id="h2-4"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">대한문으로 들어가 중화전, 즉조당 일대, 정관헌, 석조전 순으로 돌면 1시간 반쯤 걸립니다. 궁 안을 먼저 걷고, 담 밖의 돌담길, 고종의 길, 중명전, 정동으로 나옵니다. 정문은 원래 남쪽의 인화문이었고, 지금 보는 대한문은 동쪽 문인 대안문이 이름을 바꿔 정문이 된 것입니다. 정차 지점마다 보이는 것 하나를 앞 절 이야기에 묶었습니다. 실제 걷는 시간과 개방 구역은 출장 전에 다시 확인해야 합니다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 대한문 <span class="han">大漢門 Daehanmun Gate</span></h3>
+  <p class="col">원래 이름은 대안문(大安門)이었고, 1906년 수리하며 대한문으로 바꿔 정문으로 삼았습니다. 태평로를 넓히며 1970년 안쪽으로 이전했고, 그때 약 33m 뒤로 물러났다고 합니다. 문 앞에서 왕궁수문장 교대의식이 열립니다. 시간은 바뀌므로 확인합니다. <span class="tag">확인 필요</span> 옛 정문 인화문은 현판만 국립고궁박물관에 남아 있습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 머리 사진의 대한문과 문 앞 큰길, 수문장 교대의식이 열리는 문 앞 자리.</li>
+    <li><strong>이어지는 이야기:</strong> 대안문에서 대한문으로 바뀐 1906년, 도로 확장으로 물러난 1968~70년(2절 연표). 1절 여는 질문의 답은 이 궁이 공사관이 모인 정동에 있었다는 데서 시작합니다(3절 아관파천).</li>
+    <li><strong>다음 자리로:</strong> "이 문으로 들어서면 궁 안에서 가장 격식을 갖춘 건물이 나옵니다. 1904년에 한 번 불탄 뒤 다시 지은 황제의 정전입니다."</li>
+  </ul>
+
+  <h3 id="s4-2">② 중화문과 중화전 <span class="han">中和殿 Junghwajeon Hall</span> (보물)</h3>
+  <p class="col">중화전은 황제가 신하의 하례를 받고 국가 행사를 열던 정전입니다. 정면 5칸, 측면 4칸의 단층 팔작지붕이고 이중 월대 위에 앉았습니다. 계단 가운데 답도에는 쌍룡이 새겨졌고, 천장에도 황제를 뜻하는 용 두 마리가 있습니다. 단청은 모루단청, 공포는 다포식입니다. 문인 중화문은 정면 3칸, 측면 2칸이고 마찬가지로 답도에 쌍룡이 있습니다. 1985년 1월 8일 보물로 지정됐습니다(번호는 819호로 알려져 있습니다. <span class="tag">확인 필요</span>). 이름 중화(中和)는 한쪽에 치우치지 않고 조화롭다는 뜻입니다.</p>
+  <p class="col">이 전각의 역사는 이름 변화에 담겨 있습니다. 1897년 즉조당 자리가 태극전이었다가 1898년에 중화전으로 바뀌었습니다. 1902년 중층 정전이 섰으나 1904년 화재로 소실됐고, 지금은 1906년에 단층으로 다시 지은 것입니다. 경복궁 근정전과 나란히 보여 주면 황제의 정전과 왕의 정전의 차이를 한눈에 설명할 수 있습니다. 근정전은 2층 월대에 2층 지붕이라 훨씬 큽니다. 그러나 근정전의 답도에는 봉황이, 중화전에는 용이 있습니다.</p>
+  <figure>
+    <img src="img/dsg-junghwajeon.jpg" width="1280" height="853" loading="lazy" alt="중화전과 뒤편 도심의 빌딩">
+    <figcaption>중화전과 뒤편 도심의 빌딩. 단층으로 다시 지은 정전입니다.
+      <span class="credit">사진: Mobius6 · CC BY 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 이중 월대 위의 단층 정전, 계단 가운데 답도의 쌍룡.</li>
+    <li><strong>이어지는 이야기:</strong> 1904년 화재와 1906년 단층 재건(3절 대화재), 왕과 황제의 정전 장식 비교(3절 조선의 왕과 대한제국의 황제).</li>
+    <li><strong>다음 자리로:</strong> "황제의 정전 뒤쪽으로는 궁이 아직 임시 궁이던 시절의 집이 남아 있습니다. 이 궁이 어디서 시작됐는지 보여 주는 곳입니다."</li>
+  </ul>
+
+  <h3 id="s4-3">③ 즉조당, 준명당, 석어당 <span class="han">卽祚堂 · 浚明堂 · 昔御堂</span></h3>
+  <p class="col">즉조당은 선조가 머물고 광해군과 인조가 즉위했다고 전하는 건물입니다. 고종 때는 정전이 지어지기 전까지 정전 역할을 했고, 1904년 불탄 뒤 1905년 다시 지었습니다. 준명당은 즉조당과 복도로 이어진 서재 성격의 건물입니다. 두 건물이 복도로 이어진 구조는 지금도 볼 수 있습니다.</p>
+  <p class="col">석어당은 덕수궁에서 유일한 2층 전각이고 단청을 하지 않은 건물입니다. 선조가 승하한 곳으로 추정하고, 광해군 때 인목대비가 갇혔던 곳이라고 합니다. 1904년 화재로 탄 뒤 1905~1906년에 다시 지었고(자료에 따라 연도가 다릅니다), 외국 사절 접견과 주요 회의가 열렸다고 전합니다. 단청이 없는 것은 임금이 임시로 머물던 집의 모습이라는 설명이 있는데, 이는 해석입니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 복도로 이어진 즉조당과 준명당, 단청이 없는 2층 석어당(3절 터의 내력 사진).</li>
+    <li><strong>이어지는 이야기:</strong> 정릉동 행궁, 경운궁이라는 이름, 인목대비 유폐, 인조의 즉위(3절 터의 내력), 270년의 공백.</li>
+    <li><strong>다음 자리로:</strong> "이 옆으로 고종이 마지막까지 지낸 침전이 있습니다. 퇴위한 뒤 약 13년을 보낸 곳입니다."</li>
+  </ul>
+
+  <h3 id="s4-4">④ 덕홍전, 함녕전, 광명문 <span class="han">德弘殿 · 咸寧殿 · 光明門</span> (함녕전은 보물)</h3>
+  <p class="col">함녕전은 고종의 침전입니다. 정면 9칸, 측면 4칸에 뒤쪽 4칸이 덧붙은 ㄱ자형이고 익공 형식의 간결한 건물입니다. 고종이 1907년 퇴위 뒤 약 13년을 지냈고, 1919년 이곳에서 승하했습니다. 1985년 보물로 지정됐습니다(번호 820호로 알려져 있습니다. <span class="tag">확인 필요</span>).</p>
+  <p class="col">덕홍전은 1896년 명성황후의 혼전 경소전 자리에 지은 건물을 1912년 고종의 접견실로 고친 것입니다. 한국민족문화대백과사전은 이 건물이 창덕궁 인정전을 본떴고 함녕전과 복도로 이어졌다고 하며, 복도 흔적만 남았다고 설명합니다. 광명문은 함녕전의 정문이었습니다. 1904년 화재에서 문만 남아 1938년 옮겨졌다가, 2019년 제자리로 돌아왔습니다(3절 복원 표와 사진). 문 안에는 한때 자격루와 흥천사 동종이 전시됐다고 하는데, 이 유물들의 현재 위치는 확인하지 못했습니다. <span class="tag">확인 필요</span></p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> ㄱ자형의 간결한 함녕전, 함녕전 앞으로 돌아온 광명문.</li>
+    <li><strong>이어지는 이야기:</strong> 1919년 1월 21일 승하와 독살설, 3·1운동(3절 고종의 죽음과 3·1운동), 1938년 이전과 2019년 제자리 찾기(3절 복원).</li>
+    <li><strong>다음 자리로:</strong> "고종이 이 궁의 서쪽 뒤편에 서양식 정자를 지었습니다. 한옥 같기도 하고 서양식 같기도 한 건물입니다."</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 정관헌 <span class="han">靜觀軒 Jeonggwanheon</span></h3>
+  <p class="col">서양식 건물로 지은 정자입니다. 덕수궁의 양관 중 가장 오래된 건물로 보고 1897~1901년 사이에 지었다고 추정합니다. 설계자를 러시아인 사바틴으로 소개하는 글이 많으나 확실하지 않은 설입니다. 로마네스크풍 기둥과 전통 문양의 난간이 어우러진 모습으로, 난간에 사슴, 박쥐 같은 무늬가 있다고 설명합니다. <span class="tag">확인 필요</span></p>
+  <p class="col">쓰임에 대해서는 두 가지가 전합니다. 고종실록에 따르면 어진(임금의 초상)을 임시로 모신 기록이 있고(1901년 태조 어진 봉안), 고종이 다과를 들며 음악을 감상하던 곳이라는 설명도 있습니다. 한국민족문화대백과사전은 고종이 다과와 음악을 즐기고 한때 태조, 고종, 순종의 영정을 봉안했다고 적습니다. 정관헌에서 고종이 커피를 마셨다는 이야기는 널리 알려졌으나 자료로는 확인되지 않았습니다. 3절 「고종과 커피」를 참고합니다.</p>
+  <figure>
+    <img src="img/dsg-jeonggwanheon.jpg" width="1280" height="945" loading="lazy" alt="로마네스크풍 기둥과 전통 문양 난간이 있는 정관헌">
+    <figcaption>정관헌. 서양식 기둥과 전통 문양의 난간이 함께 있습니다.
+      <span class="credit">사진: Mobius6 · CC BY 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 서양식 기둥 사이의 전통 문양 난간(사슴, 박쥐 무늬).</li>
+    <li><strong>이어지는 이야기:</strong> 전통과 서양식을 절충한 건물(3절 전통 전각과 서양식 건물 비교), 커피 이야기의 근거 수준(3절 고종과 커피).</li>
+    <li><strong>다음 자리로:</strong> "이 정자보다 훨씬 큰 서양식 건물이 앞쪽에 있습니다. 황제를 위해 지었지만 황제가 쓰지 못한 건물입니다."</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 석조전과 서관, 분수 정원 <span class="han">石造殿 Seokjojeon Hall</span></h3>
+  <p class="col">영국인 건축가 존 레지널드 하딩이 설계했고, 1900년 착공해 1910년 준공한 신고전주의 양식의 석조 건물입니다. 한국민족문화대백과사전은 정면 54m, 측면 31m라고 적습니다. 지층은 부엌과 창고, 1층은 접견실과 공식 만찬을 위한 대식당, 2층은 황제와 황후의 침실과 거실입니다. 그러나 고종은 이 건물을 쓰지 못했습니다. 완공 때는 이미 나라를 잃은 뒤였고, 고종은 함녕전에서 지냈습니다. 일본에서 돌아온 영친왕이 임시 거처로 썼고, 이방자 여사가 가장 오래 머물렀다고 합니다. 이 점은 "황제가 쓰려고 지은 건물을 정작 황제는 쓰지 못했다"는 이야기로 풀 수 있습니다.</p>
+  <p class="col">2014년 대한제국역사관으로 개관했습니다. 1층에 신고전주의 장식과 영국 메이플사 제품의 대리석 식탁이 있고 2층에 황제와 황후의 방이 재현됐습니다. 내부는 예약 해설로 보는 것이 일반적이니 방문 전에 확인합니다. <span class="tag">확인 필요</span></p>
+  <p class="col">서관은 1938년 이왕가미술관으로 지은 건물이고 지금은 국립현대미술관 덕수궁관입니다. 이왕가미술관이라는 이름과 일본 근대미술 전시 경위를 알면 석조전이 겪은 변화도 함께 설명됩니다.</p>
+  <figure>
+    <img src="img/dsg-seokjojeon.jpg" width="1280" height="960" loading="lazy" alt="석조전과 앞뜰의 분수 정원">
+    <figcaption>석조전과 분수 정원. 신고전주의 양식의 석조 건물입니다.
+      <span class="credit">사진: Kimhs5400(블루시티) · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <p class="col">석조전 앞뜰의 분수 정원은 유럽식으로 꾸민 정원이고, 서울시 자료는 동양 최초의 유럽식 정원과 분수라고 소개합니다. 1911년 외국에서 들여온 나무를 심어 정원을 완성했다고 합니다. 일제강점기 공원화 때 석조전 남쪽에 연못이 생기는 등 원형이 크게 바뀌었습니다. 일부 설명에서 이 정원의 첫 번째라는 표현을 쓰는데, 자료마다 범위가 달라 "서양식 정원 가운데 가장 일찍 만든 것으로 소개된다"고 쓰면 안전합니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 신고전주의 기둥과 앞뜰의 분수 정원.</li>
+    <li><strong>이어지는 이야기:</strong> 1900년 착공과 1910년 준공(2절 연표), 1933년 덕수궁미술관과 1938년 서관(3절 일제강점기의 축소와 공원화), 1946~47년 미소공동위원회, 2014년 대한제국역사관.</li>
+    <li><strong>다음 자리로:</strong> "서양식 건물이 하나 더 있습니다. 외국 사절을 맞던 영빈관이고, 순종이 즉위한 곳입니다. 지금 보시는 것은 새로 지은 건물입니다."</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 돈덕전 <span class="han">惇德殿 Dondeokjeon Hall</span></h3>
+  <p class="col">1902~1903년께 고종 즉위 40주년 칭경 예식을 앞두고 지은 서양식 영빈관입니다. 외국 사절을 맞아 연회와 접견을 하던 곳이고, 순종의 즉위식이 열린 곳(1907년 8월 27일)입니다. 건립과 철거 연도는 기록이 남아 있지 않아 1921~1926년 사이 일제가 철거했을 것으로 추정합니다. 2023년 9월 복원해 대한제국의 외교를 주제로 한 전시관으로 열었습니다.</p>
+  <figure>
+    <img src="img/dsg-donduk.jpg" width="1280" height="1280" loading="lazy" alt="다시 지은 서양식 영빈관 돈덕전">
+    <figcaption>다시 지은 돈덕전 (2026년). 2023년 9월 복원해 전시관으로 열었습니다.
+      <span class="credit">사진: YellowTurtle9 · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 복원한 서양식 영빈관. 원래 건물이 아니라 2023년에 새로 지은 건물입니다.</li>
+    <li><strong>이어지는 이야기:</strong> 1907년 순종 즉위, 1921~1926년 철거 추정, 2017년 발굴과 2023년 개관(3절 복원 표). 복원 건물과 원래 건물을 구분해 말합니다.</li>
+    <li><strong>다음 자리로:</strong> "궁 밖으로 나가 담을 따라 걷겠습니다. 돌담길 끝에서 고종의 발자취를 이어 가 보겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-8">⑧ 덕수궁 돌담길과 고종의 길 <span class="han">Gojong's Road</span></h3>
+  <h4>돌담길</h4>
+  <p class="col">대한문에서 시작해 정동 쪽으로 이어지는 약 900m의 돌담 산책로입니다. 서울시 자료에 따르면 영국대사관 쪽 100m 구간이 1959년 이후 닫혀 있다가 2017년 8월 30일 열렸고, 2018년 영국대사관 정문과 후문을 열어 돌담길 전체가 이어졌다고 합니다. 새로 연 구간은 담이 낮고 곡선이 많습니다.</p>
+  <p class="col">"연인이 이 길을 걸으면 헤어진다"는 속설은 오래된 이야기입니다. 길 끝에 가정법원(서울가정법원)이 있어 이혼하러 가는 길이라는 데서 나왔다고 전하는데, 법원이 이 자리에 있던 기간과 이전 시기는 이번 조사에서 확인하지 못했습니다. <span class="tag">확인 필요</span> 속설일 뿐이므로 가볍게 말합니다.</p>
+  <h4>고종의 길</h4>
+  <p class="col">덕수궁 돌담길에서 정동공원과 구 러시아공사관으로 이어지는 약 120m의 길입니다. 2018년 8월 시범 개방했고 10월에 정식으로 열었으며 "122년 만에 열렸다"고 소개됐습니다. 이름은 대한제국기 미국공사관 지도에 이 길이 '왕의 길(King's Road)'로 표시된 데서 나왔다는 설명이 있습니다. 중요한 주의점이 있습니다. "고종이 아관파천 때 이 길로 공사관에 갔다"는 소개가 많지만, 실제로 고종은 1896년 2월 경복궁 영추문으로 나가 공사관에 갔다는 것이 사료의 설명입니다. 이 길은 환궁 뒤 고종이 공사관과 경운궁을 오갔던 길로 이해하는 편이 안전하고, 종착점이 경희궁이라는 해석도 있습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 낮고 곡선이 많은 돌담, 돌담길에서 정동공원으로 이어지는 약 120m의 길.</li>
+    <li><strong>이어지는 이야기:</strong> 1896년 아관파천과 1897년 환궁(3절). 고종의 길은 아관파천 길이라고 단정하지 말고 "이 근처에서 고종의 발자취가 이어졌던 길"로 말합니다. 2018년 개방(3절 복원 표).</li>
+    <li><strong>다음 자리로:</strong> "이 길 서쪽 정동 골목 안에 이 궁 안에 있던 건물이 하나 남아 있습니다. 1905년의 이야기가 있는 곳입니다."</li>
+  </ul>
+
+  <h3 id="s4-9">⑨ 중명전 <span class="han">重明殿 Jungmyeongjeon Hall</span> (궁 밖)</h3>
+  <p class="col">지금은 덕수궁 담 밖 정동 골목에 있지만 1904년 화재 뒤 고종이 편전으로 쓰던 건물입니다. 3절 「을사늑약」의 사진과 설명대로 지하 1층, 지상 2층 벽돌집이고, 2010년 8월 29일 복원 개방해 지금은 연혁, 을사늑약, 주권 회복 노력, 헤이그 특사를 다룬 전시관입니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 1층 아치창과 2층 서쪽 베란다가 있는 벽돌 건물.</li>
+    <li><strong>이어지는 이야기:</strong> 1904년 화재 뒤 편전, 1905년 을사늑약, 1907년 퇴위 압박(3절). 해설에서는 "고종이 머물던 중명전 일대에서 일본군에 둘러싸여 진행됐다"로 말합니다.</li>
+    <li><strong>다음 자리로:</strong> "이 골목에서 정동공원 쪽으로 걸으면 고종이 1년 동안 머문 곳이 나옵니다. 이야기가 1896년으로 돌아갑니다."</li>
+  </ul>
+
+  <h3 id="s4-10">⑩ 구 러시아공사관과 정동 거리 <span class="han">Former Russian Legation, Jeongdong</span></h3>
+  <p class="col">정동공원 안에 3층 탑만 남은 구 러시아공사관이 있고, 그 둘레로 정동제일교회, 배재학당, 이화학당 같은 근대 건물이 이어집니다. 건물별 사실은 3절 「정동 근대 거리」의 표에 있습니다. 시간이 남으면 환구단과 황궁우(3절 환구단 사진)까지 이어서 1897년 즉위식 이야기를 닫습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 정동공원의 3층 탑(3절 사진), 길 둘레의 교회와 학교 건물.</li>
+    <li><strong>이어지는 이야기:</strong> 1896년 2월부터 1년 동안의 아관파천, 정동의 공사관 거리가 경운궁을 택한 까닭(3절), 정동제일교회 교인 2명의 민족대표 33인 참여(3절 고종의 죽음과 3·1운동).</li>
+    <li><strong>마무리로:</strong> "1절 질문으로 돌아가 보겠습니다. 고종은 공사관 곁의 이 궁으로 돌아와 황제가 됐고, 13년 뒤 나라를 잃었습니다. 이 거리가 그 이야기의 무대입니다."</li>
+  </ul>
+</section>
+
+
+<section id="s5">
+  <h2 id="h2-5"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 "1896년 경복궁을 빠져나간 고종은 왜 경복궁이 아니라 이 궁으로 돌아와 황제가 되었을까요?"에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 봅니다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>1895년 을미사변 뒤 1896년 2월 11일 고종은 경복궁을 빠져나가 정동의 러시아공사관으로 갔고, 파천 직후 환궁할 곳으로 경복궁이 아닌 경운궁을 약속했습니다. 경운궁은 수리하는 동안 환궁 시기를 늦출 수 있었고, 궁 부근에 미국, 영국, 러시아 같은 구미 공사관이 있어 그 보호를 받을 수 있었기 때문이라고 설명합니다. 경복궁이 왕후가 시해된 곳이라 꺼렸다는 해석은 사료로 입증된 이유가 아니므로 해석이라고 덧붙입니다. 독립협회와 유생의 환궁 요구 속에 고종은 1897년 2월 20일 경운궁으로 환궁했고, 10월 12일 환구단에서 황제에 올라 국호를 대한, 연호를 광무로 정했습니다. 이 궁은 임진왜란 뒤 선조의 임시 궁으로 시작해 이미 경운궁이라는 이름이 있었고, 이후 황궁으로 커졌습니다. (근거: 2절 연표, 3절 아관파천과 경운궁 환궁)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>"뒤로 보이는 문이 덕수궁의 정문 대한문입니다. 이 궁은 임진왜란 뒤 선조가 임시로 쓰던 집에서 시작했고, 1897년부터 1910년까지 13년 동안 고종이 대한제국의 황제로서 나라를 이끌던 황궁입니다. 궁 바로 옆에 각국 공사관이 모여 있었기 때문에 고종은 경복궁이 아니라 이 궁으로 돌아왔습니다. 한옥 전각과 서양식 석조 건물이 한 담장 안에 서 있는 까닭도 그 때문입니다. 지금부터 연표를 머릿속에 세우고, 건물 앞에서 그 건물과 이어진 사건 하나씩만 들려드리겠습니다."</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어집니다.</p>
+  <div class="terms-box col">
+    <p>"덕수궁은 서울시청 맞은편에 있는 궁궐이고, 처음 이름은 경운궁입니다. 임진왜란으로 한양의 궁궐이 모두 불타자 선조가 월산대군 후손의 집을 임시 궁으로 쓴 것이 시작입니다. <span class="tag">줄일 때 생략</span> 광해군이 1611년 경운궁이라는 이름을 내렸고, 인조가 이곳에서 즉위한 뒤에는 즉조당과 석어당만 남아 오랫동안 작은 궁으로 있었습니다.</p>
+    <p>이 궁이 달라진 것은 1896년입니다. 명성황후가 시해된 뒤 고종이 경복궁을 빠져나가 정동의 러시아공사관으로 갔고, 1897년 2월 20일 이 궁으로 돌아왔습니다. 경복궁이 아니라 이 궁을 택한 것은 궁 옆에 미국, 영국, 러시아 같은 나라의 공사관이 있어 그 보호를 받을 수 있었기 때문이라고 설명합니다. 그해 10월 12일 고종은 환구단에서 황제에 올라 나라 이름을 대한제국으로 바꿨습니다.</p>
+    <p>그래서 이 궁에는 황제의 궁다운 모습이 있습니다. 정전 중화전의 계단 가운데에는 봉황 대신 쌍룡이 새겨졌고, 궁 안에 영국인이 설계한 석조전, 서양식 정자 정관헌, 외국 사절을 맞던 돈덕전이 섰습니다. <span class="tag">줄일 때 생략</span> 서양 열강과 대등하게 교류하는 황제의 나라라는 뜻을 건축으로 보인 것입니다.</p>
+    <p>그러나 13년은 짧았습니다. 1904년 큰불로 중심 전각이 탔고, 편전으로 쓰던 중명전 일대에서 1905년 을사늑약이 맺어져 대한제국은 외교권을 잃었습니다. 1907년에는 헤이그 특사 사건을 구실로 고종이 강제로 물러났고, 이때 궁 이름이 장수를 비는 뜻의 덕수궁이 됐습니다. 1910년 병합조약으로 대한제국이 끝났고, 1919년 1월 21일 고종은 이 궁의 함녕전에서 세상을 떠났습니다. 날짜와 사실만 말씀드리고 평가는 여러분께 맡기겠습니다.</p>
+    <p>일제강점기에 궁은 땅이 팔리고 공원이 되며 줄어들었고, 2007년부터 중명전, 석조전, 광명문, 돈덕전이 하나씩 되살아났습니다. <span class="tag">줄일 때 생략</span> 지금 보시는 건물이 복원된 것인지 원래 건물인지 구분해 말씀드리겠습니다. 이제 이 문으로 들어가 황제의 정전부터 보시겠습니다."</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답의 뼈대</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">왜 이름이 덕수궁인가요? 경운궁이라고도 하던데요.</th><td>원래 경운궁(1611년 광해군 명명). 1907년 고종이 퇴위하고 태황제로 머물면서 장수를 비는 뜻의 덕수궁이 됐습니다. 2011년 이름을 되돌리자는 논의가 있었으나 지금 사적 이름은 덕수궁입니다.</td><td>3절 헤이그 특사와 퇴위</td></tr>
+        <tr><th scope="row">└ 꼬리: 이름을 되돌리자는 쪽과 두자는 쪽은 각각 무엇을 근거로 들었나요?</th><td>유지 쪽은 100년 넘게 쓰여 정착됐고 바꾸면 사회적 비용이 크다고 했습니다. 회복 쪽은 경운궁이 300년 가까이 쓰인 이름이고 1907년의 개칭이 일본 압력에 따른 것이라 했습니다.</td><td>3절 경운궁이 덕수궁이 된 까닭</td></tr>
+        <tr><th scope="row">왜 한 궁에 서양식 건물이 있나요?</th><td>대한제국이 서양 열강과 대등하게 교류하는 황제국임을 보이려 외교 공간으로 지은 건물입니다. 석조전, 중명전, 돈덕전, 정관헌이 그 예입니다.</td><td>3절 궁을 황궁으로 키우다</td></tr>
+        <tr><th scope="row">└ 꼬리: 석조전은 누가 설계했나요?</th><td>영국인 건축가 존 레지널드 하딩이 설계했고 1900년 착공해 1910년 준공했습니다. 정관헌과 중명전의 설계자를 사바틴으로 소개하는 글이 많으나 불확실합니다.</td><td>4절 ⑥, 3절 전통 전각과 서양식 건물 비교</td></tr>
+        <tr><th scope="row">고종은 왜 경복궁으로 안 돌아가고 여기로 왔나요?</th><td>러시아공사관과 가깝고 미국, 영국 등 공사관이 주변에 있어 보호를 받을 수 있었습니다. 경복궁은 왕후가 시해된 곳이라 꺼렸다는 해석도 있습니다.</td><td>3절 왜 경복궁이 아니라 경운궁이었나</td></tr>
+        <tr><th scope="row">└ 꼬리: 그 해석은 사료로 확인된 이유인가요?</th><td>아닙니다. 흔히 덧붙이는 해석이고 사료로 입증된 이유는 아닙니다. 확인된 이유는 수리하는 동안 환궁을 늦출 수 있었다는 점과 구미 공사관의 보호입니다.</td><td>3절 왜 경복궁이 아니라 경운궁이었나</td></tr>
+        <tr><th scope="row">을사늑약은 정말 강제였나요?</th><td>사실만 말합니다. 일본 군경이 궁을 둘러쌌고, 고종은 비준하지 않았으며, 한규설이 반대하다 끌려 나갔고, 외부대신 박제순의 이름으로 조인됐습니다.</td><td>3절 을사늑약</td></tr>
+        <tr><th scope="row">└ 꼬리: 조약이 맺어진 날짜는 며칠인가요?</th><td>17일 밤에 시작해 18일 새벽에 도장이 찍혔다고 말하면 한국민족문화대백과사전(17일)과 우리역사넷(18일) 어느 쪽과도 어긋나지 않습니다.</td><td>3절 1905년 11월 17일 밤</td></tr>
+        <tr><th scope="row">고종은 독살됐나요?</th><td>1919년 1월 21일 갑자기 세상을 떠나 당시 독살 소문이 돌았고 사인은 확정되지 않았습니다.</td><td>3절 고종의 죽음과 3·1운동</td></tr>
+        <tr><th scope="row">└ 꼬리: 그 소문이 3·1운동과 관계가 있나요?</th><td>이 소문이 독립운동의 열기를 높였다는 설명이 우리역사넷에 있습니다. 장례(인산)는 3월 3일이고, 정동제일교회 교인 2명이 민족대표 33인에 들었습니다.</td><td>3절 고종의 죽음과 3·1운동</td></tr>
+        <tr><th scope="row">석조전에 황제가 살았나요?</th><td>아닙니다. 1910년 완공됐지만 고종은 쓰지 못했고, 일본에서 돌아온 영친왕이 임시로 머물렀습니다.</td><td>4절 ⑥</td></tr>
+        <tr><th scope="row">└ 꼬리: 고종은 어디서 지냈나요?</th><td>함녕전입니다. 1907년 퇴위 뒤 약 13년을 지냈고 1919년 이곳에서 승하했습니다.</td><td>4절 ④</td></tr>
+        <tr><th scope="row">돌담길을 걸으면 헤어진다는 게 정말이에요?</th><td>속설입니다. 길 끝에 가정법원이 있었다는 데서 나온 말이라고 전합니다. <span class="tag">확인 필요</span></td><td>4절 ⑧</td></tr>
+        <tr><th scope="row">└ 꼬리: 돌담길은 얼마나 되고 언제 이어졌나요?</th><td>약 900m입니다. 영국대사관 쪽 100m 구간이 2017년 8월 30일 열렸고, 2018년 영국대사관 정문과 후문을 열어 전체가 이어졌다고 합니다.</td><td>4절 ⑧</td></tr>
+        <tr><th scope="row">경복궁, 창덕궁과 무엇이 다른가요?</th><td>조선 왕조의 궁궐이 아니라 대한제국의 황궁이라는 점. 정전 답도의 용, 서양식 건물, 정동의 근대 유산이 차이입니다.</td><td>3절 조선의 왕과 대한제국의 황제</td></tr>
+        <tr><th scope="row">└ 꼬리: 중화전과 근정전은 어떻게 다른가요?</th><td>근정전은 2층 월대에 2층 지붕이라 훨씬 크고 답도에 봉황이 있습니다. 중화전은 단층이고 답도에 쌍룡이 있습니다. 황제의 복식 설명은 확인하지 못했으므로 "일반적으로 그렇게 설명한다"고만 말합니다.</td><td>4절 ②, 3절 조선의 왕과 대한제국의 황제</td></tr>
+        <tr><th scope="row">지금도 궁인가요? 왜 이렇게 작아요?</th><td>사적 면적은 약 9.4만㎡입니다. 일제가 땅을 나눠 팔고 도로를 내 줄었고, 선원전 일대 등은 궁 밖에 있습니다. 한때 궁역에 있던 중명전은 2007년에야 다시 편입됐습니다.</td><td>3절 일제강점기의 축소와 공원화, 해방 뒤</td></tr>
+        <tr><th scope="row">└ 꼬리: 지금 건물은 다 원래 건물인가요?</th><td>아닙니다. 중명전, 석조전, 광명문, 돈덕전은 복원했고 돈덕전은 2023년에 새로 지은 건물입니다. 복원한 것과 원래 건물을 구분해서 말합니다.</td><td>3절 복원</td></tr>
+        <tr><th scope="row">고종이 정관헌에서 커피를 마셨나요?</th><td>널리 알려졌으나 자료로 확인하지 못했습니다. 1898년 김홍륙이 차(커피)에 독을 탄 사건은 실록에 기록된 실제 사건입니다.</td><td>3절 고종과 커피</td></tr>
+        <tr><th scope="row">└ 꼬리: 정관헌은 무엇에 쓰였나요?</th><td>다과와 음악 감상이라는 설명과, 어진을 임시로 모신 기록(1901년 태조 어진)이 있습니다.</td><td>4절 ⑤</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-6"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">원고의 기준은 궁 안 45분, 돌담길과 정동까지 90분입니다. 서울시 자료는 전체를 1시간 30분~2시간으로 안내합니다. 예정 90분 코스를 가정하고, 일정이 밀려 70분만 남은 경우를 함께 준비합니다. 시간 배분은 가정이며 현장에서 다시 잽니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">예정 90분(가정)</th><th scope="col">20분 단축, 70분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤→⑥→⑦을 궁 안 45분 안팎으로 돌고, ⑧ 돌담길과 고종의 길, ⑨ 중명전을 겉에서 보며 ⑩ 정동으로 나옴</td><td>①→②→③→④→⑥. 정관헌(⑤)과 돈덕전(⑦)은 지나가며 가리키기만 하고, 돌담길(⑧)과 정동(⑩)은 짧게</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>① 대한문 앞에서 30초 도입, ② 중화전 앞에서 3분 해설</td><td>① 대한문 앞에서 '줄일 때 생략'을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음). 시간이 남으면 고종과 커피 이야기를 ⑤ 정관헌에서</td><td>고종과 커피, 정동 학교와 교회의 사실, 돌담길 속설, 광무개혁 표의 세부, 복원 연도 세부. 을사늑약은 ⑨ 중명전에서 17일 밤과 18일 새벽 한두 문장으로</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">고를 이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">근현대사</th><td>② ④ ⑨ ⑩</td><td>아관파천과 환궁, 대한제국 선포, 을사늑약, 헤이그 특사와 퇴위, 고종의 죽음과 3·1운동</td></tr>
+        <tr><th scope="row">건축</th><td>② ⑤ ⑥ ⑦</td><td>중화전과 근정전 비교, 전통 전각과 서양식 건물 비교, 석조전의 신고전주의, 정관헌의 절충</td></tr>
+        <tr><th scope="row">정동과 근대 문화</th><td>⑧ ⑩</td><td>공사관, 정동제일교회, 배재학당, 이화학당, 손탁호텔 터와 커피 이야기</td></tr>
+        <tr><th scope="row">조선 역사</th><td>③</td><td>정릉동 행궁, 인목대비 유폐, 인조 즉위, 즉조당과 석어당</td></tr>
+        <tr><th scope="row">사진·산책</th><td>① ⑥ ⑧</td><td>대한문의 수문장 교대의식, 석조전과 분수 정원, 돌담길</td></tr>
+        <tr><th scope="row">일본 손님</th><td>②~⑥</td><td>평가 없이 날짜와 사실만. 건축과 정동의 문화 이야기를 앞에 둠</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">현장 요령</h3>
+  <ul class="col">
+    <li>궁 안 45분, 돌담길과 정동까지 90분입니다. 밤 9시까지 열어서 겨울 오후와 저녁에 넣기 좋고, 월요일은 쉽니다. 서울시 자료는 전체를 1시간 30분~2시간, 여유 있게 보면 3시간 이상으로 안내합니다.</li>
+    <li>화요일에 경복궁이 쉬면 덕수궁, 돌담길, 정동, 시청 앞 광장으로 반나절 코스를 짤 수 있습니다.</li>
+    <li>이야기가 무겁습니다. 나라를 잃는 과정이라 한국 손님은 숙연해지고 일본 손님은 불편해할 수 있어요. 평가하지 말고 날짜와 사실만 말하면 됩니다. "누가 잘못했다"는 말이 필요한 곳에서는 "그때 이런 일이 있었고, 한국에서는 이렇게 기억합니다"까지만 말합니다.</li>
+    <li>석조전 안쪽 관람은 예약이 필요할 수 있고, 중명전도 해설 위주로 운영해 왔습니다. 손님을 모시기 전에 시간과 예약 여부를 확인합니다. <span class="tag">확인 필요</span></li>
+    <li>서울시청 서소문별관 13층 정동전망대에서 궁 전체를 내려다볼 수 있습니다. 주말과 공휴일에만 연다고 소개돼 있습니다. <span class="tag">확인 필요</span></li>
+    <li>복원된 건물(돈덕전, 광명문, 중명전 등)과 원래 건물을 구분해 말합니다. 손님이 "이게 진짜냐"고 물으면 정직하게 구분하는 것이 신뢰를 줍니다.</li>
+    <li>고종의 길은 아관파천 길이라고 단정하지 말고 "이 근처에서 고종의 발자취가 이어졌던 길"로 말합니다.</li>
+  </ul>
+
+  <h3 id="s6-4">하차·대기·재집결, 우천·혼잡, 화장실·식사</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">상태</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">단체 버스 하차·주차</th><td>하차 위치와 주차 가능 여부. 원고에 없습니다</td><td><span class="tag">확인 필요</span> 덕수궁관리소 안내</td></tr>
+        <tr><th scope="row">대기·재집결</th><td>찾기 쉬운 곳을 하나 정해 손님에게 사진으로 보여 줍니다. 후보: 대한문 앞(시청역 1번 출구 바로 앞, 수문장 교대의식이 있는 곳)</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">우천·혼잡</th><td>궁 안 건물 대부분은 야외 관람입니다. 실내 대안은 석조전 대한제국역사관, 중명전, 돈덕전 전시관이고 석조전 내부와 중명전은 예약 해설 위주일 수 있습니다</td><td><span class="tag">확인 필요</span> 각 전시관 운영과 예약</td></tr>
+        <tr><th scope="row">화장실·식사</th><td>위치와 단체 식사 가능한 곳. 원고에 없습니다</td><td><span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-5">운영시간·휴무·요금·예약</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">운영시간</th><td>화~일요일 오전 9시~오후 9시, 입장 마감은 1시간 전(원고). 바뀔 수 있습니다. <span class="tag">확인 필요</span></td><td>국가유산청 덕수궁관리소 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">휴무</th><td>월요일 휴관(원고). <span class="tag">확인 필요</span></td><td>덕수궁관리소 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">요금</th><td>원고에 금액이 없습니다. <span class="tag">확인 필요</span></td><td>덕수궁관리소 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">예약</th><td>석조전 안쪽 관람은 예약이 필요할 수 있고, 중명전은 해설 위주로 운영해 왔습니다(원고). 단체 입장 예약 필요 여부도 <span class="tag">확인 필요</span></td><td>덕수궁관리소 공식 안내, 각 전시관 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">수문장 교대의식 시간</th><td>시간이 바뀝니다. <span class="tag">확인 필요</span></td><td>덕수궁관리소 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">정동전망대</th><td>서울시청 서소문별관 13층. 주말과 공휴일에만 연다고 소개됩니다(원고). <span class="tag">확인 필요</span></td><td>서울시청 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">개방 구역</th><td>복원과 정비로 막힌 구역이 있을 수 있습니다. 해설 시간도 바뀌므로 출발 전에 확인합니다. <span class="tag">확인 필요</span></td><td>덕수궁관리소 공식 안내, 현장</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<section id="s7">
+  <h2 id="h2-7"><span class="num">7</span>영어 용어</h2>
+  <h3 id="s7-1">왕조와 사건</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>대한제국</td><td>Korean Empire (1897-1910)</td></tr>
+        <tr><td>황궁</td><td>imperial palace</td></tr>
+        <tr><td>황제</td><td>emperor</td></tr>
+        <tr><td>태황제</td><td>Emperor Emeritus</td></tr>
+        <tr><td>광무개혁</td><td>Gwangmu Reform</td></tr>
+        <tr><td>구본신참</td><td>"old as the base, new as reference"</td></tr>
+        <tr><td>아관파천</td><td>Gojong's refuge at the Russian legation (1896-97)</td></tr>
+        <tr><td>을사늑약</td><td>Eulsa Treaty, Protectorate Treaty of 1905</td></tr>
+        <tr><td>외교권</td><td>diplomatic sovereignty</td></tr>
+        <tr><td>통감부</td><td>Japanese Resident-General's Office</td></tr>
+        <tr><td>헤이그 특사</td><td>secret envoys to The Hague</td></tr>
+        <tr><td>강제 퇴위</td><td>forced abdication</td></tr>
+        <tr><td>3·1운동</td><td>March 1st Independence Movement</td></tr>
+        <tr><td>한일병합</td><td>Japan's annexation of Korea (1910)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-2">건축과 전각</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>정전</td><td>main throne hall</td></tr>
+        <tr><td>침전</td><td>royal residence hall (sleeping quarters)</td></tr>
+        <tr><td>편전</td><td>audience hall</td></tr>
+        <tr><td>월대</td><td>raised stone platform</td></tr>
+        <tr><td>답도</td><td>carved central stone on the stairs</td></tr>
+        <tr><td>단청</td><td>dancheong, traditional multicolored paintwork</td></tr>
+        <tr><td>다포식</td><td>multi-bracket system</td></tr>
+        <tr><td>팔작지붕</td><td>hip-and-gable roof</td></tr>
+        <tr><td>신고전주의</td><td>neoclassical style</td></tr>
+        <tr><td>서양식 건물</td><td>Western-style building</td></tr>
+        <tr><td>분수 정원</td><td>fountain garden</td></tr>
+        <tr><td>돌담길</td><td>stone-wall road</td></tr>
+        <tr><td>수문장 교대의식</td><td>royal guard changing ceremony</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-3">정동과 장소</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>러시아공사관</td><td>Russian legation</td></tr>
+        <tr><td>정동</td><td>Jeongdong, the old legation quarter</td></tr>
+        <tr><td>환구단</td><td>Hwangudan, Altar of Heaven</td></tr>
+        <tr><td>황궁우</td><td>Hwanggungu, hall enshrining heavenly tablets</td></tr>
+        <tr><td>대한문</td><td>Daehanmun Gate</td></tr>
+        <tr><td>중명전</td><td>Jungmyeongjeon Hall</td></tr>
+        <tr><td>석조전</td><td>Seokjojeon Hall</td></tr>
+        <tr><td>돈덕전</td><td>Dondeokjeon Hall</td></tr>
+        <tr><td>대한제국역사관</td><td>Korean Empire History Museum</td></tr>
+        <tr><td>덕수궁 돌담길</td><td>Deoksugung stone-wall road</td></tr>
+        <tr><td>미소공동위원회</td><td>U.S.-Soviet Joint Commission</td></tr>
+        <tr><td>사적</td><td>Historic Site</td></tr>
+        <tr><td>보물</td><td>Treasure</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-8"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 봅니다.</p>
+  <details class="col">
+    <summary>1. 고종은 왜 경복궁이 아니라 경운궁으로 환궁했다고 설명하나요?</summary>
+    <p>경운궁을 수리하는 동안 환궁 시기를 늦출 수 있었고, 궁 부근의 미국, 영국, 러시아 등 구미 공사관의 보호를 받을 수 있었다는 두 가지를 듭니다. 경복궁이 왕후가 시해된 곳이라 꺼렸다는 것은 해석이고 사료로 입증된 이유가 아닙니다. (근거: 3절 왜 경복궁이 아니라 경운궁이었나)</p>
+  </details>
+  <details class="col">
+    <summary>2. 아관파천과 환궁, 황제 즉위의 날짜를 차례로 말해 보십시오.</summary>
+    <p>1896년 2월 11일 새벽 고종과 왕세자가 경복궁 영추문을 빠져나가 러시아공사관으로 갔고(아관파천), 1897년 2월 20일 경운궁으로 환궁했으며, 10월 12일 환구단에서 황제에 올라 국호를 대한, 연호를 광무로 정했습니다. (근거: 2절 연표, 3절 아관파천과 경운궁 환궁)</p>
+  </details>
+  <details class="col">
+    <summary>3. 중화전은 경복궁 근정전과 무엇이 다른가요?</summary>
+    <p>근정전은 2층 월대에 2층 지붕이고 답도에 봉황이 있습니다. 중화전은 원래 중층이었으나 1904년 불탄 뒤 1906년 단층으로 줄여 다시 지었고, 이중 월대의 답도에 쌍룡이 있으며 천장에도 용 두 마리가 있습니다. (근거: 3절 조선의 왕과 대한제국의 황제, 4절 ②)</p>
+  </details>
+  <details class="col">
+    <summary>4. 1904년 화재가 을사늑약과 어떻게 이어지나요?</summary>
+    <p>큰불로 고종이 지내던 중심 전각이 타서 편전 기능을 서쪽의 중명전으로 옮겼고, 이듬해 1905년 11월 17일 밤에서 18일 새벽 사이 중명전 일대에서 일본군에 둘러싸인 채 조약이 맺어졌습니다. (근거: 3절 1904년 대화재와 재건, 3절 을사늑약)</p>
+  </details>
+  <details class="col">
+    <summary>5. 을사늑약을 '늑약'이라 부르는 형식상의 근거는 무엇인가요?</summary>
+    <p>고종이 조약을 비준하지 않았고, 외부(外部)의 관인을 일본이 가져가 찍은 점을 불법성의 근거로 듭니다. 참정대신 한규설은 끝까지 반대했고, 외부대신 박제순의 이름으로 조인됐습니다. 손님에게는 날짜, 장소, 서명자, 비준이 없었다는 사실만 말합니다. (근거: 3절 왜 늑약인가)</p>
+  </details>
+  <details class="col">
+    <summary>6. 궁 이름이 경운궁에서 덕수궁으로 바뀐 까닭과 2011년 논의의 두 입장은?</summary>
+    <p>1907년 고종이 강제 퇴위한 뒤 태황제로 머물면서 장수를 비는 뜻의 궁호가 붙었습니다. 2011년 논의에서 유지 쪽은 100년 넘게 쓰여 정착됐고 바꾸면 사회적 비용이 크다고 했고, 회복 쪽은 경운궁이 300년 가까이 쓰인 이름이며 개칭이 일본 압력에 따른 것이라 했습니다. (근거: 3절 경운궁이 덕수궁이 된 까닭)</p>
+  </details>
+  <details class="col">
+    <summary>7. 석조전은 누가 설계했고 왜 고종이 쓰지 못했다고 하나요?</summary>
+    <p>영국인 건축가 하딩이 설계해 1900년 착공, 1910년 준공했습니다. 완공 때는 이미 나라를 잃은 뒤였고 고종은 함녕전에서 지냈으며, 일본에서 돌아온 영친왕이 임시 거처로 썼습니다. (근거: 4절 ⑥, 2절 연표)</p>
+  </details>
+  <details class="col">
+    <summary>8. 고종의 길과 고종과 커피 이야기에서 단정하면 안 되는 말은 무엇인가요?</summary>
+    <p>고종의 길은 아관파천 때 고종이 지나간 길이라고 단정하지 않습니다. 고종은 영추문으로 나갔다는 것이 사료의 설명입니다. 정관헌에서 커피를 마셨다는 이야기는 사료 근거를 찾지 못했고, 1898년 김홍륙 독차 사건만 실록에 기록된 실제 사건입니다. (근거: 4절 ⑧, 3절 고종과 커피)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-9"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">원고의 출처</h3>
+  <p class="col">본문은 「서울 주요 관광지 해설 자료」의 덕수궁 원고를 바탕으로 합니다. 1절의 여는 질문과 외울 것, 2절의 전환점, 4절의 '다음 자리로', 5절의 30초 도입·3분 해설·꼬리 질문, 6절의 일정 가정과 실무 표, 8절은 공부용으로 원고의 사실만 써서 새로 썼습니다. 원고의 「이것만은 말하세요」 4줄은 1절의 5줄로 나눠 풀었고, 원고의 개요 2단락과 표는 1절에 그대로 옮겼습니다.</p>
+
+  <h3 id="s9-2">참고 자료</h3>
+  <p class="col">아래 표의 자료로 확인한 내용입니다. 위키백과와 언론 기사는 보조로만 참고했고, 값이 갈리는 곳은 본문에 따로 적었습니다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>덕수궁 면적 93,843.1㎡, 사적 지정(1963.1.18), 소재지</td><td><a href="https://heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1331101240000">국가유산청 국가유산포털, 사적 덕수궁</a></td></tr>
+        <tr><td>1592~1593년 행궁, 1611년 경운궁, 1618년 인목왕후 유폐와 서궁, 1623년, 1897년 환궁, 1904년 화재, 1907년 개칭, 1946~47년 미소공위</td><td><a href="https://royal.khs.go.kr/ROYAL/contents/R104010000.do">궁능유적본부, 덕수궁 소개·역사</a></td></tr>
+        <tr><td>1904년 이후 전각 중건 순서, 중화전 1906년, 대한문 개칭, 석조전 규모, 함녕전, 선원전 터</td><td><a href="https://encykorea.aks.ac.kr/Article/E0015361">한국민족문화대백과사전, 덕수궁</a></td></tr>
+        <tr><td>중화전 및 중화문: 1985년 보물 지정, 정면 5칸, 쌍룡 답도, 1902년 중층 정전, 1904년 소실</td><td><a href="https://encykorea.aks.ac.kr/Article/E0015366">한국민족문화대백과사전, 덕수궁 중화전 및 중화문</a></td></tr>
+        <tr><td>아관파천 경위, 1896.2.11 탈출, 경운궁을 택한 까닭, 1897.2.20 환궁</td><td><a href="https://encykorea.aks.ac.kr/Article/E0034214">한국민족문화대백과사전, 아관파천</a></td></tr>
+        <tr><td>대한제국 선포(1897.10.12), 대한국국제, 양전지계, 외교, 1910년 멸망</td><td><a href="https://encykorea.aks.ac.kr/Article/E0015187">한국민족문화대백과사전, 대한제국</a></td></tr>
+        <tr><td>구본신참, 양지아문, 218군 측량, 내장원</td><td><a href="https://encykorea.aks.ac.kr/Article/E0005118">한국민족문화대백과사전, 광무개혁</a> / <a href="https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i401000">우리역사넷, 대한제국과 광무개혁</a></td></tr>
+        <tr><td>을사늑약 경위, 서명자, 을사오적, 한규설 반대, 통감부</td><td><a href="https://encykorea.aks.ac.kr/Article/E0042958">한국민족문화대백과사전, 을사늑약</a> / <a href="https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_042_0050_0010_0020_0030">우리역사넷, 을사5조약의 체결</a></td></tr>
+        <tr><td>헤이그 특사: 6월 25일 도착, 이준 7월 14일 순국, 퇴위, 7월 24일, 7월 31일</td><td><a href="https://encykorea.aks.ac.kr/Article/E0063241">한국민족문화대백과사전, 헤이그 특사 사건</a></td></tr>
+        <tr><td>고종 생애, 1907년 퇴위, 1919년 1월 21일 승하와 독살설</td><td><a href="https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_n400200&amp;code=kc_age_40">우리역사넷, 고종</a></td></tr>
+        <tr><td>중명전 개방: 1897년 건립, 2006년 인수, 2010.8.29 개방, 전시 구성</td><td><a href="https://khs.go.kr/newsBbz/selectNewsBbzView.do?newsItemId=155676076&amp;mn=NS_01_02_02">국가유산청 보도자료, 중명전 복원 개방</a> / <a href="http://encykorea.aks.ac.kr/Contents/Index?contents_id=E0053748">한국민족문화대백과사전, 중명전</a></td></tr>
+        <tr><td>덕수궁이냐 경운궁이냐: 2011년 명칭 논의의 양측 논거</td><td><a href="https://khs.go.kr/newsBbz/selectNewsBbzView.do?newsItemId=155696870&amp;mn=NS_01_02">국가유산청 보도자료, 덕수궁이냐 경운궁이냐</a></td></tr>
+        <tr><td>1933년 공원화와 미술관, 1938년 신관(서관) 통합</td><td><a href="https://encykorea.aks.ac.kr/Article/E0071658">한국민족문화대백과사전, 덕수궁 이왕가미술관 관련 항목</a></td></tr>
+        <tr><td>덕홍전의 연혁</td><td><a href="https://encykorea.aks.ac.kr/Article/E0076877">한국민족문화대백과사전, 덕수궁 덕홍전</a></td></tr>
+        <tr><td>돈덕전 복원 경위, 석조전·정동 산책 안내, 정동 학교와 교회</td><td><a href="https://mediahub.seoul.go.kr/archives/2009216">서울시 미디어허브, 돈덕전</a> / <a href="https://mediahub.seoul.go.kr/archives/2013433">석조전</a> / <a href="https://mediahub.seoul.go.kr/archives/2011830">정동 유적지</a></td></tr>
+        <tr><td>광명문 제자리 찾기, 고종의 길, 돌담길</td><td><a href="https://mediahub.seoul.go.kr/archives/1175449">서울시 미디어허브, 고종의 길</a> / <a href="https://mediahub.seoul.go.kr/archives/1116033">덕수궁 돌담길</a></td></tr>
+        <tr><td>고종과 커피, 김홍륙 독차사건 검토</td><td><a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002237366">KCI, 아관파천 전후(1896~1898) 정치권력 변화와 김홍륙 독차사건 재검토</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-3">운영 정보</h3>
+  <p class="col">운영 정보 확인일: 2026-12-10. 6절의 운영시간·휴무·요금·예약은 원고에 있는 것만 적었고, 원고에 없거나 자주 바뀌는 것은 '확인 필요'로 두었습니다. 방문 전에 국가유산청 덕수궁관리소의 공식 안내로 다시 확인합니다.</p>
+
+  <h3 id="s9-4">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 작가와 조건을 표시합니다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">작가</th><th scope="col">이용조건</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><td>대한문</td><td>Youkseo</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>석어당</td><td>karendotcom127 (a flickr user)</td><td>CC BY 2.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>환구단의 황궁우</td><td>올리브 가지</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>옛 러시아공사관 탑</td><td>Lawinc82</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>중명전</td><td>Black207</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>광명문 (2020년)</td><td>문화재청</td><td>KOGL Type 1</td><td>Wikimedia Commons</td></tr>
+        <tr><td>중화전과 뒤편 도심의 빌딩</td><td>Mobius6</td><td>CC BY 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>정관헌</td><td>Mobius6</td><td>CC BY 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>석조전과 분수 정원</td><td>Kimhs5400(블루시티)</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>다시 지은 돈덕전 (2026년)</td><td>YellowTurtle9</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 덕수궁</footer>
+
+</div>
+</div>
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
+</body>
+</html>
