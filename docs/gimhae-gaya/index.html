@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="gimhae-gaya">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgcufcj">
+<script src="../app/data.js?v=mxgcufcj" defer></script>
+<script src="../app/app.js?v=mxgcufcj" defer></script>
+<title>김해 가야 유적 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 오륙도 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+/* 회상 질문 */
+details { border: 1px solid var(--line); padding: 0.6rem 1rem; }
+details summary { cursor: pointer; font-weight: 700; }
+details p { margin-top: 0.6rem; font-size: 0.9688rem; }
+.tag { white-space: nowrap; }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">김해 가야 유적</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="gimhae-gaya">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">『삼국유사』는 김수로왕이 하늘에서 내려온 알에서 나왔다고 합니다. 그런데 이 언덕을 파 보니 무엇이 나왔을까요? 신화와 발굴은 같은 말을 하고 있을까요, 서로 다른 말을 하고 있을까요?</h1>
+  <p class="g-lede">맨 위 사진에서 능선 위로 둥글게 솟은 곳과 그 앞 낮은 풀밭을 나눠 본다. 대성동에서는 지배층의 큰 무덤이 구릉 능선부에, 신분이 낮은 이들의 무덤이 주변 평지에 놓였다고 발굴로 확인되었다(대성동고분박물관 발굴 요약). 같은 언덕 위에서 ‘높은 곳은 왕, 낮은 곳은 백성’이라는 사회 구조가 땅 모양으로 남아 있는 셈이다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>「가야고분군」은 2023년 9월 17일 한국의 16번째 세계유산이 되었다.</span></summary><p>7곳은 김해 대성동, 함안 말이산, 합천 옥전, 고령 지산동, 고성 송학동, 남원 유곡리·두락리, 창녕 교동·송현동이다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>[설화] 서기 42년, 구지봉에서 수로왕이 하늘에서 내려와 아홉 간(干)의 추대로 가락국 왕이 되었다.</span></summary><p>『삼국유사』 「가락국기」의 이야기다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>[설화] 서기 48년 아유타국 공주 허황옥(허왕후)이 배로 와 수로왕의 왕비가 되었다.</span></summary><p>아유타국이 어디인가는 기록에 없고 학계에서 논쟁 중이다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>[고고] 대성동고분군(1991년 1월 9일 사적 지정, 옛 제341호)은 1~5세기 무덤이 이어지는 금관가야 지배층의 묘역이다.</span></summary><p>큰 무덤은 능선, 낮은 신분의 무덤은 평지에 있다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>[고고] 가야는 철 생산과 교역이 두드러진 사회였고, 대성동 29호분 바닥에는 덩이쇠(철 소재)가 깔려 있었다.</span></summary><p>철이 화폐 구실을 했다는 견해가 있다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 부산 근교(경남 김해)</p>
+  <h1>김해 가야 유적<small>금관가야의 건국 신화에서 철의 왕국, 세계유산 대성동고분군까지</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="2400" height="1800" alt="김해 대성동고분군의 풀로 덮인 구릉과 돌무지로 정비된 무덤 터, 멀리 아파트 단지">
+    <figcaption>대성동고분군의 구릉. 가야 지배층의 무덤이 놓인 능선 위에서 지금은 도시의 아파트 단지가 보인다.
+      <span class="credit">사진: Donggeon · CC BY-SA 4.0 · 2015</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">설화</span> 는 『삼국유사』 「가락국기」에 실린 이야기, <span class="tag">고고</span> 는 발굴·유적 지정으로 확인되는 사실, <span class="tag">확인 필요</span> 는 이번 조사에서 근거를 확정하지 못했거나 자료끼리 다른 내용이다. 해설할 때 이 세 가지를 섞지 않는 것이 이 자료의 기본 원칙이다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <div class="terms-box col">
+    <p><strong>이 장을 열며 던지는 질문</strong></p>
+    <p>“『삼국유사』는 김수로왕이 하늘에서 내려온 알에서 나왔다고 합니다. 그런데 이 언덕을 파 보니 무엇이 나왔을까요? 신화와 발굴은 같은 말을 하고 있을까요, 서로 다른 말을 하고 있을까요?”</p>
+    <p class="en">답의 방향: 신화는 ‘금관가야가 어떻게 기억되었는가’를, 발굴은 ‘금관가야가 실제로 어떻게 살았는가’를 알려 준다. 둘은 겹치지만 하나로 합쳐 말하지 않는다(3절).</p>
+  </div>
+  <h3 id="s1-1">개요</h3>
+  <p class="col">김해는 낙동강 하구의 바닷가 평야에 자리한 옛 금관가야(가락국)의 중심지다. 시내 한가운데에 건국 시조 수로왕의 능(수로왕릉)과 왕비 능, 건국 신화의 무대 구지봉, 가야 생활 유적 봉황동 유적, 지배층 무덤 대성동고분군이 모여 있다. 이 가운데 대성동고분군은 2023년 9월 17일 유네스코 세계유산 「가야고분군」(7개 고분군으로 이루어진 연속유산)의 한 곳으로 등재되었다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">시대</th><td>대성동고분군은 1~5세기 무덤이 이어지는 유적. 정치체로는 구야국 단계에서 금관가야 시기까지(대성동 고분군 해설, 국가유산포털은 시대를 ‘금관가야시대’로 표기)</td></tr>
+        <tr><th scope="row">기록</th><td>건국 신화는 『삼국유사』 「가락국기」에 전한다. 원래의 『가락국기』는 고려 문종 때 금관주지사가 지었다고 전하나 작자는 확실하지 않고, 지금은 『삼국유사』 속 줄거리로만 남았다. 사실의 정확성은 떨어지지만 기록이 적은 가야사에서 중요한 자료로 본다</td></tr>
+        <tr><th scope="row">볼 곳</th><td>국립김해박물관 · 대성동고분박물관과 대성동고분군 · 수로왕릉 · 수로왕비릉 · 봉황동 유적 · 구지봉</td></tr>
+        <tr><th scope="row">부산에서</th><td>부산김해경전철로 닿는다(6절). 부산 쪽 가야 유적인 복천동고분군과 짝지어 설명할 수 있다(5절)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">연표는 세 갈래로 읽는다. 첫째는 설화가 말하는 연대(사실로 확정되지 않음), 둘째는 고고학이 밝힌 시간, 셋째는 사람들이 그것을 기억하고 지정하고 되살려 온 시간이다. 해설의 줄기는 <strong>★</strong> 표시한 사건으로 잡는다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">설화의 시간 (『삼국유사』 「가락국기」)</th></tr>
+        <tr><td class="year">서기 42</td><td>★ <span class="tag">설화</span> 구지봉에서 수로왕이 내려와 아홉 간과 백성의 추대로 가락국 왕이 되었다고 전한다. 지금도 구지봉이 가야 건국의 출발지로 여겨진다</td></tr>
+        <tr><td class="year">서기 48</td><td>★ <span class="tag">설화</span> 허황옥이 많은 수행원과 함께 김해 남쪽 해안에 도착, 수로왕이 맞아 왕비로 삼았다. 배에 붉은 깃발과 파사석탑이 실려 있었다고 한다</td></tr>
+        <tr><td class="year">42~199</td><td><span class="tag">설화</span> 수로왕의 재위 기간으로 전하는 연대(158년). 역사적 사실로 단정하지 않고 ‘전하는 연대’로만 말한다</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">고고학이 말하는 시간</th></tr>
+        <tr><td class="year">기원전 4세기경 추정</td><td><span class="tag">고고</span> 구지봉 정상의 고인돌(남방식 지석묘) 조성으로 추정. 건국 신화보다 훨씬 이른, 같은 언덕의 선사 무덤이다</td></tr>
+        <tr><td class="year">1~3세기</td><td><span class="tag">고고</span> 대성동 구릉 주변 평지에 무덤이 만들어진다(구야국 단계). 낙동강 하구의 바닷가 세력이 성장하는 시기</td></tr>
+        <tr><td class="year">3세기 『삼국지』</td><td><span class="tag">고고</span> 중국 사서 『삼국지』 동이전 변진 조에 철이 나고 한·예·왜가 와서 사 간다는 기록이 있다. 철이 거래 수단으로도 쓰였다는 내용이다(철 이야기는 3절)</td></tr>
+        <tr><td class="year">3세기 말</td><td>★ <span class="tag">고고</span> 대성동 29호분(대형 덧널무덤)이 만들어진다. 북방계 청동솥이 나오고, 바닥에 덩이쇠가 깔려 있었다. 3세기 후반으로 보는 자료도 있다</td></tr>
+        <tr><td class="year">4세기 후반</td><td><span class="tag">고고</span> 29호분 북쪽에 39호분이 들어서며 29호분의 절반가량이 파괴되었다. 같은 묘역이 오래 이어 쓰였음을 보여 준다</td></tr>
+        <tr><td class="year">4~5세기</td><td>★ <span class="tag">고고</span> 구릉 정상부에 큰 무덤이 밀집한다. 3~6인의 순장, 많은 무기, 금동 말갖춤이 보이는 시기. 대성동의 번영기로 본다</td></tr>
+        <tr><td class="year">5세기 후반</td><td><span class="tag">고고</span> 봉황토성 기저부에서 5세기 후반대 토기 조각이 나왔다. 토성을 금관가야가 처음 쌓았다고 보는 견해와 멸망기에 쌓았다고 보는 견해가 함께 있다</td></tr>
+        <tr><td class="year">532년경</td><td><span class="tag">확인 필요</span> 금관가야가 신라에 병합되었다는 일반 설명. 이번 조사에서 별도 사료로 확인하지 못했다. 해설에 쓰기 전 확인한다</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">기억하고 지정하고 되살린 시간</th></tr>
+        <tr><td class="year">고려 문종 때</td><td><span class="tag">설화</span> 『가락국기』가 쓰인 것으로 전한다. 작자는 확실하지 않다. 후에 『삼국유사』에 줄거리가 실려 전한다</td></tr>
+        <tr><td class="year">1446</td><td>세종 28년, 수로왕릉의 보호구역을 사방 100보로 넓혔다</td></tr>
+        <tr><td class="year">1580</td><td>선조 13년, 후손 허수가 수로왕릉과 비릉을 함께 크게 정비해 지금의 모습이 갖추어졌다</td></tr>
+        <tr><td class="year">1963. 1. 21.</td><td>★ 수로왕릉(옛 사적 제73호), 수로왕비릉(옛 제74호), 회현리 패총(옛 제2호)이 사적으로 지정되었다. 회현리 패총은 이후 봉황대·토성을 포함해 ‘봉황동 유적’으로 넓어졌다</td></tr>
+        <tr><td class="year">1990~2020</td><td>★ 대성동고분군에서 모두 10차례 발굴(1~4차 경성대 박물관, 5~10차 대성동고분박물관). 1990년 1·2호 큰 덧널무덤에서 금관가야 지배자의 부장품이 처음 나왔다</td></tr>
+        <tr><td class="year">1991. 1. 9.</td><td>대성동고분군 사적 지정(옛 제341호)</td></tr>
+        <tr><td class="year">1998. 7. 29.</td><td>국립김해박물관 개관</td></tr>
+        <tr><td class="year">2001. 3. 7.</td><td>구지봉 사적 지정(옛 제429호). 그 전에는 1983년 경상남도 기념물이었다</td></tr>
+        <tr><td class="year">2013~2023</td><td>★ 2013년 ‘김해·함안 가야고분군’이 잠정목록에 오르고, 2021년 1월 신청서 제출, 2023년 5월 등재 권고를 거쳐 2023년 9월 17일 ‘가야고분군’(7곳)이 세계유산으로 등재</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>국가유산 명칭 체계</h4>
+    <p>2021년 이후 문화재 지정번호는 쓰지 않는다. 그래서 위 번호(제341호 등)는 ‘옛 번호’이고, 현재 공식 표기는 ‘사적 김해 대성동 고분군’처럼 종목과 이름으로 한다. 1991년 지정일·종목·소재지(김해시 대성동 434번지, 56,762㎡)는 국가유산포털 기록과 맞다. 봉황동 유적이 ‘확대 지정’된 해는 자료에 따라 2001년과 2003년으로 갈려 확인이 필요하다.</p>
+  </div>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">하나. 신화와 고고학을 나란히 놓고 읽기</h3>
+  <p class="col">해설 원칙은 ‘이야기는 이야기로, 발굴은 발굴로’다. 둘이 같은 곳에서 만난다는 사실이 재미있는 지점이지, 하나가 다른 하나를 증명한다는 뜻이 아니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">주제</th><th scope="col">설화 (『삼국유사』 「가락국기」)</th><th scope="col">고고·지정 사실</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">건국</th><td>서기 42년 구지봉에서 수로왕이 하늘에서 내려옴. 구지에서 맞이하는 노래(구지가)를 불러 맞이했다고 함</td><td>구지봉 정상에는 기원전 4세기경 추정 고인돌이 있다. 대성동고분군은 1~5세기 지배층 묘역. 둘 다 같은 시기의 ‘건국 사건’을 직접 가리키지는 않는다</td></tr>
+        <tr><th scope="row">왕의 무덤</th><td>수로왕릉(납릉)이 전한다</td><td>왕릉은 높이 5m쯤의 원형 봉분, 1446년·1580년 정비를 거친 모습. 능 안을 발굴해 피장자를 확인한 자료는 이번 조사에서 찾지 못했다(확인 필요)</td></tr>
+        <tr><th scope="row">왕비의 도래</th><td>서기 48년 허황옥이 배로 도착</td><td>바닷길 교류를 보여 주는 증거는 있다. 대성동에서 일본계 파형동기·북방계 청동솥·중국제 거울이 나왔다. 그러나 ‘공주 한 사람의 도래’를 증명하는 유물은 아니다</td></tr>
+        <tr><th scope="row">나라의 이름</th><td>가락국</td><td>대성동 묘역은 구야국 단계에서 금관가야까지 이어진다고 설명한다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/suro.jpg" width="2400" height="1800" loading="lazy" alt="나무와 정자, 담장에 둘러싸인 수로왕릉의 둥근 봉분">
+    <figcaption>김해 수로왕릉. 높이 5m쯤의 원형 봉분이 있고, 사적 지정은 1963년 1월 21일이다.
+      <span class="credit">사진: Kwj2772 · CC BY-SA 3.0 · 2008</span></figcaption>
+  </figure>
+
+  <h3 id="s3-2">둘. 허왕후, 설화와 학설을 가르기</h3>
+  <p class="col"><span class="tag">설화</span> 『삼국유사』는 아유타국 공주가 아버지의 명으로 수로왕의 배필로 보내졌고 48년 많은 수행원과 함께 도착했으며, 붉은 깃발이 선 배에 파사석탑이 실려 있었다고 적는다. 아들 10명과 딸 2명을 낳았고 맏아들이 거등왕이며, 두 아들이 어머니의 성을 따라 허씨가 되었다는 이야기가 김해 허씨의 유래와 연결된다. 시호는 보주태후다. 수로왕비릉 앞 비석에는 ‘보주태후’라는 호가 새겨져 있다(1647년 수축 때 세움).</p>
+  <p class="col"><span class="tag">확인 필요</span> 아유타국이 어디인지는 기록에 없다. 학설이 갈린다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">견해</th><th scope="col">내용</th><th scope="col">평가</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">인도 아요디아설</th><td>김병모가 ‘아유타’와 ‘아요디아’의 소리 유사성을 근거로 제시</td><td>널리 알려졌지만 확정된 정설은 아님</td></tr>
+        <tr><th scope="row">태국 아유타야설</th><td>일부 연구자가 제기</td><td>시기가 맞지 않아 가능성이 매우 낮다고 봄</td></tr>
+        <tr><th scope="row">일본 관련설</th><td>가야 무덤 양식과 항로를 근거로 일본과의 관련을 추정</td><td>소수 견해</td></tr>
+        <tr><th scope="row">불교 윤색설</th><td>‘아유타’가 인도로 이어지는 이야기는 불교 전래 뒤 덧붙여졌다고 봄</td><td>많은 연구자가 지지</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>쌍어문(신어상)을 말할 때</h4>
+    <p>수로왕릉 납릉정문에는 탑을 가운데 두고 마주 보는 물고기 두 마리 무늬(신어상, 쌍어문)가 있다. 김해시 안내는 이를 인도 아요디아 문화와 연결해 설명하지만, 남인도 왕조의 상징과 연결하는 해석은 『삼국유사』에 없는 후대의 해석이다. 현장에서는 “이 무늬를 아요디아와 연결해 보는 해석이 있습니다”처럼 ‘해석’임을 밝혀서 말한다.</p>
+  </div>
+  <figure>
+    <img src="photos/queen.jpg" width="2400" height="1800" loading="lazy" alt="소나무 사이 언덕에 둥글게 솟은 수로왕비릉의 봉분">
+    <figcaption>수로왕비릉(허왕후릉). 높이 5m쯤의 원형 봉분이며 평지가 아닌 언덕에 있다. 사적 지정은 수로왕릉과 같은 1963년 1월 21일.
+      <span class="credit">사진: Rémi Cormier · CC BY-SA 3.0 · 2007</span></figcaption>
+  </figure>
+
+  <h3 id="s3-3">셋. 대성동고분군이 말해 주는 것</h3>
+  <p class="col">발굴은 1990년 시작되어 2020년까지 10차례 이어졌다. 구릉 능선에는 큰 덧널무덤(목곽묘)이, 주변 평지에는 목관묘가 놓여 지배층과 피지배층의 묘역이 따로 조성되었음이 확인되었다. 한 묘역에서 지석묘, 옹관묘, 목관묘, 목곽묘, 석곽묘가 모두 나와 시대별로 무덤 양식이 어떻게 바뀌었는지 한 자리에서 읽힌다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">무덤·유물</th><th scope="col">무엇이 나왔나</th><th scope="col">무엇을 말해 주나</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">29호분</th><td>3세기 말(자료에 따라 3세기 후반)의 큰 덧널무덤. 청동솥, 시신 바닥에 깔린 도끼 모양 덩이쇠, 유리옥</td><td>북쪽 초원 문화와 닿은 청동솥, 철 소재를 깔 만한 재력. 인골이 없어 단정할 수 없으나 유리옥 등으로 최소 한 명 이상의 순장을 추정</td></tr>
+        <tr><th scope="row">13호분 등</th><td>일본계로 보는 파형동기(왜계 유물)</td><td>바다 건너 교류. 중국제 거울 3점, 일본계 조개팔찌와 함께 한·중·일 교류의 증거</td></tr>
+        <tr><th scope="row">57호분</th><td>순장자 3명 확인</td><td>순장의 실제 사례. 4~5세기 큰 무덤에서는 3~6인 순장이 일반적이었다고 설명</td></tr>
+        <tr><th scope="row">5차(2009) 조사</th><td>국내 출토품 가운데 가장 이른 말안장, 은제 고리</td><td>말을 타는 군사 문화</td></tr>
+        <tr><th scope="row">7차(2012) 조사</th><td>금동 말갖춤과 허리띠, 서역계 유리</td><td>멀리서 들어온 물품까지 닿던 교역망</td></tr>
+        <tr><th scope="row">10차(2019~20) 조사</th><td>도굴되지 않은 108호 목곽묘, 이음식 옹관묘 첫 사례</td><td>도굴되지 않은 무덤은 부장 상태를 그대로 보여 주는 드문 자료</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>해설할 때 조심할 것</h4>
+    <p>‘29호분이 수로왕의 무덤’이라는 말은 하지 않는다. 대성동 묘역의 시기는 1~5세기에 걸치고, 특정 무덤을 설화 속 인물에 맞출 근거는 없다. 대성동고분군 항목이 ‘왕묘’라고 단정하는지도 이번 자료에서는 확인되지 않았다. 대성동고분박물관 발굴 자료는 ‘금관가야 지배층의 무덤’이라는 정도까지만 쓴다. 4차 발굴 연도는 자료에 따라 1993년과 2001년으로 달라 단정하지 않는다.</p>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/dsmuseum.jpg" width="2400" height="1600" loading="lazy" alt="풀밭 언덕 아래 둥글고 비스듬한 은색 지붕의 건물과 뒤쪽의 아파트 단지">
+      <figcaption>대성동고분군 일대의 둥근 은색 지붕 건물(대성동고분박물관으로 알려진 곳, 현장 확인). 박물관 주소는 가야의길 126.
+        <span class="credit">사진: Xiquinho Silva · CC BY 4.0 · 2024</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/museum.jpg" width="2400" height="1800" loading="lazy" alt="국립김해박물관의 외관">
+      <figcaption>국립김해박물관(1998년 7월 29일 개관). 상설전시는 1층 《가야로 가는 길》, 2층 《가야와 가야 사람들》.
+        <span class="credit">사진: hyolee2 · CC BY-SA 3.0 · 2012</span></figcaption>
+    </figure>
+  </div>
+
+  <h3 id="s3-4">넷. 철의 왕국 가야</h3>
+  <p class="col"><span class="tag">고고</span> 한반도 남부의 초기 철기는 전부 수입품이었다고 보며, 3세기 이후 자체 생산하는 취락이 늘고 4세기에는 제련을 포함한 모든 공정이 확인된다는 설명이 있다. 가야 지역에서는 김해 하계리와 창원 봉림동에서 제련 공정이 확인되었다. 가야 무덤에는 철제 갑옷, 투구, 말 장식이 많이 묻힌다.</p>
+  <p class="col"><span class="tag">고고</span> <strong>덩이쇠(철정, 鐵鋌)</strong>는 철기를 만들기 위한 철 소재다. 대성동에서는 29호분의 도끼형(납작도끼) 덩이쇠와 2호·23호분의 덩이쇠가 나왔다. 지역 사이에서 화폐처럼 쓰였다고 보는 견해가 있다.</p>
+  <p class="col"><span class="tag">고고</span> 『삼국지』 변진 조는 나라에서 철이 나며 한·예·왜가 와서 가져가고, 매매에 철을 쓴다는 취지로 적는다(요지). 다만 『삼국지』의 ‘철 생산’ 기록과 제련 흔적의 시기를 어떻게 맞출지에는 해석 차이가 있다. “가야는 철로 번성했다”는 말은 쓰되 “철 화폐를 썼다”는 말은 ‘그렇게 보는 견해가 있다’로 낮춘다.</p>
+  <figure class="portrait">
+    <img src="photos/armor.jpg" width="1600" height="2400" loading="lazy" alt="가야 시대의 철제 갑옷과 투구가 전시된 모습">
+    <figcaption>가야의 철제 갑옷과 투구. 국립중앙박물관(서울) 가야 전시실 소장·전시품이다. 대성동 출토품이 아니므로 “가야 철제 무구의 예”로만 소개한다.
+      <span class="credit">사진: Gary Lee Todd · CC0 · 2015</span></figcaption>
+  </figure>
+
+  <h3 id="s3-5">다섯. 봉황동 유적, 사는 사람들의 가야</h3>
+  <p class="col">무덤이 지배층의 죽음을 보여 준다면 봉황동 유적은 사는 모습을 보여 준다. 1963년 사적 제2호 ‘김해 회현리 패총’으로 지정되었고(조개더미 유적), 이후 봉황대와 봉황토성을 아우르는 ‘봉황동 유적’이 되었다. 구릉 중턱에서 방어 시설로 보는 환호, 기저 너비 약 14m·남은 높이 약 2.4m의 토성, 서쪽 구릉 바깥의 고상창고 관련 시설, 성 안의 선착장 시설이 확인되었다. 중국 신(新)나라 때 화폐 ‘화천’이 나와 중국과의 교류를 짐작하게 한다. 이 땅은 금관가야 왕성으로 보는 견해가 있으나 아직 추정 단계다(확인 필요).</p>
+  <figure>
+    <img src="photos/bonghwang.jpg" width="2400" height="1800" loading="lazy" alt="물가에 놓인 복원 배와 나무 데크, 뒤쪽의 짚으로 이은 복원 고상가옥">
+    <figcaption>봉황동 유적 공원의 복원 시설. 고상 건물과 배, 물가 데크는 발굴 결과를 바탕으로 한 복원물이다(원래 유구가 아님).
+      <span class="credit">사진: Donggeon · CC BY-SA 4.0 · 2015</span></figcaption>
+  </figure>
+
+  <h3 id="s3-6">여섯. 구지봉과 구지가</h3>
+  <p class="col">구지봉은 거북의 모양을 닮았다 하여 구수봉·구봉이라고도 불린다. 설화에서는 구간(九干)과 백성이 이곳에서 수로왕을 맞이하며 노래를 불렀다고 한다. 그 노래(구지가)는 거북에게 머리를 내놓으라 위협하는 내용의 고대 가요다. 한 해설은 이를 우리나라 최초의 서사시로 평가하지만, 노래의 성격은 국문학계 논의가 이어지므로 ‘가장 오래된 노래 가운데 하나’ 정도로 말한다(확인 필요). 정상 고인돌 상석의 ‘구지봉석(龜旨峯石)’ 글씨는 한석봉이 썼다는 전설이 있다. 일본 신화의 천손강림과 연결해 보는 견해도 있다.</p>
+  <figure>
+    <img src="photos/gujibong.jpg" width="739" height="513" loading="lazy" alt="주택가와 아파트 사이에 소나무 숲으로 덮인 야트막한 구릉">
+    <figcaption>소나무 숲으로 덮인 구지봉 일대. 주택과 아파트 단지에 둘러싸인 낮은 구릉이다(촬영 연대 오래됨, 지금은 주변이 달라졌을 수 있음).
+      <span class="credit">사진: 국가유산청(Korea Heritage Service) · CC BY-SA 4.0 · 2001</span></figcaption>
+  </figure>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">이야기의 흐름에 맞춘 제안이다. 먼저 박물관에서 ‘가야는 어떤 나라였나’를 잡고, 대성동 언덕에서 무덤으로 확인하고, 능에서 설화로 건너갔다가, 봉황동에서 살던 모습을 보고, 마지막에 건국 신화의 출발점 구지봉에서 닫는다. 정차 지점 사이의 거리·이동 방법은 이번 조사에서 확인하지 못했다. 방문 전 지도 앱으로 확인한다(확인 필요).</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">번호</th><th scope="col">정차 지점</th><th scope="col">보이는 것 하나</th><th scope="col">앞 이야기와 연결 · 다음으로 이어 할 말</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1</th><td>국립김해박물관<br>(가야의길 190)</td><td>상설전시 1층 《가야로 가는 길》에서 2층 《가야와 가야 사람들》로 올라가는 흐름. 철기 전시는 ‘확인 필요’</td><td>연결: 1절 5줄 중 5번(철). 이어 할 말: “방금 본 유물들이 나온 무덤이 바로 근처 언덕에 있습니다. 걸어서 올라가 보겠습니다.”</td></tr>
+        <tr><th scope="row">2</th><td>대성동고분박물관과 대성동고분군<br>(가야의길 126)</td><td>구릉 능선부와 평지의 높이 차. 지배층의 큰 무덤은 능선에, 목관묘는 평지에 있었다</td><td>연결: 3절 ‘셋’(무덤이 말해 주는 것). 이어 할 말: “여기는 고고학이 말한 가야입니다. 이제는 이야기가 말한 가야, 시조의 능으로 가겠습니다.”</td></tr>
+        <tr><th scope="row">3</th><td>수로왕릉<br>(가락로93번길 26)</td><td>납릉정문의 쌍어문(신어상)과 왕릉 구역의 숭선전</td><td>연결: 3절 ‘둘’(허왕후, 쌍어문은 해석). 이어 할 말: “왕비의 도래 이야기는 바닷길 이야기이기도 합니다. 이 나라가 실제로 바닷길 위에서 어떻게 살았는지 보러 갑니다.”</td></tr>
+        <tr><th scope="row">4</th><td>봉황동 유적<br>(가락로63번길 51)</td><td>복원된 고상가옥과 배, 물가 데크, 그 뒤 구릉(봉황토성 쪽)</td><td>연결: 3절 ‘다섯’(생활 유적, 선착장·화천). 이어 할 말: “왕비가 배로 왔다는 이야기 속 그 바다가 이 근처였을 것이라고 말하는 이들도 있습니다(추정). 왕비의 능으로 가 보겠습니다.”</td></tr>
+        <tr><th scope="row">5</th><td>수로왕비릉<br>(구산동)</td><td>능 앞 비석의 ‘보주태후’ 호와, 파사석탑이라 전하는 돌</td><td>연결: 2절 연표 48년 항목. 이어 할 말: “이야기의 첫 장면, 수로왕이 내려왔다는 언덕으로 갑니다.”</td></tr>
+        <tr><th scope="row">6</th><td>구지봉<br>(구산동)</td><td>정상 고인돌과 ‘구지봉석’ 글씨(한석봉 전설)</td><td>연결: 1절 질문(“신화와 발굴은 같은 말을 하는가”). 닫는 말: “이 언덕의 고인돌은 건국 신화보다 오래된 무덤입니다. 신화는 이 땅에 새로운 이야기를 얹은 것입니다.”</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+  <h3 id="s5-1">먼저 본문을 가리고</h3>
+  <p class="col">1절의 질문 “신화와 발굴은 같은 말을 하고 있을까요?”에 자기 말로 먼저 답해 본다. 막히면 3절 첫째 표를 다시 연다.</p>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“김해는 약 2천 년 전 바닷가에서 철을 다루며 번성한 금관가야의 중심입니다. 전해 오는 이야기로는 서기 42년 구지봉에서 수로왕이 내려왔고, 48년에 인도에서 왕비가 배로 왔다고 합니다. 그런데 이 언덕을 실제로 파 보니 철과 청동솥, 일본에서 온 물건이 나왔어요. 오늘은 이야기와 발굴, 둘이 어떻게 만나는지 걸어 보겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <div class="terms-box col">
+    <p><strong>[대성동 언덕에서]</strong> “지금 서 있는 언덕이 2023년 유네스코 세계유산이 된 가야고분군 일곱 곳 중 하나입니다. 이 언덕에는 1세기부터 5세기까지 무덤이 이어집니다. 높은 곳에는 큰 무덤, 아래 평지에는 평범한 사람들의 무덤이 있었어요. 큰 무덤에서는 북쪽에서 온 청동솥, 바다 건너 일본계 청동기, 중국 거울이 나왔습니다.” <em>(줄이려면 여기까지)</em></p>
+    <p>“또 큰 무덤 바닥에는 덩이쇠가 깔려 있었습니다. 철 덩어리입니다. 중국 역사책에는 이 지역에서 한·예·왜가 철을 가져가고, 거래에 철을 쓴다고 적혀 있습니다. 철이 돈처럼 쓰였다고 보는 학자도 있습니다.” <em>(줄일 대목: 『삼국지』 인용)</em></p>
+    <p><strong>[수로왕릉에서]</strong> “이제 이야기 쪽으로 가 보겠습니다. 수로왕릉입니다. 『삼국유사』에 따르면 수로왕은 서기 42년 하늘에서 내려와 이 나라를 열었고, 48년 아유타국 공주 허황옥이 배로 와서 왕비가 되었다고 합니다. 아유타국이 어딘지는 기록에 없고, 인도 아요디아라고 보는 분도 있고 후대에 덧붙은 이야기라고 보는 분도 있습니다.” <em>(줄일 대목: 학설 나열)</em></p>
+    <p>“오늘 걸으면서 기억해 주실 것은 하나입니다. 이야기는 ‘금관가야가 어떻게 기억되는가’, 발굴은 ‘금관가야가 어떻게 살았는가’를 알려 줍니다. 둘 다 이 땅의 가야입니다.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답(근거)</th><th scope="col">꼬리 질문과 답</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">허왕후는 정말 인도에서 왔나요?</th><td>『삼국유사』는 아유타국 공주라고 적지만 아유타국의 위치는 적지 않았다. 아요디아설, 태국 아유타야설(가능성 낮음), 일본 관련설, 불교 윤색설이 있고 확정된 답은 없다(3절 ‘둘’).</td><td><strong>쌍어문은 그 증거 아닌가요?</strong> 쌍어문과 남인도 왕조를 잇는 해석은 『삼국유사』에 없는 후대의 해석이다. 증거로 쓰기보다 “그런 해석도 있다”로 말한다.<br><strong>김해 허씨는요?</strong> 설화에서 두 아들이 어머니의 성을 따랐다는 이야기가 김해 허씨 유래와 연결된다.</td></tr>
+        <tr><th scope="row">수로왕릉 안에 정말 수로왕이 묻혔나요?</th><td>능은 조선 초에 황폐했다가 1446년 보호구역 확대, 1580년 후손 허수의 대대적 정비로 지금 모습이 되었다. 능 안을 발굴해 피장자를 확인했다는 자료는 이번에 찾지 못했다(확인 필요).</td><td><strong>그럼 대성동 무덤이 수로왕 무덤인가요?</strong> 대성동 묘역은 1~5세기에 걸치므로 특정 무덤을 시조에 맞출 근거가 없다고 답한다.</td></tr>
+        <tr><th scope="row">가야가 왜 ‘철의 왕국’인가요?</th><td>가야 지역에서 제련 공정이 확인되었고(김해 하계리, 창원 봉림동), 무덤에 갑옷·투구·덩이쇠가 많이 묻힌다. 『삼국지』 변진 조도 철의 거래를 적는다(3절 ‘넷’).</td><td><strong>철이 화폐였나요?</strong> 덩이쇠가 지역 간 화폐 구실을 했다고 보는 견해가 있다. 확정이 아님을 밝힌다.<br><strong>철은 가야에서만 났나요?</strong> 초기 철기는 수입품이었고 3세기 이후 자체 생산이 늘었다는 설명이 있다.</td></tr>
+        <tr><th scope="row">순장은 정말 했나요?</th><td>57호분에서 순장자 3명이 확인되었다. 4~5세기 큰 무덤에서는 3~6인 순장이 특징이라고 설명한다. 29호분은 인골이 없어 정황 추정이다.</td><td><strong>누구를 묻었나요?</strong> 이번 자료에서는 순장된 이들의 신분을 확인하지 못했다(확인 필요).</td></tr>
+        <tr><th scope="row">가야는 왜 사라졌나요?</th><td>가야는 국가 단계로 발전하지 못하고 신라에 통합되었다는 서술이 있다(한국민족문화대백과 ‘철기’). 금관가야 병합 연도는 확인 필요.</td><td><strong>왜 하나로 뭉치지 못했나요?</strong> 7곳의 고분군이 각각 다른 지역 세력이었다는 세계유산 평가(연맹 체제)를 근거로 ‘연맹’으로 말한다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-5">부산 비교: 복천동고분군</h3>
+  <p class="col">부산에도 가야권 무덤군이 있다. 동래구 복천동고분군은 1981년 사적으로 지정되었고(옛 제273호), 유적 발굴 현장 위에 세운 국내 최초의 박물관인 복천박물관(1996년 10월 5일 개관)이 옆에 있다. 1996년 기준 무덤 113기가 확인되었고 가야 토기, 철제 무기, 갑옷, 투구, 금동관 등 약 1만 점이 나왔다. 복천동고분군은 세계유산 「가야고분군」 7곳에는 들어 있지 않다. 한국민족문화대백과 서술에 따르면 김해 대성동에서는 이후 큰 무덤이 만들어지지 않고, 큰 무덤은 강 건너 부산 복천동과 연산동에 만들어졌다. 부산 손님이라면 “김해 지배층 무덤이 줄어드는 시기에 부산 동래에서 큰 무덤이 이어졌다”는 점을 꺼내 볼 만하다(해석은 학계 논의이므로 질문으로 던진다).</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">김해 대성동고분군</th><th scope="col">부산 복천동고분군</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">지정</th><td>사적 1991년 1월 9일(옛 제341호)</td><td>사적 1981년(옛 제273호)</td></tr>
+        <tr><th scope="row">세계유산 「가야고분군」</th><td>7곳 중 하나</td><td>포함되지 않음</td></tr>
+        <tr><th scope="row">박물관</th><td>대성동고분박물관(가야의길 126)</td><td>복천박물관(1996년 개관, 동래구)</td></tr>
+        <tr><th scope="row">관람</th><td>무료. 월요일·1월 1일·설·추석 당일 휴관(김해시)</td><td>무료. 월요일·1월 1일 휴관(한국관광공사 영문)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+  <p class="col">출장 전에 아래 두 가정으로 일정을 한 번 써 본다. 시간은 이 자료가 정한 값이 아니라 연습용 가정이다. 현장 이동 시간은 방문 전 지도 앱으로 확인한다(확인 필요).</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">상황</th><th scope="col">보여 줄 지점</th><th scope="col">생략·줄이기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">예정 시간 모두 사용(반나절 가정)</th><td>4절 1~6 모두. 박물관 → 대성동 → 수로왕릉 → 봉황동 → 비릉 → 구지봉</td><td>없음. 3분 해설 전체 사용</td></tr>
+        <tr><th scope="row">20분 줄이기</th><td>대성동 언덕(2), 수로왕릉(3), 구지봉(6)을 남긴다. 고고학·신화·출발점이 모두 남는다</td><td>봉황동(4)과 비릉(5)을 생략. 비릉은 허왕후 이야기를 수로왕릉에서 이어 말하고, 봉황동은 대성동에서 ‘생활 유적도 있다’고 한 문장으로 소개</td></tr>
+        <tr><th scope="row">손님 관심사별</th><td>역사·고고학: 박물관, 대성동<br>신화·설화: 수로왕릉, 구지봉<br>가족·어린이: 봉황동(복원 고상가옥·배)<br>사진: 수로왕릉, 구지봉</td><td>관심 밖 지점은 한 문장으로 소개하고 지나간다</td></tr>
+        <tr><th scope="row">우천·혼잡</th><td>실내: 국립김해박물관, 대성동고분박물관</td><td>구지봉(야외 언덕, 우천 시 미끄러울 수 있음)과 봉황동 야외 산책을 줄인다. 설·추석 연휴 개관 여부는 확인 필요</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s6-1">부산에서 가는 길</h3>
+  <ul class="col">
+    <li><strong>대중교통:</strong> 부산김해경전철(사상역 기점). 수로왕릉 쪽은 수로왕릉역, 국립김해박물관 쪽은 박물관역을 쓴다. 박물관역에서 국립김해박물관까지 도보 약 8분이라는 안내가 있다(블로그 자료, 확인 필요). 부산 도심에서의 소요 시간과 요금은 확인 필요.</li>
+    <li><strong>차:</strong> 부산 출발 소요 시간은 시간대에 따라 달라 확인 필요. 단체 버스의 하차·주차 위치는 지점마다 방문 전에 전화로 확인한다(확인 필요).</li>
+    <li><strong>하차·대기·재집결:</strong> 박물관 → 대성동은 가야의길을 따라 이어진다. 재집결 장소와 시각을 정차 때마다 말해 둔다. 화장실·식사는 지점별 시설을 방문 전에 확인한다(이번 조사에서 확인하지 못했다).</li>
+  </ul>
+  <h3 id="s6-2">운영 정보 (확인일 2026-12-10, 방문 전 다시 확인)</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">지점</th><th scope="col">시간·휴관·요금</th><th scope="col">확인처</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">국립김해박물관</th><td>상설전시 09:00~18:00(입장 마감 17:30), 월요일 휴관, 무료로 안내됨. 이는 비공식 자료이고 공식 홈페이지는 이번에 열람하지 못했다(확인 필요)</td><td>국립김해박물관 055-320-6800, gimhae.museum.go.kr</td></tr>
+        <tr><th scope="row">대성동고분박물관</th><td>09:00~18:00, 월요일·1월 1일·설·추석 당일 휴관, 무료. 수능일에 시간 조정 안내</td><td>김해시 대성동고분박물관 055-350-0401(해설 055-350-0410)</td></tr>
+        <tr><th scope="row">수로왕릉·비릉</th><td>3·10월 08:00~19:00, 4~9월 08:00~20:00, 11~2월 09:00~18:00, 무료(김해시 안내. 다른 사이트는 시간이 달라 확인 필요)</td><td>수로왕릉 055-332-1094</td></tr>
+        <tr><th scope="row">봉황동 유적</th><td>상시 개방, 무료(김해시 자료)</td><td>대성동고분박물관 사적지관리팀 055-331-2360</td></tr>
+        <tr><th scope="row">구지봉</th><td>이번 조사에서 개방 시간·요금을 확인하지 못했다(확인 필요)</td><td>김해시</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <p class="col">유네스코 공식 영문 명칭 ‘Gaya Tumuli’를 아는 것이 가장 중요하다. 나머지는 영문 안내에 흔히 쓰이는 표기이며, 공식 영문 표기 확인이 필요한 항목은 ‘관례 표기’로 적었다.</p>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>가야고분군(세계유산)</td><td>Gaya Tumuli (UNESCO World Heritage, serial property of seven tomb groups)</td></tr>
+        <tr><td>김해 대성동 고분군</td><td>Daeseong-dong Tumuli (Gimhae)</td></tr>
+        <tr><td>금관가야 · 가락국</td><td>Geumgwan Gaya · Garak Kingdom (관례 표기)</td></tr>
+        <tr><td>가야</td><td>Gaya (also written Kaya), a confederacy of small states</td></tr>
+        <tr><td>삼국유사 · 가락국기</td><td>Samguk Yusa · Garakgukgi (관례 표기)</td></tr>
+        <tr><td>김수로왕 · 허황옥(허왕후)</td><td>King Suro · Queen Heo Hwang-ok (관례 표기)</td></tr>
+        <tr><td>수로왕릉 · 수로왕비릉</td><td>Royal Tomb of King Suro · Tomb of Queen Heo (관례 표기)</td></tr>
+        <tr><td>구지봉 · 구지가</td><td>Gujibong Peak · Gujiga (관례 표기)</td></tr>
+        <tr><td>쌍어문(신어상)</td><td>twin-fish motif</td></tr>
+        <tr><td>덩이쇠(철정)</td><td>iron ingot (deongi-soe)</td></tr>
+        <tr><td>덧널무덤(목곽묘)</td><td>wooden-chamber tomb</td></tr>
+        <tr><td>순장</td><td>accompanying (human) sacrifice burial</td></tr>
+        <tr><td>고인돌(지석묘)</td><td>dolmen</td></tr>
+        <tr><td>패총(조개더미)</td><td>shell midden</td></tr>
+        <tr><td>고상가옥</td><td>raised-floor house</td></tr>
+        <tr><td>사적</td><td>Historic Site</td></tr>
+        <tr><td>국립김해박물관</td><td>Gimhae National Museum</td></tr>
+        <tr><td>대성동고분박물관</td><td>Daeseong-dong Tumuli Museum</td></tr>
+        <tr><td>복천박물관(부산)</td><td>Busan Bokcheon Museum (한국관광공사 영문)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 먼저 자기 말로 답한 뒤, 눌러서 요점을 확인한다.</p>
+  <details class="col">
+    <summary>1. 「가야고분군」에 들어 있는 7곳을 말하고, 김해에서 그에 해당하는 곳을 가리켜 보라.</summary>
+    <p>김해 대성동, 함안 말이산, 합천 옥전, 고령 지산동, 고성 송학동, 남원 유곡리·두락리, 창녕 교동·송현동. 2023년 9월 17일 한국의 16번째 세계유산으로 등재. 김해는 대성동고분군(국가유산포털: 사적 김해 대성동 고분군, 1991년 1월 9일 지정). 근거: 9절 정책뉴스·국가유산포털.</p>
+  </details>
+  <details class="col">
+    <summary>2. 신화(설화)와 고고학 근거를 한 쌍씩 짝지어 말하라.</summary>
+    <p>설화: 서기 42년 구지봉에서 수로왕 강림, 48년 허황옥 도래(『삼국유사』 「가락국기」). 고고: 대성동 1~5세기 무덤군, 29호분 청동솥·덩이쇠, 일본계 파형동기, 봉황동 선착장·화천. 둘은 겹치지만 하나가 다른 하나를 증명하지는 않는다. 근거: 3절 첫째 표.</p>
+  </details>
+  <details class="col">
+    <summary>3. “허왕후는 인도에서 왔다”는 질문에 어떻게 답하겠는가?</summary>
+    <p>『삼국유사』는 아유타국 공주라고 하지만 위치를 적지 않았다. 아요디아설, 태국 아유타야설, 일본 관련설, 불교 윤색설이 있고 확정 정설은 없다. 쌍어문을 남인도와 잇는 해석은 후대의 해석이다. 근거: 3절 ‘둘’.</p>
+  </details>
+  <details class="col">
+    <summary>4. 대성동 구릉에서 무덤의 위치가 말해 주는 사회 구조는?</summary>
+    <p>큰 덧널무덤은 능선부, 목관묘는 주변 평지에 놓여 지배층과 피지배층의 묘역이 따로 조성되었다. 근거: 대성동고분박물관 발굴 요약(3절 ‘셋’).</p>
+  </details>
+  <details class="col">
+    <summary>5. 덩이쇠는 무엇이고, 어떤 점을 조심해서 말해야 하는가?</summary>
+    <p>철기를 만드는 철 소재다. 29호분 바닥에 깔려 있었고 2호·23호분에서도 나왔다. 지역 간 화폐 구실을 했다고 보는 견해가 있다는 선까지만 말한다. 근거: 3절 ‘넷’.</p>
+  </details>
+  <details class="col">
+    <summary>6. 부산의 복천동고분군을 김해와 비교해 한 문장으로 말하라.</summary>
+    <p>복천동고분군은 가야권이지만 세계유산 7곳에는 없고, 대백과는 김해에서는 큰 무덤이 줄고 복천동·연산동에 큰 무덤이 만들어졌다고 서술한다. 해석은 학계 논의다. 근거: 5절 비교.</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <p class="col">2026년 12월 10일에 열람했다. 아래 표의 ‘2차’는 위키백과·언론·블로그처럼 공식 자료가 아닌 것으로, 해설에 쓰기 전 공식 자료로 한 번 더 확인한다. 국가유산청 공식 페이지의 본문이 열리지 않아 ‘확인 필요’로 둔 항목이 있다.</p>
+  <h3 id="s9-1">주장별 원자료</h3>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>가야고분군 7곳, 2023. 9. 17. 등재, 16번째 세계유산, 2013 잠정목록·2021 신청·2023. 5 권고</td><td><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148920396">대한민국 정책브리핑 ‘가야고분군 한국 16번째 유네스코 세계유산 등재’</a></td></tr>
+        <tr><td>세계유산 기준 (iii), 등재 일반</td><td>검색 요약(2차). 유네스코 원문(whc.unesco.org/en/list/1666)은 이번에 열리지 않아 확인 필요</td></tr>
+        <tr><td>대성동고분군 지정(사적, 1991. 1. 9., 김해시 대성동 434, 56,762㎡, 금관가야시대)</td><td><a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?VdkVgwKey=13%2C03410000%2C38&amp;pageNo=1_1_1_0">국가유산포털 ‘사적 김해 대성동 고분군’</a></td></tr>
+        <tr><td>대성동 연대(2~6세기 사용·4~5세기), 29호분 3세기 후반, 덩이쇠·청동솥·파형동기, 순장 3~6인, 복천동·연산동</td><td><a href="https://encykorea.aks.ac.kr/Article/E0010976">한국민족문화대백과사전 ‘김해 대성동 고분군’</a></td></tr>
+        <tr><td>대성동 발굴 10차례, 29호 3세기 말·4세기 후반 39호분, 57호 순장 3명, 5·7·10차 성과, 지배층·피지배층 묘역</td><td><a href="https://www.gimhae.go.kr/06040/06063/06638.web">김해시 대성동고분박물관 발굴 안내</a></td></tr>
+        <tr><td>대성동고분박물관 시간·휴관·주소·전화</td><td><a href="https://www.gimhae.go.kr/ds.web">김해시 대성동고분박물관</a></td></tr>
+        <tr><td>수로왕릉(옛 제73호, 1963. 1. 21., 61,784㎡), 1446·1580년 정비</td><td><a href="https://ko.wikipedia.org/wiki/김해_수로왕릉">위키백과 ‘김해 수로왕릉’</a>(2차)</td></tr>
+        <tr><td>수로왕릉 운영 시간·납릉정문 쌍어문·숭선전</td><td><a href="https://www.gimhae.go.kr/00204/00049/02596.web?amode=view&amp;idx=265&amp;">김해시 문화관광 수로왕릉</a>(검색 요약, 확인 필요)</td></tr>
+        <tr><td>수로왕비릉(옛 제74호, 1963. 1. 21.), 파사석탑, 1647년 비석</td><td><a href="https://ko.wikipedia.org/wiki/김해_수로왕비릉">위키백과 ‘김해 수로왕비릉’</a>(2차)</td></tr>
+        <tr><td>구지봉(옛 제429호, 2001. 3. 7.), 정상 고인돌, 구지봉석, 구지가</td><td><a href="https://ko.wikipedia.org/wiki/구지봉">위키백과 ‘구지봉’</a>(2차). 지정은 국가유산포털로 확인 필요</td></tr>
+        <tr><td>허황옥 설화와 학설 구분, 가락국기 성격</td><td><a href="https://ko.wikipedia.org/wiki/허황옥">위키백과 ‘허황옥’</a> · <a href="https://ko.wikipedia.org/wiki/가락국기">‘가락국기’</a>(2차). 『삼국유사』 원문·한국민족문화대백과 확인 권장</td></tr>
+        <tr><td>봉황동 유적 지정·구조·연대, 토성 축조 시기 논쟁</td><td><a href="https://encykorea.aks.ac.kr/Article/E0077674">한국민족문화대백과사전 ‘봉황동 유적’</a> · <a href="https://ko.wikipedia.org/wiki/김해_봉황동_유적">위키백과</a>(2차)</td></tr>
+        <tr><td>철기·덩이쇠 화폐 견해·가야 제련·『삼국지』 변진 철 기록</td><td><a href="https://encykorea.aks.ac.kr/Article/E0056110">한국민족문화대백과사전 ‘철기’</a> · 『삼국지』 위서 동이전 변진 조(요지는 2차 인용)</td></tr>
+        <tr><td>국립김해박물관 개관·전시 구성·소장 규모</td><td><a href="https://ko.wikipedia.org/wiki/국립김해박물관">위키백과 ‘국립김해박물관’</a>(2차)</td></tr>
+        <tr><td>복천동고분군·복천박물관</td><td><a href="https://encykorea.aks.ac.kr/Article/E0069331">한국민족문화대백과사전 ‘복천박물관’</a> · <a href="https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=82033">한국관광공사 영문 ‘Busan Bokcheon Museum’</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s9-2">운영 정보 확인일</h3>
+  <p class="col">6절 표의 모든 운영 정보는 2026-12-10에 확인한 검색·웹 자료이며, 공식 사이트가 열리지 않은 항목은 ‘확인 필요’로 적었다. 방문 전에 전화로 다시 확인한다.</p>
+  <h3 id="s9-3">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>대성동고분군 구릉</td><td>Donggeon</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Tumuli_in_Daeseong-dong.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>수로왕릉</td><td>Kwj2772</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Suro_Tomb.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>수로왕비릉</td><td>Rémi Cormier</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Queen_Suro_Tomb.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>대성동 일대 둥근 지붕 건물</td><td>Xiquinho Silva</td><td><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Daeseong-dong_Tumuli.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>국립김해박물관</td><td>hyolee2</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Gimhae_national_museum.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>가야 철제 갑옷과 투구</td><td>Gary Lee Todd</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Gaya_Confederacy_Iron_Armor_%26_Helmet.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>봉황동 유적 복원 시설</td><td>Donggeon</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Historic_Sites_in_Bonghwang-dong,_Gimhae.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>구지봉</td><td>국가유산청(Korea Heritage Service)</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:김해_구지봉.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 경남 김해 가야 유적</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

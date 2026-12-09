@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="tongdosa">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgcufcj">
+<script src="../app/data.js?v=mxgcufcj" defer></script>
+<script src="../app/app.js?v=mxgcufcj" defer></script>
+<title>통도사 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 통도사 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+details { border: 1px solid var(--line); padding: 0.75rem 1rem; }
+details summary { cursor: pointer; font-weight: 700; }
+details p { margin-top: 0.6rem; }
+ul ul { margin-top: 0.3rem; }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">통도사</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="tongdosa">
+  <div class="g-hero"><img src="photos/daeungjeon.jpg" alt=""></div>
+  <h1 class="g-q">부처님을 모시는 절의 가장 큰 법당에, 왜 부처님 상이 없을까요?</h1>
+  <p class="g-lede">맨 위 사진에서 먼저 볼 곳은 대웅전의 지붕선이다. 지붕이 ‘丁’자 모양으로 꺾여 있어 한 면만 정면인 보통 법당과 다르게 보인다. 건물 앞에서 한 바퀴 돌면 네 면에 각각 다른 이름의 현판이 걸려 있다. 문 안으로 들어가도 모셔진 불상은 없다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>646년, 자장율사가 영축산 자락에 창건했다(643년 당나라에서 귀국, 사리·가사·대장경을 가져옴).</span></summary></details></li><li><details><summary><span class="g-num soft">2</span><span>통도사는 불보사찰이다.</span></summary><p>해인사는 법보(팔만대장경), 송광사는 승보(16국사).</p></details></li><li><details><summary><span class="g-num soft">3</span><span>대웅전에는 불상이 없다.</span></summary><p>뒤의 금강계단(사리탑)이 실질적인 정전이다. 대웅전과 금강계단은 함께 국보다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>가람은 상로전·중로전·하로전 세 마당이 동쪽 일주문에서 서쪽으로 길게 이어진다.</span></summary></details></li><li><details><summary><span class="g-num soft">5</span><span>2018년 유네스코 세계유산 「산사, 한국의 산지승원」에 포함되었다(7곳 중 하나).</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기: 삼보사찰, 금강계단, 세 마당</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 경남 양산</p>
+  <h1>통도사(通度寺)<small>불상 없는 법당 뒤, 부처의 진신사리를 모신 불보사찰</small></h1>
+  <figure>
+    <img src="photos/daeungjeon.jpg" width="2400" height="1515" alt="통도사 대웅전. 정면의 건물 뒤로 금강계단이 이어진다">
+    <figcaption>통도사 대웅전. 이 건물 안에는 불상이 없다.
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기: 삼보사찰, 금강계단, 세 마당</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 설명이 달라 현장에서 단정하지 말아야 할 내용이다. 어떤 출처가 무엇이라고 하는지는 해당 대목의 노란 상자와 9절에 적었다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <div class="terms-box col">
+    <p><strong>이 장의 질문</strong></p>
+    <p>“부처님을 모시는 절의 가장 큰 법당에, 왜 부처님 상이 없을까요?”</p>
+  </div>
+  <p class="col">답은 건물 바로 뒤에 있다. 통도사는 자장율사가 당나라에서 가져온 부처의 진신사리를 모신 절이고, 사리를 모신 자리가 금강계단이다. 법당이 불상 대신 그 사리탑을 향하고 있으므로 따로 불상을 둘 이유가 없다. 이 이야기가 통도사가 ‘삼보사찰 가운데 불보(佛寶)사찰’로 불리는 까닭이기도 하다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>경상남도 양산시 하북면 통도사로 108, 영축산 남쪽 기슭</td></tr>
+        <tr><th scope="row">소속</th><td>대한불교조계종 제15교구 본사</td></tr>
+        <tr><th scope="row">창건</th><td>646년(신라 선덕여왕 15) 자장율사</td></tr>
+        <tr><th scope="row">지정</th><td>국보 「양산 통도사 대웅전 및 금강계단」(1997), 경상남도 기념물 「양산 통도사」, 보물 여러 건 (3절)</td></tr>
+        <tr><th scope="row">세계유산</th><td>2018년 「산사, 한국의 산지승원」 7곳 가운데 하나</td></tr>
+        <tr><th scope="row">입장</th><td>무료(2023. 5. 4.부터). 운영 정보는 6절</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">통도사 이야기의 줄기는 ‘사리를 모시기 위해 세운 절이 전란을 겪고도 그 사리를 지켜 냈다’는 것이다. 해설에서는 아래 표의 <strong>굵은 글씨</strong> 사건을 뼈대로 삼으면 된다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">신라·고려: 창건과 확장</th></tr>
+        <tr><td class="year">643</td><td>자장율사가 당나라에서 귀국. 불사리·가사·대장경 400여 함을 가져옴</td></tr>
+        <tr><td class="year">646</td><td><strong>통도사 창건</strong>. 사리를 모시는 계단(금강계단)이 통도사 창건의 근거</td></tr>
+        <tr><td class="year">1235</td><td>김이생·유석이 석종을 들어 올린 기록(금강계단)</td></tr>
+        <tr><td class="year">1305</td><td>일주문·불이문 창건(대백과 기록)</td></tr>
+        <tr><td class="year">1379</td><td>왜구의 침입으로 사리와 가사를 피신시킴</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">조선: 전란과 재건</th></tr>
+        <tr><td class="year">1592~98</td><td><strong>임진왜란</strong>. 전란 중 사리를 나누어 피신시킴 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1603</td><td><strong>금강계단 복구</strong>(휴정의 지시로 계단을 고쳐 사리를 다시 안치했다고 전함)</td></tr>
+        <tr><td class="year">1645</td><td><strong>대웅전 중건</strong>(대백과 기준) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1706</td><td>세존비각 건립</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">근현대: 보존과 세계유산</th></tr>
+        <tr><td class="year">1919</td><td>금강계단 중수</td></tr>
+        <tr><td class="year">1950</td><td>한국전쟁 때 부상병을 위한 야전병원으로 쓰임</td></tr>
+        <tr><td class="year">1997</td><td><strong>대웅전 및 금강계단 국보 지정</strong></td></tr>
+        <tr><td class="year">1998. 10.</td><td>성보박물관 신축 박물관 개관(대백과 기준)</td></tr>
+        <tr><td class="year">2011 · 2014</td><td>영산전 벽화(2011. 4. 29.), 영산전·대광명전(2014. 6. 5.) 보물 지정</td></tr>
+        <tr><td class="year">2018</td><td><strong>유네스코 세계유산</strong>(「산사, 한국의 산지승원」)</td></tr>
+        <tr><td class="year">2023. 5. 4.</td><td>입장료 폐지(무료 입장)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s2-1">무엇이 남았나</h3>
+  <p class="col">지금 경내 건물 대부분은 임진왜란 이후에 다시 지은 것이다. 대웅전의 현재 건물은 17세기 중건이고(1645년), 금강계단은 석종 모양 사리탑 구조가 오래 이어져 왔다. 전란 때마다 사리를 피신시키고 복구한 기록이 거듭 남아 있다는 점이 통도사 해설의 핵심이다. ‘건물은 고쳐 지어도 모시는 대상은 바뀌지 않았다’고 말할 수 있다.</p>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>임진왜란 때 경내가 어디까지 불탔는지는 자료마다 다르다. 한국민족문화대백과사전은 불탄 대웅전을 1645년에 중건했다고 쓰고, 영어 위키백과는 대웅전만 남았다고 쓴다. 대웅전 중건 연도도 대백과는 1645년, 서울신문(2006)은 1664년으로 적는다. 현장에서는 “17세기 중반에 다시 지었다”고 말하고 연도는 국가유산 안내판을 따른다.</p>
+  </div>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기: 삼보사찰, 금강계단, 세 마당</h2>
+
+  <h3 id="s3-1">삼보사찰은 서로 무엇이 다른가</h3>
+  <p class="col">불교에서 귀하게 여기는 세 가지, 곧 부처(佛)·가르침(法)·승가(僧)를 삼보라 하고, 각각을 대표하는 큰 절을 삼보사찰이라 한다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col"></th><th scope="col">통도사</th><th scope="col">해인사</th><th scope="col">송광사</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보(寶)</th><td>불보(佛寶)</td><td>법보(法寶)</td><td>승보(僧寶)</td></tr>
+        <tr><th scope="row">근거</th><td>자장이 가져온 불사리를 금강계단에 봉안</td><td>고려대장경(팔만대장경)을 봉안</td><td>지눌의 정혜결사 이후 조선 초기까지 16명의 국사를 배출</td></tr>
+        <tr><th scope="row">소재</th><td>경남 양산</td><td>경남 합천</td><td>전남</td></tr>
+        <tr><th scope="row">핵심 볼거리</th><td>금강계단(사리탑), 불상 없는 대웅전</td><td>대장경판을 보관한 장경판전</td><td>(이 자료에서는 다루지 않음)</td></tr>
+        <tr><th scope="row">세계유산</th><td>2018 「산사, 한국의 산지승원」</td><td>장경판전은 별도 등재(1995, <span class="tag">확인</span>)</td><td>2018 일곱 곳에 들지 않음</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">‘통도사는 부처님, 해인사는 부처님의 말씀, 송광사는 스님들’이라고 한 줄로 정리해 주면 손님이 기억하기 쉽다. 같은 경남에 있는 통도사와 해인사는 일정을 따로 잡아야 하는 거리이므로, 삼보사찰 전체를 하루에 설명하려 하지 않는다.</p>
+
+  <h3 id="s3-2">금강계단: 지붕 아래가 아니라 뒤를 보라</h3>
+  <p class="col">‘금강계단(金剛戒壇)’은 계(戒)를 받는 단이면서 사리를 모신 자리다. 구조는 2중으로 쌓은 방형 단 위에 석종 모양 사리탑을 올린 단순한 형태다. 초층 너비는 약 990cm, 총높이는 약 300cm다(대백과). 대웅전 안쪽 북쪽 벽에 큰 창이 있어, 예배하는 사람이 그 창으로 사리탑을 바라보게 되어 있다.</p>
+  <figure>
+    <img src="photos/gyedan.jpg" width="1920" height="1280" loading="lazy" alt="대웅전 뒤쪽에 놓인 석종 모양의 사리탑과 둘러친 단">
+    <figcaption>금강계단의 사리탑. 법당은 이 탑을 향해 지어졌다.
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+  </figure>
+  <div class="terms-box col">
+    <p><strong>대웅전 네 면의 현판</strong></p>
+    <p>남쪽 ‘금강계단’, 동쪽 ‘대웅전’, 서쪽 ‘대방광전’, 북쪽 ‘적멸보궁’. 같은 건물이 보는 방향에 따라 네 가지 이름을 가진다. 실제로 사리를 마주 보는 쪽(남쪽 정면)이 금강계단이라는 점을 짚어 주면 ‘정전이 어디인가’ 질문에 답이 된다. 한 바퀴 돌며 현판을 하나씩 짚어 보게 하면 손님이 직접 확인할 수 있다.</p>
+  </div>
+  <figure>
+    <img src="photos/museum.jpg" width="1920" height="1122" loading="lazy" alt="통도사 성보박물관 외관">
+    <figcaption>통도사 성보박물관. 소장품은 1만여 점이다.
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+  </figure>
+
+  <h3 id="s3-3">세 마당: 상로전·중로전·하로전</h3>
+  <p class="col">통도사의 가람은 보통 절처럼 남북 축으로 놓이지 않고, 동쪽의 일주문에서 서쪽으로 개울을 따라 길게 이어진다. 그 가운데 세 개의 영역(마당)이 있다. 한국민족문화대백과사전의 분류는 다음과 같다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">마당</th><th scope="col">대표 건물</th><th scope="col">모시는 중심</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">하로전</th><td>영산전, 극락전, 약사전, 만세루, 영각, 범종각</td><td>석가모니와 그 일생을 모신 전각(영산전). 조선 시대 전형적인 배치로, 중심 건물은 영산전이다</td></tr>
+        <tr><th scope="row">중로전</th><td>대광명전, 관음전, 용화전, 장경각, 해장보각 등</td><td>비로자나불(대광명전). 중로전에서 가장 웅장한 건물로 소개된다</td></tr>
+        <tr><th scope="row">상로전</th><td>대웅전, 금강계단, 응진전, 명부전, 삼성각 등</td><td>부처의 진신사리(금강계단)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">‘아래에서 위로 올라갈수록 이야기가 더 깊어진다’는 구성으로 말할 수 있다. 석가모니의 일생(하로전) → 온 세계를 비추는 부처(중로전) → 지상에 남은 부처의 몸, 곧 사리(상로전)이다. 이 풀이는 건물 이름과 모시는 대상에 근거한 해설 틀이며, 공식 해석으로 명시된 것은 아니다.</p>
+  <figure>
+    <img src="photos/yeongsanjeon.jpg" width="1920" height="1154" loading="lazy" alt="하로전의 영산전. 전각 앞 마당에서 본 모습">
+    <figcaption>하로전의 중심 건물인 영산전.
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+  </figure>
+  <figure class="portrait">
+    <img src="photos/samsinbul.jpg" width="1371" height="1920" loading="lazy" alt="세 부처를 그린 대형 불화(삼신불도)">
+    <figcaption>대광명전 삼신불도(Commons 기록 1759년 작, 임한·하윤).
+      <span class="credit">사진: 퍼블릭 도메인(Wikimedia Commons)</span></figcaption>
+  </figure>
+
+  <h3 id="s3-4">국가유산: 이름으로 말하기</h3>
+  <p class="col">2021년부터 국가유산에는 지정번호를 붙이지 않는다. 옛 책이나 안내판에는 ‘국보 제290호’ 같은 번호가 남아 있어도, 해설에서는 명칭과 종목으로 말한다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">종목</th><th scope="col">명칭</th><th scope="col">지정</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">국보</th><td>양산 통도사 대웅전 및 금강계단</td><td>1997</td></tr>
+        <tr><th scope="row">보물</th><td>양산 통도사 영산전 · 대광명전</td><td>2014. 6. 5.</td></tr>
+        <tr><th scope="row">보물</th><td>양산 통도사 영산전 벽화</td><td>2011. 4. 29.</td></tr>
+        <tr><th scope="row">보물</th><td>양산 통도사 봉발탑(고려)</td><td>1968. 12. 19.</td></tr>
+        <tr><th scope="row">보물</th><td>양산 통도사 삼층석탑(9세기 후반, 높이 3.9m)</td><td>지정일 확인 필요</td></tr>
+        <tr><th scope="row">보물</th><td>양산 통도사 국장생 석표(고려)</td><td>1963. 1. 21. <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">보물(성보박물관 소장)</th><td>통도사 청동 은입사 향완 외 불화·경전</td><td>목록·지정일은 포털에서 확인 필요</td></tr>
+        <tr><th scope="row">국가등록</th><td>양산 통도사 자장암 마애아미타여래삼존상</td><td>2014. 10. 29.</td></tr>
+        <tr><th scope="row">경남 기념물</th><td>양산 통도사</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>보물이 모두 몇 건인가</h4>
+    <p>이 표는 국가유산포털·양산시·국가유산청 자료에서 이름과 지정일이 확인된 항목만 담았다. 성보박물관 소장 국보 1점·보물 8점이라는 박물관 쪽 설명과, 통도사 전체 보물 수(과거 보도의 ‘25점’ 등)는 기준이 달라 서로 맞추지 못했다. 손님에게 “보물이 몇 점”이라고 단정하지 말고 “국보 한 건에 보물이 여럿”이라고 말한다.</p>
+  </div>
+
+  <h3 id="s3-5">그 밖의 이야기</h3>
+  <ul class="col">
+    <li><strong>구룡지 설화:</strong> 자장이 독룡 아홉 마리를 쫓아냈고, 마지막 한 마리가 절을 지키겠다고 해 그 연못을 남겼다는 창건 설화가 대웅전 곁에 전한다(설화로 소개한다).</li>
+    <li><strong>이름의 뜻:</strong> 통도사(通度寺)는 ‘모든 승려가 이곳 금강계단에서 득도한다’, ‘만법에 통달해 중생을 제도한다’, ‘산세가 인도 영축산(영취산)과 통한다’는 세 가지 풀이가 전한다. 산 이름이 영축산인 것도 같은 맥락이다.</li>
+    <li><strong>무풍한송로:</strong> 매표소가 있던 무풍교에서 일주문까지 이어지는 약 1.5km의 소나무 길이다(길이는 자료마다 다를 수 있음). 이름처럼 바람이 없다는 뜻으로 소개된다.</li>
+    <li><strong>암자:</strong> 산내 암자가 13곳(극락암, 자장암, 서운암 등)이다. 서운암은 꽃과 장독대, 도자기 고려대장경(약 16만 장)으로 알려져 있고, 자장암의 마애불은 국가등록문화유산이다. 암자는 이동 시간이 길어 일정에 넣을지 6절에서 정한다.</li>
+  </ul>
+  <h3 id="s3-6">부산 범어사와 견주면</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col"></th><th scope="col">통도사(양산)</th><th scope="col">범어사(부산 금정산)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">창건</th><td>646년 자장율사</td><td>678년 의상대사(『삼국유사』의 화엄십찰)</td></tr>
+        <tr><th scope="row">성격</th><td>불보사찰, 진신사리 봉안</td><td>선찰(참선 도량), 금정총림</td></tr>
+        <tr><th scope="row">전란 뒤 재건</th><td>대웅전 1645년 중건</td><td>대웅전 등 1613년 재건</td></tr>
+        <tr><th scope="row">대웅전</th><td>국보(금강계단과 함께), 불상 없음</td><td>보물, 석가여래삼존좌상 봉안</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">두 절 모두 신라 때 세워져 임진왜란으로 불탄 뒤 17세기에 다시 지은 점이 같고, 한쪽은 사리(불보), 다른 쪽은 참선(선찰)이 중심이라는 점이 다르다. 범어사는 부산 손님이 이미 다녀왔거나 다음 일정일 때만 한 줄로 견준다.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">통도사는 입구에서 금강계단까지 걸어서 올라가는 구조다. 번호마다 ‘보이는 것 하나’와 ‘다음으로 옮길 때 이을 말’을 정해 두면 설명이 끊기지 않는다.</p>
+  <figure>
+    <img src="photos/iljumun.jpg" width="1920" height="1280" loading="lazy" alt="통도사 일주문. 두 기둥 위에 올린 지붕과 현판">
+    <figcaption>일주문. 여기서부터 본격적인 경내다.
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">정차</th><th scope="col">보이는 것 하나</th><th scope="col">앞 절 이야기와 연결</th><th scope="col">다음으로 이을 말</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">① 무풍한송로</th><td>굽은 노송 길</td><td>속세에서 사찰로 들어서는 완충 구간. “바람이 없다”는 이름</td><td>“이 길이 끝나는 곳에서 비로소 절의 문이 시작됩니다.”</td></tr>
+        <tr><th scope="row">② 일주문</th><td>기둥 두 개 위의 지붕</td><td>1305년 창건 기록. 마음을 한곳(一心)으로 모으는 문이라는 설명</td><td>“문을 지나면 부처님의 영역입니다. 천왕문, 불이문을 차례로 지납니다.”</td></tr>
+        <tr><th scope="row">③ 하로전(영산전)</th><td>영산전 건물과 벽화</td><td>석가모니의 일생을 모신 전각. 건물은 2014년, 벽화는 2011년 보물</td><td>“부처님의 일생을 보셨죠. 이제 그 부처님의 몸이 모셔진 곳으로 올라갑니다.”</td></tr>
+        <tr><th scope="row">④ 중로전(대광명전)</th><td>삼신불을 모신 큰 전각</td><td>온 세상을 비추는 부처. 2014년 보물</td><td>“마지막 마당은 가장 높은 곳, 사리를 모신 자리입니다.”</td></tr>
+        <tr><th scope="row">⑤ 상로전(대웅전·금강계단)</th><td>네 면의 현판과 불상 없는 법당 내부</td><td>1절의 질문. 사리탑을 향한 법당</td><td>“성보박물관에서 이 절이 지켜 온 불화와 유물을 한 번 더 보실 수 있습니다.”</td></tr>
+        <tr><th scope="row">⑥ 성보박물관</th><td>불화와 공예품</td><td>보물 불화와 향완 등 소장품. 휴관일 확인 필요</td><td>“돌아 나오는 길에 구룡지와 봉발탑도 있습니다.”</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">경내 정차 위치는 걸으며 직접 확인한다. 이 자료는 가람 구성(대백과)에 따른 설명 순서이며, 현장 표지와 다르면 현장을 따른다.</p>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+  <h3 id="s5-1">먼저, 본문을 가리고 답해 보기</h3>
+  <p class="col">1절 질문 “왜 대웅전에 불상이 없을까?”에 본문을 보지 않고 세 문장으로 답해 본다. 들어갈 것: 자장이 사리를 가져왔다, 금강계단이 뒤에 있다, 사리가 곧 부처이므로 따로 불상이 필요 없다.</p>
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“통도사는 1,300년 넘게 이어 온 절로, 우리나라 3대 사찰 가운데 ‘부처님’을 대표합니다. 이름 그대로 부처님의 진신사리를 모신 절이기 때문입니다. 오늘 가장 큰 법당에 들어가 보시면 놀라실 겁니다. 부처님 상이 없어요. 왜 그런지는 금강계단 앞에서 말씀드리겠습니다.”</p>
+  </div>
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col">“646년, 신라의 자장율사가 당나라에서 돌아와 부처님의 사리와 가사를 가져옵니다(1). 그는 영축산 자락, 인도의 영취산과 닮았다는 이 자리에 계단을 세워 사리를 모시고 절을 엽니다. 이것이 통도사의 시작입니다(2). 그래서 이 절에는 ‘부처님이 계신다’고 해서 불보사찰이라 부르고, 합천 해인사의 법보, 순천 송광사의 승보와 함께 삼보사찰이라 합니다(3).</p>
+  <p class="col">그 뒤 임진왜란과 왜구 때문에 몇 번이나 위기를 맞았지만, 그때마다 사리를 피신시켰다가 다시 모셨습니다(4). 지금 보이는 대웅전은 17세기 중반에 다시 지은 건물입니다. 건물 네 면의 현판이 다 다르죠. 남쪽은 금강계단, 북쪽은 적멸보궁입니다(5). 법당이 불상이 아니라 뒤의 사리탑을 향하고 있다는 뜻입니다(6).</p>
+  <p class="col">그 사리탑과 대웅전은 국보이고, 이 절은 2018년 한국의 일곱 산사와 함께 유네스코 세계유산이 되었습니다(7).”</p>
+  <p class="col"><span class="tag">줄일 대목</span> 20분 줄이려면 (3) 삼보사찰 비교와 (4) 전란 이야기를 한 문장으로 줄이고, 나머지는 현장에서 말한다.</p>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문과 답의 근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">사리가 정말 부처님 것인가요?</th><td>통도사는 자장이 당나라에서 가져온 진신사리를 모신 곳이라고 전합니다. 사리탑 안은 열어 볼 수 없습니다.</td><td>‘믿음의 대상’이라는 전승임을 분명히 말한다. 근거는 대백과(통도사)·삼국유사 전승. 과학적 검증 기록은 확인하지 못했다.</td></tr>
+        <tr><th scope="row">왜 입구가 이렇게 멀어요?</th><td>가람이 개울을 따라 동서로 길게 놓여 있고, 사리는 가장 안쪽에 모셨습니다.</td><td>세 마당 구조(3절)와 무풍한송로. 대백과.</td></tr>
+        <tr><th scope="row">한국에 불상 없는 법당은 여기뿐인가요?</th><td>불상 대신 사리탑이나 산을 향한 법당(적멸보궁)이 몇 곳 있습니다.</td><td>적멸보궁이 다섯 곳이라는 설이 있으나 이 자료에서는 근거를 확인하지 못했다 <span class="tag">확인</span>. “통도사가 가장 대표적”이라고만 말한다.</td></tr>
+        <tr><th scope="row">입장료가 있나요?</th><td>2023년 5월 4일부터 무료입니다. 주차비는 따로 있습니다.</td><td>한국어 위키백과, 대한민국 구석구석. 현장 확인 필요.</td></tr>
+        <tr><th scope="row">법주사·부석사도 같은 세계유산인가요?</th><td>네, 통도사·부석사·봉정사·법주사·마곡사·선암사·대흥사 일곱 곳입니다.</td><td>UNESCO·외교부. 해인사 장경판전은 별도 등재라고 덧붙인다(확인 필요).</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s5-5">부산 비교(어울릴 때만)</h3>
+  <p class="col">손님이 부산에서 범어사를 다녀왔다면 이렇게 잇는다. “범어사는 678년 의상대사, 통도사는 646년 자장율사가 세웠습니다. 범어사는 참선하는 선찰, 통도사는 부처님 사리를 모신 불보사찰이라는 점이 다릅니다.” 범어사에 대한 자세한 설명은 `교육자료/beomeosa` 자료를 본다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+  <h3 id="s6-1">부산에서 가는 법</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">시외버스</th><td>부산종합버스터미널(노포동)에서 통도사신평버스터미널까지 1일 24회, 첫차 06:20·막차 21:30, 약 24분, 2,800원(asamaru 시간표, 2026. 7. 29. 수정). 신평터미널에서 통도사 입구까지의 이동은 확인 필요</td></tr>
+        <tr><th scope="row">대형차</th><td>경부고속도로 통도사 나들목 이용이 일반적(위키미디어 Commons에 ‘Tongdosa IC’ 사진 있음). 부산 시내에서의 소요 시간·단체버스 하차 지점은 확인 필요</td></tr>
+        <tr><th scope="row">주소</th><td>경상남도 양산시 하북면 통도사로 108. 문의 055-382-7182</td></tr>
+        <tr><th scope="row">운영</th><td>06:30~17:30, 연중무휴, 입장 무료(대한민국 구석구석·위키백과, 확인일 2026-12-10 <span class="tag">확인</span>)</td></tr>
+        <tr><th scope="row">주차</th><td>유료. 요금이 자료마다 다름(경차 2,000~3,000원, 중소형 4,000~6,000원, 대형 9,000~15,000원). 방문 전 확인 필요</td></tr>
+        <tr><th scope="row">성보박물관</th><td>하절기 09:30~17:00(입장 마감 16:30), 동절기 09:30~16:30. 매주 월요일과 설·추석 연휴 휴관, 무료로 안내되나 자료 간 불일치. 문의 055-382-1001. 방문 전 확인 필요</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">시간 가정 두 가지</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col"></th><th scope="col">예정 시간 약 2시간</th><th scope="col">20분 줄어 약 1시간 40분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 곳</th><td>무풍한송로(걸으며 도입) → 일주문 → 영산전 → 대광명전 → 대웅전·금강계단 → 성보박물관 외관 또는 내부</td><td>일주문 → 영산전 앞 → 대웅전·금강계단 → 구룡지 사진 한 장</td></tr>
+        <tr><th scope="row">줄일 이야기</th><td>삼보사찰 비교는 1분으로</td><td>삼보사찰 비교·세계유산 목록·박물관 생략. 영산전은 건물 앞에서 30초</td></tr>
+        <tr><th scope="row">반드시 남길 것</th><td colspan="2">1절 질문(불상 없는 법당)과 금강계단 앞 설명</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">‘예정 시간 2시간’은 이 자료에서 임의로 둔 가정이다. 무풍한송로를 모두 걷는 데 걸리는 시간은 확인하지 못해 현장 확인이 필요하다 <span class="tag">확인</span>.</p>
+
+  <h3 id="s6-3">손님 관심사별 고르는 법</h3>
+  <ul class="col">
+    <li><strong>불교 문화에 관심:</strong> 금강계단·대웅전을 길게, 영산전, 성보박물관.</li>
+    <li><strong>건축·역사:</strong> 대웅전 丁자 지붕과 네 현판, 1645년 중건과 전란 이야기, 가람 배치(동서로 긴 구조).</li>
+    <li><strong>걷기·자연:</strong> 무풍한송로를 천천히, 가능하면 서운암(꽃과 장독대)은 차로 따로.</li>
+    <li><strong>세계유산 위주:</strong> 2018년 7곳 이야기와 불이문·금강계단 사진 포인트.</li>
+  </ul>
+  <h3 id="s6-4">현장 운영</h3>
+  <ul class="col">
+    <li><strong>하차·재집결:</strong> 단체버스 하차 위치는 확인 필요. 재집결은 일주문 앞처럼 눈에 띄는 곳으로 정한다(현장에서 확정).</li>
+    <li><strong>우천·혼잡:</strong> 비 오는 날은 무풍한송로를 줄이고 하로전·대웅전 처마 아래 위주로 설명한다. 법회·행사로 대웅전 주변이 붐빌 수 있어 금강계단 앞은 한 번에 오래 머물지 않는다.</li>
+    <li><strong>예절:</strong> 법당 안은 조용히 하고 모자를 벗는다. 사진 촬영이 제한되는 곳은 현장 표지를 따른다.</li>
+    <li><strong>화장실·식사:</strong> 경내·주차장 부근에 화장실이 있는 것으로 안내되나 위치는 확인 필요. 식당가 정보는 이 자료에서 확인하지 못했다.</li>
+  </ul>
+  <div class="note col">
+    <h4>방문 전 꼭 확인할 것</h4>
+    <p>입장 시간·박물관 휴관일·주차 요금·단체 하차 지점·법회와 행사 일정. 통도사 대표 전화는 055-382-7182, 템플스테이 055-384-7085이다.</p>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <p class="col">유네스코 등재명은 공식 표기다. 나머지는 위키백과·위키미디어 Commons에서 쓰는 표기이며, 국가유산청·한국관광공사 영문 사이트의 공식 표기는 열람하지 못해 확인 필요로 둔다.</p>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>통도사</td><td>Tongdosa Temple</td></tr>
+        <tr><td>불보사찰 · 삼보사찰</td><td>Buddha Jewel Temple · Three Jewel Temples</td></tr>
+        <tr><td>법보 · 승보</td><td>Dharma Jewel · Sangha Jewel</td></tr>
+        <tr><td>산사, 한국의 산지승원</td><td>Sansa, Buddhist Mountain Monasteries in Korea (UNESCO 공식)</td></tr>
+        <tr><td>대웅전</td><td>Daeungjeon Hall (main worship hall)</td></tr>
+        <tr><td>금강계단</td><td>Geumgang Gyedan (Diamond Ordination Platform / Diamond Altar)</td></tr>
+        <tr><td>진신사리</td><td>Sarira (the Buddha’s relics)</td></tr>
+        <tr><td>적멸보궁</td><td>Jeokmyeolbogung (hall without a Buddha image, facing relics)</td></tr>
+        <tr><td>일주문 · 천왕문 · 불이문</td><td>Iljumun Gate · Cheonwangmun Gate · Burimun Gate</td></tr>
+        <tr><td>영산전 · 대광명전</td><td>Yeongsanjeon Hall · Daegwangmyeongjeon Hall</td></tr>
+        <tr><td>삼신불도</td><td>Painting of the Buddhas of the Three Bodies</td></tr>
+        <tr><td>성보박물관</td><td>Tongdosa Museum (Seongbo Museum)</td></tr>
+        <tr><td>봉발탑</td><td>Bongbaltap (Alms Bowl Pagoda)</td></tr>
+        <tr><td>무풍한송로</td><td>Pine-tree path to Iljumun (공식 영문 표기 확인 필요)</td></tr>
+        <tr><td>국보 · 보물</td><td>National Treasure · Treasure</td></tr>
+        <tr><td>자장율사</td><td>Master Jajang</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">눌러서 답의 요점을 확인한다. 먼저 자기 말로 답해 본 뒤에 연다.</p>
+  <details class="col">
+    <summary>1. 통도사 대웅전에는 왜 불상이 없는가?</summary>
+    <p>자장율사가 가져온 부처의 진신사리를 대웅전 뒤 금강계단에 모셨기 때문이다. 법당은 불상이 아니라 사리탑을 향한다. 건물 북쪽 벽의 큰 창으로 탑을 바라본다. (근거: 대백과 통도사, 서울신문 2006)</p>
+  </details>
+  <details class="col">
+    <summary>2. 삼보사찰 세 곳을 한 줄씩 설명하라.</summary>
+    <p>통도사는 불보(진신사리), 해인사는 법보(고려대장경), 송광사는 승보(16국사). (근거: 대백과 삼보사찰)</p>
+  </details>
+  <details class="col">
+    <summary>3. 통도사 가람의 세 마당과 대표 건물은?</summary>
+    <p>하로전(영산전·극락전·약사전·만세루), 중로전(대광명전·관음전·용화전), 상로전(대웅전·금강계단). 일주문에서 서쪽으로 길게 이어지는 동서 배치. (근거: 대백과 통도사)</p>
+  </details>
+  <details class="col">
+    <summary>4. 통도사가 전란을 겪고도 이어진 근거를 연도 두 개 이상으로 말하라.</summary>
+    <p>1379년 왜구 침입 때 사리 피신, 1603년 금강계단 복구, 1645년 대웅전 중건(자료에 따라 1664년으로도 기록, 확인 필요). (근거: 대백과 통도사)</p>
+  </details>
+  <details class="col">
+    <summary>5. 손님이 “이 절이 부산 범어사와 뭐가 다르죠?”라고 묻는다면?</summary>
+    <p>범어사는 678년 의상이 창건한 선찰(금정산)이고, 통도사는 646년 자장이 창건한 불보사찰(영축산). 둘 다 임진왜란 뒤 17세기에 재건했다. (근거: 이 자료 3절, 범어사 교육자료)</p>
+  </details>
+</section>
+
+<section class="sources" id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <p class="col">모두 2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문 노란 상자와 ‘확인’ 표시에 적었다. 조사 메모는 같은 폴더의 research-notes.md에 있다.</p>
+  <h3 id="s9-1">주장별 원자료</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>창건 646년, 불보사찰, 금강계단 구조·연혁, 중창 연표, 상·중·하로전 구성, 대웅전 중건 1645, 산내 암자</td><td><a href="https://encykorea.aks.ac.kr/Article/E0059253">한국민족문화대백과사전 ‘영축산 통도사’</a></td></tr>
+        <tr><td>대웅전 건축(丁자 지붕·네 현판·북쪽 창), 금강계단 구조, 1664년 중건 표기</td><td><a href="https://m.seoul.co.kr/news/life/2006/06/26/20060626020001">서울신문 ‘불상없는 적멸궁 효시 통도사’(2006. 6. 26.)</a></td></tr>
+        <tr><td>삼보사찰의 보(寶)와 근거</td><td><a href="https://encykorea.aks.ac.kr/Article/E0026609">한국민족문화대백과사전 ‘삼보사찰’</a></td></tr>
+        <tr><td>성보박물관 소장·개관, 청동 은입사 향완 등</td><td><a href="https://encykorea.aks.ac.kr/Article/E0059287">한국민족문화대백과사전 ‘통도사 성보박물관’</a></td></tr>
+        <tr><td>국보 지정 항목 확인, 삼층석탑</td><td><a href="https://www.heritage.go.kr/heri/unified/renewUnifiedList.do?shapes=0&amp;pageIndex=1&amp;region=1&amp;query=%EC%96%91%EC%82%B0%ED%86%B5%EB%8F%84%EC%82%AC&amp;pageNo=1_1_1_1">국가유산포털 검색</a> · <a href="https://www.khs.go.kr/newsBbz/selectNewsBbzView.do?newsItemId=155098723&amp;sectionId=b_sec_1&amp;mn=NS_01_02">국가유산청 보도자료(삼층석탑)</a></td></tr>
+        <tr><td>봉발탑 지정일</td><td><a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?pageNo=1_1_2_0&amp;ccbaCpno=1123804710000">국가유산포털 ‘양산 통도사 봉발탑’</a></td></tr>
+        <tr><td>영산전·대광명전·영산전 벽화 지정일, 자장암 마애불 등록</td><td><a href="https://yangsan.go.kr/tour/cultureAssets/list.do?culType=0&amp;mid=0401010300">양산시 국가지정유산 목록</a></td></tr>
+        <tr><td>세계유산 2018, 7곳, 42차 위원회</td><td><a href="https://whc.unesco.org/en/list/1562">UNESCO World Heritage Centre</a> · <a href="https://overseas.mofa.go.kr/unesco-en/brd/m_8666/view.do?seq=760998">외교부 UNESCO 안내</a></td></tr>
+        <tr><td>무료 입장(2023. 5. 4.), 한국전쟁 야전병원, 구룡지 설화</td><td><a href="https://ko.wikipedia.org/wiki/통도사">한국어 위키백과 ‘통도사’</a></td></tr>
+        <tr><td>무풍한송로, 서운암·암자 특징</td><td><a href="https://weekly.khan.co.kr/article/201405121607201">경향신문 ‘양산 통도사, 번뇌 씻어내는 19암자 순례’</a></td></tr>
+        <tr><td>운영시간·연락처·주차·박물관 시간</td><td><a href="https://www.ktriptips.com/kor/tourspot/126186">대한민국 구석구석 ‘통도사’</a> · <a href="https://www.ktriptips.com/kor/culture/129803">‘통도사 성보박물관’</a></td></tr>
+        <tr><td>시외버스 시간표</td><td><a href="https://transportation.asamaru.net/시외버스/시간표/부산종합버스터미널/출발/통도사신평버스터미널/도착/">전국 고속/시외 버스 운행정보</a></td></tr>
+        <tr><td>범어사 비교</td><td>이 프로젝트 `교육자료/beomeosa/beomeosa-guide.html`</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s9-2">운영 정보 확인일</h3>
+  <p class="col">운영시간·요금·주차·박물관 휴관일·버스는 모두 2026-12-10에 인터넷 자료로 확인했고 공식 현장 확인은 아니다. 방문 전 통도사(055-382-7182)에 확인한다.</p>
+  <h3 id="s9-3">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았다. 원본 크기와 주소는 photo-sources.json에 있다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>대웅전</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Daeungjeon_Hall.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>금강계단 사리탑</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Buddha%27s_sarira_stupa.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>일주문</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Tongdosa_Temple_01.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>영산전</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Yeongsanjeon_Hall_01.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>삼신불도(1759)</td><td>임한, 하윤(작가)</td><td>퍼블릭 도메인</td><td><a href="https://commons.wikimedia.org/wiki/File:Painting_of_the_Buddhas_of_the_Three_Bodies_at_Daegwangmyeongjeon_Hall_of_Tongdosa_01.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>성보박물관</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Tongdosa_Museum_01.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 경남 양산 통도사</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

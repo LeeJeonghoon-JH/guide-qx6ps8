@@ -111,7 +111,10 @@
   let area = sessionStorage.getItem('g:area') || '서울';
   let query = '';
   function renderPlaces() {
-    const areas = ['서울', '서울 밖', '부산'];
+    // 지역 탭: 정한 순서대로, 자료가 있는 지역만(새 지역은 뒤에 붙는다).
+    const order = ['서울', '서울 밖', '부산', '부산 근교'];
+    const have = [...new Set(D.places.map((p) => p.area))];
+    const areas = [...order.filter((a) => have.includes(a)), ...have.filter((a) => !order.includes(a))];
     main.innerHTML = `${head('관광지')}
       <label class="g-search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input type="search" placeholder="장소·용어 검색" value="${esc(query)}" aria-label="장소·용어 검색"></label>
       <div class="g-seg" role="group" aria-label="지역">${areas.map((a) => `<button type="button" aria-pressed="${!query && a === area}" data-a="${a}">${a}</button>`).join('')}</div>

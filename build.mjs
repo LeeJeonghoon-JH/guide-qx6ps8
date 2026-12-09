@@ -55,27 +55,47 @@ function termsFrom(html) {
 }
 
 // 9절 틀 자료(교육자료/_틀/관광지-9절-틀.md).
+// 원고마다 1절 모양이 조금씩 다르다:
+//  - 여는 질문: DDP는 note 상자(h4 '여는 질문' + 질문과 안내 한 단락), 다른 자료는 terms-box 상자 안 따옴표 질문
+//  - 외울 것: h3·h4 '…외울 것…' 아래 ol·ul (note 상자 안일 수도 있다)
+//  - '먼저 볼 곳' 단락이 1절 첫 단락이면 첫 장의 안내문으로 옮긴다
+const SECTION = (id) => new RegExp(`<section\\b[^>]*\\bid="${id}"[^>]*>([\\s\\S]*?)</section>`);
 function parseNine(html) {
-  const secs = [...html.matchAll(/<section id="(s[1-9])">\s*<h2[^>]*>(?:<span class="num">\d<\/span>)?([\s\S]*?)<\/h2>/g)].map((m) => ({ id: m[1], t: strip(m[2]) }));
-  const sec = (id) => (html.match(new RegExp(`<section id="${id}">([\\s\\S]*?)</section>`)) || [, ''])[1];
+  const secs = [...html.matchAll(/<section\b[^>]*\bid="(s[1-9])"[^>]*>\s*<h2[^>]*>(?:<span class="num">\d<\/span>)?([\s\S]*?)<\/h2>/g)].map((m) => ({ id: m[1], t: strip(m[2]) }));
+  const sec = (id) => (html.match(SECTION(id)) || [, ''])[1];
   const s1 = sec('s1');
+  let q = '', lede = '';
+  const blocks = { note: '', remember: '', lede: '' };
+
   const note = s1.match(/<div class="note[^"]*">\s*<h4>여는 질문<\/h4>\s*<p>([\s\S]*?)<\/p>\s*<\/div>/);
-  const noteText = note ? strip(note[1]) : '';
-  const qm = noteText.match(/^(.+?\?)\s*(.*)$/);
-  const rem = s1.match(/<h3[^>]*>[^<]*외울 것[^<]*<\/h3>\s*<ol[^>]*>([\s\S]*?)<\/ol>/);
-  const remember = rem ? [...rem[1].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => {
-    const full = strip(m[1]);
+  if (note) {
+    const t = strip(note[1]);
+    const qm = t.match(/^(.+?\?)\s*(.*)$/);
+    q = qm ? qm[1] : t; lede = qm ? qm[2] : '';
+    blocks.note = note[0];
+  } else {
+    const box = s1.match(/<div class="terms-box[^"]*">([\s\S]*?)<\/div>/);
+    if (box) {
+      const ps = [...box[1].matchAll(/<p(?![^>]*class="en")[^>]*>([\s\S]*?)<\/p>/g)].map((m) => strip(m[1]));
+      q = (ps.find((t) => /[?？]["”']?$/.test(t)) || ps[ps.length - 1] || '').replace(/^[“"]|[”"]$/g, '');
+    }
+    const p1 = s1.match(/<p class="col">([\s\S]*?)<\/p>/);
+    if (p1 && /먼저 볼 곳/.test(p1[1])) { lede = strip(p1[1]).replace(/^먼저 볼 곳[.:]\s*/, ''); blocks.lede = p1[0]; }
+  }
+
+  const rem = s1.match(/<div class="note[^"]*">\s*<h4>[^<]*외울 것[^<]*<\/h4>\s*<(ol|ul)[^>]*>([\s\S]*?)<\/\1>\s*<\/div>/)
+    || s1.match(/<h[34][^>]*>[^<]*외울 것[^<]*<\/h[34]>\s*<(ol|ul)[^>]*>([\s\S]*?)<\/\1>/);
+  const remember = rem ? [...rem[2].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => {
+    const full = strip(m[1].replace(/<span class="tag">([\s\S]*?)<\/span>/g, '[$1] ')).replace(/^\d+\.\s*/, '');
     const short = firstSentence(full);
     return { short, rest: full.slice(short.length).trim() };
   }) : [];
+  if (rem) blocks.remember = rem[0];
+
   const recall = [...sec('s8').matchAll(/<details[^>]*>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)]
     .map((m) => ({ q: strip(m[1]).replace(/^\d+\.\s*/, ''), a: strip(m[2]) }));
   const hero = (html.match(/<header class="masthead">[\s\S]*?<img src="([^"]+)"/) || [, ''])[1];
-  return {
-    nine: true, secs, end: 's9', q: qm ? qm[1] : '', lede: qm ? qm[2] : noteText, remember, recall,
-    terms: termsFrom(sec('s7')), hero, cover: hero,
-    blocks: { note: note ? note[0] : '', remember: rem ? rem[0] : '' },
-  };
+  return { nine: true, secs, end: 's9', q, lede, remember, recall, terms: termsFrom(sec('s7')), hero, cover: hero, blocks };
 }
 
 // 부산 자료 틀(section id="sN" + h2 번호, 9절 이전 구성).
@@ -155,7 +175,7 @@ function toPage(html, m, kind, place) {
     const p = place;
     cover = `<div class="g-cover" data-place="${p.id}">
   <div class="g-hero"><img src="${esc(p.hero)}" alt=""></div>
-  <h1 class="g-q">${esc(p.q)}</h1>
+  <h1 class="g-q${p.q.length > 40 ? ' long' : ''}">${esc(p.q)}</h1>
   ${p.lede ? `<p class="g-lede">${esc(p.lede)}</p>` : ''}
   <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
     <ol>${p.remember.map((r, i) => `<li><details><summary><span class="g-num soft">${i + 1}</span><span>${esc(r.short)}</span></summary>${r.rest ? `<p>${esc(r.rest)}</p>` : ''}</details></li>`).join('')}</ol>
@@ -164,8 +184,7 @@ function toPage(html, m, kind, place) {
   <ol class="g-secs">${p.secs.map((s, i) => `<li><a href="#${s.id}" data-g-sec="${s.id}"><span class="g-num">${i + 1}</span>${esc(s.t)}</a></li>`).join('')}</ol>
 </div>\n`;
     h = h.replace('<header class="masthead">', '<header class="masthead g-hidden">').replace('<nav class="toc"', '<nav class="toc g-hidden"');
-    if (p.blocks.note) h = h.replace(p.blocks.note, '');
-    if (p.blocks.remember) h = h.replace(p.blocks.remember, '');
+    for (const b of Object.values(p.blocks)) if (b) h = h.replace(b, '');
     did.push('9절 첫 장');
   }
 
@@ -219,7 +238,7 @@ for (const m of site.materials) {
   if (/<article id=/.test(raw)) {
     kind = 'seoul';
     mine = parseArticles(raw).map((a) => ({ ...a, id: a.anchor, doc: m.slug, area: areaOf(a.anchor), cover: at(a.cover) }));
-  } else if (/<section id="s9">/.test(raw) && /<section id="s1">\s*<h2[^>]*>(?:<span class="num">1<\/span>)?사진으로 여는 질문/.test(raw)) {
+  } else if (/<section\b[^>]*\bid="s9"/.test(raw) && /<section\b[^>]*\bid="s1"[^>]*>\s*<h2[^>]*>(?:<span class="num">1<\/span>)?사진으로 여는 질문/.test(raw)) {
     kind = 'nine';
     const p = parseNine(raw);
     mine = [{ ...p, id: m.slug, doc: m.slug, title: m.title, area: m.area, tag: m.summary, cover: at(p.cover), heroRel: p.hero }];

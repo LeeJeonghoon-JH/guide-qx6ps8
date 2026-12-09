@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="gijang">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgcufcj">
+<script src="../app/data.js?v=mxgcufcj" defer></script>
+<script src="../app/app.js?v=mxgcufcj" defer></script>
+<title>기장 해안(해동용궁사·죽성) 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 기장 자료는 오륙도·DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+details.col { border: 1px solid var(--line); padding: 0.75rem 1rem; }
+details.col summary { cursor: pointer; font-weight: 700; }
+details.col p { margin-top: 0.5rem; }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">기장 해안(해동용궁사·죽성)</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="gijang">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">해동용궁사와 죽성성당은 둘 다 오래된 유적처럼 보이는데, 각각 언제 어떤 이유로 지금 모습이 되었는가? 그리고 죽성 마을 언덕의 ‘왜성’은 무엇인가?</h1>
+  <p class="g-lede">위 사진에서 건물이 앉은 자리를 보라. 산이 아니라 파도가 닿는 바위 위다. 부산의 큰 절은 대개 범어사처럼 산자락에 있는데, 이 절은 왜 바닷가에 있고, 그것이 정말 600년 된 절일까?</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>해동용궁사는 사찰 측이 “1376년 나옹화상 창건”이라 전하지만, 1999년 부산일보 보도 이후 근거가 논란이다.</span></summary><p>‘전해진다’고 말한다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>자료에서 맞물리는 흐름: 1930년대 초 통도사 운강 스님 중창(한국관광공사 안내) → 1974년 정암 스님이 관음도량으로 복원하며 ‘해동용궁사’로 개칭 → 2005년 현 대웅전.</span></summary></details></li><li><details><summary><span class="g-num soft">3</span><span>나옹혜근(1320~1376)은 공민왕의 왕사였고 1376년 여주 신륵사에서 입적했다(한국민족문화대백과).</span></summary></details></li><li><details><summary><span class="g-num soft">4</span><span>죽성성당은 2009년 드라마 ‘드림’ 세트다.</span></summary><p>성당으로 쓰인 적이 없다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>죽성리 왜성은 1593년 구로다 나가마사가 쌓았다.</span></summary><p>1963년 사적 제52호 → 1997년 해제 → 1999년 부산광역시 기념물(제48호).</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 부산 근교 · 기장</p>
+  <h1>기장 해안(해동용궁사·죽성)<small>바위 위의 바닷가 절, 드라마 세트가 된 성당, 그 옆의 왜성 — 하나의 해안 일정으로 읽기</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1920" height="1282" alt="바다로 뻗은 바위 위에 기와 건물이 이어진 해동용궁사 전경">
+    <figcaption>바위 해안에 걸쳐 앉은 해동용궁사. 오른쪽 석교를 건너면 대웅전 영역이다.
+      <span class="credit">사진: Seokjoon Choi · CC BY 2.0 · 2012</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인 필요</span> 표시는 이번 조사에서 공식 자료로 닫지 못한 내용이다. 손님에게 단정하지 말고, 출장 전에 확인처에서 다시 본다. 조사일은 모두 2026년 12월 10일이다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <div class="terms-box col">
+    <p><strong>이 장을 읽으면 답할 수 있는 질문</strong></p>
+    <p>“해동용궁사와 죽성성당은 둘 다 오래된 유적처럼 보이는데, 각각 언제 어떤 이유로 지금 모습이 되었는가? 그리고 죽성 마을 언덕의 ‘왜성’은 무엇인가?”</p>
+  </div>
+  <p class="col">기장군은 부산 동북쪽 끝, 해운대 위로 이어지는 해안 지역이다. 이 자료는 해동용궁사(시랑리), 대변항, 죽성성당·죽성리 일대를 하나의 ‘기장 해안’ 반나절 일정으로 묶는다. 세 곳의 공통점은 사진이 먼저 유명해졌다는 것이다. 그래서 해설자는 ‘보이는 것’과 ‘기록으로 확인되는 것’을 나눠 말해야 한다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">해동용궁사</th><td>부산 기장군 기장읍 시랑리 바닷가 사찰. 관음(관세음보살) 신앙 도량. 현재 대웅전은 2005년 건립(영문 위키백과)</td></tr>
+        <tr><th scope="row">죽성성당</th><td>기장읍 죽성리. 2009년 SBS 드라마 ‘드림’ 촬영용 세트(한국관광공사). 실제 종교시설이 아니다</td></tr>
+        <tr><th scope="row">죽성리 왜성</th><td>임진왜란 때 일본군이 쌓은 성. 현재 부산광역시 기념물(국가유산포털). 국가 사적이 아니다</td></tr>
+        <tr><th scope="row">대변항</th><td>멸치 어항. 매년 봄 기장멸치축제가 열린다(2026년 4월 24~26일, 30회)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">연표에서 <strong>굵은 글씨</strong>는 해설의 줄기로 삼을 사건이다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">전해지는 이야기</th></tr>
+        <tr><td class="year">1320~1376</td><td>나옹혜근의 생몰. 공민왕의 왕사. 1376년 회암사에서 밀양 영원사로 가던 길에 신륵사에서 입적</td></tr>
+        <tr><td class="year"><strong>1376</strong></td><td><strong>해동용궁사 창건 전승</strong>(사찰 측). 문헌 근거는 확인되지 않았고 논란이 있다</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">전쟁과 성</th></tr>
+        <tr><td class="year"><strong>1593</strong></td><td><strong>구로다 나가마사가 죽성리에 왜성을 쌓음</strong>. 기본 시설은 6월경 완성, 1595년 중반부터 대규모 증개축. 1597년 정유재란 뒤에는 가토 기요마사 부대가 수비(한국민족문화대백과)</td></tr>
+        <tr><td class="year">임진왜란 때</td><td>용궁사 터의 절이 소실되었다는 설명이 관광 안내에 있다. 문헌 근거는 확인 필요</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">현대: 절과 세트와 지정</th></tr>
+        <tr><td class="year">1930년대 초</td><td>통도사 운강 스님이 중창(한국관광공사 안내)</td></tr>
+        <tr><td class="year">1963. 1. 21.</td><td>죽성리 왜성, 사적 제52호로 지정(위키백과, 국가유산포털 근거)</td></tr>
+        <tr><td class="year"><strong>1974</strong></td><td><strong>정암 스님이 주지가 되어 관음도량으로 복원, ‘해동용궁사’로 개칭</strong>. 백일기도 중 흰옷의 관세음보살이 용을 타고 승천하는 꿈을 꾸었다는 이야기가 이름의 유래로 전한다</td></tr>
+        <tr><td class="year">1997. 1. 1.</td><td>일제강점기 지정 문화재 재평가로 왜성의 사적 지정 해제(위키백과)</td></tr>
+        <tr><td class="year">1999. 3. 9.</td><td>왜성을 부산광역시 기념물로 다시 지정(국가유산포털). 당시 번호 제48호</td></tr>
+        <tr><td class="year">1999. 7.</td><td>부산일보 「해동용궁사 유래 ‘논란’」 보도. 기장군 소식지에 실린 창건 내용을 기장문화원·주민 문제 제기 뒤 ‘미확인’으로 정정(위키백과 요약, 원문 확인 필요)</td></tr>
+        <tr><td class="year">2001. 5. 16.</td><td>죽성리 해송 6주, 부산광역시 기념물로 지정(국가유산포털). 2024. 9. 11. 해제로 표시됨 — 사유 확인 필요</td></tr>
+        <tr><td class="year">2005</td><td>해동용궁사 현 대웅전 건립(영문 위키백과)</td></tr>
+        <tr><td class="year"><strong>2009</strong></td><td><strong>SBS 드라마 ‘드림’ 촬영용으로 죽성성당 세트 건립</strong>(한국관광공사)</td></tr>
+        <tr><td class="year">2016~2017</td><td>태풍으로 파손, 이듬해 정식 건축물로 재건되었다는 관광 매체 설명. 공식 근거는 확인 필요</td></tr>
+        <tr><td class="year">2021. 11.</td><td>문화재 지정번호 제도 폐지. ‘제48호’ 같은 번호 없이 종목과 명칭으로 부른다</td></tr>
+        <tr><td class="year">2025</td><td>죽성리 곰솔(428년), 산림청 ‘2025 올해의 나무’(보호수 분야) 선정(부산시)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">전환점 1. 1376년 전승: 무엇이 말해지고, 무엇이 남았나</h3>
+  <p class="col">사찰 측은 고려 말 공민왕의 왕사 나옹혜근이 1376년에 세웠다고 전한다. 같은 해는 나옹이 입적한 해로, 『한국민족문화대백과』 기준 그는 그해 신륵사에서 세상을 떴다. 지금 남은 것은 문헌이 아니라 이 이야기와 1974년 이후의 도량이다. 해설에서는 “사찰에서는 이렇게 전해 옵니다”로 시작한다.</p>
+
+  <h3 id="s2-2">전환점 2. 1930년대 중창과 1974년 개칭: 이름이 바뀐 절</h3>
+  <p class="col">한국관광공사 안내는 임진왜란 때 소실된 뒤 1930년대 초 통도사 운강 스님이 중창했고, 1974년 정암 스님이 관음도량으로 복원하며 이름을 해동용궁사로 바꿨다고 적는다. 지금의 ‘용궁’ 이미지와 해수관음 신앙은 이 1974년 이후에 자리 잡은 것이다. 1999년의 이견(기장문화원장이 이 터의 절이 20~25년쯤 되었다고 보았다는 보도)은 위키백과 요약으로만 확인했으므로 원문을 확인하기 전에는 “이견이 있었다” 정도로 말한다.</p>
+
+  <h3 id="s2-3">전환점 3. 1593년 왜성: 바닷가 언덕에 남은 석축</h3>
+  <p class="col">임진왜란 때 일본군은 부산에서 울산에 이르는 해안에 성을 쌓았다. 죽성리 왜성은 그중 하나로, 석축 둘레 약 960m, 면적 38,253㎡, 남은 성벽 높이 약 4~5m로 소개된다(한국민족문화대백과). 동원된 인부가 약 33,000명이라는 설명도 같은 항목에 있다. 지금 남은 것은 석축과 곽(구획) 흔적이다.</p>
+
+  <h3 id="s2-4">전환점 4. 2009년 세트와 그 뒤</h3>
+  <p class="col">죽성성당은 드라마 촬영을 위해 지은 세트다. 방영이 끝난 뒤에도 남아 바다 앞 붉은 지붕 건물로 사진 명소가 되었다. 지금은 내부가 갤러리로 쓰이고 연중 24시간 개방(한국관광공사)이다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">3-1. “1376년 창건”을 어떻게 말할 것인가</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">층위</th><th scope="col">내용</th><th scope="col">근거 수준</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">사찰 측 전승</th><td>1376년 나옹 대사 창건. 용왕의 청 등 설화가 덧붙는다</td><td>전승. 문헌 근거 확인하지 못함</td></tr>
+        <tr><th scope="row">1999 이견</th><td>기장군 소식지가 실었다가 미확인으로 정정. 기장문화원장은 20~25년쯤으로 봄. 주민은 농사·방목지였다고 증언</td><td>위키백과가 부산일보를 요약. <span class="tag">확인 필요</span> 원문 미열람</td></tr>
+        <tr><th scope="row">관광 안내의 중간선</th><td>임진왜란 소실, 1930년대 초 운강 중창, 1974 정암 개칭</td><td>한국관광공사 안내. 문헌 출처 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">확실한 것</th><td>현 대웅전 2005년 건립, ‘해동용궁사’ 이름은 1974년 개칭</td><td>영문 위키백과(사찰 공식 사이트를 출처로 인용)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">‘600년 된 절’이라고 단정하는 것도, ‘가짜’라고 단정하는 것도 피한다. “바닷가 절이라는 것 자체가 한국에서 드물고, ‘해동용궁사’라는 이름은 1974년에 붙었다”는 두 문장이 안전하다.</p>
+
+  <h3 id="s3-2">3-2. 바닷가 사찰의 볼거리: 계단, 석상, 불상</h3>
+  <p class="col">산사는 일주문-천왕문-대웅전으로 오르지만, 이 절은 입구에서 바다 쪽으로 내려가며 경내에 든다. 안내 자료가 흔히 말하는 요소는 다음과 같다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">대상</th><th scope="col">설명</th><th scope="col">확인 상태</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">108계단</th><td>입구에서 경내로 이어지는 석등 늘어선 계단. 108은 번뇌의 수를 뜻한다는 설명이 흔하다. 곱셈 풀이(감정·느낌·시간) 등 해석이 출처마다 다르다</td><td>계단 수·해석 <span class="tag">확인 필요</span> (공식 해설 미확인)</td></tr>
+        <tr><th scope="row">십이지상</th><td>12지(쥐·소·호랑이…)를 사람 몸에 동물 얼굴로 새긴 석상이 한 줄로 늘어섬. 자기 띠의 상 앞에서 기도하는 손님이 많다</td><td>배치·높이 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">득남불</th><td>대웅전 옆 굴법당(석굴) 안의 돌 미륵불. 아이를 원하는 이가 기도하면 효험이 있다고 한다. 창건 때의 석불이라는 안내(한국관광공사)가 있으나 위 3-1과 함께 읽는다</td><td>한국관광공사 안내</td></tr>
+        <tr><th scope="row">해수관음대불</th><td>바다를 향한 관음 대불. 사찰의 이름과 ‘용궁’ 이미지의 중심이다. 높이·조성 연도 <span class="tag">확인 필요</span></td><td>한국관광공사·영문 위키백과 이름만 확인</td></tr>
+        <tr><th scope="row">일출</th><td>동해(동쪽 바다)를 향해 앉아 일출 사진이 유명하다. ‘일출암’에 지장보살이 앉아 있다는 안내가 있다. ‘전국에서 가장 먼저 해가 뜬다’ 같은 단언은 개인 블로그 주장이므로 쓰지 않는다</td><td>계절별 일출 시각은 현장 확인</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/stairs.jpg" width="1920" height="1440" loading="lazy" alt="석등이 늘어선 돌계단과 바다 위 사찰 건물, 입구 석교">
+      <figcaption>입구 석교와 석등이 늘어선 계단. 바다 쪽으로 내려가며 경내로 든다.
+        <span class="credit">사진: Paul Evans · 공공 영역 · 2010</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/zodiac.jpg" width="1920" height="1280" loading="lazy" alt="사람 몸에 동물 머리를 한 십이지 석상이 한 줄로 늘어선 모습">
+      <figcaption>십이지상. 띠를 묻는 이야기로 손님을 끌어들이기 좋다.
+        <span class="credit">사진: lumoplank · CC0</span></figcaption>
+    </figure>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/deuknam.jpg" width="1800" height="2400" loading="lazy" alt="바위 굴에 앉은 배가 불룩한 돌 불상과 ‘득남불’ 현판">
+      <figcaption>굴법당의 득남불. 현판에 ‘Buddha of Granting a Son’이라 쓰여 있다.
+        <span class="credit">사진: Thddbfk · CC BY-SA 4.0 · 2019</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/bridge.jpg" width="1920" height="1280" loading="lazy" alt="석교와 대웅전이 있는 해동용궁사의 바위 해안">
+      <figcaption>석교와 대웅전. 파도가 닿는 바위 위에 건물이 걸쳐 있다.
+        <span class="credit">사진: lumoplank · CC0</span></figcaption>
+    </figure>
+  </div>
+  <figure>
+    <img src="photos/stupas.jpg" width="1920" height="1440" loading="lazy" alt="바다를 배경으로 바위 위에 선 여러 개의 석탑">
+    <figcaption>바다 쪽 바위 위의 석탑들(2007년 촬영).
+      <span class="credit">사진: Londenp · CC BY-SA 3.0 · 2007</span></figcaption>
+  </figure>
+
+  <h3 id="s3-3">3-3. 죽성리 왜성: 이 땅에 남은 일본식 성</h3>
+  <p class="col">‘왜성(倭城)’은 임진왜란·정유재란 때 일본군이 한반도 남해안에 쌓은 일본식 성이다. 조선의 성이 산성·읍성인 것과 달리 바다에 가까운 구릉에 층층이 곽을 쌓고 천수대를 둔다. 죽성리 왜성은 내성 6곽(제곽식)·외성 5곽(연곽식), 서쪽 인공 해자와 북쪽 청강천이 방어선이었다(한국민족문화대백과).</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">지정</th><td>부산광역시 기념물 ‘기장 죽성리왜성’(1999. 3. 9. 지정, 국가유산포털). 국가 사적이 아니다 — 이 점이 자료마다 다르다</td></tr>
+        <tr><th scope="row">지정 경위</th><td>1963 사적 제52호 → 1997 해제 → 1999 부산시 기념물 제48호 → 2014. 9. 3. 띄어쓰기를 적용해 현재 명칭(위키백과 요약)</td></tr>
+        <tr><th scope="row">충돌하는 자료</th><td>한국민족문화대백과 ‘기장 죽성리성’ 항목은 국가지정 사적으로 적는다. 국가유산포털은 부산광역시 기념물이다. 해설에서는 포털 기준으로 말한다</td></tr>
+        <tr><th scope="row">관리</th><td>부산광역시 기장군. 소재지 죽성리 601</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>안내할 때</h4>
+    <p>왜성은 일본 침략의 흔적이다. 성을 쌓은 이는 구로다 나가마사로 기록되고, 동원 인부 약 33,000명이라는 수치는 한국민족문화대백과 한 곳의 서술이다(누가 동원되었는지는 따로 확인하지 못했으므로 ‘동원된 인부’로만 말한다). 성벽 위로 올라갈 수 있는 정비 상태는 현장에서 확인한다 <span class="tag">확인 필요</span>.</p>
+  </div>
+
+  <h3 id="s3-4">3-4. 죽성성당: 세트가 명소가 되기까지</h3>
+  <p class="col">‘유럽 해안 같은 성당’으로 소개되지만 실제 성당이 아니다. 2009년 SBS 드라마 ‘드림’ 촬영용으로 지었고, 내부는 갤러리로 쓰인다(한국관광공사). 손님 중 일부는 실제 성당으로 알고 오므로 첫 문장에서 바로잡는다. 2016년 태풍 피해와 2017년 재건 이야기는 관광 매체 서술이어서 단정하지 않는다. 이 자료에는 죽성성당 사진이 없다(Wikimedia Commons에서 찾지 못함).</p>
+
+  <h3 id="s3-5">3-5. 죽성리 해송(곰솔)과 당집의 풍어제</h3>
+  <p class="col">성당에서 걸어서 갈 수 있는 곳에 마을 당산나무 곰솔이 있다. 산림청 ‘2025 올해의 나무’에 선정된 428년 된 곰솔로, 그 옆 당집에서 어민의 풍어와 안전을 비는 풍어제를 지낸다(부산시 보도자료). 국가유산포털에는 ‘기장 죽성리 해송’이 2001년 부산광역시 기념물(6주)로 올라 있고 2024. 9. 11.에 해제된 것으로 표시된다. 해제 사유와 현재의 보호 체계는 확인하지 못했으므로 “시 기념물로 지정되었던 나무”라고 말하지 않고 “마을이 지켜 온 곰솔”이라고 말한다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s3-6">3-6. 대변항과 멸치: 기장 해안의 먹거리 맥락</h3>
+  <p class="col">대변항은 멸치잡이 어항이다. 2026년 4월 24~26일 열린 기장멸치축제는 30회였다. 멸치회·멸치 경매·낚시배 체험이 대표 프로그램이다. 기장은 미역·다시마 같은 해조류도 특산물로 알려져 있다. 연간 어획량은 2001년 신문의 ‘약 7,000t’ 수치만 찾았고 오래된 것이어서 쓰지 않는다 <span class="tag">확인 필요</span>.</p>
+  <figure>
+    <img src="photos/daebyeon.jpg" width="1920" height="1080" loading="lazy" alt="산자락 아래 대변항의 항구와 어선, 시장 천막">
+    <figcaption>대변항. 어선과 시장 천막이 항구를 따라 늘어서 있다.
+      <span class="credit">사진: cezzie901 · CC BY 2.0 · 2014</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/dusk.jpg" width="1920" height="1081" loading="lazy" alt="저녁 하늘 아래 바다와 해안 바위 위의 해동용궁사">
+    <figcaption>해 질 무렵의 해동용궁사(원본 파일명 ‘sunset view’).
+      <span class="credit">사진: VaneTrz20 · CC0 · 2023</span></figcaption>
+  </figure>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">부산 도심에서 올라오며 만나는 순서(남→북)로 잡는다. 정차마다 ‘보이는 것 하나’와 앞 절 이야기를 묶는다. 도착 순서와 거리 관계는 지도에서 한 번 더 확인한다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">정차</th><th scope="col">보이는 것 하나</th><th scope="col">이어 할 이야기</th><th scope="col">다음 자리로 옮길 때</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1 용궁사 입구·108계단</th><td>석등이 늘어선 계단</td><td>108은 번뇌의 수. “이 계단은 내려가는 길인데, 산사는 보통 오르죠?” (3-2)</td><td>“이 절은 바다를 보고 앉았습니다. 안쪽 석교를 건너 바위 위로 가 보겠습니다.”</td></tr>
+        <tr><th scope="row">2 석교·대웅전</th><td>파도 닿는 바위 위의 건물</td><td>현 대웅전은 2005년. 1376 전승과 1974 개칭을 구분해 말한다 (3-1)</td><td>“이 절에서 가장 사람이 많은 곳, 굴법당으로 갑니다.”</td></tr>
+        <tr><th scope="row">3 득남불·십이지상</th><td>배 나온 돌부처, 동물 얼굴의 석상 줄</td><td>기원 신앙. 띠 묻기로 손님 참여 유도</td><td>“바다 쪽 대불과 일출암은 계단이 더 있으니 선택하겠습니다.”</td></tr>
+        <tr><th scope="row">4 해수관음대불(선택)</th><td>바다를 향한 대불</td><td>이름 ‘해동용궁사’의 뜻: 1974년 정암 스님의 관음 꿈 이야기, 용왕당</td><td>“배고프실 때입니다. 항구로 가죠.”</td></tr>
+        <tr><th scope="row">5 대변항</th><td>멸치 어선과 항구 시장</td><td>기장 멸치와 축제. 봄에는 멸치 철 (3-6)</td><td>“이제 드라마에 나온 성당으로 갑니다.”</td></tr>
+        <tr><th scope="row">6 죽성성당</th><td>붉은 지붕 건물</td><td>실제 성당이 아니라 2009년 드라마 세트 (3-4)</td><td>“같은 죽성리에 마을 곰솔과 왜성 터가 있습니다(위치 관계는 지도로 확인).”</td></tr>
+        <tr><th scope="row">7 죽성리 곰솔·당집</th><td>마을의 큰 나무</td><td>풍어제. 428년 곰솔 (3-5)</td><td>“더 걷고 싶으신 분만 왜성으로.”</td></tr>
+        <tr><th scope="row">8 죽성리 왜성(선택)</th><td>돌로 쌓은 석축</td><td>1593년 구로다 나가마사. 사적→시 기념물 경위 (3-3)</td><td>“부산으로 돌아가는 길, 정리해 보겠습니다.”</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+  <h3 id="s5-1">먼저, 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “해동용궁사와 죽성성당은 각각 언제 어떤 이유로 지금 모습이 되었는가, 죽성의 왜성은 무엇인가”에 1분 안에 답해 본다. 답에 들어갈 것: 1376 전승과 그 논란, 1974 개칭, 2009 세트, 1593 왜성.</p>
+
+  <h3 id="s5-2">30초 도입 (용궁사 입구)</h3>
+  <div class="terms-box col">
+    <p>“여기는 해동용궁사입니다. 한국에서는 드물게 바다와 맞닿은 절이죠. 사찰에서는 1376년에 나옹화상이 세웠다고 전합니다. 다만 ‘해동용궁사’라는 이름은 1974년에 붙었고, 지금의 대웅전은 2005년에 지었습니다. 계단을 내려가 바다 쪽으로 가 보겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설 (석교 앞)</h3>
+  <div class="terms-box col">
+    <p>“이 절은 보통 산사와 달리 바다를 보고 앉았습니다. 1974년 정암 스님이 관음도량으로 복원하며 이름을 바꿨다고 합니다. <em>[줄일 때: 정암 스님의 꿈 이야기는 한 문장으로]</em> 사찰은 1376년 나옹화상 창건을 전하지만, 1999년에 이 연대가 논란이 되었고 확정된 사실로 보기는 어렵습니다. <em>[줄일 때: 1999 논란 상세는 생략하고 ‘전승’이라는 말만]</em> 확실한 것은 현재 대웅전이 2005년에 지어졌다는 것입니다. 이 석교를 건너 안쪽에 득남불과 십이지상이 있으니 자기 띠 석상을 찾아보세요.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문과 답의 근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">정말 1376년에 세운 절인가요?</th><td>사찰에서 그렇게 전합니다. 문헌 근거는 확인되지 않았습니다</td><td>“누가 의심했나요?” — 1999년 기장문화원과 주민의 문제 제기(위키백과가 부산일보를 요약, 원문 확인 필요). “나옹은 누구죠?” — 공민왕의 왕사, 1376년 신륵사에서 입적(한국민족문화대백과)</td></tr>
+        <tr><th scope="row">죽성성당은 진짜 성당인가요?</th><td>아니요. 2009년 드라마 ‘드림’ 세트입니다</td><td>“지금은 뭐로 쓰나요?” — 내부는 갤러리(한국관광공사). 전시 일정 확인 필요</td></tr>
+        <tr><th scope="row">왜성은 국가 문화재인가요?</th><td>지금은 부산광역시 기념물입니다. 1963년 사적이었다가 1997년 해제되었습니다</td><td>“왜 해제됐죠?” — 일제강점기 지정 문화재 재평가(위키백과). 근거: 국가유산포털</td></tr>
+        <tr><th scope="row">108계단이 정말 108개인가요?</th><td>108은 번뇌의 수에서 온 상징으로 알려져 있습니다</td><td>정확한 계단 수는 확인하지 못했습니다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">득남불은 정말 효험이 있나요?</th><td>아이를 원하는 분들이 기도하는 곳으로 알려져 있습니다</td><td>신앙의 영역이다. 사실 판단은 하지 않고 “그렇게 믿는다”로 말한다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-5">부산 비교: 범어사와 해동용궁사</h3>
+  <p class="col">부산 안에서 두 절을 대비하면 ‘왜 바닷가인가’가 드러난다. 범어사 쪽 사실은 같은 폴더의 범어사 자료를 따른다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">범어사</th><th scope="col">해동용궁사</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">자리</th><td>금정산 동쪽 기슭의 내륙 산사</td><td>기장군 바닷가 바위 해안</td></tr>
+        <tr><th scope="row">창건 근거</th><td>678년(신라 문무왕 18) 의상 창건, 화엄십찰(범어사 자료)</td><td>1376년 나옹 창건은 전승. 근거 논란</td></tr>
+        <tr><th scope="row">신앙의 중심</th><td>화엄 도량</td><td>해수관음, 용왕 이야기</td></tr>
+        <tr><th scope="row">지금 모습</th><td>임진왜란 뒤 재건된 가람</td><td>1930년대 중창, 1974 개칭, 2005 대웅전</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+  <h3 id="s6-1">출장 전에 정할 것: 두 가지 가정</h3>
+  <p class="col">아래 시간은 공식 값이 아니라 해설 준비용 가정이다. 이동 시간은 방문 전에 실시간 지도로 확인한다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">상황</th><th scope="col">보여 줄 곳</th><th scope="col">생략할 이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">예정 시간 (반일 가정, 용궁사 60분 · 대변항 30분 · 죽성 40분 · 이동 별도)</th><td>용궁사 전체, 대변항 시장, 죽성성당, 곰솔</td><td>왜성 상세는 한 문장으로</td></tr>
+        <tr><th scope="row">20분 단축</th><td>용궁사(석교·득남불·십이지상), 죽성성당</td><td>해수관음대불·일출암 계단 구간, 대변항 시장, 곰솔과 왜성은 차창 소개</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s6-2">손님 관심사별로 고르기</h3>
+  <ul class="col">
+    <li><strong>불교·신앙:</strong> 용궁사에 시간 더 배분, 득남불과 대불까지.</li>
+    <li><strong>사진·드라마 팬:</strong> 죽성성당을 중심으로. 해 질 녘 빛 이야기. 용궁사는 석교 위주.</li>
+    <li><strong>역사·한일 관계:</strong> 왜성, 부산의 다른 왜성(예: 구포왜성, 부산시 기념물)과 연결. 3-3 참조.</li>
+    <li><strong>음식:</strong> 대변항에서 식사 시간 확보. 봄(4월 말)에는 축제 혼잡.</li>
+    <li><strong>어르신·유모차:</strong> 108계단과 추가 계단이 있어 해수관음대불 구간은 선택으로.</li>
+  </ul>
+  <h3 id="s6-3">하차·대기·재집결, 우천·혼잡</h3>
+  <ul class="col">
+    <li>용궁사는 입구에서 경내까지 걸어 내려가 되돌아와야 한다. 재집결 장소와 시각은 입구 계단 위로 정하고 휴대폰 번호를 나눈다.</li>
+    <li>주말·연휴는 혼잡해 이른 시각 방문을 권한다는 안내가 있다. 단체 버스 주차 가능 여부 <span class="tag">확인 필요</span>.</li>
+    <li>우천: 돌계단·바위 해안이 미끄러우니 용궁사는 석교 앞까지만 안내하고, 대안으로 대변항 시장과 죽성성당 갤러리(실내).</li>
+    <li>화장실·식사: 용궁사 주변 시설, 대변항 식당 영업시간 <span class="tag">확인 필요</span>.</li>
+  </ul>
+  <h3 id="s6-4">부산 출발 이동</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">용궁사 대중교통</th><td>2호선 해운대역 7번 출구 앞에서 181번 버스, 약 40분(블로그·언론 요약). 100·139·181번은 ‘용궁사 국립수산과학원’ 정류장 하차 후 도보. 동해선 오시리아역에서는 139·1001번(한국관광공사 2024 안내 인용). <span class="tag">확인 필요</span> 부산 실시간 버스 정보로 노선 확인</td></tr>
+        <tr><th scope="row">죽성성당 대중교통</th><td>동해선 기장역에서 마을버스 6번 환승(관광 안내 요약). <span class="tag">확인 필요</span>. 자가용·전세버스가 편하다고 안내된다</td></tr>
+        <tr><th scope="row">단체 버스</th><td>도심에서 해안도로로 올라가는 동선. 소요 시간과 주차 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s6-5">운영 정보 (확인일 2026-12-10)</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">해동용궁사</th><td>04:30~20:30 연중무휴, 입장료 무료, 문의 051-722-7744(한국관광공사 등록 정보). 주차: 국립수산과학원 주차장 첫 30분 2,000원·10분당 500원(한국관광공사), 사찰은 주차료와 무관하다는 안내도 있어 <span class="tag">확인 필요</span>. 외국어 안내 서비스 없음(한국관광공사)</td></tr>
+        <tr><th scope="row">죽성성당</th><td>연중 24시간 개방, 무료(한국관광공사). 내부 갤러리 시간은 별도 <span class="tag">확인 필요</span>. 문의 051-709-4082. 주소 기장읍 두호1길 2-7 일원</td></tr>
+        <tr><th scope="row">죽성리 왜성</th><td>개방·정비 상태 <span class="tag">확인 필요</span>. 관리: 기장군</td></tr>
+        <tr><th scope="row">대변항</th><td>상시 어항. 기장멸치축제 일정은 매년 확인 (2026: 4. 24~26.)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <p class="col">공식 영문(한국관광공사 영문 사이트)이 있으면 우선하고, 없는 것은 ‘설명 표기’로 구분했다.</p>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>해동용궁사</td><td>Haedong Yonggungsa Temple (한국관광공사)</td></tr>
+        <tr><td>죽성성당(드림세트장)</td><td>Jukseong Church (Dream Filming Set; 한국관광공사 영문 표기 ‘Jukseong Church (Filming Set)’)</td></tr>
+        <tr><td>왜성</td><td>Waeseong (Japanese-style fortress)</td></tr>
+        <tr><td>부산광역시 기념물</td><td>Busan Metropolitan City Monument (설명 표기)</td></tr>
+        <tr><td>임진왜란</td><td>Imjin War (Japanese invasions of Korea, 1592–1598)</td></tr>
+        <tr><td>나옹화상 · 공민왕</td><td>Naong · King Gongmin</td></tr>
+        <tr><td>왕사</td><td>Royal Preceptor (설명 표기)</td></tr>
+        <tr><td>관음 · 해수관음대불</td><td>Gwaneum (Avalokiteshvara) · Haesu Gwaneum Daebul (“Sea Goddess Buddha of Mercy”, 영문 위키백과)</td></tr>
+        <tr><td>대웅전 · 용왕당 · 굴법당</td><td>Daeungjeon (main hall) · Yongwangdang (Dragon King Hall) · cave shrine (한국관광공사)</td></tr>
+        <tr><td>득남불</td><td>Deuknam-bul, Buddha of Granting a Son (현장 표지·한국관광공사)</td></tr>
+        <tr><td>108계단 · 번뇌</td><td>108 steps · worldly afflictions (설명 표기)</td></tr>
+        <tr><td>십이지상</td><td>Twelve zodiac animal statues (설명 표기)</td></tr>
+        <tr><td>죽성리 곰솔(올해의 나무)</td><td>Jukseong-ri Black Pine (Tree of the Year; 부산시 영문 자료)</td></tr>
+        <tr><td>당집 · 풍어제</td><td>Dangjip (village shrine) · Pung-eoje (ritual for a good catch; 부산시 영문 자료)</td></tr>
+        <tr><td>대변항 · 기장멸치축제</td><td>Daebyeon Port · Gijang Anchovy Festival (설명 표기, 공식 영문 확인 필요)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">답을 먼저 말해 본 뒤 눌러서 요점을 확인한다.</p>
+  <details class="col">
+    <summary>1. 해동용궁사의 ‘1376년 창건’은 어떤 위치의 이야기인가? 어떻게 말해야 하나?</summary>
+    <p>사찰 측 전승이다. 나옹혜근은 1376년 입적한 공민왕의 왕사. 1999년 부산일보가 문제를 제기해 논란이 됐다(위키백과 요약). “전해 옵니다”로 말한다. 확인되는 것은 1974년 개칭과 2005년 현 대웅전.</p>
+  </details>
+  <details class="col">
+    <summary>2. 죽성성당은 실제 성당인가? 언제 왜 지었나?</summary>
+    <p>아니다. 2009년 SBS 드라마 ‘드림’ 촬영용 세트(한국관광공사). 방영 후에도 남아 명소가 되었고 내부는 갤러리.</p>
+  </details>
+  <details class="col">
+    <summary>3. 죽성리 왜성의 지정 경위를 말하라.</summary>
+    <p>1963년 사적 제52호 → 1997년 사적 해제 → 1999년 3월 9일 부산광역시 기념물(제48호). 2021년 번호 제도 폐지 후 번호 없이 ‘부산광역시 기념물 기장 죽성리왜성’. 1593년 구로다 나가마사 축조.</p>
+  </details>
+  <details class="col">
+    <summary>4. 해동용궁사가 범어사와 다른 점 세 가지는?</summary>
+    <p>(1) 바닷가 vs 금정산 기슭, (2) 창건 근거: 범어사 678년 의상(『삼국유사』 화엄십찰) vs 용궁사 1376 전승, (3) 신앙: 화엄 vs 해수관음·용왕.</p>
+  </details>
+  <details class="col">
+    <summary>5. ‘확인 필요’로 남은 항목을 세 가지 들고, 어디에서 확인하겠는가?</summary>
+    <p>예: 108계단의 정확한 수와 해석(사찰 문의 051-722-7744), 죽성리 해송의 2024년 해제 사유(국가유산포털·기장군), 죽성성당 갤러리 운영 시간(기장군 051-709-4082).</p>
+  </details>
+</section>
+
+<section class="sources" id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">주장별 원자료 (2026년 12월 10일 열람)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>죽성리 왜성: 1593년 구로다 나가마사 축조, 규모, 구조, 인부 약 33,000명</td><td><a href="https://encykorea.aks.ac.kr/Article/E0008407">한국민족문화대백과사전 ‘기장 죽성리성’</a> (지정 등급 서술은 국가유산포털과 다르다)</td></tr>
+        <tr><td>왜성 현재 지정: 부산광역시 기념물, 1999. 3. 9., 죽성리 601</td><td><a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?pageNo=1_1_1_1&amp;ccbaCpno=2332100480000">국가유산포털 ‘기장죽성리왜성’</a></td></tr>
+        <tr><td>왜성 사적 제52호(1963)·1997 해제·1999 재지정·2014 명칭 변경</td><td><a href="https://ko.wikipedia.org/wiki/기장_죽성리_왜성">한국어 위키백과 ‘기장 죽성리왜성’</a> (2차 자료, 국가유산포털 확인 병행 필요)</td></tr>
+        <tr><td>죽성리 해송 6주, 2001. 5. 16. 지정, 2024. 9. 11. 해제 표시</td><td><a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?VdkVgwKey=23%2C00500000%2C21&amp;pageNo=1_1_2_0">국가유산포털 ‘기장죽성리해송’</a></td></tr>
+        <tr><td>죽성리 곰솔 428년, 2025 올해의 나무, 당집·풍어제</td><td><a href="https://www.busan.go.kr/eng/ai-translated-press-releases/1676297">부산시 보도자료(영문 번역본)</a></td></tr>
+        <tr><td>해동용궁사 창건 전승·1930년대 중창·1974 개칭·건물·운영시간·요금·주차</td><td><a href="https://www.ktriptips.com/kor/tourspot/126848">한국관광공사 정보를 옮긴 ‘해동 용궁사(부산)’</a> (공식 홈페이지 yongkungsa.or.kr은 접속 인증 오류로 열지 못함)</td></tr>
+        <tr><td>1376 창건 논란, 1999 부산일보, 대웅전 2005, 시랑리</td><td><a href="https://en.wikipedia.org/wiki/Haedong_Yonggungsa">영문 위키백과 ‘Haedong Yonggungsa’</a> · <a href="https://ko.wikipedia.org/wiki/해동용궁사">한국어 위키백과 ‘해동용궁사’</a> (2차 자료. 부산일보 원문 미열람)</td></tr>
+        <tr><td>나옹혜근(1320~1376) 1376 입적, 신륵사</td><td><a href="https://encykorea.aks.ac.kr/Article/E0011406">한국민족문화대백과 ‘나옹선사 부도 및 석등’</a> 등 검색 요약</td></tr>
+        <tr><td>죽성성당: 2009 드라마 ‘드림’ 세트, 24시간 무료, 주소, 문의처</td><td><a href="https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=112662">한국관광공사 영문 ‘Jukseong Church (Filming Set)’</a></td></tr>
+        <tr><td>2016 태풍 파손·2017 재건, 안심관광지, 마을버스 6번</td><td><a href="https://www.telltrip.com/domestic-travel/gijang-jukseong-dream-set-photospot/">관광 매체 기사</a> (공식 아님 <span class="tag">확인 필요</span>)</td></tr>
+        <tr><td>용궁사 버스 노선·108계단 풀이·십이지상·일출암</td><td>블로그·여행 기사 요약(공식 아님 <span class="tag">확인 필요</span>)</td></tr>
+        <tr><td>기장멸치축제 2026 일정·30회, 대변항</td><td><a href="https://www.busan.go.kr/eng/bsevents/1725792?curPage=2">부산시 영문 행사 안내</a> 등 검색 요약</td></tr>
+        <tr><td>범어사 비교</td><td>이 폴더의 범어사 교육자료(beomeosa/beomeosa-guide.html)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s9-2">더 읽기</h3>
+  <ul class="col">
+    <li>국가유산포털(heritage.go.kr)에서 ‘기장죽성리왜성’, ‘기장죽성리해송’ 현황을 방문 직전에 다시 본다.</li>
+    <li>부산일보 1999. 7. 5.자 「해동용궁사 유래 ‘논란’」 원문(부산일보 아카이브). 이 자료에서는 열람하지 못했다.</li>
+    <li>해동용궁사 공식 홈페이지(yongkungsa.or.kr)의 연혁 소개.</li>
+  </ul>
+  <h3 id="s9-3">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 주소는 같은 폴더의 photo-sources.json에 있다. 죽성성당·죽성리 왜성·곰솔 사진은 Commons에서 이용 조건을 확인한 파일을 받지 못해(요청 제한 포함) 넣지 못했다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>해동용궁사 전경</td><td>Seokjoon Choi</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Haedong_Yonggung_Temple_in_Busan,_South_Korea.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>입구 석교와 석등 계단</td><td>Paul Evans</td><td>공공 영역</td><td><a href="https://commons.wikimedia.org/wiki/File:Busan_Yonggungsa.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>십이지상</td><td>lumoplank</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Haedong_Yonggungsa_Temple,_Busan_-_HaedongYonggungsa2707.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>득남불</td><td>Thddbfk</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Buddha_of_granting_a_son-Haedong_Yonggungsa.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>석교와 대웅전</td><td>lumoplank</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Haedong_Yonggungsa_Temple,_Busan_-_HaedongYonggungsa2706.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>바위 위 석탑</td><td>Londenp</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Haedong_Yonggungsa_Temple_view_on_sea.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>해 질 무렵 전경</td><td>VaneTrz20</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Haedong_Yonggungsa_Temple_sunset_view.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>대변항</td><td>cezzie901</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Daebyeon_Port_3.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 부산 근교 기장 해안</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
