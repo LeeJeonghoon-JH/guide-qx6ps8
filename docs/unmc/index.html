@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="unmc">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgre9z1">
+<script src="../app/data.js?v=mxgre9z1" defer></script>
+<script src="../app/app.js?v=mxgre9z1" defer></script>
+<title>재한유엔기념공원 — 관광가이드 교육자료 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 범어사 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">재한유엔기념공원</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="unmc">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">대한민국 땅인 부산 대연동에, 왜 여러 나라 깃발이 함께 서 있고 누가 이 묘지를 관리할까?</h1>
+  <p class="g-lede">머리 사진 위쪽에 늘어선 게양대와 깃발이다. 캐나다, 태국, 미국 국기와 유엔기가 한 줄에 서 있고, 그 아래로 낮은 생울타리와 잔디 묘역이 이어진다. 한 나라의 국립묘지라면 태극기 하나가 서 있을 자리에 여러 나라 깃발이 함께 있다는 점을 먼저 눈여겨본다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>1951년: 한국전쟁 중 1951년 1월 유엔군사령부가 당시 경남 동래군 당곡리에 전사자 묘지 터를 정하고 조성을 시작했다.</span></summary><p>같은 해 4월 완공되어 안장이 시작됐다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1955년: 12월 15일 유엔총회 결의 977(X)호가 이 묘지의 영구 관리를 정했고, 그 앞서 한국 국회가 토지의 영구 기증을 건의했다.</span></summary></details></li><li><details><summary><span class="g-num soft">3</span><span>1974년: 2월 16일 관리가 유엔 기구(UNCURK)에서 11개국 국제관리위원회로 넘어갔다.</span></summary><p>지금의 국제관리 체제가 이때 시작됐다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>2,341명: 공식 홈페이지가 밝히는 안장자 수.</span></summary><p>영국 892명, 튀르키예 462명, 캐나다 382명 순으로 많다. 자료마다 수치가 달라 말할 때는 “약 2,300명”이라고 한다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 재한유엔기념공원은 한국전쟁 때 유엔군 전사자를 묻으려 1951년 부산에 만든 묘지가 국제관리를 받는 세계 유일의 유엔군 전몰장병 묘지가 된 곳이다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 부산</p>
+  <h1>재한유엔기념공원<small>1951년 전사자 묘지에서 국제관리 기념공원까지</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="2400" height="1600" alt="여러 나라 깃발이 걸린 게양대 아래로 잔디 묘역과 낮은 생울타리가 펼쳐진 풍경">
+    <figcaption>게양대 줄 아래로 잔디 묘역과 생울타리가 이어지는 공원의 모습. 캐나다·태국·미국 국기와 유엔기가 보인다.
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 날짜가 달라 단정하지 말아야 할 내용, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 1951년의 전사자 묘지가 국제관리 기념공원이 된 과정으로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">재한유엔기념공원은 부산 남구 대연동에 있는 유엔군 전몰장병의 묘지이자 기념공원이다. 공식 소개는 “세계 유일의 유엔기념묘지”라고 쓰고, 국가보훈부 영문 자료는 유엔이 공식 인정한 유일한 묘지라고 설명한다. 그래서 손님에게는 “유엔군 전몰장병 묘지로는 세계 유일”이라고 말하는 편이 안전하다. 한국전쟁 중이던 1951년 유엔군사령부가 전사자를 묻으려고 만든 묘지에서 출발했고, 1955년 유엔총회 결의로 영구 관리가 정해졌다. 지금은 11개국으로 이루어진 국제관리위원회가 관리한다. 공원은 참배를 위한 성지이지 산책하는 공원이 아니라는 점을 해설의 기본 어조로 삼는다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>부산광역시 남구 유엔평화로 93(대연동). 지하철 2호선 대연역 3번 출구에서 도보 약 15분(공식 안내)</td></tr>
+        <tr><th scope="row">성격</th><td>유엔군 전몰장병 묘지. 국가등록문화유산(등록문화재 제359호, 2007년 10월 24일 등록)</td></tr>
+        <tr><th scope="row">관리</th><td>재한유엔기념공원 국제관리위원회(11개국). 공식 FAQ는 독립된 국제기구가 관리하고 상시 사무는 관리처가 맡는다고 설명한다</td></tr>
+        <tr><th scope="row">안장 현황</th><td>공식 홈페이지 기준 2,341명, 기준일 미기재 <span class="tag">확인</span>. 안장자가 있는 나라는 공식 표로 세면 14개국 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">관람</th><td>연중무휴, 무료. 겨울철(10~4월) 09:00~17:00, 입장마감 16:45</td></tr>
+        <tr><th scope="row">방문 전 확인</th><td>2026년 11월부터 기념관 임시 폐관, 추모명비 일대 단수 등의 공지가 있었다. 12월 현재 상황은 6절의 운영 정보에서 확인한다 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">전쟁 중의 묘지와 영구 관리 결정</th></tr>
+        <tr><td class="year">1951. 1. 18.</td><td>유엔군사령부가 전사자 매장용 묘지 터를 정하고 조성 시작(당시 경남 동래군 당곡리)</td></tr>
+        <tr><td class="year">1951. 4.</td><td>묘지 완공, 유해 안장 시작. 날짜는 4월 5일(대백과)과 6일(위키 영문)로 엇갈린다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1951~1954</td><td>약 11,000명이 21개국 기준으로 안장되었다가 이후 대부분 본국으로 옮겨졌다고 소개된다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1955. 8.~12.</td><td>참전 15개국 제안(8월 19일), 유엔총회 가결(9월 30일). 12월 15일 결의 977(X)호로 영구 관리 결정</td></tr>
+        <tr><td class="year">1955. 11.</td><td>한국 국회가 토지 영구 기증·성지 지정을 건의. 날짜는 11월 15일(대백과)과 17일(공식 소개)로 엇갈린다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1959. 11. 6.</td><td>한국과 유엔의 협정 서명(발효 12월 11일). 토지 기증은 이 협정으로 실행되었다</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">국제관리와 시설 확충</th></tr>
+        <tr><td class="year">1960. 3. 31.</td><td>유엔 산하 시설이 됨(대백과)</td></tr>
+        <tr><td class="year">1964. 8. 21.</td><td>추모관 건립(유엔 건립, 김중업 설계)</td></tr>
+        <tr><td class="year">1966. 11. 30.</td><td>정문 봉납(김중업 설계, 부산시민이 봉납)</td></tr>
+        <tr><td class="year">1968</td><td>기념관(제1기념관) 건축</td></tr>
+        <tr><td class="year">1974. 2. 16.</td><td>관리가 UNCURK에서 11개국 국제관리위원회로 이관. 첫 회의는 기념관에서 열렸다. 위키 영문은 1973년으로 적는다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1978</td><td>유엔군 위령탑(한국 정부 건립)</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">기념공원으로의 확장</th></tr>
+        <tr><td class="year">2001. 3. 30.</td><td>한국어 명칭을 ‘재한유엔기념공원’으로 변경(공식 소개). 대백과는 항목에 따라 연도가 다르게 나온다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2006. 10. 24.</td><td>유엔군 전몰장병 추모명비 설립(40,896명). APEC 계기의 대대적 개보수가 이뤄졌다(대백과)</td></tr>
+        <tr><td class="year">2007. 10. 24.</td><td>근대문화재 등록(제359호). 현재 명칭은 국가등록문화유산</td></tr>
+        <tr><td class="year">2007. 11. 11.</td><td>‘턴 투워드 부산’ 첫 행사(국가보훈부 주관). 캐나다 참전용사 빈센트 커트니가 제안했다고 소개된다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2008</td><td>무명용사의 길 조성, 한-태 우정의 다리 재건</td></tr>
+        <tr><td class="year">2014. 11. 11.</td><td>유엔평화기념관 개관식(부산시 영문 자료)</td></tr>
+        <tr><td class="year">2015</td><td>생존 참전용사의 사후 안장 승인, 참전용사 묘역 조성</td></tr>
+        <tr><td class="year">2020</td><td>11월 11일이 법정기념일 ‘유엔참전용사 국제추모의 날’로 지정되었다고 소개된다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2026. 11.</td><td>11월 11일 제20회 국제추모의 날. 공식 소식란에 75주년 관련 추모곡 헌정식(11월 12일), 에티오피아 기념비 제막식(11월 26일) 제목이 올랐다(본문 미확인)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">전환점 1. 전쟁 중의 묘지: 1951년</h3>
+  <p class="col">1951년 1월 유엔군사령부가 부산 당곡리에 전사자 묘지 터를 정했다. 부산은 전쟁 중 임시 후방 수도이자 전선의 마지막 거점이었다. 4월 묘지가 완공되며 유해 안장이 시작됐다. 초기에는 약 11,000명이 안장되었다고 소개되지만(위키·검색 요약), 이후 대부분이 본국으로 옮겨져 지금의 안장자 수가 되었다고 설명된다 <span class="tag">확인</span>. <strong>무엇이 남았나:</strong> 묘역이 부산에 있다는 사실 자체와, 전사자를 임시로 묻던 곳이 영구 묘지가 되었다는 이야기의 출발점.</p>
+
+  <h3 id="s2-2">전환점 2. 영구 관리의 결정: 1955~1959년</h3>
+  <p class="col">전쟁이 끝난 뒤 이 묘지를 어떻게 할지가 문제가 되었다. 1955년 8월 참전 15개국이 영구 보존을 제안했고, 유엔총회가 9월 30일 가결했다. 한국 국회는 11월에 토지를 영구히 기증하고 성지로 지정할 것을 건의했으며, 12월 15일 유엔총회 결의 977(X)호로 영구 관리가 확정되었다. 땅을 실제로 기증하는 절차는 1959년 한국-유엔 협정으로 마무리되었다. <strong>무엇이 남았나:</strong> 한국 땅이지만 유엔 체제가 관리한다는 이중 구조. 국회 건의일과 협정 날짜를 헷갈리지 않는 것이 해설의 요령이다.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 날짜</h4>
+    <p>국회 건의일은 대백과 11월 15일, 공식 소개 11월 17일이다. 완공일은 공식 소개 ‘4월’, 대백과 4월 5일, 위키 4월 6일(리지웨이 헌납으로 소개)이다. 국제관리위 이관은 공식 1974년 2월 16일, 위키 1973년이다. 말할 때는 “1955년 11월”, “1951년 4월”, “1974년 2월”처럼 달까지만 쓴다.</p>
+  </div>
+
+  <h3 id="s2-3">전환점 3. 국제관리 체제: 1974년</h3>
+  <p class="col">1974년 2월 16일 관리가 유엔 한국통일부흥위원회(UNCURK)에서 11개국으로 이루어진 국제관리위원회로 넘어갔다. 구성국은 호주·캐나다·프랑스·네덜란드·뉴질랜드·노르웨이·남아공·튀르키예·영국·미국·대한민국이다. 첫 회의는 제1기념관에서 열렸다. 대백과는 이 11개국을 “10개국과 한국”으로 서술한다. <strong>지금 남은 것:</strong> 매년의 관리 결정이 위원회에서 이뤄진다는 점. 손님이 “누가 관리하느냐”고 물으면 이 11개국 체제가 답이다.</p>
+  <figure>
+    <img src="photos/entrance.jpg" width="1920" height="1291" loading="lazy" alt="공원 정문 쪽 흰 기둥 구조물 앞 철문 옆에 서 있는 의장 위병 한 명">
+    <figcaption>정문 쪽 흰 기둥 구조물 앞의 의장 위병 한 명. Commons 설명은 ‘Entrance’다. 정문은 1966년 부산시민이 봉납한 것으로 공식 안내에 나온다.
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+  </figure>
+
+  <h3 id="s2-4">전환점 4. 기념공원으로: 2001~2008년</h3>
+  <p class="col">2001년 3월 한국어 명칭이 ‘유엔기념공원’에서 ‘재한유엔기념공원’으로 바뀌었다. 2006년에는 전사자 40,896명의 이름을 새긴 추모명비가 세워졌고, 2007년 근대문화재로 등록되었다. 같은 해 11월 11일 ‘턴 투워드 부산’이 시작되며 묘지가 추모 행사의 장소로 확장되었다. 2008년에는 무명용사의 길이 만들어졌다. <strong>해설의 줄기:</strong> 묘지에서 기억의 공간으로 넓어진 흐름. 이름 없는 전사자까지 기리는 방식으로 이어졌다는 점을 짚는다.</p>
+  <figure>
+    <img src="photos/memorabilia-hall.jpg" width="1920" height="1080" loading="lazy" alt="벽에 사진 액자가 걸리고 가운데에 진열장이 놓인 기념관 내부">
+    <figcaption>기념관 내부. 벽에 걸린 사진 액자들과 가운데 진열장이 보인다. Commons 설명은 ‘Memorabilia Hall’이다. 공식 안내는 제1기념관(1968)에 최초 사용 유엔기를 전시한다고 쓴다.
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+  </figure>
+
+  <h3 id="s2-5">전환점 5. 지금도 이어지는 변화: 2014년 이후</h3>
+  <p class="col">2014년 11월 11일 인근 당곡공원에 유엔평화기념관이 문을 열었다. 2015년에는 생존 참전용사의 사후 안장이 승인되어 국가 구분 없이 날짜순으로 안장하는 참전용사 묘역이 생겼다. 2021년에는 콜롬비아 기념비가 들어섰다. 2026년 11월에도 기념비 제막과 헌정식이 이어졌다. <strong>지금 남은 것:</strong> 공원은 과거의 장소만이 아니라 계속 새 기념물이 더해지는 곳이다. 새로 생긴 기념물과 행사는 방문 전에 공식 소식란으로 확인한다 <span class="tag">확인 필요</span>.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 세계 유일의 유엔군 묘지와 국제관리</h3>
+  <p class="col">‘세계 유일’이라는 말은 공식 소개의 표현이다. 국가보훈부 영문 자료는 “유엔이 공식 인정한 유일한 묘지”라고 한다. 안장자 중 한국군은 전원 카투사(미군에 배속된 한국 군인)라고 대백과는 설명한다. 공원은 한국 땅 위에 있지만 유엔 체제가 관리하는 구조이므로, 손님에게는 “한국이 땅을 기증했고 11개국이 관리한다”고 말하면 이해가 빠르다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">구분</th><th scope="col">내용</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">관리 주체</th><td>국제관리위원회(11개국). 상시 사무는 관리처</td><td>공식 소개·FAQ</td></tr>
+        <tr><th scope="row">토지</th><td>한국 국회가 영구 기증을 건의(1955), 1959년 협정으로 실행</td><td>공식 소개, 대백과</td></tr>
+        <tr><th scope="row">안장 자격</th><td>주한 유엔사령부 복무 중 사망자, 유엔·주한 유엔기관 근무 중 사망자 등. 신청은 주한 해당국 대사관을 거친다</td><td>공식 FAQ(1959년 협정과 위원회 결정)</td></tr>
+        <tr><th scope="row">지정</th><td>국가등록문화유산 제359호(2007. 10. 24.)</td><td>공식 소개, 부산시 영문 자료</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 면적</h4>
+    <p>면적은 위키 영문이 약 14ha(35에이커)로 쓰면서 같은 문서에 건립 부지 28.2ha(70에이커)를 병기한다. 공식 소개 페이지에는 총면적이 없고, 녹지지역만 “약 2만여 평”이라고 한다. 대백과도 면적을 적지 않았다. 공식 총면적은 확인하지 못했으므로 손님에게는 면적 숫자를 말하지 않거나 “넓은 공원” 정도로 말한다 <span class="tag">확인 필요</span>.</p>
+  </div>
+  <figure>
+    <img src="photos/un-flag.jpg" width="1920" height="1280" loading="lazy" alt="높은 게양대에 걸린 유엔기와 양옆의 각국 국기">
+    <figcaption>높은 게양대의 유엔기와 양옆의 각국 국기. 공식 안내는 상징구역에 22개국기와 한국기, 유엔기를 연중 게양한다고 쓴다. 게양은 매일 10:00, 하강은 16:00다.
+      <span class="credit">사진: Republic of Korea · CC BY-SA 4.0 · 2026</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/flag-row.jpg" width="1920" height="1280" loading="lazy" alt="영국·호주·캐나다 등 국기가 나란히 선 게양대 줄과 낮은 생울타리">
+    <figcaption>게양대에 나란히 선 참전국 국기들. 22개국은 전투부대 파견 16개국과 의료지원 6개국으로 나뉘는 것이 유엔의 통례라고 소개된다 <span class="tag">확인</span>.
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+  </figure>
+
+  <h3 id="s3-2">주제 2. 안장 현황과 국가별 이야기</h3>
+  <p class="col">공식 홈페이지가 밝힌 안장자는 총 2,341명이다. 기준일은 적혀 있지 않다. 공식 추모관 설명은 “약 2,300여 구”라고 쓴다. 국가별 표는 공식 ‘안장현황’ 페이지(많은 순)를 따랐다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">국가</th><th scope="col">안장자(명)</th><th scope="col">참고</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">영국</th><td>892</td><td>전사자 1,177명(공식 표)</td></tr>
+        <tr><th scope="row">튀르키예</th><td>462</td><td>전사자 1,005명. 묘역 사진은 아래 참고</td></tr>
+        <tr><th scope="row">캐나다</th><td>382</td><td>전사자 516명</td></tr>
+        <tr><th scope="row">호주</th><td>281</td><td>전사자 346명(공식 표). 호주 보훈부는 339명으로 보도되었다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">네덜란드</th><td>125</td><td>전사자 125명</td></tr>
+        <tr><th scope="row">프랑스</th><td>50</td><td>전사자 270명</td></tr>
+        <tr><th scope="row">미국</th><td>41</td><td>전사자 36,492명. 대부분은 본국에 안장되었다고 이해하면 된다</td></tr>
+        <tr><th scope="row">한국</th><td>40</td><td>전원 카투사(대백과)</td></tr>
+        <tr><th scope="row">뉴질랜드</th><td>32</td><td></td></tr>
+        <tr><th scope="row">남아공 · 콜롬비아 · 태국 · 벨기에 · 노르웨이</th><td>11 · 4 · 3 · 1 · 1</td><td>태국은 위키가 1명으로 적는 등 다르다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">기타</th><td>16</td><td>무명용사 5, 기타 비전투원 11</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 안장자 수와 안장 국가 수</h4>
+    <p>총수는 공식 홈페이지 2,341명, 공식 추모관 설명과 대백과·위키는 2,300명이고, 부산시 자료로 소개된 값은 2,339명(14개국) 또는 2,331명(14개국), 주한미군 자료로 소개된 값은 2,297명이다. 대백과의 국가별 수치(영국 885, 캐나다 378, 네덜란드 117, 프랑스 44, 미국 36, 한국 36, 뉴질랜드 34)와 위키의 수치(영국 892, 캐나다 381, 네덜란드 123, 프랑스 47, 미국 40, 뉴질랜드 32)도 공식 표와 다르다. 안장 국가 수는 상징구역 설명·대백과·보훈부가 11개국, 공식 표에서 안장자가 있는 나라를 세면 14개국이다. 11개국은 국제관리위원회 구성국 수와 섞여 쓰인 것으로 보이나 확인하지 못했다 <span class="tag">확인 필요</span>. 말할 때는 “약 2,300명, 10여 개국”처럼 범위로 말한다.</p>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 전사자 수</h4>
+    <p>유엔군 전사자는 공식 표 40,897명, 추모명비에 새긴 수 40,896명, 보훈부 영문 자료 40,670명(부상 104,280명, 실종 4,116명)이다. 공식 표의 파병 총수는 1,988,400명이며 출처는 군사편찬연구소 2023년 12월 통계집이다. 말할 때는 “약 4만 1천 명”으로 쓰고 기준을 밝힌다.</p>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/turkish-graves.jpg" width="1920" height="1080" loading="lazy" alt="생울타리 사이로 줄지어 선 낮은 묘비들과 멀리 보이는 고층 건물">
+      <figcaption>생울타리 사이로 줄지은 묘비들. Commons 설명은 ‘Graves of Turkish Service Members’다. 튀르키예 묘역이 영국 다음으로 안장자가 많다.
+        <span class="credit">사진: Bubbahotepblues · CC BY-SA 4.0 · 2018</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/grave-rows.jpg" width="1280" height="960" loading="lazy" alt="튀르키예 국기 표지판이 서 있는 묘역과 줄지은 묘비">
+      <figcaption>튀르키예 국기 표지판이 선 묘역. 묘비가 줄지어 있다. Commons 설명은 ‘Turkish graves area’다.
+        <span class="credit">사진: Mztourist · CC BY-SA 4.0 · 2025</span></figcaption>
+    </figure>
+  </div>
+  <p class="col">국가별 이야기 가운데 손님에게 들려줄 만한 것은 개인의 사연이다. 호주 사병 제임스 패트릭 도은트는 17세였고 1951년 11월 6일 전사했다. 묘역과 녹지의 경계에 있는 수로에 그의 성을 딴 ‘도은트 수로’라는 이름이 붙었다(공식 안내, 호주 보훈부 안내 <span class="tag">확인</span>). 수로는 폭 0.7m, 길이 약 110m이고 비단잉어 약 200마리가 산다고 공식 안내에 나온다.</p>
+  <figure>
+    <img src="photos/daunt-grave.jpg" width="1280" height="960" loading="lazy" alt="J.P. DAUNT, 3RD BATTALION ROYAL AUSTRALIAN REGIMENT, 7TH NOVEMBER 1951 AGE 17이라고 새겨진 동판 묘비">
+    <figcaption>사진에서 읽히는 동판 글자는 ‘J.P. DAUNT, 3RD BATTALION ROYAL AUSTRALIAN REGIMENT, 7TH NOVEMBER 1951 AGE 17’이다. 공식 안내의 전사일(11월 6일)과 동판의 날짜(11월 7일)가 하루 다르다 <span class="tag">확인</span>.
+      <span class="credit">사진: Mztourist · CC BY-SA 4.0 · 2025</span></figcaption>
+  </figure>
+  <p class="col">부부 합장 이야기도 있다. 호주 간호장교 낸시 험머스턴은 2008년 10월 12일 91세로 사망했고, 1950년 10월 전사한 남편 케네스 험머스턴 대위(34세) 곁에 묻혔다. 안장일은 4월 14일이고 기사 날짜가 2010년 4월 19일이므로 2010년으로 본다(중앙데일리). 당시 관계자가 “첫 부부 합장”이라고 했다는 보도가 있다.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 부부 합장 연도</h4>
+    <p>검색 요약에는 합장 연도를 2021년으로 쓴 곳이 있다. 기사 날짜가 있는 2010년 근거를 더 신뢰하나, 확정하지는 못했다 <span class="tag">확인 필요</span>. 두 번째 사례로 올윈 그린이 남편 찰스 그린 중령 곁에 2023년 11월경 안장되었다고 소개된다 <span class="tag">확인</span>.</p>
+  </div>
+
+  <h3 id="s3-3">주제 3. 시설과 상징: 추모명비·무명용사의 길·국기·기념비</h3>
+  <p class="col">공원은 크게 정문과 추모관, 상징구역, 주묘역, 녹지지역으로 나뉜다. 공식 안내를 기준으로 정리한다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">구역·시설</th><th scope="col">내용</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">정문 · 추모관</th><td>정문은 1966년 부산시민이 봉납했고 지붕을 8개 기둥이 받친다. 추모관은 1964년 유엔이 지었고 스테인드글라스와 16개의 선이 참전 16개국을 상징한다. 6개 언어로 12분 다큐를 상영한다고 안내한다. 둘 다 김중업 설계다</td></tr>
+        <tr><th scope="row">기념관</th><td>제1기념관(1968)은 국제관리위의 첫 회의 장소이고 최초 사용 유엔기를 전시한다. 제2기념관은 원래 전사자 명부를 보관했고 2006년 추모명비 설립 뒤 전시관이 되었다</td></tr>
+        <tr><th scope="row">상징구역</th><td>22개국 국기와 한국기, 유엔기를 연중 게양. 뉴질랜드·노르웨이·대한민국·남아공의 묘역. 튀르키예Ⅰ(1960)·그리스(1961)·튀르키예Ⅱ(1962)·뉴질랜드(2005)·노르웨이(2007)·태국(2008)·필리핀(2009)·콜롬비아(2021) 기념비</td></tr>
+        <tr><th scope="row">주묘역</th><td>호주·캐나다·프랑스·네덜란드·튀르키예·영국·미국의 7개국 묘역. 영연방 위령탑(1965), 호주(1998, 2010 재건축)·캐나다(2001)·프랑스(2007)·영국(2010)·미국(2013)·튀르키예Ⅲ(2014) 기념물</td></tr>
+        <tr><th scope="row">녹지지역</th><td>약 2만 평. 유엔군 위령탑(1978), 추모명비(2006), 무명용사의 길(2008), 한-태 우정의 다리(1976, 2008 재건), 연못 두 곳</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col"><strong>추모명비</strong>는 2006년 10월 24일 세워졌고 전사자 40,896명의 이름을 새겼다. 안장자의 이름 뒤에는 ◇ 표시가 있다. 위키 영문은 140개의 대리석 패널로 소개한다 <span class="tag">확인</span>. <strong>무명용사의 길</strong>은 2008년 조성되었고, 위령탑에서 남쪽으로 이어지는 11개의 계단식 수로다. 영연방 위령탑은 찾지 못한 용사 392명을, 캐나다 동상은 실종자 21명을 상징한다고 공식 안내는 설명한다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/wall-remembrance.jpg" width="1920" height="1080" loading="lazy" alt="나무와 낮은 벽 사이로 이어진 산책로와 멀리 보이는 고층 아파트">
+      <figcaption>추모명비로 가는 산책로. 나무와 낮은 벽이 있고 멀리 고층 아파트가 보인다. Commons 설명은 ‘approach walkways to the Wall of Remembrance’다.
+        <span class="credit">사진: Bubbahotepblues · CC BY-SA 4.0 · 2018</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/thai-memorial.jpg" width="1920" height="1886" loading="lazy" alt="‘TOGETHER TO THE FUTURE’ 글자와 군인 조각이 새겨진 태국 기념비">
+      <figcaption>‘TOGETHER TO THE FUTURE’라는 글자와 군인 조각이 새겨진 기념비. 공식 안내는 상징구역에 태국 기념비(2008)가 있다고 쓴다.
+        <span class="credit">사진: Bubbahotepblues · CC BY-SA 4.0 · 2018</span></figcaption>
+    </figure>
+  </div>
+  <figure>
+    <img src="photos/approach.jpg" width="1920" height="1080" loading="lazy" alt="노란 꽃 화분이 양옆에 놓인 넓은 길 끝의 검은 벽 구조물">
+    <figcaption>노란 꽃 화분이 양옆에 놓인 넓은 길과 그 끝의 검은 벽 구조물. Commons 설명은 ‘꽃과 입구 아치’다. 이 검은 벽 구조물이 어느 시설인지는 사진만으로 단정하지 않는다.
+      <span class="credit">사진: Bubbahotepblues · CC BY-SA 4.0 · 2018</span></figcaption>
+  </figure>
+
+  <h3 id="s3-4">주제 4. 턴 투워드 부산</h3>
+  <p class="col">‘턴 투워드 부산’은 매년 11월 11일 11시에 세계의 참전용사와 시민이 부산을 향해 1분간 묵념하는 행사다. 국가보훈부가 주관하며 2007년 11월 11일 처음 열렸다. 캐나다 참전용사 빈센트 커트니가 제안했고 첫해 참석한 참전용사가 1명이었다고 소개된다 <span class="tag">확인</span>. 2023년 행사에는 약 1,000명이 참석했고 21발 예포와 블랙이글스 축하 비행이 있었다(보훈부 영문 자료). 2020년 11월 11일이 법정기념일 ‘유엔참전용사 국제추모의 날’이 되었다고 소개된다 <span class="tag">확인</span>. 2026년 11월 11일이 제20회였다. 부산 쪽을 향한다는 점에서 이 공원이 왜 부산에 있는지를 설명하는 좋은 화제다.</p>
+
+  <h3 id="s3-5">주제 5. 관람 예절</h3>
+  <p class="col">공원은 참배하는 곳이므로 손님에게 도착 전에 복장과 행동 기준을 알려 준다. 공식 안내(관람 안내, FAQ)를 따랐다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">구분</th><th scope="col">안내</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">복장</th><td>운동복·몸에 붙는 복장(레깅스·사이클복)·노출이 심한 복장 금지. 슬리퍼·조리·끈 없는 플립플랍은 입장이 불가하다. 입구에서 제한할 수 있다</td></tr>
+        <tr><th scope="row">행위</th><td>정숙. 금연·금주. 음식물·음료(캔·병·일회용컵) 반입과 섭취 금지(먹는 곳은 조각공원·평화공원·문화회관 광장). 반려동물 제한. 탈것·운동·잔디 출입·꽃 꺾기 금지. 벌 주의</td></tr>
+        <tr><th scope="row">촬영</th><td>개인 기념사진은 가능. 유튜브·드론 등 공익 촬영은 관리처 사전 협의, 상업 촬영은 불가, 무허가 드론 금지. 2024년 4월 24일 촬영 규정 공지가 고정되어 있다(상세 본문 미확인) <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">헌화</th><td>상징구역 유엔기 앞 헌화대를 이용한다. 묘에 직접 헌화하려면 사전 문의가 필요하고 온라인·대리 헌화도 가능하다</td></tr>
+        <tr><th scope="row">묵념</th><td>공식 규정은 찾지 못했다. “정숙하고 경건하게”라고만 안내한다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/silence-sign.jpg" width="1280" height="960" loading="lazy" alt="‘정숙 / YOUR RESPECTFUL SILENCE IS REQUESTED’라고 적힌 검은 표석과 꽃 화단, 뒤쪽의 다듬은 소나무">
+    <figcaption>‘정숙 / YOUR RESPECTFUL SILENCE IS REQUESTED’라고 적힌 검은 표석. 꽃 화단과 다듬은 소나무가 뒤에 있다. 묘역 입구의 표석으로 소개된다.
+      <span class="credit">사진: Mztourist · CC BY-SA 4.0 · 2025</span></figcaption>
+  </figure>
+
+  <h3 id="s3-6">주제 6. 참전국 손님 응대</h3>
+  <p class="col">이곳을 찾는 손님 가운데는 참전용사의 가족과 후손이 많을 수 있다. 이들에게 이 공원은 관광지가 아니라 가족의 묘소다. 응대의 요령은 세 가지다. 첫째, 안내를 먼저 하지 않고 어느 나라 어느 부대의 누구를 찾는지부터 묻는다. 둘째, 공식 사이트의 ‘안장용사 찾기’, ‘묘지위치 찾기’, ‘추모명비 찾기’ 메뉴로 묘소 위치를 확인할 수 있다고 안내한다. 셋째, 묘에 직접 헌화하려면 사전 문의가 필요하다는 점을 미리 알린다. 사연을 물으면 3절의 개인 이야기를 들려주되, 이름이 새겨진 묘비 앞에서는 길게 말하지 않고 정숙을 우선한다.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">정문에서 시작해 추모관과 기념관, 상징구역, 주묘역, 녹지지역을 지나 추모명비와 위령탑으로 걷는 순서를 가정했다. 이 순서는 공식 시설 안내에서 정리한 것이고 걷는 시간은 근거가 없다. 방문 전에 지도와 현장 안내판으로 확인한다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 정문 → 정문광장</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 흰 기둥 구조물 아래의 정문과 의장 위병, 정문광장 벽의 묘역 배치도와 안장자 현황.</li>
+    <li><strong>이어지는 이야기:</strong> 1966년 부산시민이 봉납한 정문, 김중업 설계(2절 전환점 3).</li>
+    <li><strong>다음 자리로:</strong> “들어가기 전에 이곳이 어떤 곳인지 한 번 짚고 가겠습니다. 이곳은 산책하는 곳이 아니라 참배하는 곳입니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 추모관 · 기념관</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 스테인드글라스의 추모관, 기념관 안의 사진 액자와 진열장. 해설을 신청한 단체는 추모관 앞에 모인다.</li>
+    <li><strong>이어지는 이야기:</strong> 1964년 추모관, 1968년 제1기념관과 1974년 국제관리위원회 첫 회의(2절).</li>
+    <li><strong>다음 자리로:</strong> “이제 깃발이 서 있는 곳으로 가겠습니다. 이 공원이 누구의 것인지를 보여 주는 자리입니다.”</li>
+  </ul>
+  <div class="note col">
+    <h4>방문 전 공지 확인</h4>
+    <p>2026년 11월 소식란에 제1기념관 임시 폐관(11월 23~27일)과 제2기념관 출입 제한(11월 20~29일) 공지가 올랐다. 12월에 계속되는지는 확인하지 못했으므로 기념관 내부 해설은 방문 직전 공지를 확인한 뒤 정한다 <span class="tag">확인 필요</span>.</p>
+  </div>
+
+  <h3 id="s4-3">③ 상징구역: 유엔기와 국기</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 유엔기를 가운데에 두고 선 각국 국기. 태국 기념비 같은 국가 기념비가 이어진다.</li>
+    <li><strong>이어지는 이야기:</strong> 22개국기와 한국기, 유엔기의 연중 게양, 세계 유일의 유엔군 묘지(1절, 3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “깃발 뒤쪽이 이 공원의 중심인 묘역입니다. 여기서부터는 소리를 낮추겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 주묘역: 국가별 묘역</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 생울타리 사이로 줄지은 낮은 묘비, 튀르키예·영국·호주·캐나다 등 국가별 표지판과 기념물.</li>
+    <li><strong>이어지는 이야기:</strong> 영국 892명, 튀르키예 462명 등 국가별 안장자, 도은트 병사와 부부 합장 이야기(3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “묘역과 녹지의 경계로 물이 흐르는 수로가 보입니다. 이 수로의 이름이 한 사병의 이름입니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 도은트 수로 → 추모명비 · 무명용사의 길</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 수로와 비단잉어, 이름이 새겨진 추모명비, 계단식 수로로 이어지는 무명용사의 길.</li>
+    <li><strong>이어지는 이야기:</strong> 2006년 추모명비 40,896명, 2008년 무명용사의 길, 17세 병사의 이름을 딴 수로(2절, 3절 주제 2·3).</li>
+    <li><strong>다음 자리로:</strong> “조금 더 가면 한국 정부가 세운 위령탑이 있습니다. 태국과 맺은 인연을 보여 주는 다리도 가까이에 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 유엔군 위령탑 → 한-태 우정의 다리</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 비둘기 조각이 있는 위령탑(내부는 2007년 9월부터 전시관), 연못, 한-태 우정의 다리.</li>
+    <li><strong>이어지는 이야기:</strong> 1978년 한국 정부가 세운 위령탑, 1976년 건립·2008년 재건된 한-태 우정의 다리(3절 주제 3).</li>
+    <li><strong>마무리:</strong> “1951년의 전사자 묘지가 2,300여 명이 쉬는 국제관리 공원이 되었습니다. 매년 11월 11일 세계가 부산을 향해 묵념하는 까닭입니다.”</li>
+  </ul>
+  <div class="note col">
+    <h4>방문 전 공지 확인: 시설 이용</h4>
+    <p>2026년 11월 30일 소식란에 추모명비와 무명용사의 길 단수 알림이 고정되어 있다. 수로와 연못의 물이 멈춰 있을 수 있다. 12월 1일에는 유엔기 게양식 해군 조곡수 연주 미운영 공지가 있다. 상황이 바뀌었는지 확인한다 <span class="tag">확인 필요</span>.</p>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “대한민국 땅인 부산 대연동에, 왜 여러 나라 깃발이 함께 서 있고 누가 이 묘지를 관리할까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>1951년 한국전쟁 중 유엔군사령부가 부산 당곡리에 전사자 묘지를 만들었고, 1955년 유엔총회가 영구 관리를 정하며 한국이 토지를 기증했다. 1974년부터는 11개국 국제관리위원회가 관리한다. 안장자는 14개국에 걸쳐 약 2,300명이어서 여러 나라 깃발이 함께 서 있다. 유엔군 전몰장병 묘지로는 세계 유일이라고 소개된다. (근거: 2절, 3절 주제 1·2)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“이곳은 한국전쟁 때 목숨을 잃은 유엔군 장병들이 잠든 곳입니다. 한국 땅에 있지만 11개 나라가 함께 관리하고, 유엔군 전몰장병 묘지로는 세계 유일이라고 소개됩니다. 참배하는 마음으로, 소리를 낮추고 걸어 주시기 바랍니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“1950년 전쟁이 나자 부산은 임시 후방 수도이자 전선의 마지막 거점이 되었습니다. 1951년 1월 유엔군사령부는 이 근처에 전사자를 묻을 묘지 터를 정했고, 4월에 묘지가 완공되었습니다. <span class="tag">줄일 때 생략</span> 처음에는 약 11,000명이 안장되었다고 하는데, 이후 대부분은 고국으로 돌아갔습니다.</p>
+    <p>전쟁이 끝난 뒤 이곳을 어떻게 할지를 두고 1955년 유엔총회가 영구히 보존하기로 결정했습니다. 한국은 이 땅을 영구히 기증했고, 1974년부터는 호주·캐나다·프랑스·네덜란드·뉴질랜드·노르웨이·남아공·튀르키예·영국·미국, 그리고 한국, 모두 11개국으로 이루어진 위원회가 관리하고 있습니다. 한국 땅이지만 한국만의 묘지가 아니라는 뜻입니다.</p>
+    <p>지금 이곳에는 약 2,300분이 잠들어 계십니다. 영국이 가장 많고, 다음이 튀르키예, 캐나다, 호주 순입니다. 한국인도 40분 계신데, 모두 미군에 배속되어 싸운 카투사 장병이라고 합니다. <span class="tag">줄일 때 생략</span> 묘역 한쪽의 작은 수로는 호주의 17세 병사 이름을 땄습니다. 그 수로를 보시면 이곳에 잠든 분들이 얼마나 젊었는지 알 수 있습니다.</p>
+    <p>잠든 분들은 약 2,300분이지만, 이 전쟁에서 전사한 유엔군은 약 4만 1천 명에 이릅니다. 추모명비에는 40,896명의 이름이 새겨져 있습니다. 묘지가 있다는 것은 부산이 이 전쟁을 기억하는 방식이기도 합니다. <span class="tag">줄일 때 생략</span> 매년 11월 11일 11시에는 세계 곳곳의 참전용사와 시민이 이곳 부산을 향해 1분간 묵념합니다. 이 행사를 ‘턴 투워드 부산’이라고 부릅니다.</p>
+    <p>이제 조용히 묘역을 돌아보시겠습니다. 사진은 가능하지만, 묘역에서는 소리를 낮추어 주십시오.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>왜 부산에 있나요?</td><td>전쟁 중 부산이 임시 후방 수도이자 전선의 마지막 거점이었고, 1951년 1월 유엔군사령부가 이곳에 묘지를 조성했습니다.</td><td>왜 이 자리를 골랐나? → 당곡리에 터를 정했다는 사실까지만 확인했다. 선정 이유는 공식 자료에서 찾지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>정말 세계 유일인가요?</td><td>공식 소개가 “세계 유일의 유엔기념묘지”라고 합니다.</td><td>다른 나라에는 없나? → “유엔군 전몰장병 묘지로는 세계 유일”로 말하고, 다른 사례를 비교한 공식 자료는 찾지 못했다고 덧붙인다.</td></tr>
+        <tr><td>몇 명이 묻혀 있나요?</td><td>공식 홈페이지가 2,341명이라고 밝힙니다. 자료마다 조금씩 달라 대략 2,300명이라고 말합니다.</td><td>가장 많은 나라는? → 영국 892명, 다음이 튀르키예 462명이다.</td></tr>
+        <tr><td>한국인도 묻혀 있나요?</td><td>공식 표에 한국 40명이 있고, 대백과는 한국군 안장자가 전원 카투사라고 설명합니다.</td><td>미국은? → 공식 표 41명. 미군 전사자 대부분은 본국에 안장된 것으로 이해한다.</td></tr>
+        <tr><td>우리 가족의 묘를 찾을 수 있나요?</td><td>공식 사이트의 ‘안장용사 찾기’, ‘묘지위치 찾기’, ‘추모명비 찾기’로 확인할 수 있습니다.</td><td>헌화는? → 상징구역 유엔기 앞 헌화대를 쓴다. 묘에 직접 헌화하려면 사전 문의가 필요하다. 온라인·대리 헌화도 가능하다.</td></tr>
+        <tr><td>입장료는요? 언제 열려 있나요?</td><td>연중무휴, 무료입니다. 겨울철에는 09:00~17:00입니다.</td><td>단체 해설은? → 20인 이상 사전 예약(하루 전까지, 무료, 최대 1시간). 해설 언어는 확인하지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>11월 11일 11시는 무슨 날인가요?</td><td>‘턴 투워드 부산’입니다. 세계가 부산을 향해 1분간 묵념합니다.</td><td>공식 기념일인가? → 2020년 11월 11일이 ‘유엔참전용사 국제추모의 날’로 지정되었다고 소개된다 <span class="tag">확인</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>부산 비교를 꺼내도 좋은 때</h4>
+    <p>부산은 피란수도의 도시이므로, 손님이 “왜 하필 부산인가”를 물을 때만 자갈치시장 같은 피란 시절 이야기와 연결한다. 연결 문장은 한 줄로 끝내고, 묘역에서는 시장 이야기를 길게 하지 않는다.</p>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">60분 코스를 가정하고, 40분만 남은 경우를 함께 준비한다. 공식 해설은 최대 1시간이다. 지점별 시간과 걷는 속도는 가정이다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 60분(가정)</th><th scope="col">20분 단축, 40분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤→⑥</td><td>①→③→④→⑤. 기념관(②)과 위령탑·한-태 우정의 다리(⑥)는 생략</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>③ 상징구역의 유엔기 앞</td><td>③ 유엔기 앞에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>전환점 5, 무명용사의 길 설명, 부부 합장, 시설 연도</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>참전국 후손</td><td>④ 주묘역, ⑤ 추모명비</td><td>국가별 묘역 위치, 묘소 찾기 메뉴, 헌화 안내. 말은 줄이고 기다린다</td></tr>
+        <tr><td>역사</td><td>② 기념관, ③ 상징구역</td><td>1951년 조성, 1955년 결의, 1974년 국제관리</td></tr>
+        <tr><td>사진</td><td>③ 게양대 줄, ④ 묘역 전경</td><td>촬영 규정(개인 사진 가능, 상업·드론 불가), 묘비를 밟지 않기</td></tr>
+        <tr><td>짧은 방문</td><td>③ 유엔기 앞과 ④ 한 곳</td><td>세계 유일, 11개국 관리, 2,300명</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천</h3>
+  <ul class="col">
+    <li>대형 버스는 공식 안내에 요금이 있는 버스(16인승 이상) 주차장을 쓸 수 있다. 하차 위치와 대기 장소는 사전에 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>재집결 장소는 공식 해설 집합 장소인 추모관 앞을 후보로 삼는다. 가정이므로 현장 확인이 필요하다 <span class="tag">확인 필요</span>.</li>
+    <li>화장실은 있다고 안내되나 정확한 위치는 위치 페이지 사진만 확인했다. 출발 전에 갈 수 있도록 안내한다 <span class="tag">확인 필요</span>.</li>
+    <li>우천 때는 우산으로 시야가 좁아지므로 추모관과 기념관 해설을 먼저 하고, 묘역은 짧게 돈다. 기념관은 공지에 따라 닫혀 있을 수 있다.</li>
+    <li>음식물은 공원 안에서 먹지 않는다. 식사는 조각공원·평화공원·문화회관 광장 등 허용된 곳이나 공원 밖에서 한다.</li>
+    <li>방문 전 공지 확인: 2026년 11월에 기념관 임시 폐관, 출입 제한, 수능일 개장시간 조정, 추모명비·무명용사의 길 단수 알림이 있었다. 12월 상황은 직접 확인한다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">개방</th><td>연중무휴 365일, 무료. 5~9월 09:00~18:00(입장마감 17:45), 10~4월 09:00~17:00(입장마감 16:45)</td><td>공식 FAQ</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">유엔기 게양</th><td>매일 10:00 게양, 16:00 하강</td><td>공식 메인</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">단체 해설</th><td>20인 이상, 하루 전까지 사전 예약, 무료, 최대 1시간, 7세 이하 제한. 홈페이지 해설예약에서 휴대폰 인증. 집합은 추모관 앞. 해설 언어는 <span class="tag">확인 필요</span></td><td>공식 해설예약 게시판</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">교통</th><td>지하철 2호선 대연역 3번 출구 도보 약 15분. 버스 서면 68번, 부산역 134번(유엔공원 정류장), 노포동 터미널 51번(유엔교차로 하차 후 도보 5분). 자가용은 대연램프-49호 광장</td><td>공식 오시는 길</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">주차</th><td>승용차 1시간 30분 무료, 초과 30분 500원+10분당 200원. 버스(16인승 이상) 30분 1,500원+10분당 600원. 정문 옆 주차장</td><td>공식 FAQ</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">문의</th><td>051-625-0625, unmck@unmck.or.kr</td><td>공식 메인</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">공지</th><td>제1·2기념관 임시 폐관·출입 제한, 추모명비·무명용사의 길 단수, 게양식 조곡수 연주 미운영. 12월 지속 여부 <span class="tag">확인 필요</span></td><td>공식 소식 게시판</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">주변</th><td>유엔평화기념관(남구 홍곡로320번길 106, 2014 개관). 시간·휴관은 블로그 계열 자료만 있고 시간이 엇갈린다. 유엔조각공원 운영시간 미확인 <span class="tag">확인 필요</span></td><td>부산시 영문 자료(개관), 평화기념관 문의 051-901-1400(검색 요약)</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">확인일은 조사일 2026년 12월 10일이다. 방문일에 달라지는 정보는 출발 전에 공식 사이트에서 다시 본다.</p>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>재한유엔기념공원</td><td>UN Memorial Cemetery in Korea (UNMCK)</td></tr>
+        <tr><td>재한유엔기념공원 국제관리위원회</td><td>Commission for the UN Memorial Cemetery in Korea (CUNMCK)</td></tr>
+        <tr><td>유엔군 전몰장병 추모명비</td><td>Wall of Remembrance</td></tr>
+        <tr><td>무명용사의 길</td><td>Unknown Soldiers’ Pathway</td></tr>
+        <tr><td>도은트 수로</td><td>Daunt Waterway</td></tr>
+        <tr><td>정문</td><td>Main Gate</td></tr>
+        <tr><td>추모관</td><td>Memorial Hall (chapel)</td></tr>
+        <tr><td>유엔군 위령탑</td><td>UN Forces Memorial Tower</td></tr>
+        <tr><td>유엔평화기념관</td><td>UN Peace Memorial Hall</td></tr>
+        <tr><td>유엔조각공원</td><td>UN Sculpture Park</td></tr>
+        <tr><td>턴 투워드 부산</td><td>Turn Toward Busan</td></tr>
+        <tr><td>유엔참전용사 국제추모의 날</td><td>UN Korean War Veterans International Commemoration Day (공식 영문 명칭 미확인)</td></tr>
+        <tr><td>카투사(미군에 배속된 한국 군인)</td><td>KATUSA</td></tr>
+        <tr><td>국가등록문화유산</td><td>Registered Cultural Heritage</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">공식 영문 시설명은 영문판 본문을 읽지 못해 대조하지 못했다. 위 표 가운데 추모명비·무명용사의 길·정문·추모관·위령탑 표기는 위키 영문 또는 보훈 기사의 영역을 따른 것이다 <span class="tag">확인 필요</span>.</p>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 이 묘지는 언제, 누가, 왜 만들었고 언제 영구 관리가 정해졌나?</summary>
+    <p>1951년 1월 유엔군사령부가 전사자 매장용으로 당곡리에 터를 정했고 4월에 완공되었다. 1955년 12월 15일 유엔총회 결의 977(X)호로 영구 관리가 정해졌다. (근거: 2절 전환점 1·2)</p>
+  </details>
+  <details class="col">
+    <summary>2. 지금은 누가 관리하나?</summary>
+    <p>1974년 2월 16일부터 11개국으로 이루어진 국제관리위원회가 관리한다. 구성국은 호주·캐나다·프랑스·네덜란드·뉴질랜드·노르웨이·남아공·튀르키예·영국·미국·대한민국이다. (근거: 2절 전환점 3, 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>3. 안장자 수와 가장 많은 나라 세 곳은? 숫자가 자료마다 다른 이유는?</summary>
+    <p>공식 홈페이지는 2,341명이고 영국 892명, 튀르키예 462명, 캐나다 382명 순이다. 기준일이 다르고 자료마다 집계 시점·방식이 달라 대략 2,300명으로 말한다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>4. 추모명비에 새겨진 이름은 몇 명이고, 안장자는 어떻게 표시하나?</summary>
+    <p>2006년 10월 24일 세워졌고 40,896명의 이름이 있다. 안장자는 이름 뒤에 ◇ 표시가 있다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>5. 턴 투워드 부산은 무엇이고 언제 시작했나?</summary>
+    <p>매년 11월 11일 11시에 부산을 향해 1분간 묵념하는 행사로, 2007년 11월 11일 처음 열렸고 국가보훈부가 주관한다. 2020년 법정기념일 ‘유엔참전용사 국제추모의 날’이 되었다고 소개된다. (근거: 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>6. 도은트 수로의 이름은 누구에게서 왔고, 방문 전에 무엇을 확인해야 하나?</summary>
+    <p>호주 사병 제임스 패트릭 도은트(17세, 1951년 11월 전사)의 성을 땄다. 방문 전에는 기념관 폐관·출입 제한, 추모명비 일대 단수 등 소식란 공지를 확인한다. (근거: 3절 주제 2, 6절)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문에 <span class="tag">확인</span>으로 표시했다. 위키·검색 요약에서 가져온 내용은 본문에서 ‘소개된다’로 낮춰 썼다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">주장</th><th scope="col">출처 링크</th></tr></thead>
+      <tbody>
+        <tr><td>세계 유일, 1951 조성, 1955 결의, 국제관리, 2001 명칭 변경, 문화유산 등록</td><td><a href="https://www.unmck.or.kr/kor/02_unmck/?mcode=0402010100">재한유엔기념공원 공식 ‘소개’</a></td></tr>
+        <tr><td>국가별 안장자, 참전국·전사자 표</td><td><a href="https://www.unmck.or.kr/kor/04_memory/?mcode=0404010000">공식 ‘안장현황’</a> · <a href="https://www.unmck.or.kr/kor/02_unmck/?mcode=0402010300">공식 0402010300</a></td></tr>
+        <tr><td>상징구역·주묘역·녹지지역 시설</td><td><a href="https://www.unmck.or.kr/kor/02_unmck/?mcode=0402020200">상징구역</a> · <a href="https://www.unmck.or.kr/kor/02_unmck/?mcode=0402020300">주묘역</a> · <a href="https://www.unmck.or.kr/kor/02_unmck/?mcode=0402020400">녹지지역</a></td></tr>
+        <tr><td>추모관, 정문, 도은트 수로</td><td><a href="https://www.unmck.or.kr/kor/02_unmck/?mcode=0402020500">공식 ‘추모관·정문’</a></td></tr>
+        <tr><td>관람 예절, 촬영·헌화</td><td><a href="https://www.unmck.or.kr/kor/02_unmck/?mcode=0402040000">공식 ‘관람 안내’</a> · <a href="https://www.unmck.or.kr/kor/05_board/?mcode=0405050000">공식 FAQ</a></td></tr>
+        <tr><td>교통, 개방, 주차</td><td><a href="https://www.unmck.or.kr/kor/02_unmck/?mcode=0402050000">공식 ‘오시는 길’</a> · <a href="https://www.unmck.or.kr/kor/05_board/?mcode=0405050000">공식 FAQ</a></td></tr>
+        <tr><td>단체 해설</td><td><a href="https://www.unmck.or.kr/kor/05_board/?mcode=0405060100">공식 해설예약</a></td></tr>
+        <tr><td>소식·공지</td><td><a href="https://www.unmck.or.kr/kor/05_board/?mcode=0405010000">공식 소식 게시판</a> · <a href="https://www.unmck.or.kr/kor/main/">공식 메인</a></td></tr>
+        <tr><td>역사 연표, 한국군은 전원 카투사</td><td><a href="https://encykorea.aks.ac.kr/Article/E0041653">한국민족문화대백과사전 ‘유엔기념공원’</a></td></tr>
+        <tr><td>턴 투워드 부산, 전사자·부상·실종</td><td><a href="https://www.mcst.go.kr/english/policy/kocis/newsView.jsp?pSeq=193">국가보훈부(문화체육관광부 영문 자료)</a></td></tr>
+        <tr><td>문화유산 등록, 유엔평화기념관 개관</td><td><a href="https://www.busan.go.kr/wartime_capital_eng/busanheritage06">부산시 영문 ‘피란수도 유산’</a> · <a href="https://www.busan.go.kr/eng/bsnews01/797371">부산시 영문 보도</a></td></tr>
+        <tr><td>부부 합장 이야기</td><td><a href="https://www.koreajoongangdaily.com/korea/korean-war-couple-rest-together-at-last/11401009">코리아중앙데일리</a></td></tr>
+        <tr><td>도은트 수로(호주 보훈부 안내, 검색 요약)</td><td><a href="https://www.dva.gov.au/daunt-waterway">호주 보훈부 Daunt Waterway</a></td></tr>
+        <tr><td>면적·초기 안장 수·추모명비 패널(위키)</td><td><a href="https://en.wikipedia.org/wiki/United_Nations_Memorial_Cemetery">Wikipedia ‘United Nations Memorial Cemetery’</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>국기와 묘역</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:United_Nations_Memorial_Cemetery_03.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>정문과 위병</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:United_Nations_Memorial_Cemetery_02.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>기념관 내부</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:United_Nations_Memorial_Cemetery_07.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>유엔기 게양대</td><td>Republic of Korea</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Sites_of_the_Busan_Wartime_Capital_United_Nations_Memorial_Cemetery_(United_Nations_Memorial_Cemetry_in_Korea)_-_55044329720.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>참전국 국기 게양대</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:United_Nations_Memorial_Cemetery_04.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>튀르키예 묘역</td><td>Bubbahotepblues</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Graves_of_Turkish_Service_Members,_UN_Cemetery_Busan.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>튀르키예 묘역 안내판</td><td>Mztourist</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Turkish_graves_area_at_the_UN_Memorial_Cemetery.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>도은트 일병 묘</td><td>Mztourist</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Grave_of_J.P._Daunt_at_the_UN_Memorial_Cemetery.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>유엔군 전몰장병 추모명비</td><td>Bubbahotepblues</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Wall_of_Remembrance,_UN_Memorial_Cemetery,_Busan,_South_Korea.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>태국 기념비</td><td>Bubbahotepblues</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Thailand_Memorial_inside_UN_Memorial_Cemetery,_Busan,_South_Korea.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>꽃길과 입구</td><td>Bubbahotepblues</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:United_Nations_Memorial_Cemetery_Busan_1.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>묘역 입구 정숙 표지</td><td>Mztourist</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Entrance_to_grave_area_at_UN_Memorial_Cemetery.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 부산 재한유엔기념공원</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

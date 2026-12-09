@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="gukje">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgre9z1">
+<script src="../app/data.js?v=mxgre9z1" defer></script>
+<script src="../app/app.js?v=mxgre9z1" defer></script>
+<title>국제시장·BIFF광장 — 관광가이드 교육자료 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 범어사 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">국제시장·BIFF광장</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="gukje">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">광복 직후 맨땅 장터로 생겨난 국제시장이 어떻게 깡통시장, 영화제 광장, 헌책방 골목까지 이어지는 부산 원도심의 중심이 되었을까?</h1>
+  <p class="g-lede">머리 사진의 아케이드 입구에 걸린 ‘GUKJEMARKET’ 간판과, 그 양옆으로 빽빽하게 이어진 가게 간판들이다. 한 곳이 아니라 간판이 겹겹이 붙은 거리라는 점을 먼저 눈에 담아 두자.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>1945~1950: 광복 직후인 1945년 부산 중구에서 시장이 형성되어 1948년 자유시장, 1950년 국제시장으로 이름을 바꿨다.</span></summary><p>처음 별칭은 도떼기시장이다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1953년 1월 30일: 국제시장에서 대화재가 일어나 약 9시간 탔고, 이 뒤로 판자 가건물(‘빠락’)을 쓸 수 없게 되었다.</span></summary></details></li><li><details><summary><span class="g-num soft">3</span><span>깡통시장: 부평시장은 1910년 부평정시장에서 시작해 6·25 뒤 군용물자와 미군부대 통조림을 팔면서 ‘깡통시장’이라 불렸고, 2013년 10월 국내 최초 상설 야시장이 열렸다.</span></summary></details></li><li><details><summary><span class="g-num soft">4</span><span>1996년 8월 14일: 남포동에 PIFF광장이 열렸고, 2010년 BIFF광장으로 이름이 바뀌었다.</span></summary><p>핸드프린팅은 1998년에 시작했다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 국제시장·BIFF광장 일대는 광복과 6·25 피란기에 장터로 생겨 극장가와 헌책 골목으로 이어진 부산 원도심이다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 부산</p>
+  <h1>국제시장·BIFF광장<small>피란 시절의 맨땅 장터에서 깡통시장, 영화제 거리, 헌책방 골목까지</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1920" height="1080" alt="‘GUKJEMARKET’ 간판이 걸린 아케이드 입구와 양옆의 가게 간판들">
+    <figcaption>국제시장의 아케이드 입구. 영문 간판이 걸려 있고 양옆으로 가게 간판이 이어진다.
+      <span class="credit">사진: Hankook12 · CC0 · 2024</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 검색 요약이나 위키 같은 2차 자료에서만 본 내용이거나 출처마다 숫자가 달라 단정하지 말아야 할 내용, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <figure>
+    <img src="photos/aerial.jpg" width="1920" height="1440" loading="lazy" alt="부산타워에서 내려다본 국제시장 일대의 빽빽한 건물 지붕들">
+    <figcaption>부산타워에서 내려다본 국제시장 일대. 낮은 건물 지붕이 빈틈없이 맞붙어 있다.
+      <span class="credit">사진: Christophe95 · CC BY-SA 4.0 · 2018</span></figcaption>
+  </figure>
+  <p class="col">이 장을 다 읽으면 1945년부터 2014년까지의 전환점을 따라 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">이 장은 부산 중구 원도심의 네 곳을 한 줄로 꿴다. 국제시장, 그 맞은편에서 이어지는 부평깡통시장, 영화제로 이름이 알려진 BIFF광장, 그리고 보수동 책방골목이다. 부산관광공사 영문 안내는 국제시장·깡통시장·자갈치시장·보수동 책방골목이 부산 원도심의 대형 상권을 이룬다고 소개한다. 자갈치시장과 용두산공원으로 이어지는 원도심 동선은 별도 장에서 다루므로 여기서는 한 줄로만 언급한다.</p>
+  <p class="col">이 일대를 설명하는 요령은 ‘시장은 물건을 파는 곳’에서 멈추지 않는 것이다. 피란민이 물건을 구하던 곳, 미군 물자가 흘러들던 곳, 영화인이 손도장을 찍는 곳, 학생이 헌책을 찾던 곳이 모두 걸어서 닿는 거리 안에 있다. 시대마다 사람들이 이 거리에서 무엇을 구했는지가 해설의 줄기다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">국제시장</th><td>부산 중구 중구로 42(신창동 4가 40-5), 전화 051-245-7389(2012년 12월 기준, 부산역사문화대전). 번지 표기는 자료마다 다르다(아래 note)</td></tr>
+        <tr><th scope="row">시장 규모</th><td>대지 7,197㎡, 매장 9,497㎡, 2층 상가형 총 580점포, 종사자 1,300명(2012년 12월 기준). 시점·자료마다 점포 수가 크게 다르다</td></tr>
+        <tr><th scope="row">부평깡통시장</th><td>중구 부평1길 48(부산관광공사), 도시철도 1호선 자갈치역 3번 출구에서 도보 약 9~10분</td></tr>
+        <tr><th scope="row">BIFF광장</th><td>중구 남포동 6가 110-1(비프광장로 4). 구 충무동 육교에서 원형광장, 대영시네마 앞까지 428m</td></tr>
+        <tr><th scope="row">보수동 책방골목</th><td>중구 보수동1가 일대. 2012년 4월 4일 부산 슬로시티 관광명소로 지정</td></tr>
+        <tr><th scope="row">가까운 역</th><td>도시철도 1호선 자갈치역(국제시장은 7번 출구 도보 약 7분)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 국제시장 주소</h4>
+    <p>부산역사문화대전은 중구로 42로, 부산관광공사 영문 안내는 “32, Junggu-ro”로 적는다. 다른 안내 페이지에는 “36, Junggu-ro”로 소개된다는 검색 결과도 있다 <span class="tag">확인</span>. 현재 번지는 방문 전에 확인한다.</p>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">광복과 피란: 장터의 시작</th></tr>
+        <tr><td class="year">1910</td><td>부평정시장 개설. 1947년 부평동으로 이름이 바뀌며 부평시장이 되었다</td></tr>
+        <tr><td class="year">1945</td><td>국제시장의 시작. 별칭은 도떼기시장</td></tr>
+        <tr><td class="year">1948 → 1950</td><td>자유시장을 거쳐 1950년 국제시장으로 개칭</td></tr>
+        <tr><td class="year">1950년대</td><td>6·25 피란기. 보수동 헌책 노점, 부평시장의 군용물자·미군 통조림 거래</td></tr>
+        <tr><td class="year">1952. 11. 27.</td><td>국제시장 대형 화재</td></tr>
+        <tr><td class="year">1953. 1. 30.</td><td>저녁 7시 30분경 춘향원 식당 2층에서 발화, 약 9시간 탄 뒤 31일 진화. 판자 가건물 사용 불가 <span class="tag">확인</span></td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">정비와 전성기</th></tr>
+        <tr><td class="year">1961 이후</td><td>5·16 이후 무허가 시장 규정과 해산 명령</td></tr>
+        <tr><td class="year">1966. 5.</td><td>귀속재산 대지 불하(7,197㎡). 1969년 국제시장번영회 설립 인가</td></tr>
+        <tr><td class="year">1977. 8. 6.</td><td>정식 시장 개설 허가. 1960년대가 전성기, 1980년대 상권 약화</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">영화·야시장·현대화</th></tr>
+        <tr><td class="year">1996. 8. 14.</td><td>제1회 부산국제영화제. 남포동에 PIFF광장 개장(개막식은 수영만 요트경기장)</td></tr>
+        <tr><td class="year">1998</td><td>중구청이 광장 본격 조성, 핸드프린팅 시작(첫해 6명)</td></tr>
+        <tr><td class="year">2002~2005</td><td>국제시장 현대화(6개 공구 아케이드·외벽). 2008년 2월 국제마켓타운 결성</td></tr>
+        <tr><td class="year">2010</td><td>PIFF광장이 BIFF광장으로 이름 변경</td></tr>
+        <tr><td class="year">2011</td><td>해운대 영화의전당 개관. 남포동에서는 영화 상영이 끊기고 전야제 중심이 되었다</td></tr>
+        <tr><td class="year">2013. 10.</td><td>부평깡통야시장 개장, 국내 최초 상설 야시장</td></tr>
+        <tr><td class="year">2014. 12. 17.</td><td>영화 〈국제시장〉 개봉 <span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure>
+    <img src="photos/market-stalls.jpg" width="1920" height="1340" loading="lazy" alt="초록 차양 아래 옷과 잡화 노점이 늘어선 골목과 걷는 사람들">
+    <figcaption>초록 차양 아래 옷·잡화 노점이 이어지는 시장 골목. 사람들이 오가고 있다.
+      <span class="credit">사진: Christophe95 · CC BY-SA 4.0 · 2018</span></figcaption>
+  </figure>
+
+  <h3 id="s2-1">광복 직후 장터가 생기다: 1945~1950</h3>
+  <p class="col">부산역사문화대전은 국제시장이 1945년에 형성되었다고 쓰고, 이 시장의 별칭 ‘도떼기시장’이 “모아서 한꺼번에 매매”한다는 뜻으로 추정된다고 설명한다. 1948년에는 자유시장이 되었고, 1950년에 국제시장이라는 이름이 붙었다. 영문 위키백과는 1945년 ‘Dotegi market’으로 시작했다고 소개한다 <span class="tag">확인</span>. 광복 직후 일본인이 철수하며 남긴 물자와 미군 관련 수입품이 거래되었다는 설명도 있으나 2차 요약에서 본 것이다 <span class="tag">확인</span>. 한 신문(Korea Times 2015)은 1948년에 단층 목조 12동이었다고 적는데, 이는 부산역사문화대전의 ‘1948년 자유시장, 단층 목조 12동’ 서술과 겹친다. <strong>무엇이 왜 달라졌나:</strong> 일본인이 떠난 자리와 물자 부족이 시장을 만들었다. <strong>지금 남은 것:</strong> 해설에서 ‘국제’라는 이름을 설명할 때 손님이 기대하는 유래 설명은 문헌에서 찾지 못했다. “왜 국제인지는 확인하지 못했다”고 솔직히 말하는 편이 안전하다.</p>
+
+  <h3 id="s2-2">불에 탄 장터: 1953년 대화재</h3>
+  <p class="col">1953년 1월 30일 저녁 국제시장 한복판 식당 2층에서 석유등이 깨지며 불이 났다. 부산역사문화대전 ‘부산 국제시장 대화재’ 항목은 화장품 상인 3명이 석유등을 깬 것이 발화 원인이고, 불이 약 9시간 타서 이튿날 꺼졌다고 쓴다. 이 항목에 따른 피해는 약 1,600여 동(국제시장 1,230, 신창동 230, 부평동 110), 이재민 6,800세대 2만 2,500명이다. 이 화재 뒤 판자로 지은 가건물을 쓸 수 없게 되었다. <strong>왜 중요한가:</strong> 피란수도에서 도시가 한 번에 탈 수 있다는 것을 보여 준 사건이고, 시장이 정비된 계기다. <strong>지금 남은 것:</strong> 현재 건물에는 흔적이 남지 않았다. 사건은 기록으로만 전해진다. 피해 규모는 자료마다 다르므로 아래 note를 함께 본다.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 1953년 화재 피해</h4>
+    <p>같은 사건을 두고 부산역사문화대전 ‘부산 국제시장 대화재’ 항목은 이재민 6,800세대 2만 2,500명과 “재산 피해 1조 원대 추정”을 적고, ‘국제 시장’ 항목은 “피해액 14억 300만 원, 이재민 1만여 명”으로 적는다. 숫자를 단정하지 말고 “큰 피해가 있었다”로 말한다.</p>
+  </div>
+
+  <h3 id="s2-3">정비와 전성기: 1961~1980년대</h3>
+  <p class="col">5·16 이후 무허가 시장이 정리되는 과정에서 국제시장도 해산 명령을 받았다. 1966년 5월 귀속재산 대지(7,197㎡)를 불하받아 점포 1,489개가 등기되었고, 1969년 국제시장번영회가 설립 인가를 받았다(Korea Times는 1968년 콘크리트 9동 재건이라 적는다). 정식 시장 개설 허가는 1977년 8월 6일이다. 1960년대가 전성기였고 1980년대에 상권이 약해졌다고 부산역사문화대전은 정리한다. 초기에는 경남·경북까지 물건을 대는 도매 기능이 있었다. <strong>지금 남은 것:</strong> 국제시장번영회라는 상인 조직과 이때 정해진 대지 구획이다.</p>
+
+  <h3 id="s2-4">현대화와 시장 이어 붙이기: 2002~2008</h3>
+  <p class="col">2002년부터 2005년까지 국제시장은 6개 공구에 아케이드를 얹고 외벽을 고쳤다. 머리 사진에서 보이는 지붕 있는 입구와 거리는 이 현대화의 결과로 이해하면 된다. 2008년 2월 28일에는 국제시장이 부평시장, 창선상가, 만물의 거리와 함께 ‘국제마켓타운’을 결성했다. 사실상 하나의 상권으로 묶어 관광객에게 알리겠다는 뜻이다. <strong>지금 남은 것:</strong> 이 4곳을 한 번에 걷는 동선이다.</p>
+
+  <h3 id="s2-5">영화제와 광장: 1996~2011</h3>
+  <p class="col">1996년 8월 14일 PIFF광장이 열렸다. 제1회 부산국제영화제의 상영은 남포동 극장가 일원에서 했지만 개막식은 수영만 요트경기장이었다. 1998년 중구청이 광장을 본격 조성하며 핸드프린팅이 시작되었고, 2006년 영화제 야외무대가 해운대로 옮겨 갔다. 2010년 영문 표기 변경(Pusan에서 Busan)에 따라 BIFF광장이 되었다. 2011년 해운대 영화의전당 개관 뒤 남포동에서는 영화 상영 없이 전야제만 열렸다고 부산역사문화대전은 정리한다. <strong>무엇이 달라졌나:</strong> 영화제의 중심이 남포동에서 해운대로 옮겨 갔다. <strong>지금 남은 것:</strong> 핸드프린팅과 먹거리 거리, 그리고 전야제·커뮤니티비프 같은 행사다(3절).</p>
+
+  <h3 id="s2-6">야시장과 영화: 2013~2014</h3>
+  <p class="col">2013년 10월 부평깡통야시장이 국내 최초 상설 야시장으로 문을 열었다. 이어 2014년 12월 17일 개봉한 영화 〈국제시장〉이 최종 관객 약 1,427만 명으로 소개된다 <span class="tag">확인</span>. 부산관광공사 영문 안내는 영화 뒤 시장이 “제2의 전성기”를 맞았다고 쓴다. <strong>왜 해설에 쓰나:</strong> 피란과 장터의 이야기가 오늘날 시장을 찾는 이유가 된다는 점을 보여 주기 때문이다. 영화 속 설정이 실제 점포 역사와 같다는 근거는 확인하지 못했다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 피란수도의 시장과 물자</h3>
+  <p class="col">국제시장의 정체는 ‘도떼기시장’이라는 별칭에 가장 잘 담겨 있다. 도떼기는 돗거리(몰아치다)와 떼다에서 왔다는 설이 있으나 사전 원문은 확인하지 못했다 <span class="tag">확인</span>. 물건을 몰아서 한꺼번에 사고판다는 뜻으로 알려져 있고, 광복과 6·25 직후 물자가 한꺼번에 몰리던 장터의 모습과 맞는다. 현재 상권 구성은 2012년 기준 서술이어서 달라졌을 수 있지만 흐름은 볼 수 있다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">공구·골목</th><th scope="col">주로 팔던 것(2012년 기준)</th><th scope="col">해설 연결</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1공구</th><td>가방·문구·공예품</td><td>피란 이후 생활용품이 모이던 자리</td></tr>
+        <tr><th scope="row">2공구</th><td>주방기기·칠기·안경</td><td>도매에서 소매로 바뀐 흐름</td></tr>
+        <tr><th scope="row">3공구</th><td>침구·양품</td><td>혼수 장사를 설명할 때</td></tr>
+        <tr><th scope="row">4공구</th><td>포목·주단·양단</td><td>원단 가게가 늘어선 골목(아래 사진)</td></tr>
+        <tr><th scope="row">5·6공구</th><td>가전·기계공구</td><td>1960년대 이후의 상권</td></tr>
+        <tr><th scope="row">구제골목</th><td>구제 의류. 신창동 3가, 가게 50~60여 개, 90% 이상 미국·캐나다·일본 수입</td><td>1990년대 말부터 구제 매장이 생겨 형성</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">골목 이름은 구제시장골목, 팥빙수골목, 화장품골목, 먹자골목, 소품골목 등으로 불리고, 신창로 부근에는 글라스박스형 패션 로드숍, 맞은편 부평동에는 한복거리가 있다고 부산역사문화대전은 소개한다. 일부 구제 가게가 1981~1999년 영업한 옛 유나백화점과 연고가 있다는 주장은 같은 자료가 전하는 말일 뿐이다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/fabric-arcade.jpg" width="1280" height="1707" loading="lazy" alt="둥근 초록 천장 아케이드 아래 원단 두루마리를 쌓은 가게들">
+      <figcaption>둥근 초록 천장의 아케이드 아래, 원단 두루마리를 쌓아 둔 가게들.
+        <span class="credit">사진: Christophe95 · CC BY-SA 4.0 · 2018</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/bag-stall.jpg" width="1920" height="1080" loading="lazy" alt="가방을 빼곡히 매단 노점">
+      <figcaption>가방을 빼곡히 매단 노점.
+        <span class="credit">사진: Ka23 13 · CC BY 4.0 · 2024</span></figcaption>
+    </figure>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 국제시장 점포 수</h4>
+    <p>‘국제 시장’ 항목은 2012년 12월 기준 580점포(직영 156·임차 364·빈 점포 60)로, 1966년 불하 때 점포 1,489개가 등기되었다고 적는다. 상권 항목은 의류 260여 개를 포함해 1,400여 점포라 하고, 1952년 고정점포 1,150개라는 검색 요약도 있다 <span class="tag">확인</span>. 기준 시점이 서로 다르다. 손님에게는 숫자를 말하지 말고 “수백 곳이 모인 시장”으로 설명한다.</p>
+  </div>
+
+  <h3 id="s3-2">주제 2. 깡통시장과 야시장</h3>
+  <p class="col">부평시장은 1910년 부평정시장으로 열렸고, 1947년 부평동 개칭으로 부평시장이 되었다. 광복 뒤에는 이곳도 ‘돗대기(도떼기)시장’이라 불렸고, 6·25 뒤 군용물자·밀수품·미군부대 통조림을 팔면서 ‘깡통시장’이라는 별명이 붙었다고 부산역사문화대전은 설명한다. 지금은 ‘부평깡통시장’으로 함께 쓴다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">깡통의 유래 설명</th><th scope="col">내용</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">6·25 이후</th><td>군용물자와 미군부대 통조림을 팔면서 깡통시장이라 불렀다</td><td>부산역사문화대전 ‘부평 시장’</td></tr>
+        <tr><th scope="row">베트남전</th><td>베트남전 때 미군 통조림이 들어왔다고 언급한다</td><td>부산관광공사 영문 안내</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 깡통 유래</h4>
+    <p>깡통시장이라는 이름이 6·25 뒤 미군 통조림에서 왔다는 설명과, 베트남전 때 통조림을 들었다는 설명이 함께 있다. 둘 다 ‘미군 통조림’을 말하는 점은 같고, 어느 전쟁인지는 자료마다 다르다. 해설에서는 “미군 부대에서 나온 깡통 물자”까지만 단정하고 시기는 두 설을 함께 소개한다.</p>
+  </div>
+  <figure>
+    <img src="photos/manmul-street.jpg" width="1920" height="1440" loading="lazy" alt="‘만물거리’라 쓴 아치가 선 시장 거리">
+    <figcaption>‘만물거리’라 쓴 아치가 서 있는 시장 거리. 2008년 국제마켓타운에 함께 묶인 곳 가운데 ‘만물의 거리’가 있다.
+      <span class="credit">사진: Christophe95 · CC BY-SA 4.0 · 2018</span></figcaption>
+  </figure>
+  <p class="col">2013년 10월 문을 연 부평깡통야시장은 국내 최초 상설 야시장이다. 중구청에 따르면 주말과 공휴일 하루 방문객이 7,000명을 넘고, 먹거리는 통삼겹구이·오코노미야키·케밥·반쎄오 등이 소개된다. 2014년 보도는 평일 하루 2~3천 명, 주말 5~7천 명이라 전한다 <span class="tag">확인</span>.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/night-street.jpg" width="1920" height="1440" loading="lazy" alt="밤에 우산 모양 천막 노점이 줄지어 선 거리를 위에서 본 모습">
+      <figcaption>밤에 우산 모양 천막 노점이 줄지어 선 국제시장 일대 거리를 위에서 본 모습.
+        <span class="credit">사진: Ahmed · CC BY-SA 4.0 · 2019</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/night-food.jpg" width="1920" height="1440" loading="lazy" alt="부평깡통야시장에서 철판에 둥근 음식을 굽는 노점 상인">
+      <figcaption>부평깡통야시장에서 철판에 둥근 음식을 굽는 노점 상인.
+        <span class="credit">사진: Christophe95 · CC BY-SA 4.0 · 2018</span></figcaption>
+    </figure>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 야시장 시간과 주소</h4>
+    <p>야시장 운영은 부산관광공사(국문·영문)와 중구청이 매일 19:30~24:00(명절 제외)로 적지만, VisitKorea 영문은 19:30~23:30, 오래된 블로그는 19:00~03:30으로 적는다 <span class="tag">확인</span>. 낮 시장은 09:00~20:00이다. 깡통시장 주소도 중구 부평1길 48(관광 안내)과 부평1길 39(부산역사문화대전 ‘부평 시장’)로 갈린다. 운영 시간·주소는 방문 전에 확인한다.</p>
+  </div>
+
+  <h3 id="s3-3">주제 3. BIFF광장과 남포동 극장가</h3>
+  <p class="col">남포동 극장가는 영화제 이전부터 부산 영화의 중심이었다. 한 신문 기사에 따르면 1903년 ‘행좌’가 부산 첫 극장, 1924년 조선키네마주식회사, 1958년 부일영화상으로 이어졌고, 1998년 보림극장이 문을 닫았다. 1996년 영화제가 이곳에서 시작하며 광장이 생겼다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr><td class="year">1903</td><td>‘행좌’, 부산 첫 극장으로 소개</td></tr>
+        <tr><td class="year">1924</td><td>조선키네마주식회사</td></tr>
+        <tr><td class="year">1958</td><td>부일영화상</td></tr>
+        <tr><td class="year">1996. 8. 14.</td><td>PIFF광장 개장</td></tr>
+        <tr><td class="year">1998</td><td>보림극장 폐관, 같은 해 핸드프린팅 시작</td></tr>
+        <tr><td class="year">2006</td><td>영화제 야외무대가 해운대로 이동</td></tr>
+        <tr><td class="year">2010</td><td>BIFF광장으로 개칭</td></tr>
+        <tr><td class="year">2011</td><td>남포동은 영화 미상영, 전야제만(부산역사문화대전)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/biff-gate.jpg" width="1920" height="1440" loading="lazy" alt="‘부산국제영화제’ 글씨가 있는 아치가 선 BIFF광장 거리와 노점 파라솔">
+    <figcaption>‘부산국제영화제’ 글씨가 쓰인 아치와, 그 아래 거리에 늘어선 노점 파라솔.
+      <span class="credit">사진: Christophe95 · CC BY-SA 4.0 · 2018</span></figcaption>
+  </figure>
+  <p class="col">BIFF광장은 구 충무동 육교에서 원형광장을 거쳐 대영시네마까지 428m의 거리다. 핸드프린팅은 메가박스 부산극장과 대영시네마 앞 도로에 있고, BIFF 상징탑이 서 있다. 부산역사문화대전에 따르면 2011년 기준 44명이 등록되었다. 2001년 빔 벤더스, 2002년 허우샤오시엔, 2008년 다리우스 메흐르지·피터 그리너웨이, 2011년 윌렘 데포·줄리엣 비노슈가 이름을 올렸다. 2018년 신성일·오우삼·장 피에르 레오가 추가되었다는 검색 요약이 있다 <span class="tag">확인</span>. 현재 총수는 확인하지 못했다.</p>
+  <figure>
+    <img src="photos/handprints.jpg" width="1920" height="1440" loading="lazy" alt="바닥 동판에 새긴 손바닥 자국(핸드프린팅)">
+    <figcaption>바닥 동판에 새겨진 손바닥 자국, 핸드프린팅.
+      <span class="credit">사진: Christophe95 · CC BY-SA 4.0 · 2018</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/biff-stalls.jpg" width="1920" height="1126" loading="lazy" alt="빨강·노랑 파라솔 먹거리 노점이 늘어선 BIFF광장 거리와 사람들">
+    <figcaption>빨강·노랑 파라솔 아래 먹거리 노점이 늘어선 BIFF광장 거리. 사람들이 오가고 있다.
+      <span class="credit">사진: cezzie901 · CC BY 2.0 · 2015</span></figcaption>
+  </figure>
+  <p class="col">2011년 영화의전당이 해운대에 문을 열며 영화제의 무게중심은 해운대로 옮겨 갔다. 남포동에서는 전야제(BIFF광장 여는 마당, 핸드프린팅 공개)와 커뮤니티비프 같은 행사가 이어진다 <span class="tag">확인</span>. 2025년 9월 17~26일 제30회 영화제에서도 BIFF광장 야외무대에서 커뮤니티비프가 열렸다고 소개된다 <span class="tag">확인</span>. “영화제가 지금도 남포동에서 열리나요?”라는 질문에는 “상영의 중심은 해운대, 남포동은 광장 행사와 거리 분위기”라고 답한다.</p>
+
+  <h3 id="s3-4">주제 4. 보수동 책방골목</h3>
+  <figure>
+    <img src="photos/bosu-books.jpg" width="1920" height="1280" loading="lazy" alt="가게 앞에 헌책을 높이 쌓은 보수동 책방골목">
+    <figcaption>가게 앞에 헌책을 높이 쌓아 둔 보수동 책방골목.
+      <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2020</span></figcaption>
+  </figure>
+  <p class="col">보수동 책방골목의 형성은 부산역사문화대전 ‘보수동 책방 골목’ 항목이 설명한다. 해방 직후 일본인이 살던 곳에 남은 책을 파는 노점이 모였다는 추정, 그리고 6·25 때 피란 학교 통학로에서 헌책·잡지·만화 노점이 늘었다는 이야기다. 피란민 손정린 부부의 ‘보문서점’이 시초로 소개된다. 1960년대 이후 가건물이 서점으로 자리 잡았고, 2005년부터 매년 9월 ‘책은 살아야 한다’ 행사가 열린다. 서점 수는 1970년대 70여 곳, 2012년 45곳이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">시점</th><th scope="col">서점 수</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1970년대</th><td>70여 곳</td><td>부산역사문화대전</td></tr>
+        <tr><th scope="row">1970~80년대 전성기</th><td>100곳 이상</td><td>Busan Haps 2026 기사 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">2012년</th><td>45곳</td><td>부산역사문화대전</td></tr>
+        <tr><th scope="row">2025년</th><td>약 40여 곳</td><td>Busan Haps 2026 기사(원도심 재생 보고 인용) <span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 책방골목의 형성과 지정</h4>
+    <p>형성 시기는 “1950년”, “1950년대 초”, “해방 직후”로 자료마다 다르고, 전성기 서점 수도 70여 곳과 100곳 이상으로 갈린다. 한 기사는 이곳을 ‘문화재자료’라 쓰지만 부산시 자료에는 ‘부산 미래유산’ 추천 페이지가 있어, 지정의 종류와 연도는 확인하지 못했다. 해설에서는 “6·25 피란 시절부터 헌책방이 모였다” 정도로 말한다.</p>
+  </div>
+
+  <h3 id="s3-5">주제 5. 영화 〈국제시장〉</h3>
+  <p class="col">영화 〈국제시장〉은 2014년 12월 17일 개봉해 28일 만에 관객 1,000만 명을 넘기고 최종 약 1,427만 명이 들었다고 소개된다 <span class="tag">확인</span>. 영문 제목은 “Ode to My Father”다. Korea Times 2015는 영화 뒤 방문객이 늘었다고 쓰고, 상인회가 주말 최대 6배·평일 3배를 호소했다는 보도(JoongAng Daily)가 있다 <span class="tag">확인</span>. 같은 보도에는 주변 점포 매출이 급감해 어려움을 겪는다는 상인의 말도 함께 나온다. 영화에 나온 가게는 꽃분이네(Kkotbunine)로 부산관광공사 영문 안내에 오르고, 지금은 일부가 카페나 포토존으로 쓰인다고 소개된다 <span class="tag">확인</span>.</p>
+  <p class="col">해설에서 주의할 점은 영화와 실제를 섞지 않는 것이다. 영화 속 이야기가 실제 점포의 역사와 같다는 근거는 확인하지 못했다. “영화에서 이 시장은 피란민 세대의 삶을 상징하는 배경으로 나온다” 정도로 말하고, 실제 시장의 역사는 2절의 기록을 따른다.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">자갈치역에서 국제시장, 깡통시장, BIFF광장을 지나 보수동 책방골목으로 가는 순서를 가정했다. 시장 안 골목은 걷는 방향에 따라 다르므로 걷는 시간과 출구는 출장 전에 지도로 확인한다 <span class="tag">확인 필요</span>. 자갈치시장·용두산공원과 이어지는 원도심 동선은 해당 장을 따른다.</p>
+
+  <h3 id="s4-1">① 국제시장 아케이드 입구</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> ‘GUKJEMARKET’ 간판과 양옆으로 이어진 가게 간판들(머리 사진).</li>
+    <li><strong>이어지는 이야기:</strong> 1945년 장터의 시작, 1950년 국제시장 개칭, 현대화(2절).</li>
+    <li><strong>다음 자리로:</strong> “이름 하나에 이 시장의 첫 장면이 다 들어 있습니다. 안쪽 골목으로 들어가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 초록 차양 골목과 공구 골목</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 초록 차양 아래 옷·잡화 노점, 둥근 천장 아래 원단 가게, 가방 노점(2절, 3절 사진).</li>
+    <li><strong>이어지는 이야기:</strong> 6개 공구 구성, 도매에서 소매로(3절 주제 1), 1953년 화재와 판자 가건물(2절).</li>
+    <li><strong>다음 자리로:</strong> “같은 시장인데 맞은편 골목은 이름이 다릅니다. 깡통시장입니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 만물거리와 구제골목</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> ‘만물거리’라 쓴 아치, 구제 가게가 모인 골목.</li>
+    <li><strong>이어지는 이야기:</strong> 2008년 국제마켓타운에 묶인 4곳, 1990년대 말 구제골목(2절, 3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “여기서 부평깡통시장으로 이어집니다. 이름의 ‘깡통’이 무엇인지 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 부평깡통시장과 야시장 거리</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 우산 모양 천막 노점이 줄지어 선 거리, 철판 위에서 굽는 먹거리(3절 사진).</li>
+    <li><strong>이어지는 이야기:</strong> 미군 통조림과 ‘깡통’ 이름(3절 주제 2), 2013년 상설 야시장, 영화 〈국제시장〉 이후의 변화(3절 주제 5).</li>
+    <li><strong>다음 자리로:</strong> “이제 시장 이야기에서 영화 이야기로 옮겨 갑니다. 걸어서 BIFF광장입니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ BIFF광장</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> ‘부산국제영화제’ 글씨 아치, 바닥의 핸드프린팅, 빨강·노랑 파라솔 노점.</li>
+    <li><strong>이어지는 이야기:</strong> 1996년 PIFF광장, 2010년 BIFF 개칭, 2011년 해운대 이동(2절, 3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “마지막으로 헌책이 쌓인 골목에 가 봅니다. 이 일대에서 가장 오래된 피란 시절의 이야기가 남은 곳입니다.”</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 보수동 책방골목</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 가게 앞에 높이 쌓인 헌책, 돌 축대에 ‘책방골목’ 글자 조형물이 붙은 계단길.</li>
+    <li><strong>이어지는 이야기:</strong> 피란 학교 통학로의 헌책 노점, 보문서점, 서점 수의 변화(3절 주제 4).</li>
+    <li><strong>마무리:</strong> “광복과 피란 시절에 장터가 모이고, 영화가 오고, 책이 남았습니다. 이 거리는 부산이 사람을 받아들인 방식을 보여 줍니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/bosu-stairs.jpg" width="1920" height="1280" loading="lazy" alt="돌 축대에 ‘책방골목’ 글자 조형물이 붙은 계단길">
+    <figcaption>돌 축대에 ‘책방골목’ 글자 조형물이 붙은 계단길.
+      <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2020</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>동선의 근거</h4>
+    <p>①~⑥의 순서는 지리 순서를 단순화한 가정이다. 국제시장과 깡통시장은 도보 약 7~10분(관광 안내), 나머지 구간의 걷는 시간은 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “광복 직후 맨땅 장터로 생겨난 국제시장이 어떻게 깡통시장, 영화제 광장, 헌책방 골목까지 이어지는 부산 원도심의 중심이 되었을까?”에 1분 동안 소리 내어 답한 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>1945년 광복 직후 시장이 생겨 1950년 국제시장이 되었고, 1953년 대화재로 판자 가건물이 정리되며 정비되었다. 맞은편 부평시장은 6·25 뒤 미군 물자를 팔며 ‘깡통시장’이 되었고 2013년 상설 야시장이 열렸다. 1996년 영화제가 남포동에서 시작해 BIFF광장이 생겼고, 6·25 피란 학교 통학로에서는 헌책 노점이 모여 보수동 책방골목이 되었다. 2014년 영화 〈국제시장〉이 이 이야기에 관심을 다시 모았다. (근거: 2절, 3절 주제 1~5)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여기가 국제시장입니다. 이름은 국제인데, 광복 직후 이 자리에 생긴 장터에서 시작했습니다. 6·25 때 피란민이 몰리던 부산에서 물건을 구하던 곳이고, 길 건너 깡통시장, 영화제 광장, 헌책방 골목까지 모두 걸어서 이어집니다. 한 시장의 이야기가 아니라 부산 원도심이 사람들을 먹이고 즐겁게 한 방식을 보는 길이라고 생각하시면 됩니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“국제시장은 1945년 광복 직후 이곳에 생긴 장터에서 시작했습니다. 1948년에 자유시장, 1950년에 지금의 이름이 붙었습니다. 처음 별칭은 도떼기시장입니다. 물건을 몰아서 한꺼번에 사고판다는 뜻으로 알려져 있습니다. <span class="tag">줄일 때 생략</span> 왜 ‘국제’라는 이름이 붙었는지는 문헌에서 확실한 설명을 찾지 못했습니다.</p>
+    <p>1953년 1월 30일, 시장 안 식당 2층에서 불이 나 약 9시간 탔습니다. 기록에 따라 피해 규모는 다르지만 아주 큰 화재였고, 이 뒤로 판자로 지은 가건물을 쓸 수 없게 되었습니다. 1960년대는 전성기였고, 1966년 대지를 불하받아 점포가 등기되었습니다. <span class="tag">줄일 때 생략</span> 2002년부터 2005년까지는 아케이드와 외벽을 고쳐, 지금 보시는 지붕 있는 거리가 되었습니다.</p>
+    <p>길 건너 부평시장은 6·25 뒤 군용물자와 미군부대 통조림을 팔면서 ‘깡통시장’이라는 별명을 얻었습니다. 베트남전 때 통조림이라는 설명도 있어 시기는 자료마다 다릅니다. 2013년 10월에는 국내 최초 상설 야시장이 열려, 저녁이면 철판 위에서 먹거리를 굽는 거리가 되었습니다.</p>
+    <p>걸어서 BIFF광장으로 가면 영화 이야기가 나옵니다. 1996년 8월 부산국제영화제와 함께 이 광장이 열렸고, 2010년 이름이 BIFF광장이 되었습니다. 바닥의 손바닥 자국이 핸드프린팅입니다. <span class="tag">줄일 때 생략</span> 지금 영화제의 중심은 해운대로 옮겨 갔지만 남포동에서는 전야제와 거리 행사가 이어집니다.</p>
+    <p>마지막으로 보수동 책방골목입니다. 6·25 때 피란 학교로 가는 길에 헌책 노점이 늘어난 것이 시작으로 알려져 있습니다. 한때 서점이 70여 곳이었고 지금은 40여 곳이 남아 있다고 합니다. 장터와 극장과 책이 한 동네에 이어진 이유가 여기 있습니다. 피란 시절부터 부산이 사람을 받아들이며 만든 거리입니다.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>왜 이름이 국제시장인가요?</td><td>1950년에 국제시장으로 이름이 붙었다는 것까지는 확인됩니다.</td><td>왜 ‘국제’인가요? → 이름의 유래를 설명한 문헌은 확인하지 못했다. 모른다고 말한다.</td></tr>
+        <tr><td>왜 깡통시장인가요?</td><td>6·25 뒤 군용물자와 미군부대 통조림을 팔아서 붙은 별명입니다.</td><td>베트남전 때라는 말도 있던데요? → 일부 안내는 베트남전 때 미군 통조림을 언급한다. 자료마다 다르다.</td></tr>
+        <tr><td>영화 〈국제시장〉의 그 가게가 있나요?</td><td>꽃분이네라는 가게가 영화에 나온 곳으로 안내됩니다.</td><td>영화 속 이야기가 실제인가요? → 영화 속 설정이 실제 점포 역사와 같다는 근거는 확인하지 못했다.</td></tr>
+        <tr><td>야시장은 몇 시까지 하나요?</td><td>안내에 따라 19:30~24:00(명절 제외)로 알려져 있습니다.</td><td>다른 시간도 있던데요? → 23:30까지라는 안내도 있다. 방문 전 확인 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>영화제는 지금도 남포동에서 하나요?</td><td>상영의 중심은 해운대이고, 남포동은 전야제와 커뮤니티비프 같은 행사입니다.</td><td>왜 옮겼나요? → 2006년 야외무대가 해운대로 옮겼고 2011년 영화의전당이 개관했다.</td></tr>
+        <tr><td>헌책방은 지금도 몇 곳이나 있나요?</td><td>2012년 45곳, 2025년 약 40여 곳이라는 자료가 있습니다.</td><td>외국인이 살 만한 영어 책이 있나요? → 확인하지 못했다. 가게마다 다르다고 답한다.</td></tr>
+        <tr><td>국제시장은 일요일에 쉬나요?</td><td>부산관광공사 영문 안내는 일요일 휴무로 적습니다. 점포마다 다를 수 있습니다.</td><td>첫째·셋째 일요일만 쉰다는 말은요? → 공식 근거를 찾지 못했다. 번영회에 확인한다.</td></tr>
+        <tr><td>현금으로 사면 깎아 주나요?</td><td>개인 안내에서 5~10% 할인 관행을 말하지만 공식 근거는 없습니다.</td><td>정해진 건가요? → 아니다. 가게 사정에 따른다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">식사를 뺀 예정 90분 코스를 가정하고, 20분이 줄어 70분만 남은 경우를 함께 준비한다. 지점별 시간은 모두 가정이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 90분(가정)</th><th scope="col">20분 단축, 70분(가정)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤→⑥</td><td>①→②→④→⑤. 만물거리·구제골목(③)과 보수동(⑥)은 생략하거나 따로 안내</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>④ 야시장 거리에서 깡통 이름을 설명한 뒤 ⑤로</td><td>① 입구에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>화재 피해 규모, 점포 수, 구제골목, 핸드프린팅 연도별 인물, 책방 수 변화</td></tr>
+        <tr><th scope="row">남길 이야기</th><td>2절 연표 전체</td><td>1945 장터, 1953 화재, 깡통 이름, 1996 BIFF광장</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>먹거리</td><td>④ 부평깡통야시장, ⑤ BIFF광장 노점</td><td>국내 최초 상설 야시장, 철판 먹거리, 깡통 이름</td></tr>
+        <tr><td>한국 현대사</td><td>①② 국제시장, ⑥ 보수동</td><td>1945 장터, 1953 화재, 피란 학교 통학로의 헌책</td></tr>
+        <tr><td>영화</td><td>⑤ BIFF광장</td><td>1996 PIFF광장, 핸드프린팅, 영화 〈국제시장〉</td></tr>
+        <tr><td>쇼핑</td><td>② 공구 골목, ③ 구제골목</td><td>도매에서 소매로, 원단·가방·구제 의류</td></tr>
+        <tr><td>책·조용한 골목</td><td>⑥ 보수동 책방골목</td><td>보문서점, 서점 수의 변화</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결</h3>
+  <ul class="col">
+    <li>시장 골목은 좁고 사람이 많아 단체 설명은 입구 앞이나 광장에서 마치고 들어간다. 재집결 장소와 시간은 입구 간판 앞처럼 눈에 띄는 곳으로 가정하며 현장에서 정한다 <span class="tag">확인 필요</span>.</li>
+    <li>대형 차량의 승하차 위치는 확인하지 못했다. 국제시장 주차는 28면(2012년), 깡통시장은 전용 주차장 없이 인근 유료 공영주차장을 쓴다 <span class="tag">확인 필요</span>.</li>
+    <li>비 오는 날은 아케이드가 있는 국제시장 안쪽 골목 위주로, 야외인 BIFF광장과 책방골목 계단길은 짧게 줄인다.</li>
+    <li>붐비는 주말은 낮 시장을 먼저 걷고 야시장은 저녁에 따로 안내한다. 야시장은 주말·공휴일 방문객이 7,000명을 넘는다.</li>
+    <li>화장실은 국제시장에 2동 20칸(2012년 기준), 부산관광공사 안내에는 장애인 화장실·엘리베이터·경사로 아이콘이 있다. 위치는 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+    <li>식사: 국제시장은 충무김밥·비빔당면·어묵·떡볶이·튀김·순대 등이 추천된다 <span class="tag">확인</span>. 야시장 먹거리는 3절에 적었다.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><td>국제시장 영업</td><td>매일 09:00~20:00(점포별 상이)</td><td>부산관광공사 영문 안내</td><td>2026-12-10</td></tr>
+        <tr><td>국제시장 휴무</td><td>일요일 휴무로 안내. ‘첫째·셋째 일요일’ 휴무는 공식 근거 없음, 일부 사이트는 “매주 일요일” <span class="tag">확인 필요</span></td><td>국제시장번영회 051-245-7389</td><td>2026-12-10</td></tr>
+        <tr><td>깡통야시장</td><td>매일 19:30~24:00(명절 제외). 19:30~23:30 안내도 있음 <span class="tag">확인 필요</span></td><td>부산관광공사 국문·영문, 중구청</td><td>2026-12-10</td></tr>
+        <tr><td>깡통시장 낮 시장</td><td>09:00~20:00, 연중무휴로 표기</td><td>중구청</td><td>2026-12-10</td></tr>
+        <tr><td>야시장 문의</td><td>0507-1416-1131(부산관광공사), 051-243-1128(중구청·VisitKorea). 두 곳 다 적는다</td><td>부산관광공사, 중구청</td><td>2026-12-10</td></tr>
+        <tr><td>책방골목</td><td>매월 첫째·셋째 화요일 휴무로 소개되나 점포마다 다름 <span class="tag">확인 필요</span>. 보수동책방골목문화관은 10~18시, 월요일 휴관 <span class="tag">확인</span></td><td>부산관광공사 영문, VisitKorea</td><td>2026-12-10</td></tr>
+        <tr><td>교통</td><td>국제시장: 자갈치역 7번 출구 도보 7분, 버스 15·40·86·126·186 하차 후 4분. 깡통시장: 자갈치역 3번 출구, 버스 8·11·96·103·113·중구1번</td><td>부산관광공사 영문</td><td>2026-12-10</td></tr>
+        <tr><td>공사·운영 중단</td><td>2026년 현재 공사나 운영 중단 공지는 찾지 못했다 <span class="tag">확인 필요</span></td><td>중구청, 상인회</td><td>2026-12-10</td></tr>
+        <tr><td>관광 문의</td><td>1330</td><td>부산관광공사</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 휴무와 시간</h4>
+    <p>국제시장 휴무는 부산관광공사 영문이 일요일로, 다른 사이트는 첫째·셋째 일요일 또는 매주 일요일로 다르게 적는다. 점포마다 열고 닫는 날이 다르므로 일요일 방문은 번영회에 확인한다. 야시장은 낮 시장과 별개로 운영된다.</p>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>국제시장</td><td>Gukje Market</td></tr>
+        <tr><td>부평깡통시장</td><td>Bupyeong Kkangtong Market (Bupyeong Market)</td></tr>
+        <tr><td>부평깡통야시장</td><td>Bupyeong Kkangtong Night Market</td></tr>
+        <tr><td>BIFF광장</td><td>BIFF Square (Busan International Film Festival Square)</td></tr>
+        <tr><td>부산국제영화제</td><td>Busan International Film Festival (BIFF)</td></tr>
+        <tr><td>핸드프린팅</td><td>Handprints</td></tr>
+        <tr><td>보수동 책방골목</td><td>Bosu Book Street</td></tr>
+        <tr><td>헌책방</td><td>Used bookstore</td></tr>
+        <tr><td>도떼기시장</td><td>Dotegi market (a bustling wholesale-style market)</td></tr>
+        <tr><td>구제 의류</td><td>Vintage clothing · Secondhand clothes</td></tr>
+        <tr><td>피란민 · 피란수도</td><td>Korean War refugees · Wartime provisional capital</td></tr>
+        <tr><td>남포동 · 자갈치역</td><td>Nampo-dong · Jagalchi Station (Busan Metro Line 1)</td></tr>
+        <tr><td>꽃분이네</td><td>Kkotbunine (the shop in the film)</td></tr>
+        <tr><td>영화 〈국제시장〉</td><td>Ode to My Father</td></tr>
+        <tr><td>야시장 · 노점</td><td>Night market · Street stall</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">‘BIFF Square’는 공식 영문 표기를 확인하지 못해 풀어 쓴 것이다 <span class="tag">확인 필요</span>. 1996~2010년에는 PIFF(Pusan International Film Festival)였다. 부산역사문화대전은 구제골목 영문 풀이에서 ‘Gugje’와 ‘Kukje’ 표기가 흔들린다.</p>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 국제시장은 언제 형성되어 언제 이 이름이 되었나?</summary>
+    <p>1945년에 형성되었고 1948년 자유시장을 거쳐 1950년 국제시장으로 이름을 바꿨다. 별칭은 도떼기시장이다. (근거: 2절 연표)</p>
+  </details>
+  <details class="col">
+    <summary>2. 1953년 국제시장 대화재는 어떻게 일어났고 무엇이 달라졌나?</summary>
+    <p>1953년 1월 30일 저녁 춘향원 식당 2층에서 화장품 상인들이 석유등을 깨 불이 났고 약 9시간 탔다. 이 뒤 판자 가건물을 쓸 수 없게 되었다. 피해액과 이재민 수는 자료마다 다르다. (근거: 2절 ‘불에 탄 장터’)</p>
+  </details>
+  <details class="col">
+    <summary>3. ‘깡통시장’이라는 이름은 어디서 왔고, 자료마다 무엇이 다른가?</summary>
+    <p>6·25 뒤 군용물자와 미군부대 통조림을 팔아서 붙은 별명이다. 부산관광공사 영문 안내는 베트남전 때 미군 통조림을 언급해 시기가 갈린다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>4. BIFF광장은 언제 생겼고, 지금 영화제 중심은 어디인가?</summary>
+    <p>1996년 8월 14일 PIFF광장으로 열렸고 2010년 BIFF광장이 되었다. 2011년 영화의전당 개관 뒤 상영의 중심은 해운대이고, 남포동은 전야제와 커뮤니티비프가 이어진다. (근거: 2절, 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>5. 보수동 책방골목은 어떻게 생겼나?</summary>
+    <p>6·25 때 피란 학교 통학로에서 헌책·잡지·만화 노점이 늘며 시작되었다고 하고, 피란민 손정린 부부의 보문서점이 시초로 소개된다. 서점 수는 1970년대 70여 곳, 2012년 45곳, 2025년 약 40여 곳이다. (근거: 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>6. 부평깡통야시장은 언제 열렸고 영화 〈국제시장〉은 시장에 어떤 영향을 주었나?</summary>
+    <p>2013년 10월 국내 최초 상설 야시장으로 열렸다. 2014년 12월 개봉한 영화 뒤 방문객이 늘었다는 보도가 있으나 주변 점포의 매출이 줄었다는 호소도 있다. (근거: 2절, 3절 주제 2·5)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 검색 요약이나 2차 자료에서만 확인한 내용은 본문에 <span class="tag">확인</span>으로 표시했다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>국제시장 형성·개칭, 구성, 규모, 공구, 골목, 현대화</td><td><a href="https://busan.grandculture.net/Contents/Contents?RequestBy=%ED%95%AD%EB%AA%A9%EB%A7%81%ED%81%AC&amp;contents_id=GC04215031&amp;dataType=01&amp;gcode=&amp;isTreeSpread=Y">부산역사문화대전 ‘국제 시장’</a></td></tr>
+        <tr><td>1953년 국제시장 대화재</td><td><a href="https://busan.grandculture.net/Contents/Contents?contents_id=GC04200975&amp;dataType=01">부산역사문화대전 ‘부산 국제시장 대화재’</a></td></tr>
+        <tr><td>부평시장 연혁, 깡통 별명</td><td><a href="https://busan.grandculture.net/Contents/Contents?contents_id=GC04215082&amp;dataType=01">부산역사문화대전 ‘부평 시장’</a></td></tr>
+        <tr><td>BIFF광장, 핸드프린팅, 영화제 이동</td><td><a href="https://busan.grandculture.net/Contents/Contents?contents_id=GC04210501&amp;dataType=01">부산역사문화대전 ‘BIFF 광장’</a></td></tr>
+        <tr><td>상권 구성, 야시장</td><td><a href="https://busan.grandculture.net/Contents/Contents?contents_id=GC04219032&amp;dataType=01">부산역사문화대전 ‘상권’</a></td></tr>
+        <tr><td>구제골목</td><td><a href="https://busan.grandculture.net/Contents/Contents?contents_id=GC04215705&amp;dataType=01">부산역사문화대전 ‘구제 골목’</a></td></tr>
+        <tr><td>보수동 책방골목</td><td><a href="https://busan.grandculture.net/Contents/Contents?contents_id=GC04210142&amp;dataType=01">부산역사문화대전 ‘보수동 책방 골목’</a> · <a href="https://busanhaps.com/culture/busan-independent-bookstore-map-2026-bosudong-local-bookshop-trends/">Busan Haps(2026)</a></td></tr>
+        <tr><td>국제시장 주소·교통·영업·휴무, 제2의 전성기</td><td><a href="https://www.visitbusan.net/en/index.do?lang_cd=en&amp;menuCd=DOM_000000301003001000&amp;uc_seq=399">비짓부산 영문 ‘국제시장’</a></td></tr>
+        <tr><td>깡통시장 교통, 야시장, 베트남전 언급</td><td><a href="https://visitbusan.net/index.do?menuCd=DOM_000000301003001000&amp;uc_seq=400&amp;lang_cd=en">비짓부산 영문 ‘깡통시장’</a> · <a href="https://www.visitbusan.net/kr/index.do?menuCd=DOM_000000202003001000&amp;uc_seq=1861&amp;lang_cd=ko">비짓부산 국문 ‘부평깡통야시장’</a></td></tr>
+        <tr><td>야시장·주차·시장 홈페이지</td><td><a href="https://www.bsjunggu.go.kr/board/view.junggu?boardId=LIFE&amp;menuCd=DOM_000000205002001000&amp;startPage=1&amp;dataSid=56224">중구청 부평깡통야시장</a></td></tr>
+        <tr><td>국제시장 영화 이후, 1948·1968</td><td><a href="https://www.koreatimes.co.kr/southkorea/20150107/box-office-hit-rubs-off-on-gukje-market">Korea Times(2015. 1. 7.)</a></td></tr>
+        <tr><td>남포동 극장가, 1996년 영화제</td><td><a href="https://v.daum.net/v/20250830150023373?f=p">Daum 뉴스(2025. 8. 30.)</a></td></tr>
+        <tr><td>영화의전당 개관 · 커뮤니티비프</td><td><a href="https://www.busan.go.kr/news/totalnews01/view?dataNo=34794">부산시보(2011)</a> · <a href="https://newspim.com/news/view/20181003000109">뉴스핌(2018)</a></td></tr>
+        <tr><td>영화 〈국제시장〉 관객·방문객</td><td><a href="https://www.wikitree.co.kr/articles/1177952">위키트리</a> · <a href="https://en.wikipedia.org/wiki/Ode_to_My_Father">영문 위키백과</a> · <a href="https://www.koreajoongangdaily.com/lifestyle/popularity-of-ode-boosts-tourism-in-busan/10115735">JoongAng Daily</a></td></tr>
+        <tr><td>부산 미래유산</td><td><a href="https://www.busan.go.kr/futureheritage/simin01/1755014">부산시 미래유산</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>국제시장 아케이드 입구</td><td>Hankook12</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Gukje_Market_Busan_South_Korea_02.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>부산타워에서 본 국제시장 일대</td><td>Christophe95</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Gukje_Market_area_in_Busan.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>차양 아래 노점 골목</td><td>Christophe95</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Gukje_Market.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>원단 가게 아케이드</td><td>Christophe95</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Gukje_Market_in_Busan.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>가방 노점</td><td>Ka23 13</td><td><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Gukje_Market_20241221_125352.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>만물거리 입구</td><td>Christophe95</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Manmul_Street_in_Busan.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>밤 노점 거리</td><td>Ahmed</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Gukje_Market,_October_2019_01.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>부평깡통야시장 먹거리 노점</td><td>Christophe95</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Food_vendor_at_the_Bupyeong_Kkangtong_Night_Market.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>BIFF광장 아치</td><td>Christophe95</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:BIFF_Square_in_2018.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>BIFF광장 핸드프린팅</td><td>Christophe95</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Handprints_on_BIFF_Square.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>BIFF광장 먹거리 노점</td><td>cezzie901</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:BIFF_Street_in_Busan_at_Day.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>보수동 책방골목 헌책 가판</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Bosu-dong_Bookstore_Alley_20200523_014.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>보수동 책방골목 계단길</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Bosu-dong_Bookstore_Alley_20200523_008.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 부산 국제시장·BIFF광장</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
