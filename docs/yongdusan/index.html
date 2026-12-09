@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="yongdusan">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxge7xms">
+<script src="../app/data.js?v=mxge7xms" defer></script>
+<script src="../app/app.js?v=mxge7xms" defer></script>
+<title>용두산공원 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 범어사 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">용두산공원</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="yongdusan">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">부산 도심 한가운데의 작은 언덕에 왜 이순신 장군 동상과 일본 신사 터가 함께 있을까?</h1>
+  <p class="g-lede">이 장을 다 읽으면 이 언덕의 350년을 이야기로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>이름: 옛 이름은 소나무 사이로 바다가 보인다는 송현산(松峴山).</span></summary><p>산세가 왜구를 삼킬 용의 머리 같다 하여 용두산(龍頭山)이 되었다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1678년 초량왜관이 용두산을 가운데 두고 들어섬.</span></summary><p>약 10만 평, 대마도 남성 500여 명이 머물며 무역하던 곳으로 1876년 개항 때까지 이어졌다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>일제강점기 언덕에 신사가 서고 1916년 공원이 조성됨.</span></summary><p>신사는 광복 뒤 불타 사라졌고, 그 자리에 부산타워가 섰다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>1954년 12월 두 번의 대화재로 피란민 판자촌이 사라짐.</span></summary><p>1955년 이승만의 호를 딴 ‘우남공원’이 되었다가 4·19혁명 뒤 용두산공원 이름을 되찾았다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 용두산공원은 왜관, 신사, 판자촌으로 쓰임이 바뀐 언덕 위에 이순신 동상과 부산타워를 세운 부산 원도심의 상징 공원이다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 부산</p>
+  <h1>용두산공원<small>왜관의 언덕, 신사의 자리, 피란민의 판자촌에서 시민의 공원으로</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="2400" height="1600" alt="파란 하늘 아래 솟은 흰 탑과 그 앞의 단청 누각">
+    <figcaption>부산타워와 시민의 종 누각.
+      <span class="credit">사진: bryan... (Flickr) · CC BY-SA 2.0 · 2018</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 날짜가 달라 단정하지 말아야 할 내용, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  <figure>
+    <img src="photos/stone-tower.jpg" width="1920" height="1280" loading="lazy" alt="‘용두산공원’이라 새긴 큰 표석과 그 뒤로 솟은 부산타워">
+    <figcaption>표석 뒤로 솟은 흰 탑을 먼저 보자. 부산타워는 일제강점기 신사가 있던 자리에 서 있다.
+      <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2020</span></figcaption>
+  </figure>
+  
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">용두산공원은 부산 중구 광복동의 해발 44m 언덕에 있는 공원이다. 낮은 언덕이지만 조선 후기에는 일본인이 머물던 초량왜관의 한가운데였고, 일제강점기에는 신사가 있던 일본인 거류지의 중심이었으며, 한국전쟁 때는 피란민 판자촌이었다. 지금은 부산타워와 이순신 장군 동상, 시민의 종이 있는 시민 공원이고, 해마다 새해 첫 타종이 열린다. 2019년 부산미래유산으로 선정되었다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>부산광역시 중구 용두산길 37-55(광복동2가). 해발 44m</td></tr>
+        <tr><th scope="row">넓이</th><td>약 6.5~7만㎡ <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">공원</th><td>1916년 일제가 공원으로 조성, 1944년 공원 지정 고시. 관리 부산시설공단</td></tr>
+        <tr><th scope="row">부산타워</th><td>1973년 준공, 높이 120m. 2017년 새 단장</td></tr>
+        <tr><th scope="row">기념물</th><td>이순신 장군 동상(1956 제막), 시민의 종(1996), 꽃시계(1973), 4·19 기념탑, 척화비 등</td></tr>
+        <tr><th scope="row">입장</th><td>공원 무료, 부산타워 유료</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">조선: 왜관의 언덕</th></tr>
+        <tr><td class="year">1609</td><td>두모포왜관 설치(지금의 동구 수정동) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1678. 4.</td><td>왜관을 초량(용두산 일대)으로 옮김. 일본인 489명 이전</td></tr>
+        <tr><td class="year">1876</td><td>개항. 왜관 자리가 일본인 전관거류지가 됨</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">일제강점기: 거류지의 중심</th></tr>
+        <tr><td class="year">1899</td><td>언덕의 신사가 ‘용두산신사’로 정비됨 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1916</td><td>용두산 일대 1만 2천여 평 공원 준공</td></tr>
+        <tr><td class="year">1944</td><td>조선총독부 고시로 용두산공원 지정</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">광복 이후: 판자촌에서 시민 공원으로</th></tr>
+        <tr><td class="year">광복 직후</td><td>신사가 불타 사라짐(1948년 화재설과 광복 직후 방화설) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1950~1953</td><td>피란민 판자촌이 언덕을 뒤덮음</td></tr>
+        <tr><td class="year">1954. 12.</td><td>10일과 26일 두 차례 대화재로 판자촌 소멸</td></tr>
+        <tr><td class="year">1955</td><td>‘우남공원’으로 이름을 바꾸고 공원 조성 재개 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1956</td><td>이순신 장군 동상 제막</td></tr>
+        <tr><td class="year">1960</td><td>4·19혁명 뒤 ‘용두산공원’ 이름 회복 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1973</td><td>부산타워 준공(10월), 꽃시계 설치</td></tr>
+        <tr><td class="year">1996. 12. 31.</td><td>시민의 종 건립. 이후 해마다 새해 첫 타종</td></tr>
+        <tr><td class="year">2017. 7.</td><td>부산타워 새 단장, 재개장</td></tr>
+        <tr><td class="year">2019</td><td>부산미래유산 선정</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">왜관의 언덕: 1678~1876</h3>
+  <p class="col">조선은 임진왜란 뒤 일본과 국교를 다시 열면서, 일본인이 머물며 교역할 수 있는 곳을 부산에만 두었다. 처음 두모포에 있던 왜관을 1678년 초량으로 옮겼다. 이곳이, 용두산을 가운데 둔 약 10만 평(약 33만㎡)의 땅이다. 대마도에서 온 성인 남성 500여 명이 가족 없이 머물렀다. <strong>무엇이 남았나:</strong> 왜관 건물은 사라졌지만, 왜관 자리가 지금의 광복동·신창동·동광동 일대 원도심이다.</p>
+
+  <h3 id="s2-2">거류지의 중심: 1876~1945</h3>
+  <p class="col">1876년 개항으로 왜관 자리는 일본인 전관거류지가 되었다. 언덕 위에는 신사가 섰고 매일 오전 10시 참배 의식이 열렸다. 1916년 일제는 이 일대를 공원으로 꾸미고 신사를 언덕 정상에 두었다. 주변 바다를 메워 시가지도 넓혔다. <strong>무엇이 남았나:</strong> 신사는 없지만 그 자리에 부산타워가 서 있다.</p>
+
+  <h3 id="s2-3">판자촌과 대화재: 1950~1954</h3>
+  <p class="col">한국전쟁 때 피란민이 몰려와 언덕은 판잣집으로 뒤덮였다. 1954년 12월 10일 새벽 연탄불 부주의로 시작된 불이 건물 448동과 판잣집 435동을 태워 약 6,000명의 이재민이 생겼고, 같은 달 26일 또 불이 나 남은 판잣집마저 모두 사라졌다. <strong>무엇이 바뀌었나:</strong> 불탄 언덕에 공원이 다시 조성되기 시작했다.</p>
+
+  <h3 id="s2-4">우남공원에서 용두산공원으로: 1955~1960</h3>
+  <p class="col">1955년 공원은 이승만 대통령의 호를 따 ‘우남공원’이 되었고, 1956년 이순신 장군 동상이 섰다. 1960년 4·19혁명으로 이승만 정부가 물러나자 공원은 원래 이름을 되찾았다. <strong>해설의 줄기:</strong> 일본 신사가 있던 언덕에 왜적을 물리친 이순신 장군을 세운 것, 그리고 독재자의 이름을 지운 것까지 이 언덕은 한국 현대사의 고비마다 이름과 얼굴을 바꾸었다.</p>
+  <div class="note col">
+    <h4>연도가 엇갈리는 것</h4>
+    <p>우남공원 개명은 1955년(한국민족문화대백과사전·부산미래유산)과 1957년(부산시보 2016), 이름 회복은 1960년(부산미래유산)과 1966년(부산시보 2016)으로 다르다. 현장에서는 “1950년대 중반 우남공원, 4·19 뒤 용두산공원”으로 말한다. 부산타워 준공도 1973년(부산시설공단 등)과 1972년(부산시보 2007)으로 엇갈리는데, 대부분의 자료는 1973년이다.</p>
+  </div>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 초량왜관: 조선 안의 일본인 마을</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">기간</th><td>1678~1876년, 약 200년</td></tr>
+        <tr><th scope="row">규모</th><td>담장 안 약 10만 평(약 33만㎡). 용두산이 가운데 있어 실제 쓴 땅은 약 23만㎡</td></tr>
+        <tr><th scope="row">구조</th><td>용두산 동쪽 동관(관수왜가·재판왜가·개시대청, 지금의 동광동)과 서쪽 서관(동대청·중대청·서대청, 지금의 신창동 쪽)</td></tr>
+        <tr><th scope="row">사람</th><td>대마도 성인 남성 500여 명. 가족 동반 금지</td></tr>
+        <tr><th scope="row">지금 행정구역</th><td>신창동·중앙동·광복동·남포동·대청동 일대</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">일본인은 담장을 두른 왜관 안에 머물며 교역했다. 동관의 개시대청은 이름 그대로 시장을 여는 건물이었고, 서관의 세 대청은 조선 측 비용으로 지은 건물이다.</p>
+  <div class="note col">
+    <h4>숫자 주의</h4>
+    <p>두모포왜관 설치는 1609년(한국민족문화대백과사전)과 1607년(다른 학술 자료)으로 엇갈린다. 왜관 넓이를 11만 평으로 쓴 자료도 있으나 출처를 확인하지 못해 10만 평을 쓴다.</p>
+  </div>
+
+  <h3 id="s3-2">주제 2. 언덕 위의 상징물들</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">상징물</th><th scope="col">세운 때</th><th scope="col">이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">이순신 장군 동상</th><td>1956</td><td>임진왜란의 영웅을 왜관과 신사가 있던 언덕에 세웠다</td></tr>
+        <tr><th scope="row">부산타워</th><td>1973</td><td>신사 자리에 세운 높이 120m의 탑. 2017년 새 단장 뒤 360도 전망대, 창에 비추는 영상 쇼(AR 맵핑), VR 망원경을 갖췄다</td></tr>
+        <tr><th scope="row">꽃시계</th><td>1973</td><td>지름 5m. 2018년 다시 정비했다. 부산시설공단은 전국 꽃시계 가운데 유일하게 초침이 있다고 소개한다</td></tr>
+        <tr><th scope="row">시민의 종</th><td>1996</td><td>높이 3.85m, 무게 25톤. 1월 1일 0시, 3·1절, 광복절에 타종</td></tr>
+        <tr><th scope="row">척화비</th><td>조선 말</td><td>흥선대원군이 서양과의 교류를 거부하며 세운 비(부산시 기념물)</td></tr>
+        <tr><th scope="row">그 밖</th><td></td><td>4·19 기념탑, 충혼탑, 백산 안희제 선생 동상, 용탑, 시의 거리</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/plaza-statue.jpg" width="1920" height="1440" loading="lazy" alt="넓은 광장 가운데 높은 받침대 위에 선 동상과 멀리 보이는 산">
+      <figcaption>광장의 이순신 장군 동상.
+        <span class="credit">사진: Abasaa · Public domain · 2018</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/bell.jpg" width="1920" height="1280" loading="lazy" alt="붉은 기둥과 단청의 종각, 그 위로 보이는 부산타워">
+      <figcaption>시민의 종 누각.
+        <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2020</span></figcaption>
+    </figure>
+  </div>
+  <figure>
+    <img src="photos/dragon.jpg" width="1920" height="1280" loading="lazy" alt="비문이 새겨진 돌 받침 위에 올린 청동 용 조각">
+    <figcaption>공원 안의 용 조각. 용두산이라는 이름과 어울리는 상징물이다.
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+  </figure>
+
+  <h3 id="s3-3">주제 3. 용두산과 사라진 용미산</h3>
+  <p class="col">용두산 동남쪽 바닷가에는 용미산(龍尾山)이라는 작은 산이 있었다. 일제강점기에 깎여 평지가 되었고, 그 자리에 부산부청이 들어섰다. 이후 1990년대까지 부산시청이 있었고, 지금은 롯데백화점 광복점이 서 있다 <span class="tag">확인</span>. ‘용의 머리’와 ‘용의 꼬리’로 짝을 이룬다는 해석은 흔하지만, 공식 자료에서 그렇게 서술한 것은 찾지 못했다.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">광복로에서 에스컬레이터로 올라 공원을 한 바퀴 돌고 부산타워에 오르는 순서를 가정했다. 실제 동선과 걷는 시간은 출장 전에 현장 안내도로 확인한다(<span class="tag">확인 필요</span>).</p>
+
+  <h3 id="s4-1">① 광복로 에스컬레이터</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 번화가 한가운데에서 언덕으로 바로 오르는 지붕 덮인 에스컬레이터.</li>
+    <li><strong>이어지는 이야기:</strong> 지금 걷는 광복로 일대가 옛 왜관과 일본인 거류지였다(2절, 3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “이 언덕이 350년 전 일본인 마을의 한가운데였습니다. 올라가면 그 언덕의 맨 꼭대기입니다.”</li>
+  </ul>
+  <figure class="portrait">
+    <img src="photos/escalator.jpg" width="1920" height="2827" loading="lazy" alt="건물 사이 언덕으로 오르는 지붕 덮인 에스컬레이터 입구">
+    <figcaption>광복로에서 공원으로 오르는 에스컬레이터.
+      <span class="credit">사진: Christophe95 · CC BY-SA 4.0 · 2018</span></figcaption>
+  </figure>
+
+  <h3 id="s4-2">② 꽃시계와 용 조각</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 꽃으로 만든 지름 5m의 시계, 용 조각.</li>
+    <li><strong>이어지는 이야기:</strong> 용두산이라는 이름(1절 외울 것 1), 1973년 부산타워와 함께 생긴 꽃시계(3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “광장으로 가면 이 언덕에서 가장 중요한 인물을 만납니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 광장의 이순신 장군 동상</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 높은 받침대 위의 장군 동상과 넓은 광장.</li>
+    <li><strong>이어지는 이야기:</strong> 왜관과 신사가 있던 언덕에 1956년 세운 동상, 우남공원과 4·19(2절).</li>
+    <li><strong>다음 자리로:</strong> “동상 뒤쪽, 해마다 새해를 여는 종이 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 시민의 종</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 단청을 칠한 종각과 25톤의 종.</li>
+    <li><strong>이어지는 이야기:</strong> 1월 1일 0시·3·1절·광복절 타종(3절 주제 2). 연말이면 이 광장이 타종 행사로 가득 찬다.</li>
+    <li><strong>다음 자리로:</strong> “이제 신사가 있던 자리, 부산타워로 올라가 봅니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 부산타워 전망대</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 360도로 보이는 부산항, 영도와 영도대교, 자갈치시장, 멀리 해운대 방면.</li>
+    <li><strong>이어지는 이야기:</strong> 신사 자리에 선 탑(2절), 아래로 보이는 옛 왜관 구역과 매립지(3절 주제 1·3).</li>
+    <li><strong>마무리:</strong> “발아래가 옛 왜관, 저 바닷가가 메워진 자갈치입니다. 부산 원도심의 350년이 이 한눈에 들어옵니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/panorama.jpg" width="1200" height="560" loading="lazy" alt="도심 건물 사이로 솟은 탑과 그 뒤의 산들이 보이는 부산 시내 전경">
+    <figcaption>원도심 한가운데 솟은 부산타워.
+      <span class="credit">사진: Mstyslav Chernov/Unframe · CC BY-SA 3.0 · 2010</span></figcaption>
+  </figure>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “부산 도심 한가운데의 작은 언덕에 왜 이순신 장군 동상과 일본 신사 터가 함께 있을까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>1678년부터 200년 동안 이 언덕은 일본인이 머물던 초량왜관의 한가운데였고, 개항 뒤에는 일본인 거류지의 중심이 되어 신사가 섰다. 광복 뒤 신사는 불타 없어졌고, 한국전쟁 피란민 판자촌이 1954년 대화재로 사라진 뒤 공원이 다시 조성되며 1956년 이순신 장군 동상이 세워졌다. 신사 자리에는 1973년 부산타워가 섰다. 그래서 한 언덕에 일본과의 오랜 관계와 그것을 넘어서려 한 현대사가 겹쳐 있다. (근거: 2절)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“지금 오른 이 언덕이 용두산입니다. 용의 머리를 닮았다고 해서 붙은 이름이죠. 높이는 50m도 안 되는 작은 언덕이지만, 350년 전에는 일본인 마을의 한가운데였고, 100년 전에는 일본 신사가 있었고, 70년 전에는 피란민 판잣집이 빼곡했습니다. 지금은 부산타워와 이순신 장군이 이 언덕을 지키고 있습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“용두산의 옛 이름은 송현산, 소나무 사이로 바다가 보이는 산이라는 뜻이었습니다. 산세가 바다에서 쳐들어오는 왜구를 삼킬 용의 머리 같다고 해서 용두산이 되었다고 합니다.</p>
+    <p>그런데 1678년, 조선은 바로 이 언덕을 가운데 두고 일본인이 머물며 무역하는 초량왜관을 지었습니다. 담장 안 넓이가 10만 평, 대마도에서 온 남자 500여 명이 가족 없이 살았습니다. <span class="tag">줄일 때 생략</span> 지금 우리가 걸어온 광복동, 신창동, 동광동이 다 왜관 안이었습니다.</p>
+    <p>1876년 개항으로 왜관은 일본인 거류지가 되었고, 언덕 꼭대기에는 일본 신사가 섰습니다. 1916년에는 이 일대가 공원으로 꾸며졌습니다. 광복 뒤 신사는 불타 사라졌습니다.</p>
+    <p>한국전쟁 때는 피란민들이 이 언덕을 판잣집으로 뒤덮었습니다. 1954년 12월 두 번의 큰불로 판잣집이 모두 타 버렸고, 불탄 자리에 다시 공원을 만들었습니다. 1956년에 저 이순신 장군 동상이 섰습니다. 왜관과 신사가 있던 언덕에 임진왜란의 영웅을 세운 것이죠. <span class="tag">줄일 때 생략</span> 이때 공원 이름은 이승만 대통령의 호를 딴 ‘우남공원’이었는데, 4·19혁명 뒤 다시 용두산공원이 되었습니다.</p>
+    <p>그리고 1973년, 신사가 있던 자리에 높이 120m의 부산타워가 섰습니다. 저 종은 1996년에 만든 시민의 종으로, 해마다 새해 0시에 이곳에서 타종을 합니다. 타워에 오르시면 옛 왜관 자리와 메워진 바닷가, 영도까지 한눈에 보입니다.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>부산타워는 얼마나 높나요?</td><td>탑 높이 120m입니다. 서 있는 자리가 해발 약 69m입니다.</td><td>해운대에 더 높은 전망대가 있지 않나요? → 해운대 엘시티의 ‘부산X the SKY’(411.6m 건물)다. 부산타워와는 다른 시설이다.</td></tr>
+        <tr><td>왜관이 뭔가요?</td><td>조선이 일본인에게 머물며 무역하도록 허락한, 담장을 두른 구역입니다.</td><td>누가 살았나요? → 대마도 성인 남성만 머물렀고 가족 동반은 금지되었다.</td></tr>
+        <tr><td>신사 흔적이 남아 있나요?</td><td>신사는 광복 뒤 불타 사라졌고, 그 자리에 부산타워가 섰습니다.</td><td>언제 불탔나요? → 1948년 화재설과 광복 직후 방화설이 있다.</td></tr>
+        <tr><td>제야의 종을 여기서 치나요?</td><td>네, 시민의 종으로 새해 0시에 33번 타종합니다.</td><td>올해는? → 2026년 12월 31일~2027년 1월 1일 용두산공원에서 열린다고 부산시가 알렸다. 시간·인원 제한은 <span class="tag">확인 필요</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">부산타워 관람을 포함한 예정 60분 코스를 가정하고, 40분만 남은 경우를 함께 준비한다. 지점별 시간은 가정이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 60분(가정)</th><th scope="col">20분 단축, 40분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤</td><td>①→③→④. 부산타워는 밖에서만 보고 오르지 않는다</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>③ 이순신 장군 동상 앞 광장</td><td>③ 광장에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>용미산, 왜관 구조, 우남공원, 상징물 세부</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>한일 관계사</td><td>③ 광장, ⑤ 전망대</td><td>초량왜관, 거류지와 신사, 이순신 동상</td></tr>
+        <tr><td>한국 현대사</td><td>③ 광장, ④ 시민의 종</td><td>피란민 판자촌과 대화재, 우남공원과 4·19</td></tr>
+        <tr><td>전망·사진</td><td>⑤ 부산타워</td><td>원도심 전체와 부산항, 영도</td></tr>
+        <tr><td>가족·어린이</td><td>② 꽃시계, ⑤ 부산타워 영상 쇼</td><td>용두산 이름, 초침 있는 꽃시계</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결</h3>
+  <ul class="col">
+    <li>올라갈 때는 광복로 에스컬레이터, 내려올 때는 중앙역 쪽 길로 나누면 동선이 겹치지 않는다. 단체 집결은 이순신 장군 동상 앞이 찾기 쉽다.</li>
+    <li>공원에는 엘리베이터, 휠체어 대여소, 장애인 주차장이 있다(비짓부산).</li>
+    <li>비 오는 날은 부산타워 실내 전망대와 1층 전시 위주로 바꾼다. 연말 타종 행사 날은 입장 인원 제한이 있으니 일반 관광은 피한다.</li>
+    <li>근처에 40계단(피란 시절 만남의 장소로 알려진 계단), 보수동 책방골목, 부산근현대역사관 별관(옛 동양척식주식회사 부산지점, 2023년 개관)이 있다.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">공원</th><td>무료. 문의 051-860-7820</td></tr>
+        <tr><th scope="row">부산타워</th><td>10:00~22:00(발권 21:30 마감), 연중무휴. 대인 12,000원, 소인·경로 9,000원(비짓부산, 페이지 날짜 없음) <span class="tag">확인 필요</span>. 문의 051-601-1800</td></tr>
+        <tr><th scope="row">교통</th><td>도시철도 1호선 남포역 7번 출구 도보 약 7분, 중앙역 1번 출구 도보 약 6분(비짓부산). 부산시 영문 안내는 중앙역 5번 출구 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">주차</th><td>용두산 공영주차장 305면, 24시간, 10분 500원, 하루 최대 15,000원(부산시설공단, 날짜 없음) <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">꽃시계 분수</th><td>바닥분수 7~8월 10:00~18:00</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">확인일: 2026년 12월 10일.</p>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>용두산공원</td><td>Yongdusan Park (“Dragon Head Mountain”)</td></tr>
+        <tr><td>부산타워</td><td>Busan Tower</td></tr>
+        <tr><td>초량왜관</td><td>Choryang Waegwan (Japanese trading post of the Joseon era)</td></tr>
+        <tr><td>대마도</td><td>Tsushima Island</td></tr>
+        <tr><td>전관거류지</td><td>Japanese concession (settlement)</td></tr>
+        <tr><td>신사</td><td>Shinto shrine</td></tr>
+        <tr><td>피란민 판자촌</td><td>Refugee shantytown</td></tr>
+        <tr><td>대화재</td><td>Great fire (December 1954)</td></tr>
+        <tr><td>이순신 장군 동상</td><td>Statue of Admiral Yi Sun-sin</td></tr>
+        <tr><td>시민의 종 · 타종</td><td>Citizens’ Bell · Bell-ringing ceremony</td></tr>
+        <tr><td>꽃시계</td><td>Flower clock</td></tr>
+        <tr><td>4·19혁명</td><td>April 19 Revolution (1960)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">초량왜관의 영문은 부산시 자료에서도 Choryangwaegwan, Choryanggwan 등으로 갈린다. 공식 표준 표기는 확인하지 못했다.</p>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 용두산의 옛 이름과 지금 이름의 뜻은?</summary>
+    <p>옛 이름 송현산은 소나무 사이로 바다가 보인다는 뜻이고, 용두산은 산세가 왜구를 삼킬 용의 머리 같다는 뜻이다. (근거: 1절 외울 것, 한국민족문화대백과사전)</p>
+  </details>
+  <details class="col">
+    <summary>2. 초량왜관은 언제부터 언제까지, 어떤 곳이었나?</summary>
+    <p>1678년부터 1876년 개항까지. 용두산을 가운데 둔 약 10만 평의 담장 안에 대마도 남성 500여 명이 머물며 조선과 무역했다. 동관과 서관으로 나뉘었다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>3. 1954년 12월 용두산에 무슨 일이 있었나?</summary>
+    <p>10일과 26일 두 번의 대화재로 피란민 판자촌이 모두 사라졌다. 10일 화재로만 건물 448동, 판잣집 435동이 타고 약 6,000명의 이재민이 생겼다. (근거: 2절)</p>
+  </details>
+  <details class="col">
+    <summary>4. 부산타워는 어디에, 언제 섰나?</summary>
+    <p>일제강점기 신사가 있던 자리에 1973년 섰다. 높이 120m, 2017년 새 단장 후 재개장했다. (근거: 2절, 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>5. ‘우남공원’은 무엇인가?</summary>
+    <p>1950년대 중반 이승만 대통령의 호 ‘우남’을 따 붙인 공원 이름. 4·19혁명 뒤 용두산공원으로 되돌아갔다. 연도는 자료마다 다르다. (근거: 2절)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문에 <span class="tag">확인</span>으로 표시했다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>이름 유래, 공원 연혁, 기념물</td><td><a href="https://encykorea.aks.ac.kr/Article/E0024264">한국민족문화대백과사전 ‘용두산공원’</a></td></tr>
+        <tr><td>공원 지정·이름 변경·동상 제막·미래유산</td><td><a href="https://www.busan.go.kr/futureheritage/future02/view?curPage=1&amp;bbsNo=11&amp;dataNo=5731">부산미래유산 ‘용두산공원’</a></td></tr>
+        <tr><td>공원 100주년, 신사 화재, 1957 개명설</td><td><a href="https://www.busan.go.kr/news/specnews/view?bbsNo=6&amp;dataNo=57209&amp;srchThemeNo=184">부산시보(2016. 12. 28.)</a></td></tr>
+        <tr><td>1916 공원 조성 규모, 신사 참배</td><td><a href="https://www.busan.go.kr/news/specnews/view?dataNo=19050&amp;curPage=2&amp;srchThemeNo=10&amp;srchPeriod=Total">부산시보(2007. 2. 7.)</a></td></tr>
+        <tr><td>해발·면적</td><td><a href="https://www.busan.go.kr/park/parkinfo02">부산시 공원 정보(2025. 8. 갱신)</a></td></tr>
+        <tr><td>부산타워·꽃시계·시민의 종 제원</td><td><a href="https://geumgangpark.bisco.or.kr/yongdusanpark/sub/sub02/sub02_1/">부산시설공단 용두산공원</a></td></tr>
+        <tr><td>공원 시설 목록, 주차</td><td><a href="https://www.bisco.or.kr/yongdusanpark/facil/facil03/bfic_l235/">부산시설공단 관광 안내</a></td></tr>
+        <tr><td>1954 대화재</td><td><a href="https://busan.grandculture.net/Contents/Contents?dataType=01&amp;contents_id=GC04200977&amp;isTreeSpread=Y&amp;RequestBy=%ED%95%AD%EB%AA%A9%EB%A7%81%ED%81%AC">부산역사문화대전 ‘용두산 공원 대화재’</a></td></tr>
+        <tr><td>초량왜관 규모·구조·인원</td><td><a href="http://www.grandculture.net/busan/toc/GC04204125">부산역사문화대전 ‘초량 왜관’</a> · <a href="https://www.busan.go.kr/junggu">부산시 중구 동명 유래</a></td></tr>
+        <tr><td>두모포왜관, 개항 후 거류지</td><td><a href="https://encykorea.aks.ac.kr/Article/E0067020">한국민족문화대백과사전 ‘중구’</a></td></tr>
+        <tr><td>부산타워 재개장(2017)</td><td><a href="https://www.busan.go.kr/news/totalnews01/view?dataNo=58839&amp;gugun=Prev">부산시보(2017. 7. 28.)</a></td></tr>
+        <tr><td>공원·부산타워 이용 안내</td><td><a href="https://www.visitbusan.net/index.do?menuCd=DOM_000000201001001000&amp;uc_seq=368&amp;lang_cd=ko">비짓부산 ‘용두산공원’</a> · <a href="https://www.visitbusan.net/kr/index.do?menuCd=DOM_000000201001001000&amp;uc_seq=550&amp;lang_cd=ko">비짓부산 ‘부산타워’</a></td></tr>
+        <tr><td>2026 연말 타종 행사</td><td><a href="https://www.busan.go.kr/news/totalnews01/view?dataNo=73639">부산이라좋다 2026년 12월호</a></td></tr>
+        <tr><td>영문 표기</td><td><a href="https://www.busan.go.kr/eng/park09">부산시 영문 ‘Yongdusan Park’</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>부산타워와 시민의 종</td><td>bryan... (Flickr)</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Busan_Tower_Busan_(45023982594).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>표석과 부산타워</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Busan_Tower_and_Yongdusan_Park_20200522_003.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>이순신 장군 동상</td><td>Abasaa</td><td><a href="https://commons.wikimedia.org/wiki/File:Yongdusan_Park_01.JPG">Public domain</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Yongdusan_Park_01.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>시민의 종 누각</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Busan_Tower_and_Yongdusan_Park_20200522_002.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>용 조각</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Sculpture_of_a_dragon_in_Yongdusan_Park.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>에스컬레이터</td><td>Christophe95</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Escalator_to_Yongdusan_Park.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>원도심과 부산타워</td><td>Mstyslav Chernov/Unframe</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Busan,_with_Busan_Tower_in_the_middle._South_Korea.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 부산 용두산공원</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

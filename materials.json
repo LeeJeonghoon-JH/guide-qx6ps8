@@ -70,6 +70,20 @@
       "source": "../교육자료/taejongdae/taejongdae-guide.html"
     },
     {
+      "slug": "jagalchi",
+      "area": "부산",
+      "title": "자갈치시장",
+      "summary": "자갈밭 해안의 이름, 귀환 동포·피란민 좌판과 자갈치 아지매, 1970·2006 시장 건물, 공동어시장, 2026 무상사용 종료까지. 걷는 길, 30초·3분 해설, 일정 단축안, 영어 용어, 회상 질문.",
+      "source": "../교육자료/jagalchi/jagalchi-guide.html"
+    },
+    {
+      "slug": "yongdusan",
+      "area": "부산",
+      "title": "용두산공원",
+      "summary": "초량왜관의 언덕, 일제 신사, 피란민 판자촌과 1954 대화재, 우남공원과 4·19, 부산타워·이순신 동상·시민의 종. 걷는 길, 30초·3분 해설, 일정 단축안, 영어 용어, 회상 질문.",
+      "source": "../교육자료/yongdusan/yongdusan-guide.html"
+    },
+    {
       "slug": "gijang",
       "area": "부산 근교",
       "title": "기장 해안(해동용궁사·죽성)",

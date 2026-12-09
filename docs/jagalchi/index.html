@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="jagalchi">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxge7xms">
+<script src="../app/data.js?v=mxge7xms" defer></script>
+<script src="../app/app.js?v=mxge7xms" defer></script>
+<title>자갈치시장 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 범어사 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">자갈치시장</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="jagalchi">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">한국에서 가장 큰 수산시장이 왜 ‘자갈’이라는 이름을 달고 있고, 왜 이곳 상인을 ‘아지매’라고 부를까?</h1>
+  <p class="g-lede">이 장을 다 읽으면 남포동 바닷가 100년의 이야기로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>자갈치: 일제강점기 매립 전 남포동 해안이 자갈밭이어서 붙은 이름.</span></summary><p>일제 때 지명은 남빈(南濱), 광복 뒤 남포(南浦)로 바뀌었다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>광복과 한국전쟁: 귀환 동포와 피란민이 자갈밭에 좌판을 벌였고, 생계를 떠맡은 여성 상인들에게서 ‘자갈치 아지매’라는 말이 나왔다.</span></summary></details></li><li><details><summary><span class="g-num soft">3</span><span>1970년 노점을 모은 3층 시장 건물 개장, 1972년 시장 등록.</span></summary><p>1985년 화재 뒤 1986년 다시 열었다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>2006년 갈매기가 날아오르는 모습을 본뜬 지하 2층·지상 7층 현대식 건물 준공.</span></summary></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 자갈치시장은 자갈밭 좌판에서 시작해 피란민과 아지매들의 삶터가 된, 남항 바닷가의 한국 대표 수산시장이다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 부산</p>
+  <h1>자갈치시장<small>자갈밭 좌판에서 갈매기 지붕의 수산시장까지</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="2400" height="1600" alt="바다 건너편에서 본, 갈매기 날개 모양 지붕을 얹은 유리 건물">
+    <figcaption>남항 바다 쪽에서 본 자갈치시장 건물.
+      <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2020</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 날짜가 달라 단정하지 말아야 할 내용, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  <figure>
+    <img src="photos/fish-stall.jpg" width="1920" height="1199" loading="lazy" alt="파란 바구니와 좌판 위에 고등어를 늘어놓고 손님을 기다리는 상인들">
+    <figcaption>좌판 앞에 선 상인들을 먼저 보자. 앞치마를 두른 여성 상인들이다. 이 시장을 이야기할 때 빠지지 않는 말이 ‘자갈치 아지매’다.
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+  </figure>
+  
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">자갈치시장은 부산 중구 남포동 남항 바닷가에 늘어선 수산시장이다. 좁게는 2006년 새로 지은 현대식 시장 건물을, 넓게는 그 둘레의 신동아수산물종합시장, 건어물시장, 바깥 좌판과 곰장어 골목까지 아우른다. 부산관광공사는 “한국 최대 규모의 어시장”으로 소개하고, 2026년에는 중소벤처기업부 ‘백년시장’에 뽑혔다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>부산광역시 중구 자갈치해안로 52(남포동4가). 도시철도 1호선 자갈치역·남포역</td></tr>
+        <tr><th scope="row">시장 건물</th><td>2006년 8월 준공, 지하 2층·지상 7층. 1층 수산물, 2층 회센터, 7층 하늘공원</td></tr>
+        <tr><th scope="row">이름</th><td>매립 전 이 해안이 주먹만 한 자갈로 덮여 있어 ‘자갈치’라 불렸다는 설명이 가장 널리 쓰인다</td></tr>
+        <tr><th scope="row">축제</th><td>부산자갈치축제, 매년 10월. 구호 “오이소! 보이소! 사이소!”</td></tr>
+        <tr><th scope="row">2026년 변화</th><td>6월 백년시장 선정, 7월 관리·운영 조례 공포, 12월 1층·2층 20년 무상 사용 기간 종료</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">매립과 어시장의 시작</th></tr>
+        <tr><td class="year">1902~1938</td><td>북빈(지금의 중앙동 쪽)에 이어 남빈(남포동) 해안 매립. 자갈밭 해안이 사라지고 시가지가 넓어졌다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1922</td><td>부산어업협동조합이 남포동에 건물을 짓고 위탁판매를 시작. 남항 작은 어선들의 어획물이 이리로 모였다</td></tr>
+        <tr><td class="year">1934</td><td>영도대교 개통</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">좌판과 아지매</th></tr>
+        <tr><td class="year">1945 이후</td><td>일본에서 돌아온 동포들이 자갈밭에 좌판을 벌임</td></tr>
+        <tr><td class="year">1950~1953</td><td>한국전쟁 피란민이 가세. 생계를 책임진 여성 상인들, ‘자갈치 아지매’</td></tr>
+        <tr><td class="year">1970. 10.</td><td>노점상을 모은 3층 시장 건물 개장(1969년 착공). 1972년 2월 시장 등록</td></tr>
+        <tr><td class="year">1980년대</td><td>시장의 최대 호황기</td></tr>
+        <tr><td class="year">1985 → 1986</td><td>누전으로 큰불, 1986년 1월 새 건물로 재개장 <span class="tag">확인</span></td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">현대식 시장과 관광지</th></tr>
+        <tr><td class="year">1996</td><td>부산국제영화제 시작. 남포동 극장가에 BIFF광장이 생김</td></tr>
+        <tr><td class="year">2006. 8. 30.</td><td>현대식 시장 건물 준공. 상인 조합이 건축비를 대고 1·2층을 20년 무상 사용하는 조건</td></tr>
+        <tr><td class="year">2013. 11.</td><td>영도대교가 47년 만에 다리 들기(도개) 기능을 되찾아 다시 개통</td></tr>
+        <tr><td class="year">2026</td><td>6월 백년시장 선정, 7월 관리·운영 조례 공포, 10월 제33회 자갈치축제, 12월 1일 무상 사용 기간 종료</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">자갈밭이 사라지다: 매립</h3>
+  <p class="col">조선 후기 이 일대는 초량왜관의 남쪽 바닷가였다. 개항 뒤 일본인 거류지가 커지자 1902년부터 북빈, 이어 남빈 해안을 메워 땅을 넓혔다. 이때 자갈밭 해안은 사라졌지만 이름은 남았다. <strong>무엇이 남았나:</strong> ‘자갈치’라는 이름과, 바다에 바로 붙은 시장의 자리.</p>
+
+  <h3 id="s2-2">좌판에서 시장으로: 광복과 전쟁</h3>
+  <p class="col">광복 뒤 일본에서 돌아온 사람들이 남포동 자갈밭에 생선 좌판을 벌였고, 한국전쟁 때 피란민이 몰려와 더 커졌다. 국제시장 등에서 자리를 잡지 못한 상인들이 바닷가로 모였다. 남편을 잃거나 생계를 떠맡은 여성들이 많아 이들을 ‘자갈치 아지매’라 불렀다. 연락선 부두에서 연탄불에 곰장어를 굽던 아지매들의 좌판이 지금 곰장어 골목의 시작이다. <strong>해설의 줄기:</strong> 이 시장은 부산이 피란수도였던 시절의 생존 이야기다.</p>
+
+  <h3 id="s2-3">노점에서 건물로: 1970~2006</h3>
+  <p class="col">1970년 노점상을 모은 3층 건물이 문을 열고 1972년 정식 시장이 되었다. 1985년 화재 뒤 다시 지었고, 2003년 현대화 계획에 따라 2006년 지금의 건물이 들어섰다. 부산어패류처리조합이 약 100억 원의 건축비를 대고 건물을 시에 기부하는 대신 1·2층을 20년 동안 무상으로 쓰기로 했다. <strong>지금 무엇이 남았나:</strong> 건물 안 1층 수산물 판매장과 2층 회센터, 그리고 건물 바깥의 노천 좌판이 함께 있는 구조.</p>
+
+  <h3 id="s2-4">2026년의 전환점</h3>
+  <p class="col">2026년 12월 1일로 20년 무상 사용 기간이 끝났다. 부산시는 기존 상인과 수의계약을 맺고 운영을 부산시설공단에 맡기려 하고, 상인 조합은 유예를 요구하며 소송을 준비하고 있다(2026년 12월 보도). 운영 방식이 바뀌는 중이므로 방문 직전 상황을 확인한다 <span class="tag">확인 필요</span>.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. ‘자갈치’라는 이름</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">설명</th><th scope="col">내용</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">자갈밭 설</th><td>매립 전 해안이 주먹만 한 자갈로 덮여 있어 ‘자갈치’라 불렸다</td><td>부산역사문화대전 ‘남포’, 부산관광공사</td></tr>
+        <tr><th scope="row">보수천 하구 설</th><td>보수천 하구, 자갈이 많은 곳에 선 시장이라 ‘자갈치 시장’</td><td>부산역사문화대전 ‘자갈치 시장’</td></tr>
+        <tr><th scope="row">물고기 이름 설</th><td>‘갈치’처럼 ‘-치’로 끝나는 물고기 이름에서 왔다</td><td>공식 문헌에서 확인하지 못함</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">두 공식 설명은 모두 ‘자갈’에서 왔다고 본다. 물고기 이름 설은 흔히 듣지만 근거를 찾지 못했으므로 “그런 말도 있다” 정도로만 쓴다. 민속학자 주강현은 본래 ‘자갈치’가 영도다리 밑 갯가의 어패류 처리장을 가리키던 말이라고 썼다(서울신문 2004).</p>
+
+  <h3 id="s3-2">주제 2. 자갈치 아지매</h3>
+  <p class="col">‘아지매’는 아주머니의 경상도 말이다. 부산역사문화대전은 한국전쟁으로 생활 전선에 뛰어든 여성들이 모여 장사하면서 ‘자갈치 아지매’라는 말이 생겼다고 설명한다. 이 설명은 2013년 76세 상인의 구술을 주된 근거로 한 학술 견해임을 함께 밝힌다. 한국관광공사 영문 안내도 상인 대부분이 중년 여성이며 “Jagalchi Ajumeoni”라 불린다고 쓴다. 부산시는 이들을 ‘부산 경제의 주역’으로 소개해 왔다.</p>
+  <figure>
+    <img src="photos/market-hall.jpg" width="1920" height="1173" loading="lazy" alt="양쪽에 생선 좌판이 이어진 실내 시장 통로와 손님들">
+    <figcaption>시장 건물 1층의 수산물 판매장 통로.
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+  </figure>
+
+  <h3 id="s3-3">주제 3. 갈매기 지붕의 시장 건물</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">규모</th><td>대지 4,841㎡, 연면적 25,910㎡, 지하 2층·지상 7층</td></tr>
+        <tr><th scope="row">디자인</th><td>지붕의 날개 모양은 갈매기가 바다에서 날아오르는 모습을 본뗬다(부산시보 2011)</td></tr>
+        <tr><th scope="row">1층</th><td>활어·어패류 판매장</td></tr>
+        <tr><th scope="row">2층</th><td>회센터(사 온 생선을 손질해 먹는 식당)와 건어물</td></tr>
+        <tr><th scope="row">3~6층</th><td>쉼터·전시실, 식당, 테라스 등. 입점 시설은 자주 바뀐다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">7층</th><td>하늘공원. 남항과 영도가 내려다보인다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/live-fish.jpg" width="1920" height="1280" loading="lazy" alt="수조와 좌판이 줄지어 선 활어 판매장과 노란 앞치마의 상인">
+      <figcaption>활어 수조가 늘어선 판매장.
+        <span class="credit">사진: Mosbatho · CC BY 4.0 · 2019</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/old-boats.jpg" width="1920" height="1280" loading="lazy" alt="타이어를 단 낡은 배들이 정박한 항구와 건너편 언덕">
+      <figcaption>남항에 정박한 배들. 건너편은 영도다.
+        <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2020</span></figcaption>
+    </figure>
+  </div>
+
+  <h3 id="s3-4">주제 4. 남항과 부산공동어시장</h3>
+  <p class="col">자갈치시장이 소비자에게 파는 소매 시장이라면, 서쪽으로 이어진 <strong>부산공동어시장</strong>은 배가 잡아 온 생선을 처음 경매로 넘기는 산지 위판장이다. 부산시에 따르면 우리나라 수산물 유통량의 약 30%, 고등어 위판의 80% 이상을 맡는다(2019). 경매에는 지정된 중도매인만 참여할 수 있고, 2025년 12월부터 현대화 공사가 진행 중이다. 일반인 견학 안내는 공식 자료에서 찾지 못했다 <span class="tag">확인 필요</span>.</p>
+  <div class="note col">
+    <h4>고래고기를 물으면</h4>
+    <p>1986년 상업 포경이 금지된 뒤 시중의 고래고기는 주로 그물에 우연히 걸린 고래(혼획)가 해경 조사와 수협 위판을 거쳐 합법으로 유통된 것이다. 2026년 보도에는 부산 판매업소 일부에서 보호종 고래 DNA가 나왔다는 시민단체 조사도 있다(자갈치시장을 특정하지는 않았다). 손님에게 권하지 않고, 물으면 이 사정을 설명한다.</p>
+  </div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">자갈치역에서 나와 시장 건물을 안팎으로 보고, 해안을 따라 영도대교 쪽으로 걷는 순서를 가정했다. 실제 출구와 걷는 시간은 출장 전에 지도로 확인한다(<span class="tag">확인 필요</span>).</p>
+
+  <h3 id="s4-1">① 자갈치역 10번 출구 → 시장 건물 앞</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 바다 쪽으로 날개를 편 듯한 흰 지붕.</li>
+    <li><strong>이어지는 이야기:</strong> 갈매기 디자인, 2006년 준공과 20년 무상 사용(2절, 3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “이 건물 안 1층이 이 시장의 심장입니다. 들어가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 1층 수산물 판매장</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 번호 붙은 점포마다 수조와 좌판, 앞치마 차림의 상인.</li>
+    <li><strong>이어지는 이야기:</strong> 자갈치 아지매(3절 주제 2), 좌판에서 건물로(2절).</li>
+    <li><strong>다음 자리로:</strong> “여기서 고른 생선은 위층에서 바로 회로 먹을 수 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 2층 회센터 → 7층 하늘공원</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 하늘공원에서 내려다보는 남항과 영도, 정박한 어선들.</li>
+    <li><strong>이어지는 이야기:</strong> 남항과 공동어시장(3절 주제 4), 매립 전 자갈밭 해안(2절).</li>
+    <li><strong>다음 자리로:</strong> “저 아래 바닷가를 따라 옛 시장의 모습이 남은 노천 좌판이 이어집니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 바깥 좌판과 곰장어 골목</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 건물 밖으로 이어지는 노천 좌판, 연탄불 냄새가 나는 곰장어 가게들.</li>
+    <li><strong>이어지는 이야기:</strong> 피란 시절 연락선 부두에서 곰장어를 굽던 아지매(2절).</li>
+    <li><strong>다음 자리로:</strong> “해안을 따라 조금 더 가면 영도로 건너가는 다리가 나옵니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 영도대교가 보이는 해안</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 육지와 영도를 잇는 다리. 한쪽이 들리는 도개교다.</li>
+    <li><strong>이어지는 이야기:</strong> 1934년 개통, 피란민들이 헤어진 가족을 기다리던 만남의 장소로 알려진 다리, 2013년 도개 복원(2절).</li>
+    <li><strong>마무리:</strong> “자갈밭이 사라진 자리에 시장이, 시장 곁에 이 다리가 있습니다. 부산의 피란 시절 이야기가 모두 이 바닷가에 모여 있죠.”</li>
+  </ul>
+  <figure>
+    <img src="photos/yeongdo-bridge.jpg" width="1920" height="1418" loading="lazy" alt="바다 위로 놓인 다리와 건너편 영도의 언덕">
+    <figcaption>영도대교. 2026년 10월부터 도개 행사가 잠정 중단되었다.
+      <span class="credit">사진: Minseong Kim · CC BY-SA 4.0 · 2015</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>영도대교 이야기의 근거</h4>
+    <p>개통 연도 1934년은 일치하지만 개통 달은 3월(한국민족문화대백과사전)과 11월(언론)로 엇갈린다. ‘피란민의 만남의 장소’는 널리 알려진 이야기이지만 이 자료의 조사 범위에서 원자료를 따로 확인하지는 않았다.</p>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “한국에서 가장 큰 수산시장이 왜 ‘자갈’이라는 이름을 달고 있고, 왜 이곳 상인을 ‘아지매’라고 부를까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>일제강점기에 매립되기 전 남포동 해안은 주먹만 한 자갈로 덮인 바닷가였고, 그래서 이곳을 자갈치라 불렀다. 광복 뒤 귀환 동포가, 한국전쟁 때는 피란민이 이 바닷가에 좌판을 벌였는데, 생계를 떠맡은 여성 상인이 많아 ‘자갈치 아지매’라는 말이 생겼다. 1970년 시장 건물, 2006년 현대식 건물로 바뀌었어도 이름과 상인 문화는 남았다. (근거: 2절, 3절 주제 1·2)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여기가 자갈치시장입니다. 한국에서 가장 큰 수산시장으로 꼽히는 곳이죠. 그런데 이름이 좀 이상하지 않으세요? 생선 시장인데 ‘자갈’이라니요. 그리고 상인 분들을 다들 ‘아지매’라고 부릅니다. 이 두 단어에 부산 바닷가 100년의 이야기가 들어 있습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“지금 서 계신 곳은 원래 바다였습니다. 이 해안은 주먹만 한 자갈로 덮여 있어서 ‘자갈치’라고 불렸는데, 일제강점기에 바다를 메워 땅을 넓히면서 자갈밭은 사라지고 이름만 남았습니다. <span class="tag">줄일 때 생략</span> 일제는 이곳을 남빈이라 불렀고, 광복 뒤에 남쪽 포구라는 뜻의 남포동이 되었습니다.</p>
+    <p>광복이 되자 일본에서 돌아온 사람들이 이 바닷가에 생선 좌판을 벌였습니다. 곧 한국전쟁이 터지고 부산은 피란수도가 되었죠. 전국에서 몰려온 피란민들이 이 바닷가로 모였고, 남편을 잃거나 가족을 먹여 살려야 했던 여성들이 생선을 팔았습니다. 그래서 이곳 상인을 ‘자갈치 아지매’라고 부릅니다. 아지매는 경상도 말로 아주머니라는 뜻입니다. <span class="tag">줄일 때 생략</span> 연락선 부두에서 연탄불에 곰장어를 구워 팔던 아지매들의 좌판이 지금 곰장어 골목의 시작이라고 합니다.</p>
+    <p>1970년 노점상들을 모아 3층 시장 건물이 생겼고, 1980년대에 가장 번성했습니다. 그리고 2006년, 지금 보시는 이 건물이 들어섰습니다. 지붕을 보시면 갈매기가 바다에서 날아오르는 모습을 본떴다고 합니다. 1층에서 생선을 고르면 2층 식당에서 바로 회로 먹을 수 있고, 7층 하늘공원에서는 남항과 영도가 내려다보입니다.</p>
+    <p><span class="tag">줄일 때 생략</span> 바로 옆 공동어시장은 배가 잡아 온 고기를 처음 경매하는 곳으로, 우리나라 고등어 대부분이 여기서 거래됩니다. 자갈치는 그 생선을 우리 식탁으로 보내는 시장이고요.</p>
+    <p>이 시장의 구호가 ‘오이소, 보이소, 사이소’입니다. 오세요, 보세요, 사세요. 피란 시절부터 이 바닷가를 지켜 온 아지매들의 목소리입니다.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>정말 한국에서 제일 큰 수산시장인가요?</td><td>부산관광공사와 정부 보도자료가 ‘국내 최대 규모’로 소개합니다.</td><td>서울 노량진과 비교하면? → 공식 비교 자료는 찾지 못했다. “부산을 대표하는 최대 규모 수산시장”으로 말한다.</td></tr>
+        <tr><td>생선을 사서 어디서 먹나요?</td><td>2층 회센터나 주변 식당에 가져가면 손질해 줍니다. 자리 이용료(상차림비)를 따로 받습니다.</td><td>얼마인가요? → 가게마다 다르다(부산관광공사). 공식 기준 금액은 없으니 들어가기 전에 물어본다.</td></tr>
+        <tr><td>휴일이 있나요?</td><td>매달 첫째·셋째 화요일(일부 안내는 다섯째 화요일 포함)입니다.</td><td>명절엔? → 명절 당일과 다음 날 쉬는 곳이 많다는 안내가 있으나 공식 확인은 못 했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>부산국제영화제와 관계가 있나요?</td><td>1996년 영화제 초기에 남포동 극장가에서 주로 상영해, 시장 옆에 BIFF광장이 생겼습니다.</td><td>개막식도 남포동? → 제1회 개막식은 수영만 요트경기장이었다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">식사를 뺀 예정 60분 코스를 가정하고, 40분만 남은 경우를 함께 준비한다. 지점별 시간은 가정이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 60분(가정)</th><th scope="col">20분 단축, 40분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤</td><td>①→②→④. 하늘공원(③)과 영도대교(⑤)는 생략</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>③ 하늘공원에서 남항을 내려다보며</td><td>① 건물 앞에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>남빈·남포 지명, 공동어시장, 영도대교, 이름의 여러 설</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>먹거리</td><td>1층 → 2층 회센터, 곰장어 골목</td><td>시장에서 사서 식당에서 먹는 방식, 곰장어의 피란 시절 기원</td></tr>
+        <tr><td>역사</td><td>④ 노천 좌판, ⑤ 영도대교</td><td>매립, 귀환 동포와 피란민, 아지매</td></tr>
+        <tr><td>사진·풍경</td><td>③ 하늘공원, 바다 쪽 건물 외관</td><td>갈매기 지붕, 남항과 영도</td></tr>
+        <tr><td>현지 생활</td><td>② 1층 판매장 이른 시간</td><td>공동어시장 경매와 소매 시장의 관계</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결</h3>
+  <ul class="col">
+    <li>시장 안 통로는 좁고 바닥이 젖어 있다. 단체는 건물 앞에서 설명을 마치고 들어가, 집결 시간과 장소(건물 정문 앞 등)를 정해 자유 관람하게 한다.</li>
+    <li>대형 차량의 승하차 위치와 주차는 사전에 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>비 오는 날은 건물 안 1층과 7층 하늘공원 위주로, 붐비는 주말 오후는 이른 시간으로 옮긴다.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">영업</th><td>05:00~22:00(부산관광공사·한국관광공사). 06:00~22:00, 05:00~21:00 안내도 있다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">휴무</th><td>매달 첫째·셋째 화요일(한국관광공사) 또는 첫째·셋째·다섯째 화요일(부산관광공사) <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">교통</th><td>도시철도 1호선 자갈치역 10번 출구 또는 남포역 2번 출구에서 걸어서 약 6분(부산관광공사)</td></tr>
+        <tr><th scope="row">주차</th><td>건물 지하 주차장(129대, 2012년 기준), 유료. 요금 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">문의</th><td>051-245-2594, 051-713-8000(부산시설공단)</td></tr>
+        <tr><th scope="row">축제</th><td>부산자갈치축제는 매년 10월. 2026년 제33회는 10월 15~18일에 끝났다. 2027년 일정 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">확인일: 2026년 12월 10일. 운영 주체가 바뀌는 중(2절)이라 영업 정보가 달라질 수 있다.</p>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>자갈치시장</td><td>Jagalchi Market</td></tr>
+        <tr><td>자갈치 아지매</td><td>Jagalchi Ajumeoni (middle-aged women vendors)</td></tr>
+        <tr><td>수산시장 · 어시장</td><td>Seafood market · Fish market</td></tr>
+        <tr><td>활어</td><td>Live fish</td></tr>
+        <tr><td>회센터 · 상차림비</td><td>Raw-fish restaurant floor · Table-setting charge</td></tr>
+        <tr><td>곰장어(먹장어)</td><td>Hagfish (grilled)</td></tr>
+        <tr><td>부산공동어시장 · 경매</td><td>Busan Cooperative Fish Market · Auction</td></tr>
+        <tr><td>매립</td><td>Land reclamation</td></tr>
+        <tr><td>피란민 · 피란수도</td><td>Korean War refugees · Wartime provisional capital</td></tr>
+        <tr><td>부산자갈치축제</td><td>Busan Jagalchi Festival</td></tr>
+        <tr><td>오이소 보이소 사이소</td><td>“Oiso, Boiso, Saiso” (Come! See! Buy!)</td></tr>
+        <tr><td>영도대교 · 도개교</td><td>Yeongdo Bridge · Bascule (drawbridge)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. ‘자갈치’라는 이름의 유래에 대한 공식 설명은?</summary>
+    <p>일제강점기 매립 전 남포동 해안이 주먹만 한 자갈로 덮여 있어 자갈치라 불렸다. 부산역사문화대전은 보수천 하구의 자갈 많은 곳에 선 시장이라는 설명도 싣는다. 물고기 이름 설은 공식 근거가 없다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>2. ‘자갈치 아지매’라는 말은 언제, 왜 생겼나?</summary>
+    <p>한국전쟁 때 피란민이 모여들며 생계를 떠맡은 여성들이 생선 장사를 하면서 생겼다. 부산역사문화대전은 상인 구술을 근거로 한 학술 견해임을 밝힌다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>3. 시장이 노점에서 지금 건물이 되기까지의 연도를 말해 보자.</summary>
+    <p>1922 부산어협 위탁판매 시작 → 1970 노점 수용 3층 건물 개장 → 1972 시장 등록 → 1985 화재, 1986 재개장 → 2006 현대식 건물 준공. (근거: 2절 연표)</p>
+  </details>
+  <details class="col">
+    <summary>4. 자갈치시장과 부산공동어시장은 무엇이 다른가?</summary>
+    <p>공동어시장은 배가 잡아 온 수산물을 중도매인에게 경매하는 산지 위판장이고, 자갈치시장은 소비자에게 파는 소매 시장이다. 공동어시장은 우리나라 수산물 유통량의 약 30%, 고등어 위판 80% 이상을 맡는다. (근거: 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>5. 2026년 12월 시장 건물에 어떤 일이 있었나?</summary>
+    <p>2006년 건물을 지으며 상인 조합에 준 1·2층 20년 무상 사용 기간이 12월 1일 끝났다. 부산시는 수의계약과 부산시설공단 운영을, 조합은 유예와 소송을 추진 중이다. (근거: 2절 2026년의 전환점)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문에 <span class="tag">확인</span>으로 표시했다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>시장 위치·규모·연혁·건물 구성, 이름(보수천 하구)</td><td><a href="https://busan.grandculture.net/Contents/Contents?RequestBy=%ED%95%AD%EB%AA%A9%EB%A7%81%ED%81%AC&amp;contents_id=GC04215071&amp;dataType=01&amp;gcode=&amp;isTreeSpread=Y">부산역사문화대전 ‘자갈치 시장’</a></td></tr>
+        <tr><td>이름(자갈밭), 남빈·남포, 매립</td><td><a href="https://busan.grandculture.net/Contents/Contents?RequestBy=%ED%95%AD%EB%AA%A9%EB%A7%81%ED%81%AC&amp;contents_id=GC04213507&amp;dataType=01&amp;isTreeSpread=Y">부산역사문화대전 ‘남포’</a></td></tr>
+        <tr><td>자갈치 아지매</td><td><a href="https://busan.grandculture.net/Contents/Contents?RequestBy=%ED%95%AD%EB%AA%A9%EB%A7%81%ED%81%AC&amp;contents_id=GC04219100&amp;dataType=01&amp;gcode=&amp;isTreeSpread=Y">부산역사문화대전 ‘자갈치 아지매의 인생 일기’</a></td></tr>
+        <tr><td>곰장어 골목</td><td><a href="https://busan.grandculture.net/Contents/Contents?contents_id=GC04210191">부산역사문화대전 ‘자갈치 곰장어 골목’</a></td></tr>
+        <tr><td>광복 후 좌판, 1985 화재, 이름의 원래 뜻</td><td><a href="https://m.seoul.co.kr/news/2004/11/08/20041108024001">서울신문(2004. 11. 8.)</a></td></tr>
+        <tr><td>갈매기 디자인, 아지매, 층 구성</td><td><a href="https://www.busan.go.kr/news/totalnews01/view?dataNo=34385">부산시보(2011)</a></td></tr>
+        <tr><td>1970 개장·1972 등록, 주변 시장</td><td><a href="https://www.busan.go.kr/news/specnews/view?dataNo=60868">부산시보(2018. 4. 30.)</a></td></tr>
+        <tr><td>공동어시장 유통 비중</td><td><a href="https://www.busan.go.kr/news/totalnews01/view?dataNo=63637&amp;curPage=1">부산시보(2019. 12. 31.)</a></td></tr>
+        <tr><td>‘한국 최대 규모’, 영업·휴무·교통</td><td><a href="https://www.visitbusan.net/index.do?menuCd=DOM_000000201003001000&amp;uc_seq=412&amp;lang_cd=ko">비짓부산 ‘자갈치시장’</a> · <a href="https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=69318">한국관광공사 영문</a></td></tr>
+        <tr><td>무상 사용 종료(2026. 12.)</td><td><a href="https://www.nocutnews.co.kr/news/6616095">노컷뉴스(2026. 12. 2.)</a></td></tr>
+        <tr><td>2026 자갈치축제</td><td><a href="https://www.busan.go.kr/eng/bsevents/1758790">부산시 영문 행사 안내</a></td></tr>
+        <tr><td>영도대교</td><td><a href="https://encykorea.aks.ac.kr/Article/E0037298">한국민족문화대백과사전 ‘영도대교’</a> · <a href="https://www.ytn.co.kr/_ln/0115_202610091014246722">YTN(2026. 10. 9.) 도개 중단</a></td></tr>
+        <tr><td>부산국제영화제</td><td><a href="https://encykorea.aks.ac.kr/Article/E0024218">한국민족문화대백과사전 ‘부산국제영화제’</a></td></tr>
+        <tr><td>고래고기 유통</td><td><a href="https://busan.grandculture.net/Contents/Contents?RequestBy=%ED%95%AD%EB%AA%A9%EB%A7%81%ED%81%AC&amp;contents_id=GC042P03674&amp;dataType=0403&amp;gcode=&amp;isTreeSpread=Y">부산역사문화대전 사진 자료(중구청)</a></td></tr>
+        <tr><td>시설 운영</td><td><a href="https://bisco.or.kr/jagalchimarket/">부산시설공단 자갈치시장</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>남항에서 본 시장 건물</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Jagalchi_Market_20200523_019.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>고등어 좌판</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Jagalchi_Market_02.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>1층 판매장 통로</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Jagalchi_Market_01.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>활어 판매장</td><td>Mosbatho</td><td><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Jagalchi_Market_Busan_Cooperative_Fish_Market,_2019.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>남항의 배들</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Jagalchi_Market_20200523_012.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>영도대교</td><td>Minseong Kim</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Yeongdodaegyo(Yeongdo_Bridge).jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 부산 자갈치시장</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
