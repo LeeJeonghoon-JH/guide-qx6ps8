@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>범어사 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 범어사 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<style>.site-home{max-width:52rem;margin:0 auto;padding:14px 16px 0;font-size:.875rem}.site-home a{color:var(--accent,#1b3fa8);text-decoration:none}@media print{.site-home{display:none}}</style>
+<div class="site-home"><a href="../">← 교육자료 목록</a></div>
+
+
+<div class="page">
+<div class="sheet">
+
+<header class="masthead">
+  <p class="eyebrow">관광가이드 교육자료 · 부산</p>
+  <h1>범어사(梵魚寺)<small>금정산 금샘의 물고기가 이름이 된 영남 3대 사찰</small></h1>
+  <figure>
+    <img src="photos/burimun-approach.jpg" width="2400" height="1600" alt="양쪽 담장 사이로 곧게 뻗은 돌길 끝에 불이문이 서 있고 왼쪽에 키 큰 소나무가 있다">
+    <figcaption>천왕문을 지나 불이문으로 이어지는 돌길. 문을 하나씩 지날 때마다 대웅전에 가까워진다.
+      <span class="credit">사진: Basile Morin · CC BY-SA 4.0 · 2024</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc" aria-label="차례">
+  <h2>차례</h2>
+  <ol>
+    <li><a href="#s1">개요</a></li>
+    <li><a href="#s2">이름의 유래: 금샘과 금빛 물고기</a></li>
+    <li><a href="#s3">1,300년 연표</a></li>
+    <li><a href="#s4">창건: 의상과 화엄십찰</a></li>
+    <li><a href="#s5">임진왜란 이후의 재건</a></li>
+    <li><a href="#s6">근대: 선찰대본산과 3·1운동</a></li>
+    <li><a href="#s7">가람 배치: 세 개의 문을 지나 대웅전으로</a></li>
+    <li><a href="#s8">대웅전과 석가여래삼존좌상</a></li>
+    <li><a href="#s9">삼층석탑과 석등</a></li>
+    <li><a href="#s10">국보·보물과 성보박물관</a></li>
+    <li><a href="#s11">금정산 둘레: 금샘, 등나무 군락, 금정산성</a></li>
+    <li><a href="#s12">방문 실무</a></li>
+    <li><a href="#s13">주요 영어 용어</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 연도나 숫자가 달라 현장에서 단정하지 말아야 할 내용이다. 어느 출처가 무엇이라고 하는지는 각 장의 노란 상자와 문서 끝 ‘참고 자료 출처’에 있다.</p>
+</nav>
+
+<section id="s1">
+  <h2><span class="num">1</span>개요</h2>
+  <p class="col">범어사는 부산 금정산 동쪽 기슭에 있는 절이다. 신라 문무왕 18년(678)에 의상대사가 세웠다고 전하며, 합천 해인사·양산 통도사와 함께 ‘영남 3대 사찰’로 꼽힌다. 임진왜란 때 불탄 뒤 17세기부터 다시 지은 건물들이 산비탈을 따라 계단식으로 들어서 있고, 근대에는 선(禪) 수행의 중심 도량으로 이름이 높았다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>부산광역시 금정구 범어사로 250(청룡동). 금정산 동쪽 기슭</td></tr>
+        <tr><th scope="row">종단</th><td>대한불교조계종 제14교구 본사. 2012년 11월 총림(叢林)으로 지정되어 ‘금정총림’이라고도 한다</td></tr>
+        <tr><th scope="row">창건</th><td>678년(신라 문무왕 18) 의상대사. 『삼국유사』가 꼽은 화엄십찰의 하나</td></tr>
+        <tr><th scope="row">이름의 뜻</th><td>범(梵)은 하늘(범천), 어(魚)는 물고기. 하늘에서 내려온 금빛 물고기가 금샘에서 놀았다는 이야기에서 왔다</td></tr>
+        <tr><th scope="row">지정 문화유산</th><td>국보 1건(삼국유사 권4~5), 보물 8건(대웅전, 삼층석탑, 조계문, 석가여래삼존좌상, 대웅전 벽화, 경전 3건). 둘레에 천연기념물 등나무 군락, 사적 금정산성</td></tr>
+        <tr><th scope="row">관람</th><td>매일 08:00~17:00, 입장료 없음(한국관광공사 정보, 2024년 4월 등록)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/precinct-roofs.jpg" width="1920" height="1280" loading="lazy" alt="기와지붕이 겹겹이 이어진 범어사 경내와 연등이 걸린 담장">
+    <figcaption>산비탈을 따라 겹겹이 이어진 경내의 지붕들.
+      <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2020</span></figcaption>
+  </figure>
+</section>
+
+<section id="s2">
+  <h2><span class="num">2</span>이름의 유래: 금샘과 금빛 물고기</h2>
+  <p class="col">산 이름 금정(金井)은 ‘금빛 우물’, 절 이름 범어(梵魚)는 ‘하늘에서 온 물고기’라는 뜻이다. 『세종실록지리지』(1454)와 『동국여지승람』(1481)에 이 이야기가 실려 있다. 금정산 꼭대기 바위 위에 둘레 10자(약 3m)쯤 되는 샘이 있는데, 물빛이 금색이고 가물어도 마르지 않았으며, 금빛 물고기가 오색구름을 타고 하늘(범천)에서 내려와 그 샘에서 놀았다는 것이다. 그래서 산은 금정산, 절은 범어사가 되었다.</p>
+  <p class="col">그 바위샘이 지금의 <strong>금샘</strong>이다. 화강암 꼭대기가 오랜 세월 비바람에 패여 생긴 웅덩이로, 지질학에서는 이런 구덩이를 나마(gnamma)라고 부른다. 2013년 부산시 기념물이 되었다. 범어사에서 고당봉 쪽으로 산길을 올라야 볼 수 있다(11장).</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/geumsaem-rock.jpg" width="1800" height="1200" loading="lazy" alt="산등성이 바위 꼭대기에 움푹 팬 금샘">
+      <figcaption>금샘. 바위 꼭대기의 움푹한 자리에 물이 고인다.
+        <span class="credit">사진: 국가유산청 · 공공누리 제1유형</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/geumsaem.jpg" width="1024" height="768" loading="lazy" alt="숲이 덮인 산비탈을 배경으로 솟은 금샘 바위">
+      <figcaption>멀리서 본 금샘 바위. 아래로 금정산 숲이 펼쳐진다.
+        <span class="credit">사진: Rémi Cormier · CC BY-SA 3.0 · 2006</span></figcaption>
+    </figure>
+  </div>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디</strong></p>
+    <p>“이 절의 영어 이름을 풀면 ‘하늘에서 내려온 금빛 물고기의 절’입니다. 산 이름 금정은 ‘황금 우물’이고요. 산과 절이 같은 전설 하나에서 이름을 얻었습니다.”</p>
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="num">3</span>1,300년 연표</h2>
+  <p class="col">창건 이후의 기록은 드물고, 지금 보는 건물은 대부분 임진왜란 뒤 17~18세기에 다시 지은 것이다. 근대에는 수행 도량과 민족운동의 거점으로, 현대에는 총림과 박물관을 갖춘 큰 절로 자리를 잡았다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">신라: 창건</th></tr>
+        <tr><td class="year">678</td><td>의상대사 창건(문무왕 18). 화엄십찰의 하나</td></tr>
+        <tr><td class="year">830년대</td><td>흥덕왕 때 크게 고쳐 지음. 삼층석탑도 이 무렵 세운 것으로 본다 <span class="tag">확인</span></td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">조선: 불타고 다시 짓다</th></tr>
+        <tr><td class="year">1592</td><td>임진왜란으로 전소. 10여 년 동안 폐허</td></tr>
+        <tr><td class="year">1602</td><td>관선 스님이 다시 지었으나 곧 화재로 다시 불탐</td></tr>
+        <tr><td class="year">1613</td><td>묘전 스님 등이 대웅전·관음전·나한전·일주문·심검당 등을 지음 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1661</td><td>대웅전 목조석가여래삼존좌상 조성(조각승 희장 등)</td></tr>
+        <tr><td class="year">1684</td><td>해민 스님 비로전 건립</td></tr>
+        <tr><td class="year">1700</td><td>명학 스님이 팔상전·종루·천왕문·불이문·보제루를 지음. 같은 해 『범어사창건사적』 편찬</td></tr>
+        <tr><td class="year">1703</td><td>금정산성 축조. 범어사 승려들이 성을 지키는 승군의 중심이 됨</td></tr>
+        <tr><td class="year">18세기</td><td>대웅전 내부 벽화 4점 제작(2026년 보물 지정)</td></tr>
+        <tr><td class="year">1899</td><td>성월 스님이 금강암에 선원을 열어 근대 선원의 시작이 됨</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">근대 · 현대: 선 수행과 민족운동, 총림</th></tr>
+        <tr><td class="year">1900</td><td>경허 스님이 선원 개설을 이끎. 이후 1910년까지 암자마다 선원이 생김</td></tr>
+        <tr><td class="year">1910년대</td><td>‘선찰대본산(禪刹大本山)’으로 자리잡음</td></tr>
+        <tr><td class="year">1919</td><td>3·1운동 때 범어사 학림(강원)의 학인들이 동래 만세운동에 참여(범어사학림의거)</td></tr>
+        <tr><td class="year">1950년대</td><td>동산 스님이 이끈 불교정화운동의 중심</td></tr>
+        <tr><td class="year">1963 · 1966</td><td>삼층석탑 보물 지정(1963), 대웅전 보물 지정·등나무 군락 천연기념물 지정(1966)</td></tr>
+        <tr><td class="year">2006</td><td>조계문 보물 지정</td></tr>
+        <tr><td class="year">2007</td><td>목조석가여래삼존좌상 보물 지정</td></tr>
+        <tr><td class="year">2012. 11.</td><td>총림 지정(금정총림)</td></tr>
+        <tr><td class="year">2020</td><td>삼국유사 권4~5(범어사본) 국보 지정</td></tr>
+        <tr><td class="year">2021</td><td>성보박물관 새 건물 불사 완료</td></tr>
+        <tr><td class="year">2026. 6.</td><td>대웅전 벽화 보물 지정</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s4">
+  <h2><span class="num">4</span>창건: 의상과 화엄십찰</h2>
+  <h3>의상과 화엄십찰</h3>
+  <p class="col">의상(625~702)은 당나라에서 화엄학을 배우고 돌아와 신라 화엄종을 연 스님이다. 『삼국유사』 「의상전교」는 의상이 화엄 가르침을 펴려고 전국에 열 곳의 절을 세웠다며 그 하나로 ‘금정산 범어사(金井之梵魚)’를 꼽는다. 부석사·화엄사·해인사 등과 같은 반열의 절이었다는 뜻이다.</p>
+  <h3>나라를 지키는 절</h3>
+  <p class="col">범어사가 전하는 창건 설화는 이렇다. 문무왕이 왜구 걱정을 하던 중 꿈에 신인(神人)이 나타나 금정산 아래로 의상을 모시고 가 기도하라고 일렀다. 의상이 금정산 바위 아래에서 7일 밤낮으로 화엄신중을 외자 왜병이 물러갔고, 왕이 그 자리에 큰 절을 지었다. 동해 바다와 가까운 부산의 절이 ‘호국 사찰’로 불리는 까닭이다. 이 설화는 『신증동국여지승람』과 『동래부지』에도 실려 있다.</p>
+  <div class="note col">
+    <h4>창건 연대를 말할 때</h4>
+    <p>‘678년 의상 창건’은 『삼국유사』와 범어사 공식 설명을 따른 것이다. 1700년에 쓴 『범어사창건사적』은 흥덕왕 때 창건했다고 적어 연대가 맞지 않는데, 한국민족문화대백과사전은 678년에 창건하고 흥덕왕 때 크게 고쳐 지은 것으로 정리한다. 흥덕왕 때의 개창 연도는 830년경(한국민족문화대백과사전)과 835년(범어사 홈페이지)으로 갈린다.</p>
+  </div>
+</section>
+
+<section id="s5">
+  <h2><span class="num">5</span>임진왜란 이후의 재건</h2>
+  <p class="col">1592년 임진왜란으로 범어사는 모두 불탔다. 부산은 왜군이 가장 먼저 상륙한 곳이었다. 1602년 관선 스님이 다시 지었지만 곧 불이 났고, 1613년 묘전 스님 등이 대웅전과 여러 전각을 세우면서 오늘날 범어사의 뼈대가 잡혔다. 1661년 대웅전에 석가여래삼존상을 모셨고, 1684년 비로전, 1700년 명학 스님 때 천왕문·불이문·보제루·팔상전·종루가 들어서며 지금의 가람 배치가 완성되었다.</p>
+  <p class="col">1703년 동래를 지키는 금정산성이 쌓이자 범어사는 산성을 지키는 승군(僧軍)의 거점이 되었다. 평소 승려 300명이 성을 지켰다고 한다. 임진왜란 때 승병이 활약한 뒤 조선 후기 산성 방어를 절에 맡긴 사례의 하나다.</p>
+  <figure>
+    <img src="photos/palsangjeon.jpg" width="1280" height="960" loading="lazy" alt="가을 단풍 속 팔상전과 독성전 건물, 앞에 둥글게 다듬은 향나무">
+    <figcaption>팔상전과 독성전. 팔상전은 1700년 명학 스님 때 지었다.
+      <span class="credit">사진: Steve46814 · CC BY-SA 3.0 · 2007</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>대웅전을 언제 지었나</h4>
+    <p>범어사 홈페이지는 1613년 묘전 스님이 대웅전을 지었다고 하고, 국가유산 해설을 옮긴 자료는 기와 기록으로 1613년 건립을 확인하면서 지금 건물은 1680년 조헌 스님이 지은 것으로 본다. 한국민족문화대백과사전 대웅전 항목은 1717년 중창이라고 적는다. 영어 자료에 흔한 ‘1614년 건립’은 공식 자료에서 확인되지 않는다. 현장에서는 “1613년에 처음 다시 짓고, 17세기 후반~18세기 초에 손본 건물”로 말하는 것이 안전하다.</p>
+  </div>
+</section>
+
+<section id="s6">
+  <h2><span class="num">6</span>근대: 선찰대본산과 3·1운동</h2>
+  <h3>선 수행의 중심</h3>
+  <p class="col">1899년 성월 스님이 금강암에 선원을 열고, 1900년에는 당대 최고의 선승 경허 스님이 범어사에 와서 선원 개설을 이끌었다. 1910년까지 계명암·원효암·대성암 등 암자마다 선원이 생겨, 범어사는 ‘선찰대본산(禪刹大本山)’, 곧 ‘선 수행을 하는 큰 절’로 불리게 되었다. 1930년대에는 동안거에 78명이 모여 전국 선원 가운데 가장 많았다. 용성, 만해 한용운, 동산, 성철 같은 근현대 고승들이 이곳을 거쳐 갔다.</p>
+  <h3>범어사학림의거</h3>
+  <p class="col">1919년 3·1운동 때 범어사 강원(학림)의 학인들은 동래 장터의 만세운동에 나섰다. 이 일로 강원이 문을 닫았다가 몇 해 뒤 명정학교로 다시 열렸다. 범어사는 이 사건을 ‘범어사학림의거’라고 부른다.</p>
+  <h3>불교정화운동과 총림</h3>
+  <p class="col">1950년대 동산 스님은 일제강점기에 생긴 대처승 중심의 교단을 비구승 중심으로 되돌리려는 불교정화운동을 이끌었고, 범어사가 그 중심이었다. 2012년 범어사는 선원·강원·율원을 모두 갖춘 수행 도량인 총림으로 지정되었다.</p>
+  <div class="note col">
+    <h4>말할 때 조심할 것</h4>
+    <p>선찰대본산이라는 이름은 범어사 홈페이지 안에서도 “성월 스님이 이름 붙였다”는 설명과 “조선총독부의 인가를 받았다”는 설명이 함께 있다. 3·1운동의 정확한 날짜와 주동자는 연구마다 다르다(강대민·이행구, 「범어사 3.1운동의 재조명」, 2010). 총림 수도 ‘5대 총림’과 ‘8대 총림’ 표기가 섞여 있으니 숫자는 빼고 “총림으로 지정된 큰 수행 도량”이라고 말한다.</p>
+  </div>
+</section>
+
+<section id="s7">
+  <h2><span class="num">7</span>가람 배치: 세 개의 문을 지나 대웅전으로</h2>
+  <p class="col">범어사는 금정산 비탈에 상·중·하 세 단으로 앉은 산지 가람이다. 아래 단에 세 개의 문(조계문·천왕문·불이문), 가운데 단에 보제루와 요사, 맨 위 단에 대웅전과 여러 전각이 있다. 문을 하나 지날 때마다 계단을 오르게 되어, 걷는 동선이 곧 속세에서 부처의 세계로 들어가는 과정이 되도록 짜여 있다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">순서</th><th scope="col">건물</th><th scope="col">뜻</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1</th><td>조계문(일주문)</td><td>절의 첫 문. 기둥이 한 줄로 서 있어 ‘일주문’이라 하며, 한마음으로 들어오라는 뜻이다</td></tr>
+        <tr><th scope="row">2</th><td>천왕문</td><td>동서남북을 지키는 사천왕이 사는 문. 나쁜 기운을 막는다</td></tr>
+        <tr><th scope="row">3</th><td>불이문</td><td>‘둘이 아니다(不二)’라는 문. 나와 남, 삶과 죽음을 나누지 않는 깨달음의 세계로 들어가는 마지막 문</td></tr>
+        <tr><th scope="row">4</th><td>보제루</td><td>높은 축대(약 7m) 위의 누각. 법회 때 대중이 모이는 곳이며, 그 아래·옆을 지나 대웅전 마당으로 오른다</td></tr>
+        <tr><th scope="row">5</th><td>대웅전</td><td>석가모니불을 모신 중심 법당</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>조계문 <span class="han">曹溪門 · 보물</span></h3>
+  <p class="col">범어사의 일주문이다. 네 개의 높은 돌 초석 위에 짧고 굵은 둥근 나무기둥을 올리고, 그 위에 화려한 다포식 공포와 맞배지붕을 얹었다. 기둥 네 개가 일렬로 서서 무거운 지붕을 받치는 모습이 특징이다. 가운데에 ‘조계문(曹溪門)’, 양옆에 ‘금정산범어사(金井山梵魚寺)’와 ‘선찰대본산(禪刹大本山)’ 현판이 걸려 있다. 1972년 부산시 유형문화재가 되었다가 2006년 보물로 승격했다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/jogyemun.jpg" width="1920" height="1280" loading="lazy" alt="돌 초석 위 기둥 네 개가 지붕을 받치는 조계문과 앞의 돌계단">
+      <figcaption>조계문. 돌 초석 위 네 기둥이 한 줄로 서 있다.
+        <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2020</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/cheonwangmun.jpg" width="1920" height="1280" loading="lazy" alt="계단 위에 선 천왕문과 양옆에 걸린 연등">
+      <figcaption>천왕문. 안에 사천왕상을 모셨다.
+        <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2020</span></figcaption>
+    </figure>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/burimun.jpg" width="1920" height="1280" loading="lazy" alt="돌길 끝에 선 불이문과 양쪽에 걸린 연등">
+      <figcaption>불이문. 이 문을 지나면 보제루 아래 계단이 나온다.
+        <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2020</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/daeungjeon-lanterns.jpg" width="1920" height="1280" loading="lazy" alt="연등이 걸린 넓은 돌계단 위의 대웅전">
+      <figcaption>문과 보제루를 지나 마지막 계단 위에 대웅전이 있다.
+        <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2020</span></figcaption>
+    </figure>
+  </div>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>조계문 연대는 범어사 홈페이지가 1613년(일주문 건립), 국가유산포털이 숙종 20년(1694)으로 적는다. 천왕문은 2010년 12월 화재로 불타 2012년 다시 지었다는 보도가 있으나 원문은 확인하지 못했다. 영어 자료에서 조계문을 ‘돌기둥 문’이라 하는 경우가 있는데, 기둥은 나무이고 돌은 높은 초석이다.</p>
+  </div>
+</section>
+
+<section id="s8">
+  <h2><span class="num">8</span>대웅전과 석가여래삼존좌상</h2>
+  <h3>대웅전 <span class="han">大雄殿 · 보물</span></h3>
+  <p class="col">범어사의 중심 법당이다. 정면 3칸·측면 3칸의 크지 않은 건물이지만, 기둥 위뿐 아니라 기둥 사이에도 공포를 촘촘히 올린 다포식 구조에 맞배지붕을 얹어 무게감이 있다. 천장은 가운데가 우물천장, 양옆이 빗천장이다. 기단 면석의 조각은 신라 때 것으로 보여, 옛 건물의 기단 위에 다시 지었음을 짐작하게 한다. 1966년 보물로 지정되었고, 부산에 남은 목조건물 가운데 가장 오래된 축에 든다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/daeungjeon-front.jpg" width="1920" height="1547" loading="lazy" alt="세 갈래 돌계단 위에 선 대웅전 정면">
+      <figcaption>대웅전 정면. 계단을 올라야 마당에 닿는다.
+        <span class="credit">사진: Basile Morin · CC BY-SA 4.0 · 2024</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/daeungjeon-interior.jpg" width="1920" height="1925" loading="lazy" alt="붉은 기둥과 연등이 가득한 천장 아래 불단과 승려 두 사람">
+      <figcaption>대웅전 안. 천장 가득 연등이 걸려 있다.
+        <span class="credit">사진: Basile Morin · CC BY-SA 4.0 · 2024</span></figcaption>
+    </figure>
+  </div>
+  <h3>목조석가여래삼존좌상 <span class="han">보물</span></h3>
+  <p class="col">대웅전 불단의 세 불상이다. 가운데 석가여래, 오른쪽(부처 기준) 미륵보살, 왼쪽 제화갈라보살로, 과거·현재·미래의 부처를 함께 모신 구성이다. 불상 안에서 나온 기록으로 1661년(현종 2) 조각승 희장(熙莊)이 보해·경신 등과 함께 만들었음이 밝혀졌다. 본존은 높이 약 130cm로, 오른손을 무릎 아래로 내려 땅을 짚는 항마촉지인을 하고 있다. 2007년 보물로 지정되었다.</p>
+  <figure class="portrait">
+    <img src="photos/triad.jpg" width="1146" height="1200" loading="lazy" alt="불단 위에 나란히 앉은 금빛 석가여래와 두 보살">
+    <figcaption>목조석가여래삼존좌상(1661).
+      <span class="credit">사진: 한국학중앙연구원 · 한국민족문화대백과사전 · 공공누리 제1유형</span></figcaption>
+  </figure>
+  <h3>대웅전 벽화 <span class="han">보물 · 2026년 지정</span></h3>
+  <p class="col">대웅전 안 동·서쪽 벽에 그린 18세기 불화 4점이다. 2026년 6월 26일 보물로 지정되었다. 석가여래를 중심으로 한 삼불(三佛) 신앙을 공간으로 구현했으며, 관음보살과 달마대사 벽화가 한 법당에 함께 있는 예는 범어사 대웅전뿐이라는 것이 지정 당시 국가유산청의 설명이다(언론 보도). 지정이 아주 최근이라 현장 안내판에 반영되지 않았을 수 있다.</p>
+</section>
+
+<section id="s9">
+  <h2><span class="num">9</span>삼층석탑과 석등</h2>
+  <h3>삼층석탑 <span class="han">보물</span></h3>
+  <p class="col">대웅전 아래 마당에 있는, 범어사에서 가장 오래된 유물이다. 통일신라 후기, 흥덕왕 때인 830년경에 세운 것으로 본다. 높이 약 4m로, 2층 기단 위에 3층의 몸돌을 올린 신라 석탑의 전형이다. 다른 점은 기단 면에 기둥 모양 대신 <strong>안상(眼象)</strong>, 곧 코끼리 눈 모양의 무늬를 새긴 것이다. 1963년 보물로 지정되었다.</p>
+  <p class="col">지금 탑은 기단 아래에 돌단이 하나 더 있고 주위에 돌난간이 둘려 있어 실제보다 높아 보인다. 후대 보수 때 덧붙인 것이다. 꼭대기의 장식(상륜부) 일부도 후대에 보충했다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/pagoda-south.jpg" width="1920" height="1280" loading="lazy" alt="돌난간에 둘러싸인 삼층석탑과 뒤편 전각">
+      <figcaption>삼층석탑 남쪽 면. 맨 아래 돌단과 난간은 후대에 덧붙였다.
+        <span class="credit">사진: 국가유산청 · 국립문화유산연구원 · 공공누리 제1유형</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/pagoda-base.jpg" width="1920" height="1280" loading="lazy" alt="석탑 기단 면에 새긴 둥근 안상 무늬 근접 사진">
+      <figcaption>기단의 안상 무늬.
+        <span class="credit">사진: 국가유산청 · 국립문화유산연구원 · 공공누리 제1유형</span></figcaption>
+    </figure>
+  </div>
+  <figure>
+    <img src="photos/pagoda-lanterns.jpg" width="1920" height="1280" loading="lazy" alt="오색 연등이 하늘을 덮은 마당 한가운데 선 삼층석탑">
+    <figcaption>부처님오신날 무렵, 연등 아래의 삼층석탑.
+      <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2020</span></figcaption>
+  </figure>
+  <h3>석등</h3>
+  <p class="col">대웅전 앞 석등은 높이 2.62m의 팔각 석등으로, 9세기에 만든 것으로 본다. 1972년 부산시 유형문화유산으로 지정되었다.</p>
+  <div class="note col">
+    <h4>보수 시기</h4>
+    <p>기단 아래 돌단을 언제 덧댔는지는 자료마다 다르다. 한국민족문화대백과사전은 “근년의 보수 과정”이라고만 하고, 언론·해설 자료는 일제강점기(1930년대) 보수 때라고 한다. 이때 탑을 해체해 사리함이 비어 있었다는 보도도 있으나 원문은 확인하지 못했다.</p>
+  </div>
+</section>
+
+<section id="s10">
+  <h2><span class="num">10</span>국보·보물과 성보박물관</h2>
+  <p class="col">범어사는 건물·불상·불화·경전에 걸쳐 국가지정 문화유산을 여럿 가지고 있다. 경전과 일부 유물은 경내 성보박물관에 있다. 아래는 2026년 12월 기준 국가유산포털의 지정 목록이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">구분</th><th scope="col">이름</th><th scope="col">요점</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">국보</th><td>삼국유사 권4~5(범어사본)</td><td>1394년 판각본을 조선 초에 찍은 책. 2020년 국보 승격</td></tr>
+        <tr><th scope="row">보물</th><td>대웅전</td><td>1966년 지정. 8장</td></tr>
+        <tr><th scope="row">보물</th><td>삼층석탑</td><td>1963년 지정. 9장</td></tr>
+        <tr><th scope="row">보물</th><td>조계문</td><td>2006년 지정. 7장</td></tr>
+        <tr><th scope="row">보물</th><td>목조석가여래삼존좌상</td><td>1661년 조성, 2007년 지정. 8장</td></tr>
+        <tr><th scope="row">보물</th><td>대웅전 벽화</td><td>18세기, 2026년 지정. 8장</td></tr>
+        <tr><th scope="row">보물</th><td>주범망경, 불조삼경, 금장요집경 권1~2</td><td>범어사가 소장한 옛 경전</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>삼국유사 범어사본 <span class="han">국보</span></h3>
+  <p class="col">일연이 쓴 『삼국유사』 5권 가운데 권4~5를 묶은 책이다. 1394년(태조 3)에 새긴 목판으로 조선 초기에 찍었다. 완질은 아니지만 같은 판본 중 이른 시기에 찍은 것이고, 다른 지정본에서 빠진 장을 채워 주는 자료로 평가받아 2020년 보물에서 국보로 승격했다. 범어사 창건의 근거인 「의상전교」가 바로 권4에 실려 있다.</p>
+  <h3>성보박물관</h3>
+  <p class="col">범어사와 부산 지역 절의 불교 문화유산을 보관·전시하는 곳이다. 2021년 새 건물 불사를 마쳤다. 다른 절 소유의 보물(국청사 청동북, 기장 고불사 영산회상도)도 맡아 보관하고 있다. 관람은 09:30~17:00, 월요일·연휴 휴관, 무료(한국관광공사 정보, 2024년 4월 등록).</p>
+  <figure>
+    <img src="photos/museum.jpg" width="1920" height="1280" loading="lazy" alt="聖寶博物館 현판이 걸린 단청 건물 정면">
+    <figcaption>성보박물관.
+      <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2020</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>보관과 전시는 다르다</h4>
+    <p>박물관이 보관한다고 해서 늘 전시하는 것은 아니다. 국청사 청동북과 고불사 영산회상도는 다른 절의 소유이며, 지금 전시 중인지는 방문 전에 박물관(051-508-2200)에 확인한다. 범어사 홈페이지 일부 문구는 삼국유사를 ‘세계문화유산’이라 하지만 그런 지정은 확인되지 않는다. 국보다.</p>
+  </div>
+</section>
+
+<section id="s11">
+  <h2><span class="num">11</span>금정산 둘레: 금샘, 등나무 군락, 금정산성</h2>
+  <h3>등나무 군락 <span class="han">천연기념물</span></h3>
+  <p class="col">범어사 계곡 일대에 자생하는 등나무(참등) 군락이다. 넓이 약 5만 6천㎡에 500여 그루가 다른 나무를 감고 자란다. 1966년 천연기념물로 지정되었다. 4~5월에 연보라 꽃이 핀다.</p>
+  <h3>금정산성 <span class="han">사적</span></h3>
+  <p class="col">금정산 능선을 따라 쌓은 산성이다. 지금 성곽은 1703년(숙종 29)에 쌓았고, 성벽 높이는 1.5~3m, 성 안 넓이는 약 8.2㎢다. 동·서·남·북 네 문이 있으며, 범어사에서는 북문이 가깝다. 1972년부터 복원이 이어지고 있다. 길이는 17.3km와 18.8km가 함께 쓰인다 <span class="tag">확인</span>.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/fortress-north-gate.jpg" width="1920" height="1440" loading="lazy" alt="돌로 쌓은 성벽과 그 위의 문루, 앞으로 난 흙길">
+      <figcaption>금정산성 북문. 범어사에서 걸어 오를 수 있다.
+        <span class="credit">사진: Christophe95 · CC BY-SA 4.0 · 2018</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/cheongnyeonam.jpg" width="1920" height="1440" loading="lazy" alt="석등과 석상이 놓인 계단 위의 청련암 법당">
+      <figcaption>범어사의 암자 청련암.
+        <span class="credit">사진: Logicprmer · CC BY 4.0 · 2026</span></figcaption>
+    </figure>
+  </div>
+  <h3>암자와 산길</h3>
+  <p class="col">범어사 둘레에는 청련암·내원암·금강암·계명암·원효암·대성암 등 여러 암자가 흩어져 있다. 대부분 근대에 선원이 들어선 곳이다. 범어사 경내에서 북문을 거쳐 금정산 최고봉 고당봉(약 801m)과 금샘까지 오르는 길이 대표적인 등산로다. 단체 일정에서는 왕복 시간이 길어 경내 관람과 따로 잡는다.</p>
+</section>
+
+<section id="s12">
+  <h2><span class="num">12</span>방문 실무</h2>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">대중교통</th><td>도시철도 1호선 범어사역 5·7번 출구 근처 정류장에서 90번 버스, ‘범어사 매표소 앞’ 하차(약 3.5km). 노포역 2번 출구 앞에서도 90번이 간다</td></tr>
+        <tr><th scope="row">셔틀</th><td>범어사역 3번 출구 앞에서 평일·토요일 오전(07:10~09:40, 30분 간격)에 오른다. 초하루·재일에는 회차가 늘어난다(범어사 홈페이지)</td></tr>
+        <tr><th scope="row">시간 · 요금</th><td>매일 08:00~17:00, 연중무휴, 무료</td></tr>
+        <tr><th scope="row">주차</th><td>유료. 소형 3,000원·대형 5,000원(한국관광공사 정보, 2024년 4월) <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">템플스테이</th><td>휴식형과 주말 체험형이 있다. 예약·문의 051-508-5726</td></tr>
+        <tr><th scope="row">문의</th><td>종무소 051-508-3122, 성보박물관 051-508-2200</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/beomeosa-station.jpg" width="1920" height="1280" loading="lazy" alt="아파트 단지 앞 도시철도 범어사역 출입구">
+      <figcaption>도시철도 1호선 범어사역 출입구.
+        <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2020</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/templestay.jpg" width="1920" height="1276" loading="lazy" alt="회색 수련복을 입은 참가자들이 줄지어 경내를 걷는 모습">
+      <figcaption>템플스테이 참가자들.
+        <span class="credit">사진: 한국불교문화사업단 · CC BY-SA 4.0 · 2009</span></figcaption>
+    </figure>
+  </div>
+  <h3>안내 요령</h3>
+  <ul class="col">
+    <li>매표소 앞 버스 정류장에서 조계문까지 오르막이다. 노약자가 있으면 걷는 시간을 넉넉히 잡는다.</li>
+    <li>동선은 조계문 → 천왕문 → 불이문 → 보제루 → 대웅전 → 삼층석탑 → 성보박물관 순으로 1시간 남짓이 기본이다.</li>
+    <li>법당 안은 예불 중일 수 있다. 정면 가운데 문은 스님이 드나드는 문이니 옆문으로 드나들고, 실내 촬영은 삼가도록 안내한다.</li>
+    <li>부처님오신날(음력 4월 8일) 전후와 초하루에는 사람이 많다. 연등이 걸리는 봄철이 사진은 가장 좋다.</li>
+    <li>박물관은 월요일에 쉬므로 월요일 일정이면 박물관 해설을 빼고 짠다.</li>
+  </ul>
+</section>
+
+<section id="s13">
+  <h2><span class="num">13</span>주요 영어 용어</h2>
+  <h3>절과 건물</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>범어사</td><td>Beomeosa Temple (Temple of the Golden Fish from Brahma Heaven)</td></tr>
+        <tr><td>일주문 · 조계문</td><td>One Pillar Gate · Jogyemun Gate</td></tr>
+        <tr><td>천왕문</td><td>Gate of the Four Heavenly Kings (Cheonwangmun)</td></tr>
+        <tr><td>불이문</td><td>Gate of Non-duality (Burimun)</td></tr>
+        <tr><td>보제루</td><td>Bojeru Pavilion</td></tr>
+        <tr><td>대웅전</td><td>Daeungjeon Hall (Main Buddha Hall)</td></tr>
+        <tr><td>삼층석탑</td><td>Three-story Stone Pagoda</td></tr>
+        <tr><td>석등</td><td>Stone lantern</td></tr>
+        <tr><td>암자</td><td>Hermitage</td></tr>
+        <tr><td>성보박물관</td><td>Buddhist museum</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>불교와 역사</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>조계종 교구 본사</td><td>Head temple of the 14th district of the Jogye Order</td></tr>
+        <tr><td>총림</td><td>Comprehensive monastic training center (Chongnim)</td></tr>
+        <tr><td>선 수행</td><td>Seon (Zen) meditation practice</td></tr>
+        <tr><td>화엄종</td><td>Hwaeom (Flower Garland) school</td></tr>
+        <tr><td>호국 사찰</td><td>Temple for protecting the nation</td></tr>
+        <tr><td>승군</td><td>Monk soldiers</td></tr>
+        <tr><td>석가여래삼존</td><td>Seated Shakyamuni Buddha Triad</td></tr>
+        <tr><td>항마촉지인</td><td>Earth-touching gesture (bhumisparsha mudra)</td></tr>
+        <tr><td>국보 · 보물</td><td>National Treasure · Treasure</td></tr>
+        <tr><td>템플스테이</td><td>Templestay</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>자연과 주변</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>금샘</td><td>Geumsaem, the Golden Well (a rock pool on the summit)</td></tr>
+        <tr><td>등나무 군락</td><td>Wisteria grove (Natural Monument)</td></tr>
+        <tr><td>금정산성</td><td>Geumjeongsanseong Fortress (Historic Site)</td></tr>
+        <tr><td>풍화 구덩이</td><td>Weathering pit (gnamma)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sources" id="sources">
+  <h2>사진 출처</h2>
+  <p class="col">사진은 Wikimedia Commons와, 부산가이드 사진함에 이미 받아 둔 공공누리 제1유형 사진에서 골랐다. 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>불이문으로 가는 돌길</td><td>Basile Morin</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Burimun_gate_and_pine_under_blue_sky_at_Beomeosa_temple_in_Busan,_South_Korea.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>경내의 지붕들</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Beomeosa_Temple_20200522_002.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>금샘 바위</td><td>국가유산청</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccimId=1645311&amp;ccbaKdcd=23&amp;ccbaAsno=0000620000000&amp;ccbaCtcd=21">국가유산청</a></td></tr>
+        <tr><td>멀리서 본 금샘</td><td>Rémi Cormier</td><td><a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Geumsaem.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>팔상전과 독성전</td><td>Steve46814</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Korea-Busan-Beomeosa_Palsangjeon_%26_Dokseongjeon_6265-07.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>조계문</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Jogyemun_Gate_of_Beomeosa_Temple_20200522_002.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>천왕문</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Cheonwangmun_Gate_of_Beomeosa_Temple_20200522_001.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>불이문</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Burimun_Gate_of_Beomeosa_Temple_20200522_001.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>연등과 대웅전</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Daeungjeon_Hall_of_Beomeosa_Temple_20200522_001.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>대웅전 정면</td><td>Basile Morin</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Front_exterior_view_of_Beomeosa_temple_with_three_stairs_and_blue_sky_in_Busan_South_Korea.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>대웅전 내부</td><td>Basile Morin</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Interior_view_of_Beomeosa_temple_with_two_Buddhist_monks_in_Busan_South_Korea.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>목조석가여래삼존좌상</td><td>한국학중앙연구원 · 한국민족문화대백과사전</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://encykorea.aks.ac.kr/Article/E0069161">한국민족문화대백과사전</a></td></tr>
+        <tr><td>삼층석탑 남쪽 면</td><td>국가유산청 · 국립문화유산연구원</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccimId=6413712&amp;ccbaKdcd=12&amp;ccbaAsno=0002500000000&amp;ccbaCtcd=21">국가유산청</a></td></tr>
+        <tr><td>삼층석탑 기단 안상</td><td>국가유산청 · 국립문화유산연구원</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccimId=6413709&amp;ccbaKdcd=12&amp;ccbaAsno=0002500000000&amp;ccbaCtcd=21">국가유산청</a></td></tr>
+        <tr><td>연등 아래 삼층석탑</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Samcheung-seogtab_of_Beomeosa_Temple_20200522_002.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>성보박물관</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Buddhist_Museum_of_Beomeosa_Temple_20200522_001.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>금정산성 북문</td><td>Christophe95</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Geumjeong_Fortress_North_Gate.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>청련암</td><td>Logicprmer</td><td><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Beomeosa_Temple_Cheongnyeonam_Mahavira_Hall.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>범어사역 출입구</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Beomeosa_Station_20200522_003.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>템플스테이</td><td>한국불교문화사업단</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%B2%94%EC%96%B4%EC%82%AC_%ED%85%9C%ED%94%8C%EC%8A%A4%ED%85%8C%EC%9D%B42.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sources" id="refs">
+  <h2>참고 자료 출처</h2>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문의 노란 상자에 적었다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>주소, 창건, 이름 유래, 영남 3대 사찰, 총림, 선찰대본산</td><td><a href="https://www.beomeo.kr/about/sub1.php">범어사 홈페이지 ‘범어사 소개’</a> · <a href="https://www.beomeo.kr/about/sub8.php">‘역사’</a></td></tr>
+        <tr><td>임진왜란 이후 중창 연표, 근대 선원</td><td><a href="https://www.beomeo.kr/about/sub1_2.php">범어사 홈페이지 ‘연혁’</a> · <a href="https://www.beomeo.kr/about/sub4.php">‘선원’</a> · <a href="https://www.beomeo.kr/about/sub7.php">‘승가대학’</a></td></tr>
+        <tr><td>창건 연대 검토, 가람 배치, 1613년 중창</td><td><a href="https://encykorea.aks.ac.kr/Article/E0022578">한국민족문화대백과사전 ‘범어사’</a></td></tr>
+        <tr><td>대웅전 구조·연대</td><td><a href="https://encykorea.aks.ac.kr/Article/E0022581">한국민족문화대백과사전 ‘범어사 대웅전’</a> · <a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1122104340000">국가유산포털 보물 대웅전</a></td></tr>
+        <tr><td>조계문</td><td><a href="https://encykorea.aks.ac.kr/Article/E0022589">한국민족문화대백과사전 ‘범어사 조계문’</a> · <a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1122114610000">국가유산포털</a></td></tr>
+        <tr><td>삼층석탑, 석등</td><td><a href="https://encykorea.aks.ac.kr/Article/E0022585">한국민족문화대백과사전 ‘범어사 삼층석탑’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0022586">‘범어사 석등’</a> · <a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1122102500000">국가유산포털</a></td></tr>
+        <tr><td>목조석가여래삼존좌상</td><td><a href="https://encykorea.aks.ac.kr/Article/E0069161">한국민족문화대백과사전</a> · <a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1122115260000">국가유산포털</a></td></tr>
+        <tr><td>대웅전 벽화</td><td><a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaAsno=0023200000000&amp;ccbaCpno=1122606240001&amp;ccbaCtcd=21&amp;ccbaKdcd=12">국가유산포털</a> · <a href="https://www.newsis.com/view/NISX20260430_0003612779">뉴시스 지정 예고 보도(2026. 4. 30.)</a></td></tr>
+        <tr><td>삼국유사 범어사본</td><td><a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1112103060400">국가유산포털 국보</a></td></tr>
+        <tr><td>지정 문화유산 목록, 성보박물관 위탁 보관</td><td>부산가이드 data/beomeosa-treasures.json(2026-10-25 국가유산포털 확인)</td></tr>
+        <tr><td>금샘의 기록과 지질</td><td><a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/%EA%B8%88%EC%A0%95%EC%82%B0_%EA%B8%88%EC%83%98">한국학중앙연구원 디지털 인문학, ‘금정산 금샘’</a></td></tr>
+        <tr><td>등나무 군락</td><td><a href="https://encykorea.aks.ac.kr/Article/E0022582">한국민족문화대백과사전 ‘범어사 등나무 군락’</a></td></tr>
+        <tr><td>금정산성, 금정산 고도</td><td><a href="https://www.busan.go.kr/geopark_en/geumjeongsan">부산 국가지질공원 ‘Geumjeongsan’</a></td></tr>
+        <tr><td>교통, 셔틀, 문의 전화</td><td><a href="https://www.beomeo.kr/about/sub9.php">범어사 홈페이지 ‘오시는 길’</a></td></tr>
+        <tr><td>관람 시간, 요금, 주차, 박물관 관람</td><td>한국관광공사 관광정보(2024년 4월 등록 정보)</td></tr>
+        <tr><td>3·1운동</td><td><a href="https://www.earticle.net/Article/A188352">강대민·이행구, 「범어사 3.1운동의 재조명」, 『대각사상』 14, 2010</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 부산 범어사</footer>
+
+</div>
+</div>
