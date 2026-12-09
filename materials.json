@@ -56,6 +56,20 @@
       "source": "../교육자료/haeundae/haeundae-guide.html"
     },
     {
+      "slug": "gamcheon",
+      "area": "부산",
+      "title": "감천문화마을",
+      "summary": "피란민과 태극도 신앙촌이 만든 계단식 마을. 이름 유래, 연표, 2009 마을미술 프로젝트, 대표 작품, 2026 특별관리지역과 관람 예절, 방문 실무, 영어 용어.",
+      "source": "../교육자료/gamcheon/gamcheon-guide.html"
+    },
+    {
+      "slug": "taejongdae",
+      "area": "부산",
+      "title": "태종대",
+      "summary": "두 태종의 이름 유래와 절영도. 백악기 호수 퇴적층과 해식 절벽, 영도등대·전망대·신선바위·태종사, 다누비 열차(2026 운행 중단), 수국축제, 방문 실무, 영어 용어.",
+      "source": "../교육자료/taejongdae/taejongdae-guide.html"
+    },
+    {
       "slug": "gijang",
       "area": "부산 근교",
       "title": "기장 해안(해동용궁사·죽성)",

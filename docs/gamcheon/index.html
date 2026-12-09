@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="gamcheon">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgd5o43">
+<script src="../app/data.js?v=mxgd5o43" defer></script>
+<script src="../app/app.js?v=mxgd5o43" defer></script>
+<title>감천문화마을 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 범어사 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">감천문화마을</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<header class="masthead">
+  <p class="eyebrow">관광가이드 교육자료 · 부산</p>
+  <h1>감천문화마을<small>피란민과 신앙촌의 산비탈 마을, 예술로 다시 태어나다</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="2400" height="1500" alt="해 질 녘 산비탈을 따라 층층이 들어선 알록달록한 집들">
+    <figcaption>옥천로에서 본 해 질 녘의 감천문화마을.
+      <span class="credit">사진: Basile Morin · CC BY-SA 4.0 · 2024</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">개요</a></li>
+    <li><a href="#s2">이름의 유래</a></li>
+    <li><a href="#s3">연표</a></li>
+    <li><a href="#s4">피란민과 태극도 신앙촌</a></li>
+    <li><a href="#s5">계단식 마을 풍경</a></li>
+    <li><a href="#s6">마을미술 프로젝트</a></li>
+    <li><a href="#s7">대표 작품과 시설</a></li>
+    <li><a href="#s8">주민의 삶과 관람 예절</a></li>
+    <li><a href="#s9">방문 실무</a></li>
+    <li><a href="#s10">주요 영어 용어</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 날짜가 달라 현장에서 단정하지 말아야 할 내용이다. 운영 규칙은 2026년 12월 기준이다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>개요</h2>
+  <p class="col">감천문화마을은 부산 사하구 감천동, 천마산 자락 비탈에 층층이 들어선 마을이다. 한국전쟁 무렵 피란민이 자리 잡고, 1955년 신종교 태극도의 신도들이 모여 살면서 지금의 모습이 되었다. 2009년 마을미술 프로젝트로 벽화와 조형물이 들어서며 관광지가 되었고, 2012년 한 해 약 9만 명이던 방문객이 2025년에는 약 312만 명으로 늘었다. 지금도 주민이 사는 주거지이므로, 안내할 때는 ‘관광지’이기 전에 ‘사람이 사는 마을’임을 먼저 말한다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>부산광역시 사하구 감내2로 203(감천동). 안내센터 051-204-1444</td></tr>
+        <tr><th scope="row">형성</th><td>한국전쟁 피란민 정착, 1955년 태극도 신도 집단 이주</td></tr>
+        <tr><th scope="row">별칭</th><td>태극도마을, ‘한국의 마추픽추’, ‘한국의 산토리니’</td></tr>
+        <tr><th scope="row">전환점</th><td>2009년 문화체육관광부 마을미술 프로젝트 〈꿈을 꾸는 부산의 마추픽추〉</td></tr>
+        <tr><th scope="row">방문객</th><td>2012년 약 9만 명 → 2024년 200만 명 이상 → 2025년 약 312만 명(언론 보도)</td></tr>
+        <tr><th scope="row">수상</th><td>2016년 국제교육도시연합(IAEC) 우수교육도시상, 2016년 대한민국 공간문화대상 대통령상</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>이름의 유래</h2>
+  <p class="col">감천의 옛 이름은 <strong>감내(甘內)</strong>다. 사하구청과 마을 공식 안내는 ‘감’을 신(神)을 뜻하는 옛말 ‘검’에서, ‘내’를 하천에서 온 말로 풀이한다. 한자 ‘甘(달 감)’은 소리를 빌린 것이어서 ‘단 시내’로 풀면 틀린 설명이 된다.</p>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디</strong></p>
+    <p>“감천은 ‘단 물’이 아니라 ‘신령스러운 물가’라는 옛말에서 왔다고 합니다. 피란민들이 그 신령스러운 산비탈에 기대어 살아남은 마을이죠.”</p>
+  </div>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>연표</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">피란과 신앙촌</th></tr>
+        <tr><td class="year">1950년대 초</td><td>한국전쟁 피란민이 산비탈에 판잣집을 짓고 정착</td></tr>
+        <tr><td class="year">1948</td><td>태극도 본부가 부산 보수동으로 옮겨 옴</td></tr>
+        <tr><td class="year">1955</td><td>태극도 신도들이 감천으로 집단 이주해 신앙촌을 이룸</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">예술 마을로</th></tr>
+        <tr><td class="year">2009</td><td>마을미술 프로젝트 〈꿈을 꾸는 부산의 마추픽추〉, 작품 10점 설치</td></tr>
+        <tr><td class="year">2010</td><td>〈미로미로 골목길〉 프로젝트, 빈집과 골목을 작은 갤러리로</td></tr>
+        <tr><td class="year">2011</td><td>제1회 감천문화마을 골목축제</td></tr>
+        <tr><td class="year">2016</td><td>IAEC 우수교육도시상, 대한민국 공간문화대상 대통령상</td></tr>
+        <tr><td class="year">2018</td><td>빈집 두 채를 고친 기념품 가게 ‘소행성 B612’ 문을 엶</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">관광과 주거의 균형</th></tr>
+        <tr><td class="year">2025</td><td>방문객 약 312만 명</td></tr>
+        <tr><td class="year">2026. 3.</td><td>옛 목욕탕 건물 감내어울터가 ‘리틀프린스 하우스’로 개관</td></tr>
+        <tr><td class="year">2026. 8.</td><td>특별관리지역 시범 운영 시작</td></tr>
+        <tr><td class="year">2027. 1.</td><td>특별관리지역 본격 시행 예정</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>피란민과 태극도 신앙촌</h2>
+  <p class="col">한국전쟁 때 부산은 임시수도였다. 광복 무렵 약 30만이던 인구가 1951년 약 84만으로 불어났고, 평지에 자리가 없던 피란민들은 산비탈에 판잣집을 지었다. 감천도 그런 산복(山腹) 마을 가운데 하나였다.</p>
+  <p class="col">이 마을을 지금의 모습으로 만든 것은 <strong>태극도(太極道)</strong>다. 1921년 조철제가 세운 증산교 계열의 신종교로, 1948년 본부를 부산 보수동으로 옮긴 뒤 1955년 신도들이 감천으로 집단 이주해 신앙촌을 이루었다. 한때 주민 대부분이 태극도 신자였다고 전한다. 마을 안에는 지금도 태극도 본부 건물이 있다.</p>
+  <div class="note col">
+    <h4>이주 규모는 자료마다 다르다</h4>
+    <p>한국민족문화대백과사전은 1955년 이주 규모를 “3천 세대 1만여 명”이라 적고, 2012년 영자 신문 기사는 피란민 판잣집 800채와 태극도 3천 가구를 따로 적는다. 피란민 정착과 신도 이주가 섞인 숫자일 수 있으므로 “수천 가구”로 말하고 정확한 숫자는 단정하지 않는다. 부산 피란 인구도 1951년 약 84만(부산 피란수도 기념관 자료)과 “원주민 88만 + 피란민 약 50만”(같은 기사)으로 엇갈린다.</p>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>계단식 마을 풍경</h2>
+  <p class="col">감천의 집들은 산비탈을 따라 계단처럼 줄지어 있고, 골목은 이 줄을 따라 가로로 뻗는다. 마을 공식 안내는 이를 <strong>앞집이 뒷집의 햇빛과 조망을 가리지 않도록 배려한 구조</strong>라고 설명한다. 작은 집들이 지붕을 맞대고 위로 쌓여, 위에서 내려다보면 파스텔색 상자를 늘어놓은 듯하다. 이 풍경 때문에 ‘한국의 마추픽추’라는 별명이 붙었다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/terraces.jpg" width="1920" height="1440" loading="lazy" alt="산 아래 비탈을 가득 메운 작은 집들">
+      <figcaption>천마산 비탈을 따라 층층이 들어선 집들.
+        <span class="credit">사진: Christophe95 · CC BY-SA 4.0 · 2018</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/rooftops.jpg" width="1920" height="1280" loading="lazy" alt="파란 지붕과 흰 벽의 집들이 가까이 이어진 골목 풍경">
+      <figcaption>지붕을 맞댄 집들.
+        <span class="credit">사진: xiquinhosilva · CC BY 4.0 · 2024</span></figcaption>
+    </figure>
+  </div>
+  <figure>
+    <img src="photos/port-view.jpg" width="1920" height="1081" loading="lazy" alt="산비탈 마을 너머로 보이는 바다와 항구">
+    <figcaption>마을 위쪽에서는 감천항 쪽 바다가 내려다보인다.
+      <span class="credit">사진: VaneTrz20 · CC0 · 2023</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>설명할 때 주의</h4>
+    <p>‘태극도가 처음부터 햇빛을 가리지 않도록 설계했다’는 말이 흔히 돌지만, 공식 안내가 확인해 주는 것은 “뒷집의 햇빛과 조망을 배려한 구조”까지다. 누가 어떻게 설계했는지는 단정하지 않는다.</p>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>마을미술 프로젝트</h2>
+  <p class="col">2009년 문화체육관광부 마을미술 프로젝트에 주민과 예술가들이 낸 〈꿈을 꾸는 부산의 마추픽추〉가 뽑히면서 마을에 작품 10점과 벽화가 들어섰다. 2010년 〈미로미로 골목길〉 프로젝트는 빈집과 골목을 작은 갤러리와 길로 바꾸었다. 이후 빈집을 고친 공방과 전시관이 늘었고, 주민협의회가 마을 운영에 참여했다. 2016년 공간문화대상 심사는 “빈집과 폐가를 예술 창작 공간으로 바꾼” 점을 높이 샀다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">연도</th><th scope="col">사업</th><th scope="col">내용</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">2009</th><td>꿈을 꾸는 부산의 마추픽추</td><td>문체부 마을미술 프로젝트. 작품 10점과 벽화</td></tr>
+        <tr><th scope="row">2010</th><td>미로미로 골목길</td><td>빈집 여섯 채와 골목 여섯 곳을 작은 갤러리와 길로</td></tr>
+        <tr><th scope="row">2011</th><td>골목축제</td><td>제1회 감천문화마을 골목축제</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/mural.jpg" width="1920" height="1280" loading="lazy" alt="퍼즐 조각처럼 그린 알록달록한 집 벽화">
+    <figcaption>마을 풍경을 퍼즐처럼 그린 벽화.
+      <span class="credit">사진: xiquinhosilva · CC BY 4.0 · 2024</span></figcaption>
+  </figure>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>대표 작품과 시설</h2>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">어린왕자와 사막여우</th><td>나인주 작가의 조각. 마을을 내려다보는 자리에 앉아 있으며, 마을에서 가장 인기 있는 사진 명소다</td></tr>
+        <tr><th scope="row">사람 그리고 새</th><td>전영진 작가의 조형 작품</td></tr>
+        <tr><th scope="row">골목을 누비는 물고기</th><td>진영섭 작가의 작품</td></tr>
+        <tr><th scope="row">하늘마루</th><td>부산항과 감천항을 내려다보는 전망대 겸 마을 자료 전시관</td></tr>
+        <tr><th scope="row">작은박물관</th><td>주민들이 모은 옛 사진과 생활용품 전시</td></tr>
+        <tr><th scope="row">리틀프린스 하우스</th><td>옛 목욕탕을 고친 감내어울터를 2026년 3월 새로 단장한 유료 전시관(09:00~18:00)</td></tr>
+        <tr><th scope="row">소행성 B612</th><td>빈집 두 채를 고친 기념품 가게(2018)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/main-street.jpg" width="1920" height="1280" loading="lazy" alt="기념품 가게와 엽서 가게, 꽃 모양 조형물이 선 마을 길">
+    <figcaption>마을 중심 길(감내2로)의 가게와 조형물.
+      <span class="credit">사진: xiquinhosilva · CC BY 4.0 · 2024</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>‘어린왕자와 사막여우’ 조각의 설치 연도는 공식 자료에서 찾지 못했다. 작품은 철거·교체되기도 하므로, 단체 안내 전 마을 지도(안내센터 판매)로 위치를 다시 확인한다.</p>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>주민의 삶과 관람 예절</h2>
+  <p class="col">방문객이 급격히 늘면서 소음, 허락 없는 사진 촬영, 쓰레기, 좁은 골목의 주차 문제로 주민 불편이 커졌다. 이미 2013년 마을 입구에 “주민들의 주거 공간입니다. 조용히 해주세요.”라는 표지가 걸렸고, 언론은 10년 사이 인구가 크게 줄었다고 보도했다.</p>
+  <p class="col">사하구는 2026년 7월 마을 약 12만㎡를 <strong>특별관리지역</strong>으로 지정했다. 8월 1일 시범 운영을 시작해 2027년 1월 1일부터 본격 시행한다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">방문 시간</th><td>주거 밀집 구역은 09:00~18:00에만 방문할 수 있다</td></tr>
+        <tr><th scope="row">차량</th><td>감내2로 일부 구간은 같은 시간대에 관광객 탑승 차량 통행 제한</td></tr>
+        <tr><th scope="row">단체</th><td>10명 이상 단체는 마을 지도를 사야 한다</td></tr>
+        <tr><th scope="row">과태료</th><td>2027년 말까지 계도, 2028년 1월 1일부터 위반 시 과태료</td></tr>
+        <tr><th scope="row">드론</th><td>마을 공식 사이트가 드론 촬영 금지를 공지(2022)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디</strong></p>
+    <p>“여기는 박물관이 아니라 지금도 주민들이 사는 집입니다. 골목에서는 목소리를 낮추시고, 대문이나 창문 안쪽은 찍지 말아 주세요.”</p>
+  </div>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>방문 실무</h2>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">도시철도</th><td>1호선 토성역 6번 출구(부산대병원 앞) 또는 자갈치역 1번 출구(충무시장 정류장)에서 마을버스 서구2·서구2-2·사하구1-1, 감정초등학교 하차</td></tr>
+        <tr><th scope="row">운영</th><td>공식 안내 09:00~18:00, 연중무휴. 입장료 없음</td></tr>
+        <tr><th scope="row">안내센터</th><td>관광 정보, 골목 지도 판매, 물품 보관, 문화관광해설사 안내</td></tr>
+        <tr><th scope="row">주차</th><td>공영주차장 78면(옥천로 130, 부산교육역사관 지하), 감천2동 공영 40면. 대형버스는 사전 예약</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s9-1">안내 요령</h3>
+  <ul class="col">
+    <li>마을은 위아래 고저차가 크다. 마을버스로 위쪽(감정초등학교)에서 내려 아래로 걸어 내려가는 동선이 편하다.</li>
+    <li>단체는 10명이 넘으면 지도를 사야 하므로 인원수만큼 준비하고, 18:00 이후 일정은 잡지 않는다.</li>
+    <li>어린왕자 조각은 사진 찍으려는 사람이 몰리는 곳이니 단체는 자유 시간에 들르게 한다.</li>
+    <li>인근의 아미동 비석문화마을(일본인 공동묘지 위에 피란민이 지은 마을, 2022년 부산시 등록문화유산)과 묶으면 피란수도 부산의 이야기가 이어진다.</li>
+  </ul>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>운영 시간은 공식 사이트 09:00~18:00, 한국관광공사 영문 안내 24시간, 계절별 17·18시 마감 등으로 엇갈린다. 특별관리지역 시행 뒤로는 09:00~18:00 기준으로 안내한다. 지도 가격은 2015년 기사(2,000원) 외에 최근 자료를 찾지 못했다.</p>
+  </div>
+</section>
+
+<section id="s10">
+  <h2 id="h2-11"><span class="num">10</span>주요 영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>감천문화마을</td><td>Gamcheon Culture Village</td></tr>
+        <tr><td>피란민</td><td>Korean War refugees</td></tr>
+        <tr><td>임시수도</td><td>Wartime provisional capital</td></tr>
+        <tr><td>산복도로 마을</td><td>Hillside village</td></tr>
+        <tr><td>태극도</td><td>Taegeukdo (a new religion of the Jeungsan line)</td></tr>
+        <tr><td>신앙촌</td><td>Religious community village</td></tr>
+        <tr><td>계단식 집</td><td>Terraced houses</td></tr>
+        <tr><td>마을미술 프로젝트</td><td>Village Art Project</td></tr>
+        <tr><td>도시재생</td><td>Urban regeneration</td></tr>
+        <tr><td>어린왕자와 사막여우</td><td>The Little Prince and the Desert Fox (sculpture)</td></tr>
+        <tr><td>특별관리지역</td><td>Special management zone (overtourism control)</td></tr>
+        <tr><td>관람 예절</td><td>Visitor etiquette: keep quiet, respect residents' privacy</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">태극도의 영문 철자는 Taegeukdo, Taegukdo가 섞여 쓰인다. 공식 표기는 확인하지 못했다.</p>
+</section>
+
+<section class="sources" id="sources">
+  <h2 id="h2-12">사진 출처</h2>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>해 질 녘의 마을</td><td>Basile Morin</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Colorful_houses_in_Gamcheon_Culture_Village_at_sunset_in_Busan_South_Korea.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>계단식 집들</td><td>Christophe95</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Gamcheon_Culture_Village_1.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>지붕을 맞댄 집들</td><td>xiquinhosilva</td><td><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Gamcheon_Culture_Village_-_55503107311.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>감천항 쪽 전망</td><td>VaneTrz20</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Gamcheon_Culture_Village_View_blue_sky.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>퍼즐 벽화</td><td>xiquinhosilva</td><td><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Gamcheon_Culture_Village_-_55503487490.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>마을 중심 길</td><td>xiquinhosilva</td><td><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Gamcheon_Culture_Village_-_55503107051.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sources" id="refs">
+  <h2 id="h2-13">참고 자료 출처</h2>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문의 노란 상자에 적었다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>마을 소개, 지명 유래, 계단식 구조</td><td><a href="https://www.gamcheon.or.kr/?param=intro1">감천문화마을 공식 사이트</a> · <a href="https://www.saha.go.kr/tour/contents.do?mId=0101010000">사하구청 문화관광</a></td></tr>
+        <tr><td>시설 소개(하늘마루·작은박물관·소행성 B612)</td><td><a href="https://www.gamcheon.or.kr/?param=intro2">감천문화마을 시설 소개</a></td></tr>
+        <tr><td>교통·운영·주차</td><td><a href="https://www.gamcheon.or.kr/gamcheon/page/user/intro4">감천문화마을 오시는 길</a></td></tr>
+        <tr><td>태극도 연혁, 1955년 이주</td><td><a href="http://encykorea.aks.ac.kr/Contents/Item/E0058894">한국민족문화대백과사전 ‘태극도’</a></td></tr>
+        <tr><td>별칭, 2009 마을미술 프로젝트, 골목축제</td><td><a href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=d76a04f9-5f00-40b7-92f2-49f3639a508e">대한민국 구석구석(한국관광공사)</a></td></tr>
+        <tr><td>2010 미로미로, 태극도 가구 수</td><td><a href="https://www.koreatimes.co.kr/southkorea/20120201/street-art-rejuvenates-busan-ghetto">The Korea Times(2012. 2. 1.)</a></td></tr>
+        <tr><td>작품과 작가, 지도 가격</td><td><a href="https://www.khan.co.kr/article/201502042150305/amp">경향신문(2015. 2. 4.)</a></td></tr>
+        <tr><td>2012년 방문객, 주민 불편</td><td><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148759004">정책브리핑(2013)</a></td></tr>
+        <tr><td>2016 공간문화대상</td><td><a href="https://www.mcst.go.kr/site/s_notice/press/pressView.jsp?pSeq=15560">문화체육관광부 보도자료(2016. 9. 21.)</a></td></tr>
+        <tr><td>2016 IAEC 우수교육도시상</td><td><a href="https://m.go.seoul.co.kr/news/2016/06/06/20160606500048">서울신문(2016. 6. 6.)</a></td></tr>
+        <tr><td>피란 인구, 아미동 비석마을</td><td><a href="https://artsandculture.google.com/story/busan-39-s-refugees-and-hillside-villages-provisional-capital-memorial-hall/oQXRHbeMmR46dA?hl=en">부산 임시수도기념관(Google Arts &amp; Culture)</a> · <a href="https://www.busan.go.kr/wartime_capital_eng/busanheritage08">부산시 피란수도 유산</a></td></tr>
+        <tr><td>리틀프린스 하우스</td><td><a href="https://www.busan.go.kr/eng/bsnews01/1724350">부산시 영문 보도(2026. 3. 26.)</a></td></tr>
+        <tr><td>2024년 방문객, 특별관리 검토</td><td><a href="https://www.hankyung.com/article/202502117296g">한국경제(2025. 2. 11.)</a></td></tr>
+        <tr><td>2025년 방문객, 특별관리지역 지정</td><td><a href="https://www.metroseoul.co.kr/article/20260731500039">메트로신문(2026. 7. 31.)</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 부산 감천문화마을</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
