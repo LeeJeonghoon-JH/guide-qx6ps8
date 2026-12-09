@@ -53,7 +53,8 @@ function toPage(html, m) {
 // 페이지가 가리키는 같은 폴더 안의 파일(사진 등).
 function localRefs(html) {
   const refs = new Set();
-  for (const [, v] of html.matchAll(/(?:src|href|poster)="([^"]+)"/g)) {
+  // 태그 속성(src="…")과, script 안의 사진 목록("src": "…") 둘 다 본다.
+  for (const [, v] of html.matchAll(/(?:\b(?:src|href|poster)=|"src":\s*)"([^"]+)"/g)) {
     if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#|\.\.\/)/i.test(v)) continue;
     const clean = decodeURI(v.split(/[?#]/)[0]);
     if (clean) refs.add(clean);
