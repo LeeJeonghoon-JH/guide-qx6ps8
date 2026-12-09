@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="seodaemun">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgfcd61">
+<script src="../app/data.js?v=mxgfcd61" defer></script>
+<script src="../app/app.js?v=mxgfcd61" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서대문형무소역사관 해설 · 출장 전 공부용</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+.toc .toc-title { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; font-weight: 700; }
+h4 { font-family: var(--font-head); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; margin: 0.5rem 0 0; }
+.note h4 { margin: 0; }
+details { border-top: 1px solid var(--line); padding-block: 0.6rem; }
+details summary { cursor: pointer; font-weight: 700; }
+details p { margin-top: 0.5rem; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media print { details { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">서대문형무소역사관</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="seodaemun">
+  <div class="g-hero"><img src="img/sdm-prison-gate.jpg" alt=""></div>
+  <h1 class="g-q long">독립문 곁에 1908년 세운 감옥은 어떻게 이름을 바꿔 가며 1987년까지 쓰이다가 지금의 역사관이 되었을까요?</h1>
+  <p class="g-lede">머리 사진에서 옥사 건물 전체를 한 번에 보십시오. 이 건물군은 1908년 10월 경성감옥으로 문을 열어 1987년까지 감옥으로 쓰였고, 같은 구역 안에 1897년에 완공된 독립문이 있습니다. 독립을 기념하는 문과 독립운동가를 가둔 감옥이 한 동네에 함께 남아 있다는 점이 이 장의 출발점입니다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>1908년 10월 21일 경성감옥으로 문을 열었습니다.</span></summary><p>이름은 서대문감옥, 서대문형무소, 서울형무소, 서울교도소, 서울구치소로 바뀌었고, 1987년까지 약 80년 동안 감옥으로 쓰였습니다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1923년에 서대문형무소가 되었습니다.</span></summary><p>흔히 말하는 서대문형무소는 이 시기의 이름이고, 보안과 청사가 이 해에 세워졌습니다. 1912년 서대문감옥 개칭은 자료마다 갈립니다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>사적 제324호는 10·11·12옥사와 사형장입니다.</span></summary><p>세 옥사는 1919년 3·1운동으로 수감자가 늘면서 지어졌고, 중앙 간수소에서 복도가 부채꼴로 퍼지는 구조입니다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>1920년 9월 28일 유관순이 서대문감옥에서 순국했습니다.</span></summary><p>8번 방은 2013년에 복원되었고, 사인은 자료마다 달라 날짜와 장소만 말합니다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>1987년 폐쇄, 1988년 사적 지정, 1998년 역사관 개관입니다.</span></summary><p>같은 구역에 1897년 완공된 독립문이 있고, 독립문은 영은문을 허문 자리에 세웠습니다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 출장 전 공부용</p>
+  <h1>서대문형무소역사관</h1>
+  <p class="lede">1908년에 문을 연 감옥 터에 독립문과 독립공원이 이어지는 곳입니다. 일제강점기와 해방 뒤의 수감 역사를 한 자리에서 설명할 수 있습니다.</p>
+  <figure>
+    <img src="img/sdm-prison-gate.jpg" width="960" height="640" alt="서대문형무소역사관의 옥사 건물">
+    <figcaption>서대문형무소역사관 옥사 건물
+      <span class="credit">사진: Noh Mun Duek · CC BY-SA 4.0</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <p class="toc-title">차례</p>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인 필요</span> 표시는 자료마다 다르거나 방문 전에 공식 안내로 다시 확인해야 하는 내용입니다. 근거는 9절에 있습니다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-1"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  
+  <p class="col">이 장을 다 읽으면 이 질문에 "문을 열고, 이름이 바뀌고, 문을 닫고, 보존된" 순서로 답할 수 있습니다. 답은 5절에서 직접 말해 봅니다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">서대문형무소역사관은 서울 서대문구 현저동의 옛 서대문형무소 터에 있습니다. 이 감옥은 1908년 10월에 경성감옥이라는 이름으로 문을 열었고, 1987년 서울구치소가 경기도 의왕으로 옮겨 갈 때까지 약 80년 동안 쓰였습니다. 서울시가 보존한 건물을 고쳐 1998년 11월 5일에 역사관으로 열었습니다. 같은 구역에 독립문, 독립관, 순국선열추념탑이 있어 한 번에 둘러볼 수 있습니다.</p>
+  <p class="col">일제강점기에 갇힌 독립운동가의 이야기만 다루는 곳은 아닙니다. 해방 뒤에는 서울형무소와 서울구치소로 이름이 바뀌며 정치범, 부역 혐의자, 민주화운동 관련 인사가 수감되었습니다. 한 장소가 시대마다 다른 용도로 쓰인 점을 짚으면 설명이 풍부해집니다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>서울 서대문구 통일로 251. 지하철 3호선 독립문역 5번 출구에서 걸어서 갑니다.</td></tr>
+        <tr><th scope="row">개소</th><td>1908년 10월 21일 경성감옥으로 문을 열었다고 서울시 자료가 적고 있습니다.</td></tr>
+        <tr><th scope="row">폐쇄</th><td>1987년 11월 서울구치소가 의왕시로 이전했습니다. 일부 자료는 10월로 적어 달이 갈립니다.</td></tr>
+        <tr><th scope="row">문화유산</th><td>사적 제324호 서울 구 서대문형무소. 1988년 2월 27일에 옥사와 사형장이 지정되었습니다. 지정 면적은 자료마다 달라 쓰지 않습니다.</td></tr>
+        <tr><th scope="row">역사관 개관</th><td>1998년 11월 5일. 관리는 서대문구가 맡습니다.</td></tr>
+        <tr><th scope="row">주변 유산</th><td>독립문(사적 제32호), 영은문 주초(사적 제33호), 독립관, 서대문독립공원</td></tr>
+        <tr><th scope="row">관람 시간·요금</th><td>3~10월 09:30~18:00, 11~2월 09:30~17:00. 월요일, 1월 1일, 설날과 추석 당일은 쉽니다. 일반 3,000원, 청소년·군인 1,500원, 어린이 1,000원. <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <p><strong>이것만은 말하세요.</strong></p>
+    <ul>
+      <li>1908년 경성감옥으로 시작해 서대문감옥, 서대문형무소, 서울형무소, 서울교도소, 서울구치소로 이름이 바뀌었고, 1987년까지 감옥으로 쓰였습니다.</li>
+      <li>사적 제324호는 10·11·12옥사와 사형장입니다. 이 옥사들은 1919년 3·1운동 뒤 수감자가 늘면서 지어졌습니다.</li>
+      <li>수감 대상은 일제강점기의 독립운동가에서 해방 뒤의 정치범, 민주화운동 인사까지 이어집니다.</li>
+      <li>가까이에 1897년에 완공된 독립문이 있습니다. 같은 동네에 독립을 기념하는 문과 독립운동가를 가둔 감옥이 함께 남아 있습니다.</li>
+    </ul>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-2"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">이 구역은 독립문(1897), 감옥(1908), 해방 뒤 구치소, 보존과 역사관(1987~1998)의 순서로 겹쳐 쌓였습니다. 먼저 여섯 전환점을 보고 연표와 시대별 이야기로 넘어갑니다. 이름의 변천과 사건별 이야기는 3절에 있습니다.</p>
+
+  <h3 id="s2-1">전환점</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">전환점</th><th scope="col">무엇이</th><th scope="col">왜</th><th scope="col">지금 남은 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1896~1897 독립문</th><td>영은문을 허문 자리에 독립문을 세움</td><td>청일전쟁 뒤 시모노세키조약에서 조선의 독립이 인정된 상황이 배경</td><td>독립문(사적 제32호), 영은문 주초(사적 제33호)</td></tr>
+        <tr><th scope="row">1908 경성감옥</th><td>독립문 바로 옆 현저동에 감옥이 문을 엶</td><td>통감부 시기에 일제가 감옥 사무를 장악해 가던 때</td><td>담장과 망루, 보안과 청사 등 일부 건물</td></tr>
+        <tr><th scope="row">1919 3·1운동</th><td>수감자가 급증해 10·11·12옥사를 새로 지음</td><td>3·1운동 참가자가 한꺼번에 들어옴</td><td>사적 제324호 10·11·12옥사의 부채꼴 복도</td></tr>
+        <tr><th scope="row">1923 서대문형무소</th><td>서대문형무소로 이름이 바뀌고 보안과 청사가 섬</td><td>감옥 업무를 총괄하는 청사가 필요했음</td><td>보안과 청사. 지금은 역사 전시관</td></tr>
+        <tr><th scope="row">1945~1987 해방 뒤</th><td>서울형무소, 서울교도소, 서울구치소로 이어짐</td><td>정치범, 부역 혐의자, 민주화운동 인사가 수감됨</td><td>일제강점기와 해방 뒤를 함께 다루는 전시</td></tr>
+        <tr><th scope="row">1987~1998 보존</th><td>구치소 이전과 폐쇄, 사적 지정, 역사관 개관</td><td>철거 중에 역사성을 고려해 일부를 남김</td><td>1998년 개관한 역사관, 1992년 개원한 서대문독립공원</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-2">연표</h3>
+  <p class="col"><span class="tag">줄기</span>는 해설의 줄기로 삼을 사건입니다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">독립문과 독립협회 (대한제국 전후)</th></tr>
+        <tr><td class="year">1895</td><td>청일전쟁 뒤 시모노세키조약 제1조에서 조선의 독립이 인정됩니다. 독립문 건립의 배경으로 설명됩니다.</td></tr>
+        <tr><td class="year">1896.11.21</td><td>독립문 정초식을 엽니다. 영은문을 허문 자리입니다.</td></tr>
+        <tr><td class="year">1897.5</td><td>독립협회가 모화관을 고쳐 독립관으로 씁니다.</td></tr>
+        <tr><td class="year">1897.11</td><td>독립문이 완공됩니다. <span class="tag">줄기</span></td></tr>
+        <tr class="era colonial"><th colspan="2" scope="colgroup">경성감옥에서 서대문형무소까지 (일제강점기)</th></tr>
+        <tr><td class="year">1907</td><td>통감부 시기에 감옥 건물이 완공됩니다. 수용 능력 약 500명이었다고 합니다.</td></tr>
+        <tr><td class="year">1908.10.21</td><td>경성감옥이라는 이름으로 문을 엽니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1912</td><td>마포 공덕동에 새 감옥이 생기면서 경성감옥이라는 이름이 그쪽으로 옮겨 가고, 이곳은 서대문감옥으로 불립니다.</td></tr>
+        <tr><td class="year">1919</td><td>3·1운동으로 수감자가 급증합니다. 10·11·12옥사가 이 무렵 새로 지어졌다고 서울시 자료가 설명합니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1920</td><td>9월 28일 유관순이 서대문감옥에서 순국합니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1923</td><td>서대문형무소로 이름이 바뀝니다. 보안과 청사가 이 해에 세워졌습니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1920년대 중반</td><td>중앙사가 지어집니다.</td></tr>
+        <tr><td class="year">1944</td><td>수용 인원이 2,890명이었다고 합니다.</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">해방 뒤</th></tr>
+        <tr><td class="year">1945</td><td>해방 뒤 서울형무소로 바뀝니다.</td></tr>
+        <tr><td class="year">1961</td><td>서울교도소로 바뀝니다.</td></tr>
+        <tr><td class="year">1967</td><td>서울구치소로 바뀝니다.</td></tr>
+        <tr><td class="year">1979</td><td>성산대로 공사로 독립문이 서북쪽으로 약 70m 옮겨집니다. 이전 공사는 1980년 1월에 끝났습니다.</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">보존과 역사관</th></tr>
+        <tr><td class="year">1987.11</td><td>서울구치소가 의왕시로 이전하고 서대문 시설이 폐쇄됩니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1988.2.27</td><td>사적 제324호로 지정됩니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1992.8.15</td><td>서대문독립공원이 문을 엽니다. 순국선열추념탑이 세워집니다.</td></tr>
+        <tr><td class="year">1996~1997</td><td>독립관 건물을 다시 지었습니다. 한국민족문화대백과는 1997년으로 적습니다.</td></tr>
+        <tr><td class="year">1998.11.5</td><td>서대문형무소역사관이 개관합니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2007~2009</td><td>독립공원 재조성 사업을 하고 2009년 10월에 다시 엽니다. 이때 독립문이 시민에게 개방됩니다.</td></tr>
+        <tr><td class="year">2013</td><td>여옥사 8번 방을 복원합니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-3">시대별 이야기</h3>
+  <h4>독립문과 독립협회: 감옥보다 먼저 선 문</h4>
+  <p class="col">1895년 청일전쟁 뒤 시모노세키조약 제1조에서 조선의 독립이 인정되었고, 이것이 독립문 건립의 배경으로 설명됩니다. 1896년 11월 21일 영은문을 허문 자리에 정초식을 열었고 1897년 11월에 완공했습니다. 서재필이 이끈 독립협회는 1897년 5월 모화관을 고쳐 독립관으로 썼습니다. 독립을 기념하는 문이 감옥보다 먼저 섰다는 점이 이 동네 이야기의 시작입니다. 설계자와 독립협회의 활동은 3절에서 따로 봅니다.</p>
+  <h4>경성감옥에서 서대문형무소까지: 감옥이 커지다</h4>
+  <p class="col">감옥 건물은 1907년 통감부 시기에 완공되었고 수용 능력은 약 500명이었습니다. 1908년 10월 21일 경성감옥으로 문을 열었고, 1912년 마포 공덕동에 새 감옥이 생기면서 이곳은 서대문감옥으로 불렸다고 합니다. 1919년 3·1운동 뒤 수감자가 늘어 10·11·12옥사가 지어졌고, 1920년 9월 28일 유관순이 순국했습니다. 1923년 서대문형무소로 이름이 바뀌며 보안과 청사가 세워졌고, 1920년대 중반에는 중앙사가 지어졌습니다. 1944년 수용 인원은 2,890명이었다고 합니다.</p>
+  <h4>해방 뒤: 이름만 바뀐 감옥</h4>
+  <p class="col">1945년 서울형무소, 1961년 서울교도소, 1967년 서울구치소로 이름이 이어졌습니다. 해방 직후에는 반민특위 관련 인사, 한국전쟁기에는 부역 혐의자, 이후에는 정치범과 민주화운동 인사가 수감되었다고 자료가 설명합니다. 이 시기에 독립문은 1979년 성산대로 공사로 서북쪽으로 약 70m 옮겨져 1980년 1월에 공사를 마쳤습니다. 해방 뒤 부분은 평가 없이 날짜와 사건만 말합니다.</p>
+  <h4>보존과 역사관: 문을 닫고 기억하는 곳이 되다</h4>
+  <p class="col">1987년 11월 서울구치소가 의왕시로 옮겨 가며 폐쇄되었고, 철거 중에 일부를 남겨 1988년 2월 27일 사적 제324호로 지정했습니다. 1992년 8월 15일 서대문독립공원이 열리고 순국선열추념탑이 섰으며, 1998년 11월 5일 역사관이 개관했습니다. 2007~2009년 공원을 다시 꾸며 독립문이 시민에게 개방되었고, 2013년에는 여옥사 8번 방을 복원했습니다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-3"><span class="num">3</span>깊이 읽기</h2>
+  <p class="col">이 장소의 고유한 주제를 나누어 읽습니다. 앞쪽은 이름과 시설, 중간은 사형장과 여옥사와 수감자, 뒤쪽은 해방 뒤와 보존, 독립문과 공원, 마지막은 설명하는 방법입니다.</p>
+
+  <h3 id="s3-1">이름이 바뀐 연혁</h3>
+  <p class="col">손님이 가장 자주 헷갈리는 부분이 이름입니다. 한 건물군이 시대마다 다른 이름으로 불렸다는 점을 먼저 정리해 두면 이야기가 쉬워집니다.</p>
+  <h4>경성감옥에서 서대문감옥으로 <span class="han">1908~1923</span></h4>
+  <p class="col">이 감옥은 1907년에 건물이 완성되고 1908년 10월에 문을 열었습니다. 처음 이름은 경성감옥입니다. 수용 능력은 약 500명, 건물 면적은 560여 평이었다고 서울시 자료가 적습니다. 목조 건물이었고 이후 증축하면서 감시에 유리한 방사형 구조가 되었습니다.</p>
+  <p class="col">1912년에 마포 공덕동에 새 감옥이 세워졌습니다. 이때 경성감옥이라는 이름이 새 감옥으로 옮겨 가고, 서대문의 시설은 서대문감옥으로 불렸다고 한국학중앙연구원 계열 자료가 설명합니다. 다만 서울시 자료와 영문 위키백과는 개칭 연도를 다르게 적기도 합니다. 1912년 설을 쓰되 자료가 갈린다는 말을 곁들이시면 안전합니다.</p>
+  <h4>서대문형무소 <span class="han">1923~1945</span></h4>
+  <p class="col">1923년에 서대문형무소로 이름이 바뀝니다. 우리가 흔히 말하는 서대문형무소가 바로 이 시기의 이름입니다. 1923년은 보안과 청사가 세워진 해이기도 합니다. 1944년에는 2,890명이 수용되어 있었다고 합니다. 1924년 4월 동아일보 기사를 인용한 서울시 자료에는 수감자가 1,380명, 그 가운데 여성이 76명이라는 숫자가 나옵니다. 연도에 따라 수감 인원이 크게 달랐습니다.</p>
+  <h4>서울형무소에서 서울구치소로 <span class="han">1945~1987</span></h4>
+  <p class="col">해방 뒤 서울형무소가 되었고, 1961년에 서울교도소, 1967년에 서울구치소가 되었습니다. 이 이름은 1987년 폐쇄 때까지 쓰였습니다. 서울구치소는 구속된 사람이 재판을 받는 동안 머무는 시설이라 성격이 교도소와 다르다는 점을 알아 두시면 좋습니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">경성감옥 → 서대문감옥</th><th scope="col">서대문형무소</th><th scope="col">서울형무소·서울구치소</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">시기</th><td>1908~1923</td><td>1923~1945</td><td>1945~1987 (1961 서울교도소, 1967 서울구치소)</td></tr>
+        <tr><th scope="row">수감 대상</th><td>의병, 애국계몽운동 관련자, 3·1운동 참가자</td><td>독립운동가, 사상범</td><td>해방 직후 반민특위 관련 인사, 한국전쟁기 부역 혐의자, 이후 정치범과 민주화운동 인사</td></tr>
+        <tr><th scope="row">대표 시설</th><td>초기 목조 옥사, 3·1운동 뒤 증축된 옥사</td><td>보안과 청사, 중앙사, 사형장</td><td>일반 구치소 시설로 계속 사용</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="terms-box col"><b>이름을 설명할 때 주의할 점</b><ul>
+    <li>역사관 이름은 서대문형무소역사관이지만 감옥의 이름은 시기마다 다릅니다. 손님이 "그래서 언제부터 형무소였느냐"고 물으면 1923년이라고 답합니다.</li>
+    <li>1912년 서대문감옥 개칭은 자료에 따라 연도가 갈립니다. 확정적으로 말하기보다 "1910년대 초에"라고 쓰시면 안전합니다.</li>
+  </ul></div>
+
+  <h3 id="s3-2">왜 이곳에 감옥이 생겼나</h3>
+  <p class="col">경성감옥은 대한제국 말기 통감부가 세웠습니다. 일제는 1907년에 한국의 사법권과 감옥 사무를 장악해 나가던 시기였습니다. 이 시기의 구체적인 법령 이름은 자료마다 달라 여기서는 다루지 않습니다. 확실한 점은 감옥이 서대문 밖 현저동에 자리를 잡았다는 사실입니다.</p>
+  <p class="col">현저동은 독립문 바로 옆입니다. 독립문은 1897년에 서재필이 중심이 된 독립협회가 청나라 사신을 맞던 영은문 자리에 세운 기념물입니다. 그 곁에 10여 년 뒤 감옥이 들어섰고, 이후 독립을 위해 싸운 사람들이 그 감옥에 갇혔습니다. 두 장소가 같은 동네에 있다는 사실이 손님에게 강한 인상을 줍니다. 이 점은 평가 없이 사실만 말씀하시면 충분합니다.</p>
+
+  <h3 id="s3-3">옥사와 시설</h3>
+  <p class="col">현재 남아 있는 건물은 감옥 전체의 일부입니다. 1987년에 서울구치소가 옮겨 간 뒤 보안과 청사, 옥사 3개 동, 공작사, 한센병사, 사형장 등을 원형대로 남기고 나머지는 철거했다고 서울시 자료가 설명합니다. 또 다른 서울시 기사는 옥사 7개 동, 사형장, 보안과 청사가 보존되어 있다고 적고 있습니다. 세는 방식이 달라 숫자가 갈리므로 "일부만 남았다"고 말씀하시면 됩니다.</p>
+  <figure>
+    <img src="img/sdm-main-hall.jpg" width="960" height="640" loading="lazy" alt="서대문형무소 역사전시관으로 쓰는 옛 보안과 청사">
+    <figcaption>서대문형무소 역사전시관(옛 보안과 청사)
+      <span class="credit">사진: Noh Mun Duek · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <h4>담장과 망루 <span class="han">Wall and Watchtower</span></h4>
+  <p class="col">붉은 벽돌 담장은 높이가 4m이고, 앞쪽 161m, 뒤쪽 214m가 보존되어 있다고 서울시 자료가 적습니다. 입구에서 가장 먼저 보이는 것이 이 담장과 망루입니다. 손님에게 먼저 담장을 따라 걷게 하면 감옥의 규모를 몸으로 느끼게 됩니다.</p>
+  <h4>보안과 청사 <span class="han">Security Division Building</span></h4>
+  <p class="col">1923년에 세워진 지상 2층, 지하 1층 건물입니다. 감옥 업무를 총괄하던 곳으로 1층은 사무실, 2층은 회의실과 소장실, 지하는 조사실로 쓰였다고 합니다. 지금은 역사 전시관으로 쓰입니다. 1층 전시는 감옥의 연혁과 일제강점기 수감 기록을 다룹니다. 전시 안에 4,800여 명의 수형 기록을 벽면에 붙인 공간이 있습니다.</p>
+  <h4>10·11·12옥사 <span class="han">Cell Blocks 10, 11, 12</span></h4>
+  <p class="col">서울시 자료는 이 세 옥사가 3·1운동으로 수감자가 급증하면서 지어졌다고 설명합니다. 중앙 간수소를 중심으로 부채꼴로 복도가 퍼지는 구조입니다. 복도 천장에 채광창을 두고, 한 곳에서 여러 복도를 감시할 수 있도록 했습니다. 이런 구조를 원형 감옥, 즉 파놉티콘(panopticon) 방식이라고 부릅니다. 독방도 따로 있습니다. 사적 제324호는 이 세 옥사와 사형장을 중심으로 지정되었습니다.</p>
+  <figure>
+    <img src="img/sdm-cellblock.jpg" width="960" height="1280" loading="lazy" alt="서대문형무소 옥사 안쪽으로 이어지는 복도">
+    <figcaption>서대문형무소 옥사 내부 복도(2023년)
+      <span class="credit">사진: Dudva · CC0</span></figcaption>
+  </figure>
+  <h4>중앙사와 9옥사 <span class="han">Central Guard Post</span></h4>
+  <p class="col">중앙사는 1920년대 중반에 지어진 2층 건물입니다. 1층은 간수 사무 공간이고 2층은 수감자 교육용 강당으로 쓰였다고 합니다. 9옥사는 중앙사와 이어지지 않은 독립된 2층 옥사입니다. 사상범을 특별히 감시하던 곳이라고 설명합니다. 외벽에 큰 태극기가 걸려 있어 사진을 찍기 좋은 곳입니다.</p>
+  <h4>지하 옥사와 격벽장 <span class="han">Underground Cells</span></h4>
+  <p class="col">지하 옥사에는 취조실, 물고문실, 벽관고문실, 독방 같은 시설이 복원되어 있습니다. 서울시는 이곳을 고문의 현장으로 소개합니다. 격벽장은 수감자가 짧은 시간 바깥 공기를 쐬던 마당으로, 칸막이로 서로 보이지 않게 나누었습니다. 이 부분은 설명을 짧게 하고 손님이 직접 보게 하시기 바랍니다. 어린이나 민감한 손님에게는 사전에 안내하는 편이 좋습니다.</p>
+  <h4>공작사, 취사장, 한센병사 <span class="han">Workshop, Kitchen, Leprosy Ward</span></h4>
+  <p class="col">공작사는 수감자들이 노역하던 작업장입니다. 취사장은 대형 가마솥이 전시된 발굴 현장 전시관으로 꾸며 두었습니다. 한센병사는 한센병 환자를 따로 수용하던 건물로, 관람 코스에 들어 있습니다.</p>
+
+  <h3 id="s3-4">파놉티콘 구조를 손님에게 보여 주는 법</h3>
+  <p class="col">파놉티콘은 영국의 사상가 제러미 벤담이 구상한 원형 감시 시설에서 온 말입니다. 중앙에 감시자가 서면 둘레의 방을 한눈에 볼 수 있는 구조입니다. 서대문형무소의 10·11·12옥사는 중앙 간수소에서 복도가 부채꼴로 퍼지는 형태여서, 이 개념을 설명하기에 좋은 예입니다. 손님을 중앙 간수소 자리에 세우고 복도 세 갈래를 돌아보게 하면 말을 길게 하지 않아도 구조가 전해집니다.</p>
+  <p class="col">설명할 때는 이 구조가 한국에만 있던 것이 아니라 근대 감옥 건축에서 널리 쓰인 방식이라는 점을 덧붙이면 좋습니다. 다만 같은 시기 다른 나라 감옥과의 비교 수치는 이번에 확인하지 못했으므로 일반론으로만 말씀하십시오. <span class="tag">확인 필요</span></p>
+  <p class="col">복도 천장의 채광창, 독방의 크기, 복도 끝의 간수 자리 같은 세부는 현장에서 손님이 직접 보게 하는 편이 낫습니다. 가이드는 "이곳은 3·1운동 뒤 수감자가 늘면서 지은 옥사"라는 한 문장과 "복도가 중앙에서 퍼진다"는 한 문장만 정리해 두시면 충분합니다.</p>
+
+  <h3 id="s3-5">사형장과 통곡의 미루나무</h3>
+  <p class="col">사형장은 사적 제324호의 일부입니다. 서울시 자료에 따르면 일본식 목조 건물이고, 지상 1층에서 사형을 집행하고 지하는 시신을 수습하는 공간이었습니다. 담장 높이는 약 5m입니다. 건립 시기는 자료마다 다릅니다. 한국학중앙연구원 계열 자료는 1916년 무렵으로 추정하고, 서울시 기사는 1923년에 지었다고 적습니다. 어느 쪽이든 일제강점기에 지은 건물이라는 점은 같습니다.</p>
+  <p class="col">사형장 입구 쪽에는 미루나무가 있습니다. 이름이 통곡의 미루나무입니다. 역사관은 사형장으로 끌려가던 수감자들이 이 나무를 붙잡고 통곡했다는 이야기에서 이름이 붙었다고 설명합니다. 서울시 자료는 1916년에 사형장을 지을 때 미루나무 두 그루를 심었다고 전하는데, 한 그루는 사형장 앞, 다른 한 그루는 사형장 안에 있었다고 합니다. 이 이야기는 구전과 기록이 섞여 있으므로 "~라고 전한다"로 말씀하시기 바랍니다. 현재 보이는 나무가 그 나무인지, 몇 그루가 남았는지는 확인하지 못했습니다. <span class="tag">확인 필요</span></p>
+  <p class="col">사형장 옆에는 시구문(屍口門)이 있습니다. 사형 집행 뒤 시신을 담장 밖으로 내보내던 문이라고 소개됩니다. 문의 구체적인 용도 설명은 역사관 안내판을 따르시기 바랍니다.</p>
+  <h4>사형장에서 순국한 인물로 자료에 나오는 사례</h4>
+  <p class="col">강우규는 1919년 9월에 남대문역(지금의 서울역 자리)에서 신임 총독 사이토 마코토가 탄 마차에 폭탄을 던진 인물입니다. 서울시 자료는 그가 서대문형무소 사형장에서 순국했다고 설명합니다. 사형 집행 연도는 1920년으로 알려져 있으나 이번 조사에서 직접 확인하지 못했습니다. <span class="tag">확인 필요</span></p>
+  <div class="terms-box col"><b>사형장 설명의 원칙</b><ul>
+    <li>전국에서 사형 선고를 받은 사람들이 이곳으로 옮겨져 집행되었다는 설명이 서울시 자료에 있습니다. 순국한 인원의 정확한 총수는 확인하지 못했으므로 숫자를 말하지 않습니다.</li>
+    <li>"끔찍하다" 같은 감정 표현은 쓰지 않고 건물의 구조와 쓰임만 말씀하시기 바랍니다.</li>
+  </ul></div>
+
+  <h3 id="s3-6">여옥사와 유관순</h3>
+  <p class="col">여옥사는 여성 수감자를 가두던 건물입니다. 18세 미만 수감자 일부와 여성 독립운동가가 여기 있었다고 설명합니다. 지금은 몇 개 방의 내부를 볼 수 있게 열어 두었습니다. 서울시 자료에 따르면 유관순이 수감되었던 8번 방은 2013년에 복원되었습니다.</p>
+  <p class="col">유관순(1902~1920)은 1919년 3·1운동 때 충남 천안의 아우내 장터 만세운동에 참여한 인물입니다. 한국민족문화대백과는 1920년 9월 28일 서대문감옥에서 18세로 순국했다고 적습니다. 직접 사인은 자료마다 설명이 달라, 손님에게는 날짜와 장소만 말하는 편이 안전합니다. 체포 경위는 이번 조사에서 직접 확인하지 못했습니다. <span class="tag">확인 필요</span></p>
+  <p class="col">여옥사에는 유관순 외에도 여성 독립운동가가 수감되었다고 설명합니다. 김마리아의 이름이 수형 기록 자료에서 거론되지만, 수감 시기와 건물은 이번에 직접 확인하지 못했습니다. <span class="tag">확인 필요</span></p>
+
+  <h3 id="s3-7">수감된 사람들</h3>
+  <p class="col">손님이 가장 궁금해하는 부분입니다. 확인한 것만 구분해서 말씀하시기 바랍니다. 이름이 널리 알려진 인물이라도 수감 연도와 장소가 자료마다 다를 수 있습니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">자료로 확인한 내용</th><th scope="col">비고</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">유관순</th><td>3·1운동 참가로 수감, 1920년 9월 28일 옥중 순국(한국민족문화대백과). 8번 방은 2013년 복원.</td><td>사인은 자료마다 다름</td></tr>
+        <tr><th scope="row">김구</th><td>서대문감옥에 수감되었다고 서울시 자료가 적습니다. 『백범일지』에 수감 생활 회상이 있다고 소개됩니다.</td><td>형량과 연도는 자료마다 갈려 쓰지 않습니다. 이후 인천감옥으로 옮겨졌다는 기사도 있습니다.</td></tr>
+        <tr><th scope="row">강우규</th><td>사이토 총독에게 폭탄을 던진 뒤 서대문형무소 사형장에서 순국했다고 서울시 자료가 적습니다.</td><td>집행 연도는 1920년 설, 확인 필요</td></tr>
+        <tr><th scope="row">손병희</th><td>3·1운동 민족대표 가운데 한 사람. 병보석으로 풀려났으나 1922년에 사망했다고 서울시 자료가 적습니다.</td><td>후유증으로 사망했다는 설명</td></tr>
+        <tr><th scope="row">양한묵, 박준승</th><td>민족대표 33인에 속하며 옥중에서 사망했다는 서울시 자료가 있습니다. 양한묵은 1919년 여름, 박준승은 1921년입니다.</td><td>고문 관련 서술은 서울시 자료를 따릅니다.</td></tr>
+        <tr><th scope="row">안창호, 여운형, 한용운, 신채호 등</th><td>한국학중앙연구원 계열 자료가 대표 수감자로 꼽습니다.</td><td>수감 시기와 기간은 이번 조사에서 확인하지 못했습니다. <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">서울시 자료는 서대문형무소에서 옥고를 치른 애국지사를 대략 5,000여 명 이상으로 소개합니다. 역사관은 4,800여 명의 수형 기록을 전시합니다. 두 숫자는 센 기준이 다르므로 "수천 명"이라고 말씀하시면 됩니다.</p>
+
+  <h3 id="s3-8">해방 뒤의 서울형무소와 서울구치소</h3>
+  <p class="col">해방 직후 서울형무소로 바뀐 이곳에는 반민족행위특별조사위원회(반민특위) 활동과 관련해 이광수, 노덕술 등이 수감되었다고 한국학중앙연구원 계열 자료가 적습니다. 한국전쟁 중에는 북한군 점령기에 반공·친미 인사로 지목된 사람들이, 서울 수복 뒤에는 부역 혐의자가 수감되었다는 설명이 같은 자료에 있습니다.</p>
+  <p class="col">1961년 서울교도소, 1967년 서울구치소로 이름이 바뀐 뒤에는 군사 정권기의 정치범과 민주화운동 관련 인사가 수감되었다고 역사관과 서울시가 소개합니다. 구체적 인물과 사건은 자료마다 차이가 커서 이번 조사에서 개별 사례를 확정하지 못했습니다. 손님에게는 "해방 뒤에도 정치적 이유로 구속된 사람들이 이곳에 수감되었다"까지만 말씀하시기를 권합니다. <span class="tag">확인 필요</span></p>
+  <p class="col">역사관은 일제강점기와 해방 뒤를 모두 다루는 장소라는 점이 특징입니다. 해방 뒤 부분은 한국 현대사의 정치 문제와 맞닿아 있어 손님의 관점이 갈릴 수 있습니다. 날짜와 사건만 말씀하시고 평가는 손님에게 맡기십시오.</p>
+
+  <h3 id="s3-9">폐쇄와 보존, 독립공원, 역사관 개관</h3>
+  <p class="col">1987년 11월에 서울구치소가 경기도 의왕시로 옮겨 가며 서대문 시설은 문을 닫았습니다. 철거가 이어지는 중에 역사성을 고려해 일부 건물을 남겼습니다. 1988년 2월 27일에 사적 제324호로 지정되었습니다.</p>
+  <p class="col">1992년 8월 15일에는 서울시가 서대문독립공원을 열었습니다. 순국선열추념탑이 이때 건립되었습니다. 1998년 11월 5일에는 서대문구가 역사관을 열었습니다. 이후 2007년에 공원 재조성 사업을 시작해 2009년 10월에 다시 열었고, 이때 독립문 주변이 시민에게 개방되었습니다. 한 자료는 독립문 접근이 112년 동안 제한되었다고 적고 있습니다.</p>
+  <div class="terms-box col"><b>흔한 오류</b><ul>
+    <li>한국학중앙연구원 계열 자료에는 역사관 개장일이 1988년 11월 5일과 1998년 11월 5일, 두 가지로 나옵니다. 서울시와 구청 자료는 1998년입니다. 1998년을 쓰시기 바랍니다.</li>
+    <li>지정 범위는 자료마다 옥사 3개 동과 사형장, 또는 옥사 7개 동과 사형장 등으로 갈립니다. 국가유산 정보에서 확인한 범위는 10·11·12옥사와 사형장입니다.</li>
+  </ul></div>
+
+  <h3 id="s3-10">독립문</h3>
+  <p class="col">독립문은 사적 제32호입니다. 1896년 11월 21일에 정초식을 열고 1897년 11월에 완공했습니다. 서재필이 이끈 독립협회가 고종의 동의를 얻어 모금해 세웠습니다. 청일전쟁 뒤 시모노세키조약에서 조선의 독립이 인정된 상황이 배경으로 설명됩니다. 중국 사신을 맞던 영은문을 허물고 그 자리에 세웠다는 점이 핵심입니다.</p>
+  <figure>
+    <img src="img/sdm-dongnimmun.jpg" width="960" height="650" loading="lazy" alt="화강석 홍예문으로 선 독립문의 정면">
+    <figcaption>독립문 정면(2020년)
+      <span class="credit">사진: 문화재청 · 공공누리 제1유형</span></figcaption>
+  </figure>
+  <h4>생김새 <span class="han">Design</span></h4>
+  <p class="col">화강석을 쌓아 만든 문으로 높이가 14.28m, 너비가 11.48m입니다. 가운데에 무지개 모양의 홍예문이 있고, 한쪽 안에는 옥상으로 오르는 돌계단이 있습니다. 홍예문 이맛돌에 대한제국 황실을 상징하는 오얏꽃 무늬를 새겼습니다. 앞뒤 현판에 한글과 한자로 독립문을 새기고, 양쪽에 태극기를 새겼습니다. 서울시 자료는 파리의 개선문을 본뜬 우리나라 최초의 서양식 건물이라고 소개합니다.</p>
+  <h4>누가 설계했나</h4>
+  <p class="col">설계자는 자료마다 다릅니다. 한국민족문화대백과는 서재필의 자서전에 독일 공사관의 스위스인 기술자가 설계했다는 기록이 있고, 『경성부사』에는 러시아인 사바틴이 설계하고 조선인 심의석이 공사를 맡았다고 적혀 있다고 정리합니다. 심의석이 공사를 맡았다는 점은 자료가 대체로 일치합니다. 현판 글씨를 이완용이 썼다는 설명도 있지만 확인하지 못했습니다. <span class="tag">확인 필요</span></p>
+  <h4>이전과 보수</h4>
+  <p class="col">독립문은 원래 지금 자리에서 약 70m 떨어진 도로 한가운데 있었습니다. 1979년에 성산대로 공사를 하면서 서북쪽으로 옮겼고 1980년 1월에 공사를 마쳤다고 한국민족문화대백과가 적습니다. 어떤 자료는 남동쪽으로 적고 있어 방향이 갈립니다. 이 글은 한국민족문화대백과의 서북쪽 설을 따랐습니다. 일제강점기인 1917년에 수리했고 1928년에 크게 보강했다는 기록도 같은 자료에 있습니다.</p>
+  <h4>영은문 주초 <span class="han">Yeongeunmun Foundation Stones</span></h4>
+  <p class="col">독립문 앞에는 영은문의 기둥 밑돌인 주초 2개가 남아 있습니다. 사적 제33호입니다. 독립문이 무엇을 대신한 문인지 한눈에 보여 주는 증거이므로 손님을 이쪽으로 데려가 설명하시기 바랍니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">영은문</th><th scope="col">독립문</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">성격</th><td>중국 사신을 맞이하던 문</td><td>자주독립 의지를 보이려 세운 기념 건축물</td></tr>
+        <tr><th scope="row">남은 것</th><td>주초 2개(사적 제33호)</td><td>문 전체(사적 제32호)</td></tr>
+        <tr><th scope="row">시기</th><td>조선 시대부터. 1890년대 중반에 철거</td><td>1896년 정초, 1897년 완공</td></tr>
+        <tr><th scope="row">모습</th><td>기둥 위에 기와지붕을 얹은 문(주초만 현존)</td><td>화강석 홍예문과 옥상 난간</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-11">독립협회와 독립신문 짧게 설명하기</h3>
+  <p class="col">독립문을 설명하다 보면 독립협회가 무엇이냐는 질문이 자주 나옵니다. 서재필은 1884년 갑신정변이 실패한 뒤 미국으로 망명했다가 1895년 12월 하순에 귀국한 인물입니다. 그가 독립문과 독립공원, 독립관을 세우자고 주장했다고 한국민족문화대백과가 적습니다. 독립협회는 이 사업을 중심으로 모금하고, 1897년에는 모화관을 고쳐 독립관으로 쓰며 토론회를 열었습니다.</p>
+  <p class="col">손님에게는 세 가지만 말씀하시면 됩니다. 첫째, 독립협회는 1890년대 중반에 서재필이 이끈 모임입니다. 둘째, 영은문을 허문 자리에 독립문을 세워 청나라와의 관계를 끊겠다는 뜻을 보였습니다. 셋째, 모화관을 독립관으로 바꿔 토론의 장으로 썼습니다. 이 세 건물이 한 구역에 모여 있다는 점이 서대문 일대의 특징입니다.</p>
+  <p class="col">독립협회는 1896년 독립신문 창간을 지원한 서재필이 조직한 단체입니다. 이후 만민공동회를 열어 정치 개혁을 요구했으나 1898년 말 해산되었습니다. 이 부분은 짧게만 말씀하시고 자세한 이야기는 별도 자료를 참고하시기 바랍니다. <span class="tag">확인 필요</span></p>
+
+  <h3 id="s3-12">독립관과 서대문독립공원</h3>
+  <h4>독립관 <span class="han">獨立館</span></h4>
+  <p class="col">독립관은 원래 중국 사신을 접대하던 모화관 건물이었습니다. 갑오개혁 뒤 사대의 상징으로 여겨져 방치되었고, 1897년 5월에 독립협회가 고쳐서 독립관으로 썼습니다. 사무실과 집회 장소로 쓰였고, 같은 해 8월 29일부터는 토론회가 열렸다고 합니다. 서울시 자료는 건물이 1407년에 중국 사신을 맞으려고 지은 영빈관이었다고 설명하지만 이번에 다른 자료로 확인하지 못했습니다. <span class="tag">확인 필요</span></p>
+  <p class="col">지금 건물은 1990년대에 다시 지은 것입니다. 한국민족문화대백과는 1997년으로, 서울시 자료는 1996년 무렵으로 적습니다. 지상은 한식 목조 건물이고 순국선열의 위패를 봉안했습니다. 서울시 자료는 3천여 위라고 적습니다. 지하는 행사장과 전시 공간입니다. 독립관 건물 자체가 사적으로 지정되었다는 자료는 찾지 못했습니다.</p>
+  <h4>서대문독립공원 <span class="han">Seodaemun Independence Park</span></h4>
+  <p class="col">공원은 1992년 8월 15일에 서울시가 열었습니다. 공원에는 다음 시설이 있습니다.</p>
+  <ul class="col">
+    <li><strong>3·1독립선언기념탑:</strong> 1963년에 탑골공원에 세웠다가 1979년 탑골공원 정비 때 철거되었습니다. 1992년에 이곳으로 옮겼다고 합니다. 설계는 조각가 김종영의 작품으로 소개됩니다.</li>
+    <li><strong>순국선열추념탑:</strong> 1992년 8월 15일에 세웠습니다. 항일 의병, 3·1운동, 윤봉길과 이봉창, 청산리 전투 등 독립운동 장면을 부조로 새겼다고 소개합니다.</li>
+    <li><strong>서재필 동상:</strong> 독립신문을 든 모습으로 소개됩니다.</li>
+    <li><strong>유관순 동상:</strong> 공원에 있다고 서울시 자료가 언급합니다.</li>
+  </ul>
+  <figure>
+    <img src="img/sdm-park.jpg" width="960" height="720" loading="lazy" alt="서대문독립공원과 멀리 보이는 인왕산, 아래쪽에 형무소 건물">
+    <figcaption>서대문독립공원과 인왕산. 아래 왼쪽이 형무소 건물
+      <span class="credit">사진: MonasteryInwang · CC BY-SA 4.0</span></figcaption>
+  </figure>
+</section>
+
+<section id="s4">
+  <h2 id="h2-4"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">이 구역은 한 시간 반에서 두 시간 정도면 둘러볼 수 있습니다. 독립문에서 시작해 독립관, 역사관 입구, 전시관, 옥사, 여옥사, 사형장을 지나 공원의 추념탑으로 마치는 순서로 짰습니다. 정차 지점마다 보이는 것 하나를 앞 절 이야기에 묶었습니다. 독립문과 감옥은 길 하나로 나뉘어 있어 손님이 어디서부터 보아야 할지 헷갈리기 쉽습니다. 시작 지점에서 지도를 보여 주시기 바랍니다. 실제 걷는 시간과 개방 구역은 출장 전에 다시 확인합니다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 독립문역 5번 출구 앞 <span class="han">Dongnimmun Station Exit 5</span></h3>
+  <p class="col">지하철 3호선 독립문역 5번 출구 앞에서 오늘 볼 순서를 알려 드립니다. 이 동네에 독립문과 감옥이 함께 있다는 점이 첫마디입니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 길 건너로 보이는 독립문과 공원 쪽 풍경.</li>
+    <li><strong>이어지는 이야기:</strong> 같은 동네에 독립을 기념하는 문(1897)과 독립운동가를 가둔 감옥(1908)이 함께 남아 있다는 점(1절 여는 질문, 2절 전환점).</li>
+    <li><strong>다음 자리로:</strong> "먼저 이 동네에서 가장 오래된 것, 1897년에 세운 문부터 보겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-2">② 독립문과 영은문 주초 <span class="han">Independence Gate, Yeongeunmun Foundation Stones</span></h3>
+  <p class="col">독립문은 1897년 서재필과 독립협회가 영은문을 허문 자리에 세웠습니다. 문 앞의 주초 2개가 그 증거입니다. 1979년에 성산대로 공사로 약 70m 옮겨졌다는 점도 알려 줍니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 화강석 홍예문과 이맛돌의 오얏꽃 무늬, 문 앞의 영은문 주초 2개(3절 독립문 사진).</li>
+    <li><strong>이어지는 이야기:</strong> 청일전쟁 뒤 시모노세키조약, 영은문과 독립문 비교, 1979년 이전, 설계자 설이 갈리는 점(3절 독립문, 독립협회).</li>
+    <li><strong>다음 자리로:</strong> "이 문을 세운 독립협회가 토론하던 건물이 바로 옆에 있습니다. 사신을 맞던 건물이 어떻게 달라졌는지 보시겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-3">③ 독립관 <span class="han">獨立館 Independence Hall</span></h3>
+  <p class="col">독립관은 모화관이 독립협회 사무실이 된 경위를 설명하는 자리입니다. 지금 건물은 1990년대에 다시 지었고, 지상에 순국선열의 위패를 봉안했습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 한식 목조 건물의 지상층과 위패 봉안.</li>
+    <li><strong>이어지는 이야기:</strong> 1897년 5월 모화관을 독립관으로 고침, 8월 29일부터 토론회, 현재 건물은 1996~1997년 재건(2절 연표, 3절 독립관).</li>
+    <li><strong>다음 자리로:</strong> "사신을 맞던 곳이 토론하던 곳이 되었습니다. 이제 길을 건너, 그 옆에 10여 년 뒤 들어선 감옥으로 가겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-4">④ 역사관 입구, 담장과 망루 <span class="han">Entrance, Wall and Watchtower</span></h3>
+  <p class="col">입구에서 가장 먼저 보이는 것이 붉은 벽돌 담장과 망루입니다. 먼저 담장을 따라 걷게 하면 감옥의 규모가 몸에 닿습니다. 1908년 경성감옥으로 시작해 이름이 바뀐 이야기를 여기서 합니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 높이 4m 붉은 벽돌 담장(앞쪽 161m, 뒤쪽 214m 보존)과 망루.</li>
+    <li><strong>이어지는 이야기:</strong> 1908년 개소, 1923년 서대문형무소, 1987년까지의 이름 변천(2절 연표, 3절 이름이 바뀐 연혁). 1절 여는 질문의 앞부분 답이 여기서 나옵니다.</li>
+    <li><strong>다음 자리로:</strong> "안으로 들어가면 이 감옥의 기록부터 보게 됩니다. 1923년에 지은 청사가 전시관입니다."</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 보안과 청사 전시관 <span class="han">Security Division Building</span></h3>
+  <p class="col">1923년에 세워진 지상 2층, 지하 1층 건물로, 지금은 역사 전시관입니다. 1층은 연혁과 수감 기록을 다룹니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 4,800여 명의 수형 기록을 벽면에 붙인 전시 공간.</li>
+    <li><strong>이어지는 이야기:</strong> 수감자 수는 "수천 명"으로 말하는 이유, 1924년과 1944년 수용 인원 차이(3절 수감된 사람들, 이름이 바뀐 연혁).</li>
+    <li><strong>다음 자리로:</strong> "기록 속 사람들이 실제로 갇혔던 복도로 가겠습니다. 3·1운동 뒤에 지은 옥사입니다."</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 10·11·12옥사 <span class="han">Cell Blocks 10, 11, 12</span></h3>
+  <p class="col">3·1운동 뒤 수감자가 늘면서 지은 옥사입니다. 중앙 간수소에 손님을 세우고 복도 세 갈래를 돌아보게 하면 파놉티콘 구조가 전해집니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 중앙에서 부채꼴로 퍼지는 복도, 천장의 채광창, 독방(3절 옥사 사진).</li>
+    <li><strong>이어지는 이야기:</strong> 1919년 3·1운동과 증축, 사적 제324호 지정 범위(2절 전환점, 3절 옥사와 시설, 파놉티콘).</li>
+    <li><strong>다음 자리로:</strong> "이 옥사들과 따로 떨어진 건물에 여성 수감자가 있었습니다. 유관순이 있던 방을 보러 가겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 여옥사 <span class="han">Women's Prison Building</span></h3>
+  <p class="col">여옥사는 여성 수감자를 가두던 건물이고, 몇 개 방의 내부를 볼 수 있게 열어 두었습니다. 8번 방은 2013년에 복원되었습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 복원된 8번 방과 열어 둔 몇 개 방의 내부.</li>
+    <li><strong>이어지는 이야기:</strong> 1920년 9월 28일 유관순 순국, 사인은 날짜와 장소만 말하는 원칙(2절 연표, 3절 여옥사와 유관순).</li>
+    <li><strong>다음 자리로:</strong> "다음은 사형장입니다. 건물의 구조와 쓰임만 사실대로 말씀드리겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-8">⑧ 사형장과 미루나무 <span class="han">Execution Ground, Wailing Poplar</span></h3>
+  <p class="col">사형장은 사적 제324호의 일부이고 일본식 목조 건물입니다. 이곳에서는 길게 서서 설명하지 않습니다. 뒤에 오는 팀과 겹치기 때문입니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 사형장 건물, 입구 쪽 통곡의 미루나무, 옆의 시구문.</li>
+    <li><strong>이어지는 이야기:</strong> 미루나무 이름의 유래는 "~라고 전한다"로 말하는 원칙, 강우규 사례, 건립 시기가 갈리는 점(3절 사형장과 통곡의 미루나무).</li>
+    <li><strong>다음 자리로:</strong> "이곳을 나오면 이 땅이 어떻게 기억되고 있는지 보실 수 있습니다. 공원으로 가겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-9">⑨ 순국선열추념탑과 기념탑 <span class="han">Memorial Tower, March 1st Monument</span></h3>
+  <p class="col">1992년 공원 개원 때 세운 순국선열추념탑과, 탑골공원에서 옮겨 온 3·1독립선언기념탑이 있습니다. 독립운동 장면의 부조를 보며 마무리합니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 독립운동 장면을 새긴 부조, 서재필 동상(3절 공원 사진).</li>
+    <li><strong>이어지는 이야기:</strong> 1987년 폐쇄, 1988년 사적 지정, 1992년 공원, 1998년 역사관 개관(2절 전환점, 3절 폐쇄와 보존).</li>
+    <li><strong>마무리:</strong> 처음 질문으로 돌아가 "문을 열고, 이름이 바뀌고, 문을 닫고, 보존되었다"는 순서를 한 번 더 말합니다.</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-5"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 "독립문 곁에 1908년 세운 감옥은 어떻게 이름을 바꿔 가며 1987년까지 쓰이다가 지금의 역사관이 되었을까요?"에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 봅니다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>1908년 10월 경성감옥으로 문을 열었고, 1912년 서대문감옥, 1923년 서대문형무소가 되었습니다. 1919년 3·1운동 뒤 수감자가 늘어 10·11·12옥사를 지었습니다. 해방 뒤에는 서울형무소(1945), 서울교도소(1961), 서울구치소(1967)로 이름이 이어졌고, 정치범과 민주화운동 인사가 수감되었습니다. 1987년 11월 서울구치소가 의왕으로 옮겨 가며 문을 닫았고, 철거 중에 역사성을 고려해 일부를 남겨 1988년 사적 제324호로 지정했습니다. 1992년 서대문독립공원이 열렸고 1998년 11월 5일 역사관이 개관했습니다. (근거: 2절 연표, 3절 이름이 바뀐 연혁, 3절 폐쇄와 보존)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>"여기는 독립문 바로 옆, 1908년에 문을 연 감옥 터입니다. 이름은 경성감옥에서 서대문형무소, 서울구치소까지 바뀌었고 1987년까지 약 80년 동안 감옥으로 쓰였습니다. 일제강점기에는 독립운동가가, 해방 뒤에는 정치범과 민주화운동 인사가 갇혔습니다. 독립을 기념하는 문과 독립운동가를 가둔 감옥이 한 동네에 남아 있는 이유를, 독립문부터 순서대로 걸으며 말씀드리겠습니다."</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어집니다.</p>
+  <div class="terms-box col">
+    <p>"서대문형무소역사관은 1908년 10월에 경성감옥으로 문을 열었던 감옥 터에 있습니다. 1912년 무렵 서대문감옥, 1923년에 서대문형무소가 되었고, 흔히 말하는 서대문형무소는 이 시기의 이름입니다. <span class="tag">줄일 때 생략</span> 1912년 개칭 연도는 자료마다 갈려서 '1910년대 초'라고 말하면 안전합니다.</p>
+    <p>1919년 3·1운동으로 수감자가 급증하자 10·11·12옥사를 새로 지었습니다. 중앙 간수소에서 복도가 부채꼴로 퍼지는 구조여서 한 곳에서 여러 복도를 볼 수 있습니다. 사적 제324호는 이 세 옥사와 사형장입니다. 1920년 9월 28일에는 유관순이 이곳에서 순국했습니다. <span class="tag">줄일 때 생략</span> 사인은 자료마다 달라서 날짜와 장소만 말씀드립니다.</p>
+    <p>해방 뒤에도 감옥은 계속 쓰였습니다. 서울형무소, 서울교도소, 서울구치소로 이름이 바뀌었고 정치범과 민주화운동 인사가 수감되었습니다. 이 부분은 날짜와 사건만 전하고 평가는 하지 않습니다.</p>
+    <p>1987년 11월 서울구치소가 의왕으로 옮겨 가며 문을 닫았습니다. 철거하는 중에 역사성을 고려해 일부를 남겼고, 1988년에 사적으로 지정되었습니다. 1992년 서대문독립공원이 열렸고, 1998년 11월 5일 역사관이 개관했습니다. <span class="tag">줄일 때 생략</span> 수감된 분은 대략 5,000여 명 이상이라고 소개되지만 센 기준이 달라 '수천 명'이라고 말합니다.</p>
+    <p>그리고 이 감옥 바로 옆에 1897년에 세운 독립문이 있습니다. 영은문을 허문 자리에 서재필과 독립협회가 세웠습니다. 독립을 기념하는 문과 독립운동가를 가둔 감옥이 한 동네에 있다는 점을 평가 없이 그대로 말씀드리겠습니다."</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답의 뼈대</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">언제까지 감옥으로 쓰였습니까?</th><td>1908년부터 1987년까지 약 80년입니다. 이름은 경성감옥, 서대문감옥, 서대문형무소, 서울형무소, 서울교도소, 서울구치소로 바뀌었습니다.</td><td>2절 연표, 3절 이름이 바뀐 연혁</td></tr>
+        <tr><th scope="row">└ 꼬리: 그래서 언제부터 형무소였습니까?</th><td>1923년입니다. 1912년 서대문감옥 개칭은 자료에 따라 연도가 갈립니다.</td><td>3절 이름이 바뀐 연혁</td></tr>
+        <tr><th scope="row">왜 지금도 건물이 남아 있습니까?</th><td>1987년에 구치소가 의왕으로 옮겨 간 뒤 역사성을 고려해 일부를 원형대로 남겼습니다. 1988년에 사적으로 지정되었습니다.</td><td>3절 폐쇄와 보존</td></tr>
+        <tr><th scope="row">└ 꼬리: 남은 건물은 몇 동입니까?</th><td>세는 방식이 달라 자료마다 다릅니다. "일부만 남았다"고 말하고, 지정 범위는 10·11·12옥사와 사형장입니다.</td><td>3절 옥사와 시설</td></tr>
+        <tr><th scope="row">몇 명이 수감되었습니까?</th><td>전체 숫자는 단정하지 않습니다. 서울시 자료는 옥고를 치른 애국지사를 5,000여 명 이상으로 소개하고, 역사관 전시에는 4,800여 명의 수형 기록이 있습니다.</td><td>3절 수감된 사람들</td></tr>
+        <tr><th scope="row">└ 꼬리: 어떤 사람들이 있었습니까?</th><td>확인한 사례로 유관순, 김구, 강우규, 손병희, 양한묵, 박준승이 있습니다. 안창호, 여운형, 한용운, 신채호는 대표 수감자로 꼽히지만 시기는 확인하지 못했습니다.</td><td>3절 수감된 사람들</td></tr>
+        <tr><th scope="row">유관순은 어떤 사람입니까?</th><td>3·1운동에 참여한 인물로, 1920년에 서대문형무소에서 사망했다고 서울시 자료가 적습니다. 8번 방이 복원되어 있습니다.</td><td>3절 여옥사와 유관순</td></tr>
+        <tr><th scope="row">└ 꼬리: 어떻게 숨졌습니까?</th><td>직접 사인은 자료마다 설명이 달라 날짜(1920년 9월 28일)와 장소만 말합니다.</td><td>3절 여옥사와 유관순</td></tr>
+        <tr><th scope="row">통곡의 미루나무는 정말 그때 나무입니까?</th><td>1916년 사형장을 지을 때 심었다는 기록이 서울시 자료에 있습니다. 현재 나무가 같은 나무인지는 확인하지 못했다고 말씀하시고, 이름이 유래한 이야기가 전해진다고 답합니다.</td><td>3절 사형장과 통곡의 미루나무</td></tr>
+        <tr><th scope="row">독립문은 무엇을 기념하는 문입니까?</th><td>1897년에 독립협회가 중국 사신을 맞던 영은문 자리에 세운 기념 건축물입니다. 파리 개선문에서 착상했다고 합니다.</td><td>3절 독립문</td></tr>
+        <tr><th scope="row">└ 꼬리: 누가 설계했습니까?</th><td>자료마다 다릅니다. 스위스인 기술자 설과 러시아인 사바틴 설이 있고, 심의석이 공사를 맡았다는 점은 대체로 일치합니다.</td><td>3절 독립문</td></tr>
+        <tr><th scope="row">독립문이 원래 이 자리가 아니라고 들었습니다.</th><td>맞습니다. 1979년 성산대로 공사 때 약 70m 옮겼습니다.</td><td>2절 연표, 3절 독립문</td></tr>
+        <tr><th scope="row">입장료가 있습니까?</th><td>일반 3,000원, 청소년·군인 1,500원, 어린이 1,000원이고 65세 이상과 6세 이하, 장애인, 국가유공자는 무료입니다. 자주 바뀔 수 있으니 현장에서 확인하십시오. <span class="tag">확인 필요</span></td><td>6절 운영 정보</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-5">일제강점기를 외국인 손님에게 설명하는 법</h3>
+  <p class="col">서대문형무소는 한국 근현대사의 민감한 부분을 직접 다루는 장소입니다. 손님의 국적에 따라 느끼는 방식이 다릅니다. 가이드의 역할은 사실을 정확히 전하는 것입니다. 다음 원칙을 권합니다.</p>
+  <h4>사실과 날짜를 먼저 말한다</h4>
+  <p class="col">1910년 한일병합, 1919년 3·1운동, 1945년 해방 같은 연도를 먼저 말씀하시고, 이 장소와 연결하십시오. "이 건물은 1908년에 문을 열었고 일제강점기 내내 독립운동가가 수감되었다"처럼 건물과 연도를 묶으면 평가를 덧붙이지 않아도 의미가 전달됩니다.</p>
+  <h4>자료에서 확인한 것만 말한다</h4>
+  <p class="col">고문의 방식이나 사망 인원처럼 확인이 어려운 수치는 말하지 않습니다. 역사관 전시와 안내판에 있는 내용을 인용하고, 모르는 것은 "역사관 자료를 확인해 보겠습니다"라고 답하는 편이 낫습니다.</p>
+  <h4>손님의 국적에 따라 말을 고른다</h4>
+  <ul class="col">
+    <li><strong>일본 손님:</strong> 사실을 건조하게 전합니다. "일본이"라는 주어를 반복하기보다 "당시 통감부와 총독부가"처럼 기관명을 씁니다. 손님이 먼저 질문하기 전에는 사과나 책임 이야기로 끌고 가지 않습니다.</li>
+    <li><strong>중국·미주·유럽 손님:</strong> 한국 근현대사를 잘 모를 수 있습니다. 1910년 이전 대한제국 시기와 1945년 이후의 연표를 간단히 먼저 설명합니다.</li>
+    <li><strong>어린이 동반 가족:</strong> 지하 옥사와 사형장은 사전 안내를 하고, 입장은 부모의 판단에 맡깁니다.</li>
+  </ul>
+  <h4>논쟁은 논쟁이라고 말한다</h4>
+  <p class="col">식민지 시기의 평가, 해방 뒤 정치범 수감의 정당성 같은 문제는 한국 안에서도 의견이 갈립니다. 이런 질문을 받으면 "한국 사회에서도 의견이 나뉘는 주제입니다"라고 답하고 자료의 사실만 전달하시기 바랍니다.</p>
+
+  <h3 id="s5-6">부산과 잇는 이야기</h3>
+  <p class="col">부산 출신 손님이나 부산을 거쳐 온 손님에게는 부산의 항일 운동을 짧게 곁들이면 좋습니다. 확인한 사례는 아래와 같습니다.</p>
+  <ul class="col">
+    <li><strong>부산·동래의 3·1운동:</strong> 1919년 3월 11일 부산 동래의 일신여학교 학생들이 만세운동을 일으켰다고 알려져 있습니다. 서대문형무소에 수감된 것은 아닙니다. 서울의 3·1운동과 지방의 호응이 이어졌다는 흐름을 보여 주는 사례로 말씀하시면 됩니다. <span class="tag">확인 필요</span></li>
+    <li><strong>박재혁:</strong> 1920년 부산경찰서에 폭탄을 던진 의열단원입니다. 이후 대구형무소에서 순국했다고 알려져 있습니다. 서대문과는 별개의 사례이며, 부산 가이드로서 아시는 이야기를 곁들이시는 정도로 쓰십시오. <span class="tag">확인 필요</span></li>
+  </ul>
+  <p class="col">부산의 항일 유적과 서대문의 형무소 유적은 서로 다른 지역이지만 같은 시대의 흐름 위에 있다는 점을 짚어 주시면 손님이 이해하기 쉽습니다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-6"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">원고는 이 구역을 한 시간 반에서 두 시간, 역사관 전체 관람을 1시간에서 1시간 반으로 봅니다. 독립문까지 포함한 예정 120분 코스를 가정하고, 일정이 밀려 100분만 남은 경우를 함께 준비합니다. 시간 배분은 가정이며 현장에서 다시 잽니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">예정 120분(가정)</th><th scope="col">20분 단축, 100분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤→⑥→⑦→⑧→⑨. 독립문, 독립관, 역사관 전체, 공원의 추념탑</td><td>①→②→④→⑤→⑥→⑦→⑧. 독립관은 밖에서 가리키기만 하고 공원은 입구에서 한 문장</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>② 독립문 앞에서 전체 해설</td><td>② 독립문 앞에서 '줄일 때 생략'을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음). 시간이 남으면 독립협회와 독립신문(3절)을 ③에서</td><td>독립관의 1407년 영빈관 설(확인 못 함), 설계자 설, 3·1독립선언기념탑 이전 경위, 공작사·취사장·한센병사, 독립협회 해산</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">고를 이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">독립운동사</th><td>⑥ ⑦ ⑨</td><td>3·1운동과 옥사 증축, 유관순과 8번 방, 수감자 사례, 순국선열추념탑의 부조</td></tr>
+        <tr><th scope="row">건축·감옥 구조</th><td>④ ⑤ ⑥</td><td>담장과 망루, 보안과 청사, 파놉티콘 구조, 지하 옥사(어린이는 사전 안내)</td></tr>
+        <tr><th scope="row">현대사·민주화</th><td>⑤ ⑥</td><td>해방 뒤 서울형무소와 서울구치소, 1987년 폐쇄. 날짜와 사건만 전하고 평가는 하지 않음</td></tr>
+        <tr><th scope="row">개화기·대한제국</th><td>② ③</td><td>독립협회, 영은문과 독립문 비교, 모화관이 독립관이 된 경위</td></tr>
+        <tr><th scope="row">부산 손님</th><td>⑦ ⑨</td><td>동래 일신여학교 만세운동, 박재혁 이야기(확인 필요 표시를 지킴)</td></tr>
+        <tr><th scope="row">어린이 동반</th><td>② ③ ⑨</td><td>독립문과 공원 중심. 지하 옥사와 사형장은 부모의 판단에 맡김</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결, 우천·혼잡, 화장실·식사</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">상태</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">단체 버스 하차</th><td>독립문역 5번 출구에서 독립문, 독립관, 역사관으로 이어지는 길이 완만한 오르막입니다. 걷기 힘든 손님은 차량으로 역사관 앞에서 내리는 편이 좋습니다.</td><td><span class="tag">확인 필요</span> 하차 위치는 사전 확인</td></tr>
+        <tr><th scope="row">대기·재집결</th><td>시작 지점인 독립문역 5번 출구 앞에서 지도를 보여 줍니다. 역사관 안은 멈춰 설 자리가 좁으므로 입구와 마당에서 미리 설명합니다.</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">우천·혼잡</th><td>역사관은 전시 설명이 이미 있어 실내 비중이 큽니다. 지하 옥사와 사형장 앞에서는 길게 서서 설명하지 않아 뒤 팀과 겹치지 않게 합니다.</td><td><span class="tag">확인 필요</span> 우천 시 야외 구간 대안</td></tr>
+        <tr><th scope="row">화장실·식사</th><td>위치와 단체 식사 가능한 곳은 원고에 없습니다.</td><td><span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-4">현장 요령</h3>
+  <p class="col"><strong>동선과 시간</strong></p>
+  <ul class="col">
+    <li>독립문역 5번 출구에서 독립문, 독립관, 역사관으로 이어지는 길이 완만한 오르막입니다. 걷기 힘든 손님은 차량으로 역사관 앞에서 내리시는 편이 좋습니다. 단체 버스의 하차 위치는 사전에 확인하십시오. <span class="tag">확인 필요</span></li>
+    <li>역사관은 월요일이 휴관입니다. 설날과 추석 당일, 1월 1일도 쉽니다. 입장 마감은 관람 종료 30분 전입니다. <span class="tag">확인 필요</span></li>
+    <li>전체 관람은 1시간에서 1시간 반이 걸립니다. 독립문까지 포함하면 두 시간 정도 잡으십시오.</li>
+  </ul>
+  <p class="col"><strong>설명 방식</strong></p>
+  <ul class="col">
+    <li>역사관 안은 전시 설명이 이미 있으므로 가이드는 맥락만 잡아 줍니다. 단체가 멈춰 설 자리가 좁은 곳이 많아, 입구와 마당에서 미리 설명한 뒤 들어가는 편이 좋습니다.</li>
+    <li>지하 옥사와 사형장 앞에서는 길게 서서 설명하지 않습니다. 뒤에 오는 팀과 겹칩니다.</li>
+    <li>경건한 분위기의 장소입니다. 큰 목소리와 웃음, 사형장 앞에서의 기념사진은 삼가도록 안내하십시오.</li>
+  </ul>
+
+  <h3 id="s6-5">운영시간·휴무·요금·예약</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">운영시간</th><td>3~10월 09:30~18:00, 11~2월 09:30~17:00(원고). 입장 마감은 관람 종료 30분 전입니다. <span class="tag">확인 필요</span></td><td>서대문형무소역사관 공식 안내(서대문구)</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">휴무</th><td>월요일, 1월 1일, 설날과 추석 당일(원고). <span class="tag">확인 필요</span></td><td>서대문형무소역사관 공식 안내(서대문구)</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">요금</th><td>일반 3,000원, 청소년·군인 1,500원, 어린이 1,000원. 65세 이상과 6세 이하, 장애인, 국가유공자는 무료(원고). 자주 바뀔 수 있습니다. <span class="tag">확인 필요</span></td><td>서대문형무소역사관 공식 안내(서대문구)</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">예약</th><td>단체 입장·해설 예약 필요 여부는 원고에 없습니다. <span class="tag">확인 필요</span></td><td>서대문형무소역사관 공식 안내(서대문구)</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">위치·교통</th><td>서울 서대문구 통일로 251. 지하철 3호선 독립문역 5번 출구에서 걸어서 갑니다(원고).</td><td>서울시 미디어허브 기사, 역사관 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">개방 구역</th><td>지하 옥사, 사형장, 여옥사 내부의 개방 범위는 원고에 없습니다. <span class="tag">확인 필요</span></td><td>서대문형무소역사관 공식 안내, 현장</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-7"><span class="num">7</span>영어 용어</h2>
+  <h3 id="s7-1">감옥과 시설</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <thead><tr><th scope="col">우리말</th><th scope="col">영어</th></tr></thead>
+      <tbody>
+        <tr><td>서대문형무소역사관</td><td>Seodaemun Prison History Hall (Museum)</td></tr>
+        <tr><td>경성감옥</td><td>Gyeongseong Prison</td></tr>
+        <tr><td>서대문감옥</td><td>Seodaemun Prison</td></tr>
+        <tr><td>형무소</td><td>prison (colonial-era term)</td></tr>
+        <tr><td>구치소</td><td>detention center</td></tr>
+        <tr><td>교도소</td><td>correctional facility, prison</td></tr>
+        <tr><td>옥사</td><td>cell block</td></tr>
+        <tr><td>독방</td><td>solitary cell</td></tr>
+        <tr><td>보안과 청사</td><td>Security Division Building</td></tr>
+        <tr><td>중앙사</td><td>central guard post</td></tr>
+        <tr><td>지하 옥사</td><td>underground cells</td></tr>
+        <tr><td>사형장</td><td>execution ground</td></tr>
+        <tr><td>통곡의 미루나무</td><td>Wailing Poplar</td></tr>
+        <tr><td>시구문</td><td>corpse gate (Sigumun)</td></tr>
+        <tr><td>여옥사</td><td>women's prison building</td></tr>
+        <tr><td>한센병사</td><td>Hansen's disease ward</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-2">역사와 사람</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <thead><tr><th scope="col">우리말</th><th scope="col">영어</th></tr></thead>
+      <tbody>
+        <tr><td>일제강점기</td><td>Japanese colonial period (1910-1945)</td></tr>
+        <tr><td>통감부</td><td>Japanese Residency-General</td></tr>
+        <tr><td>조선총독부</td><td>Japanese Government-General of Korea</td></tr>
+        <tr><td>3·1운동</td><td>March 1st Movement</td></tr>
+        <tr><td>독립운동가</td><td>independence activist</td></tr>
+        <tr><td>순국선열</td><td>patriotic martyrs</td></tr>
+        <tr><td>민족대표 33인</td><td>the 33 national representatives</td></tr>
+        <tr><td>의병</td><td>righteous army</td></tr>
+        <tr><td>반민족행위특별조사위원회</td><td>Special Committee for the Investigation of Anti-National Activities</td></tr>
+        <tr><td>민주화운동</td><td>democratization movement</td></tr>
+        <tr><td>수형 기록카드</td><td>inmate record card</td></tr>
+        <tr><td>사적</td><td>Historic Site</td></tr>
+        <tr><td>원형 감옥</td><td>panopticon</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-3">독립문과 공원</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <thead><tr><th scope="col">우리말</th><th scope="col">영어</th></tr></thead>
+      <tbody>
+        <tr><td>독립문</td><td>Independence Gate (Dongnimmun)</td></tr>
+        <tr><td>영은문</td><td>Yeongeunmun Gate (Gate of Welcoming Imperial Grace)</td></tr>
+        <tr><td>주초</td><td>foundation stone</td></tr>
+        <tr><td>홍예문</td><td>arched gateway</td></tr>
+        <tr><td>이맛돌</td><td>keystone</td></tr>
+        <tr><td>독립협회</td><td>Independence Club</td></tr>
+        <tr><td>독립신문</td><td>The Independent (Dongnip Sinmun)</td></tr>
+        <tr><td>독립관</td><td>Independence Hall (Dongnipgwan)</td></tr>
+        <tr><td>모화관</td><td>Mohwagwan (Hall for Welcoming Chinese Envoys)</td></tr>
+        <tr><td>서대문독립공원</td><td>Seodaemun Independence Park</td></tr>
+        <tr><td>순국선열추념탑</td><td>Memorial Tower for Patriotic Martyrs</td></tr>
+        <tr><td>3·1독립선언기념탑</td><td>March 1st Declaration of Independence Monument</td></tr>
+        <tr><td>위패</td><td>memorial tablet</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-8"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 봅니다.</p>
+  <details class="col">
+    <summary>1. 이 감옥의 이름은 어떤 순서로 바뀌었고, 언제까지 감옥으로 쓰였나요?</summary>
+    <p>1908년 경성감옥, 서대문감옥, 1923년 서대문형무소, 1945년 서울형무소, 1961년 서울교도소, 1967년 서울구치소 순서이고, 1987년까지 약 80년 쓰였습니다. 1912년 개칭은 자료마다 갈립니다. (근거: 2절 연표, 3절 이름이 바뀐 연혁)</p>
+  </details>
+  <details class="col">
+    <summary>2. 사적 제324호는 무엇이고, 언제 지정되었나요?</summary>
+    <p>10·11·12옥사와 사형장이고, 1988년 2월 27일에 지정되었습니다. 세 옥사는 3·1운동으로 수감자가 늘면서 지어졌습니다. (근거: 1절 개요, 3절 옥사와 시설, 3절 폐쇄와 보존)</p>
+  </details>
+  <details class="col">
+    <summary>3. 10·11·12옥사의 구조는 무엇이고, 왜 파놉티콘이라 하나요?</summary>
+    <p>중앙 간수소를 중심으로 복도가 부채꼴로 퍼지고, 한 곳에서 여러 복도를 감시할 수 있습니다. 벤담이 구상한 원형 감시 시설과 같은 원리라서 원형 감옥, 파놉티콘 방식이라 부릅니다. (근거: 3절 옥사와 시설, 파놉티콘 구조)</p>
+  </details>
+  <details class="col">
+    <summary>4. 유관순에 대해 어디까지 확인된 사실로 말할 수 있나요?</summary>
+    <p>1920년 9월 28일 서대문감옥에서 18세로 순국했다는 날짜와 장소, 8번 방이 2013년에 복원되었다는 점입니다. 사인과 체포 경위는 자료마다 달라 말하지 않습니다. (근거: 3절 여옥사와 유관순, 3절 수감된 사람들)</p>
+  </details>
+  <details class="col">
+    <summary>5. 통곡의 미루나무 이야기는 어떻게 말해야 하나요?</summary>
+    <p>사형장으로 끌려가던 수감자들이 나무를 붙잡고 통곡했다는 이야기에서 이름이 붙었다고 역사관이 설명하므로 "~라고 전한다"로 말합니다. 1916년 사형장을 지을 때 두 그루를 심었다는 기록이 있지만 현재 나무가 그 나무인지는 확인하지 못했습니다. (근거: 3절 사형장과 통곡의 미루나무)</p>
+  </details>
+  <details class="col">
+    <summary>6. 독립문은 무엇을 허문 자리에 언제 세웠고, 왜 옮겨졌나요?</summary>
+    <p>중국 사신을 맞던 영은문을 허문 자리에 1896년 11월 21일 정초식을 열고 1897년 11월에 완공했습니다. 1979년 성산대로 공사로 약 70m 옮겨졌고, 영은문 주초 2개가 사적 제33호로 남아 있습니다. (근거: 2절 연표, 3절 독립문)</p>
+  </details>
+  <details class="col">
+    <summary>7. 해방 뒤의 서울형무소와 서울구치소에 대해 손님에게 어디까지 말하나요?</summary>
+    <p>"해방 뒤에도 정치적 이유로 구속된 사람들이 이곳에 수감되었다"까지만 말합니다. 반민특위 관련 인사, 한국전쟁기 부역 혐의자, 군사 정권기 정치범과 민주화운동 인사가 거론되지만 개별 사례는 확정하지 못했고, 평가는 하지 않습니다. (근거: 3절 해방 뒤의 서울형무소와 서울구치소)</p>
+  </details>
+  <details class="col">
+    <summary>8. 역사관은 언제 개관했고, 1988년 개장설은 무엇인가요?</summary>
+    <p>서울시와 구청 자료는 1998년 11월 5일입니다. 한국학중앙연구원 계열 자료에는 1988년 11월 5일과 1998년 11월 5일이 함께 나오므로 1998년을 씁니다. 1992년에는 서대문독립공원이 먼저 열렸습니다. (근거: 1절 개요, 3절 폐쇄와 보존)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-9"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">원고의 출처</h3>
+  <p class="col">본문은 「서울 주요 관광지 해설 자료」의 서대문형무소역사관 원고를 바탕으로 합니다. 1절의 여는 질문과 외울 것, 2절의 전환점과 시대별 이야기, 4절의 '다음 자리로', 5절의 30초 도입·3분 해설·꼬리 질문, 6절의 일정 가정과 운영 정보 표, 8절은 공부용으로 원고의 사실만 써서 새로 썼습니다.</p>
+
+  <h3 id="s9-2">참고 자료</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>개소, 이름 변천, 1987 이전, 1998 개관, 사적 지정, 관람 정보</td><td><a href="https://mediahub.seoul.go.kr/archives/2000948">서울시 미디어허브, 수난의 현장, 서대문형무소를 찾다</a></td></tr>
+        <tr><td>옥사 구조, 중앙사, 9옥사, 여옥사 8번 방 복원(2013), 전시 구성, 수형 기록 4,800여 명</td><td><a href="https://mediahub.seoul.go.kr/archives/2003879">서울시 미디어허브, 독립운동가들의 삶을 마주하는 곳, 서대문형무소역사관</a></td></tr>
+        <tr><td>10·11·12옥사의 증축 배경, 독립공원, 독립관, 추념탑</td><td><a href="https://mediahub.seoul.go.kr/archives/2000725">서울시 미디어허브, 항일운동의 역사와 마주하다</a></td></tr>
+        <tr><td>건립 규모, 수감자 수(1924), 민족대표 수감 사례</td><td><a href="https://mediahub.seoul.go.kr/archives/843398">서울시 미디어허브, 우리가 형무소를 가봐야 하는 이유</a></td></tr>
+        <tr><td>연혁, 건물 구성, 사형장 구조, 수감자</td><td><a href="https://dh.aks.ac.kr/~dh_edu/wiki/index.php/%EC%84%9C%EB%8C%80%EB%AC%B8%ED%98%95%EB%AC%B4%EC%86%8C">한국학중앙연구원 계열 위키, 서대문형무소</a></td></tr>
+        <tr><td>통곡의 미루나무, 시구문, 격벽장</td><td><a href="https://mediahub.seoul.go.kr/archives/1220148">서울시 미디어허브, 독립운동가들의 고통 전해져 서대문형무소역사관</a></td></tr>
+        <tr><td>독립문 규모, 이전, 설계자 설, 보수</td><td><a href="https://encykorea.aks.ac.kr/Article/E0015980">한국민족문화대백과사전, 독립문</a></td></tr>
+        <tr><td>독립문 건립 경위, 오얏꽃 무늬, 영은문 주초</td><td><a href="https://mediahub.seoul.go.kr/archives/747441">서울시 미디어허브, 독립문의 역사와 의미</a></td></tr>
+        <tr><td>독립관 연혁과 현재 건물</td><td><a href="https://encykorea.aks.ac.kr/Article/E0015971">한국민족문화대백과사전, 독립관</a></td></tr>
+        <tr><td>독립공원 개원, 재개원, 기념탑 이전</td><td><a href="https://mediahub.seoul.go.kr/archives/1503781">서울시 미디어허브, 서대문독립공원</a></td></tr>
+        <tr><td>유관순과 여옥사</td><td><a href="https://mediahub.seoul.go.kr/archives/2003857">서울시 미디어허브, 1919 기미년 그날의 외침이 서려 있는 곳</a></td></tr>
+        <tr><td>유관순 순국일(1920.9.28)</td><td><a href="https://encykorea.aks.ac.kr/Article/E0041268">한국민족문화대백과, 유관순</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-3">운영 정보</h3>
+  <p class="col">운영 정보 확인일: 2026-12-10. 6절의 운영시간·휴무·요금·예약은 원고에 있는 것만 적었고, 원고에 없거나 자주 바뀌는 것은 '확인 필요'로 두었습니다. 방문 전에 서대문형무소역사관의 공식 안내로 다시 확인합니다.</p>
+
+  <h3 id="s9-4">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 작가와 조건을 표시합니다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">작가</th><th scope="col">이용조건</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><td>서대문형무소역사관 옥사 건물</td><td>Noh Mun Duek</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>서대문형무소 역사전시관(옛 보안과 청사)</td><td>Noh Mun Duek</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>서대문형무소 옥사 내부 복도(2023년)</td><td>Dudva</td><td>CC0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>독립문 정면(2020년)</td><td>문화재청</td><td>공공누리 제1유형</td><td>Wikimedia Commons</td></tr>
+        <tr><td>서대문독립공원과 인왕산</td><td>MonasteryInwang</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 서대문형무소역사관</footer>
+
+</div>
+</div>
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
+</body>
+</html>

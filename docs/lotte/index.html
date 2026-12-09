@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="lotte">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgfcd61">
+<script src="../app/data.js?v=mxgfcd61" defer></script>
+<script src="../app/app.js?v=mxgfcd61" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>롯데월드타워·석촌호수 해설 · 출장 전 공부용</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+.toc .toc-title { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; font-weight: 700; }
+h4 { font-family: var(--font-head); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; margin: 0.5rem 0 0; }
+.note h4 { margin: 0; }
+details { border-top: 1px solid var(--line); padding-block: 0.6rem; }
+details summary { cursor: pointer; font-weight: 700; }
+details p { margin-top: 0.5rem; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media print { details { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">롯데월드타워·석촌호수</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="lotte">
+  <div class="g-hero"><img src="img/lt-tower.jpg" alt=""></div>
+  <h1 class="g-q long">한강 가운데 섬이었던 잠실에 555m 타워가 서고, 그 곁에 한성백제의 성과 병자호란의 비석이 함께 남아 있는 까닭은 무엇일까요?</h1>
+  <p class="g-lede">머리 사진에서 타워의 꼭대기를 보십시오. 위로 갈수록 가늘어지다가 맨 끝에서 갈라져 열린 모양입니다. 한국의 전통 도자기와 붓의 선에서 착안한 곡선형으로 소개되는 부분입니다. 이 555m 타워가 서 있는 땅은 반세기 전만 해도 한강 한가운데의 섬이었습니다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>잠실은 한강 가운데 섬이었습니다.</span></summary><p>1971년에 한강 물길을 막아 육지로 만들었고, 1978년 6월 매립이 끝났습니다. 남은 옛 송파강 구간이 석촌호수입니다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>기원전 18년부터 475년까지 한성백제가 이어졌습니다.</span></summary><p>이 일대는 그 중심지로 추정됩니다. 풍납토성은 왕성, 몽촌토성은 또 다른 성이나 궁성으로 보는 견해가 있습니다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1637년 인조가 삼전도에서 청 태종에게 항복했습니다.</span></summary><p>그 뒤 청의 요구로 1639년에 대청황제공덕비가 세워졌고, 지금은 사적 제101호입니다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>1988년 9월 17일 서울올림픽이 열렸습니다.</span></summary><p>개회식은 잠실 주경기장에서 했고, 올림픽공원 안에 몽촌토성이 함께 있습니다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>롯데월드타워는 555m, 123층입니다.</span></summary><p>2017년 4월 3일에 문을 열었고, 1988 올림픽 이후 개발된 잠실의 마지막 큰 그림 같은 건물입니다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 출장 전 공부용</p>
+  <h1>롯데월드타워·석촌호수</h1>
+  <p class="lede">잠실 한복판에 한성백제의 왕도, 병자호란의 비석, 1988 올림픽, 555m 초고층 타워가 겹쳐 있는 곳입니다.</p>
+  <figure>
+    <img src="img/lt-tower.jpg" width="960" height="467" alt="청담대교 쪽에서 본 롯데월드타워. 위쪽으로 가늘어지다 꼭대기가 갈라져 열린 모양">
+    <figcaption>청담대교 쪽에서 본 롯데월드타워
+      <span class="credit">사진: Ox1997cow · CC BY 3.0</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <p class="toc-title">차례</p>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인 필요</span> 표시는 자료마다 다르거나 방문 전에 공식 안내로 다시 확인해야 하는 내용입니다. 근거는 9절에 있습니다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-1"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  
+  <p class="col">이 장을 다 읽으면 이 질문에 "물길이 바뀐 땅, 2,000년의 시간, 올림픽 이후의 개발"이라는 세 겹의 이야기로 답할 수 있습니다. 답은 5절에서 직접 말해 봅니다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">송파구 잠실 일대는 한 장소에서 2,000년의 시간이 이어서 보이는 드문 곳입니다. 서쪽으로는 한성백제의 도성 후보지인 풍납토성과 몽촌토성이 있고, 호수 가에는 병자호란 항복 뒤에 세운 삼전도비가 있습니다. 호수 건너편에는 2017년에 문을 연 롯데월드타워가 서 있습니다. 이 모든 것이 반경 3km 안에 모여 있습니다.</p>
+  <p class="col">이곳의 땅 자체가 사연을 품고 있습니다. 잠실은 원래 한강 가운데의 섬이었고, 1970년대 초에 한강 물길을 막아 육지로 만들었습니다. 그때 옛 송파강의 중간 구간이 남아 지금의 석촌호수가 되었습니다. 손님에게는 "호수 위의 타워"를 보여 주는 동시에 "그 호수가 옛 강이었다"는 사실을 말씀하시면 이야기가 깊어집니다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>서울 송파구 잠실동·신천동(롯데월드타워), 송파구 잠실동·송파동 일대(석촌호수), 삼전동·방이동(삼전도비 옛터·올림픽공원)</td></tr>
+        <tr><th scope="row">롯데월드타워</th><td>높이 555m, 지상 123층, 지하 6층. 2017년 4월 3일 개장. 설계 Kohn Pedersen Fox(KPF)</td></tr>
+        <tr><th scope="row">전망대</th><td>서울스카이(Seoul Sky), 117층에서 123층. 541m 높이의 스카이 브리지 체험은 2020년에 시작</td></tr>
+        <tr><th scope="row">석촌호수</th><td>면적 약 217,850㎡, 평균 수심 약 4.5m. 송파대로를 기준으로 동호와 서호로 나뉨</td></tr>
+        <tr><th scope="row">삼전도비</th><td>사적 제101호. 정식 이름 대청황제공덕비. 1639년 건립. 높이 약 395cm</td></tr>
+        <tr><th scope="row">백제 유적</th><td>풍납토성(사적 제11호), 몽촌토성(사적 제297호), 석촌동 고분군(사적 제243호), 한성백제박물관(2012년 개관)</td></tr>
+        <tr><th scope="row">올림픽</th><td>1988 서울올림픽 1988년 9월 17일에서 10월 2일. 개회식은 잠실 주경기장, 올림픽공원은 평화의 문이 상징</td></tr>
+        <tr><th scope="row">교통</th><td>지하철 2호선·8호선 잠실역, 2호선 잠실나루역·종합운동장역, 8호선 석촌역·몽촌토성역, 9호선 한성백제역·올림픽공원역 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-2"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">잠실은 세 번 다른 땅이 되었습니다. 백제의 도읍 권역, 한강 가운데의 섬과 나루, 매립과 올림픽 뒤의 신도시입니다. 먼저 여섯 전환점을 보고, 연표와 시대별 이야기로 넘어갑니다. 한 사건을 깊게 다룬 이야기와 시대 구분 표는 3절에 있습니다.</p>
+
+  <h3 id="s2-1">전환점</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">전환점</th><th scope="col">무엇이</th><th scope="col">왜</th><th scope="col">지금 남은 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">475 한성 함락</th><td>고구려 장수왕이 한성을 공략해 한성백제가 끝남</td><td>삼국의 한강 유역 다툼</td><td>풍납토성, 몽촌토성, 석촌동 고분군</td></tr>
+        <tr><th scope="row">1637~1639 삼전도</th><td>인조의 항복, 삼전도비 건립</td><td>병자호란과 청의 요구</td><td>석촌호수 서호 가의 사적 제101호 비</td></tr>
+        <tr><th scope="row">1971~1978 매립</th><td>물막이로 잠실도가 육지가 되고 송파강 일부가 호수로 남음</td><td>강남 개발과 올림픽 부도심 계획</td><td>석촌호수, 송파나루터 표석</td></tr>
+        <tr><th scope="row">1981~1988 올림픽</th><td>개최권 획득, 주경기장·올림픽공원 조성, 대회 개최</td><td>서울의 국제 행사 유치</td><td>잠실 종합운동장, 올림픽공원, 평화의 문</td></tr>
+        <tr><th scope="row">1989~1990 롯데월드</th><td>실내 어드벤처와 호수 위 매직아일랜드 개장</td><td>올림픽 뒤 잠실의 상업·여가 개발</td><td>롯데월드 어드벤처</td></tr>
+        <tr><th scope="row">2009~2017 타워</th><td>건립 허용 확정, 2010년 공사 시작, 2017년 개장</td><td>서울공항 비행 안전 논쟁을 거쳐 허가</td><td>555m 롯데월드타워와 서울스카이</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-2">연표</h3>
+  <p class="col"><span class="tag">줄기</span>는 해설의 줄기로 삼을 사건입니다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">한성백제</th></tr>
+        <tr><td class="year">기원전 18</td><td>전승상 백제가 한강 유역에 건국. 도읍 위치는 풍납토성·몽촌토성 일대로 추정</td></tr>
+        <tr><td class="year">4세기</td><td>근초고왕 재위 346년에서 375년. 석촌동 3호분을 이 무렵 왕릉으로 보는 견해가 있음</td></tr>
+        <tr><td class="year">475</td><td>고구려 장수왕이 한성을 공략. 한성백제 종료. 개로왕이 전사했다고 전함 <span class="tag">줄기</span></td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">조선</th></tr>
+        <tr><td class="year">1439</td><td>세종 21년. 광주부가 남한산성에 설치되면서 도성과 남한산성을 잇는 삼전도 길목이 열렸다고 전함</td></tr>
+        <tr><td class="year">1520</td><td>중종 15년 대홍수로 잠실 쪽 물길이 바뀌어 섬이 되었다는 설이 있음 <span class="tag">확인 필요</span></td></tr>
+        <tr><td class="year">1636</td><td>12월 청이 침입하여 병자호란이 시작. 인조가 남한산성으로 피신</td></tr>
+        <tr><td class="year">1637</td><td>음력 1월 30일 인조가 삼전도에서 항복. 11월에 비를 세울 단 조성이 끝났다고 전함 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1639</td><td>인조 17년. 삼전도비(대청황제공덕비) 건립</td></tr>
+        <tr class="era colonial"><th colspan="2" scope="colgroup">일제강점기·해방 이후</th></tr>
+        <tr><td class="year">1895</td><td>삼전도비가 쓰러뜨려져 물에 묻힘</td></tr>
+        <tr><td class="year">1925</td><td>을축년 대홍수. 풍납토성 서벽이 무너지며 유물 출토. 송파장터 마을이 떠내려감</td></tr>
+        <tr><td class="year">1963</td><td>1월 21일 풍납토성 사적 제11호, 삼전도비 사적 제101호 지정</td></tr>
+        <tr><td class="year">1964</td><td>김원용의 풍납토성 첫 시굴 조사</td></tr>
+        <tr><td class="year">1971</td><td>한강 공유수면 매립 시작. 송파강 물막이 공사로 잠실도가 육지가 됨 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1975</td><td>석촌동 고분군 사적 제243호 지정</td></tr>
+        <tr><td class="year">1978</td><td>6월 매립 공사 완료. 남은 송파강 구간이 석촌호수가 됨 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1981</td><td>11월 26일 석촌호수 일대 공원 개원. 같은 해 서울이 올림픽 개최권 획득</td></tr>
+        <tr><td class="year">1984</td><td>잠실 주경기장 준공. 8월 올림픽공원 공사 시작</td></tr>
+        <tr><td class="year">1988</td><td>9월 17일 서울올림픽 개막. 올림픽공원 평화의 문 완공 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1989</td><td>7월 12일 롯데월드 어드벤처 개장</td></tr>
+        <tr><td class="year">1990</td><td>3월 매직아일랜드 개장</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">2000년대 이후</th></tr>
+        <tr><td class="year">2009</td><td>3월 31일 정부가 제2롯데월드(현 롯데월드타워) 건립을 허용하기로 확정. 서울공항 활주로 방향 3도 조정이 조건</td></tr>
+        <tr><td class="year">2010</td><td>삼전도비가 지금의 석촌호수 서호 가 자리로 이전되고 보호각이 설치됨(자료에 따라 2009년). 1월에는 롯데월드타워 공사가 시작됨</td></tr>
+        <tr><td class="year">2012</td><td>한성백제박물관 개관</td></tr>
+        <tr><td class="year">2014</td><td>10월 롯데월드몰·아쿠아리움 개장. 10월 14일부터 11월 14일까지 석촌호수에 러버덕 전시</td></tr>
+        <tr><td class="year">2017</td><td>4월 3일 롯데월드타워 개장 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2020</td><td>7월 서울스카이 스카이 브리지 운영 시작</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-3">시대별 이야기</h3>
+  <h4>한성백제: 강가의 왕도</h4>
+  <p class="col">기원전 18년부터 475년까지 이어진 한성백제의 중심이 지금의 송파구 일대였다는 데에 학계의 의견이 대체로 모입니다. 풍납토성과 몽촌토성 가운데 어느 쪽이 왕성인지는 지금도 연구가 이어집니다. 두 성과 고분군의 이야기는 3절에서 자세히 봅니다.</p>
+  <h4>조선: 나루와 항복의 땅</h4>
+  <p class="col">조선시대 송파는 한강 남쪽의 큰 나루였고, 삼전도는 도성과 남한산성을 잇는 길목이었습니다. 1637년 음력 1월 30일 인조가 이곳에서 항복했고, 1639년 비가 섰습니다. 비는 이후 여러 차례 묻히고 다시 세워졌습니다.</p>
+  <h4>매립과 올림픽: 섬이 신도시가 되다</h4>
+  <p class="col">1971년 물막이와 매립이 시작되어 1978년 6월에 끝났고, 송파강 일부가 석촌호수로 남았습니다. 잠실은 올림픽을 치를 부도심으로 설계되었고, 1984년 주경기장이 준공되었으며 1988년 9월 17일 대회가 열렸습니다.</p>
+  <h4>2000년대 이후: 타워의 시대</h4>
+  <p class="col">1989년 롯데월드 어드벤처가 열렸고, 2009년 제2롯데월드 건립 허용이 확정된 뒤 2017년 4월 3일 롯데월드타워가 개장했습니다. 2020년에는 스카이 브리지가 더해졌습니다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-3"><span class="num">3</span>깊이 읽기</h2>
+  <p class="col">장소 고유의 주제를 나누어 읽습니다. 순서는 옛 지리, 한성백제, 삼전도비, 잠실 개발사, 석촌호수, 롯데월드, 롯데월드타워, 1988 올림픽입니다. 2절에서 전환점으로 짚은 사건을 하나씩 깊게 다룹니다.</p>
+
+  <h3 id="s3-1">잠실의 옛 지리: 섬과 나루</h3>
+  <h4>잠실도와 송파강 <span class="han">蠶室島</span></h4>
+  <p class="col">지금 잠실에는 한강이 보이지 않지만, 원래는 한강 한가운데였습니다. 하중도(river island)였던 이곳은 부리도라고 불렸고, 여름 홍수 때마다 물에 잠겼습니다. 섬의 북쪽에는 신천강, 남쪽에는 송파강이 흘렀습니다. 한강 본류는 북쪽으로 흘렀고, 남쪽의 송파강은 그보다 작은 물길이었습니다.</p>
+  <p class="col">잠실이라는 이름은 누에를 치는 방, 곧 잠실(蠶室)에서 왔습니다. 한국학중앙연구원 백과사전은 조선 때 궁중에서 양잠을 장려하며 이곳에 뽕밭을 조성하고 잠실을 두었다고 설명합니다. 뽕나무 이야기에는 다른 설도 전합니다. 남산이 누에의 머리를 닮아 그 기운을 돋우려고 뽕나무를 심었다는 풍수 이야기입니다. 이것은 전승에 가까우므로 "그렇게도 전한다"고 소개하시면 됩니다.</p>
+  <p class="col">섬 위에는 세 마을이 있었다고 합니다. 새내(신천), 잠실, 부렴(부리섬)입니다. 지금 신천동이라는 지명과 석촌호수 이름의 바탕이 된 석촌리도 이 일대의 옛 지명입니다.</p>
+
+  <h4>송파나루와 삼전도 <span class="han">松坡津·三田渡</span></h4>
+  <p class="col">조선시대 송파는 한강 남쪽의 큰 나루였습니다. 도성에서 광주, 이천, 강원도로 가는 길목이었고, 강을 따라 목재와 물자가 오갔습니다. 삼전도는 세종 21년(1439)에 광주부가 남한산성에 설치되면서 도성과 남한산성을 곧바로 잇기 위해 열린 나루라고 전합니다. 삼전도를 한강나루, 노들나루와 함께 경강 3진의 하나로 설명하는 자료도 있습니다.</p>
+  <p class="col">조선 후기에는 삼전도보다 송파나루가 더 번성했습니다. 송파진이 설치되었고, 송파장은 전국 15대 향시 가운데 하나로 꼽혔으며 우시장으로도 유명했습니다. 이 장터 문화 속에서 송파산대놀이가 자리 잡았습니다. 서울·경기 지방 산대도감 계통 탈놀이의 한 갈래이고, 지금은 국가무형유산입니다.</p>
+  <p class="col">1925년 을축년 대홍수가 송파장터 마을을 쓸어 갔고, 주민들은 송파동 일대로 옮겨 갔습니다. 1960년대까지는 뚝섬과 송파를 잇는 정기선이 다녔지만, 강남 개발과 샛강 매립으로 사라졌습니다. 지금 석촌호수 동호 남쪽 끝에 송파나루터 표석이 남아 있습니다.</p>
+
+  <h3 id="s3-2">한성백제의 도읍 후보지</h3>
+  <p class="col">한성백제는 전승상 기원전 18년에 시작해 475년 고구려의 공격으로 한성이 무너질 때까지 약 500년 이어졌습니다. 그 중심이 지금의 송파구 일대였다는 데에 학계의 의견이 대체로 모입니다. 다만 풍납토성과 몽촌토성 가운데 어느 쪽이 왕성인지, 두 성의 역할은 무엇인지는 지금도 연구가 이어지는 주제입니다. 손님에게는 "연구가 진행 중인 후보지"라고 소개하시면 안전합니다.</p>
+
+  <h4>풍납토성 <span class="han">風納土城</span></h4>
+  <figure>
+    <img src="img/lt-pungnap.jpg" width="960" height="638" loading="lazy" alt="풀이 덮인 풍납토성의 흙 성벽">
+    <figcaption>풍납토성 성벽
+      <span class="credit">사진: Saigen Jiro · CC0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>지정:</strong> 사적 제11호. 1936년에 고적 제27호로 지정된 적이 있고, 1963년 1월 21일 사적으로 다시 지정되었습니다.</li>
+    <li><strong>규모:</strong> 한강에 닿은 장타원형입니다. 남아 있는 성벽 둘레는 약 2.1km입니다. 서쪽 성벽이 유실되어 본래는 약 3.5km에서 3.7km로 추정합니다. 자료마다 차이가 있으므로 "원래는 3.5km 안팎"이라고 말씀하시면 됩니다. 동쪽 성벽은 너비 43m, 높이 11m 이상으로 확인되었습니다.</li>
+    <li><strong>쌓은 방법:</strong> 흙을 층층이 다져 쌓는 판축(rammed earth) 기법입니다. 성벽 안에는 나뭇잎과 풀 같은 식물 재료를 흙과 번갈아 깐 부엽층(leaf layer)이 있습니다. 백제 성곽의 대표 토목 기술로 알려져 있습니다.</li>
+    <li><strong>발견:</strong> 1925년 을축년 대홍수로 서벽이 무너지며 청동 자루솥, 금귀고리 등이 나와 학계가 주목했습니다. 1964년 김원용이 첫 시굴 조사를 했습니다.</li>
+    <li><strong>1997년 발굴:</strong> 1997년 1월 풍납동의 아파트 신축 부지에서 백제 토기가 나오면서 긴급 발굴이 이루어졌습니다. 이후 경당지구에서 대형 건물터(44호), 왕실 우물로 추정하는 유구(206호) 등이 조사되었습니다. 중국제 도자기, 낙랑·부여·왜·가야 계통 유물이 함께 나와 당시 백제의 교류 범위를 보여 줍니다.</li>
+  </ul>
+  <p class="col">이 발굴 때문에 "서울의 왕성이 풍납토성"이라는 견해가 힘을 얻었습니다. 한편 몽촌토성에서도 궁(宮) 자가 새겨진 토기가 나와 왕궁 존재의 근거로 소개됩니다. 두 곳 모두 한성백제 왕도의 일부였다고 보는 견해도 있습니다.</p>
+
+  <h4>몽촌토성 <span class="han">夢村土城</span></h4>
+  <figure>
+    <img src="img/lt-mongchon.jpg" width="960" height="638" loading="lazy" alt="물이 흐르는 해자와 그 위로 이어진 몽촌토성의 성벽">
+    <figcaption>몽촌토성 성벽과 해자
+      <span class="credit">사진: Saigen Jiro · CC0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>지정:</strong> 사적 제297호. 국가유산청 자료에는 1982년 지정으로 나옵니다.</li>
+    <li><strong>규모:</strong> 둘레 약 2.7km입니다. 구릉을 이용해 쌓았고, 성 안팎으로 해자 구실을 하는 성내천이 흐릅니다. 성 아래에는 나무로 만든 목책이 복원되어 있습니다.</li>
+    <li><strong>올림픽과의 관계:</strong> 올림픽공원을 만들던 때 이 토성이 발견되었습니다. 공사가 잠깐 멈추었고, 유적과 공원이 함께 가기로 정했습니다. 토성은 공원 전체 면적의 4분의 1을 차지한다고 합니다.</li>
+    <li><strong>성격:</strong> 풍납토성을 평소에 사는 평지 도성, 몽촌토성을 비상시에 대비한 방어 성으로 설명하는 자료가 많습니다. 확정된 정설은 아닙니다.</li>
+  </ul>
+
+  <h4>석촌동 고분군 <span class="han">石村洞古墳群</span></h4>
+  <figure>
+    <img src="img/lt-seokchon-tomb.jpg" width="960" height="636" loading="lazy" alt="돌을 쌓아 올린 석촌동 고분군 2호분">
+    <figcaption>석촌동 고분군 2호분
+      <span class="credit">사진: Saigen Jiro · CC0</span></figcaption>
+  </figure>
+  <p class="col">석촌동 고분군은 한성백제 지배층의 무덤으로 보는 돌무지무덤(stone-mound tomb, 적석총) 무리입니다. 1975년 사적 제243호로 지정되었습니다. 일제강점기 기록에는 300기에 가까운 무덤이 있었다고 하나, 개발로 대부분 없어지고 지금은 8기 안팎이 확인된다는 설명이 서울시 자료에 있습니다.</p>
+  <ul class="col">
+    <li><strong>3호분:</strong> 동서 약 50.8m, 남북 약 48.4m, 높이 약 4.5m입니다. 지금은 3단으로 복원되어 있지만 원래는 7단 정도였을 것으로 봅니다. 4세기 후반의 왕릉으로 추정하고, 근초고왕(재위 346~375)의 무덤이라는 견해도 있습니다. 이것은 학설이므로 "그렇게 보는 견해가 있다"고 말씀하시기 바랍니다.</li>
+    <li><strong>고구려와의 관계:</strong> 이 돌무지무덤은 만주 지안(집안)의 고구려 무덤과 닮았습니다. 백제 왕실이 고구려 계통에서 나왔다는 건국 이야기와 이어서 해석되곤 합니다.</li>
+    <li><strong>2015년 이후 발굴:</strong> 2015년 1호분 북쪽에 작은 싱크홀이 생기면서 긴급 조사가 시작되었습니다. 여러 무덤이 이어 붙은 연접식 적석총과 화장한 인골이 확인되었습니다. 백제 무덤에서 화장 인골이 처음 확인된 사례라고 소개됩니다. 한성백제박물관이 현장박물관 형태로 현장을 공개한 적이 있습니다.</li>
+  </ul>
+
+  <h4>한성백제박물관 <span class="han">Hanseong Baekje Museum</span></h4>
+  <figure>
+    <img src="img/lt-hanseong-museum.jpg" width="960" height="720" loading="lazy" alt="올림픽공원 안에 있는 한성백제박물관 건물">
+    <figcaption>한성백제박물관
+      <span class="credit">사진: Asfreeas · CC BY-SA 3.0</span></figcaption>
+  </figure>
+  <p class="col">2012년에 올림픽공원 안, 몽촌토성 바로 곁에 문을 열었습니다. 주소는 위례성대로 71입니다. 선사시대부터 조선시대까지 서울의 유물을 보여 주고, 특히 한성백제 상설 전시가 중심입니다. 풍납토성, 몽촌토성, 석촌동 고분군에서 나온 유물과 모형을 한자리에서 볼 수 있습니다. 시간이 충분한 손님에게는 잠실 일정 전후에 넣을 만합니다.</p>
+
+  <h4>세 유적 비교</h4>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">풍납토성</th><th scope="col">몽촌토성</th><th scope="col">석촌동 고분군</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">지정</th><td>사적 제11호</td><td>사적 제297호</td><td>사적 제243호</td></tr>
+        <tr><th scope="row">성격</th><td>평지 토성. 왕성설이 유력하게 거론됨</td><td>구릉 토성. 방어 성 또는 궁성</td><td>돌무지무덤 등 왕과 귀족의 무덤</td></tr>
+        <tr><th scope="row">규모</th><td>현존 둘레 약 2.1km, 원래 3.5km 안팎 추정</td><td>둘레 약 2.7km</td><td>3호분은 한 변 약 50m</td></tr>
+        <tr><th scope="row">볼 곳</th><td>성벽 일부와 경당역사공원</td><td>올림픽공원 안 산책로</td><td>석촌동 고분군 공원</td></tr>
+        <tr><th scope="row">대표 사건</th><td>1925년 홍수, 1997년 발굴</td><td>올림픽공원 조성 중 발견</td><td>2015년 싱크홀 뒤 발굴</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-3">삼전도 항복과 삼전도비</h3>
+  <p class="col">삼전도비 이야기는 손님이 가장 자주 묻는 대목 중 하나입니다. 평가를 덧붙이지 않고 사실과 날짜만 전하시기 바랍니다.</p>
+  <figure>
+    <img src="img/lt-samjeondo.jpg" width="940" height="1400" loading="lazy" alt="거북 받침 위에 선 삼전도비와 그 옆에 비석 없이 놓인 거북 받침 하나. 둘레에 철제 울타리가 있다">
+    <figcaption>보호각이 생기기 전, 울타리 안에 서 있던 무렵의 삼전도비. 왼쪽 앞은 비석 없이 남은 거북 받침입니다(촬영 연도는 사진 정보에 없음).
+      <span class="credit">사진: Kang Byeong Kee · CC BY 3.0</span></figcaption>
+  </figure>
+  <h4>항복의 경과 <span class="han">丙子胡亂</span></h4>
+  <p class="col">1636년 12월 청 태종이 군대를 이끌고 조선에 쳐들어왔습니다. 인조는 강화도로 가려 했지만 길이 막혀 남한산성으로 들어갔습니다. 성에서 버티던 인조는 1637년 음력 1월 30일 성의 서문으로 나와 청 태종이 본부를 두고 있던 삼전도로 향했습니다. 그곳에서 삼배구고두의 예, 곧 세 번 절하고 아홉 번 머리를 조아리는 의례를 행하고 항복했습니다. 두 왕자는 인질로 청에 끌려갔습니다. 병자호란의 전체 경과는 남한산성과 병자호란 관련 자료를 참고하시기 바랍니다.</p>
+  <h4>비의 건립 <span class="han">大淸皇帝功德碑</span></h4>
+  <p class="col">청은 조선이 군신 관계를 맺었음을 대외에 알리려고 승전을 기념하는 비를 세우도록 요구했습니다. 1637년 11월에 비를 세울 단이 완성되었고, 청 사신이 확인했다고 전합니다. 비문은 이경석 등에게 맡겨졌고, 청이 이경석의 글을 받아들였습니다. 비는 인조 17년인 1639년에 세워졌습니다. 정식 이름은 대청황제공덕비(大淸皇帝功德碑)입니다.</p>
+  <ul class="col">
+    <li><strong>크기와 모양:</strong> 높이 약 395cm, 너비 약 140cm입니다. 거북 모양 받침(귀부)과 용을 새긴 머릿돌(이수)을 갖춘 형식입니다.</li>
+    <li><strong>글자:</strong> 앞면에는 왼쪽에 몽골 문자, 오른쪽에 만주 문자가 있고, 뒷면에는 한문이 새겨져 있습니다. 같은 내용을 세 가지 문자로 새긴 비석으로 알려져 있어, 17세기 만주어와 몽골어 연구에도 쓰입니다. 비 위쪽의 제목은 전서체로 쓰였습니다.</li>
+  </ul>
+  <h4>이후의 곡절</h4>
+  <p class="col">이 비는 몇 번 땅에 묻히고 다시 세워졌습니다. 아래 표에 정리합니다. 연도는 자료마다 조금씩 다르므로, 같이 적은 사항은 서울시 영상 자료와 국가유산 자료를 맞춘 것입니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">시기</th><th scope="col">내용</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1895년</th><td>청일전쟁 뒤 고종의 명으로 쓰러뜨려 물에 묻었다고 전함</td></tr>
+        <tr><th scope="row">1917년</th><td>조선총독부가 원래 자리에 다시 세움. 1913년이라는 자료도 있음</td></tr>
+        <tr><th scope="row">1956년</th><td>문교부가 땅에 묻음</td></tr>
+        <tr><th scope="row">1963년</th><td>1월 21일 사적 제101호 지정</td></tr>
+        <tr><th scope="row">이후</th><td>송파대로 확장 등으로 자리를 옮김. 한때 삼전동 어린이 놀이터 안에 있었다는 설명이 있음 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">2010년</th><td>원래 자리에 가까운 석촌호수 서호 가로 이전하고 보호각을 설치함. 국가유산 디지털 서비스에는 2009년 이전, 2015년 보호각 재설치로 적혀 있어 연도가 갈림</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="terms-box col"><p><strong>설명할 때 주의할 점</strong></p><ul>
+    <li>"치욕"처럼 평가하는 말보다 "무슨 일이 있었고 비는 무엇인지"를 먼저 말씀하세요.</li>
+    <li>소재지 표기가 잠실동 47, 삼전동, 석촌동으로 자료마다 다릅니다. 손님에게는 "석촌호수 서호 동북쪽 가"라고 말씀하시면 헷갈리지 않습니다.</li>
+    <li>비가 왜 지금도 서 있느냐는 질문이 나오면, 사적으로 지정되어 보존되는 문화유산이라는 사실을 먼저 답하세요.</li>
+  </ul></div>
+
+  <h3 id="s3-4">잠실 개발사: 섬에서 신도시로</h3>
+  <h4>왜 메웠는가</h4>
+  <p class="col">1960년대 서울은 한강 이남으로 뻗어 나가야 했습니다. 1969년 여의도와 한강 개발 구상에서 잠실을 주변 물을 메워 육지와 이을 계획이 처음 나옵니다. 1970년 12월의 잠실 종합계획은 약 210만 평에 약 10만 명이 살게 하고, 그 안에 경기장 단지 약 15만 평을 넣는 내용이었습니다. 1971년 6월 공유수면 매립이 공식적으로 시작되었습니다. 착공 날짜는 자료마다 2월, 4월, 6월로 나뉘는데, 서울시 기록 자료는 6월을 씁니다.</p>
+  <h4>어떻게 메웠는가</h4>
+  <p class="col">핵심은 두 물길을 다르게 다룬 것입니다. 한강 본류가 흐르던 북쪽의 신천강 쪽은 한강 쪽으로 물길을 돌리고 넓혔습니다. 남쪽의 송파강은 물막이를 하고 대부분 메웠습니다. 서울시 자료에 따르면 매립은 1978년 6월에 끝났고, 송파강의 중간 일부가 호수로 남았습니다. 백과사전은 1971년 매립으로 잠실도가 약 2.5㎢의 육지가 되었고, 1973년의 종합개발계획으로 개발 면적이 약 11.2㎢로 늘어났다고 적습니다. <span class="tag">확인 필요</span></p>
+  <h4>무엇을 지었는가</h4>
+  <ul class="col">
+    <li><strong>행정:</strong> 잠실은 원래 성동구(1963)에 속했다가 강남구(1975), 강동구(1979)를 거쳐 1988년 송파구에 편입되었습니다.</li>
+    <li><strong>"올림픽 타운":</strong> 1974년 7월 개발 계획을 고쳐 25만 명이 사는 부도심으로 키우기로 했고, 잠실을 올림픽을 치를 도시로 설계했습니다.</li>
+    <li><strong>종합운동장:</strong> 1975년 기본계획, 1977년 11월 주경기장 착공, 1984년 9월 준공. 약 10만 석 규모로 계획된 큰 경기장입니다. 실내체육관은 1979년, 실내수영장은 1980년, 야구장은 1982년에 완공되었습니다.</li>
+    <li><strong>배경:</strong> 서울은 1966년 아시안게임 개최권을 얻었다가 경기장이 부족해 1968년에 반납한 적이 있습니다. 잠실 종합운동장은 그 아쉬움에서 이어진 계획입니다.</li>
+  </ul>
+  <p class="col">강남 개발 전체의 큰 그림은 코엑스와 강남 장에서 다룹니다. 이 장에서는 잠실만 다루시면 됩니다.</p>
+
+  <h3 id="s3-5">석촌호수</h3>
+  <figure>
+    <img src="img/lt-seokchon-lake.jpg" width="960" height="540" loading="lazy" alt="벚꽃이 핀 석촌호수와 호수 가의 산책길">
+    <figcaption>벚꽃 핀 석촌호수(2021년)
+      <span class="credit">사진: Hyeonyoung Lee 21 · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <h4>호수의 탄생과 모습</h4>
+  <p class="col">석촌호수는 사람이 판 연못이 아닙니다. 옛 송파강의 일부가 매립 과정에서 남은 것입니다. 면적은 약 217,850㎡, 평균 수심은 약 4.5m입니다. 송파대로를 경계로 동호와 서호로 나뉘며, 서호가 조금 더 큽니다(약 112,065㎡). 호수 둘레에는 산책로가 있고, 두 호수는 잠실호수교 아래에서 걷는 길로 이어집니다. 호수 이름은 송파강, 잠실호 같은 이름이 거론되다가 석촌리의 이름에서 따와 정해졌다고 합니다.</p>
+  <p class="col">호수 가 공원은 1981년 11월 26일에 열렸습니다. 서호 쪽에는 서울놀이마당(1984년 완공, 객석 약 1,500석)이 있습니다.</p>
+  <h4>봄의 벚꽃, 가을의 공공미술</h4>
+  <ul class="col">
+    <li><strong>벚꽃:</strong> 석촌호수의 벚꽃길은 서울의 대표 봄 명소 가운데 하나입니다. 해마다 벚꽃축제가 열립니다. 개화 시기는 해마다 다르므로 일정 전에 확인하시기 바랍니다.</li>
+    <li><strong>러버덕:</strong> 2014년 10월 14일부터 11월 14일까지 네덜란드 작가 플로렌타인 호프만(Florentijn Hofman)의 대형 고무오리 조형물이 동호에 떠 있었습니다. 롯데그룹이 롯데월드몰 개장을 기념해 들여온 전시입니다. 방문객은 약 480만에서 500만 명으로 보도되었고, 크기도 높이 16.5m라는 기사와 19.8m라는 기사가 엇갈립니다. 2022년에도 다시 전시된 바 있습니다.</li>
+    <li><strong>그 밖의 전시:</strong> 호수 위 대형 조형물과 공연이 가끔 열립니다. 시즌마다 달라지므로 손님에게는 "때때로 공공미술이 열리는 호수"라고만 소개하세요.</li>
+  </ul>
+  <h4>수위 이야기</h4>
+  <p class="col">호수의 물은 지하수와 한강 물을 끌어와 채웁니다. 2010년에서 2013년 사이 평균 수위가 4.63m에서 4.17m로 낮아졌고, 약 400만 톤의 물이 빠져나갔다고 합니다. 서울시는 롯데월드타워와 지하철 9호선 지하 공사의 영향으로 보았습니다. 2015년에는 평균 수위가 4.8m로 회복되었습니다. 이 일은 호수와 타워가 땅속에서 이어져 있음을 보여 줍니다.</p>
+  <p class="col">또한 호수는 2001년에 송파구가 관광지로 지정하고 수질 개선에 들어가기 전까지 악취 문제를 겪었습니다. 지금 걷기 좋은 길은 이런 정비 위에 있습니다.</p>
+
+  <h3 id="s3-6">롯데월드 어드벤처</h3>
+  <figure>
+    <img src="img/lt-lotte-world.jpg" width="960" height="527" loading="lazy" alt="석촌호수 위 섬에 자리한 매직아일랜드와 뒤로 솟은 롯데월드타워">
+    <figcaption>석촌호수 위 롯데월드 매직아일랜드와 롯데월드타워
+      <span class="credit">사진: kallerna · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <p class="col">롯데월드는 1989년 7월 12일 실내 테마파크 어드벤처로 문을 열었습니다. 영문 위키백과는 건설이 1985년에 시작되었다고 적습니다. 1990년 3월 24일에는 호수 위에 야외 놀이공원 매직아일랜드가 열렸습니다. 한 자료는 어드벤처 개장일을 5월로 적는 등 연도 아래 날짜가 갈립니다. 7월 12일이 가장 많이 쓰입니다.</p>
+  <ul class="col">
+    <li><strong>구성:</strong> 지붕이 덮인 실내의 어드벤처와, 호수 안 섬 위의 매직아일랜드가 다리로 이어집니다. 겨울에도 비가 와도 운영하는 점이 특징입니다.</li>
+    <li><strong>규모:</strong> 영문 위키백과 기준 부지 약 128,246㎡, 놀이기구 40여 종. 2023년 방문객은 약 510만 명으로 집계됩니다.</li>
+    <li><strong>외국인 손님:</strong> 2012년 외국인 비율은 약 10%였습니다.</li>
+    <li><strong>개장 당시:</strong> 입장료가 어른 4,500원으로 다른 놀이공원보다 비싸다는 말이 있었습니다.</li>
+  </ul>
+
+  <h3 id="s3-7">롯데월드타워</h3>
+  <h4>숫자로 보기</h4>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">높이</th><td>555m. 대한민국에서 가장 높은 건물이고 OECD 국가 중 가장 높습니다</td></tr>
+        <tr><th scope="row">층수</th><td>지상 123층, 지하 6층</td></tr>
+        <tr><th scope="row">연면적</th><td>약 304,081㎡. 엘리베이터 61대</td></tr>
+        <tr><th scope="row">설계</th><td>Kohn Pedersen Fox Associates(KPF). 구조 설계는 Leslie E. Robertson Associates</td></tr>
+        <tr><th scope="row">공사</th><td>2010년 1월 22일 공사 시작, 2016년 12월 22일 준공으로 소개되며, 2017년 4월 3일 개장</td></tr>
+        <tr><th scope="row">꼭대기 장식부</th><td>107층에서 123층을 덮는 높이 약 120m의 강철 격자 구조. 2016년 3월 17일 완성</td></tr>
+        <tr><th scope="row">용도</th><td>저층 롯데월드몰, 14~38층 오피스, 42~101층 시그니엘 호텔·레지던스, 117~123층 전망대</td></tr>
+        <tr><th scope="row">설계 조건</th><td>지진 규모 9, 풍속 초속 80m까지 견디도록 설계되었다고 소개됨</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h4>설계 모티프</h4>
+  <p class="col">한국 자료들은 이 타워를 한국의 전통 도자기와 붓의 선에서 착안한 곡선형으로 소개합니다. 영문 자료는 동양의 붓 모양에 바탕을 둔 설계라고 적습니다. 아래에서 위로 가며 서서히 가늘어지고, 위쪽 끝은 갈라져 열린 모양입니다. 손님에게는 "한국 도자기의 부드러운 선을 하늘로 세운 모양"이라고 짧게 말씀하시면 됩니다. 건축가의 직접 설명이 아닌 소개 자료를 인용한 것이므로, 그렇게 소개된다는 투로 말씀하시기 바랍니다.</p>
+  <p class="col">에너지 면에서는 땅속 약 200m까지 박은 지열관 720개와 한강물을 이용한다고 소개됩니다.</p>
+  <h4>서울스카이</h4>
+  <ul class="col">
+    <li><strong>층:</strong> 117층에서 123층. 117~118층은 입구, 118층에는 바닥이 유리인 스카이 데크가 있습니다. 119~120층은 스카이 테라스, 121~122층은 카페와 상점, 123층은 라운지입니다.</li>
+    <li><strong>높이:</strong> 최상층 전망 높이를 499m 또는 500m로 소개합니다. 자료마다 약간 달라 "약 500m"라고 하시면 안전합니다.</li>
+    <li><strong>스카이 브리지:</strong> 타워 꼭대기의 갈라진 구조물 사이를 잇는 다리를 걷는 체험입니다. 지상 541m 높이이며 2020년 7월에 운영이 시작되었습니다. 541m는 뉴욕 원월드트레이드센터의 높이와 비슷하다고 영문 자료가 설명합니다.</li>
+    <li><strong>운영 정보:</strong> 시간과 요금, 예약 방식은 자주 바뀝니다. 방문 전에 공식 누리집에서 확인하세요. <span class="tag">확인 필요</span></li>
+  </ul>
+  <h4>건설을 둘러싼 논쟁</h4>
+  <p class="col">롯데월드타워는 오랫동안 "제2롯데월드"로 불렸고, 건립 허가 자체가 큰 논쟁거리였습니다. 쟁점은 타워 가까이에 있는 성남 서울공항(군 공항)의 비행 안전이었습니다. 아래는 보도와 공식 기록에서 확인되는 사실만 정리한 것입니다.</p>
+  <ul class="col">
+    <li>2007년에는 높이를 203m로 제한하는 결정이 있었습니다. 2009년에 이 제한은 철회되었습니다.</li>
+    <li>2009년 1월 정부 실무위원회가 서울공항 동편 활주로의 방향을 3도 바꾸는 안으로 허용 방향을 잡았고, 2009년 3월 31일 본회의에서 건축 허용이 확정되었습니다. 안전시설 설치 비용은 롯데가 부담하는 조건이었습니다.</li>
+    <li>비행 안전성 검증 용역이 9일 만에 끝났다는 점, 항로 가까이에 이렇게 높은 건물이 선 전례가 없다는 점 등이 비판으로 제기되었습니다.</li>
+    <li>2018년 12월 감사원은 행정협의 과정에서 서울공항의 비행 안전성이나 작전 수행 능력이 저해되었다는 근거를 찾지 못했다고 밝혔습니다. 다만 조종사의 심리적 불안에 대한 대책은 미흡했다고 지적했고, 조종사 설문에서 54%가 불안을 느낀다고 답했습니다.</li>
+  </ul>
+  <p class="col">공사 중에는 2013년에서 2014년 사이 근로자 3명이 숨졌다고 영문 자료가 전하며, 2016년 책임자에게 집행유예 판결이 있었다고 합니다. 이 내용을 투어 중에 먼저 꺼낼 필요는 없고, 손님이 물으면 "건립 허가와 안전 문제로 논쟁이 있었다"는 정도로 사실만 답하세요.</p>
+  <div class="terms-box col"><p><strong>타워 설명 요령</strong></p><ul>
+    <li>높이 "555"는 한국의 가장 높은 건물이라는 점과 함께 말씀하시면 기억하기 쉽습니다.</li>
+    <li>세계 순위는 자료마다 3위, 5위, 6위로 다르게 소개됩니다. 건물 높이 기준과 전망대 높이 기준이 섞여 있기 때문입니다. 순위는 말하지 말고 높이만 말씀하세요.</li>
+    <li>엘리베이터 속도 같은 수치는 자료마다 달라 공식 확인 전에는 쓰지 않는 편이 좋습니다.</li>
+  </ul></div>
+
+  <h3 id="s3-8">1988 서울올림픽과 올림픽공원</h3>
+  <h4>대회 개요</h4>
+  <p class="col">제24회 올림픽은 1988년 9월 17일부터 10월 2일까지 16일간 열렸습니다. 서울과 경기도, 부산·대구·광주·대전 등 6개 시도의 경기장 34곳이 쓰였습니다. 서울이 개최권을 얻은 것은 1981년입니다. 개회식은 잠실 주경기장에서 열렸고, 슬로건은 "세계는 서울로, 서울은 세계로", 공식 주제는 "화합과 전진"이었습니다. 참가국은 160개국이 가장 많이 쓰이는 숫자입니다. 냉전 시기에 수교하지 않은 사회주의권 국가들이 많이 참가했다는 점이 큰 특징으로 평가됩니다. 북한과 쿠바 등 일부 국가는 참가하지 않았습니다. 한국은 금메달 12개로 종합 4위였습니다.</p>
+  <h4>올림픽공원</h4>
+  <p class="col">1970년 아시안게임을 대비해 지금의 올림픽공원 땅이 경기장 후보지로 지정된 적이 있으나, 예산 문제로 계획이 없었습니다. 1981년 올림픽 유치가 확정되고 1982년 6월 대규모 체육공원으로 정했습니다. 1983년 2월 총리 지시로 서울시가 부지를 사들이고 1984년 8월 27일 공사를 시작했으며, 그해 12월 이름이 올림픽공원으로 정해졌습니다. 총사업비는 약 1,581억 원이었습니다. 6개 경기장(사이클, 역도, 펜싱, 체조, 수영, 테니스), 올림픽회관, 체육학교, 야외공연장, 몽촌토성이 한 공원에 있습니다.</p>
+  <h4>평화의 문 <span class="han">Gate of World Peace</span></h4>
+  <ul class="col">
+    <li><strong>설계:</strong> 건축가 김중업. 완공을 보지 못하고 1988년에 세상을 떠났다고 전합니다.</li>
+    <li><strong>규모:</strong> 높이 24m, 폭 37m, 전면 길이 62m라고 서울시 자료에 나옵니다. 지붕 형태는 한국 전통 건축에서 가져왔고, 지붕 아래에는 고구려 고분벽화 사신도에서 따온 청룡, 백호, 주작, 현무가 단청으로 그려져 있습니다.</li>
+    <li><strong>공사:</strong> 1987년 1월 착공, 1988년 7~8월 완공으로 자료마다 약간 다릅니다.</li>
+  </ul>
+  <p class="col">올림픽공원은 몽촌토성이 한가운데에 있어, 올림픽의 기억과 백제 유적을 한 번에 보여 줄 수 있는 곳입니다. 잠실 주경기장 이야기와 이어 말씀하시면 좋습니다.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-4"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">모든 곳을 하루에 다 보기는 어렵습니다. 손님 관심에 따라 두 코스 중 하나를 고르시기를 권합니다. 코스 A는 호수와 타워(약 2~3시간), 코스 B는 한성백제와 올림픽(약 3시간)입니다. 정차 지점마다 보이는 것 하나를 앞 절 이야기에 묶었습니다. 실제 걷는 시간과 개방 구역은 출장 전에 다시 확인해야 합니다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">코스 A. 호수와 타워</h3>
+
+  <h3 id="s4-2">① 롯데월드몰 앞, 타워 외관 <span class="han">Lotte World Tower</span></h3>
+  <p class="col">잠실역 방향에서 시작해 롯데월드몰 저층에서 타워 외관을 올려다봅니다. 곡선과 꼭대기의 갈라진 모양을 짚어 줍니다. 한국 자료들은 전통 도자기와 붓의 선에서 착안한 곡선형이라고 소개하고, 영문 자료는 동양의 붓 모양에 바탕을 둔 설계라고 적습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 아래에서 위로 서서히 가늘어지는 몸체와 꼭대기에서 갈라져 열린 끝(머리 사진).</li>
+    <li><strong>이어지는 이야기:</strong> 555m, 123층, 2017년 4월 3일 개장(3절 롯데월드타워). 건립 허가를 둘러싼 논쟁은 손님이 물을 때만 사실로 답합니다(3절 건설을 둘러싼 논쟁).</li>
+    <li><strong>다음 자리로:</strong> "이 타워가 바라보는 앞쪽에 호수가 있습니다. 그 호수가 사실은 옛 강이었다는 이야기를 하겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-3">② 석촌호수 서호 <span class="han">Seokchon Lake West Lake</span></h3>
+  <p class="col">롯데월드 매직아일랜드를 바라보며 호수 길을 걷습니다. 서호는 동호보다 조금 큰 약 112,065㎡이고, 송파대로를 경계로 나뉩니다. 호수가 옛 송파강이라는 이야기를 합니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 호수 위의 매직아일랜드와 그 뒤로 솟은 타워(3절 사진), 호수 둘레의 산책로.</li>
+    <li><strong>이어지는 이야기:</strong> 1971년 물막이와 1978년 6월 매립 완료로 남은 송파강(2절 연표, 3절 잠실 개발사), 호수 수위와 타워 공사의 관계(3절 수위 이야기).</li>
+    <li><strong>다음 자리로:</strong> "이 호수 가에는 400년 전의 비석이 서 있습니다. 평가보다 사실부터 전하겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-4">③ 삼전도비 <span class="han">三田渡碑 Samjeondo Monument</span> (사적 제101호)</h3>
+  <p class="col">서호 동북쪽 가의 보호각에서 비를 봅니다. 앞면 만주·몽골 문자와 뒷면 한문을 구별해 보여 줍니다. 비는 2010년에 이 자리로 옮겨 보호각을 설치한 것으로 소개되며, 연도는 자료마다 갈립니다 <span class="tag">확인 필요</span>.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 거북 받침(귀부)과 용을 새긴 머릿돌(이수), 앞면의 두 문자와 뒷면의 한문.</li>
+    <li><strong>이어지는 이야기:</strong> 1637년 음력 1월 30일 항복과 1639년 건립, 1895년 이후 묻히고 다시 세워진 곡절(2절 연표, 3절 삼전도 항복과 삼전도비).</li>
+    <li><strong>다음 자리로:</strong> "비가 서 있는 이 물가가 조선 시대에는 큰 나루였습니다. 호수 건너 동호 쪽 나루터 표석으로 가 보겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-5">④ 동호와 송파나루터 표석 <span class="han">松坡津</span></h3>
+  <p class="col">호수를 건너 동호 남쪽 끝의 송파나루터 표석에서 옛 나루 이야기를 합니다. 송파는 도성에서 광주, 이천, 강원도로 가는 길목이었고, 송파장은 전국 15대 향시의 하나였습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 호수 남쪽 끝의 송파나루터 표석.</li>
+    <li><strong>이어지는 이야기:</strong> 송파장터와 송파산대놀이, 1925년 홍수로 떠내려간 장터 마을(3절 송파나루와 삼전도).</li>
+    <li><strong>다음 자리로:</strong> "옛 나루에서 시작한 이야기를 가장 높은 곳에서 내려다보며 마무리하겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-6">⑤ 서울스카이 <span class="han">Seoul Sky</span></h3>
+  <p class="col">마지막에 전망대로 올라가 지나온 호수와 한강, 올림픽공원, 남한산성 방향을 내려다봅니다. 117층에서 123층 사이이며, 118층에는 유리 바닥의 스카이 데크가 있습니다. 운영 시간과 예약은 6절에서 확인처를 둡니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 한강, 석촌호수, 올림픽공원, 남한산성 방향. 날씨가 나쁘면 전망이 막힙니다.</li>
+    <li><strong>이어지는 이야기:</strong> 높이 약 500m 전망(3절 서울스카이), 한강 가운데 섬이었던 잠실의 옛 모습(3절 잠실의 옛 지리).</li>
+    <li><strong>다음 자리로:</strong> (코스 A의 마지막입니다.) "아래 보이는 초록 땅 한쪽에 2,000년 전의 성벽이 있습니다. 시간이 되면 그쪽도 걸어 보시라고 권하면서 마칩니다."</li>
+  </ul>
+
+  <h3 id="s4-7">코스 B. 한성백제와 올림픽</h3>
+
+  <h3 id="s4-8">⑥ 한성백제박물관 <span class="han">Hanseong Baekje Museum</span></h3>
+  <p class="col">한성백제의 개요를 본 뒤 야외로 나옵니다. 2012년 올림픽공원 안, 몽촌토성 바로 곁에 열었고, 풍납토성·몽촌토성·석촌동 고분군의 유물과 모형을 한자리에서 볼 수 있습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 한성백제 상설 전시의 유물과 모형.</li>
+    <li><strong>이어지는 이야기:</strong> 기원전 18년에서 475년까지(2절 연표), 세 유적의 성격 비교(3절 세 유적 비교).</li>
+    <li><strong>다음 자리로:</strong> "전시에서 본 성이 바로 이 밖에 있습니다. 성벽을 직접 걸어 보겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-9">⑦ 몽촌토성 <span class="han">夢村土城</span> (사적 제297호)</h3>
+  <p class="col">성벽과 목책, 성내천 해자를 걸으며 평화의 문 쪽으로 갑니다. 둘레 약 2.7km이고 구릉을 이용해 쌓았습니다. 성 아래에는 나무로 만든 목책이 복원되어 있습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 해자 구실을 하는 성내천과 성벽, 복원된 목책(3절 사진).</li>
+    <li><strong>이어지는 이야기:</strong> 올림픽공원을 만들다 발견되어 공사가 잠깐 멈춘 일(3절 몽촌토성), 풍납토성과의 역할 분담은 확정된 정설이 아닙니다.</li>
+    <li><strong>다음 자리로:</strong> "이 성 위로 올림픽의 문이 보입니다. 같은 공원 안에 두 시대가 겹쳐 있습니다."</li>
+  </ul>
+
+  <h3 id="s4-10">⑧ 평화의 문과 올림픽공원 <span class="han">Gate of World Peace</span></h3>
+  <p class="col">올림픽 이야기를 합니다. 건축가 김중업이 설계했고, 높이 24m, 폭 37m, 전면 길이 62m로 서울시 자료에 나옵니다. 지붕 아래에는 사신도에서 따온 청룡, 백호, 주작, 현무가 그려져 있습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 한국 전통 건축에서 가져온 지붕과 단청.</li>
+    <li><strong>이어지는 이야기:</strong> 1988년 9월 17일 개막, 160개국 참가(3절 1988 서울올림픽), 잠실 주경기장과 올림픽 부도심 계획(3절 잠실 개발사).</li>
+    <li><strong>다음 자리로:</strong> "올림픽공원 안에 백제의 성이 있었다면, 공원 밖 남쪽에는 백제의 무덤이 있습니다. 차로 이동하겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-11">⑨ 석촌동 고분군 <span class="han">石村洞古墳群</span> (사적 제243호)</h3>
+  <p class="col">택시나 버스로 이동해 3호분을 보며 마칩니다. 롯데월드타워 쪽에서 걸어가기에는 멉니다. 3호분은 동서 약 50.8m, 남북 약 48.4m, 높이 약 4.5m이고 3단으로 복원되어 있습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 돌을 쌓아 올린 무덤(3절 사진). 원래는 7단 정도였을 것으로 봅니다.</li>
+    <li><strong>이어지는 이야기:</strong> 4세기 후반 왕릉 추정과 근초고왕 견해(학설임을 밝힙니다), 고구려 무덤과의 닮음, 2015년 싱크홀 뒤 발굴(3절 석촌동 고분군).</li>
+    <li><strong>다음 자리로:</strong> (코스 B의 마지막입니다.) "475년에 이 도읍이 무너졌고, 지금 그 땅에 555m 타워가 보입니다."</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-5"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 "한강 가운데 섬이었던 잠실에 555m 타워가 서고, 그 곁에 한성백제의 성과 병자호란의 비석이 함께 남아 있는 까닭은 무엇일까요?"에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 봅니다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>이 땅은 한강 가운데 섬이었고, 한성백제(기원전 18년에서 475년)의 중심지로 추정되는 송파구 일대입니다. 그래서 풍납토성, 몽촌토성, 석촌동 고분군이 남아 있습니다. 조선 때는 송파나루와 삼전도가 도성과 남한산성을 잇는 길목이어서 1637년 인조가 이곳에서 항복했고, 1639년 삼전도비가 섰습니다. 1971년 물길을 막아 육지로 만들고 1978년 6월 매립을 마치면서 옛 송파강 일부가 석촌호수로 남았습니다. 잠실은 올림픽을 치를 부도심으로 설계되어 1988년 9월 17일 대회가 열렸고, 올림픽공원 안에 몽촌토성이 함께 보존되었습니다. 그 뒤 제2롯데월드 건립이 2009년에 허용되어 2017년 4월 3일 555m 롯데월드타워가 문을 열었습니다. (근거: 2절 연표, 3절 한성백제의 도읍 후보지, 삼전도 항복과 삼전도비, 잠실 개발사)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>"눈앞의 555m 타워가 롯데월드타워이고, 그 앞의 호수가 석촌호수입니다. 지금은 믿기 어렵지만 이곳은 원래 한강 한가운데의 섬이었고, 이 호수는 옛 송파강이 매립 뒤에 남은 것입니다. 이 반경 3km 안에 백제의 도읍 후보지, 병자호란의 비석, 1988 올림픽의 공원, 그리고 이 타워가 모두 있습니다. 호수를 따라 걸으며 한 겹씩 벗겨 보겠습니다."</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어집니다.</p>
+  <div class="terms-box col">
+    <p>"잠실은 원래 한강 가운데의 섬이었습니다. 북쪽에는 신천강, 남쪽에는 송파강이 흘렀고, 1971년에 물막이를 하고 매립해서 1978년 6월에 육지가 되었습니다. 그때 남은 송파강의 중간 구간이 지금의 석촌호수입니다. <span class="tag">줄일 때 생략</span> 잠실이라는 이름은 조선 때 궁중에서 누에를 치던 잠실에서 왔다고 합니다.</p>
+    <p>이 땅에는 더 오래된 이야기가 있습니다. 기원전 18년부터 475년까지 이어진 한성백제의 중심이 이 일대였던 것으로 봅니다. 풍납토성이 왕성이었는지 몽촌토성이 그랬는지는 지금도 연구 중이어서, 저는 '연구가 진행 중인 후보지'라고 소개합니다. <span class="tag">줄일 때 생략</span> 1997년 풍납동 공사장에서 백제 토기가 나온 것이 지금의 발굴로 이어졌습니다.</p>
+    <p>호수 가에는 삼전도비가 있습니다. 1637년 음력 1월 30일 인조가 삼전도에서 청 태종에게 항복했고, 1639년 청의 요구로 대청황제공덕비가 세워졌습니다. 앞면에는 몽골 문자와 만주 문자, 뒷면에는 한문이 새겨져 있습니다. 지금은 사적 제101호입니다. <span class="tag">줄일 때 생략</span> 비는 몇 번 땅에 묻히고 다시 세워졌습니다.</p>
+    <p>1988년 9월 17일 서울올림픽 개회식이 이 잠실 주경기장에서 열렸습니다. 잠실은 처음부터 올림픽을 치를 부도심으로 설계된 곳입니다. 올림픽공원 안에는 몽촌토성이 함께 보존되어 있습니다. <span class="tag">줄일 때 생략</span> 한국은 금메달 12개로 종합 4위였습니다.</p>
+    <p>그리고 2017년 4월 3일, 555m, 123층의 롯데월드타워가 문을 열었습니다. 한국에서 가장 높은 건물입니다. 한국 도자기와 붓의 선에서 착안한 곡선형으로 소개됩니다. 한강 가운데 섬이었던 땅에서 백제와 조선, 올림픽을 거쳐 이 타워에 이른 것입니다."</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답의 뼈대</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">롯데월드타워는 얼마나 높습니까?</th><td>555m, 123층. 한국에서 가장 높고, 2017년 4월에 문을 열었습니다.</td><td>3절 롯데월드타워</td></tr>
+        <tr><th scope="row">└ 꼬리: 세계에서 몇 번째인가요?</th><td>자료마다 3위, 5위, 6위로 다릅니다. 순위는 말하지 말고 높이만 말합니다.</td><td>3절 타워 설명 요령</td></tr>
+        <tr><th scope="row">타워는 어떻게 생겼나요?</th><td>한국 전통 도자기와 붓의 선에서 착안한 곡선형으로 소개됩니다. 꼭대기는 갈라진 모양입니다.</td><td>3절 설계 모티프</td></tr>
+        <tr><th scope="row">└ 꼬리: 건축가가 직접 그렇게 말했나요?</th><td>소개 자료를 인용한 것이므로 "그렇게 소개된다"고 말합니다.</td><td>3절 설계 모티프</td></tr>
+        <tr><th scope="row">석촌호수는 자연 호수입니까?</th><td>아닙니다. 1970년대 매립 때 옛 송파강 일부가 남은 것입니다. 면적 약 21만 7천㎡입니다.</td><td>3절 석촌호수</td></tr>
+        <tr><th scope="row">└ 꼬리: 호수 물은 어디서 채웁니까?</th><td>지하수와 한강 물을 끌어와 채웁니다. 2010년에서 2013년 사이 수위가 낮아진 일이 있었습니다.</td><td>3절 수위 이야기</td></tr>
+        <tr><th scope="row">잠실은 왜 잠실입니까?</th><td>조선 때 궁중에서 뽕나무를 심고 누에를 치던 곳이라서 누에 방(蠶室)이라 했다고 합니다.</td><td>3절 잠실의 옛 지리</td></tr>
+        <tr><th scope="row">삼전도비는 무엇입니까?</th><td>병자호란 뒤 청의 요구로 1639년에 세운 비입니다. 정식 이름은 대청황제공덕비, 사적 제101호입니다.</td><td>3절 삼전도 항복과 삼전도비</td></tr>
+        <tr><th scope="row">└ 꼬리: 왜 아직 있나요?</th><td>사적으로 지정되어 보존되고 있으며, 역사를 알리는 자료로 쓰입니다. 평가는 덧붙이지 않고 사실만 답합니다.</td><td>3절 설명할 때 주의할 점</td></tr>
+        <tr><th scope="row">서울에 백제 유적이 있다고요?</th><td>한성백제(기원전 18년에서 475년)의 중심이 송파구 일대였고 풍납토성, 몽촌토성, 석촌동 고분군이 남아 있습니다.</td><td>3절 한성백제의 도읍 후보지</td></tr>
+        <tr><th scope="row">└ 꼬리: 어느 쪽이 왕성인가요?</th><td>풍납토성을 왕성으로 보는 견해가 유력하지만 확정된 정설은 아닙니다. 연구가 진행 중이라고 답합니다.</td><td>3절 풍납토성, 몽촌토성</td></tr>
+        <tr><th scope="row">러버덕은 지금 볼 수 있나요?</th><td>2014년 전시가 가장 유명합니다. 이후 열린 전시는 기간이 정해져 있으므로 방문 전에 확인하세요.</td><td>3절 석촌호수, 6절 운영 정보</td></tr>
+        <tr><th scope="row">1988 올림픽은 어땠나요?</th><td>160개국이 참가했고 냉전 속에서 동서 진영 나라들이 함께한 대회입니다. 한국은 금메달 12개로 4위였습니다.</td><td>3절 1988 서울올림픽</td></tr>
+        <tr><th scope="row">└ 꼬리: 개회식은 어디서 했나요?</th><td>잠실 주경기장입니다. 올림픽공원의 상징은 평화의 문입니다.</td><td>1절 개요, 3절 올림픽공원</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-5">부산과 잇는 이야기</h3>
+  <p class="col">부산 손님이나 부산 이야기가 어울릴 때만 가볍게 덧붙입니다.</p>
+  <ul class="col">
+    <li><strong>롯데월드 어드벤처 부산:</strong> 2022년 3월 부산 기장군에 문을 연 자매 테마파크입니다. 잠실 롯데월드를 아는 부산 손님이라면 비교하며 들을 수 있습니다.</li>
+    <li><strong>올림픽과 부산:</strong> 1988년 올림픽 일부 종목이 부산에서 열렸습니다. 요트 경기는 수영만에서 열렸다고 알려져 있습니다. <span class="tag">확인 필요</span> 서울 올림픽 이야기를 하면서 "부산에서도 열린 대회"라고 한마디 덧붙일 수 있습니다.</li>
+    <li><strong>초고층 비교:</strong> 부산에도 해운대 엘시티 같은 초고층 건물이 있지만, 높이는 서울의 555m와 크게 차이가 납니다. 숫자는 확인 후 말씀하세요. <span class="tag">확인 필요</span></li>
+    <li><strong>나루 이야기:</strong> 송파나루가 한강 물자를 모으던 곳이라면, 부산에서는 낙동강 하구와 항구의 장터를 떠올릴 수 있습니다. 비교는 가볍게만 하세요.</li>
+  </ul>
+</section>
+
+<section id="s6">
+  <h2 id="h2-6"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">원고의 기준은 코스 A(호수와 타워) 약 2~3시간, 코스 B(한성백제와 올림픽) 약 3시간입니다. 코스 A를 3시간으로 잡은 경우를 예정으로 가정하고, 20분 줄어 2시간 40분만 남은 경우를 함께 준비합니다. 시간 배분은 가정이며 현장에서 다시 잽니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">예정 3시간(가정)</th><th scope="col">20분 단축, 2시간 40분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤. 시간이 남으면 ③과 ④ 사이에서 호수 길을 더 걸음</td><td>①→②→③→⑤. ④ 송파나루터 표석은 차 안이나 ③에서 말로 처리</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>① 롯데월드몰 앞 또는 ② 호수 앞에서 전체 해설</td><td>② 호수 앞에서 '줄일 때 생략'을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음). 시간이 남으면 러버덕과 호수 수위 이야기를 ②에서</td><td>잠실이라는 이름의 풍수 전승, 송파산대놀이, 올림픽 대회 개요의 세부, 공사 중 사고, 서울공항 논쟁의 세부</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">고를 이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">고대사·백제</th><td>⑥ ⑦ ⑨</td><td>한성백제 기원전 18년에서 475년, 판축과 부엽층, 3호분과 근초고왕 견해(학설임을 밝힘)</td></tr>
+        <tr><th scope="row">병자호란·조선사</th><td>③ ④</td><td>1637년 항복, 1639년 비 건립, 만주·몽골·한문 세 글자, 비가 묻히고 다시 선 곡절</td></tr>
+        <tr><th scope="row">건축·초고층</th><td>① ⑤</td><td>555m 123층, 도자기와 붓의 선, 서울스카이와 스카이 브리지 541m</td></tr>
+        <tr><th scope="row">도시 개발·현대사</th><td>② ⑧</td><td>1971년 매립, 올림픽 부도심 계획, 호수 수위와 타워 공사</td></tr>
+        <tr><th scope="row">올림픽</th><td>⑧</td><td>1988년 9월 17일 개막, 160개국, 평화의 문</td></tr>
+        <tr><th scope="row">가족·놀이</th><td>② ① 주변</td><td>롯데월드 어드벤처와 매직아일랜드, 호수 길 산책</td></tr>
+        <tr><th scope="row">사진·풍경</th><td>② ⑤</td><td>벚꽃 시기의 호수, 타워와 호수가 함께 담기는 자리</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">현장 요령</h3>
+  <ul class="col">
+    <li>롯데월드몰 안은 주말과 연휴에 매우 붐빕니다. 집합 장소는 몰 안의 복잡한 출입구보다 바깥의 석촌호수 쪽 광장처럼 눈에 띄는 곳으로 정하면 손님을 놓치는 일이 적습니다. 정확한 지점은 현장에서 확인하세요 <span class="tag">확인 필요</span>.</li>
+    <li>벚꽃 시기(대개 4월 초)의 호수 길은 매우 혼잡합니다. 호수를 한 바퀴 도는 일정은 피하고 서호의 삼전도비까지만 가는 편이 낫습니다.</li>
+    <li>서울스카이는 날씨가 나쁘면 전망이 막힙니다. 미세먼지와 구름 상황을 확인하고, 시간대 예약 여부를 미리 알아 두세요 <span class="tag">확인 필요</span>.</li>
+    <li>올림픽공원과 한성백제박물관은 넓어서 걷는 거리가 깁니다. 고령 손님에게는 코스를 줄이세요.</li>
+    <li>석촌동 고분군은 롯데월드타워 쪽에서 걸어가기에는 멉니다. 택시나 버스를 이용하세요.</li>
+    <li>삼전도비는 "치욕" 같은 평가보다 날짜와 사실을 먼저 전하세요.</li>
+  </ul>
+
+  <h3 id="s6-4">현장 실무</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">상태</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">단체 버스 하차·주차</th><td>하차 위치와 주차 가능 여부. 원고에 정보가 없습니다</td><td><span class="tag">확인 필요</span> 롯데월드몰·타워 공식 안내</td></tr>
+        <tr><th scope="row">대기·재집결</th><td>몰 안 출입구보다 바깥의 석촌호수 쪽 광장처럼 눈에 띄는 곳을 하나 정해 손님에게 사진으로 보여 줍니다</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">우천·혼잡</th><td>실내 대안은 롯데월드몰과 한성백제박물관, 비가 와도 운영하는 롯데월드 어드벤처. 서울스카이는 날씨가 나쁘면 전망이 막힘</td><td>각 시설 운영은 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">벚꽃 시기</th><td>대개 4월 초. 호수 한 바퀴 일정은 피하고 서호의 삼전도비까지만</td><td>개화 시기 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">화장실·식사</th><td>위치와 단체 식사 가능한 곳. 원고에 정보가 없습니다. 롯데월드몰 안 시설을 쓰되 붐비는 시간을 피합니다</td><td><span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-5">운영시간·휴무·요금·예약</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">서울스카이 운영시간·요금·예약</th><td>시간과 요금, 예약 방식은 자주 바뀝니다. 원고에 값이 없습니다. <span class="tag">확인 필요</span></td><td>서울스카이 공식 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">스카이 브리지</th><td>2020년 7월 운영 시작. 현재 운영 여부와 별도 요금은 <span class="tag">확인 필요</span></td><td>서울스카이 공식 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">삼전도비 보호각</th><td>개방 시간과 접근 방법은 바뀔 수 있습니다. <span class="tag">확인 필요</span></td><td>국가유산포털, 송파구 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">한성백제박물관</th><td>휴관일(월요일 등)과 전시 일정은 방문 전에 확인합니다. 요금은 <span class="tag">확인 필요</span></td><td>한성백제박물관 공식 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">롯데월드 어드벤처</th><td>실내 어드벤처와 야외 매직아일랜드의 운영시간과 요금은 원고에 없습니다. <span class="tag">확인 필요</span></td><td>롯데월드 공식 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">석촌호수 행사</th><td>벚꽃축제와 호수 위 공공미술, 러버덕 같은 전시는 시즌마다 달라집니다. <span class="tag">확인 필요</span></td><td>송파구 안내, 롯데월드 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">교통</th><td>2호선·8호선 잠실역, 2호선 잠실나루역·종합운동장역, 8호선 석촌역·몽촌토성역, 9호선 한성백제역·올림픽공원역(원고). <span class="tag">확인 필요</span></td><td>서울교통공사 안내</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-7"><span class="num">7</span>영어 용어</h2>
+  <h3 id="s7-1">건축과 장소</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>롯데월드타워</td><td>Lotte World Tower</td></tr>
+        <tr><td>초고층 건물</td><td>supertall skyscraper</td></tr>
+        <tr><td>전망대</td><td>observation deck</td></tr>
+        <tr><td>서울스카이</td><td>Seoul Sky</td></tr>
+        <tr><td>스카이 브리지</td><td>Sky Bridge</td></tr>
+        <tr><td>유리 바닥</td><td>glass floor</td></tr>
+        <tr><td>석촌호수</td><td>Seokchon Lake</td></tr>
+        <tr><td>동호·서호</td><td>East Lake, West Lake</td></tr>
+        <tr><td>벚꽃축제</td><td>cherry blossom festival</td></tr>
+        <tr><td>공공미술</td><td>public art</td></tr>
+        <tr><td>롯데월드 어드벤처</td><td>Lotte World Adventure</td></tr>
+        <tr><td>테마파크</td><td>theme park</td></tr>
+        <tr><td>하중도</td><td>river island (mid-channel island)</td></tr>
+        <tr><td>공유수면 매립</td><td>land reclamation from public waters</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-2">백제와 병자호란</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>한성백제</td><td>Hanseong Baekje</td></tr>
+        <tr><td>토성</td><td>earthen fortress</td></tr>
+        <tr><td>판축</td><td>rammed-earth construction</td></tr>
+        <tr><td>부엽층</td><td>leaf layer (plant-matter layer in the wall)</td></tr>
+        <tr><td>해자</td><td>moat</td></tr>
+        <tr><td>목책</td><td>wooden palisade</td></tr>
+        <tr><td>돌무지무덤(적석총)</td><td>stone-mound tomb</td></tr>
+        <tr><td>사적</td><td>Historic Site</td></tr>
+        <tr><td>한성백제박물관</td><td>Hanseong Baekje Museum</td></tr>
+        <tr><td>병자호란</td><td>Qing invasion of Joseon (1636)</td></tr>
+        <tr><td>삼전도비</td><td>Samjeondo Monument</td></tr>
+        <tr><td>대청황제공덕비</td><td>Monument of the Qing Emperor's Merits</td></tr>
+        <tr><td>거북 받침(귀부)</td><td>turtle-shaped pedestal</td></tr>
+        <tr><td>용 머릿돌(이수)</td><td>dragon-carved capstone</td></tr>
+        <tr><td>삼배구고두</td><td>three kneelings and nine head knockings</td></tr>
+        <tr><td>나루</td><td>river ferry crossing</td></tr>
+        <tr><td>송파산대놀이</td><td>Songpa Sandae Nori (mask dance drama)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-3">올림픽과 도시</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>서울올림픽</td><td>1988 Seoul Olympics</td></tr>
+        <tr><td>올림픽공원</td><td>Olympic Park</td></tr>
+        <tr><td>평화의 문</td><td>Gate of World Peace</td></tr>
+        <tr><td>주경기장</td><td>main stadium</td></tr>
+        <tr><td>개회식</td><td>opening ceremony</td></tr>
+        <tr><td>종합운동장</td><td>sports complex</td></tr>
+        <tr><td>토지구획정리</td><td>land readjustment</td></tr>
+        <tr><td>부도심</td><td>sub-center (secondary urban center)</td></tr>
+        <tr><td>서울공항</td><td>Seoul Air Base</td></tr>
+        <tr><td>활주로</td><td>runway</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-8"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 봅니다.</p>
+  <details class="col">
+    <summary>1. 석촌호수는 어떻게 생겼고, 잠실은 원래 어떤 땅이었나요?</summary>
+    <p>잠실은 한강 가운데의 섬(하중도, 부리도)이었고 북쪽에 신천강, 남쪽에 송파강이 흘렀습니다. 1971년 물막이와 매립이 시작되어 1978년 6월에 끝났고, 송파강의 중간 일부가 석촌호수로 남았습니다. (근거: 1절 외울 것, 3절 잠실의 옛 지리, 잠실 개발사)</p>
+  </details>
+  <details class="col">
+    <summary>2. 한성백제의 기간과 서울에 남은 세 유적은?</summary>
+    <p>기원전 18년부터 475년까지이고, 풍납토성(사적 제11호), 몽촌토성(사적 제297호), 석촌동 고분군(사적 제243호)이 남아 있습니다. 풍납토성이 왕성인지 몽촌토성이 그런지는 연구 중이어서 "후보지"라고 말합니다. (근거: 2절 연표, 3절 한성백제의 도읍 후보지)</p>
+  </details>
+  <details class="col">
+    <summary>3. 풍납토성이 1997년에 주목받은 까닭은?</summary>
+    <p>1997년 1월 풍납동의 아파트 신축 부지에서 백제 토기가 나와 긴급 발굴이 이루어졌습니다. 경당지구에서 대형 건물터와 왕실 우물로 추정하는 유구가 조사되었고, 중국제 도자기와 여러 지역 계통의 유물이 함께 나왔습니다. (근거: 3절 풍납토성)</p>
+  </details>
+  <details class="col">
+    <summary>4. 삼전도 항복과 삼전도비 건립 연도, 지정 번호는?</summary>
+    <p>항복은 1637년 음력 1월 30일, 비 건립은 인조 17년인 1639년입니다. 정식 이름은 대청황제공덕비이고 사적 제101호입니다. 앞면에 몽골 문자와 만주 문자, 뒷면에 한문이 있습니다. (근거: 2절 연표, 3절 삼전도 항복과 삼전도비)</p>
+  </details>
+  <details class="col">
+    <summary>5. 삼전도비가 묻히고 다시 선 과정을 말해 보세요.</summary>
+    <p>1895년 쓰러뜨려 물에 묻었다고 전하고, 1917년 조선총독부가 원래 자리에 다시 세웠으며, 1956년 문교부가 땅에 묻었습니다. 1963년 사적으로 지정되었고, 2010년 석촌호수 서호 가로 이전해 보호각을 설치했습니다. 이전 연도는 자료마다 갈립니다. (근거: 3절 이후의 곡절)</p>
+  </details>
+  <details class="col">
+    <summary>6. 롯데월드타워의 제원과 설계 모티프는?</summary>
+    <p>높이 555m, 지상 123층, 지하 6층이고 2017년 4월 3일 개장했습니다. 한국의 전통 도자기와 붓의 선에서 착안한 곡선형으로 소개되며, 위쪽 끝은 갈라져 열린 모양입니다. (근거: 1절 외울 것, 3절 롯데월드타워)</p>
+  </details>
+  <details class="col">
+    <summary>7. 롯데월드타워 건립 허가를 둘러싼 쟁점은 무엇이었나요?</summary>
+    <p>쟁점은 가까이에 있는 서울공항의 비행 안전이었습니다. 2009년 3월 31일 활주로 방향을 3도 바꾸는 조건으로 건축 허용이 확정되었습니다. 2018년 12월 감사원은 비행 안전성이 저해되었다는 근거를 찾지 못했다고 밝혔으나 조종사의 불안 대책은 미흡했다고 지적했습니다. (근거: 2절 연표, 3절 건설을 둘러싼 논쟁)</p>
+  </details>
+  <details class="col">
+    <summary>8. 올림픽공원과 몽촌토성은 어떤 관계인가요?</summary>
+    <p>올림픽공원을 만들던 때 몽촌토성이 발견되어 공사가 잠깐 멈추었고, 유적과 공원이 함께 가기로 정했습니다. 토성은 공원 전체 면적의 4분의 1을 차지한다고 합니다. 올림픽은 1988년 9월 17일에 개막했습니다. (근거: 3절 몽촌토성, 1988 서울올림픽과 올림픽공원)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-9"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">원고의 출처</h3>
+  <p class="col">본문은 「서울 주요 관광지 해설 자료」의 롯데월드타워·석촌호수 원고를 바탕으로 합니다. 1절의 여는 질문과 외울 것, 2절의 전환점과 시대별 이야기, 4절의 '다음 자리로', 5절의 30초 도입·3분 해설·꼬리 질문, 6절의 일정 가정과 실무 표, 8절은 공부용으로 원고의 사실만 써서 새로 썼습니다. 원고의 '걷는 순서'는 4절 정차 지점으로, '현장 요령'은 6절로 옮겼습니다.</p>
+
+  <h3 id="s9-2">참고 자료</h3>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>삼전도비 규모·글자·지정</td><td><a href="https://encykorea.aks.ac.kr/Article/E0026789">한국민족문화대백과사전, 서울 삼전도비</a></td></tr>
+        <tr><td>삼전도비 지정과 이전</td><td><a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1331101010000">국가유산포털, 사적 서울 삼전도비</a></td></tr>
+        <tr><td>1637년 항복과 비 건립 경위, 이전 경과</td><td><a href="https://mediahub.seoul.go.kr/archives/2003921">서울시 미디어허브, 1637년 그날의 이야기</a></td></tr>
+        <tr><td>풍납토성 규모·발굴</td><td><a href="https://encykorea.aks.ac.kr/Article/E0005300">한국민족문화대백과사전, 서울 풍납동 토성</a></td></tr>
+        <tr><td>풍납토성 크기와 왕성설 해설</td><td><a href="https://mediahub.seoul.go.kr/archives/839434">서울시 미디어허브, 풍납토성</a></td></tr>
+        <tr><td>몽촌토성 지정과 규모</td><td><a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1331102970000">국가유산포털, 사적 서울 몽촌토성</a></td></tr>
+        <tr><td>몽촌토성과 올림픽공원 관계</td><td><a href="https://mediahub.seoul.go.kr/archives/2007072">서울시 미디어허브, 올림픽공원 몽촌토성</a></td></tr>
+        <tr><td>석촌동 고분군, 한성백제박물관</td><td><a href="https://mediahub.seoul.go.kr/archives/2003332">서울시 미디어허브, 석촌동 고분군 현장박물관</a></td></tr>
+        <tr><td>잠실도 지명과 개발</td><td><a href="https://encykorea.aks.ac.kr/Article/E0048184">한국민족문화대백과사전, 잠실도</a></td></tr>
+        <tr><td>잠실 개발 연표, 종합운동장</td><td><a href="https://theme.archives.go.kr/next/88olympic/city/jamsil.do">국가기록원, 88서울올림픽 잠실</a></td></tr>
+        <tr><td>올림픽공원 조성, 평화의 문</td><td><a href="https://theme.archives.go.kr/next/88olympic/city/olympicpark.do">국가기록원, 88서울올림픽 올림픽공원</a></td></tr>
+        <tr><td>올림픽 개요</td><td><a href="https://theme.archives.go.kr/next/88olympic/games/olympic.do">국가기록원, 제24회 서울올림픽대회</a></td></tr>
+        <tr><td>송파강·송파장·석촌호수</td><td><a href="https://m.seoul.co.kr/news/2020/07/28/20200728022008">서울신문, 송파강 일부 석촌호수 (보조 자료)</a></td></tr>
+        <tr><td>롯데월드타워 제원</td><td><a href="https://en.wikipedia.org/wiki/Lotte_World_Tower">Wikipedia, Lotte World Tower (보조 자료)</a></td></tr>
+        <tr><td>롯데월드타워 허가 경위</td><td><a href="https://m.seoul.co.kr/news/2018/12/17/20181217500131">서울신문, 감사원 제2롯데월드 특혜 없었다 (보조 자료)</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-3">운영 정보</h3>
+  <p class="col">운영 정보 확인일: 2026-12-10. 6절의 운영시간·휴무·요금·예약은 원고에 있는 것만 적었고, 원고에 없거나 자주 바뀌는 것은 '확인 필요'로 두었습니다. 방문 전에 서울스카이, 한성백제박물관, 롯데월드, 국가유산포털의 공식 안내로 다시 확인합니다.</p>
+
+  <h3 id="s9-4">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 작가와 조건을 표시합니다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">작가</th><th scope="col">이용조건</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><td>청담대교 쪽에서 본 롯데월드타워</td><td>Ox1997cow</td><td>CC BY 3.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>풍납토성 성벽</td><td>Saigen Jiro</td><td>CC0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>몽촌토성 성벽과 해자</td><td>Saigen Jiro</td><td>CC0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>석촌동 고분군 2호분</td><td>Saigen Jiro</td><td>CC0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>한성백제박물관</td><td>Asfreeas</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>삼전도비</td><td>Kang Byeong Kee</td><td>CC BY 3.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>벚꽃 핀 석촌호수(2021년)</td><td>Hyeonyoung Lee 21</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>석촌호수 위 롯데월드 매직아일랜드와 롯데월드타워</td><td>kallerna</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 롯데월드타워·석촌호수</footer>
+
+</div>
+</div>
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
+</body>
+</html>

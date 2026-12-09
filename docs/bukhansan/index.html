@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="bukhansan">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgfcd61">
+<script src="../app/data.js?v=mxgfcd61" defer></script>
+<script src="../app/app.js?v=mxgfcd61" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>북한산 해설 · 출장 전 공부용</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+.toc .toc-title { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; font-weight: 700; }
+h4 { font-family: var(--font-head); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; margin: 0.5rem 0 0; }
+.note h4 { margin: 0; }
+details { border-top: 1px solid var(--line); padding-block: 0.6rem; }
+details summary { cursor: pointer; font-weight: 700; }
+details p { margin-top: 0.5rem; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media print { details { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">북한산</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="bukhansan">
+  <div class="g-hero"><img src="img/bhs-three-peaks.jpg" alt=""></div>
+  <h1 class="g-q long">서울 도심의 화강암 산에 왜 조선의 산성과 신라의 순수비 자리가 함께 있고, 지금은 왜 외국인 등산객이 가장 많이 찾을까요?</h1>
+  <p class="g-lede">머리 사진에서 숲 위로 솟은 맨 화강암 봉우리들을 보십시오. 백운대, 인수봉, 만경대 세 봉우리가 이렇게 뿔처럼 솟아 있어서 이 산의 옛 이름이 삼각산입니다. 서울 어느 방향에서도 보이는 이 바위 봉우리가 이야기의 출발점입니다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>1983년 4월 2일 국립공원이 되었습니다.</span></summary><p>15번째이고 도봉산과 함께 지정되었습니다. 2024년 탐방객은 약 700만 명으로 22개 국립공원 가운데 1위였고, 서울 도심에서 가장 가까운 큰 산입니다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>삼각산은 세 봉우리를 가리키는 옛 이름입니다.</span></summary><p>백운대 836.5m, 인수봉 810.5m, 만경대 799.5m가 뿔처럼 솟았고 모두 화강암입니다. 북한산은 1917년에 쓰이기 시작해 1983년에 공식 이름이 되었습니다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1711년 숙종이 북한산성을 쌓았습니다.</span></summary><p>4월 3일에 시작해 10월 18일에 마쳤으니 약 6개월입니다. 한양이 위험할 때 임금이 들어가 버티는 산성이었고, 1968년 사적 제162호가 되었습니다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>비봉의 진흥왕 순수비는 국보 제3호입니다.</span></summary><p>1972년에 산에서 내려 지금은 국립중앙박물관에 있고, 비봉에는 2006년에 세운 복제비가 있습니다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>2025년 외국인 유동인구는 일평균 4,015명으로 서울 등산 명소 1위였습니다.</span></summary><p>2022년 9월 우이동 들머리에 도심 등산관광센터가 열려 외국인 등산객에게 장비를 빌려 줍니다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 출장 전 공부용</p>
+  <h1>북한산</h1>
+  <p class="lede">서울 도심에서 지하철로 닿는 화강암 산입니다. 국립공원이면서 조선 숙종 때 쌓은 산성과 신라 진흥왕 순수비 자리를 품은 곳이고, 지금은 외국인 등산객이 가장 많이 찾는 서울의 산입니다.</p>
+  <figure>
+    <img src="img/bhs-three-peaks.jpg" width="960" height="640" alt="여름 숲 위로 솟은 북한산의 화강암 봉우리들">
+    <figcaption>여름의 북한산 봉우리들.
+      <span class="credit">사진: Jo Hanshin · CC0</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <p class="toc-title">차례</p>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인 필요</span> 표시는 자료마다 다르거나 방문 전에 공식 안내로 다시 확인해야 하는 내용입니다. 근거는 9절에 있습니다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-1"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  
+  <p class="col">이 장을 다 읽으면 이 질문에 "지형, 산성, 순수비, 접근성"의 순서로 답할 수 있습니다. 답은 5절에서 직접 말해 봅니다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">북한산은 서울 도봉구, 강북구, 성북구, 은평구, 종로구, 서대문구와 경기도 고양시, 양주시, 의정부시에 걸쳐 있습니다. 1983년 4월 2일 국립공원으로 지정되었고, 같은 때 도봉산도 묶여 지정되었습니다. 국립공원 가운데 15번째입니다. 면적은 한국민족문화대백과 기준 76.922㎢입니다. 자료에 따라 79.92㎢, 78.45㎢ 같은 값도 보이는데, 도봉산 지구를 넣는지, 어느 해에 구역을 조정했는지에 따라 달라지는 것으로 보입니다. 손님에게는 "약 77㎢, 서울 도심에서 지하철로 갈 수 있는 국립공원"이라고 말하면 충분합니다.</p>
+  <p class="col">이 산이 가이드에게 중요한 까닭은 세 가지입니다. 첫째, 지형 자체가 볼거리입니다. 백운대, 인수봉, 만경대가 화강암 암봉으로 솟아 서울 어느 방향에서도 보입니다. 둘째, 역사 유적이 많습니다. 북한산성, 행궁터, 진흥왕 순수비 터, 승가사와 도선사 같은 사찰이 한 산 안에 있습니다. 셋째, 요즘 외국인 손님이 직접 올라가고 싶어 하는 산입니다. 2025년 통계에서 서울의 등산 명소 가운데 외국인 유동인구 일평균이 가장 많았습니다. 그래서 가이드가 코스를 고르고, 안전을 챙기고, 장비를 안내하는 일까지 맡는 경우가 늘고 있습니다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>서울 북부와 경기 고양시·양주시·의정부시에 걸친 산. 지하철 3호선 불광·구파발, 6호선 독바위·구산, 우이신설선 북한산우이, 4호선 수유 쪽 등에서 들머리로 이어집니다.</td></tr>
+        <tr><th scope="row">지정</th><td>1983년 4월 2일 국립공원 지정(15번째, 도봉산 포함). 북한산성은 1968년 12월 5일 사적 제162호.</td></tr>
+        <tr><th scope="row">면적</th><td>76.922㎢(한국민족문화대백과). 자료마다 값이 다름.</td></tr>
+        <tr><th scope="row">최고봉</th><td>백운대 836.5m. 인수봉 810.5m, 만경대(만경봉) 799.5m. 이 세 봉우리를 합쳐 삼각산이라 부릅니다.</td></tr>
+        <tr><th scope="row">지질</th><td>중생대 쥐라기에서 백악기 전기 사이에 생긴 화강암(대보화강암). 암봉과 암벽이 많음.</td></tr>
+        <tr><th scope="row">탐방객</th><td>국립공원공단 집계로 2024년 약 700만 명, 22개 국립공원 가운데 1위(전체의 약 17.2%). 2010년대 기사에는 연 500만 명 선으로 나옴.</td></tr>
+        <tr><th scope="row">외국인</th><td>서울AI재단 2025년 분석에서 일평균 외국인 유동인구 4,015명, 서울 등산 명소 중 1위.</td></tr>
+        <tr><th scope="row">관리</th><td>국립공원공단 북한산국립공원사무소. 성곽 일부는 서울시와 고양시가 관리.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-2"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">북한산은 신라의 순행지, 조선의 비상 산성, 국립공원, 외국인 등산객의 산이라는 얼굴을 차례로 얻었습니다. 먼저 여섯 전환점에서 무엇이 왜 달라졌고 지금 무엇이 남았는지를 보고, 연표와 시대별 이야기로 넘어갑니다. 연표의 줄기 표시는 해설의 중심에 둘 사건입니다. 한 주제를 깊게 다룬 이야기는 3절에 있습니다.</p>
+
+  <h3 id="s2-1">전환점</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">전환점</th><th scope="col">무엇이</th><th scope="col">왜</th><th scope="col">지금 남은 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">6세기 중반 신라의 순행</th><td>진흥왕이 북한산 일대를 순행하고 비봉에 순수비를 세움</td><td>한강 유역으로 영토를 넓힘</td><td>국보 제3호 순수비는 국립중앙박물관, 비봉에는 복제비</td></tr>
+        <tr><th scope="row">756, 862 사찰 창건 전승</th><td>승가사와 도선사가 세워졌다고 전함</td><td>수태의 굴, 도선의 산세 해석 같은 절의 기록</td><td>승가사 마애여래좌상(보물), 도선사 마애불입상</td></tr>
+        <tr><th scope="row">1711 북한산성</th><td>약 6개월 만에 산성을 쌓음</td><td>임진왜란과 병자호란을 겪은 뒤 한양 가까이에 튼튼한 산성이 필요했음</td><td>성곽과 문. 사적 제162호</td></tr>
+        <tr><th scope="row">1712~1915 행궁</th><td>행궁이 완성되었다가 큰비에 휩쓸려 사라졌다고 전함</td><td>임금이 머물 임시 궁궐이 필요했고, 뒤에는 돌보지 못함</td><td>터만 남음. 2007년 사적 제479호</td></tr>
+        <tr><th scope="row">1816 순수비 확인</th><td>김정희가 비봉의 비가 진흥왕 순수비임을 알아봄</td><td>승가사에 들렀다가 비봉에서 비를 봄 <span class="tag">확인 필요</span></td><td>탁본과 조사 글이 새겨진 비. 1972년 박물관으로 이전</td></tr>
+        <tr><th scope="row">1983~2026 국립공원과 외국인 등산객</th><td>국립공원 지정, 둘레길 개통, 등산관광센터 개관, 외국인 등산 명소 1위</td><td>도심에서 1시간 안에 닿고 한국 콘텐츠의 영향도 큼</td><td>연 700만 명 탐방객, 둘레길 21개 구간, 우이동 센터</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-2">연표</h3>
+  <p class="col"><span class="tag">줄기</span>는 해설의 줄기로 삼을 사건입니다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era"><th colspan="2" scope="colgroup">삼국과 통일신라</th></tr>
+        <tr><td class="year">6세기 중반</td><td>신라 진흥왕이 한강 유역으로 영토를 넓히고 북한산 일대를 순행합니다. 비봉의 순수비가 이때 일을 기념한 것으로 봅니다. 건립 연대는 555년설과 561~568년설 등으로 갈립니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">756</td><td>수태가 삼각산 남쪽에 굴을 만들어 승가사를 세웠다고 전합니다(경덕왕 15).</td></tr>
+        <tr><td class="year">862</td><td>도선이 도선사를 세웠다고 전합니다(경문왕 2). 절의 기록에 따른 연대입니다.</td></tr>
+        <tr class="era"><th colspan="2" scope="colgroup">고려</th></tr>
+        <tr><td class="year">10세기경</td><td>승가사 뒤 바위에 마애여래좌상을 새깁니다(높이 5.94m, 보물).</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">조선</th></tr>
+        <tr><td class="year">1674</td><td>유혁연이 북한산성을 쌓자고 처음 건의합니다. 길이 막혀 있고 동쪽 어귀 한 곳만 열려 있어 공사량이 많지 않다는 이유였습니다.</td></tr>
+        <tr><td class="year">1702</td><td>우의정 신완이 도성 방어를 위해 탕춘대 일대 성곽 수축을 건의합니다.</td></tr>
+        <tr><td class="year">1710</td><td>청나라 강희제의 유시를 명분으로 세 번째 축성 논의가 이루어집니다. 행궁 이야기도 이때 나옵니다(10월).</td></tr>
+        <tr><td class="year">1711</td><td>4월 3일 공사를 시작해 10월 18일에 마칩니다. 7월에는 행궁 터를 살핍니다. 숙종 37년입니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1712</td><td>행궁이 완성된 것으로 『숙종실록』에 나옵니다(숙종 38).</td></tr>
+        <tr><td class="year">1718</td><td>한양도성과 북한산성을 잇는 탕춘대성(외성) 축조를 시작합니다. 길이는 약 4km입니다.</td></tr>
+        <tr><td class="year">1816</td><td>김정희가 승가사를 찾았다가 비봉의 비를 알아봅니다. 이듬해 조인영과 다시 올라 글을 새겼다는 설명이 전합니다. <span class="tag">확인 필요</span> <span class="tag">줄기</span></td></tr>
+        <tr class="era colonial"><th colspan="2" scope="colgroup">일제강점기와 해방 이후</th></tr>
+        <tr><td class="year">1915</td><td>행궁이 큰비에 휩쓸렸다는 사진 설명이 서울시 자료에 있습니다. 이후 터만 남았습니다. <span class="tag">확인 필요</span></td></tr>
+        <tr><td class="year">1917</td><td>일본인 학자의 조사 보고서에서 '북한산'이라는 이름이 쓰이기 시작합니다. 서울시 자료의 설명입니다.</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">현대</th></tr>
+        <tr><td class="year">1962</td><td>12월 20일 북한산 진흥왕 순수비가 국보 제3호로 지정됩니다.</td></tr>
+        <tr><td class="year">1968</td><td>북한산성이 사적 제162호로 지정됩니다(12월 5일).</td></tr>
+        <tr><td class="year">1972</td><td>비바람에 상하는 것을 막으려고 순수비를 산에서 내려 경복궁 안 박물관으로 옮깁니다. 지금은 국립중앙박물관 소장입니다.</td></tr>
+        <tr><td class="year">1983</td><td>4월 2일 북한산국립공원 지정. 이때부터 '북한산'이 공식 이름이 됩니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1999</td><td>북한산성 행궁터 지표 조사. 초석, 계단, 기둥 받침이 확인됩니다.</td></tr>
+        <tr><td class="year">2006</td><td>비봉에 강화도 화강암으로 만든 복제비를 세웁니다.</td></tr>
+        <tr><td class="year">2007</td><td>북한산성 행궁지가 사적 제479호로 지정됩니다.</td></tr>
+        <tr><td class="year">2010~2011</td><td>북한산둘레길이 열립니다. 2010년 9월 7일 서울시 구간과 우이령길을 포함한 45.7km, 2011년 6월 30일 나머지 26.1km.</td></tr>
+        <tr><td class="year">2022</td><td>9월 우이동 들머리에 서울 도심 등산관광센터(북한산)가 문을 엽니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2026</td><td>7월 22일 서울AI재단이 2025년 외국인 유동인구 분석을 공개합니다. 북한산이 등산 명소 1위(일평균 4,015명)로 나옵니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-3">시대별 이야기</h3>
+  <h4>삼국에서 고려: 순행의 산, 신앙의 산</h4>
+  <p class="col">신라 진흥왕은 6세기 중반 한강 유역을 차지하고 북한산 일대를 순행했습니다. 비봉의 순수비는 이때 일을 기념한 것으로 봅니다. 756년 승가사, 862년 도선사가 세워졌다고 전하고, 10세기경 승가사 뒤 바위에 마애여래좌상을 새겼습니다. 비문은 앞부분이 떨어져 나가 건립 연대가 555년설과 561~568년설로 갈립니다. 두 절은 모두 산 아래쪽 들머리에서 오르는 길목에 있어 지금도 손님이 가장 자주 만나는 사찰입니다. 순수비는 3절의 「진흥왕 순수비」, 사찰은 「사찰과 문화유산」에서 깊게 봅니다.</p>
+  <h4>조선: 비상시에 들어가는 산성</h4>
+  <p class="col">1674년 첫 건의, 1702년과 1710년의 논의를 거쳐 1711년 숙종 때 약 6개월 만에 북한산성을 쌓았습니다. 1712년 행궁이 완성되었고 1718년 탕춘대성을 쌓기 시작했습니다. 1816년 김정희가 비봉의 비를 알아본 일도 이 시기의 끝자락입니다. 산성은 한양이 위험할 때 임금이 들어가 버티는 곳이었고, 한양도성과 탕춘대성이 이어져 하나의 방어선처럼 계획되었습니다. 행궁은 130칸 안팎의 작은 관아 크기였습니다. 산성과 행궁은 3절에서 깊게 다룹니다.</p>
+  <h4>일제강점기: 이름이 바뀌고 행궁이 사라진 시기</h4>
+  <p class="col">1915년 행궁이 큰비에 휩쓸렸다는 설명이 있고 이후 터만 남았습니다. 1917년 일본인 학자의 조사 보고서에서 '북한산'이라는 이름이 쓰이기 시작했습니다. 이 이름이 1983년 공식 이름이 되었습니다. 이 시기에 행궁이 사라지고 산의 이름이 바뀐 것은 모두 산의 역사에서 한 번 끊어진 대목으로 설명하면 손님이 이해하기 쉽습니다.</p>
+  <h4>현대: 국립공원에서 외국인 등산 명소로</h4>
+  <p class="col">1962년 순수비가 국보가 되고, 1968년 산성이 사적이 되고, 1972년 순수비가 산에서 내려왔습니다. 1983년 국립공원이 되었고, 2006년 복제비, 2007년 행궁지 사적 지정, 2010~2011년 둘레길 개통, 2022년 등산관광센터 개관으로 이어졌습니다. 2026년 보고서는 북한산을 외국인 등산 명소 1위로 꼽았습니다. 이 마지막 장면이 1절 질문의 '왜 지금 외국인 등산객이 가장 많이 찾을까'에 대한 답이고, 앞의 두 시대는 '왜 산성과 순수비 자리가 함께 있나'에 대한 답입니다. 해설은 이 흐름을 따라 '신라, 조선, 국립공원, 지금'의 네 걸음으로 말하면 됩니다. 각 걸음의 연도는 6세기 중반, 1711년, 1983년, 2022년과 2025년으로 기억하면 연표를 보지 않고도 순서를 세울 수 있습니다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-3"><span class="num">3</span>깊이 읽기</h2>
+  <p class="col">북한산의 고유한 주제를 나누어 읽습니다. 이름과 지형, 산성과 행궁터, 순수비와 사찰, 외국인 등산객과 센터, 안전과 장비, 가까운 산 순서입니다. 코스는 4절에서 다룹니다.</p>
+
+  <h3 id="s3-1">이름과 세 봉우리</h3>
+  <h4>삼각산과 북한산 <span class="han">三角山·北漢山</span></h4>
+  <p class="col">이 산의 오래된 이름은 삼각산입니다. 백운대, 인수봉, 만경대 세 봉우리가 뿔처럼 솟아 있어서 붙은 이름이고, 고려 때 기록에도 대부분 삼각산으로 나옵니다. 한산, 화산이라고도 불렀고, 신라 때는 부아악이라는 이름이 보입니다. 서울시 자료에 따르면 '북한산'이라는 이름은 1917년 일본인 학자의 조사 보고서에서 쓰이기 시작했고, 1983년 국립공원을 지정할 때 공식 이름이 되었습니다. 그래서 지금도 지도에는 북한산, 산에서 보이는 세 봉우리를 부를 때는 삼각산이라고 하는 두 이름이 같이 쓰입니다. 일제강점기에 퍼진 이름이니 되돌리자는 의견도 있지만, 이것은 논쟁이 있다는 사실만 전하면 됩니다.</p>
+  <p class="col">북한산성이라는 이름의 '북한'은 한강 북쪽의 산이라는 뜻입니다. 남한산성이 한강 남쪽에 있는 것과 짝을 이룹니다. 두 산성은 모두 한양을 지키는 보루였습니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">백운대 白雲臺</th><th scope="col">인수봉 仁壽峰</th><th scope="col">만경대 萬景臺</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">높이</th><td>836.5m (최고봉)</td><td>810.5m</td><td>799.5m</td></tr>
+        <tr><th scope="row">특징</th><td>정상에 약 1,000명이 앉을 수 있다는 넓은 바위가 있고, 태극기가 늘 걸려 있습니다. 맑은 날은 서해와 강화도 쪽까지 보입니다.</td><td>벗겨진 화강암 암벽이 서울 어디서나 눈에 띕니다. 암벽 등반의 명소입니다.</td><td>바위 모양이 기이해 붙은 이름입니다. 국망봉이라 부르기도 하며, 가뭄에 기우제를 올렸다는 말이 전합니다.</td></tr>
+        <tr><th scope="row">옛 이름·전승</th><td>고려 때는 중봉이라 불렀다고 합니다.</td><td>부아악. 아이를 업은 모습을 닮았다고 해서 '업은 아이' 뜻이라는 설명입니다.</td><td>무학대사가 한양 터를 정할 때 이곳에 올랐다는 전설이 얽혀 있습니다.</td></tr>
+        <tr><th scope="row">오를 수 있나</th><td>일반 등산로가 정상 아래까지 이어집니다. 마지막 구간은 쇠줄을 잡고 오릅니다.</td><td>암벽 장비 없이는 오를 수 없습니다.</td><td>정식 탐방로가 아니라 일반 손님에게 권하지 않습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">높이는 자료마다 조금 다릅니다. 한국민족문화대백과는 836.5m, 서울시 자료에는 836m와 837m도 보입니다. 손님에게는 "약 837m, 서울 시내에서 가장 높은 곳 가운데 하나"처럼 말하되, 숫자를 물으면 836.5m로 답하면 됩니다. 백운대와 인수봉 사이의 낮은 곳에 선 사람은 지도로 보면 두 봉우리의 높이 차이가 의외로 작다는 것을 실감합니다. 인수봉은 약 26m 낮습니다.</p>
+  <figure>
+    <img src="img/bhs-baegundae.jpg" width="960" height="720" loading="lazy" alt="바위 정상부가 드러난 북한산 최고봉 백운대">
+    <figcaption>북한산 최고봉 백운대.
+      <span class="credit">사진: Symtux · CC BY-SA 4.0</span></figcaption>
+  </figure>
+
+  <h3 id="s3-2">화강암 지형</h3>
+  <p class="col">북한산은 화강암 산입니다. 중생대 쥐라기에서 백악기 전기 사이, 지금부터 대략 1억 수천만 년 전에 땅속 깊은 곳에서 마그마가 식어 굳었고, 이것이 오랜 침식과 풍화로 위가 깎여 드러난 것입니다. 이 화강암 덩어리를 한국 지질학에서 대보화강암이라고 합니다. 화강암은 단단하지만 수직으로 갈라진 틈이 있어서, 그 틈을 따라 물이 스미고 얼고 녹으며 암봉이 되고 둥근 바위가 됩니다.</p>
+  <h4>손님에게 보여 줄 지형 <span class="han">granite landforms</span></h4>
+  <ul class="col">
+    <li><strong>돔(dome)과 암봉:</strong> 인수봉처럼 매끈하게 솟은 큰 바위입니다. 풍화가 느려 둥근 면이 남습니다.</li>
+    <li><strong>토르(tor):</strong> 능선 위에 바위가 쌓인 모양으로 남은 것입니다. 능선에서 자주 보입니다.</li>
+    <li><strong>타포니(tafoni):</strong> 바위 표면에 벌집처럼 파인 구멍입니다. 소금기나 얼고 녹는 작용으로 생긴다고 설명합니다.</li>
+    <li><strong>평균 고도:</strong> 능선 평균이 600~800m로 높은 편이고 경사가 급해, 같은 높이의 흙산보다 힘듭니다.</li>
+  </ul>
+  <p class="col">화강암은 손님이 가장 자주 밟는 바위이기도 합니다. 비가 오거나 낙엽이 덮이면 매우 미끄럽고, 겨울에는 얇은 얼음이 눈에 띄지 않게 덮입니다. 대도시 한가운데서 이런 화강암 암봉이 보인다는 점은 외국 손님에게 좋은 이야깃거리입니다. 한양의 북쪽에는 북악산이 있고 그 뒤로 북한산이 이어진다는 식으로 도성의 지형을 함께 설명할 수 있습니다.</p>
+  <p class="col">서울시 자료와 대백과에 따르면 봄가을 성수기 주말에는 수만 명이 몰려 탐방 압력이 높고, 그 때문에 등산로가 파이고 길 폭이 넓어지는 문제가 생기고 있습니다. 이 점은 "그래서 지정된 길로만 걷는다"는 안내의 근거가 됩니다.</p>
+
+  <h3 id="s3-3">북한산성</h3>
+  <h4>왜 쌓았나 <span class="han">北漢山城</span></h4>
+  <p class="col">임진왜란(1592~1598)과 병자호란(1636~1637)을 겪은 조선은 전쟁이 나면 임금이 어디로 피할지를 오래 고민했습니다. 병자호란 때는 임금이 남한산성에서 버티다가 항복했습니다. 그 뒤로 한양 가까이에 더 튼튼한 산성이 필요하다는 논의가 이어졌습니다. 1674년 유혁연이 북한산성을 고쳐 쌓자고 건의했는데, 북한산은 산세가 험하고 사방이 막혀 있으며 길이 동쪽 어귀 한 곳뿐이라 공사가 크지 않다고 보았습니다. 1702년 신완이 탕춘대 일대 성곽 수축을 건의했고, 1710년 청나라 강희제의 유시를 명분 삼아 세 번째 논의가 이루어졌습니다.</p>
+  <p class="col">결국 숙종 37년인 1711년 4월 3일에 공사를 시작해 10월 18일에 마쳤습니다. 약 6개월 만의 공사였습니다. 공사에는 훈련도감, 금위영, 어영청 같은 중앙 군영이 구역을 나누어 맡았습니다. 훈련도감은 수문 북쪽에서 용암까지, 금위영은 용암 남쪽에서 보현봉까지, 어영청은 수문 남쪽에서 보현봉까지였다고 서울시 자료에 정리되어 있습니다. 성을 지키고 군량을 관리하는 경리청도 따로 두었습니다. 산성 안에는 중흥사 같은 큰 절이 있었고, 승려를 모아 만든 승군이 성을 지켰습니다. 중흥사는 136칸 규모로 승군을 두는 큰 절이었습니다.</p>
+  <figure>
+    <img src="img/bhs-seongbyeok.jpg" width="960" height="720" loading="lazy" alt="능선을 따라 이어지는 북한산성 성벽과 대남문">
+    <figcaption>능선을 따라 이어지는 북한산성 성벽과 대남문.
+      <span class="credit">사진: Nagyman · CC BY-SA 2.0</span></figcaption>
+  </figure>
+  <h4>규모와 길이 <span class="han">size</span></h4>
+  <p class="col">『만기요람』에 따르면 성의 둘레는 7,620보였고, 성랑 121개, 장대 3개, 연못 26개, 우물 99개, 큰 문 4개, 암문 10개, 창고 7개가 있었다고 합니다. 오늘 남은 성곽의 길이는 자료마다 다릅니다. 서울시와 언론은 11.6km로 쓰고, 대백과는 약 8km라고 쓰며, 다른 자료에는 12.7km도 보입니다. 이것은 복원된 부분을 합치는지, 서울과 고양시 구간을 어떻게 세는지가 달라서입니다. 손님에게는 "약 11~12km"라고 말하고, 서울시 기준 11.6km를 대표 값으로 쓰면 됩니다. 사적 제162호 지정은 1968년 12월 5일입니다.</p>
+  <p class="col">성문은 대서문, 대성문, 대남문, 대동문, 북문 등으로 알려져 있습니다. 자료마다 문의 개수와 암문 구분이 다릅니다. 보국문은 어떤 기사에서는 대성문과 대동문 사이의 암문으로 설명됩니다. 가이드는 문 이름과 위치를 "대서문 입구, 대남문 위쪽, 대동문 능선"처럼 방향으로 기억해 두면 편합니다. <span class="tag">확인 필요</span></p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">북한산성</th><th scope="col">탕춘대성</th><th scope="col">한양도성</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">성격</th><td>비상시 임금과 군대가 들어가 버티는 산성</td><td>북한산성과 한양도성을 잇는 외성(연결 성)</td><td>도읍을 두르는 도성</td></tr>
+        <tr><th scope="row">축조</th><td>1711년, 약 6개월</td><td>1718년부터, 길이 약 4km</td><td>1396년 태조 때 시작(자세한 것은 남산 장, 낙산 장)</td></tr>
+        <tr><th scope="row">지금 남은 것</th><td>대서문, 대남문 등 문과 성곽, 장대터</td><td>홍지문과 오간수문(홍지문은 1921년 홍수로 허물어진 뒤 1977년 복원)</td><td>백악산, 낙산, 남산, 인왕산을 잇는 성곽</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">탕춘대성은 향로봉에서 인왕산 북쪽으로 이어지는 능선을 따라 쌓았고, 성 안에 군사 훈련장인 연융대와 군량 창고 평창을 두었습니다. 지금은 홍지문과 오간수문이 남아 있어서 불광천이나 홍제천 쪽에서 볼 수 있습니다. 세 성곽이 하나의 방어선처럼 이어지게 한 계획이었다는 점을 설명하면 손님이 한양의 방어 체계를 한눈에 이해합니다.</p>
+  <figure>
+    <img src="img/bhs-daenammun.jpg" width="960" height="589" loading="lazy" alt="북한산성의 성문 대남문">
+    <figcaption>북한산성 대남문.
+      <span class="credit">사진: Nagyman · CC BY-SA 2.0</span></figcaption>
+  </figure>
+
+  <h3 id="s3-4">행궁터</h3>
+  <p class="col">행궁은 임금이 도성 밖에서 머무는 임시 궁궐입니다. 북한산성에 행궁을 짓자는 논의는 1710년 10월에 시작했고, 1711년 7월에 조태구, 김우항 등이 지관을 데리고 터를 살폈습니다. 『숙종실록』의 1712년 6월 9일 기록에 완성된 것으로 나옵니다. 서울시 자료가 정리한 규모는 내전 28칸, 내전 행각 15칸, 외전 28칸, 외전 행각 18칸, 수라간 6칸, 변소 3칸, 문 여러 곳, 월랑 20칸 등으로, 다 합쳐 130칸 안팎입니다. 이것은 궁궐이라기보다 작은 관아 크기입니다.</p>
+  <p class="col">일제강점기에 행궁은 점점 무너졌고 큰비에 휩쓸렸다는 사진 설명이 서울시 자료에 있습니다(1915년). 1999년에 지표 조사가 있었고 초석, 계단, 기둥 받침이 나왔으며, 2007년 사적 제479호로 지정되었습니다. 지금은 터만 남아 있고, 복원된 건물은 없습니다. 이 점은 손님이 "궁궐을 볼 수 있느냐"고 물을 때 미리 말해 두어야 합니다. 임금이 실제로 머문 적이 있는지는 이번에 확인하지 못했습니다. <span class="tag">확인 필요</span></p>
+  <p class="col">산성 안에는 여러 절이 있었고 군사 기능과 함께했습니다. 도선사 기록에도 북한산성을 쌓을 때 승병이 이 절에서 보초를 섰다는 이야기가 전합니다. 산성과 사찰이 함께 있었다는 점은 한국 산성의 특징으로 소개하기 좋습니다.</p>
+
+  <h3 id="s3-5">진흥왕 순수비</h3>
+  <h4>비봉의 비석 <span class="han">眞興王巡狩碑</span></h4>
+  <p class="col">신라 진흥왕은 6세기 중반 한강 유역을 차지하고 영토를 넓혔습니다. 임금이 직접 영토를 돌며 비를 세운 것이 순수비입니다. 북한산 비봉(560m)에 있던 비는 1962년 12월 20일 국보 제3호로 지정되었습니다. 비문은 앞부분이 떨어져 나가 건립 연대가 정확하지 않습니다. 555년 북한산 순행과 이어 보는 견해와 561~568년 사이로 보는 견해가 있습니다.</p>
+  <p class="col">현재 남은 비는 높이 1.54m, 너비 69cm이고 윗부분이 일부 없습니다. 글은 해서체로, 한 줄 32자, 12줄로 이루어졌다고 설명합니다. 김정희가 승가사에 들렀다가 비봉에서 이 비를 보고 탁본을 떠서, 68자를 읽어 "북한산주를 폐하고 남천주를 둔다"는 내용으로 진흥왕 순수비임을 밝혔다고 합니다. 김정희와 조인영이 비 옆면에 조사한 일을 새겨 넣어 원래 면이 상했습니다. 뒷면에는 한국전쟁 때 생긴 것으로 보이는 총탄 자국이 20곳이 넘습니다. 연도(1816)는 서울시 자료에 나오지 않아 대백과 설명을 따랐습니다. <span class="tag">확인 필요</span></p>
+  <p class="col">1972년 비바람에 상하는 것을 막으려고 산에서 내려 경복궁 안 박물관으로 옮겼고, 지금은 국립중앙박물관에 있습니다. 서울시 자료와 대백과의 이전 날짜는 16일 또는 17일로 엇갈립니다. 그래서 "1972년 8월에 옮겼다"까지만 말하는 편이 안전합니다. 비가 서 있던 자리에는 2006년 강화도 화강암에 3D 기술을 써서 만든 복제비를 세웠습니다. 국립중앙박물관에서 보는 진짜 비와 산의 복제비를 함께 소개하면 이야기가 이어집니다. 박물관 쪽 설명은 국립중앙박물관 장을 보세요.</p>
+  <figure>
+    <img src="img/bhs-bibong.jpg" width="960" height="638" loading="lazy" alt="바위 봉우리 비봉">
+    <figcaption>북한산 비봉.
+      <span class="credit">사진: Olga Lipunova · CC BY-SA 3.0</span></figcaption>
+  </figure>
+  <p class="col">비봉 정상은 암벽이라 지금은 사실상 일반 손님이 오르기 어렵습니다. 불광역에서 족두리봉(370m), 참마고도, 비봉으로 이어지는 코스가 알려져 있는데, 서울시 자료도 족두리봉 구간은 가파른 암릉이고 비봉 쪽은 오르막이 이어지므로 계획을 세우라고 안내합니다. 이 코스는 가이드가 손님과 함께 가기에는 어렵다고 보고, 순수비 이야기는 박물관에서 하는 편이 낫습니다.</p>
+
+  <h3 id="s3-6">사찰과 문화유산</h3>
+  <p class="col">북한산에는 절이 많습니다. 한국민족문화대백과는 도선사, 승가사, 문수사, 태고사, 망월사를 대표로 꼽습니다. 손님이 가장 자주 만나는 곳은 도선사와 승가사입니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">도선사 道詵寺</th><th scope="col">승가사 僧伽寺</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">창건 전승</th><td>862년(경문왕 2) 도선이 세웠다고 전합니다. 사적기에 따른 연대입니다.</td><td>756년(경덕왕 15) 수태가 삼각산 남쪽에 굴을 만들어 세웠다고 전합니다.</td></tr>
+        <tr><th scope="row">볼 것</th><td>큰 바위에 새긴 마애불입상(1977년 서울시 유형문화재 지정). 도선이 이 산세를 말법시대에 불법을 다시 일으킬 곳으로 보았다는 전승이 있습니다.</td><td>절 뒤 바위에 새긴 마애여래좌상(높이 5.94m, 1963년 1월 21일 보물 지정). 10세기경 고려 초 작품으로 봅니다.</td></tr>
+        <tr><th scope="row">기타</th><td>1863년 김좌근의 시주로 중수, 1887년 오층탑 건립. 대한불교조계종 조계사의 말사입니다.</td><td>종로구 구기동 산2-1. 비봉 순수비를 알아본 김정희가 들렀던 절입니다.</td></tr>
+        <tr><th scope="row">접근</th><td>우이동 쪽에서 오르는 길의 중간에 있습니다. 차로 가까이까지 가는 길이 있는 것으로 압니다. <span class="tag">확인 필요</span></td><td>구기동에서 오르막이 이어지며 걷는 길이 가파릅니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="img/bhs-seungga.jpg" width="933" height="1400" loading="lazy" alt="승가사의 석조 승가대사 좌상">
+      <figcaption>승가사 석조승가대사좌상.
+        <span class="credit">사진: Eggmoon · CC BY-SA 3.0</span></figcaption>
+    </figure>
+    <figure>
+      <img src="img/bhs-uiyeok.jpg" width="960" height="986" loading="lazy" alt="우이동 쪽 도선사의 경내">
+      <figcaption>우이동 쪽 도선사.
+        <span class="credit">사진: 한국학중앙연구원·김연삼 · 공공누리 제1유형</span></figcaption>
+    </figure>
+  </div>
+  <p class="col">이 밖에 대남문 근처의 문수사, 북한산성 안의 중흥사 터, 의상봉 쪽 절들이 있습니다. 가이드가 손님에게 말할 요점은 두 가지입니다. 첫째 산의 절은 신라와 고려 때부터 이어진 신앙 공간이고, 둘째 조선 때는 산성을 지키는 승군의 기지이기도 했다는 것입니다. 절에서는 법당에 들어갈 때 신발을 벗고, 큰 소리를 내지 않으며, 예불 시간에는 움직임을 줄이도록 안내합니다.</p>
+
+  <h3 id="s3-7">외국인 등산객이 늘어난 까닭</h3>
+  <h4>2025년 통계 <span class="han">foreign hikers</span></h4>
+  <p class="col">서울AI재단은 2026년 7월 22일 보고서 「케데헌에서 K-등산까지: 데이터로 본 외국인 서울 관광」을 공개했습니다. SK텔레콤의 외국인 유동인구 자료와 구글맵 리뷰를 분석했습니다. 서울 도심의 주요 산 가운데 2025년 일평균 외국인 유동인구는 북한산이 4,015명으로 가장 많았고, 북악산 2,169명, 관악산 1,192명, 아차산 729명이 뒤를 이었습니다. 증가율은 아차산 11.8%, 관악산 10.0%로 두 자릿수였고, 북한산의 증가율은 이번에 확인하지 못했습니다.</p>
+  <p class="col">이 수치는 통신사 데이터로 90일 미만 단기 체류 외국인이 일정 시간 이상 머문 곳을 센 추정치입니다. 실제 등산객 수와 같지 않을 수 있습니다. 구글맵 리뷰 분석에서는 외국어 안내, 길 찾기, 편의 시설이 개선할 점으로 꼽혔습니다. 가이드가 필요한 자리가 바로 여기입니다.</p>
+  <h4>왜 늘었나 <span class="han">why now</span></h4>
+  <ul class="col">
+    <li><strong>접근성:</strong> 서울 도심에서 1시간 안에 닿는 국립공원입니다. 지하철로 들머리까지 갑니다.</li>
+    <li><strong>콘텐츠의 영향:</strong> 보고서 제목이 '케데헌'(K-pop 소재 애니메이션 영화)에서 출발한 것처럼, 한국 콘텐츠를 본 손님이 산과 성곽, 사찰이 있는 장면을 직접 보고 싶어 합니다. 이 인과는 보고서 제목과 언론 요약에 근거한 설명입니다. <span class="tag">확인 필요</span></li>
+    <li><strong>도심 등산 관광의 정책:</strong> 서울시와 서울관광재단이 도심 등산관광센터를 열고, 외국인에게 장비를 빌려 줍니다.</li>
+    <li><strong>풍경:</strong> 암봉과 도시가 한 화면에 들어옵니다. 사찰, 성곽, 둘레길이 있어 체력에 맞는 코스를 고를 수 있습니다.</li>
+  </ul>
+  <p class="col">2024년 국립공원 탐방객은 22개 공원 합계 약 4,065만 명이었고(팔공산 제외), 북한산이 약 700만 명으로 17.2%를 차지해 1위였습니다. 서울과 경기 북부에서 1시간 안에 갈 수 있는 점이 이유로 꼽혔습니다. 오대산은 증가율 1위(32.6%)였는데, 월정사 문화재 관람료 폐지의 영향으로 보입니다. 이런 비교는 북한산의 위치를 설명하는 데 유용합니다.</p>
+
+  <h3 id="s3-8">기네스 기록 이야기 <span class="han">Guinness</span></h3>
+  <p class="col">북한산이 "단위 면적당 탐방객이 가장 많은 국립공원으로 기네스북에 올랐다"는 말이 책과 기사에 널리 퍼져 있습니다. 여러 언론과 여행 자료가 이렇게 쓰지만, 이번 조사에서 기네스 공식 페이지나 국립공원공단의 공식 발표는 찾지 못했습니다. 손님에게는 "단위 면적당 방문객이 가장 많은 국립공원 가운데 하나로 알려져 있습니다" 정도로 말하고 단정하지 않는 편이 안전합니다. <span class="tag">확인 필요</span></p>
+
+  <h3 id="s3-9">우이역 도심 등산관광센터</h3>
+  <p class="col">서울 도심 등산관광센터(북한산)는 2022년 9월 우이동 들머리 가까이에 문을 열었습니다. 서울시, 서울관광재단 등이 만들었고, 우이신설선 북한산우이역 2번 출구 가까이에 있습니다. 외국인 등산객이 맨몸으로 와도 산에 오를 수 있도록 등산화와 등산복을 빌려 줍니다. 처음에는 등산화, 등산 바지, 티셔츠 세 가지였고 뒤에 스틱, 장갑, 아이젠 같은 물품이 더해졌다고 합니다.</p>
+  <ul class="col">
+    <li><strong>대여 대상:</strong> 외국인 등산객입니다. 내국인은 외국인과 함께일 때만 빌릴 수 있다고 안내됩니다. 여권이나 외국인등록증이 필요합니다.</li>
+    <li><strong>예약:</strong> 비짓서울 누리집이나 전화로 미리 예약하고, 사이즈를 알려 주면 준비해 둡니다. 주말에는 물량이 빨리 소진됩니다. <span class="tag">확인 필요</span></li>
+    <li><strong>시설:</strong> 물품 보관함, 탈의실, 샤워실, 휴게 라운지가 있고, 영어·중국어·일본어 안내 직원이 있습니다.</li>
+    <li><strong>운영:</strong> 개관 때는 화~일요일 09:00~18:00, 월요일 휴무로 알려졌고, 요금은 당분간 무료로 안내되었습니다. 지금도 같은지는 방문 전에 확인해야 합니다. <span class="tag">확인 필요</span></li>
+  </ul>
+  <p class="col">북악산 쪽에도 같은 종류의 센터가 있는데, 북악산 센터에는 샤워 시설이 없다는 설명이 있습니다. 단체 손님에게는 "빌려서 올라가고, 내려와서 씻고 갈아입는다"는 흐름을 일정에 넣을 수 있다는 점이 가장 큰 장점입니다.</p>
+
+  <h3 id="s3-10">안전 수칙</h3>
+  <p class="col">북한산에서는 해마다 사고가 납니다. 도시 가까운 산이라는 인상 때문에 준비 없이 오는 사람이 많아서입니다. 공단과 서울시가 안내하는 기본을 정리하면 다음과 같습니다.</p>
+  <div class="terms-box col">
+    <p><strong>산행 전에 확인할 것</strong></p>
+    <ul>
+      <li>날씨, 통제 여부, 대피소 위치. 국립공원공단 누리집이나 120다산콜에서 입산 통제를 확인합니다.</li>
+      <li>탐방로 난이도. 공단의 5단계 등급 지도를 봅니다.</li>
+      <li>해가 지기 1~2시간 전에 내려오도록 계획합니다. 사진 촬영과 휴식 시간을 넣어 일찍 출발합니다.</li>
+      <li>혼자보다 일행과 함께 가고, 지정된 등산로만 걷습니다. 정해지지 않은 길(비법정 탐방로)은 위험하고 단속 대상이라고 알고 있습니다. <span class="tag">확인 필요</span></li>
+      <li>몸에 이상이 있으면 바로 내려옵니다.</li>
+    </ul>
+  </div>
+  <div class="terms-box col">
+    <p><strong>화강암 산에서 조심할 것</strong></p>
+    <ul>
+      <li>바위는 비, 이슬, 낙엽, 서리에 매우 미끄럽습니다. 밑창이 닳은 운동화는 위험합니다.</li>
+      <li>쇠줄 구간은 한 번에 한 사람만 올라가게 하고, 아래 사람이 돌을 맞지 않도록 간격을 둡니다.</li>
+      <li>내리막에서 무릎이 상합니다. 공단은 평지는 리듬 보행, 오르막은 휴식 보행, 내리막은 무릎 완충 보행을 권합니다.</li>
+      <li>서울시는 북한산 국가지점번호 130곳에 IoT 센서를 설치해 결빙 위험을 예측한다고 발표했습니다(2024년). 위치를 알릴 때는 길가의 국가지점번호판을 이용할 수 있습니다.</li>
+    </ul>
+  </div>
+  <p class="col">응급 상황에서는 119에 전화하고, 산에서는 국가지점번호(번호판의 글자와 숫자)를 말하면 위치를 정확히 알릴 수 있습니다. 외국인 손님에게는 이 번호판이 무엇인지 미리 알려 주면 좋습니다. 사고 통계는 서울시 자료에서 확인한 수치가 없어 적지 않습니다.</p>
+
+  <h3 id="s3-11">하산 뒤와 장비</h3>
+  <h4>장비 <span class="han">gear</span></h4>
+  <p class="col">손님이 챙길 것은 미끄럼 방지 등산화, 긴 바지, 겹쳐 입을 겉옷, 장갑, 물, 간식, 모자입니다. 스틱은 내리막에 도움이 되지만 좁은 암릉에서는 거추장스러울 수 있습니다. 장비가 없는 외국인은 앞에서 말한 등산관광센터에서 빌릴 수 있고, 가이드 자신도 비상약, 보조 배터리, 여분의 물을 가지고 가는 편이 좋습니다.</p>
+  <h4>하산 뒤 먹거리 <span class="han">after the hike</span></h4>
+  <p class="col">산 입구마다 식당가가 있습니다. 우이동, 구파발·북한산성 입구, 불광·구기동 쪽에 산채 정식, 파전과 막걸리, 칼국수, 순두부를 파는 곳이 모여 있다는 것이 일반적인 설명입니다. 특정 가게는 추천하지 않으며, 손님의 식성과 알레르기, 채식 여부를 미리 묻고 가까운 곳을 고르면 됩니다. 땀에 젖은 옷은 센터에서 씻고 갈아입을 수 있으니 일정에 넣습니다. <span class="tag">확인 필요</span></p>
+
+  <h3 id="s3-12">가까운 산</h3>
+  <p class="col">북한산이 힘든 손님에게는 도심의 낮은 산을 권합니다. 서울시 자료에 나온 높이는 북악산 342m, 인왕산 338m, 도봉산 자운봉 약 740m(자료마다 739.5~740.2m)입니다. 도봉산은 북한산국립공원에 속하며, 국립공원 지정 때 북한산과 함께 묶여 지정되었습니다. 자운봉 정상부는 위험해 산행이 금지된 구역이라고 서울시 자료에 나옵니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">북한산</th><th scope="col">도봉산</th><th scope="col">북악산</th><th scope="col">인왕산</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">높이</th><td>836.5m(백운대)</td><td>약 740m(자운봉)</td><td>342m</td><td>338m</td></tr>
+        <tr><th scope="row">성격</th><td>국립공원, 산성과 사찰</td><td>북한산국립공원, 바위 봉우리</td><td>경복궁 뒤 주산, 한양도성 성곽길</td><td>한양도성 서쪽, 도심 전망</td></tr>
+        <tr><th scope="row">난이도</th><td>중~상</td><td>중~상</td><td>중(계단과 경사)</td><td>중하</td></tr>
+        <tr><th scope="row">가이드 활용</th><td>하루 일정의 주 코스</td><td>북한산과 잇는 두 번째 선택</td><td>궁궐 일정과 묶기 좋음</td><td>짧은 일정에 알맞음</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h4>북악산 청와대 뒤 탐방로 <span class="han">Bugaksan</span></h4>
+  <p class="col">북악산은 1968년 1·21 사태 뒤 출입이 막혔다가 단계적으로 열렸습니다. 1단계로 2020년 북측 2.2km가 열렸고, 2022년 4월 6일 청와대 뒤쪽을 포함한 남동측 3.0km가 열렸으며, 2026년 10월 17일 남서쪽 1.32km가 열려 북악산 전체 탐방로가 이어졌습니다. 서울시 자료는 탐방 시간이 24시간 연중무휴이고 악천후 때 폐쇄될 수 있다고 안내합니다. 창의문에서 출발해 새 전망대 다섯 곳에서 청와대, 경복궁, 광화문, 남산이 보입니다. 길 옆 소나무에는 1968년 교전 때 생긴 탄흔이 남아 있다고 설명합니다. 이 이야기는 사실만 짧게 전합니다. 한양도성 전체는 남산 장, 낙산 장을 보세요. 경복궁 쪽 일정은 경복궁 장과 이어서 쓰면 됩니다. 입장 방식이 바뀔 수 있으므로 현장 안내를 확인합니다. <span class="tag">확인 필요</span></p>
+  <figure>
+    <img src="img/bhs-bugaksan.jpg" width="960" height="569" loading="lazy" alt="북악산 구간을 따라 이어지는 한양도성 성곽">
+    <figcaption>북악산(백악산) 구간 한양도성 성곽.
+      <span class="credit">사진: Korea.net(해외문화홍보원) · CC BY-SA 2.0</span></figcaption>
+  </figure>
+</section>
+
+<section id="s4">
+  <h2 id="h2-4"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">북한산은 입구가 많고 코스가 겹치므로, 먼저 어느 길로 갈지 정해야 합니다. 국립공원공단은 탐방로를 5단계로 나누어 지도에 색으로 표시합니다. 매우 쉬움은 노랑, 쉬움은 초록, 보통은 주황, 어려움은 자주, 매우 어려움은 검정입니다. 같은 길이라도 구간마다 단계가 바뀔 수 있으므로 걸을 구간을 지도에서 직접 확인해야 합니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">북한산성 코스(백운대)</th><th scope="col">우이동 코스(도선사·백운대)</th><th scope="col">불광역 비봉 코스</th><th scope="col">둘레길·성곽길</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">들머리</th><td>북한산성탐방지원센터(은평구 대서문길). 구파발역에서 704번, 37번 버스로 약 15분</td><td>우이동. 우이신설선 북한산우이역</td><td>불광역 9번 출구에서 대호아파트 쪽</td><td>구간마다 다름</td></tr>
+        <tr><th scope="row">소요·거리</th><td>정상까지 약 2시간 40분, 3.4~4.2km(서울시 기사 안에서도 값이 다름)</td><td>정상까지 대략 3시간 안팎 <span class="tag">확인 필요</span></td><td>족두리봉·참마고도·비봉</td><td>1~2시간 구간이 많음</td></tr>
+        <tr><th scope="row">난이도</th><td>중. 마지막 암반 구간은 초행자에게 어렵습니다.</td><td>중~상</td><td>족두리봉 구간이 가파른 암릉으로 어려움</td><td>쉬움</td></tr>
+        <tr><th scope="row">특징</th><td>산성계곡, 대동사, 백운봉 암문, 성벽을 따라 걷는 길, 깔딱고개</td><td>도선사와 마애불을 지납니다. 센터에서 장비를 빌릴 수 있어 외국인에게 접근이 쉽습니다.</td><td>바위 능선과 서울 전경. 순수비 복제비가 있는 비봉</td><td>흙길, 숲길, 마을길로 나뉜 21개 구간</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">이 절은 하루 일정의 주 코스인 북한산성 코스(①~⑥)를 정차 순서로 그리고, 체력이 약한 손님을 위한 대안(⑦~⑨)을 덧붙입니다. 비봉의 순수비 자리는 일반 손님이 오르기 어려워 정차 지점에 넣지 않았고, 이야기는 쉬는 자리나 박물관에서 합니다. 시간은 원고의 값이며 현장에서 다시 잽니다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 북한산성탐방지원센터와 산성계곡 <span class="han">Bukhansanseong trailhead</span></h3>
+  <p class="col">은평구 대서문길의 들머리입니다. 구파발역에서 704번, 37번 버스로 약 15분 걸립니다. 출발하면 먼저 산성계곡의 완만한 길이 있고, 선택하면 무장애 탐방로로 갈 수 있습니다. 화장실은 산에 많지 않으므로 여기서 먼저 다녀옵니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 대서문 쪽 입구와 계곡을 따라 이어지는 완만한 길.</li>
+    <li><strong>앞 절과 이어지는 이야기:</strong> 왜 이 산에 성을 쌓았나, 1711년 약 6개월의 공사, 산성 안의 중흥사와 승군(2절 연표, 3절 북한산성). 산성의 문 이름은 "대서문 입구, 대남문 위쪽, 대동문 능선"처럼 방향으로 말합니다.</li>
+    <li><strong>다음 자리로:</strong> "여기까지는 평지처럼 걸었습니다. 이제부터 길이 오르막으로 바뀌니 물을 한 모금 마시고 가겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-2">② 새마을교, 보리사, 대동사 갈림길 <span class="han">Daedongsa fork</span></h3>
+  <p class="col">새마을교와 보리사를 지나면 본격적인 오르막이 시작되고, 출발 후 약 1시간 무렵 대동사 앞 갈림길을 지납니다. 첫 쉬는 자리로 알맞습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 계곡 위로 올라서며 달라지는 숲과 절의 지붕.</li>
+    <li><strong>앞 절과 이어지는 이야기:</strong> 산의 절은 신앙 공간이면서 산성을 지키는 승군의 기지이기도 했다는 이야기(3절 행궁터, 사찰과 문화유산). 도선사에서 승병이 보초를 섰다는 이야기도 여기서 꺼낼 수 있습니다.</li>
+    <li><strong>다음 자리로:</strong> "이제 성벽이 보이기 시작합니다. 아까 말씀드린 그 산성입니다."</li>
+  </ul>
+
+  <h3 id="s4-3">③ 백운봉 암문과 성곽 구간 <span class="han">Baegunbong hidden gate</span></h3>
+  <p class="col">백운봉 암문에서 길의 분위기가 바뀌어 성곽을 따라 걷습니다. 설명하기 가장 좋은 구간이므로 쉬는 곳에서 한 번에 이야기합니다. 좁은 곳에서 멈춰 이야기하면 뒷사람이 위험합니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 능선을 따라 이어지는 성벽과 암문(3절 사진).</li>
+    <li><strong>앞 절과 이어지는 이야기:</strong> 성의 둘레 7,620보와 오늘 남은 길이 11.6km, 탕춘대성과 한양도성으로 이어지는 방어선(3절 규모와 길이). 암문은 적이 모르게 드나들던 작은 문이라는 영어 용어와 함께 설명합니다(7절).</li>
+    <li><strong>다음 자리로:</strong> "성벽이 끝나는 곳부터는 바위길입니다. 설명은 여기서 마치고, 지금부터는 발밑만 보겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-4">④ 깔딱고개와 쇠줄 구간 <span class="han">Steep rock section</span></h3>
+  <p class="col">성벽이 끝나는 곳에서 깔딱고개 암반길이 나오고, 정상 직전에는 쇠줄을 잡고 올라가는 급경사 암반 구간이 있습니다. 접지력이 좋은 등산화와 미끄럼 방지 장갑이 필요합니다. 이 구간에서는 설명하지 않습니다.</p>
+  <figure>
+    <img src="img/bhs-trail.jpg" width="960" height="1280" loading="lazy" alt="북한산국립공원 등산로의 바위 구간">
+    <figcaption>북한산국립공원 등산로의 바위 구간.
+      <span class="credit">사진: Lcarrion88 · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 화강암 바위 표면과 쇠줄(위 사진).</li>
+    <li><strong>앞 절과 이어지는 이야기:</strong> 화강암은 단단하지만 비, 이슬, 낙엽, 서리에 매우 미끄럽다는 점(3절 화강암 지형, 안전 수칙). 쇠줄 구간은 한 번에 한 사람만 올립니다.</li>
+    <li><strong>다음 자리로:</strong> "다 올라왔습니다. 숨을 고르고 사진을 찍는 동안 이 산의 이름 이야기를 하겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 백운대 정상 <span class="han">Baegundae summit</span></h3>
+  <p class="col">836.5m의 최고봉입니다. 정상은 약 1,000명이 앉을 수 있다는 넓은 바위이고 태극기가 걸려 있으며, 맑은 날은 서해와 강화도 쪽이 보입니다. 정상은 바람이 세고 낭떠러지가 가까우므로 손님이 사진을 찍으려고 벼랑 쪽으로 가지 않게 합니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 가까이 솟은 인수봉과 만경대, 멀리 서해 쪽의 풍경.</li>
+    <li><strong>앞 절과 이어지는 이야기:</strong> 세 봉우리가 뿔처럼 솟아 삼각산이라는 이름이 되었고, 인수봉은 백운대보다 약 26m 낮다는 이야기(1절 질문, 3절 이름과 세 봉우리).</li>
+    <li><strong>다음 자리로:</strong> "이제 내려갑니다. 해가 지기 1~2시간 전에는 산을 벗어나야 해서, 올라온 길을 서둘러 되짚겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 하산 뒤 산성 입구 식당가 <span class="han">After the hike</span></h3>
+  <p class="col">산 입구마다 식당가가 있고, 산성 입구에는 산채 정식, 파전과 막걸리, 칼국수, 순두부를 파는 곳이 모여 있다는 것이 일반적인 설명입니다. 식성과 알레르기, 채식 여부를 미리 묻고 가까운 곳을 고릅니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 하산한 손님의 표정과 산을 올려다보는 마지막 전망.</li>
+    <li><strong>앞 절과 이어지는 이야기:</strong> 외국인 등산객이 크게 늘어 북한산이 서울 등산 명소 1위가 된 까닭, 기네스 기록은 "알려져 있다"까지만 말하는 점(3절 외국인 등산객이 늘어난 까닭, 기네스 기록 이야기).</li>
+    <li><strong>다음 자리로:</strong> "오늘 올라간 길이 1711년 임금이 피란 오는 길이기도 했다고 생각하며 식사하시겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 대안 코스: 우이동 등산관광센터와 도선사 <span class="han">Ui-dong center and Doseonsa</span></h3>
+  <p class="col">반나절 코스입니다. 우이신설선 북한산우이역 2번 출구 가까이의 센터에서 등산화와 등산복을 빌리고, 도선사까지 걷고 내려와 식사합니다. 여권이나 외국인등록증이 필요하고 예약이 필요합니다 <span class="tag">확인 필요</span>.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 큰 바위에 새긴 마애불입상과 도선사 경내(3절 사진).</li>
+    <li><strong>앞 절과 이어지는 이야기:</strong> 862년 도선이 세웠다는 전승, 승병이 보초를 섰다는 이야기, 2022년 센터 개관(2절 연표, 3절 사찰과 문화유산, 우이역 도심 등산관광센터).</li>
+    <li><strong>다음 자리로:</strong> "센터로 돌아와 씻고 갈아입은 뒤 식사하러 가겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-8">⑧ 대안 코스: 북한산둘레길 한 구간 <span class="han">Dulle-gil</span></h3>
+  <p class="col">정상을 목표로 하지 않는 손님에게는 둘레길이 낫습니다. 북한산둘레길은 21개 구간이고, 길이는 71.5km에서 71.8km로 자료마다 다릅니다. 2010년 9월 7일 서울시 구간과 우이령길을 포함한 45.7km가 먼저 열렸고, 2011년 6월 30일 나머지 26.1km가 열렸습니다. 구간은 소나무 숲길(1구간), 순례길(2구간) 등 주제를 따라 이름이 붙었고, 순례길에는 김창숙, 이시영, 이준 등 10여 기의 애국선열 묘소가 모여 있습니다. 21구간은 우이령길이고, 예약제로 운영된다고 알고 있으니 가기 전에 확인합니다 <span class="tag">확인 필요</span>.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 흙길, 숲길, 마을길로 나뉜 길과 구간마다 다른 주제.</li>
+    <li><strong>앞 절과 이어지는 이야기:</strong> 2010~2011년 둘레길 개통(2절 연표).</li>
+    <li><strong>다음 자리로:</strong> "걷기가 쉬운 만큼 이야기를 한 가지 더 하겠습니다. 이 산이 왜 이렇게 많은 사람을 부르는지입니다."</li>
+  </ul>
+
+  <h3 id="s4-9">⑨ 대안 코스: 북악산 창의문 코스 <span class="han">Bugaksan from Changuimun</span></h3>
+  <p class="col">가벼운 일정으로 북악산 창의문 코스와 경복궁을 묶을 수 있습니다. 창의문에서 출발해 새 전망대 다섯 곳에서 청와대, 경복궁, 광화문, 남산이 보입니다. 입장 방식이 바뀔 수 있으므로 현장 안내를 확인합니다 <span class="tag">확인 필요</span>.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 한양도성 성곽과 전망대에서 보이는 경복궁 일대(3절 사진).</li>
+    <li><strong>앞 절과 이어지는 이야기:</strong> 북악산 개방 단계와 한양도성, 북한산성, 탕춘대성이 이어진 방어선(3절 북한산성, 가까운 산).</li>
+    <li><strong>다음 자리로:</strong> "이제 성곽을 내려가 경복궁으로 가서 도성의 중심을 보겠습니다."</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-5"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 "서울 도심의 화강암 산에 왜 조선의 산성과 신라의 순수비 자리가 함께 있고, 지금은 왜 외국인 등산객이 가장 많이 찾을까요?"에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 봅니다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>북한산은 세 봉우리 화강암 산이라 하나의 큰 바위 지형으로 서울 어디서나 보입니다. 6세기 중반 신라 진흥왕이 한강 유역을 차지하며 비봉에 순수비를 세웠고, 1711년 숙종이 임진왜란과 병자호란을 겪은 뒤 한양이 위험할 때를 대비해 약 6개월 만에 산성을 쌓았습니다. 순수비는 1972년 산에서 내려 국립중앙박물관에 있고 비봉에는 2006년 복제비가 섰습니다. 1983년 국립공원이 된 뒤 2024년 탐방객 약 700만 명으로 1위가 되었고, 서울 도심에서 지하철로 1시간 안에 닿는 점, 한국 콘텐츠의 영향, 2022년 우이동 등산관광센터의 장비 대여가 겹쳐 2025년 외국인 유동인구 일평균 4,015명으로 서울 등산 명소 1위가 되었습니다. (근거: 2절 연표, 3절 북한산성, 진흥왕 순수비, 외국인 등산객이 늘어난 까닭)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>"뒤로 보이는 바위 봉우리가 북한산입니다. 세 봉우리가 뿔처럼 솟아서 옛 이름이 삼각산입니다. 서울 도심에서 지하철로 갈 수 있는 국립공원인데, 이 산에는 1711년에 쌓은 산성과 신라 진흥왕 순수비 자리가 있고, 지금은 외국인 등산객이 서울에서 가장 많이 찾는 산이기도 합니다. 왜 그런지, 올라가면서 하나씩 이야기해 드리겠습니다."</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어집니다.</p>
+  <div class="terms-box col">
+    <p>"북한산은 1983년 4월 2일 국립공원이 되었고, 면적은 약 77㎢입니다. 백운대, 인수봉, 만경대 세 봉우리가 뿔처럼 솟아서 옛 이름이 삼각산이고, 모두 화강암입니다. <span class="tag">줄일 때 생략</span> 북한산이라는 이름은 1917년 일본인 학자의 조사 보고서에서 쓰이기 시작했고 1983년에 공식 이름이 되었습니다.</p>
+    <p>이 산에는 두 시대의 이야기가 겹칩니다. 첫째는 신라입니다. 6세기 중반 진흥왕이 한강 유역을 차지하고 비봉에 순수비를 세웠습니다. 1816년 김정희가 이 비를 알아보았다고 합니다. 비는 1972년에 산에서 내려 지금은 국립중앙박물관에 있고, 비봉에는 2006년에 세운 복제비가 있습니다. <span class="tag">줄일 때 생략</span> 연대는 555년설과 561~568년설로 갈립니다.</p>
+    <p>둘째는 조선입니다. 임진왜란과 병자호란을 겪은 조선은 한양이 위험할 때 임금이 들어가 버틸 산성이 필요했습니다. 1711년 숙종 때 4월 3일에 시작해 10월 18일에 마쳤으니 약 6개월 만에 쌓았습니다. 성곽은 사적 제162호이고 대표 길이는 11.6km입니다. <span class="tag">줄일 때 생략</span> 산성 안에는 행궁이 있었는데 지금은 터만 남았고, 승려로 이루어진 승군이 성을 지켰습니다.</p>
+    <p>마지막은 지금입니다. 2024년 탐방객은 약 700만 명으로 국립공원 1위였고, 2025년 외국인 유동인구는 일평균 4,015명으로 서울 등산 명소 1위였습니다. 서울 도심에서 1시간 안에 닿는 산이라는 점이 크고, 2022년에는 우이동에 외국인에게 등산화와 옷을 빌려 주는 센터도 생겼습니다. <span class="tag">줄일 때 생략</span> 다만 통신사 데이터에 따른 추정치입니다.</p>
+    <p>이제 산성의 성벽을 따라 올라가 보겠습니다. 바위길에서는 설명하지 않고 쉬는 자리에서만 이야기하겠습니다."</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답의 뼈대</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">북한산은 왜 이렇게 사람이 많은가요?</th><td>서울 도심에서 1시간 안에 닿는 국립공원입니다. 2024년 탐방객이 약 700만 명으로 국립공원 1위였습니다.</td><td>1절 개요, 3절 외국인 등산객이 늘어난 까닭</td></tr>
+        <tr><th scope="row">└ 꼬리: 외국인은 얼마나 오나요?</th><td>2025년 일평균 외국인 유동인구가 4,015명으로 서울 등산 명소 1위입니다. 통신사 데이터에 따른 추정치입니다.</td><td>3절 외국인 등산객이 늘어난 까닭</td></tr>
+        <tr><th scope="row">기네스북에 올랐다는 게 사실인가요?</th><td>"단위 면적당 탐방객이 많은 공원으로 알려져 있다"고 말하되 공식 확인은 못 했다고 덧붙입니다.</td><td>3절 기네스 기록 이야기</td></tr>
+        <tr><th scope="row">북한산과 삼각산은 같은 산인가요?</th><td>같은 산입니다. 삼각산은 세 봉우리를 가리키는 오래된 이름이고, 북한산은 20세기에 퍼져 1983년에 공식 이름이 되었습니다.</td><td>2절 연표, 3절 이름과 세 봉우리</td></tr>
+        <tr><th scope="row">└ 꼬리: 이름을 되돌리자는 말이 있나요?</th><td>일제강점기에 퍼진 이름이니 되돌리자는 의견도 있지만, 논쟁이 있다는 사실만 전합니다.</td><td>3절 이름과 세 봉우리</td></tr>
+        <tr><th scope="row">정상까지 몇 시간 걸리나요?</th><td>북한산성 코스는 약 2시간 40분입니다. 체력에 따라 다르므로 하산까지 합쳐 5~6시간을 잡습니다.</td><td>4절 코스 표, ⑤</td></tr>
+        <tr><th scope="row">등산 경험이 없어도 되나요?</th><td>정상은 쇠줄 구간이 있어 쉽지 않습니다. 둘레길이나 성곽길로 대신할 수 있습니다.</td><td>4절 ④ ⑧</td></tr>
+        <tr><th scope="row">└ 꼬리: 더 쉬운 산이 있나요?</th><td>북악산(342m)과 인왕산(338m)이 있습니다. 북악산은 궁궐 일정과 묶기 좋고 인왕산은 짧은 일정에 알맞습니다.</td><td>3절 가까운 산</td></tr>
+        <tr><th scope="row">장비를 빌릴 수 있나요?</th><td>우이역 근처 도심 등산관광센터에서 외국인 등산객에게 등산화와 옷을 빌려 줍니다. 예약하고 여권을 가져와야 합니다.</td><td>3절 우이역 도심 등산관광센터</td></tr>
+        <tr><th scope="row">산성은 누가 왜 쌓았나요?</th><td>1711년 숙종 때 한양이 위험해질 때를 대비해 약 6개월 만에 쌓았습니다.</td><td>2절 연표, 3절 북한산성</td></tr>
+        <tr><th scope="row">└ 꼬리: 성곽 길이는 얼마인가요?</th><td>자료마다 달라서 "약 11~12km"로 말하고 서울시 기준 11.6km를 대표 값으로 씁니다.</td><td>3절 규모와 길이</td></tr>
+        <tr><th scope="row">행궁을 볼 수 있나요?</th><td>터만 남아 있고 복원된 건물은 없습니다. 2007년 사적 제479호입니다.</td><td>3절 행궁터</td></tr>
+        <tr><th scope="row">진흥왕 순수비를 볼 수 있나요?</th><td>진짜 비는 국립중앙박물관에 있고, 비봉에는 2006년에 세운 복제비가 있습니다.</td><td>3절 진흥왕 순수비</td></tr>
+        <tr><th scope="row">└ 꼬리: 왜 산에서 내렸나요?</th><td>비바람에 상하는 것을 막으려고 1972년에 내려 경복궁 안 박물관으로 옮겼습니다.</td><td>2절 연표, 3절 진흥왕 순수비</td></tr>
+        <tr><th scope="row">산에서 길을 잃으면?</th><td>전화가 되면 119에 연락하고 길가의 국가지점번호를 말합니다.</td><td>3절 안전 수칙</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-6"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">원고에 일정 시간표는 없고, 정상까지 약 2시간 40분이고 하산까지 합쳐 5~6시간을 잡는다는 기준이 있습니다. 예정 6시간의 하루 코스를 가정하고, 일정이 밀려 5시간 40분만 남은 경우를 함께 준비합니다. 시간 배분은 가정이며 현장에서 다시 잽니다. 단축은 설명을 줄여서 하고, 안전을 위한 하산 시간은 줄이지 않습니다. 해가 지기 1~2시간 전에 내려오는 것이 기본입니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">예정 6시간(가정)</th><th scope="col">20분 단축, 5시간 40분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>① → ② → ③ → ④ → ⑤ → ⑥. 관심에 따라 하산 뒤 ⑦ 센터를 더함</td><td>① → ② → ③ → ④ → ⑤ → ⑥. 정상 체류를 줄이고, 시간이 더 모자라면 ③ 성곽 구간까지만 가는 반나절 코스(⑦)로 바꿈</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>① 들머리에서 도입, ③ 성곽에서 산성 이야기, ⑤ 정상에서 이름 이야기</td><td>③ 성곽에서 한 번에 줄여서 해설하고 '줄일 때 생략'은 뺌</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음). 시간이 남으면 탕춘대성과 한양도성 연결을 ③에서</td><td>군영 구역, 행궁 칸 수, 탕춘대성, 도선사와 승가사의 창건 전승, 면적과 높이가 자료마다 다른 이야기. 순수비는 한두 문장으로</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">원고의 반나절, 하루, 가벼운 일정 예는 다음과 같습니다. 반나절은 우이동 센터에서 장비를 빌리고 도선사까지 걷고 내려와 식사하는 일정입니다. 하루는 북한산성 코스로 백운대를 왕복하고 하산 뒤 산성 입구에서 식사하는 일정입니다. 가벼운 일정은 둘레길 한 구간, 또는 북악산 창의문 코스와 경복궁을 묶는 일정입니다.</p>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">고를 이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">등산·풍경</th><td>④ ⑤</td><td>화강암 지형, 이름과 세 봉우리, 정상의 서해와 강화도 전망</td></tr>
+        <tr><th scope="row">역사·유적</th><td>③</td><td>1711년 산성, 행궁터, 탕춘대성과 한양도성의 방어선, 순수비의 이전과 복제비</td></tr>
+        <tr><th scope="row">불교·사찰</th><td>② ⑦</td><td>도선사 마애불, 승가사 마애여래좌상, 승군과 사찰</td></tr>
+        <tr><th scope="row">한국 콘텐츠를 본 손님</th><td>①~⑤</td><td>산과 성곽, 사찰이 한 화면에 있는 풍경. 인과는 "보고서 제목에 근거한 설명"으로 말합니다</td></tr>
+        <tr><th scope="row">체력이 약한 손님</th><td>⑧ ⑨</td><td>둘레길, 북악산 창의문 코스. 정상은 쇠줄 구간이 있다고 미리 알립니다</td></tr>
+        <tr><th scope="row">장비가 없는 외국인</th><td>⑦</td><td>우이동 센터의 장비 대여와 샤워, 탈의실</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결, 우천·혼잡, 화장실·식사</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">상태</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">단체 버스 하차·주차</th><td>들머리 근처 하차 위치와 주차 가능 여부. 원고에 정보가 없습니다</td><td><span class="tag">확인 필요</span> 북한산국립공원사무소 안내, 현장 답사</td></tr>
+        <tr><th scope="row">대기·재집결</th><td>손님에게 들머리와 하산 지점을 지도에서 보여 주고, 올라간 곳과 내려올 곳이 다를 수 있다는 것을 알립니다. 후보는 하산 지점의 식당가 입구입니다</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">우천·혼잡</th><td>비 오면 정상 코스를 접고 성곽과 사찰 위주로 바꿉니다. 주말과 단풍철(4~6월, 9~10월)에는 들머리와 정상이 붐비므로 평일이나 이른 아침이 낫습니다</td><td>입산 통제는 <span class="tag">확인 필요</span> 국립공원공단 누리집, 120다산콜</td></tr>
+        <tr><th scope="row">화장실·식사</th><td>화장실은 들머리에서 먼저 갑니다. 산에는 많지 않습니다. 식사는 산 입구 식당가에서 식성·알레르기를 묻고 고릅니다. 막차 시간을 일정표에 넣어 둡니다</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-4">손님과 산에 갈 때 가이드의 주의점</h3>
+  <ul class="col">
+    <li><strong>체력 확인이 먼저입니다.</strong> 나이, 지병, 무릎과 고소 공포, 최근 운동 여부를 물어보고 코스를 정합니다. 어렵다고 느끼면 둘레길이나 북악산으로 바꿉니다.</li>
+    <li><strong>코스는 둘로 준비합니다.</strong> 날씨가 나쁘면 정상 코스를 접고 성곽과 사찰 위주로 바꿉니다.</li>
+    <li><strong>속도는 가장 느린 사람에게 맞춥니다.</strong> 가이드가 맨 뒤에서 걷거나, 앞뒤에 한 명씩 두면 낙오를 막을 수 있습니다.</li>
+    <li><strong>설명은 쉬는 곳에서 합니다.</strong> 좁은 암릉이나 쇠줄 구간에서 멈춰 이야기하면 뒷사람이 위험합니다.</li>
+    <li><strong>손님이 사진을 찍으려고 벼랑 쪽으로 가지 않게 합니다.</strong> 정상은 바람이 세고 낭떠러지가 가깝습니다.</li>
+    <li><strong>하산 시간을 정하고 지킵니다.</strong> 해가 지기 1~2시간 전에 내려오는 것이 기본입니다. 관광 일정이 늦어지면 정상을 포기합니다.</li>
+    <li><strong>보험과 책임.</strong> 관광통역안내사 업무 범위와 산행 인솔의 자격은 다릅니다. 암릉이나 위험 구간은 전문 산악 가이드와 함께하는 일정으로 안내합니다. 이 판단은 회사의 정책을 따릅니다. <span class="tag">확인 필요</span></li>
+    <li><strong>환경과 예절.</strong> 쓰레기를 가져오고, 음식 냄새가 나는 것은 줄이며, 사찰에서는 조용히 합니다.</li>
+  </ul>
+
+  <h3 id="s6-5">현장 요령</h3>
+  <div class="terms-box col">
+    <p><strong>집합과 동선</strong></p>
+    <ul>
+      <li>손님에게 들머리와 하산 지점을 지도에서 보여 주고, 올라간 곳과 내려올 곳이 다를 수 있다는 것을 알립니다.</li>
+      <li>화장실은 들머리에서 먼저 갑니다. 산에는 많지 않습니다.</li>
+      <li>주말과 단풍철(4~6월, 9~10월)에는 들머리와 정상 모두 붐빕니다. 평일이나 이른 아침이 낫습니다.</li>
+      <li>버스와 지하철 막차, 하산 뒤 식사 시간을 일정표에 넣어 둡니다.</li>
+    </ul>
+  </div>
+  <p class="col">단체로 오를 때는 이동 거리 대비 설명량을 줄이고, 설명의 핵심 세 가지(이름, 산성, 순수비)를 쉬는 자리에서 이야기하도록 미리 정합니다. 자료를 외우기보다 메모해서 가지고 다니면 좋습니다.</p>
+
+  <h3 id="s6-6">운영시간·휴무·요금·예약</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">탐방 가능 시간·통제</th><td>원고에 시간 정보가 없습니다. 입산 통제와 날씨는 당일 확인합니다. <span class="tag">확인 필요</span></td><td>국립공원공단 누리집, 120다산콜</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">국립공원 입장료</th><td>원고에 정보가 없습니다. <span class="tag">확인 필요</span></td><td>국립공원공단 북한산국립공원사무소</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">우이동 등산관광센터 운영</th><td>개관 때 화~일요일 09:00~18:00, 월요일 휴무로 알려졌습니다. 지금도 같은지 <span class="tag">확인 필요</span></td><td>비짓서울 누리집, 센터 전화 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">센터 요금·예약</th><td>개관 때 당분간 무료로 안내되었습니다. 비짓서울 누리집이나 전화로 예약하고 여권이 필요합니다. 주말에는 물량이 빨리 소진됩니다. <span class="tag">확인 필요</span></td><td>비짓서울 누리집, 센터 전화 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">우이령길(둘레길 21구간)</th><td>예약제로 운영된다고 알려져 있습니다. <span class="tag">확인 필요</span></td><td>국립공원공단 북한산국립공원사무소</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">북악산 탐방</th><td>서울시 자료는 24시간 연중무휴이고 악천후 때 폐쇄될 수 있다고 안내합니다. 입장 방식은 <span class="tag">확인 필요</span></td><td>서울시 안내, 현장</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">행궁터·성곽 개방</th><td>행궁터는 터만 남아 있고, 구간별 성곽 관리 주체가 서울시와 고양시로 나뉩니다. 개방 구간 <span class="tag">확인 필요</span></td><td>북한산국립공원사무소, 서울시, 고양시</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">순수비 관람(국립중앙박물관)</th><td>진짜 비는 박물관에 있습니다. 전시 위치와 관람 시간 <span class="tag">확인 필요</span></td><td>국립중앙박물관 누리집</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-7"><span class="num">7</span>영어 용어</h2>
+  <h3 id="s7-1">산과 지형</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>북한산</td><td>Bukhansan Mountain</td></tr>
+        <tr><td>국립공원</td><td>national park</td></tr>
+        <tr><td>삼각산</td><td>Samgaksan (Three-Horned Mountain)</td></tr>
+        <tr><td>백운대</td><td>Baegundae Peak</td></tr>
+        <tr><td>인수봉</td><td>Insubong Peak</td></tr>
+        <tr><td>만경대</td><td>Manggyeongdae Peak</td></tr>
+        <tr><td>화강암</td><td>granite</td></tr>
+        <tr><td>암봉</td><td>rocky peak</td></tr>
+        <tr><td>능선</td><td>ridge</td></tr>
+        <tr><td>계곡</td><td>valley, stream valley</td></tr>
+        <tr><td>정상</td><td>summit</td></tr>
+        <tr><td>풍화</td><td>weathering</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-2">산성과 유산</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>산성</td><td>mountain fortress</td></tr>
+        <tr><td>북한산성</td><td>Bukhansanseong Fortress</td></tr>
+        <tr><td>성문</td><td>fortress gate</td></tr>
+        <tr><td>암문</td><td>secret gate, hidden gate</td></tr>
+        <tr><td>대남문</td><td>Daenammun Gate (Great South Gate)</td></tr>
+        <tr><td>행궁</td><td>temporary royal palace</td></tr>
+        <tr><td>장대</td><td>command post</td></tr>
+        <tr><td>승군</td><td>monk soldiers</td></tr>
+        <tr><td>순수비</td><td>royal inspection monument</td></tr>
+        <tr><td>진흥왕</td><td>King Jinheung of Silla</td></tr>
+        <tr><td>국보</td><td>National Treasure</td></tr>
+        <tr><td>보물</td><td>Treasure</td></tr>
+        <tr><td>사적</td><td>Historic Site</td></tr>
+        <tr><td>마애불</td><td>rock-carved Buddha</td></tr>
+        <tr><td>탁본</td><td>rubbing</td></tr>
+        <tr><td>복제비</td><td>replica stele</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-3">등산과 안전</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>등산로, 탐방로</td><td>hiking trail</td></tr>
+        <tr><td>들머리</td><td>trailhead</td></tr>
+        <tr><td>둘레길</td><td>loop trail, Dulle-gil</td></tr>
+        <tr><td>등산화</td><td>hiking boots</td></tr>
+        <tr><td>등산 스틱</td><td>trekking poles</td></tr>
+        <tr><td>아이젠</td><td>crampons, ice cleats</td></tr>
+        <tr><td>쇠줄</td><td>chain handrail, fixed rope</td></tr>
+        <tr><td>깔딱고개</td><td>steep climb (colloquial)</td></tr>
+        <tr><td>대피소</td><td>mountain shelter</td></tr>
+        <tr><td>국가지점번호</td><td>national point number (location marker)</td></tr>
+        <tr><td>입산 통제</td><td>trail closure</td></tr>
+        <tr><td>하산</td><td>descent, hiking down</td></tr>
+        <tr><td>등산관광센터</td><td>hiking tourism center</td></tr>
+        <tr><td>장비 대여</td><td>gear rental</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-8"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 봅니다.</p>
+  <details class="col">
+    <summary>1. 북한산이 국립공원이 된 때와, 2024년 탐방객 순위는?</summary>
+    <p>1983년 4월 2일 15번째 국립공원으로 지정되었고 도봉산이 함께 묶였습니다. 2024년 탐방객은 약 700만 명으로 22개 국립공원 가운데 1위, 전체의 약 17.2%였습니다. (근거: 1절 개요, 3절 외국인 등산객이 늘어난 까닭)</p>
+  </details>
+  <details class="col">
+    <summary>2. 삼각산과 북한산은 어떻게 다른 이름인가요?</summary>
+    <p>삼각산은 백운대, 인수봉, 만경대 세 봉우리를 가리키는 오래된 이름입니다. 북한산은 1917년 일본인 학자의 조사 보고서에서 쓰이기 시작해 1983년 국립공원 지정 때 공식 이름이 되었습니다. (근거: 2절 연표, 3절 이름과 세 봉우리)</p>
+  </details>
+  <details class="col">
+    <summary>3. 세 봉우리의 이름과 높이는?</summary>
+    <p>백운대 836.5m(최고봉), 인수봉 810.5m, 만경대 799.5m입니다. 인수봉은 백운대보다 약 26m 낮습니다. (근거: 3절 이름과 세 봉우리)</p>
+  </details>
+  <details class="col">
+    <summary>4. 북한산성은 언제, 얼마 만에, 왜 쌓았나요?</summary>
+    <p>1711년 숙종 때 4월 3일 시작해 10월 18일에 마쳤으니 약 6개월입니다. 임진왜란과 병자호란을 겪은 뒤 한양이 위험할 때 임금이 들어가 버틸 산성이 필요해서였습니다. 1968년 12월 5일 사적 제162호로 지정되었습니다. (근거: 2절 연표, 3절 북한산성)</p>
+  </details>
+  <details class="col">
+    <summary>5. 진흥왕 순수비의 지금 위치와 비봉의 복제비 이야기는?</summary>
+    <p>진짜 비는 1972년 산에서 내려 국립중앙박물관에 있고, 1962년 국보 제3호로 지정되었습니다. 비봉에는 2006년 강화도 화강암에 3D 기술을 써서 만든 복제비가 있습니다. 이전 날짜는 자료마다 달라 "1972년 8월"까지만 말합니다. (근거: 2절 연표, 3절 진흥왕 순수비)</p>
+  </details>
+  <details class="col">
+    <summary>6. 북한산성의 행궁은 지금 볼 수 있나요?</summary>
+    <p>볼 수 없습니다. 1712년 완성된 것으로 『숙종실록』에 나오고, 1915년 큰비에 휩쓸렸다는 설명이 있으며, 지금은 터만 남았습니다. 1999년 지표 조사에서 초석, 계단, 기둥 받침이 확인되었고 2007년 사적 제479호가 되었습니다. (근거: 3절 행궁터)</p>
+  </details>
+  <details class="col">
+    <summary>7. 외국인 등산객 통계의 수치와 한계는?</summary>
+    <p>2025년 일평균 외국인 유동인구가 북한산 4,015명, 북악산 2,169명, 관악산 1,192명, 아차산 729명이었습니다. 통신사 데이터로 단기 체류 외국인이 일정 시간 이상 머문 곳을 센 추정치라 실제 등산객 수와 다를 수 있습니다. (근거: 3절 외국인 등산객이 늘어난 까닭)</p>
+  </details>
+  <details class="col">
+    <summary>8. 외국인 손님이 장비 없이 올라가려면 어떻게 하나요?</summary>
+    <p>2022년 9월 우이동에 문을 연 도심 등산관광센터에서 등산화와 등산복, 스틱, 장갑, 아이젠을 빌릴 수 있습니다. 비짓서울 누리집이나 전화로 예약하고 여권이나 외국인등록증을 가져갑니다. 운영과 요금은 방문 전에 확인합니다. (근거: 3절 우이역 도심 등산관광센터, 6절 운영 정보 표)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-9"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">원고의 출처</h3>
+  <p class="col">본문은 「서울 주요 관광지 해설 자료」의 북한산 원고를 바탕으로 합니다. 1절의 여는 질문과 외울 것, 2절의 전환점과 시대별 이야기, 4절의 정차 지점과 '다음 자리로', 5절의 30초 도입·3분 해설·꼬리 질문, 6절의 일정 가정과 운영 정보 표, 8절은 공부용으로 원고의 사실만 써서 새로 썼습니다.</p>
+
+  <h3 id="s9-2">참고 자료</h3>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>지정일, 면적, 사찰, 지질, 화강암 지형</td><td><a href="https://encykorea.aks.ac.kr/Article/E0024790">한국학중앙연구원 한국민족문화대백과, 북한산</a></td></tr>
+        <tr><td>삼각산과 북한산 이름, 세 봉우리 높이와 전승</td><td><a href="https://mediahub.seoul.go.kr/archives/1288348">서울시 미디어허브, 서울을 품은 북한산, 본래 산 이름이 뭐냐면</a></td></tr>
+        <tr><td>북한산성 축성 경위, 1711년 공사, 군영 구역, 탕춘대성</td><td><a href="https://mediahub.seoul.go.kr/archives/2004326">서울시 미디어허브, 천혜의 요새 북한산성 어떻게 지어졌을까</a></td></tr>
+        <tr><td>행궁 규모, 발굴과 지정</td><td><a href="https://mediahub.seoul.go.kr/archives/2004488">서울시 미디어허브, 100여 년 전 사라진 북한산성 행궁을 찾아서</a></td></tr>
+        <tr><td>진흥왕 순수비 크기, 지정, 이전, 복제비</td><td><a href="https://mediahub.seoul.go.kr/archives/1054750">서울시 미디어허브, 북한산에서 만난 국보 제3호는</a></td></tr>
+        <tr><td>승가사 마애여래좌상</td><td><a href="https://encykorea.aks.ac.kr/Article/E0024789">한국민족문화대백과, 서울 북한산 구기동 마애여래좌상</a></td></tr>
+        <tr><td>도선사 창건 전승과 연혁</td><td><a href="https://encykorea.aks.ac.kr/Article/E0015707">한국민족문화대백과, 도선사</a></td></tr>
+        <tr><td>2024년 국립공원 탐방객 순위</td><td><a href="https://zdnet.co.kr/view/?no=20250213143224">ZDNet Korea, 2024년 국립공원 탐방객 보도</a></td></tr>
+        <tr><td>2025년 외국인 등산 명소 통계</td><td><a href="https://view.asiae.co.kr/article/2026072208260333944">아시아경제, 서울AI재단 외국인 유동인구 분석</a>, <a href="https://www.korea.net/NewsFocus/FoodTravel/view?articleId=301887">Korea.net 보도</a></td></tr>
+        <tr><td>도심 등산관광센터 서비스</td><td><a href="https://mediahub.seoul.go.kr/archives/2005809">서울시 미디어허브, 서울 도심 등산관광센터</a></td></tr>
+        <tr><td>백운대 코스</td><td><a href="https://mediahub.seoul.go.kr/archives/2017818">서울시 미디어허브, 북한산 백운대 산행기</a></td></tr>
+        <tr><td>북한산둘레길 개통</td><td><a href="https://mediahub.seoul.go.kr/archives/1504312">서울시 미디어허브, 걷기 좋은 길, 북한산 둘레길</a></td></tr>
+        <tr><td>산행 안전, 난이도 등급 지도</td><td><a href="https://www.korea.kr/news/reporterView.do?newsId=148974242">대한민국 정책브리핑, 북한산 산행 안전 기사</a></td></tr>
+        <tr><td>북악산 개방 단계</td><td><a href="https://mediahub.seoul.go.kr/archives/2019759">서울시 미디어허브, 새로 열린 북악산 1.32km</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-3">운영 정보</h3>
+  <p class="col">운영 정보 확인일: 2026-12-10. 6절의 운영시간·휴무·요금·예약은 원고에 있는 것만 적었고, 원고에 없거나 자주 바뀌는 것은 '확인 필요'로 두었습니다. 방문 전에 국립공원공단 북한산국립공원사무소와 각 기관의 공식 안내로 다시 확인합니다.</p>
+
+  <h3 id="s9-4">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 작가와 조건을 표시합니다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">작가</th><th scope="col">이용조건</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><td>여름의 북한산 봉우리들</td><td>Jo Hanshin</td><td>CC0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>북한산 최고봉 백운대</td><td>Symtux</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>능선을 따라 이어지는 북한산성 성벽과 대남문</td><td>Nagyman</td><td>CC BY-SA 2.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>북한산성 대남문</td><td>Nagyman</td><td>CC BY-SA 2.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>북한산 비봉</td><td>Olga Lipunova</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>승가사 석조승가대사좌상</td><td>Eggmoon</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>북한산국립공원 등산로의 바위 구간</td><td>Lcarrion88</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>우이동 쪽 도선사</td><td>한국학중앙연구원·김연삼</td><td>공공누리 제1유형</td><td>Wikimedia Commons</td></tr>
+        <tr><td>북악산(백악산) 구간 한양도성 성곽</td><td>Korea.net(해외문화홍보원)</td><td>CC BY-SA 2.0</td><td>Wikimedia Commons</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 북한산</footer>
+
+</div>
+</div>
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
+</body>
+</html>

@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="insadong">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgfcd61">
+<script src="../app/data.js?v=mxgfcd61" defer></script>
+<script src="../app/app.js?v=mxgfcd61" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인사동·익선동 해설 · 출장 전 공부용</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+.toc .toc-title { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; font-weight: 700; }
+h4 { font-family: var(--font-head); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; margin: 0.5rem 0 0; }
+.note h4 { margin: 0; }
+details { border-top: 1px solid var(--line); padding-block: 0.6rem; }
+details summary { cursor: pointer; font-weight: 700; }
+details p { margin-top: 0.5rem; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media print { details { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">인사동·익선동</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="insadong">
+  <div class="g-hero"><img src="img/is-insadong-street.jpg" alt=""></div>
+  <h1 class="g-q long">인사동은 조선 시대부터 있던 이름도 아니고 익선동 한옥은 조선 시대 집도 아닌데, 이 구역을 왜 &quot;옛날 모습 그대로의 거리&quot;라고 말하면 안 될까요?</h1>
+  <p class="g-lede">머리 사진에서 기와지붕 모양 처마를 얹은 2층 건물과, 그 아래 유리 쇼윈도와 차양을 보십시오. 겉모습은 한옥처럼 보이지만 안은 오늘의 가게입니다. 인사동길의 얼굴은 한 시대에 만들어진 것이 아니라 일제강점기의 골동품 상권, 1970년대의 화랑가, 2002년의 문화지구 지정이 차례로 쌓여 만들어졌습니다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>1914년에 인사동이라는 이름이 생겼습니다.</span></summary><p>관인방의 '인'과 대사동의 '사'를 합친 이름이고, 조선 시대부터 있던 이름이 아닙니다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1919년 3월 1일 독립선언서는 두 곳에서 읽었습니다.</span></summary><p>민족대표 29명은 태화관에서, 학생과 시민은 탑골공원에서 읽었습니다. &quot;33인이 탑골공원에서 만세를 불렀다&quot;는 말은 틀립니다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>2002년 4월 24일 서울시 제1호 문화지구가 되었습니다.</span></summary><p>일제강점기의 골동품 상권, 1970년대 화랑가, 1988년 전통문화의 거리 지정 위에 업종 규제라는 제도가 얹혔습니다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>익선동 한옥은 1920년대 후반에 정세권이 지었습니다.</span></summary><p>건양사를 세운 개발업자가 작은 도시형 한옥을 지어 할부로 판 것이고, 약 100년 된 근대 한옥입니다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>원각사지 십층석탑은 국보 제2호입니다.</span></summary><p>1467년 무렵 완성된 회색 대리석 탑이고, 산성비와 새 배설물 때문에 1999년부터 유리 보호각 안에 있습니다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 출장 전 공부용</p>
+  <h1>인사동·익선동</h1>
+  <p class="lede">조선의 관청가와 양반 동네가 골동품 거리와 문화지구로 바뀌었고, 바로 옆에는 1920년대 도시형 한옥 골목이 남아 있는 종로의 전통문화 구역입니다.</p>
+  <figure>
+    <img src="img/is-insadong-street.jpg" width="960" height="540" alt="기와지붕 모양 처마를 얹은 건물 아래로 유리 쇼윈도와 차양이 이어지는 인사동길 풍경">
+    <figcaption>인사동길 거리 풍경
+      <span class="credit">사진: Dr. Thomas Liptak · CC BY-SA 4.0</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <p class="toc-title">차례</p>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인 필요</span> 표시는 자료마다 다르거나 방문 전에 공식 안내로 다시 확인해야 하는 내용입니다. 근거는 9절에 있습니다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-1"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  
+  <p class="col">이 장을 다 읽으면 이 질문에 "1914년의 이름, 1920년대의 한옥, 2002년의 제도"로 답할 수 있습니다. 답은 5절에서 직접 말해 봅니다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">인사동과 익선동은 종로3가와 안국역 사이, 걸어서 10분 안에 묶이는 두 동네입니다. 인사동은 고미술품, 화랑, 필방, 전통 찻집이 모인 거리입니다. 익선동은 1920년대에 지은 작은 한옥이 골목을 이루고, 지금은 카페와 식당이 들어선 곳입니다. 두 곳 사이에는 탑골공원, 태화관 터, 낙원상가, 운현궁이 있어서 조선 시대부터 근현대까지를 한 동선에 담을 수 있습니다.</p>
+  <p class="col">손님에게는 "옛날 모습 그대로의 거리"라고 말하기 쉽습니다. 하지만 지금 인사동 거리의 얼굴은 일제강점기의 골동품 상권, 1970년대의 화랑가, 2002년의 문화지구 지정이 차례로 쌓여서 만들어졌습니다. 익선동 한옥도 조선 시대 집이 아니라 1920년대 근대 한옥입니다. 이 구분을 정확히 말하는 것이 이 구역 해설의 핵심입니다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>서울 종로구 인사동·관훈동·낙원동·익선동·운니동 일대. 지하철 3호선 안국역, 1·3·5호선 종로3가역</td></tr>
+        <tr><th scope="row">인사동 이름</th><td>1914년 행정구역 개편 때 관인방(寬仁坊)의 '인'과 대사동(大寺洞)의 '사'를 따서 붙인 이름</td></tr>
+        <tr><th scope="row">문화지구</th><td>2002년 4월 24일, 서울시 제1호 문화지구로 지정</td></tr>
+        <tr><th scope="row">주요 유산</th><td>원각사지 십층석탑(국보 제2호), 원각사비(보물 제3호), 운현궁(사적 제257호), 승동교회 건물(서울시 유형문화재)</td></tr>
+        <tr><th scope="row">익선동 한옥</th><td>1920년대 후반 정세권의 건양사가 조성한 도시형 한옥 단지</td></tr>
+        <tr><th scope="row">걷는 시간</th><td>안국역에서 인사동길을 지나 익선동까지 천천히 걸으면 1시간 30분 정도. 지점마다 머무는 시간은 4절과 6절에 따로 적었습니다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-2"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">이 구역은 세 번 얼굴이 바뀌었습니다. 조선 시대의 절터와 관청가, 일제강점기부터 2002년까지 이어진 골동품 거리, 2010년 이후 보존과 상업화가 맞서는 한옥 골목입니다. 먼저 여섯 전환점을 보고 연표와 시대별 이야기로 넘어갑니다. 장소마다 깊게 다룬 이야기는 3절에 있습니다.</p>
+
+  <h3 id="s2-1">전환점</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">전환점</th><th scope="col">무엇이</th><th scope="col">왜</th><th scope="col">지금 남은 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1464~1467 원각사</th><td>세조가 옛 흥복사 터에 원각사를 세우고 십층석탑을 완성함</td><td>고려의 흥복사 터에 조선 왕실이 큰 절을 다시 세움. 연산군 때 폐사됨</td><td>탑과 비만 남아 '탑골'이라는 이름이 됨. 국보 제2호 십층석탑, 보물 제3호 원각사비</td></tr>
+        <tr><th scope="row">1863~1866 운현궁</th><td>흥선대원군의 아들이 12세로 즉위하고 사저가 임금의 생가가 됨. 3월에 가례</td><td>철종이 후사 없이 세상을 떠남</td><td>사적 제257호 운현궁의 노안당, 노락당, 이로당</td></tr>
+        <tr><th scope="row">1919.3.1 3·1운동</th><td>민족대표는 태화관에서, 학생과 시민은 탑골공원에서 독립선언서를 읽음 <span class="tag">줄기</span></td><td>군중이 모이는 공원 대신 태화관을 택해 스스로 일본 경찰에 연락함</td><td>3·1 독립선언광장(2019), 탑골공원의 부조와 팔각정, 승동교회 표지석</td></tr>
+        <tr><th scope="row">1920년대 후반 익선동 한옥</th><td>정세권의 건양사가 한옥 수십 채를 지어 팖 <span class="tag">줄기</span></td><td>일본인 거주지가 종로 쪽으로 번지는 것에 맞서 조선인이 살 단지를 만들었다고 설명됨</td><td>작은 규모의 도시형 한옥 골목. 약 100년 된 근대 한옥</td></tr>
+        <tr><th scope="row">1930년대~2002 골동품 거리에서 문화지구로</th><td>1914년 이름이 생기고, 골동품 상권, 1970년대 화랑가, 1988년 전통문화의 거리, 2002년 문화지구로 이어짐 <span class="tag">줄기</span></td><td>몰락한 양반가의 물건이 거래되며 시작되었고, 개발 압력을 막으려고 업종 규제를 둠</td><td>필방, 화랑, 전통 찻집, 한글 간판, 업종 규제</td></tr>
+        <tr><th scope="row">2010~ 익선동 보존과 카페 거리</th><td>재개발 계획이 부결되고 한옥 골목이 카페·식당 거리가 됨 <span class="tag">줄기</span></td><td>한옥 보전을 이유로 한 서울시 도시계획위원회의 결정과 지구단위계획</td><td>한옥 118채 가운데 37채만 주거용이라는 보도. 보존과 상업화의 긴장이 쟁점으로 남음</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-2">연표</h3>
+  <p class="col"><span class="tag">줄기</span>는 해설의 줄기로 삼을 사건입니다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">고려·조선</th></tr>
+        <tr><td class="year">고려</td><td>이 터에 흥복사가 있었다고 전합니다. '대사동(큰 절 마을)' 이름의 바탕입니다.</td></tr>
+        <tr><td class="year">1464~1467</td><td>세조가 옛 흥복사 터에 원각사를 세웁니다. 십층석탑은 1467년에 완성되었다고 설명되며, 연도는 자료마다 한두 해 차이가 있습니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">연산군 때</td><td>원각사가 폐사됩니다. 대종은 남대문을 거쳐 보신각으로 옮겨졌고, 탑과 비만 남아 '탑골'이라 불립니다.</td></tr>
+        <tr><td class="year">조선 시대</td><td>인사동·관훈동 일대에 도화서(그림 담당 관청), 전의감(의약 담당 관청) 등이 있었습니다. 관훈동에는 이이와 조광조의 집터 전승도 있습니다.</td></tr>
+        <tr><td class="year">1863</td><td>고종이 12세에 즉위합니다. 아버지 흥선대원군의 사저 운현궁이 임금의 생가가 됩니다.</td></tr>
+        <tr><td class="year">1864</td><td>운현궁 노안당과 노락당이 지어집니다.</td></tr>
+        <tr><td class="year">1866</td><td>3월에 고종과 명성황후의 가례가 치러집니다. 신부를 맞이하는 의식이 운현궁 노락당에서 열렸습니다.</td></tr>
+        <tr class="era colonial"><th colspan="2" scope="colgroup">개항기·일제강점기</th></tr>
+        <tr><td class="year">1890년대 중반</td><td>원각사 터에 서양식 공원이 조성됩니다. 『경성부사』는 1897년 브라운 건의설을 적지만, 실제로는 1895~1896년경으로 추정됩니다.</td></tr>
+        <tr><td class="year">1910</td><td>각황사가 세워집니다. 훗날 조계사로 이어집니다.</td></tr>
+        <tr><td class="year">1912</td><td>승동교회 현재 건물이 완공됩니다(1910년 착공).</td></tr>
+        <tr><td class="year">1914</td><td>행정구역 개편으로 '인사동' 이름이 처음 쓰입니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1919.3.1</td><td>민족대표 29명이 태화관에 모여 독립선언서를 읽습니다. 같은 날 탑골공원에서도 독립선언서 낭독과 만세 시위가 이어집니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1920년경</td><td>정세권이 부동산 개발 회사 건양사를 세웁니다.</td></tr>
+        <tr><td class="year">1920년대 후반~1935</td><td>정세권이 익선동 일대에 한옥을 지어 팝니다. 1935년까지 수십 채가 들어섭니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1930년대</td><td>인사동에 고서적과 고미술 상점이 모입니다. 형편이 어려워진 양반가의 도자기와 고가구가 나와 거래되었다고 설명합니다.</td></tr>
+        <tr><td class="year">1938.10.25</td><td>정읍 보천교 십일전을 옮겨 지은 총본산 대웅전이 낙성됩니다. 사명은 1940년에 태고사가 됩니다.</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">광복 이후</th></tr>
+        <tr><td class="year">1962.4.11</td><td>대한불교조계종이 출범하며 태고사가 조계사로 바뀝니다.</td></tr>
+        <tr><td class="year">1960년대 후반</td><td>종로 도심 재개발의 하나로 낙원상가가 지어집니다. 완공 연도는 1967년설과 1969년설이 있습니다.</td></tr>
+        <tr><td class="year">1970년대</td><td>인사동에 화랑과 표구점이 모여 화랑가가 됩니다.</td></tr>
+        <tr><td class="year">1977.11.22</td><td>운현궁이 사적 제257호로 지정됩니다. 서울시는 1991년 후손에게서 사들였고, 1993년 12월부터 보수했습니다.</td></tr>
+        <tr><td class="year">1979</td><td>탑골공원 주변 상가 철거를 계기로 악기점 일부가 낙원상가에 들어왔다고 합니다.</td></tr>
+        <tr><td class="year">1988</td><td>서울시가 인사동을 '전통문화의 거리'로 지정합니다.</td></tr>
+        <tr><td class="year">1991</td><td>파고다공원이 탑골공원으로 이름을 바꾸고 사적공원으로 지정됩니다.</td></tr>
+        <tr><td class="year">2002.4.24</td><td>인사동이 서울시 제1호 문화지구가 됩니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2004.12</td><td>복합 문화 공간 쌈지길이 문을 엽니다.</td></tr>
+        <tr><td class="year">2010</td><td>서울시 도시계획위원회가 한옥 보전을 위해 익선동 재개발 계획을 부결합니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2013</td><td>낙원상가가 서울시 미래유산으로 지정됩니다.</td></tr>
+        <tr><td class="year">2014년경</td><td>익선동 재개발추진위원회가 자진 해산했다고 보도되었습니다. 이후 한옥 골목이 카페·식당 거리로 알려집니다.</td></tr>
+        <tr><td class="year">2019.8.15</td><td>서울시가 태화관 터에 '3·1 독립선언광장'을 조성합니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-3">시대별 이야기</h3>
+  <h4>조선: 절터에서 관청가와 궁가로</h4>
+  <p class="col">고려의 흥복사 터에 세조가 원각사를 세웠지만 연산군 때 폐사되어 탑과 비만 남았습니다. 이후 이 일대는 도화서와 전의감 같은 관청과 양반, 중인의 살림집이 어우러진 동네가 되었고, 19세기 중반에는 운현궁이 임금의 생가가 되었습니다. 이름과 땅의 이야기는 3절에서 자세히 봅니다.</p>
+  <h4>일제강점기: 이름, 만세, 한옥</h4>
+  <p class="col">1914년에 인사동이라는 이름이 생기고, 1919년 3·1운동의 두 현장이 이 구역에 놓였으며, 1920년대 후반에는 익선동에 한옥이 들어섰습니다. 한쪽에서는 골동품 상권이 자리를 잡으며 문화재가 밖으로 빠져나가는 통로가 되기도 했습니다.</p>
+  <h4>광복 이후: 상가, 화랑, 제도, 보존</h4>
+  <p class="col">1960년대 후반에 낙원상가가 지어지고 1970년대에 화랑가가 되었으며, 1988년 전통문화의 거리와 2002년 문화지구로 제도가 얹혔습니다. 2010년 이후에는 익선동의 한옥 보존과 카페 거리 변신이 쟁점입니다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-3"><span class="num">3</span>깊이 읽기</h2>
+  <p class="col">이 구역의 고유한 주제를 나누어 읽습니다. 앞쪽은 이름과 땅, 골동품 거리와 문화지구, 3·1운동 현장, 뒤쪽은 탑골공원과 십층석탑, 승동교회와 조계사, 운현궁, 낙원상가, 익선동, 그리고 손님에게 풀어 줄 이야기와 비교표입니다.</p>
+
+  <h3 id="s3-1">인사동이라는 이름과 조선 시대의 땅</h3>
+  <h4>두 동네를 합친 이름 <span class="han">寬仁坊 + 大寺洞</span></h4>
+  <p class="col">인사동은 오래된 이름처럼 들리지만 1914년에 만들어진 이름입니다. 조선 한성부의 관인방과 대사동을 합치면서 두 이름의 가운데 글자 '인(仁)'과 '사(寺)'를 따왔습니다. 대사동은 우리말로 '댓절골'이라고도 불렸습니다. 이 지역에 고려 시대에는 흥복사, 조선 시대에는 원각사라는 큰 절이 있었기 때문입니다. 즉 '인사동'에는 절 이름의 흔적이 들어 있습니다.</p>
+  <h4>관청가이자 살림 동네</h4>
+  <p class="col">이 일대는 북악산과 청계천 사이의 평평한 땅입니다. 한국민족문화대백과는 옛 개울이 지나던 길을 따라 지금의 인사동길이 났다고 설명합니다. 조선 시대에는 그림을 맡은 도화서와 궁중 의약을 맡은 전의감 같은 관청이 가까이 있었고, 관리와 중인을 비롯한 여러 계층이 함께 살았습니다. 관훈동에 이이의 집터와 조광조의 집이 있었다는 설명도 전합니다.</p>
+  <p class="col">도화서는 궁중의 그림을 그리는 화원을 길러 내고 일을 시키던 관청입니다. 화원 주변에는 종이, 붓, 먹을 파는 가게가 생기기 쉬웠고, 이것이 훗날 인사동이 서화와 문방구의 거리가 되는 배경으로 자주 설명됩니다. 다만 "도화서가 있었으니 필방이 이어졌다"는 직접적인 증거가 있는 것은 아닙니다. 손님에게는 "그런 연결로 이야기되곤 합니다" 정도로 말하는 것이 안전합니다.</p>
+  <h4>땅 밑의 조선 <span class="han">Insa Urban Ruins Exhibition Hall</span></h4>
+  <p class="col">공평구역 재개발 때 조선 전기의 유적이 발굴되어 인사도시유적전시관에 보존되었습니다. 종로 시전 뒤편의 생활 공간, 지름 1.6m에 깊이 4.9m의 공동 우물, 물에 잠기지 않게 낸 배수로가 확인됩니다. 이곳에서는 금속활자 441점과 세종 때 만든 천문시계 일성정시의도 나왔다고 합니다. 거리 위만 보지 않고 땅 밑에 조선의 골목이 있다는 점을 알려 주기 좋은 곳입니다.</p>
+
+  <h3 id="s3-2">골동품 거리에서 문화지구로</h3>
+  <h4>일제강점기의 골동품 상권</h4>
+  <p class="col">1930년대에 인사동에는 고서적과 고미술 상점이 모였습니다. 서울시 자료는 몰락한 양반가가 소장하던 도자기와 고가구가 인사동에서 팔려 나가면서 "인사동은 골동품 거리"라는 인식이 생겼다고 설명합니다. 한편 한국민족문화대백과는 이 골동품 상점들이 우리 문화유산이 밖으로 빠져나가는 통로가 되었다는 점도 함께 적습니다. 손님에게 이 거리의 시작을 말할 때는 두 면을 같이 말해 주십시오. 문화의 거리라는 명성과 문화재 유출의 통로라는 기억이 함께 있습니다.</p>
+  <h4>1970년대 화랑가와 1988년 전통문화의 거리</h4>
+  <p class="col">광복 이후 1970년대에는 상업 화랑과 표구점이 모여 화랑가가 되었습니다. 1988년에 서울시가 인사동을 '전통문화의 거리'로 지정하였고, 1990년대에는 주말 차 없는 거리 운영 등으로 보행 중심 거리가 자리를 잡았습니다. 지금도 주말과 공휴일에는 차량 통행을 막는 구간이 있으나, 시간대는 바뀔 수 있으므로 현지에서 확인하십시오. <span class="tag">확인 필요</span></p>
+  <h4>2002년 문화지구 지정과 업종 규제 <span class="han">Cultural District</span></h4>
+  <p class="col">2000년대 초 인사동은 일반 상업지역처럼 빠르게 바뀌고 있었습니다. 서울시와 종로구는 이를 막으려고 문화지구 제도를 도입했습니다. 2002년 4월 24일 인사동·관훈동·견지동·경운동·낙원동·공평동 일대가 서울시 제1호 문화지구가 되었습니다. 목적은 전통문화 업소를 지키고 키우는 것입니다.</p>
+  <p class="col">핵심은 업종 규제입니다. 화랑, 전통 생활한복점, 골동품점, 전통 찻집, 한정식집 같은 업종은 권장하고, 중심 가로변에는 일부 업종의 입점을 제한해 왔습니다. 2014년 기준 보도에서는 화장품점, 제과점, 중국음식점, 마사지점, 이동통신 대리점, 학원, 안경점, 고시원 등이 중심 가로변에 들어설 수 없는 업종으로 소개되었습니다. 2026년에는 분식점, 편의점, 치킨 전문점을 제한 업종에서 빼는 변경안이 논의되고 있다고 보도되었습니다. 아직 확정 전이므로 손님에게는 "규제는 계속 조정되는 중"이라고 말해 주십시오. <span class="tag">확인 필요</span></p>
+  <h4>쌈지길 <span class="han">Ssamzie-gil</span></h4>
+  <p class="col">쌈지길은 2004년 12월에 준공된 복합 문화 공간입니다. 건축가 최문규가 설계했고, 가운데 마당을 감싸며 올라가는 완만한 경사로가 특징입니다. 보도에서는 이 경사로를 이어 붙이면 인사동길의 절반 정도인 500m 길이가 된다고 설명했습니다. 아래 인사동길이 수평이라면 쌈지길은 그 길을 위로 이어 놓은 셈입니다. 2001년 인사동 개발 바람으로 철거될 위기에 놓인 공방과 표구점 12곳을 포함해 입주한 것도 이야기 거리입니다.</p>
+  <figure class="portrait">
+    <img src="img/is-ssamziegil.jpg" width="787" height="1400" loading="lazy" alt="경사로가 감싸며 올라가는 쌈지길의 안마당">
+    <figcaption>인사동 쌈지길 안마당
+      <span class="credit">사진: Christian Bolz (크리스티안 볼츠) · CC BY-SA 4.0</span></figcaption>
+  </figure>
+
+  <h3 id="s3-3">3·1운동의 현장: 태화관 터와 탑골공원</h3>
+  <h4>태화관 터 <span class="han">泰和館</span></h4>
+  <p class="col">태화관은 일제강점기 명월관의 지점이었던 음식점입니다. 1919년 3월 1일 오후 2시, 민족대표 33인 가운데 29명이 이곳에 모여 독립선언서를 낭독하고 선언식을 가졌다고 전합니다. 이들은 군중이 모이는 탑골공원 대신 이곳을 택했고, 선언 후 일본 경찰에 스스로 연락해 체포되었습니다. 지금의 태화빌딩 자리이며, 서울시는 2019년 8월 15일 여기에 '3·1 독립선언광장'을 조성했습니다. 국내외 10개 지역의 돌을 옮겨 놓았고, 민족대표 33인을 기리는 뜻으로 330개의 조명을 설치했습니다.</p>
+  <h4>탑골공원의 만세 <span class="han">Tapgol Park</span></h4>
+  <p class="col">원래 독립선언서는 탑골공원에서 읽기로 계획되어 있었습니다. 민족대표가 오지 않자 모여 있던 학생과 시민 앞에서 청년 정재용이 팔각정에 올라 선언서를 읽었다는 설명이 서울시 자료에 있습니다. 읽은 사람과 정확한 순서는 자료에 따라 설명이 조금 다르므로 "전해집니다"로 말하는 것이 좋습니다. 이어 시민들이 종로 거리로 나서면서 만세 시위가 퍼졌습니다. 공원 안쪽에는 3·1운동을 새긴 높이 10m의 부조(1966년 제막)와 손병희 동상이 있습니다.</p>
+  <h4>두 장소 구분하기</h4>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">태화관</th><th scope="col">탑골공원</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">누가</th><td>민족대표 29명</td><td>학생과 시민</td></tr>
+        <tr><th scope="row">무엇을</th><td>독립선언서를 낭독하고 선언식을 가짐</td><td>독립선언서 낭독과 만세 시위</td></tr>
+        <tr><th scope="row">이후</th><td>일본 경찰에 연락해 체포됨</td><td>시위가 종로 거리와 전국으로 퍼짐</td></tr>
+        <tr><th scope="row">지금</th><td>태화빌딩, 3·1 독립선언광장</td><td>공원, 부조, 손병희 동상, 십층석탑</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="terms-box col">
+    <p><strong>흔한 혼동</strong></p>
+    <ul>
+      <li>"민족대표 33인이 탑골공원에서 만세를 불렀다"는 말은 틀립니다. 민족대표는 태화관에 모였습니다.</li>
+      <li>태화관에 모인 사람은 33인 가운데 29명입니다.</li>
+    </ul>
+  </div>
+
+  <h3 id="s3-4">탑골공원과 원각사지 십층석탑</h3>
+  <h4>원각사의 역사</h4>
+  <p class="col">탑골공원 자리에는 고려 때 흥복사가 있었고, 조선 세조가 1464년 무렵 이 터에 원각사를 세웠습니다. 큰 종도 이때 만들었습니다. 원각사는 연산군 때 폐사되었고, 종은 남대문을 거쳐 보신각으로 옮겨졌습니다. 절은 사라지고 탑과 비만 남아서 이 일대를 '탑골'이라 불렀습니다.</p>
+  <h4>십층석탑 <span class="han">Wongaksaji Ten-story Stone Pagoda</span></h4>
+  <p class="col">원각사지 십층석탑은 국보 제2호이고, 원각사비는 보물 제3호입니다. 높이는 약 12m입니다. 한국 석탑이 대부분 화강암인 것과 달리 회색 대리석을 썼습니다. 3층 기단 위에 10층 탑신을 올렸고, 아래쪽 기단과 3개 층의 평면은 '亞' 자 모양입니다. 용, 사자, 연꽃, 불보살, 천인, 불교 설화의 장면이 탑 전체에 새겨져 있습니다.</p>
+  <p class="col">이 탑은 고려 말 1348년에 세운 경천사지 십층석탑과 모양과 조각이 매우 비슷합니다. 경천사지 탑은 원나라의 영향을 받은 탑으로 설명되고, 그 양식이 조선 초 왕실 불교로 이어졌다는 점이 역사적 의미입니다. 경천사지 탑은 지금 국립중앙박물관에 있습니다. 자세한 것은 국립중앙박물관 장을 참고하십시오.</p>
+  <figure class="portrait">
+    <img src="img/is-wongaksa-pagoda.jpg" width="960" height="1280" loading="lazy" alt="탑골공원 원각사지 십층석탑의 조각 세부">
+    <figcaption>탑골공원 원각사지 십층석탑 세부(1467년 무렵)
+      <span class="credit">사진: Daderot · CC BY-SA 3.0</span></figcaption>
+  </figure>
+  <h4>손상과 보호</h4>
+  <p class="col">탑의 위 3개 층은 한때 내려져 있다가 광복 후에 다시 올려졌습니다. 대리석은 산성비와 새 배설물에 약해서 1999년에 유리 보호각이 씌워졌습니다. 이 때문에 지금은 탑을 유리 너머로만 볼 수 있습니다. 보호각 철거를 2028년경으로 추진한다는 보도가 있으나 해체 여부는 정해지지 않았습니다. <span class="tag">확인 필요</span></p>
+  <p class="col">일부 학자는 이 탑을 13층으로 보아야 한다고 주장하지만, 공식 명칭은 10층입니다. 손님에게는 "공식 이름은 십층석탑"이라고만 말해도 충분합니다.</p>
+  <h4>공원의 이름과 변화</h4>
+  <p class="col">공원은 1890년대 중반에 조성되어 파고다공원으로 불렸습니다. 1902년경 군악대 건물이 들어섰고, 1910년 관리권이 조선총독부로 넘어갔습니다. 1991년에 '탑골공원'으로 이름을 바꾸고 사적공원으로 지정되었습니다. 팔각정은 서울시 유형문화재로 지정되어 있습니다.</p>
+
+  <h3 id="s3-5">승동교회와 조계사</h3>
+  <h4>승동교회 <span class="han">Seungdong Church</span></h4>
+  <p class="col">승동교회의 뿌리는 1893년 미국 북장로교 선교사 새뮤얼 무어(한국명 모삼열)가 옛 곤당골(지금의 소공동 롯데호텔 자리 일대)의 한옥에서 시작한 모임입니다. 초기 교인 가운데 백정 신분이 많아서 '백정 교회'라는 별명이 따랐다고 전합니다. 교회는 1904년 인사동으로 옮겼고, 1907년 무렵 장로교 경기도연합부흥회가 열린 뒤 '승동(勝洞)교회'라는 이름이 굳었다고 설명됩니다. 연도는 자료마다 조금씩 다를 수 있습니다.</p>
+  <p class="col">지금의 건물은 1910년에 짓기 시작해 1912년에 완성된 붉은 벽돌 예배당입니다. 반원형 아치 창이 있는 로마네스크풍이고, 1959년에 출입문 쪽 신자석을 늘리는 증축으로 처음 모습이 일부 달라졌다는 지적이 있습니다. 서울시 유형문화재 제130호이며, 2001년 4월 6일에 지정되었다는 자료가 있습니다.</p>
+  <p class="col">3·1운동과의 관계는 이렇습니다. 1919년 2월, 연희전문학교 김원벽을 중심으로 경성 각 전문학교 학생 대표 20여 명이 교회에 모여 만세 운동을 모의했다고 전합니다. 탑골공원과 가까워 준비에 유리했습니다. 2월 28일 밤에는 독립선언서 약 1,500장을 각처에 배포했다는 설명이 있으나, 배포 수는 자료에 따라 다릅니다. 이후 김원벽 등 여러 교인이 투옥되었고 차상진 목사는 12인 연서의 장서를 총독부에 냈습니다. 교회 마당에는 기념 표지석이 있고, 1993년에 '3·1운동 유적지'로 지정되었습니다. 문화재 지정(2001)과 유적지 지정(1993)을 구분해서 말하십시오.</p>
+  <h4>조계사의 이름이 바뀐 경위 <span class="han">Gakhwangsa, Taegosa, Jogyesa</span></h4>
+  <p class="col">조계사는 한국 불교 최대 종단인 대한불교조계종의 총본산이며, 일주문 현판에도 그렇게 쓰여 있습니다. 이 절의 이름은 세 번 바뀌었습니다.</p>
+  <ul class="col">
+    <li><strong>각황사(1910):</strong> 조선 시대에는 승려의 도성 출입이 금지되었으나 1895년에 풀렸습니다. 1910년 10월에 지금의 수송공원 일대에 각황사가 세워졌습니다. 위치를 견지동이나 수송동으로 달리 적는 자료가 있습니다.</li>
+    <li><strong>태고사(1938~1940):</strong> 1935년 8월 본산 주지 회의에서 총본산 건축을 결의했고, 1938년 10월 25일 대웅전 낙성 봉불식을 열었습니다. 사명은 1940년 5월에 '태고사'로 인가되었습니다.</li>
+    <li><strong>조계사(1962):</strong> 1962년 4월 11일 비구승과 대처승이 통합한 대한불교조계종이 출범하면서 태고사가 조계사로 바뀌었습니다. 1954년설도 있어 갈린다고 적는 자료가 있으나, 한국민족문화대백과는 1962년으로 설명합니다.</li>
+  </ul>
+  <h4>대웅전: 정읍에서 옮겨 온 건물</h4>
+  <p class="col">대웅전은 보천교가 전북 정읍에 지은 본당 십일전을 사서 옮겨 지은 건물입니다. 불교계가 1937년 3월에 건물을 사서 해체해 옮겼고, 1938년 10월 25일에 낙성했습니다. 십일전을 세운 해는 1922년과 1925년으로 자료가 갈립니다. 한국학중앙연구원 자료는 대웅전을 서울시 지정 문화유산(시도문화유산)으로 분류합니다. 정확한 지정 번호는 공식 자료에서 확인하지 못했으므로 번호는 쓰지 않았습니다. <span class="tag">확인 필요</span></p>
+  <h4>백송, 회화나무, 연등회</h4>
+  <p class="col">대웅전 동쪽의 백송은 천연기념물 제9호이고, 조선 시대에 중국을 오간 사람이 가져다 심었다고 전합니다. 껍질이 자라면서 하얗게 변해 백송이라 부릅니다. 경내에는 수령 450~500년으로 소개되는 회화나무 고목도 있으나, 이 나무의 천연기념물 지정 여부는 확인하지 못했습니다. <span class="tag">확인 필요</span></p>
+  <p class="col">연등회는 2012년 4월 6일 국가무형문화재(제122호)로 지정되었고, 2020년 12월 16일 유네스코 인류무형문화유산 대표목록에 올랐습니다. 부처님오신날 전에 열리는 연등 행렬은 동대문 쪽에서 종로를 지나 조계사로 이어집니다. 행사 기간에는 안국역에서 조계사 일대가 매우 붐비므로, 이 시기에 가는 단체는 동선을 미리 바꾸십시오. 템플스테이 통합 정보 센터가 조계사 건너편에 있습니다.</p>
+  <figure>
+    <img src="img/is-jogyesa.jpg" width="960" height="720" loading="lazy" alt="조계사 대웅전">
+    <figcaption>조계사 대웅전
+      <span class="credit">사진: Francisco Anzola · CC BY 2.0</span></figcaption>
+  </figure>
+
+  <h3 id="s3-6">운현궁: 고종의 어린 시절과 흥선대원군</h3>
+  <h4>이름과 터</h4>
+  <p class="col">운현궁은 흥선대원군 이하응의 사저이자 고종이 임금이 되기 전에 살던 집입니다. 이름은 근처 '운현'이라는 낮은 언덕에서 왔는데, 천문을 맡던 관청 서운관(관상감) 앞에 있던 언덕이라는 설명입니다. 사적 제257호이며, 1977년 11월 22일에 지정되었습니다.</p>
+  <h4>1863년과 대원군의 시대</h4>
+  <p class="col">철종이 후사 없이 세상을 떠난 뒤인 1863년, 흥선대원군의 아들이 12세로 즉위했습니다. 고종입니다. 대원군은 살아서 대원군이 된 첫 사례로 설명됩니다. 대원군은 운현궁에서 10년 정도 정치를 이끌었습니다. 비변사 폐지와 의정부 기능 회복, 서원 정리, 경복궁 중건, 호포제와 사창제 같은 정책이 이곳에서 구상되었다고 전합니다. 경복궁 중건은 경복궁 장에서 다룹니다.</p>
+  <h4>건물과 가례</h4>
+  <ul class="col">
+    <li><strong>노안당:</strong> 1864년에 지어졌고 대원군이 주로 지내며 정치를 한 건물입니다. 현판 글씨는 김정희가 썼다고 전합니다. 원본 현판은 서울역사박물관에 있고, 현재 걸린 것은 모각본이라는 설명이 있습니다.</li>
+    <li><strong>노락당:</strong> 같은 1864년에 세워졌습니다. 1866년 3월 고종과 명성황후의 가례에서 신부를 맞이하는 의식이 열린 곳입니다. 운현궁은 이때 별궁으로 쓰였습니다.</li>
+    <li><strong>이로당:</strong> 1869년에 지은 안채입니다. 대원군이 물러난 뒤 노년을 보냈다고 소개됩니다.</li>
+  </ul>
+  <p class="col">전성기 운현궁은 지금의 덕성여대 일대와 옛 TBC 건물, 일본문화원 터, 교동초등학교까지 이어질 만큼 컸다고 합니다. 궁궐에 견줄 만한 규모였다는 설명입니다. 지금 보는 모습은 그 일부입니다. 서울시는 1991년 대원군의 5대손에게서 이곳을 사들였고, 1993년 12월부터 보수해 지금 모습으로 정비했습니다. 2014년 3월 20일부터 모든 관람객에게 무료로 개방했다고 합니다. 가례 재현 행사가 열리는 날이 있으니 방문 전에 일정을 확인하십시오.</p>
+  <figure>
+    <img src="img/is-unhyeongung.jpg" width="960" height="720" loading="lazy" alt="운현궁 이로당">
+    <figcaption>운현궁 이로당
+      <span class="credit">사진: Daderot · CC BY-SA 3.0</span></figcaption>
+  </figure>
+
+  <h3 id="s3-7">낙원상가와 악기 거리</h3>
+  <h4>도로 위에 얹은 건물</h4>
+  <p class="col">낙원상가는 종로 도심 재개발의 하나로 계획되었습니다. 재래시장을 지하 상가로 옮기고, 도로를 낸 다음 그 위에 상가와 아파트를 올린 구조입니다. 완공 연도는 1969년이라는 기사와 1967년이라는 서울시 기사가 갈립니다. 손님에게는 "1960년대 말"이라고 말하면 안전합니다. 아파트는 평형이 여럿이었다고 전합니다.</p>
+  <h4>악기 상가로</h4>
+  <p class="col">처음부터 악기 상가였던 것은 아닙니다. 1979년 탑골공원 주변 상가가 철거되면서 일부 악기점이 들어왔고, 이후 악기를 중심으로 재편되었다는 설명이 있습니다. 1970~80년대에는 음악인이 모이는 곳이었고, 서울역과 가까워 지방에서 악기를 사러 오는 사람에게도 편했습니다. 2013년에 서울시 미래유산으로 지정되었고, 세계 최대 규모 악기상가라는 상징성이 인정되었다고 합니다. 지금도 2~3층에 악기 상점이 모여 있고 지하에는 재래시장이 남아 있습니다.</p>
+
+  <h3 id="s3-8">익선동 한옥 골목</h3>
+  <h4>정세권과 건양사</h4>
+  <p class="col">익선동 한옥은 건축가 이야기를 빼놓을 수 없습니다. 정세권(1888~1965)은 1920년 무렵 건양사라는 부동산 개발 회사를 세웠습니다. 그는 일본인 거주지가 종로 쪽으로 번지는 것에 맞서 조선인이 살 한옥 단지를 만들었다고 설명됩니다. 서울시 자료는 정세권이 1920년대 후반에 이 일대 땅을 사들였고, 1935년까지 수십 채의 한옥이 지어졌다고 합니다. 당시 이 땅은 누동궁 주변에서 방치되어 있었다고 합니다.</p>
+  <h4>도시형 한옥의 특징 <span class="han">Urban Hanok</span></h4>
+  <ul class="col">
+    <li><strong>작은 규모:</strong> 양반집 같은 큰 한옥이 아니라 보통 가족을 위한 작은 집입니다.</li>
+    <li><strong>설비:</strong> 당시로서는 수도, 전기, 환기와 채광을 고려했습니다.</li>
+    <li><strong>구조:</strong> 마루를 가운데 둔 구조에 남향 안방, 실내 변소를 갖췄다고 설명됩니다.</li>
+    <li><strong>분양:</strong> 토지를 매입하고 나누어 설계하고 시공한 뒤 월별·연별 할부로 판매했습니다.</li>
+  </ul>
+  <p class="col">정세권은 익선동뿐 아니라 가회동, 계동, 창신동 등 여러 동네에 비슷한 한옥을 지었습니다. 1929년 신문 보도에는 약 13개 동네의 한옥 사업이 실렸고, 그해 한 해에만 약 170채라는 추정이 있습니다. 오늘날 북촌의 한옥 대부분이 조선 시대가 아니라 1920년대 이 방식으로 지어졌다는 점을 같이 설명하면 좋습니다. 자세한 것은 북촌 장을 참고하십시오.</p>
+  <p class="col">정세권은 수익을 조선어학회와 신간회, 물산장려운동을 돕는 데 썼다고 전해지고, 1990년에 건국훈장 애족장을 받았습니다. 1940년 이후에는 개발 활동이 크게 줄었다고 합니다.</p>
+  <figure>
+    <img src="img/is-ikseon-hanok.jpg" width="960" height="640" loading="lazy" alt="좁은 골목 양옆에 낮은 한옥이 이어진 익선동 한옥 골목">
+    <figcaption>익선동 한옥 골목(2020년)
+      <span class="credit">사진: S h y numis · CC BY-SA 4.0</span></figcaption>
+  </figure>
+
+  <h3 id="s3-9">재개발에서 카페 거리로</h3>
+  <p class="col">익선동은 2000년대 초 재개발구역으로 묶였습니다. 2010년에 서울시 도시계획위원회가 한옥 보전을 이유로 재개발 계획을 부결했고, 2014년경 재개발추진위원회가 자진 해산했다고 보도되었습니다. 이후 서울시는 지구단위계획을 만들어 한옥을 고치면 건폐율을 완화하고 수선비를 지원하는 방식을 도입했습니다.</p>
+  <p class="col">그 사이 낡은 가정집 한옥에 카페와 식당, 술집이 들어서기 시작했습니다. 2010년대 후반에는 좁은 골목과 낮은 한옥 지붕이 사진이 잘 나오는 거리로 알려졌고, 외국인 손님도 늘었습니다. 한 보도에 따르면 익선동 한옥 118채 가운데 37채만 주거용이고 나머지는 상업시설 등으로 쓰입니다. <span class="tag">확인 필요</span> 보존과 상업화의 긴장은 지금도 이어지는 쟁점이므로, 해설에서는 사실만 말하고 평가는 하지 않는 것이 좋습니다.</p>
+
+  <h3 id="s3-10">한 걸음 더: 손님에게 풀어 줄 이야기</h3>
+  <h4>왜 하필 종로인가</h4>
+  <p class="col">조선의 한양은 궁궐과 관청이 북쪽에, 시전 상가가 종로를 따라 가운데에 있었습니다. 인사동은 종로 시전 바로 뒤편이자 경복궁과 창덕궁 사이에 끼어 있는 자리입니다. 인사도시유적전시관의 발굴은 종로 시전 배후에 생활과 상업 공간이 있었음을 보여 줍니다. 즉 이 동네는 관청, 양반집, 상가가 얽힌 도심이었습니다. 그래서 일제강점기에 살림이 어려워진 집의 물건이 모여 거래되기 쉬운 자리였다고 풀어 설명할 수 있습니다. 이것은 설명을 돕는 해석이므로 확정된 사실처럼 말하지는 마십시오.</p>
+  <h4>익선동 이름과 지구단위계획</h4>
+  <p class="col">서울시는 익선동 재개발구역을 해제하기 전에 무분별한 철거를 막고 지역 특성을 반영하려고 '익선 지구단위계획'을 마련했습니다. 한옥으로 짓거나 전통문화 관련 용품점, 한옥 체험업 같은 권장 용도에 맞으면 건폐율을 완화하는 방식입니다. 한옥 수선비는 최대 1억 8천만 원까지 지원한다는 보도가 있습니다. <span class="tag">확인 필요</span> 손님에게는 "보존을 위해 규칙을 만들었다"는 정도로만 소개해도 충분합니다.</p>
+  <h4>종로구 지구단위계획 정비</h4>
+  <p class="col">종로구는 2026년 초 조계사, 운현궁, 익선동, 이화동 일대 4개 지구단위계획구역의 용적률 체계를 다시 손보는 용역에 들어갔다고 보도되었습니다. 이 구역의 높이와 용적률 규칙은 지금도 바뀌는 중입니다. 보도 시점 이후의 결과는 확인되지 않았습니다. <span class="tag">확인 필요</span></p>
+  <h4>인사동에서 볼 수 있는 물건 종류</h4>
+  <p class="col">손님이 가장 먼저 묻는 것은 "여기서 무엇을 사면 좋은가"입니다. 광고처럼 가게를 추천하지 말고 물건의 종류를 설명해 주십시오. 인사동에는 크게 네 갈래가 있습니다. 첫째는 고미술품과 고서화를 다루는 가게입니다. 둘째는 붓, 먹, 종이, 벼루를 파는 필방과 지물포입니다. 셋째는 도자기, 나전칠기, 매듭, 한지 공예 같은 현대 전통 공예품 가게입니다. 넷째는 화랑과 표구점입니다. 이 가운데 고미술품은 가격이 매우 높고 진위 판단이 어렵습니다. 문화유산에 해당하는 물건은 해외 반출에 허가가 필요할 수 있으므로, 구입을 고민하는 손님에게는 가게 설명서와 영수증을 받도록 알려 주십시오. <span class="tag">확인 필요</span></p>
+  <h4>오래된 가게로 읽는 인사동</h4>
+  <p class="col">서울시는 인사동의 여러 곳을 서울미래유산으로 소개합니다. 가게를 추천하려는 것이 아니라, 거리의 시간을 보여 주는 사례로만 쓰십시오.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">곳</th><th scope="col">시작</th><th scope="col">보여 주는 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">구하산방(필방)</th><td>1913년경</td><td>서화 용품을 전문으로 판 가게로 알려져 있습니다. 고종과 순종이 이곳 붓을 썼다는 이야기가 전하고, 운영 세대는 3대와 4대로 자료가 갈립니다.</td></tr>
+        <tr><th scope="row">통문관(고서점)</th><td>1934년경</td><td>이겸로(1909~2006)가 일본인 서점을 인수해 상호를 바꿨다고 전합니다. 인수 경위는 자료마다 조금 다릅니다. 지금 자리는 1961년부터이고, 1960년대에는 주변에 고서점과 고미술품점이 40곳에 달했다고 합니다.</td></tr>
+        <tr><th scope="row">수도약국</th><td>1946년</td><td>인사동 주민과 방문객의 생활 흔적입니다.</td></tr>
+        <tr><th scope="row">통인화랑</th><td>시작 연도 미확인</td><td>전시 500회 이상을 연 화랑으로 소개됩니다. 인사동 화랑가가 1970~80년대에 형성된 흐름의 일부입니다.</td></tr>
+        <tr><th scope="row">서울의 중심점 표지석</th><td>1896년</td><td>고종이 서울의 중심을 표시하려고 세웠다고 소개됩니다. 인사동 초입(인사동5길)에 있습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">이 사례들은 서울시 미래유산 소개 글을 따랐습니다. 가게의 현재 영업 여부와 위치는 방문 전에 확인하십시오. <span class="tag">확인 필요</span></p>
+  <h4>인사동의 오래된 문화 공간</h4>
+  <p class="col">인사동의 가치는 가게만이 아니라 땅 위아래에 겹쳐 있는 시간에서 나옵니다. 조선 전기 골목이 땅 밑에 있고, 일제강점기의 골동품 거래와 3·1운동의 기억이 이어지며, 1970년대 화랑가와 2000년대 문화지구 규제가 겹쳐 있습니다. 설명할 때는 시간순으로 풀어서 손님이 "지금 보는 장면이 어느 시대의 결과인가"를 알게 하는 것이 좋습니다. 예를 들어 필방은 조선의 서화 문화, 골동품점은 일제강점기, 화랑은 1970년대, 한글 간판과 업종 규제는 2002년 이후의 결과라는 식입니다. 이렇게 나누어 말하면 손님이 거리를 층층이 읽을 수 있습니다.</p>
+  <h4>한눈에 보는 인사동 일대 문화유산 정리</h4>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">장소</th><th scope="col">핵심 내용</th><th scope="col">연도 또는 지정</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">원각사지 십층석탑</th><td>회색 대리석으로 만든 십층석탑, 경천사지 십층석탑과 닮음</td><td>1467년 완성, 국보 제2호</td></tr>
+        <tr><th scope="row">원각사비</th><td>원각사 창건 내용을 새긴 비</td><td>보물 제3호</td></tr>
+        <tr><th scope="row">탑골공원</th><td>3·1운동 시작을 알린 공원</td><td>1991년 사적공원 지정</td></tr>
+        <tr><th scope="row">태화관 터</th><td>민족대표가 독립선언서를 읽은 곳</td><td>1919년 3월 1일</td></tr>
+        <tr><th scope="row">승동교회</th><td>교회 지하에서 독립선언서 인쇄와 만세 운동 준비</td><td>1893년 곤당골교회로 시작, 건물은 서울시 유형문화재</td></tr>
+        <tr><th scope="row">조계사</th><td>대한불교조계종 총본산</td><td>1910년 각황사 창건</td></tr>
+        <tr><th scope="row">운현궁</th><td>고종이 즉위 전에 살던 집, 흥선대원군 사저</td><td>사적 제257호</td></tr>
+        <tr><th scope="row">낙원상가</th><td>도로 위에 지은 상가 아파트, 악기 상가</td><td>1960년대 말 완공, 2013년 미래유산</td></tr>
+        <tr><th scope="row">익선동 한옥</th><td>정세권이 지은 도시형 한옥 단지</td><td>1920년대 후반~1935년경</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-11">비교로 정리하기</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">인사동</th><th scope="col">익선동</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">성격</th><td>전통 공예품, 화랑, 필방, 찻집</td><td>한옥 골목의 카페와 식당</td></tr>
+        <tr><th scope="row">형성 시기</th><td>일제강점기 골동품 상권에서 시작, 1970년대 화랑가, 2002년 문화지구</td><td>1920년대 후반 정세권이 조성, 2010년대 카페 거리</td></tr>
+        <tr><th scope="row">공간 구조</th><td>하나의 큰 거리와 샛길</td><td>폭 좁은 골목이 얽힌 한옥 단지</td></tr>
+        <tr><th scope="row">제도</th><td>문화지구와 업종 규제</td><td>지구단위계획, 한옥 수선 지원</td></tr>
+        <tr><th scope="row">조선 시대와의 관계</th><td>도화서 등 관청과 양반 동네</td><td>조선 때의 집이 아니라 1920년대 근대 한옥</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-4"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">안국역에서 시작해 인사동길을 내려가 탑골공원과 낙원상가를 지나 익선동으로 걷는 여덟 지점입니다. 지점마다 보이는 것 하나를 앞 절 이야기에 묶었습니다. 지점별 머무는 시간은 원고의 제안이며, 실제 시간과 개방 여부는 출장 전에 다시 확인해야 합니다. <span class="tag">확인 필요</span></p>
+
+  <h3 id="s4-1">① 안국역 6번 출구, 조계사 <span class="han">Jogyesa</span> (20분)</h3>
+  <p class="col">일주문, 대웅전, 백송을 봅니다. 조계사는 대한불교조계종의 총본산이고, 이름이 각황사, 태고사, 조계사로 세 번 바뀐 절입니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 일주문 현판, 대웅전, 대웅전 동쪽의 백송(천연기념물 제9호).</li>
+    <li><strong>이어지는 이야기:</strong> 1910년 각황사, 1938년 정읍에서 옮겨 지은 대웅전, 1962년 조계사로 바뀐 이름(2절 연표, 3절 승동교회와 조계사). 연등회 기간의 혼잡은 6절에 있습니다.</li>
+    <li><strong>다음 자리로:</strong> "이 절 이름은 세 번 바뀌었습니다. 이제 같은 시기에 3·1운동을 준비했던 교회 마당으로 가겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-2">② 승동교회 앞 표지석 <span class="han">Seungdong Church</span> (5분)</h3>
+  <p class="col">3·1운동 유적지 표지석을 보여 줍니다. 건물은 1912년에 완성된 붉은 벽돌 예배당이고 서울시 유형문화재 제130호입니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 붉은 벽돌 벽과 반원형 아치 창, 마당의 기념 표지석.</li>
+    <li><strong>이어지는 이야기:</strong> 1893년 곤당골 모임, 1919년 2월 학생 대표들의 모의, 1993년 유적지 지정과 2001년 문화재 지정의 구분(3절 승동교회와 조계사).</li>
+    <li><strong>다음 자리로:</strong> "만세는 이 교회 마당에서 준비되었고 거리에서 터졌습니다. 그 거리가 이제 보일 인사동길입니다. 이 길의 이름이 언제 생겼는지부터 말씀드리겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-3">③ 인사동길과 쌈지길 <span class="han">Insadong-gil, Ssamzie-gil</span> (40분)</h3>
+  <p class="col">북인사마당에서 남인사마당 쪽으로 걸으며 골동품점, 필방, 화랑을 봅니다. 쌈지길은 위로 올라가 경사로를 직접 걸어 보게 합니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 길 양쪽의 필방, 화랑, 찻집 간판과 한글 간판, 쌈지길의 마당을 감싸는 경사로.</li>
+    <li><strong>이어지는 이야기:</strong> 1914년 이름의 유래, 도화서와 서화 문화, 1930년대 골동품 상권, 1970년대 화랑가, 2002년 문화지구와 업종 규제, 2004년 쌈지길(3절 골동품 거리에서 문화지구로). 1절 여는 질문의 답이 여기서 나옵니다.</li>
+    <li><strong>다음 자리로:</strong> "이 거리에서 두 가지 기억이 겹칩니다. 문화의 거리라는 명성, 그리고 1919년의 만세입니다. 만세를 부른 사람들이 어디에 모였는지 보러 가겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-4">④ 태화관 터 <span class="han">Taehwagwan site</span> (10분)</h3>
+  <p class="col">3·1 독립선언광장에서 민족대표가 모였던 자리를 설명합니다. 지금은 태화빌딩 자리입니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 10개 지역에서 옮겨 온 돌, 33인을 기리는 330개의 조명.</li>
+    <li><strong>이어지는 이야기:</strong> 민족대표 29명이 군중이 모이는 공원 대신 이곳을 택하고 스스로 경찰에 연락한 일(2절 전환점, 3절 3·1운동의 현장).</li>
+    <li><strong>다음 자리로:</strong> "민족대표는 여기 있었습니다. 그러면 거리의 학생과 시민은 어디에 있었을까요? 바로 탑골공원입니다."</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 탑골공원 <span class="han">Tapgol Park</span> (20분)</h3>
+  <p class="col">십층석탑, 3·1운동 부조, 팔각정을 봅니다. 공원 안은 어르신이 많이 이용하는 곳이므로 설명은 짧게 합니다.</p>
+  <figure>
+    <img src="img/is-tapgol-park.jpg" width="960" height="638" loading="lazy" alt="탑골공원의 팔각정">
+    <figcaption>탑골공원 팔각정
+      <span class="credit">사진: Tristan Surtel · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 유리 보호각 안의 십층석탑, 높이 10m의 3·1운동 부조, 팔각정, 손병희 동상.</li>
+    <li><strong>이어지는 이야기:</strong> 학생과 시민 앞의 독립선언서 낭독, 원각사와 '탑골'의 유래, 1999년 보호각과 대리석 손상, 경천사지 탑과의 닮음(3절 탑골공원과 십층석탑).</li>
+    <li><strong>다음 자리로:</strong> "탑은 600년 가까이 이 자리에 서 있었습니다. 공원 바로 옆에는 완전히 다른 시간의 건물이 있습니다. 길 위에 올라앉은 상가입니다."</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 낙원상가 <span class="han">Nakwon Arcade</span> (10분)</h3>
+  <p class="col">도로 위에 얹은 건물 구조를 보여 줍니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 길을 가로질러 선 건물, 2~3층의 악기점, 지하의 재래시장 입구.</li>
+    <li><strong>이어지는 이야기:</strong> 1960년대 말 종로 도심 재개발, 1979년 탑골공원 주변 상가 철거와 악기점 이전, 2013년 서울시 미래유산(3절 낙원상가와 악기 거리).</li>
+    <li><strong>다음 자리로:</strong> "이제 큰길에서 골목 안으로 들어갑니다. 1920년대에 지은 작은 한옥 동네입니다. 폭이 좁으니 두세 줄로 나누어 걷겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 익선동 한옥 골목 <span class="han">Ikseon-dong Hanok Alley</span> (30분)</h3>
+  <p class="col">골목의 폭, 한옥 지붕선, 안쪽 마당을 봅니다. 주민이 사는 집이 있으므로 조용히 이동합니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 낮은 지붕이 맞닿은 좁은 골목, 카페와 식당으로 쓰는 작은 한옥, 안쪽 마당(3절의 사진).</li>
+    <li><strong>이어지는 이야기:</strong> 정세권과 건양사, 도시형 한옥의 특징, 2010년 재개발 부결, 118채 가운데 37채만 주거용이라는 보도(3절 익선동 한옥 골목, 재개발에서 카페 거리로).</li>
+    <li><strong>다음 자리로:</strong> "한옥이 조선 시대 집이 아니라 1920년대 집이라면, 조선 시대 한옥은 어디서 볼까요? 가까운 곳에 임금이 자란 집이 있습니다."</li>
+  </ul>
+
+  <h3 id="s4-8">⑧ 운현궁 <span class="han">Unhyeongung</span> (30분)</h3>
+  <p class="col">낙원상가에서 가까워 순서를 바꿔 먼저 들러도 됩니다. 노안당, 노락당, 이로당을 봅니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 노안당의 현판, 가례가 열린 노락당, 안채 이로당(3절의 사진).</li>
+    <li><strong>이어지는 이야기:</strong> 1863년 12세 고종의 즉위, 흥선대원군의 10년 정치, 1866년 3월의 가례, 서울시의 1991년 매입과 2014년 무료 개방(2절 전환점, 3절 운현궁).</li>
+    <li><strong>마무리 할 말:</strong> "원각사 터의 탑에서 시작해 왕의 생가까지 왔습니다. 오늘 보신 거리는 조선, 일제강점기, 1970년대, 2002년의 시간이 층층이 쌓인 모습입니다."</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-5"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 "인사동은 조선 시대부터 있던 이름도 아니고 익선동 한옥은 조선 시대 집도 아닌데, 이 구역을 왜 '옛날 모습 그대로의 거리'라고 말하면 안 될까요"에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 봅니다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>인사동은 1914년에 관인방과 대사동의 글자를 합쳐 만든 이름입니다. 거리의 성격도 일제강점기의 골동품 상권, 1970년대의 화랑가, 1988년 전통문화의 거리, 2002년 문화지구 지정이 차례로 쌓여 만들어졌습니다. 익선동 한옥은 1920년대 후반에 정세권이 건양사를 세워 지은 약 100년 된 도시형 한옥이고, 2010년 재개발이 부결된 뒤 카페 거리가 되었습니다. 그러니 "여러 시대가 쌓인 거리"라고 말해야 정확합니다. (근거: 2절 전환점과 연표, 3절 인사동이라는 이름, 골동품 거리에서 문화지구로, 익선동 한옥 골목)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>"눈앞의 기와 처마 건물은 한옥처럼 보이지만 안은 오늘의 가게입니다. 인사동은 오래된 이름처럼 들리지만 1914년에 두 동네 이름을 합쳐 만든 이름이고, 지금의 거리 모습은 일제강점기의 골동품 거래, 1970년대 화랑가, 2002년 문화지구 지정이 차례로 쌓인 결과입니다. 이 길 끝에는 1919년 3월 1일 독립선언서를 읽은 두 장소가 있습니다. 하나씩 걸으며 시대를 읽어 보겠습니다."</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어집니다.</p>
+  <div class="terms-box col">
+    <p>"인사동은 1914년에 관인방의 '인'과 대사동의 '사'를 합쳐 만든 이름입니다. 대사동은 이 자리에 큰 절이 있었기 때문에 붙은 이름이고, 고려의 흥복사와 조선의 원각사가 그 절입니다. <span class="tag">줄일 때 생략</span> 조선 시대에는 그림을 맡은 도화서와 의약을 맡은 전의감 같은 관청이 가까이 있었습니다.</p>
+    <p>일제강점기에 이곳에 고서적과 고미술 상점이 모이면서 골동품 거리라는 이름이 생겼습니다. 형편이 어려워진 양반가의 도자기와 고가구가 거래되었고, 동시에 문화재가 밖으로 빠져나가는 통로가 되었다는 기억도 함께 있습니다. 1970년대에는 화랑가가 되었고, 2002년 4월 24일 서울시 제1호 문화지구로 지정되어 업종을 규제하며 전통문화 업소를 지켜 왔습니다. <span class="tag">줄일 때 생략</span> 이 규제는 지금도 계속 조정되는 중입니다.</p>
+    <p>1919년 3월 1일에는 이 일대에서 독립선언서를 읽었습니다. 민족대표 29명은 태화관에서 읽고 스스로 경찰에 연락해 체포되었고, 학생과 시민은 탑골공원에서 읽고 만세를 불렀습니다. 탑골공원의 십층석탑은 1467년 무렵 세운 국보 제2호이고, 산성비 때문에 1999년부터 유리 보호각 안에 있습니다.</p>
+    <p>옆 동네 익선동의 한옥은 조선 시대 집이 아닙니다. 1920년대 후반에 정세권이라는 개발업자가 작은 한옥을 지어 할부로 판 것이고, 약 100년 된 근대 한옥입니다. <span class="tag">줄일 때 생략</span> 2010년 재개발이 부결된 뒤 이 골목은 카페 거리가 되었습니다. 그래서 이 구역은 '옛날 그대로'가 아니라 여러 시대가 쌓인 거리라고 말씀드리는 것이 정확합니다."</p>
+  </div>
+
+  <h3 id="s5-4">부산과 잇는 이야기</h3>
+  <p class="col">부산 손님에게는 "한옥 골목"이 낯설 수 있습니다. 부산의 근대 이야기는 한옥보다 피란 수도 시절의 산복도로 마을, 보수동 책방골목과 국제시장 쪽에 있습니다. 인사동은 "서울의 보수동 책방골목 같은 문화 거리"가 아니라, 고미술과 화랑이 중심이라는 점에서 다릅니다. 반대로 3·1운동 이야기는 부산 동래 학생 만세 시위(1919년 3월 11일)와 연결해 말할 수 있습니다. 부산은 "남쪽에서 이어진 만세"라는 틀로 설명하기 좋습니다. <span class="tag">확인 필요</span></p>
+
+  <h3 id="s5-5">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답의 뼈대</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">인사동은 조선 시대부터 있던 이름인가요?</th><td>아닙니다. 1914년에 관인방과 대사동에서 한 글자씩 따서 만든 이름입니다.</td><td>2절 연표, 3절 인사동이라는 이름</td></tr>
+        <tr><th scope="row">└ 꼬리: 그럼 왜 '대사'라는 글자가 들어갔나요?</th><td>이 지역에 고려의 흥복사, 조선의 원각사 같은 큰 절이 있었기 때문입니다. 대사동은 '댓절골'이라고도 불렸습니다.</td><td>3절 인사동이라는 이름</td></tr>
+        <tr><th scope="row">인사동 물건은 진짜 골동품인가요?</th><td>골동품점도 있지만 현대 공예품과 기념품도 많습니다. 구매 전에 가게에 설명을 요청하고, 문화재급 물건은 반출 규정이 있으므로 확인하십시오. <span class="tag">확인 필요</span></td><td>3절 인사동에서 볼 수 있는 물건 종류</td></tr>
+        <tr><th scope="row">└ 꼬리: 어디서 어떤 가게를 추천하나요?</th><td>가게를 추천하지 않고 필방, 화랑, 공예품점 같은 물건의 종류를 설명합니다. 오래된 가게는 거리의 시간을 보여 주는 사례로만 씁니다.</td><td>3절 오래된 가게로 읽는 인사동</td></tr>
+        <tr><th scope="row">왜 스타벅스 간판이 한글인가요?</th><td>문화지구 규정에 맞춰 간판을 한글로 바꾼 것으로 알려져 있습니다. 규정과 간판 사례는 현장에서 확인해야 합니다. <span class="tag">확인 필요</span></td><td>3절 2002년 문화지구 지정과 업종 규제</td></tr>
+        <tr><th scope="row">독립선언서는 어디서 읽었나요?</th><td>민족대표는 태화관에서, 학생과 시민은 탑골공원에서 읽었다고 전합니다.</td><td>3절 두 장소 구분하기</td></tr>
+        <tr><th scope="row">└ 꼬리: 왜 민족대표는 공원에 가지 않았나요?</th><td>군중이 모이는 탑골공원 대신 태화관을 택했고, 선언 후 일본 경찰에 스스로 연락해 체포되었다고 전합니다.</td><td>3절 태화관 터</td></tr>
+        <tr><th scope="row">십층석탑은 왜 유리 안에 있나요?</th><td>대리석이 산성비와 새 배설물에 상해서 1999년에 보호각을 씌웠습니다.</td><td>3절 손상과 보호</td></tr>
+        <tr><th scope="row">└ 꼬리: 보호각은 언제 없어지나요?</th><td>2028년경 철거를 추진한다는 보도가 있으나 해체 여부는 정해지지 않았습니다. <span class="tag">확인 필요</span></td><td>3절 손상과 보호</td></tr>
+        <tr><th scope="row">익선동 한옥은 몇 백 년 된 집인가요?</th><td>아닙니다. 1920년대 후반에 정세권이 지은 근대 한옥입니다. 약 100년 되었습니다.</td><td>3절 정세권과 건양사</td></tr>
+        <tr><th scope="row">└ 꼬리: 지금도 사람이 사나요?</th><td>한 보도에 따르면 118채 가운데 37채만 주거용입니다. 주민이 사는 집이 있으므로 조용히 이동합니다. <span class="tag">확인 필요</span></td><td>3절 재개발에서 카페 거리로</td></tr>
+        <tr><th scope="row">낙원상가는 왜 길 위에 있나요?</th><td>1960년대 재개발 때 시장을 지하로 옮기고 그 위에 도로와 건물을 올렸기 때문입니다.</td><td>3절 낙원상가와 악기 거리</td></tr>
+        <tr><th scope="row">조계사는 어떤 절인가요?</th><td>한국 불교 최대 종단인 대한불교조계종의 총본산입니다. 전신은 1910년의 각황사입니다.</td><td>3절 조계사의 이름이 바뀐 경위</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-6"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">원고가 제안한 지점별 시간(조계사 20분, 승동교회 5분, 인사동길과 쌈지길 40분, 태화관 터 10분, 탑골공원 20분, 낙원상가 10분, 익선동 30분, 운현궁 30분)을 더하면 165분입니다. 이 165분을 예정 코스로 가정하고, 일정이 밀려 145분만 남은 경우를 함께 준비합니다. 시간 배분은 가정이며 현장에서 다시 잽니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">예정 165분(가정)</th><th scope="col">20분 단축, 145분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤→⑥→⑦→⑧ 전부. 운현궁은 순서를 바꿔 먼저 들러도 됩니다</td><td>①→②→③→④→⑤→⑥→⑦→⑧. 조계사 15분(-5), 인사동길과 쌈지길 30분(-10), 익선동 25분(-5)</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>③ 인사동길에서 전체 해설</td><td>③ 인사동길에서 '줄일 때 생략'을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음). 시간이 남으면 인사도시유적전시관과 오래된 가게 표를 ③에서</td><td>조계사 이름의 세 번 변화와 대웅전 이건, 연등회, 도화서와 필방의 연결, 오래된 가게 표, 정세권의 사회 활동, 경천사지 탑 비교</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">고를 이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">역사</th><td>④ ⑤ ②</td><td>태화관 터, 탑골공원, 승동교회 순서로 3·1운동 이야기를 중심에 둡니다</td></tr>
+        <tr><th scope="row">공예·쇼핑</th><td>③</td><td>인사동길과 쌈지길에 시간을 더 쓰고, 골동품과 공예품 구입 요령을 알려 줍니다</td></tr>
+        <tr><th scope="row">사진·카페</th><td>⑦</td><td>익선동을 중심에 두고, 한옥이 1920년대 근대 한옥이라는 점과 주민이 사는 동네라는 점을 먼저 말합니다</td></tr>
+        <tr><th scope="row">음악·문화</th><td>⑥</td><td>낙원상가에서 악기점 구경을 하고 지하 재래시장까지 안내합니다</td></tr>
+        <tr><th scope="row">왕실 이야기</th><td>⑧</td><td>고종의 어린 시절, 대원군의 정치, 1866년 가례</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">현장 요령</h3>
+  <h4>동선과 혼잡</h4>
+  <ul class="col">
+    <li>인사동길은 주말 오후에 가장 붐빕니다. 쌈지길 입구는 사람이 몰리므로 집합 장소로 쓰지 말고 북인사마당이나 남인사마당 같은 열린 곳을 쓰십시오.</li>
+    <li>익선동 골목은 폭이 1.5m 안팎인 곳이 많아 20명 이상의 단체가 이어서 걷기 어렵습니다. 소그룹으로 나누고 한 곳에서 길게 설명하지 마십시오. 주민이 사는 집이 있으므로 조용히 이동하도록 안내합니다.</li>
+    <li>탑골공원은 어르신들이 많이 이용하는 공간입니다. 공원 안 설명은 짧게 하고, 주변 사정에 따라 출입 가능 시간이 바뀔 수 있으니 확인하십시오. <span class="tag">확인 필요</span></li>
+    <li>조계사와 승동교회는 종교 공간입니다. 예불 시간과 예배 시간에는 소리를 낮추고, 사진 촬영 가능 구역을 확인하십시오.</li>
+    <li>운영 시간과 요금, 휴관일은 자주 바뀝니다. 운현궁과 인사도시유적전시관(월요일 휴관으로 안내됨)은 방문 직전에 공식 누리집으로 확인하십시오. <span class="tag">확인 필요</span></li>
+  </ul>
+  <h4>해설에서 조심할 말</h4>
+  <ul class="col">
+    <li>일제강점기 골동품 상권과 문화재 유출은 사실만 말하고 평가는 덧붙이지 않습니다.</li>
+    <li>익선동 상업화는 사실과 숫자만 말하고 좋고 나쁨을 판단하지 않습니다.</li>
+  </ul>
+
+  <h3 id="s6-4">하차·대기·재집결·우천·식사</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">상태</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">단체 버스 하차·주차</th><td>안국역 6번 출구 쪽에서 시작해 익선동에서 끝나는 동선이므로, 하차와 탑승 위치를 따로 정해야 합니다</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">대기·재집결</th><td>쌈지길 입구는 사람이 몰리므로 쓰지 않습니다. 후보는 북인사마당, 남인사마당 같은 열린 곳이고, 찾기 쉬운 곳을 정해 사진으로 보여 줍니다</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">우천·혼잡</th><td>실외 동선이 길어서 비가 오면 쌈지길의 건물 안과 낙원상가 안을 쓰는 방법이 있습니다. 연등회 기간에는 안국역에서 조계사 일대가 매우 붐비므로 동선을 미리 바꿉니다</td><td><span class="tag">확인 필요</span> 행사 일정</td></tr>
+        <tr><th scope="row">화장실·식사</th><td>위치와 단체 식사 가능한 곳은 원고에 없습니다. 익선동은 카페와 식당이 많지만 골목이 좁아 단체 이동에 불리합니다</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-5">운영시간·휴무·요금·예약</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">운현궁 운영시간·휴관일</th><td>원고에 시간 정보가 없습니다. 자주 바뀌므로 방문 직전에 확인합니다. <span class="tag">확인 필요</span></td><td>운현궁 공식 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">운현궁 요금</th><td>2014년 3월 20일부터 모든 관람객에게 무료로 개방했다고 합니다(원고). 현재 요금은 <span class="tag">확인 필요</span></td><td>운현궁 공식 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">운현궁 가례 재현 행사</th><td>행사가 열리는 날이 있으니 일정을 확인합니다. <span class="tag">확인 필요</span></td><td>운현궁 공식 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">인사도시유적전시관</th><td>월요일 휴관으로 안내됩니다(원고). 시간과 요금은 <span class="tag">확인 필요</span></td><td>전시관 공식 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">탑골공원 출입 시간</th><td>주변 사정에 따라 바뀔 수 있습니다. <span class="tag">확인 필요</span></td><td>서울시 또는 종로구 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">조계사 예불·템플스테이</th><td>예불 시간에는 소리를 낮춥니다. 템플스테이 통합 정보 센터가 조계사 건너편에 있습니다(원고). 개방 시간은 <span class="tag">확인 필요</span></td><td>조계사 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">승동교회 예배·촬영</th><td>예배 시간에는 소리를 낮추고 촬영 가능 구역을 확인합니다. <span class="tag">확인 필요</span></td><td>승동교회 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">인사동길 차 없는 거리</th><td>주말과 공휴일에 차량 통행을 막는 구간이 있으나 시간대는 바뀔 수 있습니다(원고). <span class="tag">확인 필요</span></td><td>서울시 또는 종로구 공식 안내, 현장</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">연등회 기간</th><td>부처님오신날 전에 열리는 연등 행렬이 종로에서 조계사로 이어져 붐빕니다. 올해 일정은 <span class="tag">확인 필요</span></td><td>조계사 공식 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">가게 영업 여부</th><td>오래된 가게 표의 가게는 현재 영업 여부와 위치를 방문 전에 확인합니다. <span class="tag">확인 필요</span></td><td>각 가게, 서울시 미래유산 소개 글</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">문화지구 업종 규제·지구단위계획</th><td>2026년 변경안과 종로구 정비 용역은 보도 시점 이후의 결과를 확인하지 못했습니다. <span class="tag">확인 필요</span></td><td>서울시, 종로구 공식 안내</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-7"><span class="num">7</span>영어 용어</h2>
+  <h3 id="s7-1">인사동·문화지구</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>인사동</td><td>Insadong (Insa-dong)</td></tr>
+        <tr><td>문화지구</td><td>cultural district</td></tr>
+        <tr><td>전통문화의 거리</td><td>traditional culture street</td></tr>
+        <tr><td>골동품</td><td>antiques</td></tr>
+        <tr><td>고서화</td><td>old books and paintings</td></tr>
+        <tr><td>화랑</td><td>art gallery</td></tr>
+        <tr><td>필방</td><td>calligraphy brush shop</td></tr>
+        <tr><td>표구점</td><td>picture-framing shop (mounting shop)</td></tr>
+        <tr><td>전통 찻집</td><td>traditional tea house</td></tr>
+        <tr><td>차 없는 거리</td><td>car-free street</td></tr>
+        <tr><td>도화서</td><td>Dohwaseo (royal painting bureau)</td></tr>
+        <tr><td>화원</td><td>court painter</td></tr>
+        <tr><td>쌈지길</td><td>Ssamzie-gil (spiral courtyard complex)</td></tr>
+        <tr><td>업종 제한</td><td>business-type restriction</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-2">3·1운동·탑골공원·종교 시설</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>3·1운동</td><td>March First Independence Movement</td></tr>
+        <tr><td>독립선언서</td><td>Declaration of Independence</td></tr>
+        <tr><td>민족대표 33인</td><td>the 33 national representatives</td></tr>
+        <tr><td>태화관</td><td>Taehwagwan (restaurant)</td></tr>
+        <tr><td>탑골공원</td><td>Tapgol Park (Pagoda Park)</td></tr>
+        <tr><td>원각사지 십층석탑</td><td>Ten-story Stone Pagoda at Wongaksa Temple Site</td></tr>
+        <tr><td>국보</td><td>National Treasure</td></tr>
+        <tr><td>보물</td><td>Treasure</td></tr>
+        <tr><td>팔각정</td><td>octagonal pavilion</td></tr>
+        <tr><td>대리석</td><td>marble</td></tr>
+        <tr><td>총본산</td><td>head temple (of an order)</td></tr>
+        <tr><td>조계종</td><td>Jogye Order</td></tr>
+        <tr><td>대웅전</td><td>main Buddha hall (Daeungjeon)</td></tr>
+        <tr><td>백송</td><td>lacebark pine (white pine)</td></tr>
+        <tr><td>템플스테이</td><td>Templestay</td></tr>
+        <tr><td>승동교회</td><td>Seungdong Church</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-3">운현궁·한옥·상가</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>운현궁</td><td>Unhyeongung (Daewongun's residence)</td></tr>
+        <tr><td>흥선대원군</td><td>Heungseon Daewongun (Prince Regent)</td></tr>
+        <tr><td>잠저</td><td>pre-accession residence of a king</td></tr>
+        <tr><td>가례</td><td>royal wedding ceremony</td></tr>
+        <tr><td>사랑채</td><td>men's quarters (sarangchae)</td></tr>
+        <tr><td>안채</td><td>inner quarters (anchae)</td></tr>
+        <tr><td>한옥</td><td>hanok (traditional Korean house)</td></tr>
+        <tr><td>도시형 한옥</td><td>urban hanok</td></tr>
+        <tr><td>마루</td><td>wooden-floored hall (maru)</td></tr>
+        <tr><td>부동산 개발업자</td><td>real estate developer</td></tr>
+        <tr><td>지구단위계획</td><td>district unit plan</td></tr>
+        <tr><td>재개발</td><td>redevelopment</td></tr>
+        <tr><td>미래유산</td><td>Seoul Future Heritage</td></tr>
+        <tr><td>낙원상가</td><td>Nakwon Musical Instrument Arcade</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-4">영어로 설명할 때 쓸 한 문장</h3>
+  <ul class="col">
+    <li>"Insadong's name was made in 1914 by combining two older neighborhood names, Gwaninbang and Daesadong."</li>
+    <li>"The March First movement had two scenes: the national representatives read the declaration at Taehwagwan, and students and citizens read it at Tapgol Park."</li>
+    <li>"These hanok in Ikseon-dong are not Joseon-era houses. A developer named Jeong Se-gwon built them in the late 1920s as compact urban homes."</li>
+    <li>"Nakwon Arcade was built over a road, with a market below and apartments above, as part of 1960s downtown redevelopment."</li>
+    <li>"The pagoda is behind glass because marble is damaged by acid rain and bird droppings."</li>
+  </ul>
+  <p class="col">이 다섯 문장만 외워 두어도 손님이 가장 자주 묻는 오해(조선 시대 한옥, 33인 탑골공원 낭독, 길 위의 건물)를 바로잡을 수 있습니다. 각 문장 뒤에 연도 하나씩만 더하면 설명이 충분히 구체적이 됩니다.</p>
+</section>
+
+<section id="s8">
+  <h2 id="h2-8"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 봅니다.</p>
+  <details class="col">
+    <summary>1. 인사동이라는 이름은 언제, 어떻게 생겼나요?</summary>
+    <p>1914년 행정구역 개편 때 관인방의 '인'과 대사동의 '사'를 따서 만들었습니다. 대사동은 이 지역에 흥복사와 원각사 같은 큰 절이 있었던 데서 온 이름입니다. (근거: 1절 개요, 3절 인사동이라는 이름과 조선 시대의 땅)</p>
+  </details>
+  <details class="col">
+    <summary>2. 1919년 3월 1일 독립선언서는 어디서 누가 읽었나요?</summary>
+    <p>민족대표 33인 가운데 29명이 태화관에서 읽고 스스로 일본 경찰에 연락해 체포되었습니다. 학생과 시민은 탑골공원에서 읽고 만세 시위를 이어 갔습니다. (근거: 2절 전환점, 3절 두 장소 구분하기)</p>
+  </details>
+  <details class="col">
+    <summary>3. 인사동이 골동품 거리가 된 배경에는 어떤 두 면이 있나요?</summary>
+    <p>1930년대에 몰락한 양반가의 도자기와 고가구가 거래되며 골동품 거리라는 인식이 생겼고, 동시에 그 상점들이 문화유산이 밖으로 빠져나가는 통로가 되었다는 기억도 있습니다. 두 면을 같이 말하고 평가는 덧붙이지 않습니다. (근거: 3절 일제강점기의 골동품 상권, 6절 해설에서 조심할 말)</p>
+  </details>
+  <details class="col">
+    <summary>4. 문화지구는 언제 지정되었고, 업종 규제는 어떻게 이어지고 있나요?</summary>
+    <p>2002년 4월 24일 서울시 제1호 문화지구가 되었습니다. 전통문화 업소를 권장하고 중심 가로변의 일부 업종을 제한해 왔으며, 2026년에는 분식점, 편의점, 치킨 전문점을 제한 업종에서 빼는 변경안이 논의되고 있다고 보도되었습니다. 확정 전입니다. (근거: 2절 연표, 3절 2002년 문화지구 지정과 업종 규제)</p>
+  </details>
+  <details class="col">
+    <summary>5. 십층석탑은 왜 유리 안에 있고, 어떤 탑과 닮았나요?</summary>
+    <p>대리석이 산성비와 새 배설물에 약해서 1999년에 보호각을 씌웠습니다. 고려 말 1348년의 경천사지 십층석탑과 모양과 조각이 매우 비슷합니다. (근거: 3절 십층석탑, 손상과 보호)</p>
+  </details>
+  <details class="col">
+    <summary>6. 조계사의 이름은 어떻게 바뀌었나요?</summary>
+    <p>1910년 각황사로 세워졌고, 1938년 대웅전 낙성 뒤 1940년에 태고사로 인가되었으며, 1962년 4월 11일 대한불교조계종이 출범하면서 조계사가 되었습니다. (근거: 2절 연표, 3절 조계사의 이름이 바뀐 경위)</p>
+  </details>
+  <details class="col">
+    <summary>7. 익선동 한옥은 누가 언제 왜 지었고, 지금은 어떻게 쓰이나요?</summary>
+    <p>정세권이 1920년 무렵 세운 건양사가 1920년대 후반부터 1935년까지 작은 도시형 한옥 수십 채를 지어 할부로 팔았습니다. 일본인 거주지의 확대에 맞서 조선인이 살 단지를 만들었다고 설명됩니다. 2010년 재개발이 부결된 뒤 카페와 식당이 늘었고, 한 보도에서는 118채 가운데 37채만 주거용이라고 합니다. (근거: 2절 전환점, 3절 익선동 한옥 골목, 재개발에서 카페 거리로)</p>
+  </details>
+  <details class="col">
+    <summary>8. 낙원상가는 어떤 구조이고 언제 악기 상가가 되었나요?</summary>
+    <p>종로 도심 재개발의 하나로 1960년대 말에 재래시장을 지하로 옮기고 도로 위에 상가와 아파트를 올렸습니다. 1979년 탑골공원 주변 상가가 철거되면서 일부 악기점이 들어와 악기 중심으로 재편되었습니다. (근거: 2절 연표, 3절 낙원상가와 악기 거리)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-9"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">원고의 출처</h3>
+  <p class="col">본문은 「서울 주요 관광지 해설 자료」의 인사동·익선동 원고를 바탕으로 합니다. 1절의 여는 질문과 외울 것, 2절의 전환점과 시대별 이야기, 4절의 '다음 자리로', 5절의 30초 도입·3분 해설·꼬리 질문, 6절의 일정 가정과 운영 정보 표, 8절은 공부용으로 원고의 사실만 써서 새로 썼습니다.</p>
+
+  <h3 id="s9-2">참고 자료</h3>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>인사동 이름 유래, 조선 시대 관청, 1988·2002 지정</td><td><a href="https://encykorea.aks.ac.kr/Article/E0068375">한국학중앙연구원, 한국민족문화대백과 인사동</a></td></tr>
+        <tr><td>관인방·대사동 유래, 인사도시유적전시관 발굴 유물</td><td><a href="https://mediahub.seoul.go.kr/archives/2019402">서울시 미디어허브, 인사동에서 시간 여행</a></td></tr>
+        <tr><td>도화서·골동품 거리 형성 설명</td><td><a href="https://mediahub.seoul.go.kr/archives/151088">서울시 미디어허브, 인사동, 전통의 거리</a></td></tr>
+        <tr><td>쌈지길 설계·준공</td><td><a href="https://mediahub.seoul.go.kr/archives/1270460">서울시 미디어허브, 인사동 나들이 관련 기사</a></td></tr>
+        <tr><td>문화지구 업종 규제 변경안(2026 보도)</td><td><a href="https://www.mt.co.kr/policy/2026/08/04/2026080408401515836">머니투데이, 인사동 영업규제 관련 보도</a></td></tr>
+        <tr><td>태화관·3·1 독립선언광장</td><td><a href="https://mediahub.seoul.go.kr/archives/1262527">서울시 미디어허브, 3.1독립선언의 현장</a></td></tr>
+        <tr><td>탑골공원 역사, 십층석탑, 지정 사항</td><td><a href="https://theme.archives.go.kr/next/koreaOfRecord/tapgonPark.do">국가기록원, 탑골공원</a></td></tr>
+        <tr><td>원각사지 십층석탑 구조와 양식</td><td><a href="https://encykorea.aks.ac.kr/Article/E0040581">한국학중앙연구원, 한국민족문화대백과 원각사지 십층석탑</a></td></tr>
+        <tr><td>승동교회 3·1운동 관련</td><td><a href="https://mediahub.seoul.go.kr/archives/1065163">서울시 미디어허브, 승동교회 이야기</a></td></tr>
+        <tr><td>조계사 연혁과 백송</td><td><a href="https://mediahub.seoul.go.kr/archives/2016918">서울시 미디어허브, 조계사 산책</a></td></tr>
+        <tr><td>운현궁 즉위·가례·건물</td><td><a href="https://mediahub.seoul.go.kr/archives/2007729">서울시 미디어허브, 운현궁 이야기</a></td></tr>
+        <tr><td>낙원상가 구조와 악기 상가화</td><td><a href="https://mediahub.seoul.go.kr/archives/957151">서울시 미디어허브, 낙원상가 관련 기사</a></td></tr>
+        <tr><td>정세권, 익선동 개발</td><td><a href="https://mediahub.seoul.go.kr/archives/2016230">서울시 미디어허브, 건축왕 정세권 이야기</a></td></tr>
+        <tr><td>익선동 재개발 부결·지구단위계획</td><td><a href="https://news.seoul.go.kr/citybuild/archives/29985">서울시 주택분야 누리집, 익선동 관련 기사</a></td></tr>
+        <tr><td>조계사 연혁(각황사·태고사·조계사)</td><td><a href="https://encykorea.aks.ac.kr/Article/E0051570">한국학중앙연구원, 한국민족문화대백과 조계사</a></td></tr>
+        <tr><td>인사동 서울미래유산 가게(구하산방, 통문관 등)</td><td><a href="https://mediahub.seoul.go.kr/archives/1288345">서울시 미디어허브, 인사동 서울미래유산</a></td></tr>
+        <tr><td>연등회 국가무형문화재·유네스코 등재</td><td><a href="https://www.korea.kr/briefing/policyBriefingView.do?newsId=148881383">대한민국 정책브리핑, 연등회 관련 보도</a></td></tr>
+        <tr><td>운현궁 사적 지정과 서울시 매입</td><td><a href="https://dh.aks.ac.kr/Encyves/wiki/index.php/%EC%9A%B4%ED%98%84%EA%B6%81">한국학중앙연구원, 운현궁</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-3">운영 정보</h3>
+  <p class="col">운영 정보 확인일: 2026-12-10. 6절의 운영시간·휴무·요금·예약은 원고에 있는 것만 적었고, 원고에 없거나 자주 바뀌는 것은 '확인 필요'로 두었습니다. 방문 전에 각 시설의 공식 안내로 다시 확인합니다.</p>
+
+  <h3 id="s9-4">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 작가와 조건을 표시합니다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">작가</th><th scope="col">이용조건</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><td>인사동길 거리 풍경</td><td>Dr. Thomas Liptak</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>인사동 쌈지길 안마당</td><td>Christian Bolz (크리스티안 볼츠)</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>탑골공원 원각사지 십층석탑 세부(1467년 무렵)</td><td>Daderot</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>조계사 대웅전</td><td>Francisco Anzola</td><td>CC BY 2.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>운현궁 이로당</td><td>Daderot</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>익선동 한옥 골목(2020년)</td><td>S h y numis</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>탑골공원 팔각정</td><td>Tristan Surtel</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 인사동·익선동</footer>
+
+</div>
+</div>
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
+</body>
+</html>

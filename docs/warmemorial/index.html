@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="warmemorial">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgfcd61">
+<script src="../app/data.js?v=mxgfcd61" defer></script>
+<script src="../app/app.js?v=mxgfcd61" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전쟁기념관 해설 · 출장 전 공부용</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+.toc .toc-title { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; font-weight: 700; }
+h4 { font-family: var(--font-head); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; margin: 0.5rem 0 0; }
+.note h4 { margin: 0; }
+details { border-top: 1px solid var(--line); padding-block: 0.6rem; }
+details summary { cursor: pointer; font-weight: 700; }
+details p { margin-top: 0.5rem; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media print { details { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">전쟁기념관</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="warmemorial">
+  <div class="g-hero"><img src="img/wm-main-building.jpg" alt=""></div>
+  <h1 class="g-q">한국의 전쟁 박물관 앞에는 왜 여러 나라의 깃발이 줄지어 서 있을까요?</h1>
+  <p class="g-lede">머리 사진에서 본관 중앙 계단 양옆으로 줄지어 선 깃발을 보십시오. 건물 앞에 한 나라의 국기만이 아니라 여러 나라의 깃발이 서 있습니다. 평화광장에 걸린 유엔기와 참전국 국기이고, 영문 자료는 안쪽 광장의 깃발이 6·25전쟁에 참여한 21개국을 나타낸다고 설명합니다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>1994년 6월 10일에 개관했습니다.</span></summary><p>옛 육군본부 터에 세운 전쟁 박물관이자 추모 공간이고, 전쟁기념사업회가 운영합니다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1988년 6월 22일 노태우 대통령이 건립을 지시했습니다.</span></summary><p>1964년부터 유엔한국참전국협의회가 먼저 추진했으나 여러 번 중단되었고, 육군본부가 옮겨 가며 용산 부지가 비었습니다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>6·25전쟁에는 21개국이 참여했습니다.</span></summary><p>전투 부대를 보낸 나라가 16개국, 의료를 지원한 나라가 5개국입니다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>회랑의 명비에는 전사자의 이름이 있습니다.</span></summary><p>한쪽은 국군과 경찰, 다른 쪽은 유엔군입니다. 이름은 서울에서 읽고, 유해는 부산 유엔기념공원에 모셨습니다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>형제의 상은 해석이 하나로 모이지 않습니다.</span></summary><p>국군 장교인 형과 북한군 병사인 동생이 만나는 장면이며, 작품이 보여 주는 것까지만 설명하는 것이 안전합니다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 출장 전 공부용</p>
+  <h1>전쟁기념관</h1>
+  <p class="lede">옛 육군본부 터에 1994년 문을 연 군사 박물관이자 추모 공간. 한국 전쟁사와 6·25전쟁, 유엔 참전국의 희생을 한자리에서 설명할 수 있는 곳</p>
+  <figure>
+    <img src="img/wm-main-building.jpg" width="960" height="643" alt="전쟁기념관 본관 정면. 중앙 계단 양옆으로 여러 나라 깃발이 줄지어 서 있다">
+    <figcaption>전쟁기념관 본관. 중앙 계단 양옆으로 깃발이 줄지어 서 있습니다.
+      <span class="credit">사진: Adbar · CC BY-SA 3.0</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <p class="toc-title">차례</p>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인 필요</span> 표시는 자료마다 다르거나 방문 전에 공식 안내로 다시 확인해야 하는 내용입니다. 근거는 9절에 있습니다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-1"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  
+  <p class="col">이 장을 다 읽으면 이 질문에 "전쟁을 기억하는 곳이면서, 함께 싸운 나라들의 희생을 기리는 곳"이라는 말로 답할 수 있습니다. 답은 5절에서 직접 말해 봅니다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">전쟁기념관<span class="han"> War Memorial of Korea</span>은 서울 용산구 이태원로 29에 있습니다. 삼국시대부터 오늘날까지 한국의 전쟁과 군의 역사를 보여 주고, 나라를 위해 목숨을 바친 사람들을 기리는 곳입니다. 전쟁사 박물관의 성격과 추모 시설의 성격을 함께 갖고 있어서, 손님의 나라와 관계가 있는 부분을 골라 설명하기 좋습니다.</p>
+  <p class="col">관광통역안내사에게 이 곳이 특히 쓸모 있는 이유가 있습니다. 6·25전쟁에 참전한 나라의 손님이 많이 찾아오고, 그분들에게는 자기 나라 군대가 한국에서 무엇을 했는지 확인하는 방문이 되기 때문입니다. 부산에서 일하는 안내사에게는 유엔기념공원으로 이어지는 이야기를 미리 준비해 두는 자리이기도 합니다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>서울 용산구 이태원로 29(옛 용산동 육군본부 자리). 지하철 4호선·6호선 삼각지역에서 걸어서 3~5분 거리입니다. 출구 번호는 자료마다 달라 현장에서 안내판으로 확인합니다. <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">운영 주체</th><td>전쟁기념사업회가 운영합니다. 1988년 12월 공포된 「전쟁기념사업회법」에 근거를 둔 단체입니다.</td></tr>
+        <tr><th scope="row">개관</th><td>1994년 6월 10일입니다. 1990년 9월 기공식을 하고 약 3년 반 뒤에 문을 열었습니다.</td></tr>
+        <tr><th scope="row">규모</th><td>대지 35,000평, 연건평 23,000평, 옥내 전시 공간 10,900여 평으로 소개됩니다(한국민족문화대백과 기준).</td></tr>
+        <tr><th scope="row">전시</th><td>실내 전시실과 옥외 전시장, 평화광장, 양쪽 회랑의 전사자 명비로 이루어집니다. 전시실 수는 자료마다 6개에서 7개로 다르게 셉니다. 3절 「전시실 구성」에서 설명합니다.</td></tr>
+        <tr><th scope="row">관람 시간·요금</th><td>화요일부터 일요일까지 09:30부터 늦어도 18:00 사이에 운영하고, 입장은 17:00~17:30에 마감합니다. 매주 월요일은 쉽니다(월요일이 연휴에 걸리면 연휴 다음 날). 상설 전시는 무료이고 일부 유료 기획전이 있습니다. 시각은 자료마다 달라 출발 전에 공식 누리집으로 확인합니다. <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">같이 묶기 좋은 곳</th><td>국립중앙박물관(걸어서 약 20분 안팎의 이웃), 용산가족공원, 이태원과 용리단길. 동선은 6절에서 다룹니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-2"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">전쟁기념관은 한 번에 선 건물이 아닙니다. 참전국이 먼저 구상했다가 멈췄고, 1988년에 다시 움직였고, 1994년에 문을 열었고, 지금도 전시를 고치며 이어지고 있습니다. 먼저 전환점을 보고 연표와 시대별 이야기로 넘어갑니다. 건립 경위와 부지, 용산 기지 이야기는 3절에서 깊게 다룹니다.</p>
+
+  <h3 id="s2-1">전환점</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">전환점</th><th scope="col">무엇이</th><th scope="col">왜</th><th scope="col">지금 남은 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1964~1987 구상과 좌절</th><td>유엔한국참전국협의회, 중앙정보부, 국방부가 차례로 기념관을 검토했으나 중단됨</td><td>재원과 부지 문제, 정치·사회 사정</td><td>"참전국이 먼저 제안했던 일"이라는 이야기</td></tr>
+        <tr><th scope="row">1988 건립 결정</th><td>6월 22일 건립 지시, 9월 추진위 발족, 12월 법 공포</td><td>육군본부가 옮겨 가 용산 부지가 비었음</td><td>전쟁기념사업회와 그 근거 법</td></tr>
+        <tr><th scope="row">1994 개관</th><td>6월 10일 문을 열고 소장품 28,543점 가운데 9,387점을 전시함</td><td>군 시설 터를 시민에게 열린 공간으로 바꾸려는 뜻</td><td>본관, 회랑 명비, 평화광장</td></tr>
+        <tr><th scope="row">2018~2023 용산 기지 반환</th><td>주한미군사령부가 평택으로 이전하고 반환 부지가 열리기 시작함</td><td>용산공원 조성 사업</td><td>기념관 곁의 용산어린이정원과 공원 논의</td></tr>
+        <tr><th scope="row">2026 전시 개편</th><td>11월 11일 6·25전쟁실 I이 재개관하고 개전 초기 특별전이 열림</td><td>전시 개편이 이어지는 기념관</td><td>안내사가 외운 위치와 현장이 다를 수 있음</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-2">연표</h3>
+  <p class="col"><span class="tag">줄기</span>는 해설의 줄기로 삼을 사건입니다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era"><th colspan="2" scope="colgroup">기념관 이전</th></tr>
+        <tr><td class="year">1950.6.25</td><td>6·25전쟁이 시작됩니다. 한국 정부와 유엔이 대응해 유엔군이 참전합니다.</td></tr>
+        <tr><td class="year">1953.7.27</td><td>정전협정이 체결됩니다. 전쟁의 경과는 DMZ 장에서 자세히 다룹니다.</td></tr>
+        <tr><td class="year">1964~1971</td><td>유엔한국참전국협의회가 한국 전쟁기념관 건립을 추진했으나 이어지지 못합니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1979~1987</td><td>중앙정보부(1979), 국방부(1980), 1987년 재논의가 이어지지만 중단됩니다.</td></tr>
+        <tr class="era"><th colspan="2" scope="colgroup">건립</th></tr>
+        <tr><td class="year">1988.6.22</td><td>노태우 대통령이 기념관 건립 추진을 지시합니다. <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1988.9</td><td>전쟁기념사업추진위원회가 발족합니다.</td></tr>
+        <tr><td class="year">1988.12</td><td>「전쟁기념사업회법」이 공포됩니다.</td></tr>
+        <tr><td class="year">1989.1</td><td>전쟁기념사업회가 창립됩니다.</td></tr>
+        <tr><td class="year">1990.9</td><td>기공식을 합니다.</td></tr>
+        <tr><td class="year">1993.12</td><td>건물 공사가 마무리되었다는 기록이 있습니다. 자료에 따라 개관 직전으로 쓰기도 합니다.</td></tr>
+        <tr><td class="year">1994.6.10</td><td>전쟁기념관이 개관합니다. <span class="tag">줄기</span></td></tr>
+        <tr class="era"><th colspan="2" scope="colgroup">개관 이후</th></tr>
+        <tr><td class="year">2009.5</td><td>누적 관람객이 1,000만 명을 넘습니다.</td></tr>
+        <tr><td class="year">2018.6</td><td>주한미군사령부가 평택으로 이전합니다(용산 기지 반환 과정의 한 단계).</td></tr>
+        <tr><td class="year">2020</td><td>용산공원 부지의 일부가 시민에게 처음 열립니다. 월일은 자료마다 달라 확인이 필요합니다. <span class="tag">확인 필요</span></td></tr>
+        <tr><td class="year">2023.5</td><td>서울시 연표에 따르면 반환 부지가 용산어린이정원으로 임시 개방됩니다.</td></tr>
+        <tr><td class="year">2024</td><td>개관 30주년을 맞아 대형 무기 전시 공간이 새로 조성되었다고 전해집니다. <span class="tag">확인 필요</span></td></tr>
+        <tr><td class="year">2026.11.11</td><td>6·25전쟁실 I이 재개관하고, 개전 초기를 다룬 특별전 「초전 3일의 기록」이 함께 열립니다(공식 누리집 공지). <span class="tag">줄기</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-3">시대별 이야기</h3>
+  <h4>기념관 이전: 참전국이 먼저 꺼낸 구상</h4>
+  <p class="col">전쟁기념관 구상은 1988년에 갑자기 나온 것이 아닙니다. 1964년부터 1971년 사이에 유엔한국참전국협의회가 가칭 한국 전쟁기념관을 세우자고 추진했고, 그 뒤 중앙정보부와 국방부도 검토했으나 재원과 부지 문제로 모두 멈췄습니다. 외국인 손님에게는 "참전국이 먼저 제안했던 일"이라는 점이 의미 있게 들립니다. 1950년 6월 25일 전쟁이 시작되었고 1953년 7월 27일 정전협정이 맺어졌습니다. 그 전쟁에 유엔군이 참전했기 때문에, 참전국 모임이 기념관을 먼저 떠올린 것은 자연스러운 흐름이었습니다. 다만 구상은 14년 넘게 열매를 맺지 못했고, 중앙정보부(1979)와 국방부(1980)가 검토한 때에도, 1987년에 다시 논의한 때에도 같은 이유로 멈췄습니다.</p>
+  <h4>건립: 1988년에 흐름이 바뀌다</h4>
+  <p class="col">1988년 6월 노태우 대통령의 지시, 9월 추진위 발족, 12월 법 공포로 일이 빠르게 진행되었습니다. 육군본부가 대전 쪽으로 옮겨 가 용산 부지가 비게 된 것이 큰 조건이었습니다. 1989년 사업회 창립, 1990년 9월 기공식을 거쳐 1994년 6월 10일에 개관했습니다. 개관 당시 소장품은 28,543점이었고 그 가운데 9,387점을 전시했다고 합니다. 이 땅은 오래 군 시설이었는데, 기념관은 그 자리를 시민에게 열린 공간으로 바꾼 것입니다. 한국민족문화대백과 기준으로 대지는 35,000평, 연건평은 23,000평입니다.</p>
+  <h4>개관 이후: 고쳐 가며 이어지는 기념관</h4>
+  <p class="col">2009년 5월에 누적 관람객이 1,000만 명을 넘었고, 지금은 한 해 150만 명 이상이 찾는다고 소개됩니다. 주한미군사령부가 2018년 6월 평택으로 옮기면서 주변 용산 기지가 공원으로 바뀌기 시작했고, 기념관 안에서는 2026년 11월 6·25전쟁실 I이 다시 열렸습니다. 전시가 자주 개편되므로 외운 위치와 현장이 다를 때는 현장 안내판을 따릅니다.</p>
+  <h3 id="s2-4">해설의 줄기가 될 사건</h3>
+  <p class="col">연표에서 <span class="tag">줄기</span>를 붙인 사건을 한 줄씩 이으면 3분 해설의 뼈대가 됩니다. 시간이 모자랄 때도 이 줄기만 말하면 이야기가 이어집니다.</p>
+  <ul class="col">
+    <li><strong>1964~1971 참전국의 구상:</strong> 유엔한국참전국협의회가 먼저 기념관을 세우자고 했으나 이어지지 못했습니다. "참전국이 먼저 꺼낸 일"이라는 말이 첫머리입니다.</li>
+    <li><strong>1988.6.22 건립 지시:</strong> 노태우 대통령의 지시, 9월 추진위 발족, 12월 법 공포로 일이 풀렸고 육군본부 이전으로 부지가 비었습니다.</li>
+    <li><strong>1994.6.10 개관:</strong> 1990년 9월 기공식 뒤 약 3년 반 만에 문을 열었습니다. 기념관의 나이를 묻는 손님에게는 이 날짜를 말합니다.</li>
+    <li><strong>2026.11.11 6·25전쟁실 I 재개관:</strong> 가장 최근의 변화입니다. 전시가 고쳐지는 중이라는 점을 알리는 말로 씁니다.</li>
+  </ul>
+  <h3 id="s2-5">전환점을 말로 풀어 보기</h3>
+  <p class="col">전환점 표의 다섯 줄을 소리 내어 이어 보는 연습입니다. 손님에게는 이렇게 압축해서 말할 수 있습니다.</p>
+  <ul class="col">
+    <li><strong>왜 늦게 생겼나요?</strong> 1964년부터 구상이 있었지만 재원과 부지 문제로 멈췄고, 1988년 육군본부가 옮겨 가며 부지가 비어서야 길이 열렸습니다.</li>
+    <li><strong>왜 이 자리인가요?</strong> 옛 육군본부 터였기 때문입니다. 오래 군 시설이던 땅을 시민에게 열린 공간으로 바꾼 것입니다.</li>
+    <li><strong>지금도 바뀌나요?</strong> 바뀝니다. 2018년 주한미군사령부 이전 뒤 주변 용산 기지가 공원이 되어 가고, 2026년 11월에는 6·25전쟁실 I이 다시 열렸습니다.</li>
+  </ul>
+  <p class="col">이 세 문장은 5절의 3분 해설 앞부분과 이어집니다. 연도는 외울 것 5줄의 두 번째 줄을 기준으로 삼고, 2020년 용산공원 부지 개방처럼 월일이 자료마다 다른 것은 말하지 않거나 "확인이 필요하다"고 덧붙입니다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-3"><span class="num">3</span>깊이 읽기</h2>
+  <p class="col">전쟁기념관의 고유한 주제를 소제목으로 나누어 읽습니다. 앞쪽은 건립 경위와 전시 공간, 가운데는 참전국과 부산 연결, 뒤쪽은 행사와 손님 응대, 용산 기지 이야기입니다.</p>
+
+  <h3 id="s3-1">건립 경위 깊이 읽기</h3>
+  <h4>구상과 좌절 <span class="han">1964~1987</span></h4>
+  <p class="col">한국민족문화대백과에 따르면 1964년부터 1971년 사이에 유엔한국참전국협의회가 가칭 한국 전쟁기념관을 세우자고 추진했습니다. 그 뒤로도 중앙정보부(1979), 국방부(1980)가 검토했고 1987년에 다시 논의되었으나, 재원과 부지 문제, 정치·사회 사정 때문에 모두 중단되었습니다. 설명할 때 "참전국에서 먼저 제안했던 일"이라는 점을 말해 두면 외국인 손님에게 의미가 있습니다.</p>
+  <h4>1988년의 결정</h4>
+  <p class="col">흐름이 바뀐 것은 1988년입니다. 6월 22일에 노태우 대통령이 기념관 건립을 지시했습니다. 육군본부가 대전 쪽으로 옮겨 가면서 용산의 육군본부 부지가 비게 된 것이 큰 조건이었습니다. 같은 해 9월에 전쟁기념사업추진위원회가 발족했고 12월에 「전쟁기념사업회법」이 공포되었습니다.</p>
+  <h4>기공에서 개관까지</h4>
+  <p class="col">1989년 1월에 전쟁기념사업회가 창립되었고, 1990년 9월에 기공식을 했습니다. 건물 공사는 1993년 말에 마무리되었다는 기록이 있고, 1994년 6월 10일에 개관했습니다. 개관 당시 소장품은 28,543점이었고 그 가운데 9,387점을 전시했다고 합니다. 이후 2009년 5월에 누적 관람객이 1,000만 명을 넘었고, 지금은 한 해 150만 명 이상이 찾는다고 소개됩니다.</p>
+  <p class="col">부지 이야기는 손님이 자주 묻습니다. 이 땅은 일제강점기와 해방 뒤의 군사 용지 가운데 있던 곳이라 오래 군 시설이었고, 기념관은 그 자리를 시민에게 열린 공간으로 바꾼 것입니다. 더 넓은 용산 기지 이야기는 이 절 끝의 「용산 미군기지와 용산공원」에서 다룹니다.</p>
+
+  <h3 id="s3-2">전시실 구성</h3>
+  <p class="col">전시실이 몇 개인지는 손님도 묻고 자료도 서로 다릅니다. 한국민족문화대백과는 호국추모실, 전쟁역사실, 6·25전쟁실, 해외파병실, 국군발전실, 방산장비실, 대형장비실의 7개로 적습니다. 서울시 자료는 6개 전시실에 옥외 전시장을 더한 구성으로 설명하고, 어떤 안내 자료에는 기증실이 따로 들어갑니다. 전시 개편으로 이름과 쓰임이 바뀌어 온 결과로 보입니다. "자료마다 6~7개로 세며, 현장 안내도가 가장 정확합니다"라고 말하면 안전합니다.</p>
+
+  <h4>호국추모실 <span class="han">Memorial Hall</span></h4>
+  <p class="col">삼국시대부터 현대까지 나라를 지키다 숨진 이들을 기리는 방입니다. 긴 복도에 별빛처럼 조명을 두어 조용하게 걷도록 했습니다. 설명을 길게 하지 않고 먼저 몇 분을 두고 지나가게 하는 것이 좋습니다. 단체 손님의 목소리가 크면 다른 관람객에게 폐가 되므로, 입구에서 짧게 안내한 뒤 들어가는 순서가 낫습니다.</p>
+  <h4>전쟁역사실 <span class="han">War History Room</span></h4>
+  <p class="col">선사시대부터 일제강점기까지의 전쟁과 대외 항쟁을 다룹니다. 본관 중앙 홀에는 거북선 실물 크기 모형이 있어 첫 사진 지점이 됩니다. 이순신과 임진왜란은 외국인 손님도 비교적 익숙한 이야기여서 짧게 풀기 좋습니다. 고구려와 수·당의 전쟁, 고려의 대외 항쟁처럼 손님 나라 역사와 맞닿는 대목은 질문을 받으며 늘리면 됩니다.</p>
+  <h4>6·25전쟁실 <span class="han">Korean War Room</span></h4>
+  <p class="col">전시를 따라가면 시간 순서가 저절로 잡히므로, 이 장에서는 경과를 따로 쓰지 않고 관람 순서대로 짚습니다. 서울시 자료에 따르면 앞쪽은 해방 이후 한반도의 상황과 북한의 전쟁 준비, 이어서 인천상륙작전 뒤의 서울 수복과 38선 북진 시기를 다룹니다. 군용 오토바이, 소총, 기록 사진과 함께 전투 상황을 효과로 구현한 체험 공간도 있습니다. 마지막 구역은 유엔 참전국의 희생과 헌신을 기리는 곳으로, 유엔기와 기념 조형물, 영상이 있다고 소개됩니다. 층 배치는 개편 때문에 바뀌므로 현장 안내도로 확인합니다. <span class="tag">확인 필요</span></p>
+  <p class="col">2026년 11월 11일에 6·25전쟁실 I이 다시 열렸고 개전 초기를 다룬 특별전이 같이 진행 중이라고 공식 누리집이 알립니다. 일정이 바뀔 수 있으니 방문 전에 공지를 봅니다. <span class="tag">확인 필요</span></p>
+  <h4>해외파병실 <span class="han">Overseas Deployment Room</span></h4>
+  <p class="col">베트남전 파병을 포함해 한국군의 해외 파병을 다룹니다. 서울시 자료는 베트남전 이후부터 이어지는 파병 이야기로 소개합니다. 평화유지 활동에 쓰인 장비와 사진이 나옵니다. 베트남전 이야기는 손님 나라에 따라 반응이 크게 다르므로 사실과 연도만 짧게 전합니다.</p>
+  <h4>국군발전실 <span class="han">ROK Armed Forces Development Room</span></h4>
+  <p class="col">한국군의 창설부터 오늘날까지 변해 온 모습과 무기, 장비를 보여 줍니다. 군사 장비에 관심 있는 손님이 오래 머무는 곳입니다. 한국 방위 산업의 발전을 소개하는 코너도 있어서, 국산 무기 이야기를 궁금해하는 손님에게 연결하기 좋습니다.</p>
+  <h4>대형장비실과 방산장비 <span class="han">Large Equipment Hall</span></h4>
+  <p class="col">한국전쟁 때 쓰인 전차와 항공기, 유엔군의 장갑 장비와 각국 항공기를 구역별로 모아 둔 공간입니다. 최근 전면 재구성되었다고 소개됩니다. 개관 30주년에 맞춰 조성한 대형 무기 전시 공간이 있다고 하는데, 이름과 위치는 개편으로 바뀔 수 있습니다. <span class="tag">확인 필요</span></p>
+  <h4>그 밖의 전시와 시설</h4>
+  <ul class="col">
+    <li><strong>이승만 대통령 전용 캐딜락:</strong> 영문 자료는 이승만 대통령이 쓴 캐딜락 플리트우드 62와, 김일성이 쓴 것으로 소개되는 ZIL 리무진이 전시되었다고 적습니다. 현재 전시 여부는 확인이 필요합니다. <span class="tag">확인 필요</span></li>
+    <li><strong>부활호:</strong> 이승만 대통령이 이름을 붙인 국산 1호 항공기로 소개됩니다.</li>
+    <li><strong>어린이박물관:</strong> 본관 옆에 있습니다. 놀이와 체험으로 역사를 배우는 곳이며 온라인 예약을 합니다. 전시실 공사로 2026년 11월 24일부터 12월 16일까지 쉰다고 공지되었습니다.</li>
+  </ul>
+
+  <h3 id="s3-3">회랑의 전사자 명비</h3>
+  <figure>
+    <img src="img/wm-corridor-names.jpg" width="960" height="888" loading="lazy" alt="검은 석판에 이름이 새겨진 전사자 명비 가운데 그리스 장병 이름이 있는 부분">
+    <figcaption>전사자 명비 가운데 그리스 장병 이름. 유엔군 명비는 국가별로 구분되어 있습니다.
+      <span class="credit">사진: Gre regiment · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <p class="col">본관 양쪽으로 길게 뻗은 회랑의 벽에는 검은 석판이 이어집니다. 한쪽에는 국군과 경찰 전사자의 이름이, 다른 쪽에는 6·25전쟁에서 숨진 유엔군 전사자의 이름이 새겨져 있습니다. 한국민족문화대백과는 6·25전쟁과 베트남전 등의 장병과 경찰, 그리고 6·25 참전 유엔군 전사자의 명비라고 적습니다. 서울시 자료는 회랑 안에 무명용사비도 함께 있다고 전합니다. 새겨진 이름이 20여만 명이라고 소개한 글도 있으나 공식 자료에서 숫자를 확인하지 못했으므로 단정하지 않습니다. <span class="tag">확인 필요</span></p>
+  <p class="col">안내할 때는 이렇게 하면 좋습니다.</p>
+  <ul class="col">
+    <li><strong>손님 나라의 부분을 먼저 찾습니다.</strong> 유엔군 명비는 국가별로 구분되어 있습니다. 출발 전에 손님의 국적과 참전 여부를 알아 두면 현장에서 그 구역으로 곧바로 갈 수 있습니다.</li>
+    <li><strong>이름을 만지는 손님을 막지 않습니다.</strong> 가족이나 지인의 이름을 찾는 분이 있습니다. 서두르지 말고 기다립니다.</li>
+    <li><strong>사진 촬영은 정중하게 합니다.</strong> 명비 앞은 추모 장소이므로 웃으며 찍는 사진은 피하도록 부탁합니다.</li>
+  </ul>
+  <p class="col">국군 명비와 유엔군 명비를 한 건물의 같은 회랑에 마주 놓은 점은 이 기념관의 설계 의도로 읽을 수 있습니다. 같은 전쟁에서 싸운 서로 다른 나라 사람들의 희생을 함께 기린다는 뜻입니다.</p>
+
+  <h3 id="s3-4">야외 전시와 평화광장</h3>
+  <figure>
+    <img src="img/wm-statue-brothers.jpg" width="960" height="643" loading="lazy" alt="전쟁기념관 표지석 너머 돔 위에 선 형제의 상">
+    <figcaption>전쟁기념관 입구 표지석과 멀리 보이는 형제의 상. 돔 위에 두 사람이 서로 껴안고 서 있습니다.
+      <span class="credit">사진: Adbar · CC BY-SA 3.0</span></figcaption>
+  </figure>
+  <h4>형제의 상 <span class="han">Statue of Brothers</span></h4>
+  <p class="col">형제의 상은 평화광장 쪽 야외 전시장에 있는 큰 조형물입니다. 영문 안내판에 따르면 너비 18미터, 높이 11미터입니다. 윗부분은 국군 장교인 형과 북한군 병사인 동생이 전장에서 우연히 만나 서로 껴안는 모습입니다. 아랫부분은 고분 모양의 돔이며 전국에서 모은 화강석으로 쌓았다고 설명합니다. 돔은 아래가 갈라져 있다가 위로 올라갈수록 붙는 모양으로, 분단과 통일에 대한 소망을 나타냅니다. 돔 안에는 모자이크 벽화와, 6·25전쟁에 병력을 보낸 16개국을 표시한 지도판이 있고 천장에는 쇠사슬 고리가 매달려 있습니다.</p>
+  <p class="col">작품 설명은 사실만 전하는 것이 원칙입니다. 한 영문 자료는 형이 무장하고 동생이 무방비에 가깝게 표현된 점을 들어, 이 작품이 자유민주주의의 승리를 강조한다고 읽는 해석도 있다고 소개합니다. 손님이 북한이나 통일에 대해 의견을 물으면 "이 작품은 화해와 통일의 소망을 담았다고 안내되어 있고, 해석은 사람마다 다릅니다"라고 말하고 멈춥니다. 모델이 된 형제가 실제로 있었는지, 이름이 무엇인지는 이 조사에서 공식 자료로 확인하지 못했습니다. <span class="tag">확인 필요</span></p>
+  <h4>6·25전쟁 상징 조형물과 평화의 시계탑 <span class="han">Peace Clock Tower</span></h4>
+  <p class="col">한국민족문화대백과는 옥외 전시로 6·25전쟁 상징 조형물, 광개토대왕릉비, 형제의 상, 평화의 시계탑을 함께 꼽습니다. 호국공원 쪽에 모여 있어 한 번에 돌 수 있습니다. 시계탑의 건립 연도와 의도는 이번 자료에서 확인하지 못했습니다. 손님이 물으면 "평화를 상징하는 시계탑으로 안내되어 있습니다" 정도로만 답하고 현장 안내판을 같이 읽습니다. <span class="tag">확인 필요</span></p>
+  <h4>평화광장과 참전국 깃발 <span class="han">Peace Square</span></h4>
+  <figure>
+    <img src="img/wm-plaza-flags.jpg" width="960" height="720" loading="lazy" alt="전시실 안에 걸린 유엔 참전국 국기">
+    <figcaption>전시실 안의 유엔 참전국 국기. 밖의 평화광장에도 같은 뜻의 깃발이 섭니다.
+      <span class="credit">사진: Gre regiment · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <p class="col">평화광장에는 유엔기와 참전국 국기가 걸려 있습니다. 영문 자료는 안쪽 광장의 깃발이 6·25전쟁에 참여한 21개국을 나타낸다고 설명합니다. 분수와 인공 폭포, 연못이 있어 사진 찍기도 좋습니다. 의장 행사와 군악 행사도 이 광장에서 열립니다.</p>
+  <h4>대형 장비 <span class="han">Outdoor Exhibition</span></h4>
+  <figure>
+    <img src="img/wm-outdoor-equipment.jpg" width="960" height="640" loading="lazy" alt="야외 전시장에 놓인 KT-1 웅비 훈련기">
+    <figcaption>야외 전시장의 KT-1 웅비 훈련기. 야외에는 항공기와 전차, 대포 같은 큰 장비가 놓여 있습니다.
+      <span class="credit">사진: Balon Greyjoy · CC0</span></figcaption>
+  </figure>
+  <p class="col">잔디밭에는 전차, 장갑차, 대포, 헬리콥터, 수송기, 함정 등 큰 장비가 100점 안팎 놓여 있다고 영문 자료는 설명합니다. 이 가운데 손님이 흔히 묻는 것이 세 가지입니다.</p>
+  <ul class="col">
+    <li><strong>B-52D 폭격기:</strong> 영문 자료에는 일련번호 55-0105인 B-52D로, 미국 밖에서 야외 전시 중인 세 대 가운데 하나라고 합니다. 일부 기사는 "6·25전쟁 때 쓰였다"고 쓰지만 B-52는 1950년대 중반 이후 운용된 기종이어서 한국전쟁 당시 장비로 소개하면 틀립니다. 6·25 때 폭격에 주로 쓰인 기종은 B-29입니다. 안내할 때는 "전쟁 뒤 시대의 전략 폭격기"라고 구분합니다. <span class="tag">확인 필요</span></li>
+    <li><strong>참수리 357호정 관련 전시:</strong> 2002년 6월 29일 서해 북방한계선 부근에서 일어난 제2연평해전에서 6명이 전사하고 18명이 다쳤습니다. 전시된 것이 실물 인양선인지 같은 크기로 재현한 것인지는 자료마다 달라, 영문 자료는 재현 모형으로 소개하고 서울시 자료는 1970년대에 만든 해상 침투 저지용 배의 조타실이 있다고 합니다. 단정하지 말고 "현장 설명문을 읽어 주세요"로 안내합니다. <span class="tag">확인 필요</span></li>
+    <li><strong>북한 침투정:</strong> 영문 자료는 1983년에 부산 인근에서 나포되었다고 소개하는 북한 선박이 전시되어 있다고 적습니다. 부산 이야기로 이어 가기 좋지만 자세한 경위는 확인이 필요합니다. <span class="tag">확인 필요</span></li>
+  </ul>
+  <div class="terms-box col"><p><strong>야외 전시장 이용 요령</strong></p>
+    <p>여름에는 그늘이 적고 겨울에는 바람이 셉니다. 실내를 먼저 보고 늦은 오후에 야외를 도는 안내가 서울시 자료에도 있습니다.</p>
+    <p>장비 위에 올라가거나 만지는 것을 막고, 어린이 손님은 보호자 옆에 둡니다.</p>
+  </div>
+
+  <h3 id="s3-5">6·25전쟁 참전국과 유엔군</h3>
+  <p class="col">이 기념관의 설명이 가장 길어지는 대목입니다. 국가기록원 자료에 따르면 6·25전쟁에 참여한 나라는 모두 21개국입니다. 미국을 포함해 16개국이 전투 부대를 보냈고, 5개국이 의료지원단을 보냈습니다. 그 밖에 40여 개국이 물자를 지원했다고 합니다. 유엔이 만들어진 뒤 처음으로 유엔기를 앞세워 집단 행동을 한 사례라는 점이 의의로 설명됩니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">전투 부대 파견</th><th scope="col">의료 지원</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">나라 수</th><td>16개국(미국 포함)</td><td>5개국</td></tr>
+        <tr><th scope="row">나라</th><td>미국, 영국, 캐나다, 튀르키예, 호주, 필리핀, 태국, 네덜란드, 콜롬비아, 그리스, 뉴질랜드, 에티오피아, 벨기에, 프랑스, 남아프리카공화국, 룩셈부르크</td><td>스웨덴, 인도, 덴마크, 노르웨이, 이탈리아</td></tr>
+        <tr><th scope="row">참고</th><td>영연방 제1사단은 영국, 호주, 캐나다, 뉴질랜드, 벨기에, 룩셈부르크 등 여러 나라 군이 함께 편성되었다고 합니다.</td><td>스웨덴은 1950년 9월부터 1957년 4월까지 가장 오래 머문 의료지원 나라입니다. 이탈리아는 참전국 가운데 유일한 유엔 비회원국이었다고 소개됩니다. 독일(서독)도 의료를 지원했으나 유엔 비회원국이어서 5개국 집계에는 들어가지 않는다고 설명됩니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">나라별 전투 병력과 전사자 수는 이번에 확인한 공식 자료에 나오지 않았습니다. 숫자를 말하고 싶다면 국가보훈부나 국가기록원 자료를 따로 찾아 확인한 뒤에만 사용합니다. <span class="tag">확인 필요</span></p>
+  <p class="col">손님이 참전국 출신이라면 이렇게 풀어 줍니다. 먼저 손님의 나라가 16개국과 5개국 중 어디에 드는지 확인합니다. 다음으로 그 나라가 주로 싸운 지역이나 작전을 한두 가지 말합니다. 마지막으로 전사자가 묻힌 곳을 짚습니다. 이름이 새겨진 곳은 이 기념관의 명비이고, 유해가 안장된 곳은 부산의 유엔기념공원입니다.</p>
+  <p class="col">유엔군 참전의 의미는 이렇게 설명할 수 있습니다. 전쟁으로 행정 기구가 마비된 한국에서 이재민 구호는 유엔군사령부에 의존했고, 유엔민사원조사령부가 물자 도입, 피난민 구호, 의료와 교육 시설 지원을 맡았습니다. 병력만이 아니라 구호와 재건의 지원이 함께 있었다는 점을 말해 두면 의료지원국 손님에게도 도움이 됩니다.</p>
+
+  <h3 id="s3-6">부산 유엔기념공원과 잇는 이야기</h3>
+  <p class="col">서울의 전쟁기념관은 이름을 기록한 곳이고, 부산의 재한유엔기념공원<span class="han"> United Nations Memorial Cemetery in Korea, UNMCK</span>은 유해를 모신 곳입니다. 부산에서 일하는 안내사라면 이 연결을 알고 있다는 것이 큰 강점입니다.</p>
+  <ul class="col">
+    <li><strong>조성 경위:</strong> 1950년 중국군이 참전하면서 유엔군 사상자가 늘었고, 1951년 1월 18일에 유엔군사령부가 묘지 조성을 결정해 대연동을 정했습니다. 1951년 4월 5일에 완공되어 개성, 인천, 대구, 대전, 밀양, 마산 등지에 임시로 묻혀 있던 유해를 옮겼습니다.</li>
+    <li><strong>법적 지위:</strong> 1955년 9월 30일 유엔총회가 항구적 묘지 설립 제안을 통과시켰습니다. 1959년에 한국과 유엔 사이의 협정이 서명되고 발효되어 토지는 유엔에 영구 무상으로 기증되었습니다. 1960년 3월 31일에 유엔 산하 시설이 되었습니다.</li>
+    <li><strong>안장 인원:</strong> 한국민족문화대백과 기준 현재 2,300명, 11개국입니다. 영국 885명, 튀르키예 462명, 캐나다 378명, 호주 281명, 네덜란드 117명 순으로 많습니다. 언론에는 14개국 2,337명이라는 보도도 있어 기준 시점에 따라 다릅니다. <span class="tag">확인 필요</span></li>
+    <li><strong>추모명비:</strong> 2006년 APEC을 계기로 개보수가 있었고 추모명비가 추가되었습니다. 한국전쟁에서 숨진 유엔군 4만 896명의 이름이 새겨져 있다고 보도됩니다. 서울 명비가 숫자를 확인하지 못한 것과 달리 이쪽은 보도로 확인되는 값이 있습니다. <span class="tag">확인 필요</span></li>
+    <li><strong>문화유산 지정:</strong> 2007년 10월 24일에 국가등록문화유산으로 지정되었습니다.</li>
+  </ul>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">전쟁기념관(서울)</th><th scope="col">유엔기념공원(부산)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">성격</th><td>전쟁 박물관과 추모 시설</td><td>유엔군 전사자의 묘지</td></tr>
+        <tr><th scope="row">유해</th><td>없습니다. 이름을 기록합니다.</td><td>안장되어 있습니다.</td></tr>
+        <tr><th scope="row">시작</th><td>1994년 개관</td><td>1951년 조성</td></tr>
+        <tr><th scope="row">운영</th><td>전쟁기념사업회</td><td>유엔기념공원 국제관리위원회(유엔 산하)</td></tr>
+        <tr><th scope="row">설명 초점</th><td>전쟁의 흐름과 군의 역사, 참전국 전체의 기억</td><td>묘역, 안장국별 구역, 추모명비</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">두 곳을 한 이야기로 묶으면 "서울에서는 이름을 읽고, 부산에서는 그 이름의 주인이 잠든 곳에 섭니다"라고 정리할 수 있습니다. 부산 구간의 안내는 유엔기념공원 장에서 이어집니다.</p>
+
+  <h3 id="s3-7">국군 정례 행사와 기념 행사</h3>
+  <p class="col">평화광장에서 군악과 의장 행사가 열린다는 이야기를 많이 듣습니다. 이번 조사에서 확인한 사실은 다음과 같습니다.</p>
+  <ul class="col">
+    <li>2025년 상반기에는 4월 11일부터 6월 20일까지 매주 금요일 오후 2시에 평화광장에서 열렸습니다. 군악대 공연, 육·해·공군과 해병대 통합 의장대 퍼포먼스, 여군의장대 동작 시범, 전통의장대 무술 경연으로 구성되었다고 합니다(세계일보 보도).</li>
+    <li>2022년 6월에도 코로나로 중단했던 의장 행사를 금요일 오후 2시에 다시 열었다는 보도가 있습니다.</li>
+    <li>금요일 저녁 시간대의 정례 행사는 확인하지 못했습니다. 2026년 12월 현재 운영하는 요일과 시각도 확인하지 못했고, 공식 누리집 공지에도 의장 시범 안내는 없었습니다.</li>
+    <li>2026년 10월 24일 유엔의 날에는 「2026 유엔문화축제」가 전쟁기념관에서 열렸다는 보도가 있습니다.</li>
+  </ul>
+  <div class="terms-box col"><p><strong>행사 안내 원칙</strong></p>
+    <p>"금요일 저녁에 의장대가 나옵니다"라고 단정하지 않습니다. 시기와 시각은 해마다 바뀌고, 겨울에는 열리지 않을 수 있습니다. <span class="tag">확인 필요</span></p>
+    <p>손님에게 알릴 때는 전쟁기념관 누리집의 행사 안내를 출발 전에 같이 확인합니다.</p>
+    <p>행사 시간에는 광장이 붐비므로 단체 집합 장소를 행사 구역 밖으로 정합니다.</p>
+  </div>
+  <p class="col">그 밖에 해마다 6월 호국보훈의 달에는 기념 행사가 많고, 6월 25일 전후에는 관람객이 늘어납니다. 용산특강처럼 시민을 위한 강연 프로그램도 있지만 대부분 한국어 진행입니다. 외국인 손님에게는 어울리지 않을 수 있습니다.</p>
+
+  <h3 id="s3-8">외국인 손님에게 설명하는 법</h3>
+  <p class="col">전쟁기념관은 감정이 크게 움직이는 곳입니다. 참전 용사 본인이나 그 가족이 오기도 하고, 반대로 전쟁에 부정적인 기억을 가진 나라의 손님도 옵니다. 다음 원칙을 지키면 큰 실수가 없습니다.</p>
+  <div class="terms-box col"><p><strong>민감한 주제 원칙</strong></p>
+    <p>날짜와 사실을 먼저 말합니다. 평가는 하지 않고, 손님이 먼저 의견을 말하면 듣습니다.</p>
+    <p>북한 이야기는 전시 설명문과 공식 자료에 있는 만큼만 전합니다. 정치 체제를 비교하거나 우열을 말하지 않습니다.</p>
+    <p>중국 손님에게는 중국군의 참전을 "중공군"이라는 옛 표현으로 부르지 말고 "중국군"이라고 부르며 날짜와 사실 위주로 말합니다. 전시에서 쓰는 호칭을 물으면 "당시 한국 쪽 자료의 용어"라고 설명합니다.</p>
+    <p>일본 손님에게는 일제강점기 전시가 있음을 미리 알리고, 설명은 연도와 사건 위주로 합니다.</p>
+    <p>베트남전 관련 전시는 손님 나라에 따라 받아들이는 방식이 다릅니다. 연도와 파병 규모는 현장 설명문을 읽는 선에서 멈춥니다.</p>
+    <p>참전 용사에게는 "참전해 주셔서 감사합니다"라고 한 번 말하고 동선을 맞춥니다. 전투 경험을 먼저 묻지 않습니다.</p>
+  </div>
+  <p class="col">질문을 받았을 때 답이 막히면 지어내지 않습니다. "그 부분은 전시 설명문을 같이 읽어 보겠습니다" 또는 "정확한 숫자는 확인한 뒤 알려 드리겠습니다"라고 말하는 편이 신뢰를 잃지 않습니다. 이 기념관은 전시가 자주 개편되므로, 안내사가 외운 위치와 현장이 다를 때가 있습니다. 그럴 때는 현장의 안내판과 직원의 안내를 따릅니다. 또 전시 설명이 한국 쪽 시각에서 쓰였다는 점을 손님이 지적하면 부정하지 말고 그렇게 받아들입니다.</p>
+
+  <h3 id="s3-9">용산 미군기지와 용산공원</h3>
+  <p class="col">기념관 건물은 옛 육군본부 자리에 있지만, 길 건너와 주변에는 오래 미군이 사용한 용산 기지가 있었습니다. 손님이 "근처가 미군 기지였다던데요"라고 물을 때 다음 정도를 준비합니다. 서울시 자료에 따르면 1904년 러일전쟁 때 일본이 용산 일대를 강제로 수용해 군대를 두었고, 1945년 9월부터 미군이 이 곳에 주둔했으며, 1952년에 기지가 미군에 정식으로 공여되었습니다. 2018년 6월에 주한미군사령부가 평택으로 이전했습니다.</p>
+  <p class="col">용산공원은 이 기지를 시민 공원으로 만드는 사업입니다. 2006년 8월에 정부가 기지의 공원화를 선포했고, 2007년 6월에 용산공원 조성 특별법이 국회를 통과했습니다. 서울시가 인용하는 법 조항(제4조 제2항)은 본체 부지 전체를 공원으로 조성하고 다른 용도로 바꾸거나 처분할 수 없다는 내용입니다. 반환은 단계적으로 이루어지고 있습니다. 2023년 5월에는 반환 부지가 용산어린이정원으로 임시 개방되었습니다. 2026년 8월 보도에는 반환률이 31.5%라고 되어 있습니다. 이 숫자는 수시로 바뀌므로 인용하기 전에 최신 보도를 확인합니다. <span class="tag">확인 필요</span></p>
+  <div class="terms-box col"><p><strong>정치와 개발 이야기 주의</strong></p>
+    <p>2026년 여름에는 주택 공급 문제를 두고 정부와 서울시 입장이 갈렸다는 보도가 있습니다. 손님에게는 "공원으로 만드는 사업이 진행 중이고 방식에 관한 논의가 있습니다" 정도로만 말합니다.</p>
+    <p>어느 쪽이 옳은지는 말하지 않습니다.</p>
+  </div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-4"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">이 기념관은 "바깥에서 안으로, 이름에서 이야기로" 걸으면 쉽습니다. 정문 앞에서 시작해 회랑의 명비를 지나 본관 안으로 들어가고, 6·25전쟁실을 중심에 두었다가 평화광장과 야외 장비로 나와 마무리합니다. 정차 지점마다 보이는 것 하나를 앞 절 이야기에 묶었고, 현장에서 쓸 해설 문장을 한두 개씩 붙였습니다. 층 배치와 개방 구역은 개편으로 바뀌므로 출장 전에 다시 확인합니다. <span class="tag">확인 필요</span></p>
+
+  <h3 id="s4-1">① 정문 앞과 본관 정면 <span class="han">Main Gate, Front Plaza</span></h3>
+  <p class="col">정문 앞에서는 본관의 규모와 계단, 양옆의 깃발, 그리고 6·25전쟁을 상징하는 조형물이 먼저 눈에 들어옵니다. 이 건물은 옛 육군본부 자리에 1994년에 문을 열었습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 중앙 계단 양옆에 줄지어 선 유엔기와 참전국 깃발(머리 사진).</li>
+    <li><strong>이어지는 이야기:</strong> 1절 여는 질문의 답이 시작되는 자리입니다. 깃발은 21개국을 뜻하고(3절 참전국과 유엔군), 이 땅은 육군본부가 옮겨 가며 빈 부지입니다(2절 전환점, 3절 건립 경위).</li>
+    <li><strong>다음 자리로:</strong> "깃발 아래를 지나 양쪽 회랑으로 가 보겠습니다. 벽에 이름이 새겨져 있습니다."</li>
+  </ul>
+  <p class="col">해설 문장 예시: "이 건물은 1994년 6월 10일에 문을 열었습니다. 자리는 옛 육군본부 터입니다. 오늘 우리는 삼국시대부터 6·25전쟁, 그리고 오늘날의 군까지 한국의 전쟁 이야기를 따라 걷겠습니다. 앞에 보이는 큰 조형물은 6·25전쟁을 상징하는 작품입니다."</p>
+
+  <h3 id="s4-2">② 회랑의 명비 <span class="han">Memorial Walls</span></h3>
+  <p class="col">본관 양쪽 회랑의 검은 석판에는 한쪽에 국군과 경찰, 다른 쪽에 유엔군 전사자의 이름이 새겨져 있습니다. 이 곳은 기념관이면서 추모 장소입니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 국가별로 구분된 유엔군 명비. 손님 나라의 구역을 먼저 찾습니다(3절 사진의 그리스 장병 이름처럼).</li>
+    <li><strong>이어지는 이야기:</strong> 명비에는 이름이 있고 유해는 부산 유엔기념공원에 있다는 구분(3절 회랑의 전사자 명비, 부산 연결). 새겨진 이름의 총수는 확인하지 못했습니다.</li>
+    <li><strong>다음 자리로:</strong> "이름을 읽었으니 이제 그분들이 지킨 나라의 오래된 전쟁 이야기부터 안으로 들어가 보겠습니다. 먼저 조용한 방을 지나갑니다."</li>
+  </ul>
+  <p class="col">해설 문장 예시: "양쪽 벽에는 전사한 사람들의 이름이 새겨져 있습니다. 한쪽은 한국 군인과 경찰, 다른 쪽은 유엔군입니다. 이 곳은 기념관이면서 추모 장소이기도 합니다. 손님 나라의 이름이 있는 구역을 함께 찾아보겠습니다."</p>
+
+  <h3 id="s4-3">③ 호국추모실과 거북선 중앙 홀 <span class="han">Memorial Hall, Central Hall</span></h3>
+  <p class="col">호국추모실은 삼국시대부터 현대까지 나라를 지키다 숨진 이들을 기리는 방입니다. 긴 복도에 별빛처럼 조명을 두었습니다. 이어지는 중앙 홀에는 거북선 실물 크기 모형이 있습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 복도의 별빛 조명과 중앙 홀의 거북선 모형.</li>
+    <li><strong>이어지는 이야기:</strong> 이 기념관은 6·25전쟁만이 아니라 삼국시대 이후의 전쟁사를 함께 보여 줍니다(1절 개요, 3절 전쟁역사실). 이순신과 임진왜란은 짧게 풉니다.</li>
+    <li><strong>다음 자리로:</strong> "먼 옛날의 전쟁을 보았으니, 이 기념관이 가장 길게 다루는 전쟁으로 가겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-4">④ 6·25전쟁실과 유엔 참전국 구역 <span class="han">Korean War Room</span></h3>
+  <p class="col">이 방은 전시를 따라가면 시간 순서가 저절로 잡힙니다. 앞쪽은 해방 이후와 전쟁 준비, 인천상륙작전 뒤의 서울 수복과 북진 시기를 다루고, 마지막 구역은 유엔 참전국의 희생과 헌신을 기립니다. 2026년 11월 11일에 6·25전쟁실 I이 재개관했습니다. <span class="tag">확인 필요</span></p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 마지막 구역의 유엔기와 참전국 국기(3절 사진), 영상과 기념 조형물.</li>
+    <li><strong>이어지는 이야기:</strong> 21개국, 전투 16개국과 의료 5개국(3절 참전국과 유엔군). 손님 나라가 어느 쪽인지 확인하고 주로 싸운 지역을 한두 가지 말합니다.</li>
+    <li><strong>다음 자리로:</strong> "이 나라들의 이야기는 부산에서도 이어집니다. 그 이야기는 마지막에 다시 하겠습니다. 다음은 손님이 고른 전시실입니다."</li>
+  </ul>
+  <p class="col">해설 문장 예시: "6·25전쟁에는 21개국이 함께했습니다. 전투 부대를 보낸 나라가 16개국, 의료를 지원한 나라가 5개국입니다. 이 전시는 그 나라들의 희생을 기리는 구역입니다. 부산에는 이 가운데 일부 나라의 군인들이 묻힌 유엔기념공원이 있습니다."</p>
+
+  <h3 id="s4-5">⑤ 선택 전시실: 해외파병실, 국군발전실, 대형장비실 <span class="han">Choice of Rooms</span></h3>
+  <p class="col">손님 관심에 따라 한 곳만 고릅니다. 군사 장비에 관심 있는 손님은 대형장비실, 한국군의 변화에 관심 있는 손님은 국군발전실, 파병에 관심 있는 손님은 해외파병실입니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 한국전쟁 때의 전차와 항공기, 유엔군의 장갑 장비(대형장비실), 평화유지 활동 장비와 사진(해외파병실).</li>
+    <li><strong>이어지는 이야기:</strong> 전시실 구성이 자료마다 6~7개로 다르다는 점(3절 전시실 구성). 베트남전 이야기는 연도와 사실만 전합니다.</li>
+    <li><strong>다음 자리로:</strong> "이제 바깥으로 나가 평화광장으로 가겠습니다. 큰 조각상이 하나 기다립니다."</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 평화광장과 형제의 상 <span class="han">Peace Square, Statue of Brothers</span></h3>
+  <p class="col">평화광장에는 유엔기와 참전국 국기가 걸려 있고 분수와 인공 폭포, 연못이 있습니다. 형제의 상은 이 쪽 야외 전시장에 있는 너비 18미터, 높이 11미터의 큰 조형물입니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 돔 위에서 서로 껴안은 국군 장교인 형과 북한군 병사인 동생. 돔은 아래가 갈라져 있다가 위로 갈수록 붙습니다(3절 사진).</li>
+    <li><strong>이어지는 이야기:</strong> 전국에서 모은 화강석으로 쌓은 돔, 돔 안의 16개국 지도판(3절 야외 전시). 해석이 하나로 모이지 않으므로 작품이 보여 주는 것까지만 말합니다.</li>
+    <li><strong>다음 자리로:</strong> "광장 옆 잔디밭의 큰 장비들을 보겠습니다. 모두 6·25전쟁 때의 장비는 아닙니다."</li>
+  </ul>
+  <p class="col">해설 문장 예시: "국군 장교인 형과 북한군 병사인 동생이 전장에서 만나 서로를 안는 모습입니다. 아래쪽 돔은 전국에서 모은 화강석으로 쌓았고, 갈라진 틈이 위로 갈수록 붙어 갑니다. 만든 쪽은 이 틈을 분단과 통일에 대한 소망으로 설명합니다."</p>
+
+  <h3 id="s4-7">⑦ 야외 장비와 마무리 <span class="han">Outdoor Exhibition</span></h3>
+  <p class="col">잔디밭에는 전차, 장갑차, 대포, 헬리콥터, 수송기, 함정 등이 100점 안팎 놓여 있다고 합니다. B-52D, 참수리 357호정 관련 전시, 북한 침투정이 손님이 자주 묻는 것입니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 야외의 항공기와 전차, 대포(3절 사진의 KT-1 웅비 훈련기).</li>
+    <li><strong>이어지는 이야기:</strong> B-52는 1950년대 중반 이후 기종이고 6·25 때 폭격에는 B-29가 주로 쓰였다는 구분(3절 대형 장비). 북한 침투정의 1983년 부산 인근 나포 이야기는 부산으로 이어집니다.</li>
+    <li><strong>마무리 말:</strong> "서울에서는 이름을 읽고, 부산에서는 그 이름의 주인이 잠든 곳에 섭니다. 오늘의 이야기는 부산 유엔기념공원에서 이어집니다."</li>
+  </ul>
+  <p class="col">해설 문장 예시: "이 곳에는 전차와 항공기, 함정이 놓여 있습니다. 모두가 6·25전쟁 때의 장비는 아닙니다. 폭격기 B-52는 전쟁 이후 시대의 기종입니다. 각 장비 앞의 설명문에 연도가 있으니 같이 읽어 보겠습니다."</p>
+</section>
+
+<section id="s5">
+  <h2 id="h2-5"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 "한국의 전쟁 박물관 앞에는 왜 여러 나라의 깃발이 줄지어 서 있을까요?"에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 봅니다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>6·25전쟁에는 21개국이 참여했습니다. 미국을 포함해 16개국이 전투 부대를 보냈고, 5개국이 의료를 지원했습니다. 전쟁기념관은 한국의 전쟁사를 보여 주는 박물관이면서 그 희생을 기리는 추모 시설이어서, 평화광장에 유엔기와 참전국 국기를 걸었습니다. 그 구상도 1964년 유엔한국참전국협의회가 먼저 꺼냈고, 1988년 건립 지시 뒤 1994년에 개관했습니다. 회랑의 유엔군 명비에서 이름을 읽을 수 있고, 유해는 부산 유엔기념공원에 모셨습니다. (근거: 2절 전환점, 3절 참전국과 유엔군, 3절 부산 연결)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>"앞에 보이는 건물이 전쟁기념관입니다. 1994년 6월 10일에 옛 육군본부 터에 문을 열었습니다. 계단 양옆의 깃발은 6·25전쟁에 함께한 나라들의 것입니다. 21개국이 전쟁에 참여했고, 이곳은 한국의 전쟁 이야기와 함께 그 나라들의 희생을 기리는 곳입니다. 지금부터 이름이 새겨진 회랑을 지나 전시실로 들어가겠습니다."</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어집니다.</p>
+  <div class="terms-box col">
+    <p>"전쟁기념관은 서울 용산구 이태원로 29에 있습니다. 옛 육군본부 자리에 1994년 6월 10일에 개관했고, 전쟁기념사업회가 운영합니다. <span class="tag">줄일 때 생략</span> 이 기념관의 구상은 1964년에 유엔한국참전국협의회가 처음 꺼냈지만 재원과 부지 문제로 여러 번 멈췄습니다.</p>
+    <p>길이 열린 것은 1988년입니다. 6월에 노태우 대통령이 건립을 지시했고, 육군본부가 옮겨 가 용산의 부지가 비어 있었습니다. 1990년 9월에 기공식을 하고 1994년에 문을 열었습니다. <span class="tag">줄일 때 생략</span> 개관 때 소장품은 28,543점이었고 그 가운데 9,387점을 전시했다고 합니다.</p>
+    <p>이 곳은 전쟁 박물관이면서 추모 공간입니다. 양쪽 회랑에는 국군과 경찰, 그리고 6·25전쟁에서 숨진 유엔군의 이름이 새겨져 있습니다. 유엔군 이름은 국가별로 나뉘어 있어서 손님 나라의 이름을 찾을 수 있습니다.</p>
+    <p>6·25전쟁에는 21개국이 참여했습니다. 전투 부대를 보낸 나라가 미국을 포함해 16개국, 의료를 지원한 나라가 5개국입니다. 6·25전쟁실의 마지막 구역은 이 나라들의 희생을 기리는 곳입니다. <span class="tag">줄일 때 생략</span> 병력만이 아니라 구호와 재건을 도운 유엔민사원조사령부의 역할도 있었습니다.</p>
+    <p>바깥 평화광장에는 형제의 상이 있습니다. 국군 장교인 형과 북한군 병사인 동생이 전장에서 만나 껴안는 모습입니다. 해석은 사람마다 다르므로 작품이 보여 주는 것까지만 말씀드립니다. <span class="tag">줄일 때 생략</span> 야외의 폭격기 B-52는 전쟁 이후 시대의 기종입니다.</p>
+    <p>마지막으로, 여기서는 이름을 읽고 부산에서는 그 이름의 주인이 잠든 곳에 섭니다. 부산의 유엔기념공원에는 유해가 모셔져 있습니다."</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답의 뼈대</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">입장료는 얼마인가요?</th><td>상설 전시는 무료입니다. 일부 기획전은 유료입니다. 월요일은 쉽니다. <span class="tag">확인 필요</span></td><td>1절 개요, 6절 운영 정보</td></tr>
+        <tr><th scope="row">└ 꼬리: 월요일이 공휴일이면요?</th><td>월요일이 연휴에 걸리면 연휴 다음 날에 쉽니다. 시각과 휴관일은 자료마다 달라 누리집으로 확인합니다.</td><td>1절 개요</td></tr>
+        <tr><th scope="row">한 바퀴 도는 데 얼마나 걸리나요?</th><td>핵심만 보면 1시간 반 안팎, 천천히 보면 반나절 이상입니다. 서울시 자료도 하루를 써도 모자랄 수 있다고 소개합니다.</td><td>6절 일정 가정</td></tr>
+        <tr><th scope="row">우리나라 군인 이름도 있나요?</th><td>회랑 유엔군 명비에서 국가별로 찾을 수 있습니다. 구체 위치는 안내 직원에게 묻습니다.</td><td>3절 회랑의 전사자 명비, 4절 ②</td></tr>
+        <tr><th scope="row">└ 꼬리: 새겨진 이름은 모두 몇 명인가요?</th><td>20여만 명이라는 글도 있으나 공식 자료에서 확인하지 못했습니다. 단정하지 않습니다. <span class="tag">확인 필요</span></td><td>3절 회랑의 전사자 명비</td></tr>
+        <tr><th scope="row">형제의 상 이야기가 실화인가요?</th><td>두 형제가 전장에서 만났다는 이야기로 안내되며, 실제 인물과 이름은 공식 자료에서 확인하지 못했습니다. <span class="tag">확인 필요</span></td><td>3절 형제의 상</td></tr>
+        <tr><th scope="row">└ 꼬리: 이 작품은 무엇을 뜻하나요?</th><td>화해와 통일의 소망을 담았다고 안내되어 있고, 해석은 사람마다 다릅니다. 영문 자료에는 자유민주주의의 승리로 읽는 해석도 소개됩니다.</td><td>3절 형제의 상</td></tr>
+        <tr><th scope="row">북한과 비교하는 전시도 있나요?</th><td>6·25전쟁실과 국군발전실 등에 북한 관련 자료가 있습니다. 설명문이 말하는 범위 안에서 전합니다.</td><td>3절 전시실 구성, 외국인 손님 응대</td></tr>
+        <tr><th scope="row">B-52가 6·25 때 쓰였나요?</th><td>아닙니다. 1950년대 중반 이후의 기종입니다. 6·25 때 주로 쓰인 폭격기는 B-29입니다. <span class="tag">확인 필요</span></td><td>3절 대형 장비, 4절 ⑦</td></tr>
+        <tr><th scope="row">의장대 공연은 언제 하나요?</th><td>시기와 시각이 바뀝니다. 2025년에는 상반기 금요일 오후 2시였습니다. 현재 일정은 누리집에서 확인합니다. <span class="tag">확인 필요</span></td><td>3절 국군 정례 행사</td></tr>
+        <tr><th scope="row">아이와 가도 되나요?</th><td>어린이박물관이 있습니다. 예약이 필요하고 2026년 11월 24일부터 12월 16일까지는 공사로 쉽니다.</td><td>3절 그 밖의 전시와 시설</td></tr>
+        <tr><th scope="row">유엔군 묘지는 어디에 있나요?</th><td>부산 남구 대연동의 재한유엔기념공원입니다. 서울의 이름과 부산의 묘역을 이어서 설명합니다.</td><td>3절 부산 연결</td></tr>
+        <tr><th scope="row">└ 꼬리: 몇 명이 묻혀 있나요?</th><td>한국민족문화대백과 기준 2,300명, 11개국입니다. 언론에는 14개국 2,337명이라는 보도도 있어 기준 시점에 따라 다릅니다. <span class="tag">확인 필요</span></td><td>3절 부산 연결</td></tr>
+        <tr><th scope="row">정기 해설이 있나요?</th><td>전쟁역사실과 6·25전쟁실에서 평일과 주말에 정해진 시각에 무료 해설이 있다고 합니다. 시각은 바뀔 수 있어 당일 안내문을 봅니다. <span class="tag">확인 필요</span></td><td>6절 운영 정보</td></tr>
+        <tr><th scope="row">근처가 미군 기지였나요?</th><td>1945년 9월부터 미군이 주둔했고 2018년 6월 사령부가 평택으로 옮겼습니다. 용산공원 사업이 진행 중이라고만 말합니다.</td><td>3절 용산 미군기지와 용산공원</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-5">부산 비교</h3>
+  <p class="col">부산에서 일하는 안내사에게는 두 곳을 묶는 말이 가장 좋은 비교입니다. 서울은 이름을 기록한 곳이고 부산은 유해를 모신 곳입니다. 서울 손님이 참전국 출신이면 "부산 대연동의 유엔기념공원에서 이야기가 이어진다"는 말을 한 문장 남겨 두고, 부산 손님이 서울에 다녀왔다면 "서울 명비에서 이름을 보셨다면 부산에서는 묘역을 보시게 됩니다"로 잇습니다. 비교 표와 근거는 3절에 있습니다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-6"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">원고의 동선 제안은 약 2시간입니다. 아래 6단계의 합은 115분이므로 예정 115분 코스를 가정하고, 일정이 밀려 95분만 남은 경우를 함께 준비합니다. 핵심만 보면 1시간 반 안팎이라는 원고의 소개와도 맞습니다. 시간 배분은 가정이며 현장에서 다시 잽니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">예정 115분(가정)</th><th scope="col">20분 단축, 95분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①(5분) → ②(10분) → ③(15분) → ④(40분) → ⑤ 한 곳(20분) → ⑥⑦(25분)</td><td>① → ② → ③ → ④ → ⑥⑦. ⑤ 선택 전시실을 통째로 뺍니다.</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>① 정문 앞에서 30초 도입, ④ 마지막 구역에서 참전국 해설</td><td>① 정문 앞에서 30초 도입, ④에서 '줄일 때 생략'을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음). 시간이 남으면 야외 장비 세 가지(B-52D, 참수리, 북한 침투정)</td><td>선택 전시실 이야기, 호국추모실 설명(5분만), 야외 장비는 B-52 구분 한 가지만, 건립 경위의 세부 연도</td></tr>
+        <tr><th scope="row">반드시 남길 말</th><td>21개국, 명비와 부산 유엔기념공원의 연결</td><td>같음. 마무리 문장 "서울에서는 이름을 읽고, 부산에서는 그 이름의 주인이 잠든 곳에 섭니다"를 지킵니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">동선 제안 <span class="han">약 2시간</span></h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">순서</th><th scope="col">할 일</th><th scope="col">시간</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1</th><td>정문 앞에서 6·25전쟁 상징 조형물과 건물 외관을 보고 안내합니다(4절 ①).</td><td>5분</td></tr>
+        <tr><th scope="row">2</th><td>회랑의 명비를 지나며 국군과 유엔군 이름의 의미를 말합니다(4절 ②).</td><td>10분</td></tr>
+        <tr><th scope="row">3</th><td>본관 안으로 들어가 호국추모실을 잠시 둘러본 뒤 거북선 모형이 있는 중앙 홀로 갑니다(4절 ③).</td><td>15분</td></tr>
+        <tr><th scope="row">4</th><td>6·25전쟁실을 관람 순서대로 보고 마지막 유엔 참전국 구역에서 손님 나라를 확인합니다(4절 ④).</td><td>40분</td></tr>
+        <tr><th scope="row">5</th><td>손님 관심에 따라 해외파병실, 국군발전실, 대형장비실 중 한 곳을 고릅니다(4절 ⑤).</td><td>20분</td></tr>
+        <tr><th scope="row">6</th><td>평화광장에서 깃발과 형제의 상, 야외 장비를 보며 마무리합니다(4절 ⑥⑦).</td><td>25분</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">참전국 손님·가족</th><th scope="col">일반 관광객</th><th scope="col">군사 장비에 관심 있는 손님</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">먼저 갈 곳</th><td>회랑의 유엔군 명비, 6·25전쟁실의 유엔 참전국 구역</td><td>형제의 상, 거북선, 6·25전쟁실</td><td>야외 장비, 대형장비실</td></tr>
+        <tr><th scope="row">시간 배분</th><td>명비와 유엔 구역에 충분히 둡니다.</td><td>1시간 반 안팎으로 핵심만 돕니다.</td><td>야외와 실내 대형 장비에 시간을 둡니다.</td></tr>
+        <tr><th scope="row">말투</th><td>차분하게, 짧게</td><td>이야기 중심</td><td>제원과 연도를 정확히</td></tr>
+        <tr><th scope="row">주의</th><td>감정이 올라올 수 있어 일정에 여유를 둡니다.</td><td>사진 촬영 예절을 안내합니다.</td><td>무기를 영웅시하는 표현을 피합니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">그 밖의 관심사도 이 표를 바탕으로 고릅니다. 이순신과 역사 이야기를 좋아하는 손님은 ③의 거북선과 전쟁역사실, 한국 방위 산업이 궁금한 손님은 국군발전실, 아이와 함께 온 손님은 어린이박물관(예약 필요)을 고릅니다. 이웃한 국립중앙박물관과 같은 날 묶을 때는 이동 시간과 체력을 고려해 한 곳은 핵심만 봅니다.</p>
+
+  <h3 id="s6-4">하차·대기·재집결, 우천·혼잡, 화장실·식사</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">상태</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">단체 버스 하차·주차</th><td>원고에 하차 위치와 주차 정보가 없습니다.</td><td><span class="tag">확인 필요</span> 전쟁기념관 누리집, 현장 답사</td></tr>
+        <tr><th scope="row">대기·재집결</th><td>집합 장소는 정문 앞 광장의 눈에 띄는 곳으로 정하고, 행사가 있는 날은 행사 구역을 피합니다. 행사 시간에는 광장이 붐비므로 구역 밖으로 정합니다.</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">우천·혼잡 대안</th><td>실내 전시실 중심으로 짜고 야외는 마지막에 줄입니다. 여름은 그늘이 적고 겨울은 바람이 세므로 실내를 먼저 보고 늦은 오후에 야외를 도는 안내가 있습니다. 6월, 국군의 날 전후, 방학 때는 학생 단체가 많아 6·25전쟁실이 붐비고, 오전 개관 직후가 한산합니다.</td><td>방학·행사 일정은 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">화장실·식사</th><td>원고에 위치와 단체 식사 정보가 없습니다. 이웃에 이태원과 용리단길이 있습니다.</td><td><span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">휠체어·무장애</th><td>휠체어 대여와 무장애 동선 안내를 받을 수 있다고 합니다.</td><td><span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-5">운영시간·휴무·요금·예약</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">운영시간</th><td>화~일 09:30~늦어도 18:00, 입장 마감 17:00~17:30. 자료마다 달라 <span class="tag">확인 필요</span></td><td>전쟁기념사업회 누리집, 서울시 자료</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">휴무</th><td>매주 월요일. 월요일이 연휴에 걸리면 연휴 다음 날. <span class="tag">확인 필요</span></td><td>전쟁기념사업회 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">요금</th><td>상설 전시 무료, 일부 기획전 유료. 기획전 요금은 <span class="tag">확인 필요</span></td><td>전쟁기념사업회 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">단체 해설 예약</th><td>10명 이상이면 사전 해설 예약이 가능하고, 희망일 30일 전부터 3일 전까지 누리집에서 신청합니다(서울시 자료 기준). <span class="tag">확인 필요</span></td><td>전쟁기념사업회 누리집, 서울시 서울미디어허브</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">정기 무료 해설</th><td>전쟁역사실과 6·25전쟁실에서 평일과 주말 정해진 시각. 시각은 당일 안내문. <span class="tag">확인 필요</span></td><td>서울시 서울미디어허브, 현장 안내문</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">어린이박물관</th><td>온라인 예약. 2026-11-24부터 2026-12-16까지 공사로 휴관 공지.</td><td>전쟁기념사업회 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">6·25전쟁실·특별전</th><td>2026-11-11 6·25전쟁실 I 재개관, 특별전 「초전 3일의 기록」 진행 중. 일정은 바뀔 수 있어 <span class="tag">확인 필요</span></td><td>전쟁기념사업회 누리집 공지</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">의장·군악 행사</th><td>2026년 12월 현재 요일과 시각을 확인하지 못했습니다. <span class="tag">확인 필요</span></td><td>전쟁기념사업회 누리집</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-7"><span class="num">7</span>영어 용어</h2>
+  <h3 id="s7-1">시설과 전시</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <thead><tr><th scope="col">우리말</th><th scope="col">영어</th></tr></thead>
+      <tbody>
+        <tr><td>전쟁기념관</td><td>War Memorial of Korea</td></tr>
+        <tr><td>호국추모실</td><td>Memorial Hall</td></tr>
+        <tr><td>전쟁역사실</td><td>War History Room</td></tr>
+        <tr><td>6·25전쟁실</td><td>Korean War Room</td></tr>
+        <tr><td>해외파병실</td><td>Overseas Deployment Room (Expeditionary Forces Room)</td></tr>
+        <tr><td>국군발전실</td><td>ROK Armed Forces Development Room</td></tr>
+        <tr><td>대형장비실</td><td>Large Equipment Hall</td></tr>
+        <tr><td>옥외 전시장</td><td>outdoor exhibition area</td></tr>
+        <tr><td>평화광장</td><td>Peace Square (Peace Plaza)</td></tr>
+        <tr><td>어린이박물관</td><td>Children's Museum</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-2">조형물과 추모</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <thead><tr><th scope="col">우리말</th><th scope="col">영어</th></tr></thead>
+      <tbody>
+        <tr><td>형제의 상</td><td>Statue of Brothers</td></tr>
+        <tr><td>평화의 시계탑</td><td>Peace Clock Tower</td></tr>
+        <tr><td>전사자 명비</td><td>memorial wall with names of the fallen</td></tr>
+        <tr><td>무명용사비</td><td>monument to unknown soldiers</td></tr>
+        <tr><td>회랑</td><td>cloister (corridor gallery)</td></tr>
+        <tr><td>호국</td><td>defending the nation (patriotic service)</td></tr>
+        <tr><td>추모</td><td>commemoration, remembrance</td></tr>
+        <tr><td>전몰장병</td><td>fallen soldiers</td></tr>
+        <tr><td>참전용사</td><td>war veteran</td></tr>
+        <tr><td>돔</td><td>dome</td></tr>
+        <tr><td>모자이크 벽화</td><td>mosaic mural</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-3">전쟁과 유엔군</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <thead><tr><th scope="col">우리말</th><th scope="col">영어</th></tr></thead>
+      <tbody>
+        <tr><td>6·25전쟁(한국전쟁)</td><td>Korean War</td></tr>
+        <tr><td>유엔군</td><td>United Nations Command forces (UN forces)</td></tr>
+        <tr><td>유엔군사령부</td><td>United Nations Command, UNC</td></tr>
+        <tr><td>참전국</td><td>participating (contributing) nation</td></tr>
+        <tr><td>전투 부대</td><td>combat unit</td></tr>
+        <tr><td>의료지원단</td><td>medical support unit</td></tr>
+        <tr><td>정전협정</td><td>Armistice Agreement</td></tr>
+        <tr><td>중국군(중공군)</td><td>Chinese People's Volunteer Army (term used in Chinese sources)</td></tr>
+        <tr><td>재한유엔기념공원</td><td>United Nations Memorial Cemetery in Korea</td></tr>
+        <tr><td>안장</td><td>interment</td></tr>
+        <tr><td>제2연평해전</td><td>Second Battle of Yeonpyeong</td></tr>
+        <tr><td>참수리 고속정</td><td>Chamsuri-class patrol boat</td></tr>
+        <tr><td>북방한계선</td><td>Northern Limit Line, NLL</td></tr>
+        <tr><td>용산공원</td><td>Yongsan Park (planned national park)</td></tr>
+        <tr><td>주한미군</td><td>United States Forces Korea, USFK</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-8"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 봅니다.</p>
+  <details class="col">
+    <summary>1. 전쟁기념관은 언제, 어디에, 어떤 성격으로 문을 열었나요?</summary>
+    <p>1994년 6월 10일, 옛 육군본부 터(용산구 이태원로 29)에 전쟁 박물관이자 추모 공간으로 열었습니다. 전쟁기념사업회가 운영하고, 1990년 9월 기공식 뒤 약 3년 반 만이었습니다. (근거: 1절 개요, 2절 연표)</p>
+  </details>
+  <details class="col">
+    <summary>2. 건립이 1964년의 구상에서 1988년에야 움직인 까닭은?</summary>
+    <p>유엔한국참전국협의회(1964~1971), 중앙정보부(1979), 국방부(1980)의 추진과 1987년 재논의가 재원, 부지, 정치·사회 사정으로 중단되었습니다. 1988년 6월 22일 건립 지시가 있었고 육군본부가 옮겨 가 용산 부지가 비었습니다. (근거: 2절 전환점, 3절 건립 경위)</p>
+  </details>
+  <details class="col">
+    <summary>3. 6·25전쟁 참전국은 몇 개국이고 어떻게 나뉘나요?</summary>
+    <p>21개국입니다. 미국을 포함해 16개국이 전투 부대를, 5개국(스웨덴, 인도, 덴마크, 노르웨이, 이탈리아)이 의료를 지원했습니다. 40여 개국은 물자를 지원했다고 합니다. (근거: 3절 참전국과 유엔군)</p>
+  </details>
+  <details class="col">
+    <summary>4. 회랑의 명비에는 누구의 이름이 있고, 유해는 어디에 있나요?</summary>
+    <p>한쪽에 국군과 경찰, 다른 쪽에 유엔군 전사자의 이름이 있습니다. 유엔군의 유해는 부산 대연동의 재한유엔기념공원에 안장되어 있습니다. 서울은 이름을 기록하고 부산은 유해를 모십니다. (근거: 3절 회랑의 전사자 명비, 부산 연결)</p>
+  </details>
+  <details class="col">
+    <summary>5. 형제의 상을 어디까지 설명하는 것이 안전한가요?</summary>
+    <p>너비 18미터, 높이 11미터이고 국군 장교인 형과 북한군 병사인 동생이 껴안는 모습이라는 것, 돔이 분단과 통일의 소망을 나타낸다고 안내된다는 것까지입니다. 모델이 된 실제 형제는 확인하지 못했고 해석은 사람마다 다르다고 말하고 멈춥니다. (근거: 3절 형제의 상, 4절 ⑥)</p>
+  </details>
+  <details class="col">
+    <summary>6. B-52 폭격기를 6·25전쟁 장비라고 소개하면 왜 틀리나요?</summary>
+    <p>B-52는 1950년대 중반 이후 운용된 기종입니다. 6·25 때 폭격에 주로 쓰인 기종은 B-29이므로 "전쟁 뒤 시대의 전략 폭격기"라고 구분합니다. (근거: 3절 대형 장비, 4절 ⑦)</p>
+  </details>
+  <details class="col">
+    <summary>7. 의장대 행사를 "금요일 저녁에 한다"고 말하면 안 되는 까닭은?</summary>
+    <p>2025년 상반기에는 금요일 오후 2시였고, 금요일 저녁 정례 행사는 확인하지 못했습니다. 2026년 12월 현재 일정도 확인하지 못했으므로 누리집으로 확인하라고 안내합니다. (근거: 3절 국군 정례 행사, 6절 운영 정보)</p>
+  </details>
+  <details class="col">
+    <summary>8. 20분이 줄어들면 어느 지점을 빼고 무엇은 반드시 남기나요?</summary>
+    <p>⑤ 선택 전시실을 통째로 빼고 호국추모실과 야외 장비 설명을 줄입니다. 21개국과, 명비와 부산 유엔기념공원의 연결은 남깁니다. (근거: 6절 예정 시간과 20분 단축)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-9"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">원고의 출처</h3>
+  <p class="col">본문은 「서울 주요 관광지 해설 자료」의 전쟁기념관 원고를 바탕으로 합니다. 1절의 여는 질문과 외울 것, 2절의 전환점, 4절의 '다음 자리로', 5절의 30초 도입·3분 해설·꼬리 질문, 6절의 일정 가정, 8절은 공부용으로 원고의 사실만 써서 새로 썼습니다.</p>
+
+  <h3 id="s9-2">참고 자료</h3>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>건립 경위, 연도, 규모, 전시실 7개 구성, 옥외 전시, 회랑 명비</td><td><a href="https://encykorea.aks.ac.kr/Article/E0049620">한국학중앙연구원, 한국민족문화대백과 「전쟁기념관」</a></td></tr>
+        <tr><td>전시실 설명, 호국추모실, 6·25전쟁실 구역, 야외 전시, 운영 시간</td><td><a href="https://mediahub.seoul.go.kr/archives/2018506">서울시 서울미디어허브, 전쟁기념관 방문 기사(2018506)</a></td></tr>
+        <tr><td>전시실 6개 구성, 참수리 357호정 조타실, 부활호</td><td><a href="https://mediahub.seoul.go.kr/archives/2014804">서울시 서울미디어허브, 전쟁기념관 방문 기사(2014804)</a></td></tr>
+        <tr><td>해설 시간표, 어린이박물관 예약, 관람 팁</td><td><a href="https://mediahub.seoul.go.kr/archives/2015380">서울시 서울미디어허브, 관람 안내 기사(2015380)</a></td></tr>
+        <tr><td>회랑 명비와 무명용사비, 평화광장 참전국 기념</td><td><a href="https://mediahub.seoul.go.kr/archives/2018523">서울시 서울미디어허브, 전쟁기념관 방문 기사(2018523)</a></td></tr>
+        <tr><td>현재 운영 안내, 6·25전쟁실 재개관, 어린이박물관 휴관</td><td><a href="https://www.warmemo.or.kr:8443/">전쟁기념사업회, 전쟁기념관 누리집</a></td></tr>
+        <tr><td>형제의 상 규모와 상징, 옥외 장비(B-52D, 참수리 모형)</td><td><a href="https://en.wikipedia.org/wiki/Statue_of_Brothers">Wikipedia, Statue of Brothers</a> / <a href="https://en.wikipedia.org/wiki/War_Memorial_of_Korea">War Memorial of Korea</a>(보조 자료)</td></tr>
+        <tr><td>유엔군 참전 21개국, 전투 16개국과 의료 5개국, 참전의 의의</td><td><a href="https://theme.archives.go.kr/next/625/warLesson.do">국가기록원, 6·25전쟁 「유엔군 참전의 의의와 교훈」</a></td></tr>
+        <tr><td>의료지원국 구성과 서독·이탈리아 사항</td><td><a href="https://theme.archives.go.kr/next/625/medicalNation.do">국가기록원, 6·25전쟁 의료지원국</a></td></tr>
+        <tr><td>재한유엔기념공원 조성, 법적 지위, 안장 인원</td><td><a href="https://encykorea.aks.ac.kr/Article/E0041653">한국학중앙연구원, 한국민족문화대백과 「재한유엔기념공원」</a></td></tr>
+        <tr><td>국군 정례 행사(2025 상반기 금요일 오후 2시)</td><td><a href="https://www.segye.com/newsView/20250414504357">세계일보, 전쟁기념관 국군 정례 행사 기사</a></td></tr>
+        <tr><td>용산공원 연혁과 특별법 조항</td><td><a href="https://mediahub.seoul.go.kr/archives/2019834">서울시 서울미디어허브, 용산공원 관련 기사(2019834)</a></td></tr>
+        <tr><td>용산 기지 역사 연표(1904, 1945, 2018, 2023)</td><td><a href="https://archives.seoul.go.kr/image-tile/yongsan/yongsan_exhibition_timeline.pdf">서울기록원, 용산 역사 연표 전시</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-3">운영 정보</h3>
+  <p class="col">운영 정보 확인일: 2026-12-10. 6절의 운영시간·휴무·요금·예약은 원고에 있는 것만 적었고, 원고에 없거나 자주 바뀌는 것은 '확인 필요'로 두었습니다. 방문 전에 전쟁기념사업회 누리집의 공식 안내로 다시 확인합니다.</p>
+
+  <h3 id="s9-4">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 작가와 조건을 표시합니다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">작가</th><th scope="col">이용조건</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><td>전쟁기념관 본관</td><td>Adbar</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>전사자 명비 가운데 그리스 장병 이름</td><td>Gre regiment</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>전쟁기념관 입구와 형제의 상</td><td>Adbar</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>전시실 안의 유엔 참전국 국기</td><td>Gre regiment</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>야외 전시장의 KT-1 웅비 훈련기</td><td>Balon Greyjoy</td><td>CC0</td><td>Wikimedia Commons</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 전쟁기념관</footer>
+
+</div>
+</div>
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
+</body>
+</html>
