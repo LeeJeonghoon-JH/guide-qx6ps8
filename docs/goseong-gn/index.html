@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="goseong-gn">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxhabget">
+<script src="../app/data.js?v=mxhabget" defer></script>
+<script src="../app/app.js?v=mxhabget" defer></script>
+<title>경남 고성 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 경남 고성 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">경남 고성</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="goseong-gn">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q">바닷가 바위에 남은 발자국은 무엇을 말해 줄까?</h1>
+  <p class="g-lede">머리 사진의 바위에 가로로 난 줄이다. 한 줄 한 줄이 옛날에 차례로 쌓인 진흙과 모래의 층이다. 이 층 하나가 어느 날의 땅바닥이었다고 생각하고 발밑의 너럭바위로 시선을 내려 본다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>1982년: 고성 덕명리 해안에서 우리나라 처음으로 공룡 발자국 화석이 확인됐다.</span></summary><p>지금은 상족암 해안 탐방의 중심이다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1999년: 덕명리 공룡발자국과 새발자국 화석산지가 천연기념물이 됐다.</span></summary><p>지금은 번호 없이 명칭으로 부른다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>백악기: 덕명리 발자국은 중생대에 호숫가의 덜 마른 진흙에 찍힌 뒤 퇴적물에 덮여 바위가 된 것이다.</span></summary><p>오랜 세월 위층이 깎여 다시 드러났다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>2023년: 소가야의 대표 무덤인 송학동 고분군이 ‘가야고분군’의 하나로 세계유산이 됐다.</span></summary><p>가야고분군은 모두 7곳이다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>1592년·1594년: 이순신의 수군이 고성 당항포에서 두 차례 일본 배를 격파했다.</span></summary><p>1차는 26척, 2차는 31척으로 기록된다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 부산 근교</p>
+  <h1>고성(固城)<small>바위에 남은 발자국, 둥근 무덤의 소가야, 당항포의 바다 — 경상남도 고성군</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1920" height="1080" alt="가로줄이 겹겹이 쌓인 바위 기둥 사이로 바다가 보이는 상족암 해안">
+    <figcaption>상족암. 얇은 지층이 떡켜처럼 쌓인 바위가 다리 모양으로 남았다.
+      <span class="credit">사진: Dittwjfsdgkvkdjg · CC BY-SA 3.0 · 2023</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 설명이 달라 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 정보다. 2026년 12월 10일 기준으로 썼다. 강원특별자치도 고성군(통일전망대)이 아니라 <strong>경상남도 고성군</strong> 편이다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 읽으면 호숫가 진흙, 두 발과 네 발의 보행렬, 새발자국으로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">고성군은 남해안의 통영 북쪽, 부산에서 서쪽에 있다. 관광의 중심은 셋이다. 서남쪽 하이면 덕명리의 <strong>상족암 해안과 공룡발자국 화석산지</strong>, 고성읍의 <strong>송학동 고분군</strong>(소가야), 동북쪽 회화면의 <strong>당항포</strong>(임진왜란 해전지)다. 세 곳이 서로 떨어져 있어 차량 일정이 기본이다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th>화석산지</th><td>천연기념물 「고성 덕명리 공룡발자국과 새발자국 화석산지」(1999년 9월 14일 지정)</td></tr>
+        <tr><th>해안</th><td>상족암군립공원(1983년 지정)</td></tr>
+        <tr><th>고분</th><td>사적 「고성 송학동 고분군」(1963년 지정), 유네스코 세계유산 ‘가야고분군’(2023)의 하나</td></tr>
+        <tr><th>해전지</th><td>당항포해전(1592·1594), 당항포관광지</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">★ 표시는 해설의 줄기가 될 전환점이다. 고성은 ‘공룡의 시간 → 소가야의 시간 → 바다 싸움의 시간 → 다시 읽어 낸 지금’ 순서로 말하면 흐름이 잡힌다.</p>
+  <div class="table-wrap">
+    <table class="timeline">
+      <thead><tr><th>때</th><th>무엇이 · 왜 달라졌나</th><th>지금 남은 것</th></tr></thead>
+      <tbody>
+        <tr class="era silla"><th colspan="3">공룡의 시간</th></tr>
+        <tr><td class="year">백악기 ★</td><td>호숫가 진흙에 공룡과 새가 발자국을 남기고, 퇴적물이 덮어 바위가 됐다.</td><td>덕명리 해안의 발자국 지층</td></tr>
+        <tr class="era silla"><th colspan="3">소가야의 시간</th></tr>
+        <tr><td class="year">209년 기사</td><td>남해안 소국들(포상팔국)이 벌인 전쟁에 고성 지역 세력으로 보는 ‘고사포’가 나온다.</td><td>문헌 기록</td></tr>
+        <tr><td class="year">5세기 후반~6세기 전반 ★</td><td>송학동 일대에 지배층의 큰 무덤을 쌓았다.</td><td>고성읍의 둥근 봉분</td></tr>
+        <tr><td class="year">6세기 중엽 이전</td><td>소가야가 신라에 합쳐진 것으로 본다.</td><td>‘고성’이라는 이름은 신라 경덕왕 때 ‘고자’를 고친 것</td></tr>
+        <tr class="era joseon"><th colspan="3">당항포의 바다</th></tr>
+        <tr><td class="year">1592년 음 6월 ★</td><td>1차 당항포해전. 달아난 일본 배가 머무는 것을 알고 공격했다.</td><td>당항포관광지·숭충사</td></tr>
+        <tr><td class="year">1594년 음 3월</td><td>2차 당항포해전. 퇴로를 막고 포구의 배까지 불태웠다.</td><td>음 3월 4일을 기리는 제향(4월)</td></tr>
+        <tr class="era korea"><th colspan="3">다시 읽어 낸 지금</th></tr>
+        <tr><td class="year">1963</td><td>송학동 고분군 사적 지정.</td><td>고분 공원</td></tr>
+        <tr><td class="year">1982 ★</td><td>덕명리에서 국내 처음으로 공룡 발자국 확인. 고성이 ‘공룡의 고장’이 된 출발점.</td><td>화석산지</td></tr>
+        <tr><td class="year">1983</td><td>상족암 일대를 군립공원으로 지정.</td><td>해안 탐방로</td></tr>
+        <tr><td class="year">1987</td><td>당항포관광지 개장(1984년 관광지 지정).</td><td>해전관·거북선체험관 등</td></tr>
+        <tr><td class="year">1999~2001</td><td>덕명리 천연기념물 지정(1999). 송학동 1호분 시굴(1999)·발굴(2000~2001).</td><td>1호분의 구조가 밝혀짐</td></tr>
+        <tr><td class="year">2004</td><td>고성공룡박물관 개관(11월).</td><td>상족암 위의 박물관</td></tr>
+        <tr><td class="year">2006</td><td>경남고성공룡세계엑스포 시작.</td><td>2026년이 10회째(당항포 일대)</td></tr>
+        <tr><td class="year">2012</td><td>고성박물관 개관(송학동 발굴 성과가 바탕).</td><td>고분 옆 박물관</td></tr>
+        <tr><td class="year">2023 ★</td><td>‘가야고분군’ 세계유산 등재(9월).</td><td>송학동 고분군</td></tr>
+        <tr><td class="year">2026~2027</td><td>공룡박물관이 전면 보수로 2026년 휴관, 2027년 1월 재개관 예정. 상족암 일대 체험시설 조성(2027년 완공 목표).</td><td><span class="tag">확인 필요</span> 재개관일·공사 구간</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 발자국 화석을 읽는 법</h3>
+  <p class="col">덕명리 해안의 발자국 지층은 경상누층군의 <strong>진동층</strong>이다. 회색~검은 회색의 이암·셰일(굳은 진흙)이 주를 이룬다. 현장 안내판의 설명을 따라 순서를 말하면 이렇다. ① 호숫가처럼 덜 마른 진흙에 발자국이 깊게 찍힌다. ② 홍수나 화산 활동으로 온 퇴적물이 그 위를 덮는다. ③ 깊이 묻혀 오랜 시간 동안 바위가 된다. ④ 위층이 물과 바람에 깎여 발자국이 다시 드러난다.</p>
+  <figure>
+    <img src="photos/footprints.jpg" width="1920" height="1080" alt="너럭바위 위에 둥근 자국이 일정한 간격으로 줄지어 있다">
+    <figcaption>화석산지의 지층면. 둥근 자국이 간격을 두고 이어진다. 하나가 아니라 ‘줄’로 찾으면 눈에 들어온다. 어느 공룡의 것인지는 현장 안내판·해설사에게 확인한다.
+      <span class="credit">사진: Dittwjfsdgkvkdjg · CC BY-SA 3.0 · 2023</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th>발자국</th><th>누구</th><th>해설 거리</th></tr></thead>
+      <tbody>
+        <tr><th>두 발</th><td>대부분 조각류(초식). 수각류(육식)는 3% 이내</td><td>안내판: 육식 공룡은 발가락 끝이 뾰족하고, 초식 공룡은 뭉툭하다</td></tr>
+        <tr><th>네 발</th><td>용각류(목 긴 초식 공룡)</td><td>길이가 20cm 안팎부터 1m 이상까지</td></tr>
+        <tr><th>새</th><td><em>Koreanaornis hamanensis</em>, <em>Jindongornipes kimi</em> 두 종류</td><td>30여 층에서 나온다. 중생대 새발자국 산지로 이름난 곳</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col"><strong>뼈와 무엇이 다른가.</strong> 뼈는 죽은 뒤 다른 곳으로 떠내려갈 수 있지만 발자국은 살아 있는 공룡이 바로 그 자리를 걸은 흔적이다. 그래서 걸음의 방향과 속도, 행동을 연구할 수 있다(현장 안내판). 덕명리에서는 두 발 보행렬이 남서쪽, 네 발 보행렬이 남남서쪽을 향한 것이 많다. 2017년에는 고성 해안의 보행렬 가운데 대형 초식 공룡이 절뚝이며 걸은 것으로 보이는 사례가 보고됐다.</p>
+  <div class="note col">
+    <h4><span class="tag">확인</span> 발자국이 몇 개인가</h4>
+    <p>고성군 문화관광 안내는 해안 약 6km에 2,000여 개, 한국민족문화대백과는 약 4km 구간에 200여 층·보행렬 250여 개, 국가유산 관련 설명에는 보행렬 420여 개·발자국 약 3,800개라는 수치도 있다. 조사 범위와 시점이 다르다. 손님에게는 <strong>“수천 개, 수백 줄”</strong> 정도로 말하고, 수치를 댈 때는 어느 자료인지 붙인다.</p>
+  </div>
+  <p class="col"><strong>세계유산인가?</strong> 아니다. 고성이 포함된 ‘남해안 공룡화석지’는 유네스코 세계유산 <strong>잠정목록</strong>에 있고, 2009년 등재 신청은 철회됐다. 2023년에 등재된 것은 고성의 <strong>고분</strong>(가야고분군)이다. 둘을 섞어 말하지 않는다.</p>
+
+  <h3 id="s3-2">주제 2. 상족암: 상다리 바위와 퇴적의 기록</h3>
+  <p class="col">상족(床足)은 밥상 다리라는 뜻이다. 층층이 쌓인 바위 아래가 파도에 파여 상다리처럼 남은 모양에서 온 이름으로 풀이한다. ‘쌍발이’라고도 부른다. 넓은 너럭바위(파식대), 절벽, 해식동굴이 한자리에 있고 그 바위 바닥에 발자국이 있다.</p>
+  <figure>
+    <img src="photos/cave.jpg" width="1920" height="1080" alt="어두운 해식동굴 안에서 바위틈 너머로 밝은 바다와 섬이 보인다">
+    <figcaption>해식동굴 안에서 내다본 바다. 사진을 많이 찍는 자리다. 물이 들어오면 갈 수 없으니 물때를 먼저 본다.
+      <span class="credit">사진: Dittwjfsdgkvkdjg · CC BY-SA 3.0 · 2023</span></figcaption>
+  </figure>
+  <div class="pair">
+    <figure>
+      <img src="photos/mudcrack.jpg" width="1920" height="1080" alt="바위 표면에 거북등처럼 갈라진 금이 가득하다">
+      <figcaption>거북등 같은 금. 진흙이 말라 갈라진 자국(건열)이 굳은 모습으로, 물 밖에 드러난 때가 있었다는 단서다.
+        <span class="credit">사진: Dittwjfsdgkvkdjg · CC BY-SA 3.0 · 2023</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/dyke.jpg" width="1920" height="1080" alt="평평한 지층을 가로질러 벽처럼 솟은 밝은 색 암맥과 옆의 나무 데크">
+      <figcaption>벽처럼 선 바위. 갈라진 틈으로 마그마가 뚫고 들어와 굳은 것(암맥)으로, 주변 퇴적층과 만들어진 방법이 다르다.
+        <span class="credit">사진: Dittwjfsdgkvkdjg · CC BY-SA 3.0 · 2023</span></figcaption>
+    </figure>
+  </div>
+  <p class="col">해안에서는 물결 자국(연흔)도 함께 볼 수 있고, 건너편에는 화산암이 식으며 기둥 모양으로 갈라진 병풍바위 <strong>주상절리</strong>가 있다. 고성군은 상족암·병풍바위 등 10개 지질명소를 묶어 국가지질공원 후보지(2027년 본인증 목표)로 준비하고 있다. <strong>아직 인증된 지질공원이라고 말하지 않는다.</strong></p>
+
+  <h3 id="s3-3">주제 3. 고성공룡박물관</h3>
+  <figure>
+    <img src="photos/museum.jpg" width="1920" height="1079" alt="바다를 내려다보는 언덕의 고성공룡박물관과 큰 공룡 조형물을 위에서 본 모습">
+    <figcaption>상족암 위 언덕의 박물관. 아래로 한려수도의 섬들이 보인다.
+      <span class="credit">사진: 한국관광공사(김지호) · 공공누리 제1유형</span></figcaption>
+  </figure>
+  <p class="col">2004년에 문을 연 국내 첫 공룡 전문 박물관이다. 전시실 5개와 영상관을 갖추었고, 오비랍토르·프로토케라톱스 진품 화석(영문 관광공사 설명은 알 화석)이 대표 전시물로 소개돼 왔다. 고성의 발자국이 왜 많은지를 다룬 방이 있어 해안 해설의 예습 장소였다.</p>
+  <div class="note col">
+    <h4><span class="tag">확인 필요</span> 보수 뒤에는 전시가 바뀐다</h4>
+    <p>2026년 한 해 전면 휴관하고 2027년 1월 새로 여는 계획이 보도됐다. 위 전시 구성은 휴관 전 것이다. 일정에 넣기 전에 박물관(055-670-4451)에 재개관 여부와 전시 내용을 확인한다.</p>
+  </div>
+
+  <h3 id="s3-4">주제 4. 송학동 고분군: 소가야의 무덤</h3>
+  <p class="col">고성읍 북쪽 낮은 구릉의 큰 봉분들이다. 『삼국유사』는 소가야를 지금의 고성이라 적었고, ‘고자(古自)’라는 옛 이름도 전한다. 5~6세기 후기 가야에서 바닷길 교류를 이끈 세력의 중심 고분군으로 평가된다. 남아 있는 봉분 수는 6~7기로 자료마다 다르다. <span class="tag">확인</span></p>
+  <figure>
+    <img src="photos/tomb.jpg" width="1920" height="1440" alt="고성 시가지를 배경으로 솟은 둥근 잔디 봉분들">
+    <figcaption>송학동 고분군. 무덤 너머가 바로 고성읍 시가지다.
+      <span class="credit">사진: hyolee2 · CC BY-SA 4.0 · 2016</span></figcaption>
+  </figure>
+  <h3 id="s3-5">1호분: 하나처럼 보이는 세 무덤</h3>
+  <p class="col">1호분은 길게 이어진 모양 때문에 한때 일본의 앞은 네모, 뒤는 둥근 무덤(전방후원분)이라는 주장이 있었다. 동아대학교박물관의 발굴 결과 <strong>둥근 무덤 3기(A·B·C호)가 겹쳐 이어진 것</strong>으로 확인됐다(전체 길이 66m). 이 이야기는 “겉모양만 보고 정하면 안 되고 파 보아야 안다”는 해설 거리다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th>구분</th><th>무덤방</th><th>볼 점</th></tr></thead>
+      <tbody>
+        <tr><th>A호</th><td>위에서 내려 넣는 돌덧널(구덩식). 큰 것 하나를 작은 것 9기가 둘렀다</td><td>한 봉분에 여러 차례 묻는 방식</td></tr>
+        <tr><th>B호</th><td>옆으로 드나드는 돌방(굴식). 널길·천장·네 벽에 <strong>붉은 칠</strong></td><td>가야에서 처음 확인된 채색 돌방. 6세기 전반</td></tr>
+        <tr><th>C호</th><td>굴식 돌방, 둥글게 좁혀 올린 천장</td><td>같은 묘역 안의 다른 구조</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col"><strong>바다를 건넌 물건.</strong> 대가야 계통 말갖춤, 신라 계통 말갖춤, 일본의 스에키 토기와 바다 조개(이모가이)로 꾸민 말띠 장식이 나왔다. 무덤 만드는 법에서는 먼저 흙 언덕을 쌓고 파서 무덤방을 두는 방식이 영산강 유역과 이어지는 요소로 지적된다. 한 무덤 묶음에서 여러 이웃의 흔적이 함께 보인다.</p>
+  <figure>
+    <img src="photos/gsmuseum.jpg" width="1920" height="1280" alt="노란 유채꽃밭 너머의 둥근 고성박물관 건물과 왼쪽의 고분">
+    <figcaption>고분 옆 고성박물관(유채꽃 철). 왼쪽 뒤로 봉분이 보인다.
+      <span class="credit">사진: 경상남도 고성군 · 공공누리 제1유형 · 2024</span></figcaption>
+  </figure>
+  <p class="col">가야 전체의 흐름과 금관가야·대성동 고분군은 <strong>김해 가야 편</strong>에서 다룬다.</p>
+
+  <h3 id="s3-6">주제 5. 당항포: 좁은 만의 해전</h3>
+  <p class="col">당항포는 육지 깊숙이 들어온 당항만 안쪽이다. 바다 지도를 떠올리면 “들어간 배가 나오기 어려운 곳”이라는 점이 해설의 열쇠다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th>1차(1592년 음 6월)</th><th>2차(1594년 음 3월)</th></tr></thead>
+      <tbody>
+        <tr><th>지휘</th><td>이순신(전라좌수사)·이억기·원균 연합</td><td>이순신(삼도수군통제사)·어영담 등</td></tr>
+        <tr><th>경과</th><td>당포에서 달아난 일본 배가 머무는 것을 알고 공격(51척)</td><td>견내량·증도 쪽을 막고, 먼저 10척을 친 뒤 포구의 21척을 불태움</td></tr>
+        <tr><th>전과</th><td>26척 격파</td><td>31척 격파·소각</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="added-label">수치는 한국민족문화대백과 「당항포해전」 기준. 관광 안내의 “두 차례 57척”은 26척과 31척을 더한 값과 같다.</p>
+  <div class="note col">
+    <h4>설화: 월이와 ‘속싯개’</h4>
+    <p>전쟁 한 해 전, 고성의 기생 월이가 일본 첩자의 지도를 몰래 고쳐 그려 일본 수군이 막힌 바다로 들어왔다는 이야기가 전한다. 당항 일대를 ‘속싯개(속인 포구)’라 부른 유래로도 이야기된다. <strong>기록으로 확인된 역사가 아니라 지역 설화</strong>라고 말하고 들려준다.</p>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/danghangpo.jpg" width="1024" height="596" alt="당항만 바다를 배경으로 공룡 캐릭터 조형물과 안내소가 있는 당항포관광지 광장">
+      <figcaption>당항포관광지. 잔잔한 만 건너가 바로 산이다. 지금은 해전 시설과 공룡 시설이 함께 있다.
+        <span class="credit">사진: golbenge(골뱅이) · CC BY-SA 2.0</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/armour.jpg" width="768" height="1024" alt="전시실에 세운 비늘 갑옷과 투구, 칼">
+      <figcaption>당항포에 전시된 비늘 갑옷(2005년 촬영). 복원·재현품인지와 지금 전시 여부는 <span class="tag">확인 필요</span>.
+        <span class="credit">사진: Rémi Cormier · CC BY-SA 3.0 · 2005</span></figcaption>
+    </figure>
+  </div>
+  <p class="col">이순신의 생애, 한산도대첩과 삼도수군통제영은 <strong>통영 편</strong>, 옥포 등은 <strong>거제 편</strong>으로 넘긴다.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">①~⑤는 덕명리 해안, ⑥·⑦은 고성읍, ⑧은 회화면이다. 해안 안의 실제 순서는 <strong>주차 위치와 물때</strong>에 따라 바뀐다. 발자국과 동굴은 썰물 때 보인다.</p>
+
+  <h3 id="s4-1">① 해안 입구 안내판</h3>
+  <figure>
+    <img src="photos/board.jpg" width="1920" height="1080" alt="덕명리 공룡발자국과 새발자국 화석산지를 설명하는 국문·영문 안내판">
+    <figcaption>화석산지 안내판. 영문 설명이 함께 있어 외국인 손님에게 짚어 줄 수 있다.
+      <span class="credit">사진: Dittwjfsdgkvkdjg · CC BY-SA 3.0 · 2023</span></figcaption>
+  </figure>
+  <p class="col"><strong>보이는 것:</strong> 발자국이 만들어지는 순서 설명. <strong>연결:</strong> 3절 주제 1의 네 단계. <strong>이어 할 말:</strong> “이제 그 진흙 바닥 위를 직접 보러 갑니다.”</p>
+
+  <h3 id="s4-2">② 데크길과 너럭바위</h3>
+  <figure>
+    <img src="photos/deck.jpg" width="1920" height="1080" alt="절벽을 따라 놓인 나무 데크와 썰물에 드러난 평평한 바위">
+    <figcaption>절벽 아래 데크길과 드러난 지층. 바위 한 장이 옛 땅바닥 한 장이다.
+      <span class="credit">사진: Dittwjfsdgkvkdjg · CC BY-SA 3.0 · 2023</span></figcaption>
+  </figure>
+  <p class="col"><strong>보이는 것:</strong> 둥근 자국의 줄(보행렬). <strong>연결:</strong> “하나가 아니라 줄로 찾으세요.” 두 발인지 네 발인지 함께 맞혀 본다. <strong>이어 할 말:</strong> “발자국 말고도 그날의 날씨를 알려 주는 흔적이 있습니다.”</p>
+
+  <h3 id="s4-3">③ 갈라진 진흙과 벽 같은 바위</h3>
+  <p class="col"><strong>보이는 것:</strong> 건열·물결 자국·암맥(3절 사진). 위치는 현장 안내판을 따라 찾는다. <strong>연결:</strong> “물가였고, 말랐던 때가 있었고, 나중에 마그마가 뚫었습니다.” <strong>이어 할 말:</strong> “이 층들을 파도가 깎으면 어떤 모양이 될까요?”</p>
+
+  <h3 id="s4-4">④ 상족암 해식동굴</h3>
+  <p class="col"><strong>보이는 것:</strong> 상다리 모양 바위와 동굴 너머 바다. <strong>연결:</strong> 이름 ‘상족(床足)’의 뜻. <strong>이어 할 말:</strong> “계단을 올라가면 이 발자국의 주인을 만납니다.” 물이 차오르면 바로 돌아 나온다.</p>
+
+  <h3 id="s4-5">⑤ 계단 위 고성공룡박물관</h3>
+  <figure>
+    <img src="photos/stairs.jpg" width="1920" height="1080" alt="숲 사이 나무 계단과 노란 공룡박물관 관람 안내 표지">
+    <figcaption>해안에서 박물관으로 오르는 계단. 노란 표지의 시간·요금은 촬영 당시(2023) 것이다.
+      <span class="credit">사진: Dittwjfsdgkvkdjg · CC BY-SA 3.0 · 2023</span></figcaption>
+  </figure>
+  <p class="col"><strong>보이는 것:</strong> 계단, 위쪽의 박물관. <strong>연결:</strong> 발자국(행동)과 뼈·알(몸)은 서로 다른 증거다. <strong>이어 할 말:</strong> “공룡의 시간에서 수천만 년을 건너, 이번엔 사람의 무덤입니다.” 계단이 부담스러운 손님은 차로 이동한다.</p>
+
+  <h3 id="s4-6">⑥ 송학동 고분군</h3>
+  <p class="col"><strong>보이는 것:</strong> 이어진 봉분(1호분). <strong>연결:</strong> “하나일까요, 셋일까요?” — 3절 발굴 이야기. <strong>이어 할 말:</strong> “안에서 나온 물건은 옆 박물관에 있습니다.”</p>
+
+  <h3 id="s4-7">⑦ 고성박물관</h3>
+  <p class="col"><strong>보이는 것:</strong> 소가야 토기와 말갖춤. <strong>연결:</strong> 대가야·신라·일본과의 교류. <strong>이어 할 말:</strong> “바닷길로 살던 고성의 바다에서 천 년 뒤 큰 싸움이 벌어집니다.” 어떤 유물이 진품으로 전시 중인지는 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-8">⑧ 당항포관광지</h3>
+  <p class="col"><strong>보이는 것:</strong> 좁고 긴 만의 물길. <strong>연결:</strong> 들어간 배의 퇴로를 막은 작전. 해전관·거북선체험관·숭충사(이순신 사당) 순으로 본다. <strong>이어 할 말:</strong> “이순신 이야기의 본무대는 통영 쪽에서 이어집니다.”</p>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">“바닷가 바위에 남은 발자국은 무엇을 말해 줄까?” — 세 가지(어디였나, 누가 걸었나, 어떻게 걸었나)로 말해 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>어디였나: 호숫가의 덜 마른 진흙. 누가: 조각류·소수의 수각류·용각류와 새. 어떻게: 보행렬의 방향·간격으로 걸음과 속도, 행동을 추정한다. 뼈와 달리 그 자리에서 살아 움직인 증거다(근거: 3절 주제 1).</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col"><p>“여러분이 서 있는 이 바위는 아주 오래전에는 호숫가 진흙이었습니다. 1982년, 바로 이 해안에서 우리나라 처음으로 공룡 발자국이 확인됐습니다. 뼈가 아니라 걸어간 흔적입니다. 오늘은 발자국을 ‘줄’로 찾아보겠습니다.”</p></div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <ol class="col">
+    <li>“바위의 가로줄을 보세요. 진흙과 모래가 차례로 쌓인 층입니다. 중생대 백악기, 공룡이 살던 때입니다.”</li>
+    <li>“덜 마른 진흙을 밟고 지나가면 자국이 남지요. 그 위를 다른 흙이 덮고, 오랜 세월 눌려 돌이 되고, 파도와 바람이 위층을 벗기자 다시 나타났습니다.”</li>
+    <li>“두 발로 걸은 자국은 대부분 풀을 먹는 조각류, 네 발 자국은 목이 긴 용각류입니다. 새발자국도 함께 나옵니다.”</li>
+    <li>“뼈는 떠내려갈 수 있지만 발자국은 그 자리에 있었다는 뜻입니다. 방향과 간격으로 어떻게 걸었는지를 읽습니다.” <span class="tag">줄일 대목: 절뚝걸음 연구 이야기</span></li>
+    <li>“이 바위 모양이 밥상 다리 같다고 해서 상족암입니다.”</li>
+    <li>“고성에는 시간이 두 겹 더 있습니다. 읍내의 둥근 무덤은 소가야, 당항포는 이순신의 바다입니다.” <span class="tag">줄일 대목: 상족암만 가는 일정이면 생략</span></li>
+  </ol>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap">
+    <table class="compare">
+      <thead><tr><th>질문</th><th>답</th><th>꼬리 질문과 답</th></tr></thead>
+      <tbody>
+        <tr><th>진짜 발자국인가요?</th><td>네. 천연기념물로 지정해 보호하는 화석입니다. 만들거나 새긴 것이 아닙니다.</td><td>“왜 안 지워졌나?” 덮인 뒤 돌이 됐기 때문. 다시 드러난 뒤에는 파도에 조금씩 닳는다.</td></tr>
+        <tr><th>세계 3대 산지라던데?</th><td>그렇게 소개하는 글이 있지만 어떤 기관이 정한 순위인지는 확인하지 못했습니다. “세계적으로 손꼽히는 곳”이라고 말씀드립니다.</td><td>“세계유산인가?” 아니다. 잠정목록이다(3절).</td></tr>
+        <tr><th>뼈는 안 나오나요?</th><td>이곳의 이야기는 발자국입니다. 박물관의 골격과 알 화석은 별도의 전시 자료입니다.</td><td>“어느 공룡인지 이름을 알 수 있나?” 발자국만으로는 대개 큰 무리(조각류·용각류 등)까지 말한다.</td></tr>
+        <tr><th>전방후원분이면 일본 무덤인가요?</th><td>발굴해 보니 둥근 무덤 셋이 이어진 것이었습니다.</td><td>“일본 물건은?” 스에키 토기 등이 나왔다. 교류의 증거이지 누가 지배했다는 증거는 아니다.</td></tr>
+        <tr><th>소가야는 작은 나라였나요?</th><td>‘소(小)가야’는 ‘대가야’에 짝지어 붙은 이름으로 봅니다.</td><td>“언제 없어졌나?” 6세기 중엽 이전 신라에 합쳐진 것으로 본다.</td></tr>
+        <tr><th>월이 이야기는 사실인가요?</th><td>지역에 전하는 설화입니다.</td><td>“기록으로 확인되는 것은?” 1592·1594년 두 차례 해전.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-5">부산과 견주기</h3>
+  <p class="col">부산 태종대의 해안 절벽도 퇴적층과 파도가 만든 풍경이다(태종대 편). 부산을 보고 온 손님에게는 “태종대에서 본 층층 바위를 떠올려 보세요. 고성에서는 그 층의 윗면에 발자국이 있습니다”로 잇는다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">부산에서 가는 길</h3>
+  <ul class="col">
+    <li><strong>차:</strong> 부산 서부~고성은 도로 약 82km, 1시간 10분 안팎이라는 경로 안내가 있다. 상족암(하이면)은 고성읍에서 더 들어간다. 출발 시각을 넣어 내비게이션으로 확인한다. <span class="tag">확인 필요</span></li>
+    <li><strong>대중교통:</strong> 부산서부(사상)터미널 → 고성터미널 시외버스 약 1시간 40분, 일반 12,200원(시간표 모음 사이트, 2026년 7월 수정본). 터미널에서 상족암까지는 군내버스나 택시로 갈아탄다. 배차 <span class="tag">확인 필요</span></li>
+  </ul>
+
+  <h3 id="s6-2">예정 시간을 가정해 보기</h3>
+  <div class="table-wrap">
+    <table class="compare">
+      <thead><tr><th>가정</th><th>보여 줄 곳</th><th>20분 줄어들면</th></tr></thead>
+      <tbody>
+        <tr><th>해안 반나절(해안 90분 + 박물관 60분)</th><td>①②③④⑤</td><td>③을 ② 자리에서 말로만, 박물관은 발자국·대표 화석 위주</td></tr>
+        <tr><th>해안만 60분</th><td>①②④</td><td>동굴을 빼고 ②에서 발자국을 확실히 보여 준다</td></tr>
+        <tr><th>고성읍 60분</th><td>⑥⑦</td><td>박물관을 빼고 봉분 앞에서 1호분 이야기만</td></tr>
+        <tr><th>당일 전체</th><td>썰물 시간에 해안을 먼저 고정하고 앞뒤로 ⑥⑦ 또는 ⑧</td><td>⑧(가장 동떨어진 곳)을 뺀다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="added-label">시간 배분은 준비용 가정이다. 이동 시간은 따로 잡는다.</p>
+
+  <h3 id="s6-3">손님 관심사별</h3>
+  <ul class="col">
+    <li><strong>아이 있는 가족:</strong> 상족암 + 박물관(재개관 확인) 또는 당항포관광지.</li>
+    <li><strong>역사:</strong> 송학동 고분군·고성박물관 + 당항포.</li>
+    <li><strong>자연·사진:</strong> 간조에 맞춘 상족암. 동굴 너머 바다.</li>
+    <li><strong>걷기 어려운 손님:</strong> 해안은 계단과 암반이 섞여 있다. 읍내 고분·박물관 위주로 짠다.</li>
+  </ul>
+
+  <h3 id="s6-4">하차·대기·재집결, 날씨와 편의</h3>
+  <ul class="col">
+    <li><strong>물때:</strong> 군립공원 안내는 간조(‘저’) 시각 전후 1시간~1시간 30분을 권한 것으로 전해진다. 간조라도 물높이가 높은 날은 보기 어렵다. 방문일 물때표를 확인하고 재집결 시각을 <strong>물이 들어오기 전</strong>으로 정한다.</li>
+    <li><strong>하차·재집결:</strong> 해안 진입로가 여러 곳이다. 버스 주차 위치와 만날 곳을 전날 상족암군립공원(055-670-4461)에 확인한다. 바다로 내려간 뒤에는 같은 길로 올라올지 박물관 쪽으로 나갈지 먼저 알려 준다. <span class="tag">확인 필요</span></li>
+    <li><strong>비·파도·혼잡:</strong> 젖은 암반은 미끄럽다. 해안 대신 고성박물관, 재개관 뒤라면 공룡박물관으로 바꾼다. 미끄럼이 적은 운동화를 미리 안내한다.</li>
+    <li><strong>화장실·식사:</strong> 박물관에 화장실·주차장이 있다(휴관·공사 중 이용 가능 여부 <span class="tag">확인 필요</span>). 단체 식당은 고성읍 또는 하이면에서 예약처를 따로 확인한다. <span class="tag">확인 필요</span></li>
+    <li><strong>공사:</strong> 상족암 일대 체험시설 조성 사업(2027년 완공 목표)이 진행될 예정이다. 통제 구간을 확인한다. <span class="tag">확인 필요</span></li>
+  </ul>
+
+  <h3 id="s6-5">운영 정보 (확인일 2026-12-10)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>장소</th><th>시간·휴무·요금</th><th>확인처</th></tr></thead>
+      <tbody>
+        <tr><th>상족암·화석산지</th><td>야외. 물때·기상에 따라 접근 제한. 요금·주차료 <span class="tag">확인 필요</span></td><td>상족암군립공원 055-670-4461</td></tr>
+        <tr><th>고성공룡박물관</th><td><strong>2026년 휴관, 2027년 1월 재개관 예정</strong> <span class="tag">확인 필요</span>. 휴관 전 안내: 3~10월 9~18시, 11~2월 9~17시, 월요일 등 휴관, 어른 3,000·청소년 2,000·어린이 1,500원</td><td>055-670-4451</td></tr>
+        <tr><th>송학동 고분군</th><td>상시 개방, 무료</td><td>고성군 문화관광, 055-670-2114</td></tr>
+        <tr><th>고성박물관</th><td>3~10월 9~18시, 11~2월 9~17시, 월요일(공휴일이면 화요일)·1월 1일·명절 당일 휴관, 무료 <span class="tag">확인 필요</span>(민간 안내 기준)</td><td>055-670-5821</td></tr>
+        <tr><th>당항포관광지</th><td>고성군 안내: 3~10월 9~18시, 11~2월 10~17시, 월요일 휴무, 어른 7,000원, 승용차·15인승 이하 주차 3,000원. 다른 안내는 겨울 9~17시 <span class="tag">확인 필요</span>. 엑스포 기간은 요금이 다르다</td><td>055-670-7411 / 055-670-4501</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <thead><tr><th>우리말</th><th>영어</th></tr></thead>
+      <tbody>
+        <tr><td>고성 덕명리 공룡과 새발자국 화석산지(관광공사 표기)</td><td>Fossil Dinosaur and Bird Footprints of Goseong</td></tr>
+        <tr><td>상족암군립공원</td><td>Sangjogam County Park</td></tr>
+        <tr><td>고성공룡박물관</td><td>Goseong Dinosaur Museum</td></tr>
+        <tr><td>발자국 화석 / 보행렬</td><td>fossil footprint / trackway</td></tr>
+        <tr><td>조각류 / 용각류 / 수각류</td><td>ornithopod / sauropod / theropod</td></tr>
+        <tr><td>백악기</td><td>the Cretaceous Period</td></tr>
+        <tr><td>퇴적층 / 건열 / 물결 자국</td><td>sedimentary layer / mud cracks / ripple marks</td></tr>
+        <tr><td>암맥 / 주상절리 / 해식동굴</td><td>dyke / columnar joint / sea cave</td></tr>
+        <tr><td>천연기념물</td><td>Natural Monument</td></tr>
+        <tr><td>가야고분군</td><td>Gaya Tumuli</td></tr>
+        <tr><td>고성 송학동 고분군</td><td>Songhak-dong Tumuli, Goseong</td></tr>
+        <tr><td>소가야</td><td>So-Gaya</td></tr>
+        <tr><td>구덩식 돌덧널무덤 / 굴식 돌방무덤</td><td>pit-type stone-lined tomb / horizontal stone chamber tomb</td></tr>
+        <tr><td>당항포해전</td><td>Battle of Danghangpo</td></tr>
+        <tr><td>거북선</td><td>turtle ship</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <details class="col"><summary>덕명리 발자국이 바위에 남기까지의 순서를 말해 보라.</summary><p>덜 마른 호숫가 진흙에 찍힘 → 퇴적물이 덮음 → 바위가 됨 → 위층이 깎여 드러남(근거: 3절 주제 1).</p></details>
+  <details class="col"><summary>고성에서 세계유산에 오른 것은 발자국인가, 고분인가?</summary><p>고분. 송학동 고분군이 2023년 ‘가야고분군’ 7곳의 하나로 등재됐다. 공룡화석지는 잠정목록이다(근거: 3절).</p></details>
+  <details class="col"><summary>송학동 1호분을 두고 무슨 논란이 있었고 발굴은 무엇을 밝혔나?</summary><p>모양 때문에 일본식 전방후원분이라는 주장이 있었으나, 둥근 무덤 3기가 겹쳐 이어진 것으로 확인됐다(근거: 3절 주제 4).</p></details>
+  <details class="col"><summary>당항포의 두 해전을 연도와 전과로 구분해 보라.</summary><p>1592년 음 6월 26척, 1594년 음 3월 31척(근거: 3절 주제 5).</p></details>
+  <details class="col"><summary>상족암 일정에서 가장 먼저 확인할 것 두 가지는?</summary><p>방문일의 물때(간조 시각)와 공룡박물관 재개관·공사 상황(근거: 6절).</p></details>
+</section>
+
+<section id="s9" class="sources">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">주장별 원자료 (확인일 2026-12-10)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>주장</th><th>원자료</th></tr></thead>
+      <tbody>
+        <tr><td>화석산지 명칭·지정일·면적</td><td><a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1363804110000">국가유산포털</a></td></tr>
+        <tr><td>지층, 발자국 종류·크기·방향, 새발자국, 층·보행렬 수</td><td><a href="https://encykorea.aks.ac.kr/Article/E0003709">한국민족문화대백과 「고성 덕명리 공룡과 새발자국 화석산지」</a></td></tr>
+        <tr><td>해안 6km·2,000여 개</td><td><a href="https://www.goseong.go.kr/tour/board/view.goseong?boardId=BBS_0000168&amp;menuCd=DOM_000000204003000000&amp;dataSid=573199">고성군 문화관광</a></td></tr>
+        <tr><td>보행렬 420여 개·약 3,800개</td><td><a href="https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=%2Funesco%2FHeritage%2FHeritage_99_03.jsp&amp;pageNo=5_2_2_0">국가유산포털 설명</a>(검색 요약으로 확인)</td></tr>
+        <tr><td>1982년 첫 확인</td><td><a href="https://m.seoul.co.kr/news/2001/03/01/20010301013001">서울신문(2001)</a>, <a href="https://weekly.khan.co.kr/article/201108031637101">주간경향</a></td></tr>
+        <tr><td>발자국 형성 순서, 발자국으로 알 수 있는 것</td><td>현장 안내판(<a href="https://commons.wikimedia.org/wiki/File:GoseongJin7.jpg">2023년 사진</a>)</td></tr>
+        <tr><td>절뚝걸음 보행렬</td><td><a href="https://m.go.seoul.co.kr/news/2017/04/18/20170418012019">서울신문(2017)</a></td></tr>
+        <tr><td>세계유산 잠정목록·2009년 철회</td><td><a href="https://www.newsis.com/view/NISX20260529_0003649752">뉴시스(2026)</a>, <a href="https://www.segye.com/newsView/20160114003245">세계일보(2016)</a></td></tr>
+        <tr><td>상족암 군립공원 1983년, 이름 풀이</td><td><a href="https://knnews.co.kr/news/articleView.php?idxno=1109665">경남신문</a>, <a href="https://www.imaeil.com/page/view/2007121107351623827">매일신문</a></td></tr>
+        <tr><td>지질공원 후보지·10개 지질명소</td><td><a href="https://www.sidae.com/article/2026091614211334490">시대(2026)</a></td></tr>
+        <tr><td>공룡박물관 개관·전시</td><td><a href="https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=93691">VISITKOREA</a>, <a href="https://news.tf.co.kr/read/ogmeta/2260750.htm">더팩트</a></td></tr>
+        <tr><td>2026년 휴관·2027년 1월 재개관 계획</td><td><a href="https://www.viva100.com/article/20251215500412">브릿지경제(2025-12)</a>, <a href="https://news.knn.co.kr/news/article/182087">KNN</a></td></tr>
+        <tr><td>상족암 체험시설 사업</td><td><a href="https://www.heraldk.com/article/2026032917464440619">헤럴드(2026-03)</a></td></tr>
+        <tr><td>송학동 지정·1호분 구조·발굴·채색 돌방</td><td><a href="https://encykorea.aks.ac.kr/Article/E0003723">한국민족문화대백과 「고성 송학동 고분군」</a>, <a href="https://www.goseong.go.kr/tour/board/view.goseong?boardId=BBS_0000168&amp;menuCd=DOM_000000204003000000&amp;startPage=1&amp;dataSid=573197">고성군</a></td></tr>
+        <tr><td>출토품과 교류</td><td><a href="https://artsandculture.google.com/story/OQWh6k6qcH0Nuw">Google Arts &amp; Culture, Songhak-dong Tumuli</a></td></tr>
+        <tr><td>분구묘 요소</td><td><a href="https://scholar.kyobobook.co.kr/article/detail/4010027931520">소가야권 묘제 연구</a>(검색 요약으로 확인)</td></tr>
+        <tr><td>세계유산 등재, 7곳</td><td><a href="https://www.korea.net/NewsFocus/Culture/view?articleId=239000">Korea.net</a>, <a href="https://whc.unesco.org/en/list/1666">UNESCO 1666</a></td></tr>
+        <tr><td>소가야 기록·병합 시기</td><td><a href="https://encykorea.aks.ac.kr/Article/E0029907">한국민족문화대백과 「소가야」</a></td></tr>
+        <tr><td>당항포해전</td><td><a href="https://encykorea.aks.ac.kr/Article/E0013958">한국민족문화대백과 「당항포해전」</a></td></tr>
+        <tr><td>월이 설화·속싯개, 4월 제향</td><td><a href="https://knnews.co.kr/news/articleView.php?idxno=504764">경남신문</a>, <a href="https://www.knnews.co.kr/news/articleView.php?idxno=1505258">경남신문</a></td></tr>
+        <tr><td>당항포관광지 연혁·시설·운영</td><td><a href="https://www.goseong.go.kr/tour/board/view.goseong?boardId=BBS_0000168&amp;menuCd=DOM_000000202005000000&amp;dataSid=240931">고성군 문화관광</a></td></tr>
+        <tr><td>2026 엑스포(10회)</td><td><a href="https://mobile.newsis.com/view/NISX20260730_0003729797">뉴시스(2026-07)</a></td></tr>
+        <tr><td>고성박물관 개관·운영</td><td><a href="https://www.ktriptips.com/kor/culture/2613162">민간 관광정보</a>(공식 확인 필요)</td></tr>
+        <tr><td>물때 권장 시간</td><td><a href="https://thetravelnews.co.kr/2026/08/goseong-sangjokam-dinosaur-footprints-sea-cave/">여행 기사(2026)</a> 및 검색 요약. 공원에 재확인</td></tr>
+        <tr><td>시외버스·도로 거리</td><td><a href="https://transportation.asamaru.net/">시간표 모음</a>, <a href="https://www.rome2rio.com/s/Busan/Goseong">Rome2Rio</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처·이용조건</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>파일</th><th>작가</th><th>이용조건</th><th>원본</th></tr></thead>
+      <tbody>
+        <tr><td>hero.jpg</td><td>Dittwjfsdgkvkdjg</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:GoseongJin32.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>cave.jpg</td><td>Dittwjfsdgkvkdjg</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:GoseongJin33.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>footprints.jpg</td><td>Dittwjfsdgkvkdjg</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:GoseongJin15.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>deck.jpg</td><td>Dittwjfsdgkvkdjg</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:GoseongJin8.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>mudcrack.jpg</td><td>Dittwjfsdgkvkdjg</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:GoseongJin30.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>board.jpg</td><td>Dittwjfsdgkvkdjg</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:GoseongJin7.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>stairs.jpg</td><td>Dittwjfsdgkvkdjg</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:GoseongJin28.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>dyke.jpg</td><td>Dittwjfsdgkvkdjg</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:GoseongJin18.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>museum.jpg</td><td>한국관광공사(Korea Tourism Organization), 김지호</td><td><a href="http://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Goseong_Dinosaur_Museum.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>tomb.jpg</td><td>hyolee2</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Goseong_Seonghak_Tomb_01.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>gsmuseum.jpg</td><td>경상남도 고성군</td><td><a href="http://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Goseong_Museum_and_Rape_Flower_(Goseong,_Gyeongnam,_South_Korea).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>danghangpo.jpg</td><td>golbenge (골뱅이)</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></td><td><a href="https://www.flickr.com/photos/59899594@N00/7893063128">Flickr</a></td></tr>
+        <tr><td>armour.jpg</td><td>Rémi Cormier (Luccas)</td><td><a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Korean_armour_2505.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>모든 사진은 크기만 줄였고 자르지 않았다.</p>
+</section>
+
+<footer>부산 근교 교육자료 · 경남 고성 편 · 2026-12-10</footer>
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
