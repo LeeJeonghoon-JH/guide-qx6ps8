@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="geumjeongsanseong">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgtsy8t">
+<script src="../app/data.js?v=mxgtsy8t" defer></script>
+<script src="../app/app.js?v=mxgtsy8t" defer></script>
+<title>금정산성 — 관광가이드 교육자료 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 범어사 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">금정산성</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="geumjeongsanseong">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">금정산성은 왜 ‘국내 최대의 산성’이라고 불리고, 그 말은 어디까지 맞을까?</h1>
+  <p class="g-lede">머리 사진 한가운데의 능선 위 돌 성벽과, 그 위에 올라앉은 누각 하나를 본다. 그다음 시선을 성벽 바로 옆의 흙길로 내려, 그 길을 걷는 등산객들을 본다. 성벽은 지키려고 쌓은 것인데 지금은 그 곁이 산책로가 되어 있다. 이 장은 그 차이에서 출발한다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>금정산성: 부산 금정구 금정산 능선에 쌓은 조선시대 산성으로 1971년 2월 9일 사적 제215호가 되었다.</span></summary><p>별칭은 동래산성이다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1701~1703년: 임진왜란과 병자호란을 겪은 뒤인 숙종 때 성을 쌓았다고 문헌에 기록된다.</span></summary><p>다만 1667년에 이미 수리를 건의한 기록이 있어 그 전에도 성이 있었다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1707년과 1806년: 1707년 동래부사 한배하가 중성을 쌓아 성을 남북으로 나누었고, 1806년 동래부사 오한원이 중수했다.</span></summary><p>중수 연도는 1806~1808년으로 자료마다 다르다 [확인] .</p></details></li><li><details><summary><span class="g-num soft">4</span><span>네 성문: 동문·서문·남문·북문이다.</span></summary><p>지금의 문루는 1970년대 이후 복원된 것이 많다. 서문은 1973년, 북문은 1989년에 복원되었다고 한다 [확인] .</p></details></li><li><details><summary><span class="g-num soft">5</span><span>2026년 3월: 금정산이 24번째이자 도심형으로는 국내 최초인 국립공원으로 관리되기 시작했다고 소개된다 [확인] .</span></summary><p>2025년 10월 31일 지정이 의결되었다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 부산</p>
+  <h1>금정산성<small>능선 위 돌 성벽에서 국립공원 금정산까지</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="2400" height="1600" alt="능선 위로 이어진 돌 성벽과 그 위의 누각, 성벽 옆 흙길을 걷는 등산객들">
+    <figcaption>능선 위 돌 성벽과 누각, 그 곁을 걷는 등산객들. 어느 문인지는 사진만으로 단정하지 않는다.
+      <span class="credit">사진: Justin Holzworth from Busan, South Korea · CC BY 2.0 · 2010</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 날짜가 달라 단정하지 말아야 할 내용 또는 원문을 직접 읽지 못하고 요약·위키류로만 본 내용, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 성의 규모, 축성 배경, 복원의 역사, 그리고 2026년의 국립공원 이야기로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">금정산성은 부산 금정구 금성동 일대, 금정산 능선을 따라 쌓은 조선시대 산성이다. 동래산성이라는 별칭도 있다. 낙동강 하구와 동래 일대가 내려다보이는 능선에 돌로 성벽을 쌓았고, 동문·서문·남문·북문의 네 성문과 여러 망루가 있다. 1971년 사적 제215호로 지정되었다. 성 안쪽에는 산성마을이 있어 막걸리로 알려졌고, 산 아래 금강공원에서는 케이블카로 능선 가까이 올라갈 수 있다. 2026년 3월에는 금정산이 24번째 국립공원으로 관리되기 시작했다고 소개된다 <span class="tag">확인</span>. 범어사는 금정산 탐방객 대부분이 지난다는 보도가 있는 곳이지만(전자신문 2026), 이 자료에서는 연결만 하고 자세한 이야기는 따로 만든 범어사 자료에 맡긴다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>부산광역시 금정구 금성동 일대, 금정산 능선. 별칭 동래산성(한국민족문화대백과사전)</td></tr>
+        <tr><th scope="row">지정</th><td>사적 제215호, 1971년 2월 9일 지정(한국민족문화대백과사전)</td></tr>
+        <tr><th scope="row">성벽 길이</th><td>약 17~18.8km. 자료마다 다르다 <span class="tag">확인</span> (3절 주제 2)</td></tr>
+        <tr><th scope="row">성문</th><td>동문·서문·남문·북문. 그 밖에 수구문(배수)과 암문이 있다(한국민족문화대백과사전)</td></tr>
+        <tr><th scope="row">영문 표기</th><td>Geumjeongsanseong Fortress(부산시 지질공원 영문 안내)</td></tr>
+        <tr><th scope="row">가는 법(공식)</th><td>도시철도 1호선 온천장역 5번 출구에서 203번 버스 ‘동문’ 또는 ‘남문’ 하차(부산시 지질공원 영문 안내) <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">2026년 변화</th><td>금정산국립공원 관리 시작(3월 3일로 소개) <span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">축성과 정비(조선)</th></tr>
+        <tr><td class="year">1667</td><td>통제사 이지형이 수리를 건의. 이때 이미 성이 있었다는 뜻이다(한국민족문화대백과사전)</td></tr>
+        <tr><td class="year">1701~1703</td><td>숙종 27~29년. 임진·병자 양란 뒤 축성. 동국문헌비고·증보문헌비고에 기록(한국민족문화대백과사전). 주도자는 자료마다 다르다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1707</td><td>동래부사 한배하가 중성을 쌓아 성을 남북 두 구역으로 나누고 관아와 군사 시설을 세움(한국민족문화대백과사전)</td></tr>
+        <tr><td class="year">1774</td><td>방어가 어렵다는 이유로 폐지되었다고 소개된다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1806~1808</td><td>동래부사 오한원이 허물어진 성을 다시 쌓음, 동문 신축, 서·남·북문에 문루와 수비군. 연도는 1806·1807·1808로 갈린다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1872</td><td>지도에 12개 망루와 내부 시설이 그려짐(한국민족문화대백과사전)</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">훼손과 복원(근현대)</th></tr>
+        <tr><td class="year">일제강점기</td><td>성곽 상당수가 유실되었다고 소개된다. 구체적 사건은 확인하지 못했다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1971. 2. 9.</td><td>사적 제215호로 지정(한국민족문화대백과사전)</td></tr>
+        <tr><td class="year">1972. 6. 26.</td><td>금정산성부설비가 부산광역시 기념물로 지정됨(한국민족문화대백과사전)</td></tr>
+        <tr><td class="year">1972~1974</td><td>동문·남문·서문 복원으로 소개된다. 서문은 1973년 복원(부산일보 2015) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1989</td><td>북문 복원으로 소개된다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2000~2010</td><td>제3·4망루(2000~2005), 제1·2망루(2006~2010) 복원으로 소개된다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2002. 9. 1.</td><td>태풍 루사로 제1망루가 무너졌다고 소개된다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2015</td><td>부산일보가 최근 5년 보수에 약 90억 원이 들었다고 보도. 서문은 원형과 달라 해체·재보수 계획</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">국립공원 시대</th></tr>
+        <tr><td class="year">2025. 10. 31.</td><td>제144차 국립공원위원회에서 금정산국립공원 지정·공원계획 의결(경향신문). 정부 브리핑 자료는 11월 1일자 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2026. 3. 3.</td><td>국립공원공단 관리 시작, 24번째 국립공원으로 소개된다 <span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/fortress-path.jpg" width="1920" height="1272" loading="lazy" alt="능선을 따라 낮은 돌 성벽 옆으로 넓은 흙길이 이어진 모습">
+    <figcaption>능선을 따라 낮은 돌 성벽이 이어지고 그 옆으로 넓은 흙길이 난 구간.
+      <span class="credit">사진: Honza Soukup · CC BY 2.0 · 2008</span></figcaption>
+  </figure>
+
+  <h3 id="s2-1">두 전쟁 뒤의 산성: 1667~1707</h3>
+  <p class="col">한국민족문화대백과사전은 1701~1703년 임진·병자 양란 뒤에 성을 쌓았다고 정리한다. 그런데 1667년에 통제사 이지형이 수리를 건의했다는 기록이 있으므로, 숙종 때 ‘처음’ 쌓았다기보다 그 전에 있던 성을 크게 다시 쌓았거나 확장한 것으로 읽는 편이 안전하다. 1707년에는 동래부사 한배하가 중성을 쌓아 성을 남북으로 나누고 관아와 군사 시설을 세웠다. <strong>무엇이 왜 달라졌나:</strong> 전쟁을 겪은 뒤 평지의 읍성만으로는 부족하다고 보고 산 위에 상시 방어 거점을 두었다. <strong>지금 남은 것:</strong> 능선을 따라 이어진 성벽과 중성(폭 약 3.5m), 일부 구간의 V자 해자형 구조.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 축성을 누가 이끌었나</h4>
+    <p>1701~1703년 축성이라는 연도는 한국민족문화대백과사전 쪽 서술과 위키류가 같다. 그러나 이끈 인물은 갈린다. 영문 위키와 일부 검색 요약은 경상도관찰사 조태동을 들고, 한국어 위키는 증보문헌비고를 인용해 박태항에게 책임지고 쌓게 했다고 한다. 백과에서 확인한 부분에는 인명이 없다. 손님에게는 “숙종 때 양란 뒤에 쌓았다”까지만 말하고 인물은 확정해서 말하지 않는다.</p>
+  </div>
+
+  <h3 id="s2-2">폐지와 중수: 1774~1808</h3>
+  <p class="col">1774년(영조 50) 방어가 어렵다는 이유로 폐지되었다고 소개되는데, 다른 자료와 대조하지는 못했다 <span class="tag">확인</span>. 이후 1806년 동래부사 오한원이 성을 중수하며 동문을 새로 지었고, 서·남·북문에 문루를 올리고 수비군을 두었다(한국민족문화대백과사전). 이를 기념한 금정산성부설비에는 결정 과정과 공사비, 인력 배치가 새겨져 있고, 1972년 6월 26일 부산광역시 기념물로 지정되었다. <strong>지금 남은 것:</strong> 4대문의 배치와 비석.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 오한원 중수 연도</h4>
+    <p>한국민족문화대백과사전의 금정산성 항목은 1806년(순조 6), 같은 사전의 금정산성부설비 항목은 1808년(순조 8), 영문 위키 정보상자는 1807년으로 쓴다. 공사가 몇 해에 걸쳤을 가능성이 있지만 이 자료에서 확인하지는 못했다. “1800년대 초(1806~1808년)”로 말한다.</p>
+  </div>
+
+  <h3 id="s2-3">무너진 성을 다시 세우다: 1971~2010</h3>
+  <p class="col">일제강점기를 지나며 성곽 다수가 사라졌다고 한다. 광복 뒤 1971년 사적으로 지정되면서 복원이 시작되어, 1970년대 전반에 동·남·서문이, 1989년에 북문이 복원되었다고 소개된다 <span class="tag">확인</span>. 망루는 2000년대에 단계적으로 다시 세웠다. <strong>무엇이 문제로 남았나:</strong> 2015년 부산일보는 서문이 남한산성 등을 본뜬 복원이라 원형 성곽과 다르다고 보도하며 해체 재보수 계획을 전했다. 복원은 끝난 일이 아니라 고쳐 가는 일이다.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 망루 복원 연도</h4>
+    <p>한국어·영문 위키는 제3·4망루를 2000~2005년, 제1·2망루를 2006~2010년에 복원했다고 한다. 반면 검색 요약 한 건은 제3망루의 현재 건물이 1979년에 다시 지어졌다고 해 서로 맞지 않는다. 망루 이야기를 할 때는 연도를 말하지 말고 “2000년대에 단계적으로 복원했다고 소개된다” 정도로 한다.</p>
+  </div>
+
+  <h3 id="s2-4">2025~2026: 국립공원이 된 산</h3>
+  <p class="col">2025년 10월 31일 국립공원위원회가 금정산을 국립공원으로 지정하는 안을 의결했고(경향신문), 이듬해 3월 국립공원공단이 관리를 시작해 24번째 국립공원이 되었다고 소개된다 <span class="tag">확인</span>. 부산 6개 자치구와 양산에 걸치며 도심형 국립공원으로는 국내 처음이라고 한다. <strong>지금 무엇이 달라졌나:</strong> 흡연·음주·야영 제한이 강화되었고, 캠핑장·주차장·공중화장실 신설이 공원계획에 담겼다. 자세한 내용은 3절 주제 6에서 다룬다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 왜 산 위에 큰 성을 쌓았나</h3>
+  <p class="col">이유는 임진왜란과 병자호란 두 전쟁이다. 한국민족문화대백과사전은 두 난을 겪은 뒤인 숙종 때 성을 쌓았다고 서술한다. 금정산 능선은 낙동강 하구와 동래 일대를 한눈에 내려다볼 수 있어, 바다 쪽에서 오는 적을 살피고 평지의 읍성이 무너졌을 때 물러날 거점으로 삼기에 알맞았다(능선의 조망은 부산시 지질공원 안내가 적은 대로다). 성 안쪽에 중성을 쌓아 남북으로 나눈 것(1707년)도 넓은 성을 한 번에 지킬 수 없다는 판단으로 읽을 수 있다. 다만 ‘왜 하필 이 산이었나’를 직접 밝힌 사료는 이 자료에서 확인하지 못했다. 해설할 때는 사료가 말하는 부분(양란 뒤, 1701~1703)과 지형에서 짐작하는 부분(조망)을 구분해서 말한다.</p>
+
+  <h3 id="s3-2">주제 2. ‘국내 최대 산성’이라는 말의 근거와 한계</h3>
+  <p class="col">손님이 가장 먼저 묻는 것이 “얼마나 크냐”다. 이 말의 근거는 있지만 단정하기에는 숫자가 갈린다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">출처</th><th scope="col">성벽 길이</th><th scope="col">비고</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">한국민족문화대백과사전</th><td>18,845m</td><td>동국문헌비고는 둘레 9,011보, 높이 15척으로 기록</td></tr>
+        <tr><th scope="row">농촌진흥청 웹진</th><td>18,845m</td><td>백과 수치를 인용</td></tr>
+        <tr><th scope="row">부산시 지질공원 영문 안내</th><td>17,337m</td><td>같은 페이지에 18.8km도 병기</td></tr>
+        <tr><th scope="row">실록위키(검색 요약)</th><td>17,336m(9,011보)</td><td>원문 직접 확인 못 함 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">한국어 위키</th><td>약 17km</td><td><span class="tag">확인</span></td></tr>
+        <tr><th scope="row">영문 위키</th><td>16.383km 또는 18.845km</td><td><span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 길이·면적·높이, 그리고 ‘최대’</h4>
+    <p>길이는 약 17~18.8km로 갈리므로 “약 17~18.8km, 자료마다 다르다”로 말한다. 내부 면적은 부산시 지질공원 영문 안내가 8.2㎢라고 하고, 위키 정보상자는 818,177㎡라고 해 서로 10배 차이가 난다. 단위 오류일 가능성이 있으나 확정하지 못했다. 성벽 높이는 1.5~3m(지질공원) 또는 1.5~3.2m(검색 요약)이고, 본래 높이(여장 포함)는 약 3m로 추정한다는 서술이 있다.</p>
+    <p>‘국내 최대’의 근거는 두 가지다. 부산시 영문 안내가 “Korea's largest fortress”라고 하고, 백과는 성의 축조와 변천 과정이 뚜렷이 확인되는 국내 최대 규모의 산성이라는 취지로 서술한다(백과는 요약 해석이며 원문 문구가 아니다). 그러나 길이인지 면적인지 기준을 밝힌 공식 비교표는 찾지 못했고, 일부 매체는 ‘국내 최장’이라고도 쓴다. 그래서 “국내에서 가장 규모가 큰 산성으로 알려져 있다”로 완화해서 말하고, 세계 몇 위냐는 물음에는 비교 근거를 확인하지 못했다고 답한다.</p>
+  </div>
+
+  <h3 id="s3-3">주제 3. 네 성문과 망루</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">문</th><th scope="col">알려진 것</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">동문</th><td>능선 고개(해발 415m) 위의 단층 익공 문루. 1806년 오한원이 신축. 동문 입구 정류장은 해발 약 380m</td><td>부산시 지질공원, 한국민족문화대백과사전, 부산일보 근교산</td></tr>
+        <tr><th scope="row">서문</th><td>1973년 복원. 문루가 기울고 육축이 불룩하며 원형과 다른 복원이라는 지적이 있다. 대천천 수문도 화강석 마감이 비판받음</td><td>부산일보(2015)</td></tr>
+        <tr><th scope="row">남문</th><td>단층 익공 문루. 케이블카 상부(해발 약 540m)에서 도보 약 20분으로 소개된다 <span class="tag">확인</span></td><td>부산시 지질공원, 여행 가이드 요약</td></tr>
+        <tr><th scope="row">북문</th><td>해발 약 595m. 1989년 복원으로 소개된다 <span class="tag">확인</span>. 고당봉과 금샘 쪽 길의 출발점</td><td>부산일보 근교산, 위키류</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">문루 모양은 한눈에 비교되도록 사진 세 장을 나란히 둔다. 동문은 돌계단 위 아치형 문 위로 누각이 올라 있고 붉은 깃발이 보인다. 북문은 돌 성벽 한가운데 네모난 문 위에 누각이 있다. 남문 사진은 안개 속에서 큰 돌을 쌓은 성벽과 그 위 누각이 보인다. 서문은 이 자료에 사진이 없다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/east-gate.jpg" width="1920" height="1440" loading="lazy" alt="돌계단과 아치형 문 위에 누각이 올라선 동문과 붉은 깃발">
+      <figcaption>동문(2018). 돌계단 위 아치형 문과 누각, 붉은 깃발.
+        <span class="credit">사진: Christophe95 · CC BY-SA 4.0 · 2018</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/north-gate.jpg" width="1920" height="1440" loading="lazy" alt="돌 성벽 가운데 네모난 문과 그 위 누각, 앞쪽의 흙길">
+      <figcaption>북문(2018). 성벽 가운데 네모난 문과 누각.
+        <span class="credit">사진: Christophe95 · CC BY-SA 4.0 · 2018</span></figcaption>
+    </figure>
+  </div>
+  <figure>
+    <img src="photos/south-gate.jpg" width="1920" height="1440" loading="lazy" alt="안개 속에 큰 돌로 쌓은 성벽과 문 위의 누각">
+    <figcaption>남문(2018). 안개 속에서도 큰 돌을 쌓은 성벽과 누각이 보인다.
+      <span class="credit">사진: Christophe95 · CC BY-SA 4.0 · 2018</span></figcaption>
+  </figure>
+  <p class="col"><strong>망루.</strong> 1872년 지도에 12개의 망루가 그려져 있고(백과), 지금 복원된 것은 제1~4망루로 소개된다 <span class="tag">확인</span>. 제3망루는 동문에서 북쪽으로 약 1km, 정면 2칸·측면 1칸의 맞배지붕이라고 하나 원문은 확인하지 못했다 <span class="tag">확인 필요</span>. 제4망루는 동문에서 원효봉으로 가는 길에 지난다(부산일보 근교산). 성문이 사람과 물자가 드나드는 문이라면 망루는 멀리 살피는 자리다. 능선 위에서 각 망루가 서로 보이는지 확인하는 것이 걷기의 재미다. 이 부분은 직접 걸으며 확인해 말한다.</p>
+
+  <h3 id="s3-4">주제 4. 산성마을과 막걸리</h3>
+  <p class="col">산성마을은 금성동 일대로, 공해·중리·죽전 마을을 아우른다고 소개된다 <span class="tag">확인</span>. 농촌진흥청 웹진은 해발 약 400m의 분지이고 평지보다 2~3도 낮으며 녹지가 90% 이상이라고 쓴다. 이 마을을 대표하는 것이 금정산성 막걸리다. 흑염소불고기가 향토 음식으로 소개되지만 유래와 공식 지정은 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+  <figure>
+    <img src="photos/village.jpg" width="1920" height="1280" loading="lazy" alt="해 질 녘 산 아래 노란 지붕 건물과 집들이 있는 마을, 뒤로 뾰족한 봉우리">
+    <figcaption>해 질 녘의 산성마을(2011). 노란 지붕 건물과 집들, 뒤로 뾰족한 봉우리.
+      <span class="credit">사진: Kevin Rawlings · CC BY-SA 4.0 · 2011</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">쟁점</th><th scope="col">설명 A</th><th scope="col">설명 B</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">‘민속주 1호’ 지정</th><td>1979년. 200여 민속·토속주 중 처음 등록(농촌진흥청 웹진)</td><td>1980년. 제도 신설과 함께 지정(아시아투데이, 검색 요약)</td></tr>
+        <tr><th scope="row">기원</th><td>조선 초 화전민이 누룩을 만들어 생계를 이었다(농촌진흥청 웹진)</td><td>숙종 때 성을 쌓던 석공들의 새참술에서 비롯했다(검색 요약)</td></tr>
+        <tr><th scope="row">누룩</th><td>발로 밟아 빚는 전통 방식, 약 500년 전승으로 소개(농촌진흥청 웹진)</td><td>제조 약 45~50일(검색 요약)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 막걸리 이야기</h4>
+    <p>지정 연도는 1979년과 1980년으로, 기원은 화전민 설과 석공 설로 갈린다. 두 기원 모두 사료 근거를 확인하지 못했으므로 “전해진다”라고만 말한다. 박정희 대통령 일화가 소개되지만 근거를 확인하지 못했다. 양조장 주소도 자료마다 달라(산성로 453, 마을 주소 땅곡길 2) 방문 전 확인한다 <span class="tag">확인 필요</span>.</p>
+  </div>
+
+  <h3 id="s3-5">주제 5. 금샘과 금정산이라는 이름</h3>
+  <p class="col">금샘은 고당봉 남동쪽 바위 꼭대기에 고인 물이다. 부산시 지질공원 안내는 금빛 물고기가 하늘에서 내려와 놀았다는 전설과, 물이 마르지 않는다는 이야기를 함께 싣는다. 북문에서 고당봉 쪽으로 300여 m 오른 뒤 100여 m 내려간다고 소개된다 <span class="tag">확인</span>. 금정산의 최고봉 고당봉은 해발 801.5m(경향신문)로 쓰는 곳이 많고, 부산일보 근교산은 800.8m라는 수치를 쓰나 금정산 전체에 대한 수치로 읽힌다 <span class="tag">확인</span>.</p>
+  <figure>
+    <img src="photos/geumsaem.jpg" width="1280" height="853" loading="lazy" alt="큰 바위 꼭대기의 움푹 팬 자리에 물이 고인 금샘과 뒤쪽 산 능선">
+    <figcaption>큰 바위 꼭대기의 움푹 팬 곳에 물이 고인 금샘(2013, 국가유산청 제공).
+      <span class="credit">사진: Korea Heritage Service · CC BY-SA 4.0 · 2013</span></figcaption>
+  </figure>
+  <p class="col"><strong>범어사와의 연결.</strong> 금샘의 금빛 물고기 이야기가 범어사 창건 전설과 이어진다는 설명이 흔히 따라붙는다. 이 자료에서는 그 원문을 직접 확인하지 못했으므로 범어사 자료의 해당 대목과 맞춰 읽고 말한다 <span class="tag">확인 필요</span>. 금(金)과 정(井, 우물)이라는 한자가 금샘에서 왔다는 풀이도 마찬가지로 이 자료의 근거 범위 밖이다. 북문에서 범어사로 내려가는 길은 있으며, 범어사 쪽은 1호선 범어사역과 90번 버스로 닿는다(부산시 지질공원).</p>
+  <div class="note col">
+    <h4>금샘 접근은 막혀 있었다</h4>
+    <p>부산일보 근교산(2025년 11월 19일 기사)은 추락 사고로 금샘 출입이 금지되었고 보수 뒤 개방 예정이라고 전한다. 현재 상태는 확인하지 못했다 <span class="tag">확인 필요</span>. 일정에 금샘을 넣는다면 개방 여부부터 확인하고, 아니면 사진과 이야기로 대신한다.</p>
+  </div>
+
+  <h3 id="s3-6">주제 6. 2026년 금정산국립공원</h3>
+  <figure>
+    <img src="photos/spring-ridge.jpg" width="1920" height="1282" loading="lazy" alt="바위가 드러난 능선과 초록으로 덮인 산비탈">
+    <figcaption>금정산성의 봄(2016). 바위 능선과 초록 산비탈.
+      <span class="credit">사진: 손묵광 · CC BY-SA 4.0 · 2016</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">지정 의결</th><td>2025년 10월 31일, 제144차 국립공원위원회</td><td>경향신문. 정부 브리핑 보도자료는 11월 1일자</td></tr>
+        <tr><th scope="row">관리 시작</th><td>2026년 3월 3일, 24번째 국립공원으로 소개 <span class="tag">확인</span></td><td>브런치 글(2차), KNN은 “올해 3월 국립공원으로 지정”</td></tr>
+        <tr><th scope="row">면적</th><td>66.869㎢(경향신문) 또는 66.859㎢(정부 브리핑)</td><td>자료마다 다름</td></tr>
+        <tr><th scope="row">성격</th><td>부산 6개 자치구 78%·양산 22%, 도심형 국립공원 국내 최초</td><td>경향신문</td></tr>
+        <tr><th scope="row">탐방객</th><td>연 약 300만 명, 400만 명 전망</td><td>전자신문, 경향신문</td></tr>
+        <tr><th scope="row">규칙</th><td>지정 뒤 흡연·음주·야영 제한 강화. 캠핑장·주차장·공중화장실 신설 예정</td><td>전자신문, 정부 브리핑</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 국립공원 지정일과 면적</h4>
+    <p>지정 의결은 회의 당일 10월 31일(경향신문)이 다수이고, 정부 브리핑 보도자료는 11월 1일자라 하루 차이가 난다. 면적도 66.869㎢와 66.859㎢로 갈린다. 관리 시작 3월 3일은 공단 공식 고시 원문을 확인하지 못했다. 손님에게는 “2025년 가을 지정이 의결되고 2026년 3월부터 국립공원으로 관리된다”까지 말한다.</p>
+  </div>
+  <p class="col"><strong>케이블카의 미래.</strong> 금강공원 케이블카는 국립공원 지정 뒤 ‘정비·교체’ 가능성이 시장 발언으로 언급되었으나 조건부이고 일정은 없다(파이낸셜뉴스 2025년 12월 2일). 금강공원 재정비 민간 제안에는 케이블카를 곤돌라로 현대화하는 안이 있다고 소개되며, 확정 일정은 확인하지 못했다 <span class="tag">확인 필요</span>. 손님이 “케이블카는 계속 있나요”라고 물으면 현재 운행 여부는 방문 전에 확인하고, 미래는 논의 중이라고만 답한다.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">금강공원에서 케이블카로 올라 남문을 거쳐 성벽을 따라 동문까지 걷고, 산성마을로 내려오는 순서를 가정했다. 케이블카 상부에서 남문까지 도보 약 20분(여행 가이드 요약)만 근거가 있고, 나머지 구간의 거리와 시간은 이 자료에 없다. 아래 시간은 모두 가정이며 출장 전에 지도·공식 탐방 안내로 확인한다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 금강공원 케이블카 하부 정류장</h3>
+  <figure>
+    <img src="photos/cable-car.jpg" width="1280" height="1932" loading="lazy" alt="정류장에 서 있는 노랑색과 빨강색 케이블카 캐빈">
+    <figcaption>금강공원 정류장에 선 노랑·빨강 케이블카 캐빈(2008).
+      <span class="credit">사진: Honza Soukup from Czech Republic · CC BY 2.0 · 2008</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 정류장에 선 노랑·빨강 캐빈. 금강공원은 동래구 우장춘로 155에 있고 입장은 무료, 케이블카만 유료로 소개된다 <span class="tag">확인</span>.</li>
+    <li><strong>이어지는 이야기:</strong> 케이블카는 1966년 개통으로 소개되며, 상부는 해발 약 540m다(부산시 지질공원). 국립공원 지정 뒤 교체 논의(3절 주제 6).</li>
+    <li><strong>다음 자리로:</strong> “이 케이블카가 우리를 540m 높이까지 올려 줍니다. 나머지는 걸어서 성으로 갑니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 케이블카 상부에서 남문으로</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 산 위에서 내려다보이는 도시, 숲길. 걷기는 가정으로 약 20분(상부에서 남문, 여행 가이드 요약) <span class="tag">확인</span>.</li>
+    <li><strong>이어지는 이야기:</strong> 왜 산 위에 성을 쌓았나, 양란과 숙종(2절, 3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “곧 큰 돌로 쌓은 성문이 나옵니다. 이 성의 네 문 중 하나입니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 남문과 능선 성벽</h3>
+  <figure>
+    <img src="photos/rock-ridge.jpg" width="1920" height="1272" loading="lazy" alt="바위 봉우리들이 솟은 금정산 능선과 덤불">
+    <figcaption>바위 봉우리들이 솟은 금정산 능선(2008).
+      <span class="credit">사진: Honza Soukup · CC BY 2.0 · 2008</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 단층 익공 문루가 얹힌 남문, 능선을 따라 이어진 돌 성벽, 바위 봉우리들(3절 주제 3).</li>
+    <li><strong>이어지는 이야기:</strong> ‘국내 최대’라는 말, 17~18.8km(3절 주제 2). 1707년 중성(2절).</li>
+    <li><strong>다음 자리로:</strong> “이제 성벽을 따라 동쪽으로 걷습니다. 중간에 망루가 보이면 사진을 찍어 두세요.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 능선 위 망루와 동문</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 망루와 동문. 동문은 해발 415m 고개에 있다. 남문에서 동문까지 거리와 시간은 이 자료에 없다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>이어지는 이야기:</strong> 동문은 1806년 오한원이 새로 지었다(2절). 복원의 역사, 서문의 논란(2절, 3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “여기서 성 안쪽 마을로 내려갑니다. 막걸리로 유명한 산성마을입니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 산성마을</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 산 아래 분지에 모인 집들과 건물, 뒤로 솟은 봉우리. 동문 입구 정류장은 해발 약 380m다.</li>
+    <li><strong>이어지는 이야기:</strong> 산성마을과 막걸리, 지정 연도와 기원의 엇갈림(3절 주제 4).</li>
+    <li><strong>마무리:</strong> “이 막걸리는 금정산의 맑은 물과 누룩으로 빚습니다. 성벽이 지켜 준 마을의 맛입니다. 걸어서 내려가기보다 마을버스 1번을 이용하면 됩니다.” (마을버스 1번 ‘공해마을’은 부산시 지질공원 안내의 공식 교통편이다.)</li>
+  </ul>
+
+  <div class="note col">
+    <h4>다른 코스</h4>
+    <p>동문에서 고당봉을 거쳐 범어사로 내려가는 약 9km, 약 5시간 코스가 부산일보 근교산에 소개된다(동문 입구 → 동문 → 나비암 → 대통령바위 → 제4망루 → 원효봉 → 북문 → 고당봉 → 북문 → 마당바위 → 금강암 → 범어사 정류장). 바위 이름은 기사 요약이라 현장 표기를 확인한다. 코리아타임스는 북문~고당봉~동문~원효봉~제3망루~남문의 약 13km 코스를 제1코스, 남문에서 케이블카를 타는 것을 제2코스로 소개했다. 공식 코스 번호와 거리표(국립공원공단)는 확인하지 못했다 <span class="tag">확인 필요</span>. 범어사로 내려가면 거기서부터는 별도의 범어사 자료로 이어서 말한다.</p>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “금정산성은 왜 ‘국내 최대의 산성’이라고 불리고, 그 말은 어디까지 맞을까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>금정산성은 임진왜란·병자호란 뒤인 숙종 때(1701~1703) 쌓았다고 기록되는 사적 제215호 산성이다. 부산시 안내는 “한국에서 가장 큰 산성”이라고 소개하고 백과는 축조와 변천 과정이 뚜렷이 확인되는 국내 최대 규모라는 취지로 서술하지만, 성벽 길이가 17~18.8km로 갈리고 비교 기준(길이인지 면적인지)을 밝힌 공식 비교표는 찾지 못했다. 그래서 “국내에서 가장 규모가 큰 산성으로 알려져 있다”로 말하는 것이 맞다. 일제강점기를 지나며 훼손되었고 1970년대부터 성문과 망루를 복원해 왔으며, 2026년에는 국립공원이 되었다. (근거: 2절, 3절 주제 2)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“지금 올라오신 이 능선을 따라 돌 성벽이 이어집니다. 금정산성입니다. 사적 제215호이고, 한국에서 가장 큰 산성으로 알려진 곳입니다. 길이가 약 17킬로미터에서 19킬로미터에 가깝다고 하는데, 자료마다 숫자가 조금 다릅니다. 임진왜란과 병자호란을 겪은 뒤 산 위에 이렇게 큰 성을 쌓았다는 사실만으로도, 그때 사람들이 얼마나 절실했는지 짐작할 수 있습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“여기가 금정산성입니다. 부산 금정구의 금정산 능선을 따라 쌓은 조선시대 산성으로, 1971년에 사적 제215호가 되었습니다. 임진왜란과 병자호란을 겪은 뒤인 숙종 때, 1701년부터 1703년 사이에 쌓았다고 문헌에 기록되어 있습니다. <span class="tag">줄일 때 생략</span> 1667년에도 수리를 건의한 기록이 있어서, 그 전에 이미 성이 있었다고 봅니다. 누가 이끌었는지는 자료마다 달라 한 사람으로 단정하기 어렵습니다.</p>
+    <p>이 성을 ‘국내 최대’라고 부릅니다. 부산시도 한국에서 가장 큰 산성이라고 소개합니다. 성벽 길이는 약 17킬로미터에서 18.8킬로미터로, 자료에 따라 조금씩 다릅니다. 무엇을 기준으로 가장 크다고 하는지 공식 비교표는 아직 찾지 못했습니다. 그래서 저는 ‘국내에서 가장 규모가 큰 산성으로 알려져 있다’고 말씀드립니다. <span class="tag">줄일 때 생략</span> 1707년에는 동래부사 한배하가 안쪽에 중성을 쌓아 성을 남북으로 나누었습니다.</p>
+    <p>성에는 동문, 서문, 남문, 북문 네 개의 문이 있습니다. 지금 보시는 문루들은 대부분 1970년대 이후에 복원한 것입니다. 일제강점기를 지나며 성곽 많은 부분이 사라졌기 때문입니다. 서문은 원형과 다르게 복원되었다는 지적도 있습니다. 복원은 끝난 일이 아니라 지금도 고쳐 가는 일입니다.</p>
+    <p><span class="tag">줄일 때 생략</span> 성 안쪽에는 산성마을이 있습니다. 이곳 막걸리는 한국에서 처음 ‘민속주’로 등록된 술로 알려져 있습니다. 1979년이라는 설과 1980년이라는 설이 있습니다.</p>
+    <p>그리고 올해 3월부터 금정산은 국립공원으로 관리되고 있습니다. 24번째 국립공원이고, 도시 안에 있는 국립공원으로는 한국에서 처음이라고 합니다. 오늘 걸으신 이 길이 부산 시민 수백만 명이 찾는 산길이기도 합니다.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>정말 한국에서 제일 큰 산성인가요?</td><td>부산시가 “한국에서 가장 큰 산성”이라고 소개하고, 백과도 국내 최대 규모의 취지로 서술합니다. 다만 기준과 비교표는 확인하지 못해 ‘알려져 있다’고 말합니다.</td><td>세계에서는 몇 위? → 비교 근거를 확인하지 못했다. 모른다고 답한다. 길이가 몇 km? → 약 17~18.8km, 자료마다 다르다.</td></tr>
+        <tr><td>언제 누가 지었나요?</td><td>숙종 때인 1701~1703년, 임진·병자 양란 뒤에 쌓았다고 기록됩니다.</td><td>누가 책임졌나? → 조태동(영문 위키)과 박태항(한국어 위키) 두 설이 있고 확정하지 못했다.</td></tr>
+        <tr><td>국립공원이 됐다던데요?</td><td>예. 2025년 10월 31일 지정이 의결되었고 2026년 3월 3일부터 국립공원공단이 관리한다고 소개됩니다.</td><td>입장료는? → 국립공원 입장료 언급은 찾지 못했다. 성곽·탐방은 무료라는 취지의 안내가 있으나 공식 확인은 못 했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>케이블카를 타면 어디까지 가나요?</td><td>해발 약 540m의 상부 정류장입니다. 남문까지 도보 약 20분으로 소개됩니다.</td><td>요금은? → 자료마다 다르다(6절 표). 방문 전 공식 확인 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>막걸리가 진짜 ‘민속주 1호’인가요?</td><td>한국에서 처음 등록된 민속주로 소개됩니다.</td><td>언제? → 1979년(농촌진흥청 웹진)과 1980년(언론)으로 갈린다.</td></tr>
+        <tr><td>서문은 왜 새것 같나요?</td><td>1973년에 복원했고, 남한산성 등을 본뜬 복원이라 원형과 다르다는 지적이 있습니다(부산일보 2015).</td><td>그럼 가짜인가? → 복원은 원형을 되살리려는 작업이고, 복원의 한계도 함께 말할 수 있다. 재보수 결과는 확인하지 못했다.</td></tr>
+        <tr><td>금샘에 올라가 볼 수 있나요?</td><td>2025년 11월 기사 기준으로 추락 사고 뒤 출입이 금지되었고 보수 뒤 개방 예정이라고 했습니다.</td><td>지금은? → 현재 상태를 확인하지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">케이블카를 타고 올라 남문·동문·산성마을까지 보는 약 3시간 코스를 가정하고, 20분이 줄어든 경우를 함께 준비한다. 케이블카 상부에서 남문까지 약 20분을 뺀 시간은 모두 가정이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 약 3시간(가정)</th><th scope="col">20분 단축, 약 2시간 40분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤</td><td>①→②→③→⑤. 능선 걷기는 남문 주변까지만 하고 동문은 생략</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>③ 남문 앞 성벽에서</td><td>② 상부 정류장에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>중성, 오한원 중수 연도, 망루 복원, 막걸리 지정 연도·기원</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>역사</td><td>③ 남문과 성벽, ④ 동문</td><td>양란 뒤 축성, 복원의 역사, ‘국내 최대’의 근거와 한계</td></tr>
+        <tr><td>등산·풍경</td><td>③~④ 능선, 북문·고당봉 쪽(체력이 되면)</td><td>바위 능선, 조망, 금샘 전설</td></tr>
+        <tr><td>먹거리·마을</td><td>⑤ 산성마을</td><td>막걸리와 누룩, 흑염소불고기(유래 확인 필요)</td></tr>
+        <tr><td>체력이 약한 손님</td><td>① 케이블카, ② 상부와 남문 근처</td><td>상부에서 남문까지 약 20분만 걷는 짧은 코스. 나머지는 사진과 이야기로 대신</td></tr>
+        <tr><td>범어사에 관심</td><td>북문에서 범어사로 내려가는 길</td><td>금샘 전설과 범어사 창건 전설의 연결(범어사 자료에서 맞춤)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·날씨</h3>
+  <ul class="col">
+    <li>하차: 케이블카 이용이면 금강공원 쪽에서, 버스 이용이면 203번 ‘동문’·‘남문’ 정류장에서 내린다(부산시 지질공원 영문 안내). 대형 차량의 승하차 위치와 주차는 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>대기: 케이블카 줄은 주말과 단풍철에 길어질 수 있다고 가정한다. 이 자료에 대기 시간 근거는 없다.</li>
+    <li>재집결: 장소와 시간은 근거가 없는 값이다. 가정으로 “하산 지점 정류장 앞, 하산 예정 10분 전”을 제안하며 현장에서 정한다 <span class="tag">확인 필요</span>.</li>
+    <li>우천: 능선 성벽 구간은 미끄럽고 안개가 낄 수 있다(3절 남문 사진은 안개 낀 모습). 비 오는 날은 산성마을과 상부 정류장 주변 위주로 줄인다.</li>
+    <li>겨울 결빙: 금정산 대상의 공식 결빙·입산통제 고시는 찾지 못했다. 국립공원공단 겨울철 자연재난 대책기간이 2026년 11월 15일~2027년 3월 15일(전국 공통)이라고만 소개된다 <span class="tag">확인 필요</span>.</li>
+    <li>화장실·식사: 국립공원 계획에 공중화장실 신설이 담겼으나 현재 위치별 현황은 확인하지 못했다. 식사는 산성마을 식당 이용을 가정한다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><td>케이블카 운행</td><td>3~10월 평일 09:30~17:30·주말 ~18:00, 11월 평일 10:00~17:30, 12~2월 평일 10:00~17:00·주말 09:30~17:30, 월요일 휴무(ktriptips). 부산시 영문 안내는 09:00~18:00 <span class="tag">확인 필요</span></td><td>금강공원 케이블카 문의 051-552-1761, 금강공원 운영처 공식 사이트</td><td>2026-12-10</td></tr>
+        <tr><td>케이블카 요금</td><td>대인 왕복 9,000원·편도 6,000원 또는 왕복 11,000원·편도 7,000원(ktriptips 두 표 병기). 부산시 영문(구정보 추정)은 왕복 6,000원·편도 3,500원 <span class="tag">확인 필요</span></td><td>금강공원 운영처 공식 사이트</td><td>2026-12-10</td></tr>
+        <tr><td>케이블카 휴무·운휴</td><td>월요일 휴무. 2026년 운휴 공지는 찾지 못했다 <span class="tag">확인 필요</span></td><td>금강공원 케이블카 문의 051-552-1761</td><td>2026-12-10</td></tr>
+        <tr><td>금강공원</td><td>입장 무료(케이블카만 유료)로 소개. 금강식물원은 월요일 휴무·성인 1,000원 <span class="tag">확인 필요</span></td><td>금강공원 운영처</td><td>2026-12-10</td></tr>
+        <tr><td>성곽 관람료</td><td>성곽·탐방은 무료라는 취지의 안내. 국립공원 입장료 언급은 없음 <span class="tag">확인 필요</span></td><td>금정산국립공원사무소(전화번호 <span class="tag">확인 필요</span>)</td><td>2026-12-10</td></tr>
+        <tr><td>교통(공식)</td><td>1호선 온천장역 5번 출구 → 203번 ‘동문’·‘남문’. 90번 ‘범어사 매표소’. 금정구 마을버스 1번 ‘공해마을’. 2호선 화명역 4번 출구. 승용차는 노포IC → 범어사. 출구 번호를 3번으로 쓰는 안내도 있다 <span class="tag">확인 필요</span></td><td>부산시 지질공원 영문 안내</td><td>2026-12-10</td></tr>
+        <tr><td>금샘·탐방로 통제</td><td>금샘 출입금지(2025-11 기사). 기존 약 700개 탐방로 중 500개 폐쇄 예정이라는 보도와 폐쇄 결정 언급이 없는 글이 엇갈린다 <span class="tag">확인 필요</span></td><td>금정산국립공원사무소</td><td>2026-12-10</td></tr>
+        <tr><td>주차·화장실</td><td>국립공원 계획상 신설 예정. 현재 현황 <span class="tag">확인 필요</span></td><td>금정산국립공원사무소</td><td>2026-12-10</td></tr>
+        <tr><td>금정산성축제</td><td>2026년 10월 16~18일로 소개(검색 요약). 2027년 일정 <span class="tag">확인 필요</span></td><td>금정구청</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">확인일: 2026년 12월 10일. 케이블카 시간과 요금은 자료가 엇갈리고 국립공원 지정 뒤 시설 논의도 진행 중이라, 방문 직전 공식 안내를 다시 확인한다.</p>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <p class="col">부산시 지질공원 영문 안내의 표기를 우선하고, 성곽 용어는 백과 영역 요약 기준이다. 공식 표기는 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>금정산성</td><td>Geumjeongsanseong Fortress (Geumjeong Fortress)</td></tr>
+        <tr><td>금정산</td><td>Mt. Geumjeongsan</td></tr>
+        <tr><td>금정산국립공원</td><td>Geumjeongsan National Park (24th national park)</td></tr>
+        <tr><td>금강공원</td><td>Geumgang Park</td></tr>
+        <tr><td>금샘</td><td>Geumsaem Spring</td></tr>
+        <tr><td>고당봉</td><td>Godangbong Peak</td></tr>
+        <tr><td>범어사</td><td>Beomeosa Temple</td></tr>
+        <tr><td>동문 · 남문 · 북문 · 서문</td><td>East Gate · South Gate · North Gate · West Gate</td></tr>
+        <tr><td>성문 · 문루</td><td>Gate · Gate tower</td></tr>
+        <tr><td>망루</td><td>Watchtower</td></tr>
+        <tr><td>중성</td><td>Middle wall</td></tr>
+        <tr><td>여장</td><td>Parapet</td></tr>
+        <tr><td>암문 · 수구문</td><td>Hidden gate · Drainage gate</td></tr>
+        <tr><td>산성 · 사적</td><td>Mountain fortress · Historic Site</td></tr>
+        <tr><td>산성마을</td><td>Sanseong Village</td></tr>
+        <tr><td>막걸리 · 누룩</td><td>Makgeolli (rice wine) · Nuruk (fermentation starter)</td></tr>
+        <tr><td>케이블카</td><td>Cable car</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 금정산성을 언제, 왜 쌓았다고 하나?</summary>
+    <p>숙종 때인 1701~1703년, 임진왜란과 병자호란 뒤의 방어를 위해 쌓았다고 기록된다. 1667년에 이미 수리를 건의한 기록이 있어 그 전에도 성이 있었다. 이끈 인물은 조태동과 박태항 두 설이 있다. (근거: 2절, 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>2. ‘국내 최대 산성’이라는 말은 어디까지 맞을까?</summary>
+    <p>부산시 영문 안내와 백과가 국내 최대 규모라고 소개하지만 길이가 17~18.8km로 갈리고 기준을 밝힌 공식 비교표가 없다. 그래서 “국내에서 가장 규모가 큰 산성으로 알려져 있다”로 말한다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>3. 성이 무너졌다가 다시 세워진 과정을 연도로 말해 보자.</summary>
+    <p>1707 한배하 중성 → 1774 폐지(소개) → 1806 안팎 오한원 중수·동문 신축 → 일제강점기 훼손 → 1971 사적 지정 → 1970년대 동·남·서문 복원 → 1989 북문 복원 → 2000년대 망루 복원. (근거: 2절 연표)</p>
+  </details>
+  <details class="col">
+    <summary>4. 네 성문 가운데 복원 논란이 있는 문과 그 이유는?</summary>
+    <p>서문이다. 1973년 복원했는데 남한산성 등을 본뜬 복원이라 원형과 달라 해체 재보수 계획이 있다고 2015년 부산일보가 보도했다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>5. 산성마을 막걸리의 ‘민속주 1호’에 대해 확인된 것과 엇갈리는 것은?</summary>
+    <p>한국에서 처음 등록된 민속주로 소개된다. 지정 연도는 1979년과 1980년으로, 기원은 화전민 설과 석공 설로 갈리며 모두 사료 근거를 확인하지 못했다. (근거: 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>6. 2026년 금정산에는 어떤 일이 있었나?</summary>
+    <p>2025년 10월 31일 국립공원 지정이 의결되었고 2026년 3월 3일부터 24번째 국립공원으로 관리된다고 소개된다. 도심형 국립공원은 국내 처음이고 흡연·음주·야영 제한이 강화되었다. (근거: 3절 주제 6)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 부산역사문화대전·국가유산포털·금정구청·국립공원공단 원문은 이번 조사에서 직접 읽지 못했고, 방문 전에 이 곳들을 직접 확인하기를 권한다. 출처끼리 다른 내용은 본문에 <span class="tag">확인</span>으로 표시했다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>금정산성 개요, 사적 지정, 1667·1701~1703·1707·1806 연혁, 성문, 망루, 중성</td><td><a href="https://encykorea.aks.ac.kr/Article/E0007964">한국민족문화대백과사전 ‘금정산성’</a></td></tr>
+        <tr><td>금정산성부설비, 1808년, 기념물 지정</td><td><a href="https://encykorea.aks.ac.kr/Article/E0007965">한국민족문화대백과사전 ‘금정산성부설비’</a></td></tr>
+        <tr><td>영문 개요, 성벽 길이, 면적, 동·남문, 금샘, 케이블카 상부, 교통</td><td><a href="https://www.busan.go.kr/geopark_en/geumjeongsan">부산시 지질공원 영문 ‘Geumjeongsan’</a></td></tr>
+        <tr><td>산성마을 환경, 막걸리 민속주 지정과 기원, 누룩</td><td><a href="https://rda.go.kr/webzine/2023/06/sub4-1.html">농촌진흥청 웹진(2023. 6.)</a></td></tr>
+        <tr><td>국립공원 지정 의결, 면적, 도심형, 탐방객, 고당봉 801.5m</td><td><a href="https://www.khan.co.kr/article/202510311659001/">경향신문(2025. 10. 31.)</a></td></tr>
+        <tr><td>국립공원 면적(66.859㎢), 공원계획(캠핑장·주차장·화장실)</td><td><a href="https://www.korea.kr/briefing/policyBriefingView.do?newsId=156724525">정책브리핑(2025. 11. 1.)</a></td></tr>
+        <tr><td>케이블카 정비·교체 언급</td><td><a href="https://www.fnnews.com/news/202512021905143716">파이낸셜뉴스(2025. 12. 2.)</a></td></tr>
+        <tr><td>동문~고당봉~범어사 코스, 북문·동문 해발, 금샘 출입금지</td><td><a href="https://v.daum.net/v/9NyAn2UZCD">부산일보 근교산(2025. 11. 19., 다음 뉴스)</a></td></tr>
+        <tr><td>서문 복원, 보수 비용, 재보수 계획</td><td><a href="https://www.busan.com/view/busan/view.php?code=20150930000070">부산일보(2015)</a></td></tr>
+        <tr><td>범어사 경유 탐방객 비율, 지정 뒤 규칙</td><td><a href="https://www.etnews.com/20260319000159">전자신문(2026. 3. 19.)</a></td></tr>
+        <tr><td>2026년 3월 국립공원 지정·관리</td><td><a href="https://news.knn.co.kr/news/article/192136">KNN(2026. 9. 8.)</a></td></tr>
+        <tr><td>코스 안내, 24번째 국립공원</td><td><a href="https://koreatimes.co.kr/lifestyle/travel-food/20260905/busan-tourism-urban-national-park-attracts-diverse-hikers">코리아타임스(2026. 9. 5.)</a></td></tr>
+        <tr><td>케이블카 운행·요금, 금강공원</td><td><a href="https://www.ktriptips.com/kor/tourspot/127445">ktriptips ‘금강공원’</a></td></tr>
+        <tr><td>관리 시작 3월 3일(블로그, 2차 자료)</td><td><a href="https://brunch.co.kr/@busanflow/51">브런치 @busanflow</a></td></tr>
+        <tr><td>폐지·복원 연도, 인물 설(위키류)</td><td><a href="https://ko.wikipedia.org/wiki/금정산성">한국어 위키 ‘금정산성’</a> · <a href="https://en.wikipedia.org/wiki/Geumjeongsanseong">영문 위키 ‘Geumjeongsanseong’</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 Wikimedia Commons와 국가유산청 제공 자료이며, 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>성문과 능선의 성벽</td><td>Justin Holzworth from Busan, South Korea</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Geumjeong_Fortress_(4496948156).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>능선 위 성곽 길</td><td>Honza Soukup</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Geumjeongsanseong.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>동문</td><td>Christophe95</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Geumjeong_Fortress_East_Gate.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>북문</td><td>Christophe95</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Geumjeong_Fortress_North_Gate.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>남문</td><td>Christophe95</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Geumjeong_Fortress_South_Gate.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>산성마을</td><td>Kevin Rawlings</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Sanseong,_Geumjeong-dong,_Busan,_South_Korea.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>금샘</td><td>Korea Heritage Service</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EA%B8%88%EC%A0%95%EC%82%B0_%EA%B8%88%EC%83%98.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>금정산성의 봄 능선</td><td>손묵광</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EA%B8%88%EC%A0%95%EC%82%B0%EC%84%B1%EC%9D%98_%EB%B4%84.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>금강공원 케이블카</td><td>Honza Soukup from Czech Republic</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Cable_car_from_Geumgang_Park_(3118300315).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>금정산 바위 능선</td><td>Honza Soukup</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Geumjeongsan,_Busan.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 부산 금정산성</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

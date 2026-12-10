@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="dongnae">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgtsy8t">
+<script src="../app/data.js?v=mxgtsy8t" defer></script>
+<script src="../app/app.js?v=mxgtsy8t" defer></script>
+<title>동래 — 관광가이드 교육자료 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 범어사 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">동래</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="dongnae">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">동래에는 가야 계통의 무덤과 조선의 읍성·관아, 오래된 온천이 모두 남아 있는데, 이 동네는 부산의 역사에서 어떤 자리였을까?</h1>
+  <p class="g-lede">머리 사진 가운데의 아치형 문과 그 위에 올라앉은 누각이다. 성벽을 따라 늘어선 돌 여장이 문 쪽으로 모이는 모양을 눈으로 따라가 보자. 이 문은 동래읍성의 북문이다. 지금 동래에서 읍성의 모습을 가장 또렷하게 보여 주는 장면이고, 이 성이 가진 이야기가 이 장 전체의 출발점이다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>동래성 전투: 1592년 4월 15일 동래성에서 왜군과 싸우다 부사 송상현이 순절했다.</span></summary><p>충렬사는 1605년 그를 모시려고 세운 사당이다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>동래읍성: 부산시 기념물 제5호로, 국가 사적이 아니다.</span></summary><p>현재 모습의 뼈대는 1731년 부사 정언섭이 크게 넓혀 쌓은 것이고, 1979년부터 복원이 이어졌다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>동래부: 조선 시대 동래 지방을 다스리던 관아로, 동래부 동헌의 대문과 건물이 지금도 남아 있다.</span></summary><p>도호부 승격은 1547년이다 [확인] .</p></details></li><li><details><summary><span class="g-num soft">4</span><span>복천동 고분군: 가야 계통의 무덤이 모인 유적으로, 1981년 사적으로 지정되었고 1996년 10월 5일 복천박물관이 열렸다.</span></summary></details></li><li><details><summary><span class="g-num soft">5</span><span>동래온천: 『삼국유사』에 신라 재상이 목욕했다는 기록이 있어 약 1,400년 역사로 소개된다.</span></summary><p>2026년 10월 1일 전국 4번째 온천도시로 지정되었다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 부산</p>
+  <h1>동래<small>가야 무덤과 조선의 읍성, 천 년 온천이 한 동네에 남은 곳</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="2400" height="1800" alt="돌로 쌓은 성벽 위 여장을 따라 내려다본 동래읍성 북문의 누각과 아치형 문">
+    <figcaption>성벽(여장)을 따라 내려다본 동래읍성 북문. 아치형 문 위에 누각이 올라가 있다.
+      <span class="credit">사진: Oh Dong-geon · CC BY-SA 3.0 · 2009</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 날짜가 달라 단정하지 말아야 할 내용이거나 검색 요약으로만 확인한 내용, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 1592년 4월의 동래성부터 2026년의 온천도시 지정까지 하나의 줄기로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">동래는 부산광역시 동래구 일대를 가리킨다. 이름은 신라 경덕왕이 757년 지명을 한자로 고칠 때 거칠산군을 동래군으로 바꾼 데서 비롯되었다고 소개된다 <span class="tag">확인</span>. 이 자료에서 다루는 곳은 여섯 군데다. 임진왜란의 격전지 동래읍성, 조선 시대 동래부의 관아였던 동래부 동헌, 지방 교육기관인 동래향교, 순절한 이들을 모신 충렬사, 가야 계통 무덤이 모인 복천동 고분군과 복천박물관, 그리고 신라 때부터 이름이 전해 온다는 동래온천이다. 조선 시대 동래는 정치·경제·문화의 중심지로 설명되지만, 1876년 개항 뒤에는 개항장이 된 부산 쪽으로 무게가 옮겨 갔다고 한다 <span class="tag">확인</span>.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>부산광역시 동래구. 도시철도 1·4호선 동래역, 4호선 수안역, 1호선 명륜역과 온천장 일대</td></tr>
+        <tr><th scope="row">동래읍성</th><td>부산광역시 기념물 제5호 ‘동래읍성지’(1972). 국가 사적이 아니다. 면적 103,647㎡</td></tr>
+        <tr><th scope="row">핵심 사건</th><td>1592년 4월 15일 동래성 전투, 부사 송상현 순절</td></tr>
+        <tr><th scope="row">복천동 고분군</th><td>1981년 사적 지정. 1996년 박물관 개관</td></tr>
+        <tr><th scope="row">동래온천</th><td>『삼국유사』의 신라 재상 입욕 기록으로 약 1,400년 역사를 말한다. 2026년 10월 1일 온천도시로 지정</td></tr>
+        <tr><th scope="row">입장료</th><td>복천박물관·읍성·향교·역사관·충렬사는 무료로 확인된다(2026년 12월 10일 기준). 온천 시설은 따로 낸다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">동래는 한 시대의 유적이 아니라 여러 시대의 흔적이 겹친 동네다. 아래 연표에서 해설의 줄기가 될 사건은 1592년, 1731년, 1876년이다. 서로 다른 자료가 연도를 다르게 적은 항목은 <span class="tag">확인</span>으로 표시하고 3절에서 비교한다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">가야·신라 시기</th></tr>
+        <tr><td class="year">1~6세기</td><td>복천동 고분군이 조성된 시기. 영문 백과는 1~6세기, 한국민족문화대백과는 ‘6세기 이전’으로 적는다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">682 또는 683</td><td>『삼국유사』에 신라 재상 충원공이 동래온천에서 목욕했다는 기록. 자료마다 연도가 다르다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">757</td><td>경덕왕이 지명을 한자로 고치며 거칠산군을 동래군으로 바꿈 <span class="tag">확인</span></td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">읍성과 임진왜란</th></tr>
+        <tr><td class="year">1387</td><td>읍성 축성 착수(8월 19일). 둘레 3,090척, 높이 13척</td></tr>
+        <tr><td class="year">1446</td><td>전기 읍성 둘레 3,092척, 높이 15척. 1387년 수치와 비슷해 혼동하기 쉽다</td></tr>
+        <tr><td class="year">1547</td><td>동래도호부로 승격 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1592. 4. 15.</td><td>동래성 전투, 부사 송상현 순절</td></tr>
+        <tr><td class="year">1599</td><td>도호부 복위(위키 계열 자료) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1605</td><td>부사 윤훤이 충렬사 창건. 향교도 이때 재건되었다고 한다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1607</td><td>왜관 설치. 1876년 폐쇄까지 약 270년 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1624</td><td>충렬사 사액</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">조선 후기의 읍성과 관아</th></tr>
+        <tr><td class="year">1626 또는 1636</td><td>동래부 동헌(충신당) 창건. 자료마다 다르다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1652</td><td>충렬사를 안락리로 옮기고 안락서원을 세움</td></tr>
+        <tr><td class="year">1731</td><td>부사 정언섭이 읍성을 마안산 능선까지 크게 넓혀 쌓음. 둘레 17,291척, 높이 17척</td></tr>
+        <tr><td class="year">1760</td><td>변박이 현존하는 동래부순절도를 다시 그림(원본은 1709년)</td></tr>
+        <tr><td class="year">1812 또는 1813</td><td>향교가 지금 자리로 이전 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1870 또는 1871</td><td>부사 정현덕이 성벽을 다시 수축 <span class="tag">확인</span></td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">개항, 철거, 복원</th></tr>
+        <tr><td class="year">1876</td><td>개항, 왜관 폐쇄, 옛 왜관 일대가 일본인 거류지가 됨 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1920년대</td><td>시구개정으로 평지의 성벽이 철거되고 격자 도로가 생김 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1963</td><td>동래부순절도 보물 제392호 지정</td></tr>
+        <tr><td class="year">1972</td><td>읍성지 부산시 기념물 제5호(6월 26일). 동헌과 충렬사도 이 무렵 시 문화재로 지정 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1979</td><td>동장대·서장대 복원 시작</td></tr>
+        <tr><td class="year">1981</td><td>복천동 고분군 사적 지정. 같은 해 온천지구 지정 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1991. 10.</td><td>허심청 개장 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1996. 10. 5.</td><td>복천박물관 개관</td></tr>
+        <tr><td class="year">2005~2008</td><td>수안역 공사 중 읍성 해자 발견, 다섯 차례 발굴. 인골 약 100구 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2011</td><td>동래읍성 임진왜란역사관 개관(수안역) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2026. 10. 1.</td><td>행정안전부가 동래온천지구를 전국 4번째 온천도시로 지정</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">가야와 신라 사이의 동래</h3>
+  <p class="col">복천동 고분군은 가야 계통 무덤이 모인 유적이고, 이 일대에는 신라 초기에 복속된 가야 계통 소국 거칠산국이 있었다고 본다. 거칠산국은 동래 부근으로 비정되며 내산국·장산국이라는 이칭이 전한다. 다만 거칠산국과 장산국이 같은 나라인지는 자료마다 다르다 <span class="tag">확인</span>. 757년 경덕왕이 거칠산군을 동래군으로 고쳤고, 이 이름이 지금까지 이어진다. <strong>지금 남은 것:</strong> 복천동의 무덤 언덕과 출토 유물, 그리고 ‘동래’라는 이름.</p>
+
+  <h3 id="s2-2">읍성이 선 까닭: 1387~1592</h3>
+  <p class="col">1387년 읍성 축성이 시작되고 1446년에는 둘레 3,092척의 전기 읍성이 있었다. 1547년 동래는 도호부로 올라섰다 <span class="tag">확인</span>. 읍성은 바닷가와 가까운 고을을 지키는 성이었다. <strong>지금 남은 것:</strong> 이 시기의 성벽 자체는 후기 확장과 복원에 덮여 있고, 기록으로 수치가 전해진다.</p>
+
+  <h3 id="s2-3">1592년 4월 15일: 동래성 전투</h3>
+  <p class="col">왜군이 침입한 1592년 4월, 동래성은 하루 만에 함락되었고 부사 송상현이 순절했다. 현재 전하는 동래부순절도는 이 전투를 그린 그림이다(3절). 전쟁 뒤 1599년 도호부가 복위되고 1605년에는 송상현을 모시는 충렬사가 세워졌다. <strong>해설의 줄기:</strong> 동래는 임진왜란의 상처와 기억이 모인 곳이다. <strong>지금 남은 것:</strong> 충렬사, 동래부순절도, 읍성 터의 해자와 임진왜란역사관.</p>
+
+  <h3 id="s2-4">왜관과 읍성 확장: 1607~1731</h3>
+  <p class="col">전쟁이 끝나고 1607년 왜관이 설치되어 1876년까지 약 270년 이어졌고, 조선 후기 동래부 업무의 대부분이 왜관 관련이었다고 한다 <span class="tag">확인</span>. 1731년 부사 정언섭이 읍성을 마안산 능선까지 포함하도록 대확장했다. 1547년 도호부 승격과 1731년 읍성 확장은 서로 다른 일이니 섞지 않는다. <strong>지금 남은 것:</strong> 북문과 성벽 터, 동래부 동헌.</p>
+
+  <h3 id="s2-5">개항과 성벽의 철거: 1876~1920년대</h3>
+  <p class="col">1876년 조일수호조규로 부산이 개항하고 옛 왜관이 일본인 거류지가 되자 동래의 정주 공간은 위축되고 중심이 개항장 부산으로 이동했다 <span class="tag">확인</span>. 1920년대 시구개정으로 평지 쪽 성벽이 철거되었다 <span class="tag">확인</span>. 아래 사진은 이 변화가 오기 전의 모습을 보여 준다.</p>
+  <figure>
+    <img src="photos/south-gate-1910.jpg" width="1920" height="1224" loading="lazy" alt="1910년경 사진엽서 속 동래읍성 남문. 돌 성문 위에 누각이 있고 문 앞에 사람들이 서 있다">
+    <figcaption>1910년경 사진엽서(흑백) 속 동래읍성 남문. 돌 성문 위 누각과 문 앞 사람들이 보인다. 남문 터의 표석은 지금 수안역 쪽에 있다.
+      <span class="credit">사진: 한국저작권위원회(기여: 부경근대사료연구소 김한근) · CC BY 4.0 · 1910</span></figcaption>
+  </figure>
+
+  <h3 id="s2-6">복원과 보존: 1972~2026</h3>
+  <p class="col">1972년 읍성지가 시 기념물이 되었고 1979년 동·서장대 복원으로 시작해 북장대·북문·인생문·옹성이 차례로 복원되었다. 2005년 수안역 공사에서 해자가 드러나 발굴이 이어졌다. 2008~09년 동래구가 국가 사적 지정을 추진했지만 이듬해 보류되었다. 그래서 지금도 읍성은 시 기념물 단계다. <strong>지금 남은 것:</strong> 복원 성벽과 문, 임진왜란역사관, 해마다 열리는 역사축제.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 1592년 동래성 전투와 송상현</h3>
+  <p class="col">임진왜란이 일어난 1592년 4월 15일 동래성이 함락되고 부사 송상현이 순절했다. 이 전투를 그린 그림이 <strong>동래부순절도</strong>다. 그림 속 송상현은 붉은 조복 차림으로 북쪽을 향해 단정히 앉아 있고, “죽기는 쉬워도 길을 빌리기는 어렵다”는 팻말이 함께 그려져 있다. 현재 전하는 그림은 1760년 변박이 1709년 원본을 다시 그린 것이고, 1963년 보물 제392호로 지정되어 육군박물관이 소장한다. 부산진 전투를 그린 부산진순절도는 보물 제391호라고 소개된다 <span class="tag">확인</span>. 송상현의 말을 한문으로 어떻게 옮기는지는 원문 대조를 하지 못했으니 해설에서는 한글 번역을 쓴다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">전투</th><td>1592년 4월 15일, 동래성 전투</td></tr>
+        <tr><th scope="row">그림</th><td>동래부순절도, 보물 제392호(1963). 현존본은 1760년 변박이 다시 그림</td></tr>
+        <tr><th scope="row">그림 속 장면</th><td>붉은 조복 차림의 송상현이 북향 단좌, “죽기는 쉬워도 길을 빌리기는 어렵다” 팻말</td></tr>
+        <tr><th scope="row">소장</th><td>육군박물관</td></tr>
+        <tr><th scope="row">혼동 주의</th><td>충북 청주의 송상현 충렬사는 별도 사당이다(충북 기념물). 동래의 충렬사와 구분한다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">송상현과 함께 싸운 이들을 모신 곳이 충렬사다. 1605년 부사 윤훤이 송상현의 사당으로 창건했고 1624년 사액을 받았다. 1652년 안락리로 옮기며 안락서원이 되었고, 1735년 통합되면서 윤흥신이 추가되었다. 정발도 합사되었다. 백과 항목은 37충신과 4충녀를 말하고 부속 사당이 8개라고 적는다.</p>
+  <figure>
+    <img src="photos/chungnyeolsa.jpg" width="1920" height="1536" loading="lazy" alt="높은 돌계단 위에 푸른 기와를 얹은 충렬사 본전">
+    <figcaption>높은 돌계단 위에 올라앉은 충렬사 본전. 지붕에 푸른 기와가 얹혀 있다.
+      <span class="credit">사진: Mykyta K. · CC BY-SA 4.0 · 2016</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>자료마다 다름: 충렬사 위패 수</h4>
+    <p>충렬사의 위패 수는 한국민족문화대백과 제향 항목이 91위(1976년 정화 뒤 75위, 1991년 13위, 1995년 3위가 더해진 값)라고 하고, 부산시 소개에는 93위로 나온다. 해설에서는 “90여 위”라고 말하고 근거를 함께 밝힌다. 주소는 안락동 충렬대로 347이며 일부 자료에서 ‘민락동’이라 쓴 것은 오기로 보인다 <span class="tag">확인</span>.</p>
+  </div>
+
+  <h3 id="s3-2">주제 2. 동래읍성의 모양과 남은 것</h3>
+  <p class="col">동래읍성은 전기 읍성(1387·1446)에서 1731년 정언섭의 대확장을 거쳐 후기 읍성이 되었다. 1731년의 확장은 마안산 능선을 성벽에 포함시킨 것이 특징이다. 지금 남은 것은 대부분 20세기 후반에 복원한 구간이고, 복원 성벽은 구간마다 공법이 다르다는 비판도 있다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">시기</th><th scope="col">둘레</th><th scope="col">높이</th><th scope="col">비고</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1387년 축성 착수</th><td>3,090척</td><td>13척</td><td>8월 19일 착수</td></tr>
+        <tr><th scope="row">1446년 전기 읍성</th><td>3,092척</td><td>15척</td><td>1387년 수치와 비슷해 혼동 주의</td></tr>
+        <tr><th scope="row">1731년 후기 읍성</th><td>17,291척</td><td>17척</td><td>여장 1,318타, 마안산 능선 포함. 동원 52,003명(영문 백과)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 읍성의 길이와 수축 연도</h4>
+    <p>후기 읍성의 둘레를 백과는 17,291척이라고 적고, 영문 백과는 성벽이 2.7km이며 약 1.3km는 도시화로 파괴되었고 남은 높이가 1.5~3.0m라고 적는다. 척을 km로 바꾼 값은 환산 기준에 따라 달라 이 자료는 환산하지 않았다. 부사 정현덕의 성벽 수축은 본문에 1871년, 요약문에 1870년으로 되어 있다. 성문 수는 백과가 서·암·북·동문·인생문 등 6개로 적고 영문 백과도 6개 문에 남문이 주문이라고 한다. 이 수치들은 해설에서 단정하지 않는다 <span class="tag">확인</span>.</p>
+  </div>
+  <p class="col">남은 시설로는 북문과 장대가 있다. 북문은 정언섭이 세웠다고 하며 지금 남은 성문은 북문뿐이라는 안내가 있다 <span class="tag">확인</span>. 장대는 서장대(2층 누각), 북장대(성 안 최고 지점), 동장대(망월대)가 있다. 인생문은 임진왜란 때 이 문으로 피신한 사람들이 살았다는 전승에서 이름이 왔다고 한다. 수안역 안의 동래읍성 임진왜란역사관은 전시 면적 1,029㎡에 해자 단면(1/2 크기)과 전투 재현, 모형과 복제 무기를 갖췄다.</p>
+  <figure>
+    <img src="photos/festival.jpg" width="1920" height="1279" loading="lazy" alt="밤에 조명을 받은 성문과 성벽 앞 잔디에서 한복 차림 사람들이 공연하는 모습">
+    <figcaption>동래읍성역사축제(2017). 조명을 받은 성문과 성벽 앞 잔디에서 한복 차림의 사람들이 공연하고 있다. (부산광역시 제공)
+      <span class="credit">사진: Busan Metropolitan city · CC BY-SA 4.0 · 2017</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>국가 사적이 아니다</h4>
+    <p>동래읍성은 부산광역시 기념물 제5호이며 국가 사적이 아니다. 손님이 “국가가 지정한 유산이냐”고 물으면 시 기념물이라고 답하고, 2008~09년에 국가 사적 지정을 추진했으나 보류되었다고 덧붙인다.</p>
+  </div>
+
+  <h3 id="s3-3">주제 3. 동래부 — 조선 시대 부산의 중심 관아</h3>
+  <p class="col">동래부는 조선 시대 이 지역을 다스린 관아의 이름이다. 동래는 정치·경제·문화의 중심지였고, 왜관이 동래부 안에 있었기 때문에 조선 후기 동래부 업무 대부분이 왜관과 관련되었다고 한다 <span class="tag">확인</span>. 동래부가 부산 지역 전체를 다스렸는지는 부산역사문화대전 ‘동래부’ 항목을 다시 확인한 뒤 말한다 <span class="tag">확인 필요</span>.</p>
+  <p class="col">지금 남은 관아 건물이 동래부 동헌이다. 정면 7칸, 측면 4칸의 익공식 겹처마 팔작지붕이고 1972년 부산시 유형문화재로 지정되었다고 한다. 중심 건물의 편액 ‘충신당’은 1711년(숙종 37)에 달았다. 외대문에는 ‘東萊獨鎭大衙門’ 현판이 걸려 있다.</p>
+  <figure>
+    <img src="photos/dongheon-gate.jpg" width="1920" height="1536" loading="lazy" alt="‘東萊獨鎭大衙門’ 현판이 걸린 붉은 기둥의 동래부 동헌 외대문">
+    <figcaption>동래부 동헌 외대문. 붉은 기둥 위에 ‘東萊獨鎭大衙門’ 현판이 걸려 있다.
+      <span class="credit">사진: Mykyta K. · CC BY-SA 4.0 · 2016</span></figcaption>
+  </figure>
+  <div class="pair">
+    <figure>
+      <img src="photos/dongheon-hall.jpg" width="1920" height="1440" loading="lazy" alt="긴 단층 기와 건물과 앞의 잔디, 동래부 동헌 충신당">
+      <figcaption>동래부 동헌 충신당. 긴 단층 기와 건물이 잔디 마당 앞에 놓여 있다.
+        <span class="credit">사진: Mykyta K. · CC BY-SA 4.0 · 2016</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/dongheon-aerial.jpg" width="960" height="645" loading="lazy" alt="위에서 본 동헌 일원의 기와 건물들과 옆 도로, 주변 도시">
+      <figcaption>위에서 본 동헌 일원(2013). 기와 건물들 옆으로 차가 다니는 도로와 주변 도시가 이어진다. (동래구 제공)
+        <span class="credit">사진: 부산광역시 동래구 · 공공누리 제1유형 · 2013</span></figcaption>
+    </figure>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 동헌과 외대문의 연대</h4>
+    <p>동헌(충신당)의 창건을 한국민족문화대백과 한 항목은 1636년(인조 14)으로, 외대문 항목은 1626년(인조 4)으로 적는다. 외대문은 1626년 건립으로 추정되며 1700년과 1870년에 중수되었다. 20세기 초 철거되어 금강공원으로 옮겨졌다고도 한다 <span class="tag">확인</span>. 해설에서는 “17세기 초에 세워졌다”고 말하는 것이 안전하다.</p>
+  </div>
+  <p class="col">동래부사접왜사도는 동래 지방관이 일본에서 온 사절을 맞이하는 장면의 그림으로, 사절이 전패에 예를 올린 뒤 동래부사가 치하하는 모습이라고 소개된다 <span class="tag">확인</span>. 이 그림의 지정 여부, 소장처와 연대는 확인하지 못했다 <span class="tag">확인 필요</span>. 동헌의 충신당 안에는 역대 동래 수령의 이름과 흑백 사진이 걸려 있고 전통 의상 체험이 소개된다 <span class="tag">확인</span>.</p>
+
+  <h3 id="s3-4">주제 4. 동래향교 — 고을의 교육 기관</h3>
+  <p class="col">향교는 조선 시대 각 고을에 세운 국립 지방 교육기관이다. 동래향교는 임진왜란 때 소실된 뒤 1605년 재건되었고 현재의 자리로는 1812년(다른 자료는 1813년)에 옮겼다고 한다 <span class="tag">확인</span>. 대성전과 명륜당이 2013년 부산시 유형문화재로 지정되었다고 소개된다. 경내에는 200년이 넘은 은행나무가 있다. 동래읍성이 군사, 동헌이 행정이라면 향교는 교육의 자리다.</p>
+  <figure>
+    <img src="photos/hyanggyo.jpg" width="1920" height="916" loading="lazy" alt="붉은 기둥의 기와 건물, 동래향교 명륜당">
+    <figcaption>동래향교 명륜당. 붉은 기둥을 세운 기와 건물이다.
+      <span class="credit">사진: Mykyta K. · CC BY-SA 4.0 · 2016</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>자료마다 다름: 향교의 이전 연도</h4>
+    <p>동래향교가 지금 자리로 옮긴 해를 한국민족문화대백과 등은 1812년(순조 12)으로, 다른 자료는 1813년으로 적는다. 설립에 관해서는 태조 때 와성이라는 곳에서 세웠다는 설도 있다. 해설에서는 “1810년대 초”로 말한다 <span class="tag">확인</span>.</p>
+  </div>
+
+  <h3 id="s3-5">주제 5. 복천동 고분군과 가야·신라 사이</h3>
+  <p class="col">복천동 고분군은 1981년 사적으로 지정되었고, 1996년 기준 무덤 113기가 확인되었으며 가야 토기, 철제 무기, 갑옷, 투구, 금동관 등 1만여 점이 출토되었다. 영문 백과가 정리한 출토품에는 금동관, 철제 투구와 갑옷, 말방울, 말얼굴가리개가 있다. 이 자료에서 이 유적을 ‘가야 계통’이라 부르고, 가야인의 무덤이냐 신라인의 무덤이냐는 시기에 따라 해석이 갈릴 수 있어 단정하지 않는다 <span class="tag">확인</span>.</p>
+  <figure>
+    <img src="photos/bokcheon-mounds.jpg" width="1920" height="1440" loading="lazy" alt="도시를 배경으로 잔디 언덕 위에 낮은 생울타리로 무덤 자리를 표시한 복천동 고분군">
+    <figcaption>복천동 고분군. 잔디 언덕 위에 낮은 생울타리로 무덤 자리를 표시했고 뒤로 도시가 보인다.
+      <span class="credit">사진: Mykyta K. · CC BY-SA 4.0 · 2016</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">쟁점</th><th scope="col">자료 A</th><th scope="col">자료 B</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">조성 시기</th><td>영문 백과: 1~6세기</td><td>한국민족문화대백과: 6세기 이전</td></tr>
+        <tr><th scope="row">무덤 수</th><td>1996년 현재 113기 확인(한국민족문화대백과)</td><td>비짓부산: “약 40기 도굴 흔적 없는 가야 무덤 발견”</td></tr>
+        <tr><th scope="row">지정 번호</th><td>사적 제273호(위키 계열)</td><td>2021년 11월 번호제 폐지로 지금은 ‘사적’만 표기한다는 설명 <span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 복천동의 시기와 무덤 수</h4>
+    <p>조성 시기는 영문 백과가 1~6세기, 한국민족문화대백과가 ‘6세기 이전’이라 하고, 어느 시기가 주된 조성기인지는 읽은 자료에서 확인하지 못했다. 무덤 수는 113기와 약 40기라는 숫자가 함께 나오는데 발굴 시점이나 범위 차이일 것으로 짐작할 뿐 확정하지 못했다. 해설에서는 “가야 계통 무덤이 모인 유적”이라고만 말한다 <span class="tag">확인</span>.</p>
+  </div>
+  <p class="col">복천박물관은 유적 현장에 세운 박물관으로, 동래구 복천로 63에 있고 1996년 10월 5일 개관했다(2011년 현재 명칭). 부산시립박물관의 복천분관이다. 1980~81년 금동관과 청동 칠두령, 철제 갑옷이 출토되었고 1970년에는 말머리 장식 뿔잔이 나왔다고 한다 <span class="tag">확인</span>. 보물 지정 번호는 국가유산청에서 따로 확인해야 한다 <span class="tag">확인 필요</span>.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/museum-mounds.jpg" width="1920" height="1286" loading="lazy" alt="숲 언덕 아래 흰 박물관 건물과 앞쪽 잔디 고분 언덕">
+      <figcaption>숲 언덕 아래 흰 박물관 건물과 앞쪽 잔디 고분 언덕. 복천박물관과 고분군이 붙어 있다.
+        <span class="credit">사진: Eun-sik SONG · CC BY-SA 4.0 · 2012</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/pottery.jpg" width="1920" height="1286" loading="lazy" alt="검은 토기 항아리들이 겹겹이 놓인 모습">
+      <figcaption>검은 토기 항아리가 겹겹이 놓인 모습(Commons 제목 ‘복천동고분군5’). 출토품 원본인지 재현품인지는 사진만으로 알 수 없다.
+        <span class="credit">사진: Eun-sik SONG · CC BY-SA 4.0 · 2012</span></figcaption>
+    </figure>
+  </div>
+
+  <h3 id="s3-6">주제 6. 동래온천의 천 년</h3>
+  <p class="col">동래온천의 가장 오래된 기록은 『삼국유사』에 나오는 신라 재상 충원공의 입욕이다. 연도를 부산시 미래유산은 682년으로, 위키 계열은 683년으로 적는다. 정부 보도자료도 ‘1,400년 역사’라는 표현을 쓴다 <span class="tag">확인</span>. 조선 시대에는 왜관의 일본인도 이용했다고 하며, 일제강점기에는 일본 자본의 욕장 여관이 들어섰다는 서술이 있지만 출처가 하나뿐이라 이 자료에서는 단정하지 않는다 <span class="tag">확인 필요</span>.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 삼국유사 입욕 기록의 해</h4>
+    <p>충원공의 입욕을 부산시 미래유산 소개는 682년, 위키 계열은 683년으로 적는다. 해설에서는 “7세기 말, 약 1,400년 전”이라고 말한다 <span class="tag">확인</span>.</p>
+  </div>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">수온·성분</th><td>최고 수온 70.3도, 실리카 함유. 국내 온천 가운데 수온 2위(창녕 부곡 78도 다음)로 소개된다</td></tr>
+        <tr><th scope="row">이용객</th><td>연 약 200만 명(정부·언론 보도)</td></tr>
+        <tr><th scope="row">지정</th><td>1981년 온천지구 지정, 2025년 부산시 미래유산 선정, 2026년 10월 1일 온천도시 지정</td></tr>
+        <tr><th scope="row">대표 시설</th><td>허심청(1991년 개장, 40여 종의 욕탕), 노천족욕탕</td></tr>
+        <tr><th scope="row">앞으로</th><td>온천치유원, 복합 온천 체험시설, 온천 축제 계획</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/foot-bath.jpg" width="1920" height="1440" loading="lazy" alt="‘東萊溫泉露天足浴湯’ 글자를 새긴 돌 표지가 선 노천족욕탕 입구">
+      <figcaption>‘東萊溫泉露天足浴湯’ 글자를 새긴 돌 표지가 선 동래온천 노천족욕탕 입구(2018).
+        <span class="credit">사진: Abasaa · Public domain · 2018</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/hurshimchung.jpg" width="1920" height="1440" loading="lazy" alt="둥근 유리 외벽의 허심청 건물">
+      <figcaption>둥근 유리 외벽의 허심청 건물(2018).
+        <span class="credit">사진: Abasaa · Public domain · 2018</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">가야 → 읍성 → 관아 → 향교 → 충렬사 → 북문 → 온천 순서로, 이야기가 시간순으로 이어지게 묶었다. 정차 지점 사이의 이동 수단과 거리는 근거 자료가 없어 <strong>가정</strong>이다. 차량으로 옮기는 지점이 많다고 보고, 실제 이동 시간과 주차는 출장 전에 지도로 확인한다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 복천박물관·복천동 고분군</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 잔디 언덕 위에 낮은 생울타리로 무덤 자리를 표시한 고분과 그 앞의 흰 박물관 건물.</li>
+    <li><strong>이어지는 이야기:</strong> 가야 계통 무덤과 출토 유물, 고분군의 시기 논쟁(2절, 3절 주제 5).</li>
+    <li><strong>다음 자리로:</strong> “가야와 신라 시대를 지나면 이 동네에는 성이 섭니다. 이제 임진왜란이 벌어진 읍성으로 가겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 수안역 동래읍성 임진왜란역사관과 남문 터</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 수안역 안의 해자 단면 재현과 전투 전시, 남문 터의 표석.</li>
+    <li><strong>이어지는 이야기:</strong> 2005년 해자 발견과 발굴, 1910년경 남문 사진과 20세기의 성벽 철거(2절, 3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “성은 사라졌지만 이 성을 다스리던 관아는 남아 있습니다. 동헌으로 가겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 동래부 동헌</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> ‘東萊獨鎭大衙門’ 현판이 걸린 외대문, 긴 단층 기와 건물 충신당과 잔디 마당.</li>
+    <li><strong>이어지는 이야기:</strong> 동래부와 왜관, 외대문·동헌의 연대 차이(3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “관아가 정사를 보는 곳이었다면, 고을의 학생을 키우던 곳이 따로 있었습니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 동래향교</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 붉은 기둥의 명륜당, 200년이 넘은 은행나무.</li>
+    <li><strong>이어지는 이야기:</strong> 임진왜란 뒤의 재건과 1812년(1813년) 이전(3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “이제 이 성에서 목숨을 바친 사람들을 모신 사당으로 갑니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 충렬사</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 높은 돌계단 위 푸른 기와의 본전.</li>
+    <li><strong>이어지는 이야기:</strong> 송상현의 순절, 1605년 창건·1624년 사액, 위패 수(3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “그 전투의 현장이던 성벽을 직접 걸어 보겠습니다. 북문과 장대로 갑니다.”</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 동래읍성 북문과 장대</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 성벽 여장을 따라 이어지는 길, 아치형 문 위의 누각, 북장대와 서장대.</li>
+    <li><strong>이어지는 이야기:</strong> 1731년 정언섭의 대확장과 마안산 능선, 1979년 복원, 시 기념물이라는 위상(2절, 3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “오래 걸으셨죠. 이제 이 동네의 마지막 이야기, 천 년 된 온천에서 쉬겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 동래온천 — 노천족욕탕과 허심청</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> ‘東萊溫泉露天足浴湯’ 글자 표지가 선 족욕탕 입구와 둥근 유리 외벽의 허심청 건물.</li>
+    <li><strong>이어지는 이야기:</strong> 『삼국유사』의 충원공 기록, 70.3도의 수온, 2026년 온천도시 지정(3절 주제 6).</li>
+    <li><strong>마무리:</strong> “가야의 무덤에서 시작해 임진왜란의 성, 조선의 관아를 거쳐 이 온천까지, 동래는 부산의 가장 오래된 얼굴을 한 동네에 모아 둔 곳입니다.”</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “동래에는 가야 무덤과 조선의 읍성·관아, 오래된 온천이 모두 남아 있는데, 이 동네는 부산의 역사에서 어떤 자리였을까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>동래는 가야 계통의 무덤(복천동)이 있던 곳에서 출발해, 조선 시대에는 읍성과 동래부 관아가 있는 정치·경제·문화의 중심지가 되었다. 1592년 동래성 전투와 송상현의 순절이 이곳의 기억이고, 왜관이 동래부 안에 있었다. 1876년 개항 뒤 중심이 개항장 부산으로 옮겨 갔지만, 성과 관아, 향교, 사당, 온천이 모두 남았고 2026년에는 온천도시로 지정되었다. (근거: 2절, 3절 주제 1~6)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여기는 동래입니다. 부산에서 가장 오래된 이야기들이 모여 있는 동네죠. 가야 시대 무덤이 있고, 임진왜란 때 송상현 부사가 순절한 읍성이 있고, 조선 시대 관아와 향교, 그리고 약 1,400년 전 기록이 전하는 온천까지 있습니다. 오늘은 이 이야기를 시간 순서대로 걸어 보겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“먼저 동래라는 이름부터 말씀드리겠습니다. 신라 경덕왕이 757년에 지명을 한자로 고치면서 이 지역을 동래군이라 불렀다고 합니다. <span class="tag">줄일 때 생략</span> 그 전에 이곳에는 거칠산국이라는 가야 계통의 작은 나라가 있었다고 전합니다. 복천동 고분군에는 그 시절의 무덤이 남아 있습니다.</p>
+    <p>조선 시대에 동래는 큰 고을이었습니다. 1547년에 도호부가 되었고, 읍성을 쌓아 고을을 지켰습니다. 그러다 1592년 4월 15일, 임진왜란이 일어난 직후에 이곳 동래성에서 큰 전투가 벌어졌습니다. 부사 송상현은 끝까지 성을 지키다 순절했습니다. 그 일을 그린 그림이 동래부순절도이고, 보물로 지정되어 있습니다. 송상현을 모신 곳이 충렬사입니다.</p>
+    <p>전쟁이 끝난 뒤 1607년에는 동래부 안에 왜관이 설치되어 약 270년 동안 이어졌습니다. 조선 후기에 동래부가 맡은 일의 상당수가 이 왜관과 관련된 것이었다고 합니다. <span class="tag">줄일 때 생략</span> 1731년에는 정언섭 부사가 읍성을 산 능선까지 크게 넓혀 쌓았고, 그 모습이 지금 복원된 성의 바탕입니다.</p>
+    <p>1876년 개항으로 부산에 일본인 거류지가 생기면서 중심은 바닷가 부산으로 옮겨 갔습니다. 그래도 동래에는 성과 관아, 향교, 사당이 남았습니다. <span class="tag">줄일 때 생략</span> 지금 보시는 읍성은 시 기념물이고, 1979년부터 복원해 온 모습입니다.</p>
+    <p>그리고 이 동네에는 온천이 있습니다. 『삼국유사』에 신라 재상이 이곳에서 목욕했다는 기록이 있어 약 1,400년 역사라고 말합니다. 올해 2026년 10월에는 전국에서 네 번째 온천도시로 지정되었습니다.”</p>
+  </div>
+  <div class="note col">
+    <h4>가이드 판단: 일본인 손님에게 임진왜란을 말할 때</h4>
+    <p>이 부분은 자료가 아니라 현장 판단이다. 일본인 손님에게는 승패나 가해·피해 평가를 앞세우지 않고, 1592년 4월 15일 동래성에서 있었던 일과 송상현이 한 말을 사실로 담담히 전하는 편이 무난하다고 본다. 이어서 왜관이 약 270년 동안 있었다는 이야기로 옮겨 가면 전쟁의 기억과 이후의 교류를 함께 말할 수 있다. 손님의 반응을 보며 말의 양을 조절한다.</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>동래읍성은 국가 사적인가요?</td><td>아닙니다. 부산광역시 기념물 제5호입니다.</td><td>왜 사적이 아닌가요? → 2008~09년 국가 사적 지정을 추진했으나 이듬해 보류되었다는 기사가 있다. 이유는 자료에서 확인하지 못했다.</td></tr>
+        <tr><td>송상현은 왜 유명한가요?</td><td>1592년 4월 15일 동래성 전투에서 성을 지키다 순절한 부사입니다.</td><td>그가 한 말은? → 동래부순절도에 “죽기는 쉬워도 길을 빌리기는 어렵다”는 팻말이 그려져 있다. 한문 원문 대조는 못 했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>복천동 고분군은 가야인가요, 신라인가요?</td><td>가야 계통의 무덤군으로 소개되며 신라 시기까지 이어졌다고 봅니다.</td><td>정확히 언제 것인가요? → 영문 백과는 1~6세기, 한국민족문화대백과는 6세기 이전. 주된 조성기는 확인하지 못했다.</td></tr>
+        <tr><td>동래온천은 얼마나 오래됐나요?</td><td>『삼국유사』의 기록으로 약 1,400년 역사라고 말합니다.</td><td>그 기록의 연도는? → 682년 또는 683년으로 자료마다 다르다.</td></tr>
+        <tr><td>충렬사에는 누구를 모셨나요?</td><td>송상현을 비롯해 동래성 전투의 순절자들을 모십니다. 위패는 90여 위입니다.</td><td>정확한 숫자는? → 백과는 91위, 부산시 소개는 93위라 한다.</td></tr>
+        <tr><td>허심청 요금은 얼마인가요?</td><td>평일 15,000원, 주말 18,000원이라는 안내가 있으나 블로그형 자료라 신뢰도가 낮습니다.</td><td>시간은? → 05:30~22:00이라는 안내와 호텔농심 페이지의 05:30~24:00이 달라 전화로 확인한다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>동래가 예전에는 부산보다 중심이었나요?</td><td>조선 시대 동래는 이 지역의 정치·경제·문화 중심지였고 개항 뒤에는 개항장 부산 쪽으로 무게가 옮겨 갔다고 합니다.</td><td>부산이 동래부 소속이었나요? → 직접 근거 문장을 읽지 못했다. 부산역사문화대전 ‘동래부’ 항목을 확인한 뒤 말한다 <span class="tag">확인 필요</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">부산 안의 다른 곳과 비교하는 말은 손님이 개항장 이야기를 꺼낼 때만 쓴다. 예를 들어 “바닷가 개항장이 새 도시의 얼굴이라면 동래는 그 전 도시의 얼굴”이라고 한 줄로 덧붙일 수 있다. 이 문장은 가이드 판단이다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">이동 시간을 뺀 설명과 관람 약 3시간 30분 코스를 가정하고, 20분이 줄어든 경우를 함께 준비한다. 지점별 시간과 이동 시간은 모두 가정이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 약 3시간 30분(가정)</th><th scope="col">20분 단축, 약 3시간 10분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤→⑥→⑦</td><td>①→②→③→⑤→⑥→⑦. 향교(④)는 생략하고 ⑦은 족욕탕 입구 위주</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>⑥ 북문과 장대 앞에서 성벽을 보며</td><td>② 역사관에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>거칠산국·757년 지명, 1731년 대확장, 동래부사접왜사도, 향교, 복천동 시기 논쟁</td></tr>
+        <tr><th scope="row">반드시 남길 이야기</th><td>(전부)</td><td>1592년 4월 15일 송상현, 충렬사, 복천동 가야 무덤, 온천 1,400년과 2026년 지정</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>임진왜란·역사</td><td>② 역사관, ⑤ 충렬사, ⑥ 북문</td><td>동래성 전투, 송상현, 동래부순절도, 해자 발굴</td></tr>
+        <tr><td>고고학·가야</td><td>① 복천박물관과 고분군</td><td>출토품, 금동관과 갑옷, 고분군의 시기와 무덤 수의 차이</td></tr>
+        <tr><td>한옥·건축 사진</td><td>③ 동헌, ④ 향교, ⑥ 북문과 장대</td><td>충신당과 외대문 현판, 명륜당, 성벽 여장</td></tr>
+        <tr><td>휴식·온천</td><td>⑦ 족욕탕과 허심청</td><td>1,400년 기록, 70.3도, 온천도시 지정</td></tr>
+        <tr><td>어르신·걷기 부담</td><td>① 박물관, ③ 동헌, ⑦ 족욕탕</td><td>④·⑥은 이동과 계단이 많아 차량 접근과 구간을 미리 확인</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천</h3>
+  <ul class="col">
+    <li>지점 사이 이동은 차량이라고 가정한다. 대형 차량의 승하차와 주차는 읍성·박물관·충렬사별로 확인한다. 박물관과 읍성의 주차 정보는 읽은 자료에 없었다 <span class="tag">확인 필요</span>.</li>
+    <li>재집결 시간과 장소는 단체 인원과 일정에 맞춰 정한다. 박물관 야외 고분군과 읍성 성벽은 열린 공간이라 입구 한 곳을 기준으로 삼는 것이 좋다(가정).</li>
+    <li>비 오는 날은 ① 박물관 실내, ② 역사관(수안역 안), ⑦ 허심청 쪽을 키우고, 야외 고분군과 성벽 걷기는 줄인다. 계단이 젖는 충렬사 본전과 장대 구간은 조심한다.</li>
+    <li>화장실과 식사는 지점별로 자료를 읽지 못했다. 출장 전에 현장 확인이 필요하다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><td>복천박물관</td><td>화~일 09:00~18:00(입장 17:00), 야외 고분군은 20:00까지. 월요일(공휴일이면 다음 평일)·1월 1일 휴관, 무료. 전화 051-554-4263</td><td>부산시립박물관 복천분관 안내</td><td>2026-12-10</td></tr>
+        <tr><td>동래읍성 임진왜란역사관</td><td>10:00~18:00 또는 10:00~20:00으로 안내가 다르다. 월요일·설·추석(과 1월 1일) 휴관, 무료 <span class="tag">확인 필요</span></td><td>ktriptips, 부산일보 2019</td><td>2026-12-10</td></tr>
+        <tr><td>동래읍성(성곽)</td><td>화~일 09:00~18:00(월요일 휴관)이라는 안내와 상시 개방이라는 안내가 다르다. 무료. 전화 051-550-6634 <span class="tag">확인 필요</span></td><td>비짓부산</td><td>2026-12-10</td></tr>
+        <tr><td>동래향교</td><td>09:00~17:00, 월요일 휴관, 무료. 전화 051-552-4160</td><td>비짓부산</td><td>2026-12-10</td></tr>
+        <tr><td>충렬사</td><td>4~9월 09:00~21:00, 10~3월 09:00~20:00, 연중무휴, 무료. 부산시의 다른 안내는 09:00~18:00 <span class="tag">확인 필요</span></td><td>ktriptips</td><td>2026-12-10</td></tr>
+        <tr><td>동래부 동헌</td><td>관람 시간·휴관일을 확인하지 못했다 <span class="tag">확인 필요</span></td><td>동래구청</td><td>2026-12-10</td></tr>
+        <tr><td>허심청</td><td>05:30~22:00(입장 21:30), 연중무휴, 평일 15,000원·주말 18,000원, 찜질 4,000원 별도라는 안내. 호텔농심 페이지는 05:30~24:00 <span class="tag">확인 필요</span></td><td>telltrip 등 검색 요약. 전화 051-550-2200</td><td>2026-12-10</td></tr>
+        <tr><td>노천족욕탕</td><td>10:00~17:00, 월·화·1월 1일·설·추석 휴무, 무료(2026년 8월 기준 정보). 2015년 부산시 영문 공지는 계절별 시간이 달랐다 <span class="tag">확인 필요</span></td><td>051-550-6602</td><td>2026-12-10</td></tr>
+        <tr><td>교통</td><td>복천박물관은 4호선 수안역 5번 출구에서 도보 약 18분, 동래향교는 1·4호선 동래역 4번 출구에서 도보 약 10분, 읍성은 1호선 명륜역 2번 출구에서 도보 약 24분</td><td>비짓부산</td><td>2026-12-10</td></tr>
+        <tr><td>행사</td><td>동래읍성역사축제 제32회는 2026년 10월 16~18일이었다는 정보. 다음 일정 <span class="tag">확인 필요</span></td><td>검색 요약</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">확인일: 2026년 12월 10일. 복천박물관은 2025년 1월 외벽 보수로 임시 휴관한 적이 있어 방문 직전 공지를 한 번 더 본다. 2026년 12월 현재 진행 중인 휴관 여부는 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>동래읍성</td><td>Dongnae Eupseong (Dongnae Fortress / Dongnae Town Fortress)</td></tr>
+        <tr><td>동래읍성 임진왜란역사관</td><td>Dongnae Eupseong Imjin War History Museum (표기가 자료마다 다르다)</td></tr>
+        <tr><td>임진왜란</td><td>Imjin War (Japanese invasions of Korea)</td></tr>
+        <tr><td>순절</td><td>Martyrdom (dying for one’s country)</td></tr>
+        <tr><td>동래부 · 도호부</td><td>Dongnae-bu · Dohobu (county-level magistracy)</td></tr>
+        <tr><td>동헌</td><td>Dongheon (magistrate’s office hall)</td></tr>
+        <tr><td>동래부순절도</td><td>Dongnaebu Sunjeoldo (공식 영문 표기 확인 필요)</td></tr>
+        <tr><td>동래향교 · 명륜당</td><td>Dongnae Hyanggyo (local Confucian school) · Myeongnyundang (lecture hall)</td></tr>
+        <tr><td>충렬사</td><td>Chungnyeolsa Shrine (공식 영문 표기 확인 필요)</td></tr>
+        <tr><td>복천동 고분군</td><td>Tumuli in Bokcheon-dong, Dongnae</td></tr>
+        <tr><td>복천박물관</td><td>Bokcheon Museum (Busan Bokcheon Museum)</td></tr>
+        <tr><td>가야 · 거칠산국</td><td>Gaya · Geochilsan state</td></tr>
+        <tr><td>왜관</td><td>Waegwan (Japanese settlement in Joseon-era Dongnae)</td></tr>
+        <tr><td>여장 · 해자 · 옹성</td><td>Parapet · Moat · Outer gate wall</td></tr>
+        <tr><td>동래온천지구 · 허심청</td><td>Dongnae Hot Spring District · Heosimcheong Spa (Hurshimchung Spa 표기도 있다)</td></tr>
+        <tr><td>노천족욕탕</td><td>Dongnae Free Foot Bath (open-air foot bath)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 동래성 전투는 언제 일어났고, 그 전투를 대표하는 인물과 그림은 무엇인가?</summary>
+    <p>1592년 4월 15일 동래성 전투이고 부사 송상현이 순절했다. 이를 그린 동래부순절도는 1963년 보물 제392호로 지정되었으며 현존본은 1760년 변박이 그렸다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>2. 동래읍성의 지정 등급은 무엇이고, 1547년과 1731년은 각각 무슨 해인가?</summary>
+    <p>부산광역시 기념물 제5호이며 국가 사적이 아니다. 1547년은 동래도호부 승격 <span class="tag">확인</span>, 1731년은 부사 정언섭이 읍성을 마안산 능선까지 크게 넓힌 해다. 둘은 서로 다른 일이다. (근거: 2절, 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>3. 동래부 동헌과 향교는 어떤 일을 하던 곳이었나?</summary>
+    <p>동래부 동헌은 동래부의 관아로 지방관이 정사를 보던 곳이고, 향교는 고을의 교육 기관이다. 동헌 창건은 1626년과 1636년, 향교 이전은 1812년과 1813년으로 자료가 갈린다. (근거: 3절 주제 3·4)</p>
+  </details>
+  <details class="col">
+    <summary>4. 복천동 고분군은 어떤 유적이고, 어떤 점에서 자료가 엇갈리는가?</summary>
+    <p>가야 계통의 무덤군으로 1981년 사적으로 지정되었고 1996년 복천박물관이 개관했다. 조성 시기(1~6세기 대 6세기 이전)와 무덤 수(113기 대 약 40기)에서 자료가 다르다. (근거: 3절 주제 5)</p>
+  </details>
+  <details class="col">
+    <summary>5. 동래온천의 역사를 뒷받침하는 기록과 2026년의 일을 말해 보자.</summary>
+    <p>『삼국유사』에 신라 재상 충원공이 목욕했다는 기록(682년 또는 683년)이 있어 약 1,400년 역사로 소개된다. 2026년 10월 1일 행정안전부가 전국 4번째 온천도시로 지정했다. (근거: 3절 주제 6)</p>
+  </details>
+  <details class="col">
+    <summary>6. 개항 뒤 동래의 위상은 어떻게 달라졌나?</summary>
+    <p>1876년 개항으로 옛 왜관이 일본인 거류지가 되었고 동래의 정주 공간은 위축되어 중심이 개항장 부산으로 옮겨 갔다고 한다. 1920년대에는 시구개정으로 평지 성벽이 철거되었다. (근거: 2절)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문에 <span class="tag">확인</span>으로 표시했다. 일부 항목은 검색 결과 요약으로만 확인했고, 부산시 일부 페이지는 연결 오류로 읽지 못했다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>복천동 고분군·복천박물관, 사적 지정, 출토품</td><td><a href="https://encykorea.aks.ac.kr/Article/E0069331">한국민족문화대백과사전 ‘복천동 고분군’</a> · <a href="https://en.wikipedia.org/wiki/Tumuli_in_Bokcheon-dong,_Dongnae">Wikipedia ‘Tumuli in Bokcheon-dong, Dongnae’</a></td></tr>
+        <tr><td>복천박물관 운영</td><td><a href="https://museum.busan.go.kr/bokcheon/bkview">부산시립박물관 복천분관</a> · <a href="https://museum.busan.go.kr/eng/bcmintro">영문 소개</a></td></tr>
+        <tr><td>동래읍성지, 기념물 제5호, 둘레·복원</td><td><a href="https://encykorea.aks.ac.kr/Article/E0016385">한국민족문화대백과사전 ‘동래읍성지’</a> · <a href="https://en.wikipedia.org/wiki/Dongnaeeupseong">Wikipedia ‘Dongnaeeupseong’</a></td></tr>
+        <tr><td>읍성 복원·사적 추진, 역사관, 인골</td><td><a href="https://www.busan.com/view/busan/view.php?code=20150930000070">부산일보(2015)</a> · <a href="https://www.busan.com/story_5/">부산일보 특집</a> · <a href="https://khan.co.kr/article/200811211728525">경향신문(2008)</a></td></tr>
+        <tr><td>북문과 남문 터</td><td><a href="https://www.twig24.com/news/2026/01/15/20260115033001">트윅24(2026. 1. 15.)</a></td></tr>
+        <tr><td>동래읍성 안내, 인생문, 장대, 교통</td><td><a href="https://www.visitbusan.net/index.do?menuCd=DOM_000000201001001000&amp;uc_seq=409&amp;lang_cd=ko">비짓부산 ‘동래읍성’</a></td></tr>
+        <tr><td>동래부순절도, 송상현</td><td><a href="https://encykorea.aks.ac.kr/Article/E0016378">한국민족문화대백과사전 ‘동래부순절도’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0016376">‘송상현 충렬사(청주)’</a></td></tr>
+        <tr><td>충렬사 창건·합사·제향</td><td><a href="https://encykorea.aks.ac.kr/Article/E0058121">한국민족문화대백과사전 ‘충렬사’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0058126">‘충렬사 제향’</a> · <a href="https://www.ktriptips.com/kor/tourspot/126194">ktriptips 충렬사</a></td></tr>
+        <tr><td>동래부 동헌, 외대문</td><td><a href="https://encykorea.aks.ac.kr/Article/E0016377">한국민족문화대백과사전 ‘동래부 동헌’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0016037">‘외대문’</a></td></tr>
+        <tr><td>동래향교</td><td><a href="https://encykorea.aks.ac.kr/Article/E0016394">한국민족문화대백과사전 ‘동래향교’</a> · <a href="https://www.visitbusan.net/index.do?menuCd=DOM_000000201001001000&amp;uc_seq=439&amp;lang_cd=ko">비짓부산 ‘동래향교’</a></td></tr>
+        <tr><td>동래 지명·동래도호부, 거칠산국</td><td><a href="https://encykorea.aks.ac.kr/Article/E0001945">한국민족문화대백과사전 ‘거칠산국’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0016364">‘동래’</a></td></tr>
+        <tr><td>왜관과 동래부, 개항 이후의 변화</td><td><a href="https://koreascience.or.kr/article/JAKO201619036407076.page">KoreaScience 논문</a> · <a href="https://koreascience.or.kr/article/JAKO201514751393933.pdf">KoreaScience 논문(시구개정)</a></td></tr>
+        <tr><td>복천박물관 주변 안내, 교통</td><td><a href="https://www.visitbusan.net/index.do?menuCd=DOM_000000201001001000&amp;uc_seq=419&amp;lang_cd=ko">비짓부산 ‘복천동 고분군’</a></td></tr>
+        <tr><td>동래온천, 온천도시 지정</td><td><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148973394">대한민국 정책브리핑(2026)</a> · <a href="https://www.dailian.co.kr/news/view/1696651">데일리안</a> · <a href="https://www.busan.go.kr/futureheritage/future02/view?bbsNo=11&amp;dataNo=5922">부산시 미래유산 ‘동래온천’</a></td></tr>
+        <tr><td>동래읍성 임진왜란역사관</td><td><a href="https://www.ktriptips.com/kor/culture/3017112">ktriptips 역사관</a></td></tr>
+        <tr><td>부산시 동래 지명 소개</td><td><a href="https://www.busan.go.kr/news/totalnews01/view?dataNo=41831">부산시보</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>동래읍성 북문과 성벽</td><td>Oh Dong-geon</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:North_Gate_of_the_Dongnae_eupseong_site.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>1910년경 동래읍성 남문(옛 사진엽서)</td><td>한국저작권위원회(기여: 부경근대사료연구소 김한근)</td><td><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:1910%EB%85%84%EA%B2%BD_%EB%8F%99%EB%9E%98%EC%9D%8D%EC%84%B1_%EB%82%A8%EB%AC%B8.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>충렬사 본전</td><td>Mykyta K.</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Chungnyeolsa.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>동래읍성역사축제 공연</td><td>Busan Metropolitan city</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:The_Dongnae-eupseong_History_Festival.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>동래부 동헌 외대문</td><td>Mykyta K.</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%8F%99%EB%9E%98%EB%B6%80_%EB%8F%99%ED%97%8C_%EC%99%B8%EB%8C%80%EB%AC%B8.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>동래부 동헌 충신당</td><td>Mykyta K.</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%8F%99%EB%9E%98%EB%B6%80_%EB%8F%99%ED%97%8C_%EC%B6%A9%EC%8B%A0%EB%8B%B9.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>동래부 동헌 일원</td><td>부산광역시 동래구</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%8F%99%EB%9E%98%EB%B6%80_%EB%8F%99%ED%97%8C_%EC%9D%BC%EC%9B%90_%EC%A0%84%EA%B2%BD.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>동래향교 명륜당</td><td>Mykyta K.</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%8F%99%EB%9E%98%ED%96%A5%EA%B5%90_%EB%AA%85%EB%A5%9C%EB%8B%B9_Mykyta_K..jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>복천동 고분군 언덕</td><td>Mykyta K.</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%B3%B5%EC%B2%9C%EB%8F%99_%EA%B3%A0%EB%B6%84%EA%B5%B0.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>복천박물관과 고분군</td><td>Eun-sik SONG</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%B3%B5%EC%B2%9C%EB%8F%99%EA%B3%A0%EB%B6%84%EA%B5%B0_0422.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>복천동 고분군의 토기 항아리들</td><td>Eun-sik SONG</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%B3%B5%EC%B2%9C%EB%8F%99%EA%B3%A0%EB%B6%84%EA%B5%B05_0431.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>동래온천 노천족욕탕</td><td>Abasaa</td><td><a href="https://commons.wikimedia.org/wiki/File:Dongnae_Hot_Spring_Outdoor_Foot_Bath.JPG">Public domain</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Dongnae_Hot_Spring_Outdoor_Foot_Bath.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>허심청 건물</td><td>Abasaa</td><td><a href="https://commons.wikimedia.org/wiki/File:Hurshimchung_01.JPG">Public domain</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Hurshimchung_01.JPG">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 부산 동래</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

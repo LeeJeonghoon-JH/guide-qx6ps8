@@ -203,6 +203,13 @@
       "source": "../교육자료/beomeosa/beomeosa-guide.html"
     },
     {
+      "slug": "geumjeongsanseong",
+      "area": "부산",
+      "title": "금정산성",
+      "summary": "범어사와 같은 금정산 능선을 두른 산성. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
+      "source": "../교육자료/geumjeongsanseong/geumjeongsanseong-guide.html"
+    },
+    {
       "slug": "oryukdo",
       "area": "부산",
       "title": "오륙도",
@@ -278,6 +285,13 @@
       "title": "송도해수욕장과 암남공원",
       "summary": "영도와 바다를 사이에 두고 마주 보는 서구 송도의 해수욕장과 암남공원 해안. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/songdo/songdo-guide.html"
+    },
+    {
+      "slug": "dongnae",
+      "area": "부산",
+      "title": "동래",
+      "summary": "부산의 옛 중심 동래부. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
+      "source": "../교육자료/dongnae/dongnae-guide.html"
     },
     {
       "slug": "gijang",
