@@ -187,6 +187,14 @@ button { font: inherit; color: inherit; }
 .g-sheet textarea { width: 100%; min-height: 84px; }
 .g-sheet .acts { display: flex; gap: 10px; margin-top: 14px; }
 .g-sheet .acts .g-btn { flex: 1; }
+.g-sheet .opt.row { display: flex; align-items: center; gap: 8px; }
+.g-sheet .g-search { margin-top: 4px; }
+.g-sheet .g-search input { border: 0; min-height: 0; padding: 0; background: none; }
+.g-done { margin-top: 6px; }
+.g-done summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; color: var(--g-muted); }
+.g-search.sm { min-height: 44px; margin: 10px 0 6px; }
+.g-filter:empty { display: none; }
+.g-backup { margin-top: 12px; }
 
 /* ---------- 자료 페이지(관광지 상세) ---------- */
 .g-top {
