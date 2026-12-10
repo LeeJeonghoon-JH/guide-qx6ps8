@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="ulleung">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxhdq80g">
+<script src="../app/data.js?v=mxhdq80g" defer></script>
+<script src="../app/app.js?v=mxhdq80g" defer></script>
+<title>울릉도·독도 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 울릉도·독도 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">울릉도·독도</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="ulleung">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q">바다에서 솟은 두 섬은 어떻게 한국 역사의 한 장이 되었을까?</h1>
+  <p class="g-lede">머리 사진에서 가파른 두 섬과 가까운 섬 꼭대기의 시설이다. 나무도 평지도 거의 없는 바위섬에 등대와 사람의 자리가 있다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>512년: 신라 장군 이사부가 우산국을 신라에 복속시켰다.</span></summary><p>우산국은 울릉도를 중심으로 한 섬나라였다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1696년: 안용복이 두 번째로 일본에 건너가 울릉도와 독도가 조선 땅이라고 주장했다.</span></summary><p>그해 에도 막부의 울릉도 도해 금지도 함께 기억한다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1883년: 정부의 개척 정책에 따라 16호 54명이 울릉도에 정식으로 이주했다.</span></summary><p>투막집과 명이 이야기가 여기서 시작한다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>1900년 10월 25일: 대한제국 칙령 제41호가 울도군의 관할에 석도(독도)를 넣었다.</span></summary><p>독도 영유권을 설명할 때 먼저 꺼내는 근대 법령이다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 울릉도·독도는 동해 해저에서 솟은 화산섬이며, 독도는 대한민국이 영유권을 행사하는 우리 영토다.</span></summary><p>대한민국 정부는 독도에 영토분쟁이 없다는 입장이다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 경북 울릉</p>
+  <h1>울릉도·독도<small>동해에서 솟은 화산섬, 사람이 지켜 온 바다의 끝</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1600" height="1200" alt="바다 위에 마주 선 독도의 두 섬, 가까운 섬 꼭대기에 등대와 시설이 보인다">
+    <figcaption>바다에서 본 독도. 꼭대기에 시설이 보이는 가까운 섬이 동도, 뒤의 섬이 서도다.
+      <span class="credit">사진: Korea.net / 해외문화홍보원 · CC BY-SA 2.0</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 설명이 달라 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 내용이다. 2026년 12월 10일 기준으로 썼다. 배편은 계절마다 크게 바뀌므로 6절을 먼저 본다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 읽으면 화산이 만든 땅, 개척민의 생활, 독도의 기록으로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">울릉도는 동해 한가운데의 화산섬이고, 독도는 거기서 동남쪽으로 87.4km 더 나아간 바위섬 무리다. 두 곳은 행정구역이 모두 경상북도 울릉군이다. 해설의 축은 셋이다. 화산이 만든 절벽과 분지, 1880년대에 다시 사람이 들어와 눈과 비탈을 견딘 생활, 그리고 우산국에서 대한제국 칙령까지 이어지는 영토의 기록이다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">울릉도</th><td>면적 72.6㎢, 둘레 64.4km, 최고봉 성인봉 984m(한국민족문화대백과) <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">독도</th><td>동도·서도와 부속 도서 89개, 전체 187,554㎡. 동도 98.6m, 서도 168.5m(외교부)</td></tr>
+        <tr><th scope="row">거리</th><td>울릉도에서 87.4km, 일본 오키섬에서 157.5km</td></tr>
+        <tr><th scope="row">지질공원</th><td>울릉도·독도 국가지질공원(2012년 12월 27일 인증). 지질명소 23곳(울릉도 19, 독도 4)</td></tr>
+        <tr><th scope="row">하늘길</th><td>아직 없다. 울릉공항은 공사 중이어서 배로만 간다(6절)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">땅과 옛 나라</th></tr>
+        <tr><td class="year">수백만 년 전</td><td>해저 화산활동으로 독도와 울릉도가 솟음. 물 위의 암석은 독도가 더 오래되었다고 설명한다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">512</td><td>이사부가 우산국을 복속</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">조선의 기록</th></tr>
+        <tr><td class="year">1417</td><td>왜구를 막기 위해 울릉도 주민을 육지로 옮김(비워 두는 정책의 시작)</td></tr>
+        <tr><td class="year">1454</td><td>『세종실록』 「지리지」: 우산·무릉 두 섬은 날씨가 맑으면 서로 바라볼 수 있다</td></tr>
+        <tr><td class="year">1693·1696</td><td>안용복의 두 차례 도일. 1696년 막부가 일본인의 울릉도 도해를 금지</td></tr>
+        <tr class="era colonial"><th colspan="2" scope="colgroup">개척과 침탈</th></tr>
+        <tr><td class="year">1877</td><td>일본 최고 행정기관 태정관이 ‘울릉도 외 한 섬(독도)’은 일본과 관계없다고 지령</td></tr>
+        <tr><td class="year">1882~1883</td><td>검찰사 이규원의 조사 뒤 개척 결정, 1883년 16호 54명 이주</td></tr>
+        <tr><td class="year">1900</td><td>칙령 제41호: 울릉도를 울도로, 도감을 군수로 고치고 석도(독도)를 관할에 넣음</td></tr>
+        <tr><td class="year">1905</td><td>일본이 시마네현 고시 제40호로 독도 편입을 시도(러일전쟁 중)</td></tr>
+        <tr><td class="year">1906</td><td>울도군수 심흥택이 ‘본군 소속 독도’에 대한 일본의 편입 통보를 보고, 의정부는 근거 없다고 지령</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">광복 뒤</th></tr>
+        <tr><td class="year">1946</td><td>연합국 최고사령관 지령(SCAPIN 677)이 독도를 일본의 행정권에서 제외</td></tr>
+        <tr><td class="year">1953~</td><td>독도의용수비대 활동. 지금은 경비대가 상주</td></tr>
+        <tr><td class="year">1982</td><td>독도 천연기념물 지정(1999년 ‘독도 천연보호구역’으로 이름 변경)</td></tr>
+        <tr><td class="year">1997</td><td>울릉도에 독도박물관 개관</td></tr>
+        <tr><td class="year">2005</td><td>동도에 한해 일반인 입도가 허가제에서 신고제로 바뀜</td></tr>
+        <tr><td class="year">2012</td><td>울릉도·독도 국가지질공원 인증</td></tr>
+        <tr><td class="year">2019</td><td>울릉도 일주도로(44.55km) 완전 개통</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">512~1417 섬나라에서 ‘비워 둔 섬’으로</h3>
+  <p class="col"><strong>무엇이:</strong> 우산국이 신라에 복속되었고, 조선 초에는 섬 주민을 육지로 옮겼다. <strong>왜:</strong> 바다 건너 왜구의 침입을 막고 백성을 관리하기 위해서였다. <strong>지금 남은 것:</strong> ‘우산’이라는 이름과 조선의 지리지 기록. 비워 두었다고 버린 것이 아니라는 점이 해설의 줄기다. <strong>해설의 줄기.</strong></p>
+
+  <h3 id="s2-2">1693~1696 안용복</h3>
+  <p class="col"><strong>무엇이:</strong> 1693년 안용복이 울릉도에서 일본인에게 끌려간 일이 두 나라의 섬 소속 다툼(울릉도쟁계)으로 번졌고, 1696년 그는 다시 일본에 건너갔다. <strong>왜:</strong> 일본 어민이 울릉도에 와서 조업했기 때문이다. <strong>지금 남은 것:</strong> 『숙종실록』의 진술과, 2005년 일본에서 발견된 1696년 오키섬 조사 기록(울릉도·독도를 강원도 소속이라 말했다고 적힘). <strong>해설의 줄기.</strong></p>
+
+  <h3 id="s2-3">1882~1900 다시 사람이 사는 섬, 군이 되다</h3>
+  <p class="col"><strong>무엇이:</strong> 개척으로 마을이 생겼고, 1900년 군(郡)이 설치되었다. <strong>왜:</strong> 일본인의 무단 벌목 같은 문제가 이어져 행정을 강화해야 했다. <strong>지금 남은 것:</strong> 나리분지의 투막집, 산나물 생활, 칙령 제41호 원문. <strong>해설의 줄기.</strong></p>
+  <figure>
+    <img src="photos/decree41.jpg" width="699" height="470" loading="lazy" alt="한문과 국한문으로 인쇄된 대한제국 칙령 제41호 지면">
+    <figcaption>칙령 제41호 지면(1900). 오른쪽에서 왼쪽으로 읽는다. 제2조에 ‘鬱陵全島(울릉전도)와 竹島(죽도) 石島(석도)’가 나온다.
+      <span class="credit">대한제국 정부(1900) · 퍼블릭 도메인</span></figcaption>
+  </figure>
+
+  <h3 id="s2-4">1905~1946 침탈과 광복</h3>
+  <p class="col"><strong>무엇이:</strong> 일본이 1905년 독도를 시마네현에 넣으려 했고, 광복 뒤 연합국 지령은 일본의 행정권에서 독도를 뺐다. <strong>왜:</strong> 외교부는 1905년 조치가 러일전쟁의 군사적 필요와 국권 침탈 과정에서 나온 것이어서 효력이 없다고 설명한다. <strong>지금 남은 것:</strong> 한국이 광복의 상징으로 독도를 말하는 까닭. <strong>해설의 줄기.</strong></p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 화산섬의 뼈대: 성인봉·나리분지</h3>
+  <p class="col">울릉도는 바다 위로 보이는 것이 화산의 윗부분이다. 수심 약 2,200m의 바닥부터 재면 높이 약 3,000m의 화산체다. 해안에는 현무암질 집괴암·응회암이, 위쪽에는 조면암질 암석이 많다. 조면암처럼 끈적한 용암은 멀리 흐르지 못하고 솟아 굳기 때문에 섬에 평지가 적고 봉우리가 뾰족하다.</p>
+  <figure>
+    <img src="photos/island-iss.jpg" width="2400" height="2160" loading="lazy" alt="우주에서 내려다본 울릉도. 골짜기가 섬 가운데에서 해안으로 뻗어 있다">
+    <figcaption>국제우주정거장에서 본 울릉도. 해안선 가까이까지 산줄기가 내려온다. 오른쪽 위 작은 섬이 죽도 쪽이다.
+      <span class="credit">사진: NASA Johnson Space Center · 퍼블릭 도메인</span></figcaption>
+  </figure>
+  <p class="col"><strong>나리분지</strong>는 화산 꼭대기 일대가 무너져 내려 생긴 <strong>칼데라</strong>다. 해발 340~390m, 약 2.2㎢로 섬에서 가장 넓은 평지다. 분지 안의 <strong>알봉</strong>(약 538m)은 뒤에 끈적한 용암이 다시 솟아 만든 돔이다. 땅이 물을 잘 빠뜨려 논농사는 어렵고 산나물·더덕·옥수수·감자를 길렀다. ‘나리’라는 이름은 개척민이 섬말나리 뿌리를 캐 먹은 데서 왔다고 한다.</p>
+  <figure>
+    <img src="photos/nari.jpg" width="1477" height="1108" loading="lazy" alt="초록 밭 뒤로 눈이 남은 산줄기가 병풍처럼 둘러선 나리분지">
+    <figcaption>이른 봄의 나리분지. 밭 뒤로 둘러선 산이 칼데라의 벽이다.
+      <span class="credit">사진: VANK · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <p class="col">성인봉 북쪽 비탈의 <strong>원시림</strong>은 1967년 천연기념물로 지정되었다. 너도밤나무 숲과 섬조릿대가 주를 이루고 섬단풍 같은 특산 식물이 섞인다. 섬이 육지와 오래 떨어져 있었기에 이곳에만 있는 이름(섬○○)이 많다.</p>
+  <figure>
+    <img src="photos/forest.jpg" width="2400" height="1800" loading="lazy" alt="흰 줄기의 나무가 빽빽한 숲 사이로 난 흙길">
+    <figcaption>성인봉으로 오르는 숲길.
+      <span class="credit">사진: Lcarrion88 · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>숫자가 갈리는 것</h4>
+    <p>성인봉 높이는 984m와 986.5m가 함께 쓰인다. 화산활동 시작·마지막 시기도 자료마다 크게 다르다(대백과 ‘울릉도’ 항목은 약 270만 년 전 시작, 마지막 약 3,000여 년 전 추정). 현장에서는 “수백만 년에 걸친 화산활동”이라고만 말한다.</p>
+  </div>
+
+  <h3 id="s3-2">주제 2. 해안 절경: 대풍감·삼선암·관음도·코끼리바위</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">곳</th><th scope="col">보이는 것</th><th scope="col">이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">대풍감(태하)</th><td>바다로 떨어지는 절벽과 향나무</td><td>돛단배가 바람을 기다려 떠나던 곳이라는 이름 풀이가 전한다. ‘울릉 대풍감 향나무 자생지’는 천연기념물(1962)</td></tr>
+        <tr><th scope="row">삼선암(천부)</th><td>바다에서 솟은 세 개의 바위기둥</td><td>하늘로 돌아갈 때를 놓친 세 선녀가 바위가 되었다는 전설. 가위처럼 갈라진 것이 막내라고 한다</td></tr>
+        <tr><th scope="row">관음도(섬목)</th><td>보행 연도교로 이어진 작은 섬, 해안절벽의 쌍굴</td><td>조면암질 용암이 여러 번 흘러 만든 섬. 주상절리와 가로 금을 따라 바위가 무너져 쌍굴(관음쌍굴)이 생겼다. 2012년 다리 개통</td></tr>
+        <tr><th scope="row">코끼리바위(현포 앞)</th><td>구멍 뚫린 바위섬</td><td>구멍 바위라 ‘공암’. 표면의 주상절리가 코끼리 살갗처럼 보인다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/taeha.jpg" width="1936" height="1296" loading="lazy" alt="절벽 위에서 내려다본 태하 해안의 푸른 바다와 자갈 해변, 멀리 뾰족한 봉우리">
+    <figcaption>태하 쪽 절벽에서 본 서북 해안. 멀리 뾰족한 봉우리가 보인다.
+      <span class="credit">사진: Korea.net / 해외문화홍보원 · CC BY-SA 2.0</span></figcaption>
+  </figure>
+  <div class="pair">
+    <figure>
+      <img src="photos/samseonam.jpg" width="1024" height="768" loading="lazy" alt="해안 너머 바다에 서 있는 바위기둥들">
+      <figcaption>삼선암 일대. 촬영자는 ‘선녀바위’로 적었고, 보는 각도에 따라 두 개로 겹쳐 보인다.
+        <span class="credit">사진: eekim · CC BY 2.0</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/gwaneumdo.jpg" width="2400" height="1350" loading="lazy" alt="바다 건너로 본 본섬 해안과 바위기둥, 오른쪽의 납작한 작은 섬">
+      <figcaption>죽도에서 본 관음도(오른쪽 섬). 왼쪽 본섬 사이에 바위기둥이 보인다.
+        <span class="credit">사진: Gupdaal · CC BY 4.0</span></figcaption>
+    </figure>
+  </div>
+
+  <h3 id="s3-3">주제 3. 개척과 생활: 투막집, 명이, 오징어</h3>
+  <p class="col">1882년 검찰사 <strong>이규원</strong>이 섬을 답사해 보고했고, 이듬해 16호 54명이 정식으로 이주했다. 울릉도 집의 답은 <strong>눈과 바람</strong>이었다. <strong>투막집</strong>은 통나무를 우물 정(井) 자로 쌓고 틈을 흙으로 메운 집이고, 처마 밖에 기둥을 세워 억새 등을 둘러친 벽이 <strong>우데기</strong>다. 우데기와 본벽 사이 공간(축담)은 눈이 쌓여도 집 안에서 오가고 일하고 갈무리하는 자리였다. 지붕에 널(너와)을 얹으면 너와집이다. 나리분지의 ‘울릉 나리 너와 투막집과 억새 투막집’은 <strong>국가민속문화유산</strong>이다.</p>
+  <figure class="portrait">
+    <img src="photos/tumak.jpg" width="1024" height="768" loading="lazy" alt="억새를 엮어 두른 벽과 출입구를 들여다보는 사람">
+    <figcaption>성인봉 길가의 옛집. 바깥을 두른 억새 벽이 우데기다.
+      <span class="credit">사진: eekim · CC BY 2.0</span></figcaption>
+  </figure>
+  <p class="col"><strong>명이</strong>는 산마늘의 울릉도 이름이다. 겨울을 난 개척민이 이 나물로 목숨(命)을 이었다는 풀이가 널리 알려져 있고, ‘맵다’에서 온 말이라는 설도 있다. 부지갱이·삼나물·미역취 같은 산나물, 약초를 먹여 키운 울릉약소, 홍합밥, 따개비국수, 호박엿이 대표 먹거리다.</p>
+  <p class="col"><strong>오징어</strong>는 울릉도의 얼굴이었지만 지금은 “지금도 흔하다”고 말하면 안 된다. 어획량이 2000년 11,315t에서 2025년 141t으로 줄었다(울릉군·한국해양과학기술원 자료를 인용한 2026년 11월 보도). 원인으로 수온 상승, 남획, 중국 어선 조업 등이 꼽힌다.</p>
+  <figure>
+    <img src="photos/squid.jpg" width="1024" height="768" loading="lazy" alt="분홍빛 저녁 하늘 아래 줄지어 널린 오징어">
+    <figcaption>덕장에 널린 오징어(2010년 무렵 촬영분). 지금은 보기 어려워진 풍경이라고 덧붙인다.
+      <span class="credit">사진: eekim · CC BY 2.0</span></figcaption>
+  </figure>
+  <p class="col">‘도둑·공해·뱀이 없고 물·미인·돌·바람·향나무가 많다’는 <strong>3무 5다</strong>는 손님이 기억하기 좋은 요약이다.</p>
+
+  <h3 id="s3-4">주제 4. 독도의 지리·생태·입도</h3>
+  <p class="col">독도는 두 개의 큰 섬과 89개의 바위로 이루어진다. 물 위의 모습은 작지만 해저에서는 약 2,000m 솟은 화산체(독도해산)다. 큰 포유류는 없고, 한때 많던 <strong>강치</strong>(바다사자)는 일제강점기의 남획으로 사실상 사라졌다. 괭이갈매기·슴새·바다제비가 무리 지어 번식해 1982년 천연기념물이 되었고, 지금 이름은 <strong>독도 천연보호구역</strong>이다. 사람은 경비대원·등대 관리원·울릉군 직원 등 약 26명이 머문다(외교부 안내, 2026년 10월).</p>
+  <figure>
+    <img src="photos/gulls.jpg" width="977" height="376" loading="lazy" alt="두 바위섬 앞 하늘을 나는 갈매기들">
+    <figcaption>독도 둘레를 나는 갈매기. 파도가 뚫은 굴이 바위에 보인다.
+      <span class="credit">사진: 머찐만두(Naver) · CC BY-SA 2.0 KR</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">길</th><td>울릉도에서 여객선으로만. 왕복 약 4시간(독도 약 30분 포함, 사동항 출발 선사 안내) <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">신고</th><td>일반 관람객은 승선권을 사면 선사가 일괄 입도신고를 한다</td></tr>
+        <tr><th scope="row">범위</th><td>동도 선착장에서만 관람. 서도와 특수목적(행사·취재·학술·숙박 등) 방문은 울릉군 허가</td></tr>
+        <tr><th scope="row">인원</th><td>1회 470명 한도(국가유산청 안내)</td></tr>
+        <tr><th scope="row">변수</th><td>파도가 높으면 접안하지 못하고 섬을 돌아보기만 할 수 있다. 겨울에는 독도행 배가 쉰다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-5">주제 5. 독도의 기록</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">기록·사건</th><th scope="col">말할 수 있는 것</th><th scope="col">주의</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">우산국(512)</th><td>『삼국사기』 계열 기록의 우산국을 이사부가 복속</td><td>우산국에 독도가 포함된다는 것은 후대 문헌(『여지지』 인용)에 근거한 해석이다</td></tr>
+        <tr><th scope="row">『세종실록』 지리지</th><td>우산·무릉 두 섬은 맑은 날 서로 보인다</td><td>‘우산=독도’가 한국 정부의 설명이다</td></tr>
+        <tr><th scope="row">『동국문헌비고』(1770)·『만기요람』(1808)</th><td>우산은 일본이 말하는 송도(松島)</td><td>당시 일본의 송도는 지금의 독도를 가리켰다</td></tr>
+        <tr><th scope="row">태정관 지령(1877)</th><td>일본 최고 행정기관이 일본과 관계없다고 판단</td><td>일본 손님에게는 문서 이름과 연도만 담담히 말한다</td></tr>
+        <tr><th scope="row">칙령 제41호(1900)</th><td>울도군 관할에 석도를 명시. 울릉 주민이 돌섬을 ‘독섬’이라 부른 것을 뜻으로 옮기면 石島</td><td>일본 일각은 석도가 독도가 아니라고 주장한다</td></tr>
+        <tr><th scope="row">심흥택 보고(1906)</th><td>‘독도’라는 이름이 행정 문서에 쓰이고, 대한제국이 자기 관할로 알고 있었음을 보여 준다</td><td></td></tr>
+        <tr><th scope="row">SCAPIN 677(1946)</th><td>일본의 행정권에서 독도를 제외</td><td>최종 영토 결정이 아니라는 단서가 있어 일본은 근거가 안 된다고 본다. 1951년 샌프란시스코 강화조약에는 독도가 이름으로 나오지 않아 해석이 갈린다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col"><strong>독도박물관</strong>은 도동 약수공원에 있는 영토 전문 박물관이다. 옛 지도와 문헌을 보며 위 표를 눈으로 확인할 수 있다. 바로 옆 케이블카로 망향봉에 오르면 날씨가 아주 맑을 때 독도가 보인다고 안내한다. “보인다”는 약속하지 않는다.</p>
+
+  <h3 id="s3-6">주제 6. 외국인에게, 특히 일본 손님에게 말할 때</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">상황</th><th scope="col">이렇게</th><th scope="col">피할 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">이름</th><td>Dokdo로 말한다. 필요하면 “Japan calls it Takeshima.” 바다는 East Sea(필요하면 “also known as the Sea of Japan”)</td><td>손님이 다케시마라 해도 말을 끊거나 꾸짖기</td></tr>
+        <tr><th scope="row">성격 규정</th><td>“Dokdo is Korean territory. The Korean government’s position is that there is no territorial dispute.”</td><td>내 말로 “disputed islands”, “분쟁 지역”이라 부르기</td></tr>
+        <tr><th scope="row">일본의 주장</th><td>있다는 사실은 숨기지 않는다. “The Japanese government claims it. Korea does not accept that claim.”</td><td>“일본인은 다 안다/거짓말한다” 같은 일반화</td></tr>
+        <tr><th scope="row">근거 설명</th><td>문헌 이름·연도·원문 내용만. 질문이 있을 때 길게</td><td>묻지 않은 손님에게 영토 강의, 동의 요구</td></tr>
+        <tr><th scope="row">논쟁이 시작되면</th><td>“We may see this differently. I have shared the Korean position and the records.” 하고 풍경·생태로 옮긴다</td><td>버스 안이나 선상에서 맞서기</td></tr>
+        <tr><th scope="row">구호·깃발</th><td>태극기 사진 등은 원하는 손님만. 외국인에게는 참여를 권하지 않는다</td><td>단체 구호에 외국인을 끌어들이기</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>안내사의 선</h4>
+    <p>공식 설명은 대한민국 외교부 ‘독도’ 누리집(영어·일본어판 있음)의 표현을 따른다. 일본어로 안내한다면 문구를 직접 번역하지 말고 그 누리집 일본어판을 미리 읽어 둔다. 포항·호미곶 이야기는 포항 편에서 다룬다.</p>
+  </div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">도동·사동에서 시작해 섬을 시계 방향(서 → 북 → 동)으로 한 바퀴 돌고, 독도는 날씨가 좋은 날로 따로 빼는 동선을 가정했다. 실제 투어는 차량·배 시간에 따라 순서가 바뀐다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 항구(사동·도동)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 절벽 아래 좁은 땅에 붙은 터미널과 집.</li>
+    <li><strong>이어지는 이야기:</strong> 평지가 적은 화산섬(3절 주제 1), 일주도로 완전 개통이 2019년이었다는 사실(2절).</li>
+    <li><strong>다음 자리로:</strong> “이 섬은 땅이 가파른 대신 바다 쪽 이야기가 많습니다. 먼저 독도의 기록을 보러 올라가겠습니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/dodong.jpg" width="1024" height="683" loading="lazy" alt="위에서 내려다본 울릉도 여객선터미널 건물과 방파블록">
+    <figcaption>위에서 본 도동 쪽 여객선터미널(2011년 무렵). 지금 배가 닿는 항구는 배편에 따라 다르다.
+      <span class="credit">사진: Army Vet · CC BY 2.0</span></figcaption>
+  </figure>
+
+  <h3 id="s4-2">② 독도박물관·케이블카(도동 약수공원)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 박물관 건물과 산으로 오르는 케이블.</li>
+    <li><strong>이어지는 이야기:</strong> 칙령 제41호와 안용복(3절 주제 5), 87.4km라는 거리.</li>
+    <li><strong>다음 자리로:</strong> “기록을 봤으니 이제 이 섬에 사람이 어떻게 다시 살게 되었는지 서쪽으로 가 보겠습니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/museum.jpg" width="2400" height="1600" loading="lazy" alt="숲속 비탈에 선 독도박물관의 흰 건물과 앞을 지나는 케이블">
+    <figcaption>케이블카에서 내려다본 독도박물관.
+      <span class="credit">사진: 한국관광공사 김지호 · 공공누리 제1유형</span></figcaption>
+  </figure>
+
+  <h3 id="s4-3">③ 태하·대풍감</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 서북쪽 해안절벽과 향나무.</li>
+    <li><strong>이어지는 이야기:</strong> 바람을 기다리던 배, 향나무 자생지(3절 주제 2). 1900년 울도군 군청 자리가 태하였다(2절).</li>
+    <li><strong>다음 자리로:</strong> “1900년 군청이 있던 마을을 지나, 섬 안의 유일하게 넓은 들로 갑니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 나리분지·투막집</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 산에 둘러싸인 평지와 우데기를 두른 집.</li>
+    <li><strong>이어지는 이야기:</strong> 칼데라(3절 주제 1), 1883년 개척과 명이(3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “지금 우리는 화산 꼭대기가 꺼진 자리에 서 있습니다. 이제 그 화산이 바다와 만나는 곳을 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 성인봉 원시림(선택, 등산객만)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 너도밤나무와 섬조릿대 숲.</li>
+    <li><strong>이어지는 이야기:</strong> 고립된 섬의 특산 식물, 천연기념물 지정(3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “숲을 내려오면 해안의 바위들이 기다립니다.” 산행 시간과 탐방로 통제는 확인 필요.</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 삼선암·관음도</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 바다에 솟은 바위기둥, 다리 건너 작은 섬.</li>
+    <li><strong>이어지는 이야기:</strong> 세 선녀 전설, 주상절리와 쌍굴(3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “섬 둘레를 거의 돌았습니다. 날씨가 허락하면 내일은 동남쪽 87km 앞의 섬으로 갑니다.”</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 독도(날씨가 좋은 날)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 동도와 서도, 갈매기, 파도가 뚫은 굴.</li>
+    <li><strong>이어지는 이야기:</strong> 강치와 바닷새(3절 주제 4), 한 문장 정의(1절). 설명은 배에서 먼저 하고, 내려서는 보게 둔다.</li>
+    <li><strong>마무리:</strong> “화산이 만든 바위에 기록과 사람이 더해져 지금의 독도가 되었습니다.”</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">“바다에서 솟은 두 섬은 어떻게 한국 역사의 한 장이 되었을까?”에 1분 동안 소리 내어 답해 본 뒤 펼친다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>해저 화산이 만든 울릉도·독도에 우산국이 있었고 512년 신라에 복속되었다. 조선은 섬을 비워 두면서도 지리지에 기록했고, 안용복의 활동을 거쳐 1883년 다시 사람이 살기 시작했다. 1900년 칙령 제41호가 석도를 울도군에 넣었고, 1905년 일본의 편입 시도를 거쳐 광복 뒤 지금까지 대한민국이 영유권을 행사한다. (근거: 2절, 3절 주제 1·3·5)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“지금 보시는 섬은 바다 밑에서 솟은 화산의 꼭대기입니다. 평지가 거의 없고 겨울에는 눈이 깊게 쌓이는 이 섬에 사람들은 집을 겹으로 두르고 산나물로 버티며 살았습니다. 그리고 여기서 87km 더 가면 독도가 있습니다. 오늘은 땅, 사람, 기록 세 가지로 이야기하겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“울릉도는 화산섬입니다. 끈적한 용암이 솟아 굳어서 산이 뾰족하고 평지가 적습니다. 가운데 꼭대기가 무너져 생긴 나리분지가 거의 유일하게 넓은 들입니다. <span class="tag">줄일 때 생략</span> 분지 안에는 나중에 다시 솟은 알봉이라는 작은 화산 언덕도 있습니다.</p>
+    <p>이 섬에는 우산국이라는 나라가 있었고 512년 신라의 이사부 장군이 복속시켰습니다. 조선은 왜구 때문에 주민을 육지로 옮기기도 했지만, 『세종실록』 지리지에 두 섬이 맑은 날 서로 보인다고 적었습니다. <span class="tag">줄일 때 생략</span> 1690년대에는 안용복이라는 사람이 일본까지 건너가 울릉도와 독도가 조선 땅이라고 말했습니다.</p>
+    <p>1883년, 16호 54명이 다시 정식으로 들어왔습니다. 눈이 집을 덮어도 살 수 있게 통나무집 바깥에 우데기라는 벽을 한 겹 더 둘렀고, 이른 봄에는 명이라는 산마늘로 허기를 달랬다고 합니다.</p>
+    <p>1900년 10월 25일 대한제국은 칙령 제41호로 울릉도에 군을 두고 석도, 곧 독도를 관할에 넣었습니다. 1905년 일본이 독도를 자기 영토로 편입하려 했지만, 한국은 이를 국권 침탈 과정의 불법 조치로 봅니다. <span class="tag">줄일 때 생략</span> 광복 뒤 1946년 연합국의 지령도 독도를 일본의 행정권에서 뺐습니다.</p>
+    <p>지금 독도에는 경비대와 등대 관리원 등이 머물고, 괭이갈매기가 번식하는 천연보호구역입니다. 배가 닿는 날에는 동도 선착장에서 잠깐 만날 수 있습니다.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>비행기로 갈 수 있나요?</td><td>아직 안 됩니다. 울릉공항은 공사 중입니다.</td><td>언제 열리나? → 2026년 12월 초 보도는 2030년으로 내다본다. 당초 목표는 더 일렀다. 확정 발표로 말하지 않는다 <span class="tag">확인 필요</span></td></tr>
+        <tr><td>독도에 꼭 내릴 수 있나요?</td><td>날씨에 달려 있습니다. 접안이 안 되면 섬을 돌아봅니다.</td><td>환불은? → 선사 약관을 출발 전에 확인한다 <span class="tag">확인 필요</span></td></tr>
+        <tr><td>일본은 왜 자기 땅이라고 하나요?</td><td>1905년 편입과 강화조약 해석 등을 근거로 듭니다. 한국은 받아들이지 않으며 영토분쟁은 없다는 입장입니다.</td><td>한국의 근거는? → 옛 지리지, 1877년 태정관 지령, 1900년 칙령 제41호(3절 주제 5)</td></tr>
+        <tr><td>‘독도’는 외로운 섬이라는 뜻인가요?</td><td>한자는 獨島지만, 울릉 주민이 돌섬을 사투리로 ‘독섬’이라 부른 데서 왔다고 설명합니다.</td><td>석도와의 관계는? → ‘돌’의 뜻을 한자로 옮긴 것이 石島라는 해석</td></tr>
+        <tr><td>울릉도 오징어는 싼가요?</td><td>어획량이 크게 줄어 예전 같지 않습니다.</td><td>대신 무엇을? → 산채비빔밥, 홍합밥, 따개비국수, 호박엿(3절 주제 3)</td></tr>
+        <tr><td>왜 집에 벽이 두 겹인가요?</td><td>눈과 바람 때문입니다. 우데기 안쪽이 겨울의 통로이자 창고였습니다.</td><td>어디서 보나? → 나리분지의 국가민속문화유산 투막집</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col"><strong>부산과 비교(어울릴 때만).</strong> 오륙도와 태종대도 파도가 깎은 해안이지만, 울릉도는 섬 전체가 하나의 화산체라는 점이 다르다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">부산에서 가는 길(2026년 12월 10일 확인)</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">경로</th><th scope="col">지금 상태</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">포항 영일만항 → 울릉 사동항(울릉크루즈, 밤배)</th><td>운항 중. 홈페이지 표시 출항: 포항 23:00, 울릉 12:00(바뀔 수 있다). 편도 약 6~7시간 <span class="tag">확인</span>. 2027년 1월 20~21일은 점검 휴항 보도. 문의 1533-3370</td></tr>
+        <tr><th scope="row">포항 → 울릉(대저페리 쾌속선 엘도라도 익스프레스, 약 3시간)</th><td>정기점검으로 57일 휴항(2026년 12월 보도, 2월 초까지) <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">동해 묵호 → 울릉</th><td>동절기 휴항. 2026년에는 4월에 다시 떴다. 2027년 재개일 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">강릉 → 울릉</th><td>2025년 10월 말부터 중단. 소송 결과로 재개 가능성이 보도되었으나 미정 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">울진 후포 → 울릉</th><td>기존 선사의 폐업이 2026년 2월 수리되었다는 자료(블로그가 인용한 해수청 공고) <span class="tag">확인 필요</span>. 일정에 넣지 않는다</td></tr>
+        <tr><th scope="row">항공</th><td>없음. 울릉공항 공정률 83.44%(2026-11-26), 개항 2030년 전망 보도</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">부산에서는 <strong>저녁에 포항으로 올라가 밤배를 타는 길</strong>이 기본이다. 동해선 부전역 → 포항역(KTX-이음 약 1시간 30분, ITX 약 2시간) 또는 부산 → 포항터미널 시외버스(약 1시간 30분)를 이용한다. 선사의 무료 셔틀이 KTX 포항역(20:20·21:40)과 시외버스터미널 건너편(20:40·21:10)에서 영일만항으로 간다(시간 변동 가능, 인원 제한 있을 수 있음). 포항 시내 관광은 포항 편에서 다룬다.</p>
+
+  <h3 id="s6-2">예정 시간과 20분 단축</h3>
+  <p class="col">섬 일주 하루(관광 약 7시간, 지점별 시간은 가정)를 기준으로 하고, 어느 지점에서 20분이 밀린 경우를 함께 준비한다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정(가정)</th><th scope="col">20분 단축</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>② 1시간 30분 → ③ 1시간 30분 → ④ 1시간 → ⑥ 1시간(이동·점심 별도)</td><td>③의 모노레일·전망 대기가 길면 ③을 차창으로 바꾸거나 ⑥에서 관음도에 건너가지 않고 삼선암만 본다</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>④ 나리분지(땅·사람) + 차 안(기록)</td><td>차 안에서 ‘줄일 때 생략’을 빼고 한 번에</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>없음</td><td>알봉, 코끼리바위, 오징어 통계, SCAPIN</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">손님 관심사별</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>풍경·사진</td><td>③ ⑥</td><td>절벽, 바위기둥, 전설</td></tr>
+        <tr><td>지질·자연</td><td>④ ⑤ ⑥</td><td>칼데라, 주상절리, 원시림</td></tr>
+        <tr><td>생활·음식</td><td>④, 항구 식당</td><td>투막집, 명이, 약소, 홍합밥</td></tr>
+        <tr><td>역사</td><td>② ⑦</td><td>안용복, 칙령 제41호</td></tr>
+        <tr><td>외국인 일반</td><td>④ ⑥</td><td>화산섬의 생활. 영토 이야기는 3절 주제 6의 선에서 짧게</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-4">하차·대기·결항·편의</h3>
+  <ul class="col">
+    <li>가장 큰 위험은 <strong>결항</strong>이다. 돌아오는 날에 중요한 약속을 잡지 않고, 하루 더 묵는 비용과 연락 방법을 손님에게 미리 알린다.</li>
+    <li>독도는 일정 앞쪽에 잡고, 못 가는 날의 대체로 ② 독도박물관·케이블카를 남겨 둔다.</li>
+    <li>밤배는 멀미약, 선실 배정, 내리는 시각을 승선 전에 안내한다.</li>
+    <li>섬 안 대형차 승하차 위치와 재집결 장소는 현지 협력사에 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>화장실·단체 식당 위치는 확인하지 못했다 <span class="tag">확인 필요</span>. 산채·홍합 식단은 알레르기·종교 식단을 먼저 묻는다.</li>
+    <li>비·눈·강풍에는 케이블카·모노레일·관음도 출입이 제한될 수 있다.</li>
+  </ul>
+
+  <h3 id="s6-5">운영 정보</h3>
+  <p class="col">확인일은 모두 2026년 12월 10일이다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">독도 배</th><td>겨울 휴항 중이라는 보도(2026년 11월부터). 봄 재개일·시각·요금은 선사 확인 <span class="tag">확인 필요</span>. 선사 연락처는 외교부 독도 누리집 ‘주민 및 입도관련’</td></tr>
+        <tr><th scope="row">독도박물관</th><td>09:00~18:00(17:30 입장 마감), 무료, 054-790-6592(한국관광공사). 임시 휴관 여부 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">독도전망 케이블카</th><td>4~10월 08:00~19:00, 11~3월 08:00~18:00, 어른 7,500원(관광 안내 보도). 운행 여부 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">겨울 무료</th><td>2026-11-02~2027-02-28: 독도전망 케이블카, 태하향목 모노레일, 남서 모노레일, 천부해중전망대, 섬목 관음도, 봉래폭포(울릉군 발표 보도). 날씨·점검에 따라 닫을 수 있다</td></tr>
+        <tr><th scope="row">관음도·모노레일 시간</th><td><span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">겨울 배 운임 지원</th><td>대상·기간·예산 조건이 있다. 선사에서 확인 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>울릉도 · 독도</td><td>Ulleungdo Island · Dokdo Island</td></tr>
+        <tr><td>동해</td><td>East Sea</td></tr>
+        <tr><td>동도 · 서도</td><td>Dongdo (East Islet) · Seodo (West Islet)</td></tr>
+        <tr><td>화산섬 · 칼데라</td><td>volcanic island · caldera</td></tr>
+        <tr><td>성인봉 · 나리분지</td><td>Seonginbong Peak · Nari Basin</td></tr>
+        <tr><td>국가지질공원</td><td>National Geopark</td></tr>
+        <tr><td>주상절리 · 해식동굴</td><td>columnar joints · sea cave</td></tr>
+        <tr><td>삼선암 · 관음도</td><td>Samseonam Rocks · Gwaneumdo Islet</td></tr>
+        <tr><td>투막집 · 우데기</td><td>tumakjip (log house) · udegi (outer snow wall)</td></tr>
+        <tr><td>명이</td><td>myeongi (wild victory onion, “mountain garlic”)</td></tr>
+        <tr><td>천연보호구역</td><td>Natural Reserve</td></tr>
+        <tr><td>괭이갈매기 · 강치</td><td>black-tailed gull · sea lion (Dokdo sea lion)</td></tr>
+        <tr><td>대한제국 칙령 제41호</td><td>Imperial Ordinance No. 41 of the Korean Empire</td></tr>
+        <tr><td>영유권 · 영토분쟁</td><td>territorial sovereignty · territorial dispute</td></tr>
+        <tr><td>독도박물관</td><td>Dokdo Museum</td></tr>
+        <tr><td>독도전망대 케이블카</td><td>Dokdo Observatory Cable Car</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col"><summary>1. 나리분지는 어떻게 생겼고 왜 논이 없나?</summary><p>화산 꼭대기 일대가 무너져 생긴 칼데라다. 물이 잘 빠져 논농사가 어렵다. (근거: 3절 주제 1)</p></details>
+  <details class="col"><summary>2. 우데기는 무엇이고 왜 만들었나?</summary><p>통나무집 처마 밖에 기둥을 세워 억새 등을 두른 바깥벽이다. 눈과 바람을 막고 안쪽에 통로·작업·저장 공간을 두기 위해서다. (근거: 3절 주제 3)</p></details>
+  <details class="col"><summary>3. 칙령 제41호의 날짜와 핵심 내용은?</summary><p>1900년 10월 25일 재가(27일 관보 게재). 울릉도를 울도로 고치고 군수를 두며 울릉전도와 죽도·석도(독도)를 관할하게 했다. (근거: 2절, 3절 주제 5)</p></details>
+  <details class="col"><summary>4. 일본 손님이 “다케시마”라고 하면 어떻게 하나?</summary><p>끊지 않고, 나는 Dokdo로 말한다. 필요하면 일본 이름이 있음을 확인해 주고 한국 정부의 입장을 짧게 말한 뒤 풍경·생태로 옮긴다. (근거: 3절 주제 6)</p></details>
+  <details class="col"><summary>5. 독도 입도 신고는 어떻게 되고 어디까지 갈 수 있나?</summary><p>여객선 승선권을 사면 선사가 일괄 신고한다. 일반 관람은 동도 선착장에 한정되고 날씨에 따라 내리지 못할 수 있다. (근거: 3절 주제 4)</p></details>
+  <details class="col"><summary>6. 12월에 부산에서 울릉도로 가는 기본 길은?</summary><p>포항으로 가서 영일만항의 밤배(울릉크루즈)를 탄다. 항공편은 없고 다른 항로는 휴항·중단이 많아 출발 전에 다시 확인한다. (근거: 6절)</p></details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람(검색 요약 포함)했다. 주장별 대응과 확인하지 못한 것은 같은 폴더의 research-notes.md에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>정부 기본입장</td><td><a href="https://dokdo.mofa.go.kr/eng/dokdo/government_position.jsp">외교부 독도(영문) Government’s Basic Position</a></td></tr>
+        <tr><td>옛 문헌·안용복·1905·1906·칙령 제41호</td><td>외교부 독도 일문일답 <a href="https://dokdo.mofa.go.kr/m/kor/dokdo/faq01.jsp">문헌</a> · <a href="https://dokdo.mofa.go.kr/m/kor/dokdo/faq05.jsp">안용복</a> · <a href="https://dokdo.mofa.go.kr/m/kor/dokdo/faq09.jsp">1905</a> · <a href="https://dokdo.mofa.go.kr/m/kor/dokdo/faq10.jsp">1906</a> · <a href="https://dokdo.mofa.go.kr/m/kor/dokdo/faq08.jsp">칙령 제41호</a></td></tr>
+        <tr><td>이사부·태정관 지령</td><td><a href="http://contents.nahf.or.kr/item/item.do?levelId=isde.d_0003">동북아역사넷 ‘독도의 역사’</a> · <a href="https://www.nahf.or.kr/web/portal/webzine/774/100897">동북아역사재단 뉴스레터(태정관 지령)</a></td></tr>
+        <tr><td>일본 정부의 주장</td><td><a href="https://www.mofa.go.jp/a_o/na/takeshima/page1we_000061.html">일본 외무성 영문 안내</a>(반론을 알기 위한 자료)</td></tr>
+        <tr><td>독도 지리</td><td><a href="https://dokdo.mofa.go.kr/m/eng/introduce/location.jsp">외교부 독도 Location</a> · <a href="https://encykorea.aks.ac.kr/Article/E0015953">대백과 ‘독도’</a></td></tr>
+        <tr><td>입도·상주 인원</td><td><a href="https://dokdo.mofa.go.kr/kor/introduce/residence.jsp">외교부 ‘주민 및 입도관련’</a> · <a href="https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=%2Fcul%2FcultureEasySub02_15.jsp&amp;pageNo=1">국가유산포털 ‘독도에 들어가려면’</a></td></tr>
+        <tr><td>울릉도 지형·개척</td><td><a href="https://encykorea.aks.ac.kr/Article/E0040443">대백과 ‘울릉도’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0011334">‘나리분지’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0029505">‘울릉 성인봉 원시림’</a></td></tr>
+        <tr><td>지질공원·투막집·먹거리</td><td>디지털울릉문화대전 <a href="https://ulleung.grandculture.net/ulleung/toc/GC01530004">지질공원</a> · <a href="https://ulleung.grandculture.net/ulleung/toc/GC01500513">투막집</a> · <a href="https://ulleung.grandculture.net/ulleung/toc/GC01501383">먹거리</a></td></tr>
+        <tr><td>투막집 지정</td><td><a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1483702560000">국가유산포털</a></td></tr>
+        <tr><td>해안 명소</td><td><a href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=8cee706e-3a29-4170-bb69-bb91ebb3514f">대한민국 구석구석 ‘관음도’</a> · <a href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=46f177b6-cc8e-415c-9cee-9868acc1e942">‘삼선암’</a> · <a href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=d07c3edc-4e51-46ef-a1fd-f9b3a8761e1b">‘코끼리바위’</a></td></tr>
+        <tr><td>오징어 어획량</td><td><a href="https://www.kmib.co.kr/article/20261115500032">국민일보(2026-11-15)</a></td></tr>
+        <tr><td>배편</td><td><a href="https://www.ulcruise.co.kr/">울릉크루즈</a> · <a href="https://www.ulcruise.co.kr/www/center/come_way">선착장·셔틀</a> · <a href="https://www.news1.kr/local/daegu-gyeongbuk/6382145">뉴스1(엘도라도 휴항)</a> · <a href="https://www.make2t.kr/2026/11/ulleungdo-winter-ferry-port-car-guide.html">겨울 배편 정리 블로그</a>(후포·강릉·묵호, 비공식)</td></tr>
+        <tr><td>공항</td><td><a href="https://www.kyongbuk.co.kr/news/articleView.html?idxno=4092704">경북일보(2026-12-01)</a></td></tr>
+        <tr><td>겨울 무료 개방</td><td><a href="https://www.kbmaeil.com/article/20261030500135">경북매일(2026-10-30)</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">원본 크기와 내려받은 주소는 photo-sources.json에 있다. 사진은 비율을 유지해 줄였고 자르지 않았다.</p>
+  <div class="table-wrap sources"><table><thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead><tbody>
+<tr><td>독도 동도·서도</td><td>Korea.net / Korean Culture and Information Service</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:KOCIS_Dokdo_Islands_(4925397371).jpg">Wikimedia Commons</a></td></tr>
+<tr><td>우주에서 본 울릉도</td><td>NASA Johnson Space Center</td><td><a href="https://commons.wikimedia.org/wiki/File:Ulleung_Island_ISS064.jpg">퍼블릭 도메인</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Ulleung_Island_ISS064.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>나리분지</td><td>VANK</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%82%98%EB%A6%AC%EB%B6%84%EC%A7%80_-_Nari_Basin_06.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>성인봉 숲길</td><td>Lcarrion88</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Seonginbong_Forest.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>태하 해안</td><td>Korea.net / Korean Culture and Information Service</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:KOCIS_Port_Taeha,_Ulleungdo_(4925990346).jpg">Wikimedia Commons</a></td></tr>
+<tr><td>관음도</td><td>Gupdaal</td><td><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Ulleung_Gwaneumdo_2020OCT.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>독도박물관</td><td>Kim Jiho, Korea Tourism Organization</td><td><a href="http://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Dokdo_Museum.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>독도와 갈매기</td><td>머찐만두 at Naver</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en">CC BY-SA 2.0 kr</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Dokdo_20080628-panorama.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>칙령 제41호</td><td>Empire of Korea Government （1900）</td><td><a href="https://commons.wikimedia.org/wiki/File:Royal_Decree_No.41.jpg">퍼블릭 도메인</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Royal_Decree_No.41.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>삼선암 일대</td><td>eekim</td><td><a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></td><td><a href="https://www.flickr.com/photos/63669472@N00/5141714947">Flickr</a></td></tr>
+<tr><td>우데기를 두른 집</td><td>eekim</td><td><a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></td><td><a href="https://www.flickr.com/photos/63669472@N00/5146576490">Flickr</a></td></tr>
+<tr><td>널린 오징어</td><td>eekim</td><td><a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></td><td><a href="https://www.flickr.com/photos/63669472@N00/5141747223">Flickr</a></td></tr>
+<tr><td>여객선터미널</td><td>Army Vet</td><td><a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></td><td><a href="https://www.flickr.com/photos/30042061@N03/5605668816">Flickr</a></td></tr>
+</tbody></table></div>
+</section>
+
+<footer>관광가이드 교육자료 · 울릉도·독도</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
