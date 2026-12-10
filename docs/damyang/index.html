@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="damyang">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxhavcsd">
+<script src="../app/data.js?v=mxhavcsd" defer></script>
+<script src="../app/app.js?v=mxhavcsd" defer></script>
+<title>담양 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 담양 자료. DDP·오륙도 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">담양</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="damyang">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q">담양의 선비들은 왜 물가에 정원과 정자를 지었을까?</h1>
+  <p class="g-lede">머리 사진 한가운데, 계곡 건너에 선 작은 기와 정자다. 담장과 석축, 나무와 물길 사이에 정자가 낮게 앉아 있다. 건물이 풍경을 누르지 않고 그 안에 들어가 있는 모습을 눈에 담아 둔다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>1520~1557년: 이 사이에 양산보가 소쇄원을 가꾸었다.</span></summary><p>스승 조광조가 기묘사화(1519)로 화를 입자 벼슬길을 접고 고향에 내려왔다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1533년: 송순이 면앙정을 짓고 ‘면앙정가’의 무대를 열었다.</span></summary><p>담양은 정철의 「성산별곡」·「사미인곡」으로 이어지는 가사문학의 고장이다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1648년: 담양부사 성이성이 둑을 쌓고 나무를 심기 시작했다고 전하는 숲이 관방제림이다.</span></summary><p>1991년 천연기념물이 되었다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>1972년: 담양의 메타세쿼이아 가로수를 이해에 심었다.</span></summary><p>2000년 도로 확장 때 베일 위기를 넘겼다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>2020년: 담양 대나무밭 농업이 FAO 세계중요농업유산이 되었다.</span></summary><p>대숲은 경치이면서 농사짓는 밭이다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 담양</p>
+  <h1>담양(潭陽)<small>대숲과 물가의 정원, 그리고 우리말 노래의 고장</small></h1>
+  <figure>
+      <img src="photos/hero.jpg" width="2400" height="1600" alt="배롱나무 가지 사이로 계곡 건너 선 소쇄원의 기와 정자">
+      <figcaption>소쇄원. 배롱나무 가지 너머, 계곡 건너에 정자(광풍각)가 보인다.
+        <span class="credit">사진: Kim Dae Jeung · CC0 · 2015</span></figcaption>
+    </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 설명이 달라 현장에서 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 읽으면 양산보의 소쇄원, 송순과 정철의 가사, 대숲이 있는 고을의 살림으로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">담양은 영산강 맨 위쪽 물줄기를 낀 고을이다. 관광은 크게 두 덩어리다. 담양읍에는 죽녹원·관방제림·메타세쿼이아길처럼 <strong>걷는 숲</strong>이 모여 있고, 남쪽 가사문학면 일대에는 소쇄원·식영정 같은 <strong>정원과 정자</strong>가 있다. 두 덩어리를 잇는 말이 대나무와 선비 문화다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">행정</th><td>전남광주통합특별시 담양군. 2026년 7월 1일 전라남도와 광주광역시가 통합해 주소 앞부분이 바뀌었고, 군 이름은 그대로다. 옛 안내판·자료에는 ‘전라남도 담양군’으로 적혀 있다. 약칭은 ‘광주특별시’</td></tr>
+        <tr><th scope="row">핵심 장소</th><td>죽녹원, 관방제림, 메타세쿼이아길, 소쇄원, 식영정, 한국가사문학관(선택: 면앙정·송강정·명옥헌·창평 삼지내마을)</td></tr>
+        <tr><th scope="row">핵심 주제</th><td>대나무 농업과 죽세공, 별서정원, 가사문학, 제방 숲, 가로수길</td></tr>
+        <tr><th scope="row">음식</th><td>대통밥, 죽순 요리, 떡갈비</td></tr>
+        <tr><th scope="row">이웃 편</th><td>광주(5·18 등)는 별도 편에서 다룬다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">★ 표시가 해설의 줄기가 되는 사건이다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">고을의 시작</th></tr>
+        <tr><td class="year">757</td><td>신라가 추성군(秋成郡)이라 함. 뒤에 고려 때 담주를 거쳐 담양이 됨</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">정원과 정자의 시대</th></tr>
+        <tr><td class="year">1520~1557</td><td>★ 양산보(1503~1557)가 소쇄원 조성</td></tr>
+        <tr><td class="year">1533</td><td>★ 송순이 면앙정 건립</td></tr>
+        <tr><td class="year">1548</td><td>김인후가 소쇄원의 경치 48가지를 노래한 「소쇄원 48영」을 지음</td></tr>
+        <tr><td class="year">1560</td><td>김성원이 장인 임억령을 위해 식영정 건립</td></tr>
+        <tr><td class="year">1585~1589</td><td>★ 정철이 창평에 물러나 지냄. 「사미인곡」(1588)·「속미인곡」</td></tr>
+        <tr><td class="year">임진왜란</td><td>소쇄원 건물이 불에 탐. 면앙정도 1597년 파괴됨</td></tr>
+        <tr><td class="year">1648</td><td>★ 부사 성이성이 담양천에 둑을 쌓고 나무를 심기 시작(전함)</td></tr>
+        <tr><td class="year">1654</td><td>후손들이 면앙정 중건</td></tr>
+        <tr><td class="year">1755</td><td>소쇄원의 모습을 새긴 목판 「소쇄원도」 제작</td></tr>
+        <tr><td class="year">1794</td><td>부사 황종림이 관방제를 다시 쌓고 숲을 가꿈 <span class="tag">확인</span></td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">숲이 관광이 되다</th></tr>
+        <tr><td class="year">1972</td><td>★ 국도 24호선에 메타세쿼이아를 가로수로 심음</td></tr>
+        <tr><td class="year">1991</td><td>관방제림 천연기념물 지정(11월 27일)</td></tr>
+        <tr><td class="year">1998</td><td>한국대나무박물관 개관</td></tr>
+        <tr><td class="year">2000</td><td>가사문학관 완공(10월). 메타세쿼이아길이 도로 확장 위기를 넘김</td></tr>
+        <tr><td class="year">2003. 5.</td><td>★ 죽녹원 개원</td></tr>
+        <tr><td class="year">2007</td><td>창평 삼지내마을 일대가 아시아 첫 슬로시티 가운데 하나로 지정</td></tr>
+        <tr><td class="year">2008. 5. 2.</td><td>소쇄원이 국가 명승으로 지정</td></tr>
+        <tr><td class="year">2009. 9. 18.</td><td>식영정 일원, 명옥헌 원림이 명승으로 지정</td></tr>
+        <tr><td class="year">2014</td><td>담양 대나무밭이 국가중요농업유산 지정</td></tr>
+        <tr><td class="year">2019. 2.</td><td>남면이 ‘가사문학면’으로 이름을 바꿈</td></tr>
+        <tr><td class="year">2020. 6.</td><td>★ FAO 세계중요농업유산(GIAHS) 선정</td></tr>
+        <tr><td class="year">2026. 7. 1.</td><td>전남광주통합특별시 출범</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">16세기: 벼슬에서 물러난 자리에 정원과 노래가 생기다</h3>
+  <p class="col"><strong>무엇이:</strong> 소쇄원·면앙정·식영정 같은 정원과 정자가 들어서고, 거기서 우리말 가사가 나왔다. <strong>왜:</strong> 양산보는 기묘사화로 스승을 잃고, 송순은 김안로가 권세를 잡은 때에 벼슬에서 물러났고, 정철도 당쟁 속에 창평으로 물러났다. <strong>지금 남은 것:</strong> 정원의 담장과 물길, 정자와 편액, 가사 작품.</p>
+
+  <h3 id="s2-2">17~18세기: 물난리를 막는 숲</h3>
+  <p class="col"><strong>무엇이:</strong> 담양천에 둑을 쌓고 나무를 심었다. <strong>왜:</strong> 해마다 되풀이되는 물난리를 막기 위해서다. <strong>지금 남은 것:</strong> 담양읍 천변의 푸조나무·느티나무·팽나무 노거수.</p>
+
+  <h3 id="s2-3">1970년대 이후: 길과 대숲의 새 쓰임</h3>
+  <p class="col"><strong>무엇이:</strong> 가로수길과 대숲이 대표 관광지가 되었다. <strong>왜:</strong> 플라스틱 제품이 퍼지며 죽제품 수요가 줄었고, 대숲과 가로수는 걷고 쉬는 자원으로 다시 평가되었다. <strong>지금 남은 것:</strong> 죽녹원, 메타세쿼이아길, 농업유산이 된 대나무밭.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 대나무: 숲이 아니라 밭이다</h3>
+  <p class="col">담양의 대나무밭은 경치이기 전에 생업이었다. FAO는 담양의 체계를 대나무와 차·버섯을 함께 기르고, 마을을 거친 날씨와 흙 쓸림에서 지켜 주는 여러 층의 농업으로 설명한다. 죽순은 먹거리와 소득이 되고, 대숲 아래에서 자라는 차는 ‘죽로차(竹露茶)’라 부른다. 2014년 국가중요농업유산, 2020년 6월 세계중요농업유산이 되었다.</p>
+  <p class="col">대나무는 손기술로 이어졌다. 담양 죽물시장은 300년쯤의 역사가 있다고 하며, 1980년대에는 하루 6만여 점이 거래될 만큼 번성했다고 전한다. 참빗·바구니 같은 생활용품이 플라스틱으로 바뀌면서 시장은 쇠퇴했다. 지금은 장인들이 공예로 잇는다. 얇게 뜬 대오리에 물을 들여 상자를 엮는 <strong>채상(彩箱)</strong>의 장인 ‘채상장’은 국가무형유산이다.</p>
+  <figure>
+      <img src="photos/chaesang.jpg" width="1920" height="1250" loading="lazy" alt="붉은색과 대나무색 대오리로 엮는 중인 상자들">
+      <figcaption>채상장의 작업. 물들인 대오리로 무늬를 넣어 상자를 엮는다.
+        <span class="credit">사진: 국가유산청(옛 문화재청) · 공공누리 제1유형 · 2003</span></figcaption>
+    </figure>
+  <p class="col"><strong>죽녹원</strong>은 담양군이 성인산 일대 대숲을 다듬어 2003년 5월 연 대나무 정원이다. 왕대·맹종죽·분죽(솜대) 등이 자라고, 운수대통길·죽마고우길·철학자의 길·선비의 길 같은 이름을 붙인 산책길 여덟 갈래가 있다. 북쪽에는 담양의 정자 문화를 모아 놓은 시가문화촌이 있다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/juknokwon-entrance.jpg" width="1920" height="1440" loading="lazy" alt="도로 너머 대나무 숲과 그 위에 선 누각">
+      <figcaption>길 건너에서 본 죽녹원 입구 쪽. 대숲 위로 누각(봉황루)이 보인다.
+        <span class="credit">사진: Christian Bolz · CC BY-SA 4.0 · 2019</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/juknokwon-path.jpg" width="1920" height="1280" loading="lazy" alt="대나무 울타리 사이로 뻗은 오르막 산책로">
+      <figcaption>죽녹원의 산책로. 울타리를 따라 대숲 터널이 이어진다.
+        <span class="credit">사진: Byungjoon Kim · CC BY 2.0 · 2008</span></figcaption>
+    </figure>
+  </div>
+  <div class="note col">
+    <h4>숫자를 말할 때</h4>
+    <p>죽녹원 면적은 약 16만㎡와 약 31만㎡로 다르게 소개된다(산책 구역과 전체 구역의 차이인지는 확인하지 못했다). “대숲 사이로 여덟 갈래 길”이라고 말하고 면적은 단정하지 않는다 <span class="tag">확인</span>. <strong>한국대나무박물관</strong>(1998년 개관)은 새 단장으로 2026년 8월부터 전시관을 닫았고 2027년 9월 재개관이 목표다. 그 전 일정에는 넣지 않는다.</p>
+  </div>
+
+  <h3 id="s3-2">주제 2. 소쇄원: 물길을 바꾸지 않은 별서정원</h3>
+  <p class="col"><strong>별서(別墅)</strong>는 살림집에서 조금 떨어진 곳에 마련한 은거의 거처다. 소쇄원의 주인 양산보는 15세에 한양에서 조광조의 문하에 들었다. 1519년 기묘사화로 스승이 유배되어 죽자 벼슬길을 접고 고향에 내려와, 계곡을 따라 정원을 가꾸었다. ‘소쇄(瀟灑)’는 중국 글 「북산이문(北山移文)」에 나오는 말로 깨끗하고 시원하다는 뜻이며, 양산보는 이를 따 스스로 ‘소쇄옹’이라 했다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">보이는 것</th><th scope="col">읽는 법</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">대숲 길</th><td>바깥 세상에서 정원으로 들어가는 문 구실</td></tr>
+        <tr><th scope="row">대봉대(待鳳臺)</th><td>계류 쪽으로 내민 작은 축대 위의 초가 정자. ‘봉황을 기다리는 대’, 곧 귀한 손님을 기다리는 자리. 정자는 근래에 복원한 것</td></tr>
+        <tr><th scope="row">애양단(愛陽壇)</th><td>볕이 드는 담 앞자리. 김인후의 시 제목을 따 송시열이 이름 붙였다</td></tr>
+        <tr><th scope="row">오곡문(五曲門)</th><td>담 아래를 터서 계곡물이 그대로 흘러들게 했다. ‘오곡’은 물이 바위 위를 之 자로 다섯 번 돌아 흐른다는 뜻</td></tr>
+        <tr><th scope="row">광풍각(光風閣)</th><td>계곡 가까운 낮은 곳. 손님을 맞는 사랑방</td></tr>
+        <tr><th scope="row">제월당(霽月堂)</th><td>위쪽 높은 곳. 주인의 사적인 공간</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">광풍각과 제월당이라는 이름은 송나라 황정견이 유학자 주돈이의 인품을 ‘광풍제월(光風霽月, 맑은 날의 바람과 비 갠 뒤의 달)’에 빗댄 말에서 왔다. 이름부터 정원 주인이 닮고 싶은 사람됨을 담았다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/sw-bamboo.jpg" width="1920" height="1280" loading="lazy" alt="대숲 사이로 휘어 올라가는 길">
+      <figcaption>소쇄원 대숲 길.
+        <span class="credit">사진: Kim Dae Jeung · CC0 · 2015</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/daebongdae.jpg" width="1920" height="1440" loading="lazy" alt="흙돌담 옆에 선 초가지붕 정자">
+      <figcaption>초가를 얹은 대봉대와 흙돌담.
+        <span class="credit">사진: UNC - CFC - USFK · CC BY 2.0 · 2009</span></figcaption>
+    </figure>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/jewoldang.jpg" width="1920" height="1229" loading="lazy" alt="석축 위에 선 제월당과 현판">
+      <figcaption>제월당. 정면에 ‘霽月堂’ 현판이 걸려 있다(오른쪽에서 왼쪽으로 읽는다).
+        <span class="credit">사진: Korea.net / KOCIS · CC BY-SA 2.0 · 2012</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/sw-wall.jpg" width="1920" height="1178" loading="lazy" alt="비에 젖은 흙돌담과 이끼 낀 석축">
+      <figcaption>정자 처마 너머로 본 흙돌담과 석축. 담이 땅의 높낮이를 따라간다.
+        <span class="credit">사진: Korea.net / KOCIS · CC BY-SA 2.0 · 2012</span></figcaption>
+    </figure>
+  </div>
+  <p class="col">당시 건물은 임진왜란 때 불탔고 지금 건물은 뒤에 중수한 것이다. 손자 양천운이 1614년에 다시 세웠다고 전한다 <span class="tag">확인</span>. 정원의 옛 모습은 1755년 목판 「소쇄원도」로 알 수 있는데, 위쪽에 김인후의 48영이 새겨져 있다. 후손이 대를 이어 지켜 온 정원이며, 2008년 국가 명승이 되었다.</p>
+
+  <h3 id="s3-3">주제 3. 가사문학: 정자에서 부른 우리말 노래</h3>
+  <p class="col"><strong>가사(歌辭)</strong>는 네 마디(4음보) 가락을 줄 수 제한 없이 이어 가는 우리말 노래 글이다. 한시를 쓰던 선비들이 한글 가사로 풍경과 마음을 길게 풀어냈다. 외국 손님에게는 “노래하듯 읽는 긴 한글 시”라고 하면 통한다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">정자</th><th scope="col">사람</th><th scope="col">작품</th><th scope="col">지금</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">면앙정(봉산면)</th><td>송순</td><td>「면앙정가」, 「면앙정삼언가」</td><td>1654년 중건. 정면 3칸·측면 2칸, 가운데 방 한 칸. 지방 기념물(1972)</td></tr>
+        <tr><th scope="row">식영정(가사문학면)</th><td>임억령, 김성원, 정철, 고경명</td><td>「성산별곡」, 「식영정 20영」</td><td>정면 2칸·측면 2칸. 일원이 국가 명승(2009)</td></tr>
+        <tr><th scope="row">송강정(고서면)</th><td>정철</td><td>「사미인곡」, 「속미인곡」</td><td>정면에 ‘송강정’, 옆에 ‘죽록정’ 편액. 1955년 사미인곡 시비</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col"><strong>송순(1493~)</strong>은 1533년 면앙정을 지었다. 이름은 그가 지은 「면앙정삼언가」에서 왔고, 그는 이를 자신의 호로도 삼았다. ‘면앙(俛仰)’은 굽어보고 우러른다는 뜻이다. <strong>정철(1536~1593)</strong>은 열여섯 살 무렵 창평에 와 10여 년을 지내며 임억령·김인후·송순·기대승 등에게 배웠다. 담양은 그의 문학이 자란 곳이다.</p>
+  <p class="col"><strong>식영정</strong>은 ‘그림자가 쉬는 정자’다. 임억령은 「식영정기」에서 『장자』의 이야기를 끌어, 그림자를 떼려면 그늘에 들어 쉬어야 한다는 뜻을 담았다. 「성산별곡」은 식영정과 서하당 주인 김성원의 풍류를 봄·여름·가을·겨울 차례로 노래한다. 정자 앞 시내 자미탄(紫薇灘, 배롱나무 여울)은 광주호가 생기며 물에 잠겼다.</p>
+  <p class="col"><strong>사미인곡·속미인곡</strong>은 헤어진 임을 그리는 여인의 목소리를 빌려 임금을 향한 마음을 노래한다. 다만 정철은 1589년 정여립 사건 뒤 반대파를 가혹하게 다스렸다는 평가도 받는 정치가였다. 문학의 성취와 정치의 평가는 나눠 말한다.</p>
+  <figure class="portrait">
+      <img src="photos/sikyeongjeong.jpg" width="300" height="222" loading="lazy" alt="겨울 언덕 위의 작은 기와 정자 식영정">
+      <figcaption>식영정(2006). 쓸 수 있는 사진이 작은 것뿐이어서 크기를 키우지 않았다.
+        <span class="credit">사진: Mineralab · CC BY-SA 3.0 · 2006</span></figcaption>
+    </figure>
+  <div class="pair">
+    <figure>
+      <img src="photos/myeonangjeong.jpg" width="1920" height="1440" loading="lazy" alt="낙엽이 깔린 마당 너머의 면앙정">
+      <figcaption>낙엽 덮인 마당 끝 언덕 위의 면앙정.
+        <span class="credit">사진: Suhyeon Han · CC BY-SA 3.0 · 2015</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/songgangjeong.jpg" width="624" height="586" loading="lazy" alt="소나무 곁에 선 송강정">
+      <figcaption>송강정.
+        <span class="credit">사진: 국가유산청 · 공공누리 제1유형 · 2025</span></figcaption>
+    </figure>
+  </div>
+  <p class="col">식영정 곁의 <strong>한국가사문학관</strong>(2000년 완공)에서 작품과 관련 자료를 볼 수 있다. 면 이름도 2019년 ‘남면’에서 ‘가사문학면’으로 바꿨다. 근처 <strong>명옥헌 원림</strong>(고서면)은 네모난 연못과 배롱나무로 이름난 또 하나의 명승이다.</p>
+
+  <h3 id="s3-4">주제 4. 관방제림: 둑을 지키는 숲</h3>
+  <p class="col">담양천 둑을 따라 선 큰 나무 숲이다. 1648년 부사 성이성이 둑을 쌓고 나무를 심기 시작했다고 전하며, 뒤에 부사 황종림이 다시 쌓고 가꾸었다. 나무뿌리가 둑을 붙들어 물난리를 막는 <strong>호안림(護岸林)</strong>이다. 지정 구역은 123,173㎡이고, 대백과 기준으로 푸조나무 111그루, 느티나무 43그루, 팽나무 18그루 등 184그루, 나이는 300년 안팎이다. 1991년 천연기념물이 되었다.</p>
+  <figure>
+      <img src="photos/gwanbangjerim.jpg" width="1920" height="1440" loading="lazy" alt="하천 옆 둑길을 따라 늘어선 큰 나무들">
+      <figcaption>담양천과 둑길, 그 위로 이어지는 관방제림.
+        <span class="credit">사진: Dalgial · CC BY-SA 3.0 · 2010</span></figcaption>
+    </figure>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>황종림이 둑을 다시 쌓은 해는 1794년(대백과)과 1854년으로 다르게 전한다. 그루 수도 조사 시점에 따라 177~184그루로 다르다. “370년 넘게 이어 온 숲”, “200그루 가까운 노거수”처럼 말하면 안전하다 <span class="tag">확인</span>. 푸조나무는 외국 이름 같지만 남부 지방에서 자라는 나무다(학명 <em>Aphananthe aspera</em>).</p>
+  </div>
+
+  <h3 id="s3-5">주제 5. 메타세쿼이아길: 살아남은 가로수</h3>
+  <p class="col">1972년 가로수 조성 사업 때 국도 24호선에 5년생 메타세쿼이아 1,300그루쯤을 심었다. 2000년 국도를 넓히며 나무가 베일 위기에 놓였지만 주민들이 막았고, 길 일부는 차가 다니지 않는 걷는 길이 되었다. 2002년 산림청 등이 ‘가장 아름다운 거리숲’으로 뽑았다.</p>
+  <p class="col">메타세쿼이아는 화석으로만 알려졌다가 1940년대 중국에서 살아 있는 나무가 확인되어 ‘살아 있는 화석’이라 불린다. 바늘잎나무지만 가을에 붉은 갈색으로 물들고 잎을 떨군다. 계절마다 사진이 완전히 달라진다.</p>
+  <figure>
+      <img src="photos/metasequoia.jpg" width="1920" height="1440" loading="lazy" alt="담양 메타세쿼이아 길 안내판과 가로수 사이 산책로">
+      <figcaption>메타세쿼이아길 입구의 안내판과 흙길.
+        <span class="credit">사진: hyolee2 · CC BY-SA 3.0 · 2015</span></figcaption>
+    </figure>
+  <div class="note col">
+    <h4>거리는 단정하지 않는다</h4>
+    <p>가로수 구간 길이는 5km, 8.5km 등으로, 걷는 구간은 약 1.5~2.4km로 자료마다 다르다 <span class="tag">확인</span>. “걸어서 왕복할 수 있는 2km 안팎의 산책 구간”이라 하되 일정 시간은 현장 지도로 잡는다.</p>
+  </div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">오전에 담양읍의 숲 세 곳, 점심 뒤 차로 가사문학면의 정원과 정자를 도는 순서를 가정했다. 지점 사이 거리와 시간, 주차 위치는 출장 전에 지도로 확인한다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 죽녹원</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 하늘을 가린 대숲과 울타리 길.</li>
+    <li><strong>이어지는 이야기:</strong> 대나무밭 농업과 죽세공(3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “이 대나무가 옛날에는 바구니와 빗이 되어 팔려 나갔습니다. 이제 길 건너 물가로 가서, 담양 사람들이 물을 다스린 숲을 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 관방제림</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 둑 위의 굵은 줄기와 번호표가 달린 노거수.</li>
+    <li><strong>이어지는 이야기:</strong> 1648년의 둑, 호안림, 천연기념물(3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “이 숲은 둑을 지키려고 심은 나무입니다. 다음은 20세기에 길가에 심은 나무가 어떻게 명소가 되었는지 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 메타세쿼이아길</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 양쪽에서 곧게 솟은 나무 터널.</li>
+    <li><strong>이어지는 이야기:</strong> 1972년 식재와 2000년의 보존(3절 주제 5).</li>
+    <li><strong>다음 자리로:</strong> “나무를 지킨 마을의 이야기였습니다. 차로 남쪽에 가면, 500년 가까이 한 집안이 지켜 온 정원이 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 소쇄원</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 대숲 길 → 대봉대 → 애양단 담장 → 오곡문의 물길 → 제월당 → 광풍각.</li>
+    <li><strong>이어지는 이야기:</strong> 양산보와 기묘사화, 광풍제월(3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “주인은 벼슬을 버리고 이 물가에 앉았습니다. 가까운 곳에서는 친구들이 모여 우리말 노래를 지었습니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 식영정·한국가사문학관</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 언덕 위의 정자와 소나무, 앞의 광주호.</li>
+    <li><strong>이어지는 이야기:</strong> 「성산별곡」, 잠긴 자미탄(3절 주제 3).</li>
+    <li><strong>마무리:</strong> “대숲의 살림, 둑의 숲, 물가의 정원, 그리고 노래까지, 담양은 물과 나무 곁에서 만든 것들의 고장입니다.”</li>
+  </ul>
+
+  <h3 id="s4-6">선택 지점</h3>
+  <ul class="col">
+    <li><strong>면앙정·송강정:</strong> 가사문학에 관심이 깊은 팀. 담양읍과 광주 사이 쪽이라 이동 순서를 따로 짠다.</li>
+    <li><strong>명옥헌 원림:</strong> 배롱나무 꽃이 피는 한여름.</li>
+    <li><strong>창평 삼지내마을:</strong> 돌담길과 고택, 슬로시티를 좋아하는 팀.</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “담양의 선비들은 왜 물가에 정원과 정자를 지었을까?”에 1분 동안 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>기묘사화와 당쟁 속에서 벼슬에서 물러난 선비들이 고향의 계곡에 머물 자리를 만들었다. 양산보는 물길을 살려 소쇄원을 가꾸고 닮고 싶은 인품을 건물 이름에 담았다. 정자는 벗과 스승이 모이는 곳이 되어 송순의 「면앙정가」, 정철의 「성산별곡」 같은 가사가 나왔다. (근거: 2절, 3절 주제 2·3)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“담양 하면 대나무를 떠올리시죠. 그런데 이곳은 대나무만이 아니라, 500년 전 벼슬을 내려놓은 선비들이 물가에 정원을 만들고 우리말 노래를 지은 곳이기도 합니다. 오늘은 숲을 걷고, 정원에 앉아 보겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“담양의 대숲은 구경거리이기 전에 밭이었습니다. 대나무로 바구니와 빗을 만들고 죽순을 먹고 대숲 아래에서 차를 길렀습니다. 2020년에는 유엔 식량농업기구, FAO의 세계중요농업유산이 되었습니다. <span class="tag">줄일 때 생략</span> 한때 죽물시장에서는 하루에 수만 점이 팔렸다고 합니다.</p>
+    <p>담양 사람들은 나무로 물도 다스렸습니다. 1648년 무렵 고을 부사가 냇가에 둑을 쌓고 나무를 심었다고 전하는데, 그 숲이 지금의 관방제림입니다. <span class="tag">줄일 때 생략</span> 길가의 메타세쿼이아는 1972년에 심었고, 2000년에 길을 넓히며 베일 뻔한 것을 주민들이 지켰습니다.</p>
+    <p>남쪽 골짜기의 소쇄원은 양산보라는 선비의 정원입니다. 존경하던 스승 조광조가 1519년 기묘사화로 목숨을 잃자, 그는 벼슬길을 접고 고향에 내려왔습니다. 그리고 물길을 막지 않고 담 아래로 흘려보내며 정원을 만들었습니다. ‘소쇄’는 맑고 깨끗하다는 뜻입니다.</p>
+    <p>이 일대 정자에는 선비들이 모였습니다. 송순은 면앙정에서, 정철은 식영정과 송강정에서 한글 가사를 지었습니다. <span class="tag">줄일 때 생략</span> 가사는 네 박자 가락으로 길게 이어 가는 우리말 노래 글입니다. 그래서 이 면의 이름도 ‘가사문학면’이 되었습니다.”</p>
+  </div>
+
+  <h3 id="s5-4">현장에서 한마디</h3>
+  <div class="terms-box col">
+    <p><strong>소쇄원 오곡문 앞</strong></p>
+    <p>“담을 보세요. 물을 만나면 담이 물을 막지 않고 길을 터 줍니다. 이 정원이 자연을 대하는 방식이 여기에 다 있습니다.”</p>
+  </div>
+  <div class="terms-box col">
+    <p><strong>식영정에서</strong></p>
+    <p>“‘그림자가 쉬는 정자’입니다. 햇볕 아래서는 그림자가 계속 따라오지만, 그늘에 들어와 앉으면 그림자도 쉽니다.”</p>
+  </div>
+
+  <h3 id="s5-5">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>대나무는 나무인가요, 풀인가요?</td><td>식물 분류로는 벼과, 곧 풀 무리입니다. 그래도 줄기가 단단해 목재처럼 씁니다.</td><td>왜 담양에 많나? → 대백과는 담양의 대나무 면적(1,802ha)이 전국에서 가장 넓다고 적는다. 많은 이유를 기후 하나로 단정하지 않는다.</td></tr>
+        <tr><td>소쇄원은 누구 소유인가요?</td><td>양산보의 후손이 대를 이어 지켜 온 정원이며 국가 명승입니다.</td><td>지금 건물은 원래 것인가? → 아니다. 임진왜란 때 불탄 뒤 다시 지었다.</td></tr>
+        <tr><td>한국 정원은 중국·일본 정원과 뭐가 다른가요?</td><td>소쇄원에서는 땅의 높낮이와 계곡을 크게 바꾸지 않고 담과 정자를 놓은 점을 보여 주면 됩니다.</td><td>인공 시설은 전혀 없나? → 아니다. 석축, 담, 연못, 나무 홈통으로 물을 끄는 장치가 있다. “손대되 흐름을 살렸다”고 말한다.</td></tr>
+        <tr><td>정철은 어떤 사람인가요?</td><td>한글 가사의 대가이자 높은 벼슬을 지낸 정치가입니다.</td><td>평가가 좋은가? → 문학은 높이 평가되지만 1589년 이후 옥사를 가혹하게 다스렸다는 비판이 있다.</td></tr>
+        <tr><td>메타세쿼이아는 한국 나무인가요?</td><td>중국이 원산지이고, 1972년 가로수로 심었습니다.</td><td>겨울에 죽은 건가요? → 가을에 잎을 떨구는 바늘잎나무다.</td></tr>
+        <tr><td>대통밥은 뭔가요?</td><td>대나무 통에 쌀을 담아 지은 밥으로, 대나무 향이 납니다.</td><td>통은 다시 쓰나? → 가게마다 다를 수 있으니 식당에 물어보고 답한다 <span class="tag">확인 필요</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-6">부산과 견주기</h3>
+  <p class="col">부산 손님이나 부산을 거쳐 온 외국 손님에게는 “부산이 바다의 풍경이라면 담양은 내륙의 물길과 숲의 풍경”이라고 열면 좋다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">부산에서 가기</h3>
+  <ul class="col">
+    <li><strong>차량:</strong> 남해고속도로로 광주 방면에 간 뒤 담양으로 올라간다. 편도 3~4시간을 잡고 당일 왕복이면 현장 시간이 빠듯하다 <span class="tag">확인 필요</span>. 출발 전날 내비게이션으로 확인한다.</li>
+    <li><strong>대중교통:</strong> 담양 직행편은 확인하지 못했다. 부산(사상·노포)에서 광주(유스퀘어)까지 가서 담양행 버스로 갈아타는 방법이 현실적이다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>담양 안:</strong> 담양읍(숲 세 곳)과 가사문학면(소쇄원·식영정)은 떨어져 있어 전세 차량이 편하다.</li>
+  </ul>
+
+  <h3 id="s6-2">예정 시간과 20분 단축</h3>
+  <p class="col">현장 5시간(점심 포함)을 가정한다. 지점별 시간은 가정이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 300분(가정)</th><th scope="col">20분 단축, 280분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>① 60분, ② 20분, ③ 40분, 점심 60분, 이동 40분, ④ 50분, ⑤ 30분</td><td>③을 25분(입구 구간만), ⑤를 25분으로</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>이동 차 안</td><td>같음. ‘줄일 때 생략’ 문장을 뺀다</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>메타세쿼이아의 식물 이야기, 면앙정·송강정, 죽물시장 숫자</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>사진·산책</td><td>죽녹원, 메타세쿼이아길</td><td>계절별 색, 가로수 보존</td></tr>
+        <tr><td>정원·건축</td><td>소쇄원, 명옥헌</td><td>별서정원, 담과 물길</td></tr>
+        <tr><td>문학·역사</td><td>식영정, 가사문학관, 면앙정·송강정</td><td>가사 작품과 사람들의 관계</td></tr>
+        <tr><td>농업·공예·음식</td><td>죽녹원, 창평</td><td>FAO 농업유산, 채상, 슬로시티</td></tr>
+        <tr><td>걷기 어려운 손님</td><td>관방제림 둑길, 메타세쿼이아길 입구</td><td>소쇄원은 돌길·계단이 있고 죽녹원은 오르막이 있다고 미리 말한다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-4">하차·대기·화장실·식사, 비와 혼잡</h3>
+  <ul class="col">
+    <li><strong>하차·재집결:</strong> 지점마다 주차장 입구를 재집결 자리로 정한다. 죽녹원은 정문과 후문이 서로 다른 길(죽녹원로 119 / 죽향문화로 363)이니 어느 쪽에서 만나는지 분명히 말한다. 대형버스 자리는 <span class="tag">확인 필요</span>.</li>
+    <li><strong>화장실:</strong> 소쇄원은 길 건너 무료 공영주차장에 화장실이 있다. 들어가기 전에 안내한다.</li>
+    <li><strong>식사:</strong> 대통밥·죽순 요리·떡갈비 집이 담양읍에 많다. 단체는 예약하고 알레르기·채식 여부를 미리 묻는다.</li>
+    <li><strong>비:</strong> 소쇄원 돌길과 외나무다리가 미끄럽다. 가사문학관 관람 시간을 늘리고 정원은 짧게 본다.</li>
+    <li><strong>혼잡:</strong> 5월 대나무축제 기간(2026년은 5월 1~5일)과 가을 단풍철 주말은 주차가 밀릴 수 있다. 다음 해 일정은 <span class="tag">확인 필요</span>.</li>
+  </ul>
+  <figure>
+      <img src="photos/daetongbap.jpg" width="1920" height="1440" loading="lazy" alt="여러 반찬이 놓인 대통밥 한정식 상">
+      <figcaption>대통밥 상차림. 대통 뚜껑을 열기 전.
+        <span class="credit">사진: hyolee2 · CC BY-SA 4.0 · 2016</span></figcaption>
+    </figure>
+
+  <h3 id="s6-5">운영 정보(확인일 2026-12-10)</h3>
+  <p class="col">아래 요금·시간은 공식 누리집 본문에서 직접 읽지 못해 보도·관광 정보로 확인한 값이다. 출장 전에 전화로 확인한다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">곳</th><th scope="col">시간·휴무</th><th scope="col">성인 요금</th><th scope="col">확인처</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">죽녹원</th><td>3~10월 09~19시(입장 마감 18시), 11~2월 09~18시(마감 17:30), 연중무휴</td><td>3,000원(청소년 1,500·어린이 1,000)</td><td>061-380-2680 · juknokwon.go.kr</td></tr>
+        <tr><th scope="row">메타세쿼이아랜드</th><td>5~8월 09~19시, 9~4월 09~18시</td><td>2,000원(청소년 1,000·어린이 700)</td><td>061-380-3149</td></tr>
+        <tr><th scope="row">관방제림</th><td>상시 개방으로 알려짐</td><td>무료로 알려짐</td><td>담양군청</td></tr>
+        <tr><th scope="row">소쇄원</th><td>5~8월 09~19시, 3~4·9~10월 ~18시, 11~2월 ~17시, 연중무휴</td><td>2,000원(청소년 1,000·어린이 700)</td><td>061-381-0115</td></tr>
+        <tr><th scope="row">한국가사문학관</th><td>계절별 09~17/18/19시 <span class="tag">확인</span></td><td>무료로 안내됨</td><td>061-380-2700</td></tr>
+        <tr><th scope="row">한국대나무박물관</th><td>전시관 휴관(2026년 8월부터)</td><td>—</td><td>담양군청</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <p class="col">FAO 명칭과 채상장 영문은 공식 표기다. 나머지는 관광 안내에서 쓰는 표기이거나 풀어 쓴 번역이다 <span class="tag">확인</span>.</p>
+  <div class="table-wrap col">
+    <table class="terms">
+      <thead><tr><th scope="col">우리말</th><th scope="col">영어</th></tr></thead>
+      <tbody>
+        <tr><td>담양군</td><td>Damyang County</td></tr>
+        <tr><td>죽녹원</td><td>Juknokwon (Bamboo Garden)</td></tr>
+        <tr><td>담양 대나무밭 농업 시스템</td><td>Damyang Bamboo Field Agriculture System</td></tr>
+        <tr><td>세계중요농업유산</td><td>Globally Important Agricultural Heritage Systems (GIAHS)</td></tr>
+        <tr><td>죽순</td><td>bamboo shoot</td></tr>
+        <tr><td>죽세공(대나무 공예)</td><td>bamboo craft</td></tr>
+        <tr><td>채상장</td><td>Chaesangjang (Bamboo Case Weaving)</td></tr>
+        <tr><td>소쇄원</td><td>Soswaewon Garden</td></tr>
+        <tr><td>별서정원</td><td>secluded retreat garden</td></tr>
+        <tr><td>명승</td><td>Scenic Site</td></tr>
+        <tr><td>천연기념물</td><td>Natural Monument</td></tr>
+        <tr><td>정자</td><td>pavilion</td></tr>
+        <tr><td>제월당 / 광풍각</td><td>Jewoldang Hall / Gwangpunggak Pavilion</td></tr>
+        <tr><td>식영정 / 면앙정 / 송강정</td><td>Sigyeongjeong / Myeonangjeong / Songgangjeong Pavilion</td></tr>
+        <tr><td>가사문학</td><td>gasa (long vernacular verse)</td></tr>
+        <tr><td>유배 / 은거</td><td>exile / life in seclusion</td></tr>
+        <tr><td>사화(선비들이 화를 입은 일)</td><td>literati purge</td></tr>
+        <tr><td>관방제림</td><td>Gwanbangjerim Forest (embankment forest)</td></tr>
+        <tr><td>메타세쿼이아길</td><td>Damyang Metasequoia Road</td></tr>
+        <tr><td>대통밥</td><td>rice cooked in a bamboo tube</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 양산보가 소쇄원을 만들게 된 배경은?</summary>
+    <p>스승 조광조가 1519년 기묘사화로 화를 입자 벼슬길을 접고 고향에 내려와 계곡을 따라 정원을 가꾸었다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>2. 광풍각과 제월당은 어디에 있고 쓰임이 어떻게 다른가?</summary>
+    <p>광풍각은 계곡 가까운 낮은 곳의 사랑방, 제월당은 위쪽의 주인 공간. 이름은 ‘광풍제월’에서 왔다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>3. 면앙정·식영정·송강정을 사람과 작품으로 짝지으면?</summary>
+    <p>면앙정은 송순 「면앙정가」, 식영정은 정철 「성산별곡」(임억령·김성원), 송강정은 정철 「사미인곡」·「속미인곡」. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>4. 관방제림은 왜 만들었나?</summary>
+    <p>담양천 물난리를 막는 둑을 지키려고. 1648년 성이성이 시작했다고 전하며 1991년 천연기념물. (근거: 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>5. “대숲은 밭”이라고 말하는 까닭은?</summary>
+    <p>죽순·죽세공 재료를 거두고 차·버섯을 함께 기르는 농업 체계이며, 2020년 FAO 세계중요농업유산이 되었다. (근거: 3절 주제 1)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 확인했다. 일부는 검색 결과 요약으로 확인했고, 주장별 근거와 한계는 같은 폴더의 research-notes.md에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>통합특별시 출범·시군 명칭 유지</td><td><a href="https://gonggam.korea.kr/newsContentView.es?mid=a12503000000&amp;section_id=NCCD_POLICY&amp;news_id=8b9422d1-e993-4b00-9c75-fa1da37638c2">정책주간지 K-공감</a></td></tr>
+        <tr><td>지명 연혁, 영산강 상류, 대나무 면적</td><td><a href="https://encykorea.aks.ac.kr/Article/E0013800">한국민족문화대백과 ‘담양군’</a></td></tr>
+        <tr><td>소쇄원 조성·건물·시설·48영·소쇄원도</td><td><a href="https://encykorea.aks.ac.kr/Article/E0013811">대백과 ‘담양 소쇄원’</a> · <a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?pageNo=1_1_2_0&amp;ccbaCpno=1353600400000">국가유산포털(지정일)</a></td></tr>
+        <tr><td>양산보와 조광조, 1614년 재건</td><td><a href="https://dh.aks.ac.kr/Edu/wiki/index.php/%EC%96%91%EC%82%B0%EB%B3%B4_KU">한국학 위키 ‘양산보’</a> · <a href="https://www.ajunews.com/view/20211229100842888">아주경제(2021)</a></td></tr>
+        <tr><td>식영정</td><td><a href="https://encykorea.aks.ac.kr/Article/E0069833">대백과 ‘담양 식영정 일원’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0032572">대백과 ‘식영정’</a></td></tr>
+        <tr><td>면앙정·송강정</td><td><a href="https://encykorea.aks.ac.kr/Article/E0018157">대백과 ‘면앙정’</a> · <a href="https://www.ajunews.com/view/20211225142756657">아주경제(송강정)</a></td></tr>
+        <tr><td>가사 갈래, 성산·사미인·속미인곡, 정철</td><td><a href="https://encykorea.aks.ac.kr/Article/E0000203">‘가사’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0029359">‘성산별곡’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0025613">‘사미인곡’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0030414">‘속미인곡’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0050998">‘정철’</a></td></tr>
+        <tr><td>가사문학면 개칭, 가사문학관</td><td><a href="http://www.dgtimes.co.kr/news/articleView.html?idxno=507196">담양곡성타임스</a> · <a href="https://encykorea.aks.ac.kr/Article/E0070549">대백과 ‘한국가사문학관’</a></td></tr>
+        <tr><td>명옥헌 원림</td><td><a href="https://weekly.khan.co.kr/article/202408140600021">주간경향(2024)</a></td></tr>
+        <tr><td>관방제림</td><td><a href="https://encykorea.aks.ac.kr/Article/E0013817">대백과 ‘담양 관방제림’</a> · <a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?pageNo=1_1_2_0&amp;ccbaCpno=1363603660000">국가유산포털</a></td></tr>
+        <tr><td>메타세쿼이아길</td><td><a href="https://www.segye.com/newsView/20261207506164">세계일보(2026)</a> · <a href="https://m.go.seoul.co.kr/news/2015/06/15/20150615011003">서울신문(2015)</a></td></tr>
+        <tr><td>대나무밭 농업유산</td><td><a href="https://www.fao.org/giahs/giahs-around-the-world/korea-damyang-bamboo-system/en">FAO GIAHS</a> · <a href="https://www.mafra.go.kr/bbs/home/792/601210/download.do">농림축산식품부 자료</a></td></tr>
+        <tr><td>죽물시장·채상장</td><td><a href="https://www.ajunews.com/view/20220111123651753">아주경제(2022)</a></td></tr>
+        <tr><td>죽녹원 개원·산책길·요금</td><td><a href="https://www.juknokwon.go.kr/">죽녹원</a>(주소·전화) · <a href="https://www.ktriptips.com/kor/tourspot/128834">관광 정보(운영·요금)</a> · <a href="https://www.wikitree.co.kr/articles/1140191">보도</a></td></tr>
+        <tr><td>대나무박물관 휴관</td><td><a href="https://m.go.seoul.co.kr/news/2026/07/29/20260729019007">서울신문(2026. 7. 29.)</a></td></tr>
+        <tr><td>소쇄원 운영</td><td><a href="https://www.news-wa.com/article/travel/tour-korea/2026/12/07/20261207500060">뉴스와(2026. 12. 7.)</a></td></tr>
+        <tr><td>슬로시티·대나무축제</td><td><a href="https://www.ajunews.com/view/20211111143841541">아주경제(삼지내)</a> · <a href="https://v.daum.net/v/20260422105706868">보도(2026 축제)</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">대나무가 벼과 식물이라는 설명, 메타세쿼이아의 원산지와 ‘살아 있는 화석’ 설명, 대통밥 조리법은 일반 상식으로 적었고 이번 조사에서 따로 출처를 대조하지 않았다 <span class="tag">확인</span>.</p>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">모두 Wikimedia Commons에서 받아 크기만 줄였다(자르지 않음). 원본 주소는 photo-sources.json에도 있다.</p>
+  <div class="table-wrap sources">
+<table>
+<thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+<tbody>
+<tr><td>소쇄원 광풍각</td><td>Kim Dae Jeung</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Soswaewon_1.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>채상장 작업</td><td>국가유산청(옛 문화재청)</td><td><a href="http://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:21032_%EA%B2%89%EC%83%81%EC%9E%90_%EB%8C%80_%EC%A4%91_%EC%86%8C_3%EA%B0%80%EC%A7%80_%EA%B5%AD%EA%B0%80%EB%AC%B4%ED%98%95_%EC%B1%84%EC%83%81%EC%9E%A5_2003_%EC%A0%84%EB%82%A8_%EB%8B%B4%EC%96%91.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>죽녹원 입구 쪽</td><td>Christian Bolz</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Damyang_Jungnogwon_Entrance.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>죽녹원 산책로</td><td>Byungjoon Kim</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Korea-Damyang-Juknogwon-Bamboo_Garden-01.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>소쇄원 대숲 길</td><td>Kim Dae Jeung</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Soswaewon_2.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>대봉대</td><td>UNC - CFC - USFK</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Korea-Damyang-Soswaewon-02.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>제월당</td><td>Korea.net / KOCIS</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:KOCIS_Korea_Soswaewon_01_(7581350982).jpg">Wikimedia Commons</a></td></tr>
+<tr><td>소쇄원 담장</td><td>Korea.net / KOCIS</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:KOCIS_Korea_Soswaewon_Kang01_(7588682780).jpg">Wikimedia Commons</a></td></tr>
+<tr><td>식영정</td><td>Mineralab</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Korea-Damyang-Sikyeongjeong-01.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>면앙정</td><td>Suhyeon Han</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%A9%B4%EC%95%99%EC%A0%95_%EC%A0%84%EA%B2%BD.JPG">Wikimedia Commons</a></td></tr>
+<tr><td>송강정</td><td>국가유산청</td><td><a href="http://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EC%86%A1%EA%B0%95%EC%A0%95.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>관방제림</td><td>Dalgial</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EA%B4%80%EB%B0%A9%EC%A0%9C%EB%A6%BC.JPG">Wikimedia Commons</a></td></tr>
+<tr><td>메타세쿼이아길</td><td>hyolee2</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Damyang_Metasequoia_Road_7.JPG">Wikimedia Commons</a></td></tr>
+<tr><td>대통밥</td><td>hyolee2</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Damyang_Daetongbap_2.JPG">Wikimedia Commons</a></td></tr>
+</tbody>
+</table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 담양</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
