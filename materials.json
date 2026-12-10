@@ -217,6 +217,13 @@
       "source": "../교육자료/oryukdo/oryukdo-guide.html"
     },
     {
+      "slug": "igidae",
+      "area": "부산",
+      "title": "이기대",
+      "summary": "오륙도 바로 옆 해안 산책로. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
+      "source": "../교육자료/igidae/igidae-guide.html"
+    },
+    {
       "slug": "gwangalli",
       "area": "부산",
       "title": "광안리와 광안대교",
@@ -243,6 +250,13 @@
       "title": "태종대",
       "summary": "두 태종의 이름 유래와 절영도. 백악기 호수 퇴적층과 해식 절벽, 영도등대·전망대·신선바위·태종사, 다누비 열차(2026 운행 중단), 수국축제, 방문 실무, 영어 용어.",
       "source": "../교육자료/taejongdae/taejongdae-guide.html"
+    },
+    {
+      "slug": "maritime-museum",
+      "area": "부산",
+      "title": "국립해양박물관",
+      "summary": "영도의 국립해양박물관과 조선통신사선 복원선. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
+      "source": "../교육자료/maritime-museum/maritime-museum-guide.html"
     },
     {
       "slug": "jagalchi",

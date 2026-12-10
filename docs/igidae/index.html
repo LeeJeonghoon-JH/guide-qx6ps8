@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="igidae">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgu83s5">
+<script src="../app/data.js?v=mxgu83s5" defer></script>
+<script src="../app/app.js?v=mxgu83s5" defer></script>
+<title>이기대 — 관광가이드 교육자료 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 범어사 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">이기대</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="igidae">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">대도시 한복판 바닷가에 어떻게 1993년까지 일반인이 들어가지 못한 해안 절벽길이 남았고, 그 길 위의 바위 구멍은 왜 ‘공룡 발자국’이라 불리다 돌개구멍이라는 설명으로 정리되었을까?</h1>
+  <p class="g-lede">머리 사진 건너편의 현수교와 고층 빌딩 무리다. 이 도시 풍경을 바다 쪽에서, 그것도 앞쪽 거친 바위 너머로 바라보고 있다는 점이 이기대를 이해하는 출발점이다. 발아래는 바위 해안이고 눈앞에는 대도시가 있다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>위치: 부산 남구 용호동 장산봉 동쪽 해안 일대.</span></summary><p>동생말에서 오륙도 해맞이공원까지 해안산책로가 이어진다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>이름: 二妓臺는 ‘두 기생’과 관련된 이름이다.</span></summary><p>1850년 『동래영지』에 두 기생의 무덤이 있다는 기록이 있다고 소개되고, 임진왜란 때 왜장과 함께 바다에 떨어졌다는 이야기는 전설이다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1993년: 군사 보호구역으로 오래 막혔던 해안이 민간인에게 열렸다.</span></summary><p>본격 산책로 조성은 2005년부터다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>2013년: 이기대가 포함된 부산이 국가지질공원으로 인증받았다.</span></summary><p>공식 지질 해설에서 ‘공룡 발자국’처럼 보이는 구멍은 돌개구멍이다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 이기대는 군사 통제로 오래 막혀 있다가 1993년에 열린, 부산 도심 바다 쪽의 화산암 해안 절벽 산책길이다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 부산</p>
+  <h1>이기대<small>군사 통제가 풀린 바닷가 절벽길, 동생말에서 오륙도까지</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1920" height="1084" alt="앞쪽 해안 바위 너머로 푸른 바다가 펼쳐지고 건너편에 현수교와 고층 빌딩 무리가 보이는 풍경">
+    <figcaption>이기대 쪽에서 본 바다 건너 풍경. 건너편에 현수교(광안대교)와 고층 빌딩들이 보인다.
+      <span class="credit">사진: travel oriented · CC BY-SA 2.0 · 2014</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 표현이 달라 단정하지 말아야 할 내용, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 군사 통제와 지질 해설의 이야기로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+  <figure>
+    <img src="photos/trail.jpg" width="1920" height="1283" loading="lazy" alt="바다를 왼쪽에 두고 이어진 넓은 자갈 산책로와 나무 난간, 오른쪽 숲 비탈에 계단식 관람석 같은 구조물이 있는 모습">
+    <figcaption>바다를 왼쪽에 두고 나무 난간을 따라 이어지는 넓은 산책로. 오른쪽 숲 비탈에는 계단식 관람석처럼 보이는 구조물이 있다.
+      <span class="credit">사진: travel oriented · CC BY-SA 2.0 · 2014</span></figcaption>
+  </figure>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">이기대(二妓臺)는 부산 남구 용호동, 장산봉(225m) 동쪽 바다 쪽 해안 일대를 가리킨다. 부산관광공사는 이곳을 “용호동 장산봉 자락의 동쪽 바다 해안 일대”로 소개한다. 동생말 전망대에서 어울마당, 농바위를 거쳐 오륙도 해맞이공원까지 이어지는 해안산책로가 가장 널리 알려진 길이다. 이 길은 해파랑길 1코스의 일부이기도 하다. 오륙도 자체는 따로 정리한 자료가 있으므로 이 자료에서는 산책로의 남쪽 끝에서 이어 주는 정도로만 다룬다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>부산광역시 남구 이기대공원로 68 일원(용호동). 장산봉 동쪽 해안</td></tr>
+        <tr><th scope="row">이름</th><td>二妓臺, ‘두 기생’과 관련된 이름. 유래는 무덤설과 임진왜란 전설이 섞여 있어 확정하지 않는다(3절 주제 1)</td></tr>
+        <tr><th scope="row">길</th><td>동생말~오륙도 해맞이공원 해안산책로. 길이는 4.7km와 3.95km 두 값이 있다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">구성</th><td>구름다리 5개소, 목재 데크 약 1.5km, 바윗길·흙길(부산역사문화대전)</td></tr>
+        <tr><th scope="row">개방</th><td>1993년 민간인 출입 허용. 지금은 무료, 24시간 상시 개방으로 안내된다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">지질</th><td>2013년 부산국가지질공원 인증에 포함. 돌개구멍·해식애·파식대지 등</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 산책로 길이와 시간</h4>
+    <p>부산관광공사는 동생말~어울마당~농바위~오륙도선착장 4.7km, 약 2시간 30분으로 소개한다. 부산국가지질공원과 부산역사문화대전은 동생말~오륙도 해맞이공원 3.95km, 평균 2시간으로 적는다. 시작·끝점 정의가 달라서 생긴 차이로 보이지만 공식 자료에 이유가 적혀 있지는 않다. 해설에서는 두 숫자를 같이 말하거나 “약 4km, 두 시간 안팎”으로 말한다.</p>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">이름과 광산, 군사 통제</th></tr>
+        <tr><td class="year">약 8천만 년 전</td><td>백악기 말 화산활동으로 지금 해안 바위의 바탕이 만들어졌다(부산국가지질공원)</td></tr>
+        <tr><td class="year">1850</td><td>좌수사 이형하의 『동래영지』에 이기대와 두 기생 무덤 기록이 있다고 소개된다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">일제강점기</td><td>구리광산 운영이라고 소개된다. 채굴 시기와 규모는 확인하지 못했다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">~1992</td><td>군사 보호구역·작전지역으로 출입 통제(한국교육신문 2007)</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">개방과 산책로</th></tr>
+        <tr><td class="year">1993</td><td>민간인 출입 허용(부산역사문화대전, 부산관광공사, 부산시)</td></tr>
+        <tr><td class="year">1997</td><td>경관 보존을 위해 공원 지역으로 지정(부산역사문화대전)</td></tr>
+        <tr><td class="year">2005</td><td>본격적인 산책로 조성 시작</td></tr>
+        <tr><td class="year">2009</td><td>갈맷길 사업(희망근로)으로 시설 정비와 트레킹 코스 조성</td></tr>
+        <tr><td class="year">2013</td><td>부산국가지질공원 인증(이기대 포함)</td></tr>
+        <tr><td class="year">2016</td><td>해파랑길 개통(오륙도~고성 통일전망대). 이기대는 1코스에 속한다 <span class="tag">확인</span></td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">야간 경관과 예술공원 구상</th></tr>
+        <tr><td class="year">2024. 1.</td><td>동생말~어울마당 1.26km에 경관조명, 22시까지 점등이라고 소개된다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2025. 2.</td><td>부산시 ‘이기대 예술공원’(125만㎡) 계획 발표</td></tr>
+        <tr><td class="year">2026. 11.</td><td>퐁피두 부산분관 백지화, 예술공원 사업 전면 조정 전망(KNN 2026. 11. 4.)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">두 기생의 이름이 붙다: 1850년 기록</h3>
+  <p class="col">이기대라는 이름이 문헌에 나오는 가장 이른 사례로 1850년 『동래영지』가 꼽힌다고 소개된다. 좌수영 남쪽에 두 기생의 무덤이 있어 그렇게 부른다는 내용이다. 다만 이 인용은 언론 기사를 거친 것이라 원문과 대조하지 못했다 <span class="tag">확인</span>. <strong>지금 무엇이 남았나:</strong> 二妓臺라는 이름 하나. 임진왜란 전설은 이 이름에 붙은 이야기로 전해진다.</p>
+
+  <h3 id="s2-2">막힌 바닷가: 군사 통제와 1993년 개방</h3>
+  <p class="col">이 해안은 군사 보호구역과 작전지역이라 1992년 무렵까지 일반인이 들어갈 수 없었다. 한국교육신문(2007)은 1992년까지 통제, 1993년 개방으로 적고, 부산역사문화대전·부산관광공사·부산시도 개방 연도를 1993년으로 쓴다. 두 표현은 같은 사건의 다른 말이다. 구체적인 부대와 통제 목적은 자료에서 확인하지 못했다. <strong>해설의 줄기:</strong> 도심 바로 곁에 사람이 드나들지 못한 시간이 길었기에 해안 지형이 그대로 남았다. <strong>지금 무엇이 남았나:</strong> 거친 바위 해안과 숲 비탈, 그리고 이를 따라 낸 산책로.</p>
+
+  <h3 id="s2-3">길이 놓이다: 2005~2016</h3>
+  <p class="col">1997년 경관 보존 목적의 공원 지역 지정을 거쳐 2005년 본격적인 산책로 조성이 시작되었다. 2009년에는 갈맷길 사업으로 시설이 정비되고 트레킹 코스가 갖춰졌다. 2013년 부산국가지질공원 인증으로 지질 명소의 성격이 더해졌고, 2016년 해파랑길이 개통해 이기대가 1코스의 일부가 되었다. <strong>해설의 줄기:</strong> 막혀 있던 해안이 걷는 길, 지질 학습장, 트레일의 한 구간으로 차례로 의미가 덧입혀졌다. <strong>지금 무엇이 남았나:</strong> 목재 데크와 구름다리, 바윗길이 섞인 해안길과 안내판.</p>
+
+  <h3 id="s2-4">2020년대의 전환점: 야간 경관과 예술공원</h3>
+  <p class="col">2024년 동생말~어울마당 구간에 경관조명이 설치되어 밤에도 걸을 수 있다고 소개된다. 2025년 2월 부산시는 125만㎡ 일원에 국제아트센터·숲속갤러리·오륙도아트센터 등을 짓는 ‘이기대 예술공원’ 계획을 밝혔다. 2026년 11월 KNN 보도에 따르면 퐁피두 부산분관이 백지화되어 사업이 크게 조정될 전망이고, 아트 파빌리온 설치 용역은 중단되었으며 국비를 확보한 목조 전망대는 추진된다. 해당 보도에는 공사나 출입 통제 언급이 없었다. 계획은 바뀌는 중이므로 방문 직전에 확인한다 <span class="tag">확인 필요</span>.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. ‘이기대’라는 이름과 두 기생 이야기: 근거의 한계</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">설명</th><th scope="col">내용</th><th scope="col">근거의 성격</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">무덤설</th><td>위에 두 기생(二妓)의 무덤이 있어 그렇게 부른다</td><td>1850년 『동래영지』 내용이라고 소개됨. 원문 대조 못 함 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">임진왜란 전설</th><td>수영성을 점령한 왜군의 잔치에서 두 기생이 왜장을 취하게 한 뒤 바다에 뛰어내렸다</td><td>부산관광공사·부산시가 “전해진다”는 서술로 소개. 사료 근거는 확인 못 함</td></tr>
+        <tr><th scope="row">좌수사 설</th><td>경상좌수사가 기생 둘을 데리고 놀았다</td><td>한국교육신문(2007)이 소개한 여러 설 중 하나</td></tr>
+        <tr><th scope="row">의기대 설</th><td>논개처럼 한 기생이 적장을 안고 투신했으니 ‘의기대(義妓臺)’로 불러야 한다</td><td>같은 기사. 기사는 정확한 유래가 확인되지 않았다고 본다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">단정할 수 있는 범위는 한자 표기가 二妓臺이고 ‘두 기생과 관련된 이름’이라는 점까지다. 무덤설은 문헌 근거가 있다고 소개되고 임진왜란 투신 이야기는 전승이므로 둘을 구분해서 말한다. 손님에게는 “두 기생의 이야기가 전해 옵니다” 정도로 들려주고 사실처럼 단정하지 않는다. 동생말이라는 이름은 ‘동쪽 산의 끝’이라는 뜻이라고 부산시 스토리리포트가 소개한다.</p>
+
+  <h3 id="s3-2">주제 2. 군사 통제에서 1993년 개방까지</h3>
+  <p class="col">앞의 2절에서 본 대로 1992년 무렵까지의 통제가 풀리면서 길이 열렸다. 이 통제는 해설에서 이중의 의미를 갖는다. 하나는 해안 절벽을 처음 걷는 사람들이 맞닥뜨린 날것의 지형이고, 다른 하나는 자연이 비교적 덜 훼손된 채 남았다는 점이다. 한국교육신문(2007)은 오래 이어진 출입 통제 덕에 이질풀·도깨비고비·갯기름나물 같은 희귀 식물과 반딧불이 서식지가 발견되었다고 적는다. 이는 2007년 기준 서술이므로 현재 상태를 보장하는 말은 아니다. 주변 해역은 해양보호구역으로 생태계 훼손이 금지된다고 부산관광공사가 안내한다.</p>
+
+  <h3 id="s3-3">주제 3. 지질명소: 화산암·돌개구멍과 ‘공룡발자국’ 논란</h3>
+  <p class="col">부산국가지질공원은 이기대의 바위를 약 8천만 년 전 백악기 말 화산활동의 산물로 설명한다. 화산각력암과 응회질 퇴적암이 바탕이고, 이를 뚫은 암맥(함각섬석암맥)과 벽옥(jasper), 그리고 해식애·파식대지·해식동굴이 주요 볼거리다. 파식대지의 폭이 45m로 부산 최대라는 설명도 있으나 원문을 확인하지 못했다 <span class="tag">확인</span>.</p>
+  <figure>
+    <img src="photos/rock-shore.jpg" width="960" height="717" loading="lazy" alt="앞쪽에 누런 해안 바위와 부서지는 파도가 있고 바다 건너로 고층 빌딩과 다리가 보이는 풍경">
+    <figcaption>누런 빛의 해안 바위와 파도, 그 너머로 고층 빌딩이 보이는 풍경. 해안 바위 위에서 바라본 해운대 쪽이다.
+      <span class="credit">사진: dom brassey draws comics · CC BY-SA 2.0 · 2013</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">구멍을 두고 하는 말</th><th scope="col">내용</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">돌개구멍(마린 포트홀)</th><td>바위틈의 자갈·모래가 파도에 돌며 깎은 구멍. 지금도 계속 생기는 중이다. 공룡 발자국과 비슷해 보인다고 소개</td><td>부산국가지질공원 이기대 안내, 2026년 3월 지질해설 후기</td></tr>
+        <tr><th scope="row">공룡 발자국 화석 가능성</th><td>약 9천만 년 전 초식공룡 발자국일 가능성, 전문가 조사 중이라고 기술</td><td>한국교육신문(2007)</td></tr>
+        <tr><th scope="row">공룡 발자국 화석이 있다</th><td>해파랑길 1코스 소개에 “공룡 발자국 화석이 남아 있다”고 적힘</td><td>한국관광공사 해파랑길 1코스 페이지</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 공룡발자국 대 돌개구멍</h4>
+    <p>공식 지질공원 자료는 돌개구멍이 “발자국처럼 보인다”고만 말하고 실제 화석이라고 하지 않는다. 한국관광공사 소개와 2007년 기사는 공룡 발자국 쪽으로 쓴다. 이를 판정한 학술 논문은 확인하지 못했다. 해설에서는 “공식 지질 해설은 파도가 만든 돌개구멍이고, 공룡 발자국이라는 소개도 있습니다”처럼 둘을 함께 말하고 화석이라고 단정하지 않는다.</p>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 지질명소 수와 암석 표현</h4>
+    <p>2013년 부산시 영문 보도는 오륙도·이기대를 포함한 12개 지질명소로 인증받았다고 하지만, 현재 영문 누리집 메뉴에는 20곳이 나온다. 차이를 설명한 자료는 없다. 암석도 영문 페이지는 andesitic(안산암질)이라 쓰고 한국어 본문은 ‘화산암’으로, 2026년 3월 해설 후기는 안산암·화산각력암·응회질로 적는다. 손님에게는 “화산 활동으로 생긴 바위” 정도로 말한다.</p>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 구름다리</h4>
+    <p>부산역사문화대전은 구름다리 5개소라고 하고, 부산국가지질공원 페이지는 “구름다리(총 127m)”라고 적는다. 개수와 합계 길이로 보이지만 두 숫자를 연결한 설명은 없다. 구체적인 숫자는 말하지 않거나 출처를 붙여 말한다.</p>
+  </div>
+
+  <h3 id="s3-4">주제 4. 해녀막사와 바닷가 생활</h3>
+  <p class="col">부산국가지질공원의 이기대 주요 지점 목록에는 해녀막사가 이름으로 올라 있다. 해녀들이 돌을 쌓아 만든 막사 터라고 여행 기사가 소개한다 <span class="tag">확인</span>. 같은 목록에는 구리광산 터도 있다. 일제강점기에 구리광산이 운영되었다고 소개되며, 부산시 지질공원 영문 페이지도 copper mine 지형을 언급한다 <span class="tag">확인</span>. 채굴 시기와 순도 같은 세부는 확인하지 못했으므로 말하지 않는다. 이 두 지점은 절벽 길이 관광 이전에 일하는 바닷가이기도 했음을 보여 주는 이야기 소재다. 지점의 현재 모습과 접근 방법은 방문 전에 확인한다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s3-5">주제 5. 해파랑길·갈맷길</h3>
+  <p class="col">이기대 산책로는 두 개의 트레일 이름을 달고 있다. 하나는 부산 도시 걷기길 갈맷길이고, 다른 하나는 부산 오륙도에서 고성 통일전망대까지 이어지는 해파랑길이다. 부산시(2020)는 해파랑길 1코스를 오륙도 해맞이공원에서 해운대 미포까지 17.8km로 적는다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/coastal-trail.jpg" width="960" height="717" loading="lazy" alt="바다 옆 숲 비탈을 따라 이어진 흙길과 나무 난간">
+      <figcaption>바다 옆 숲 비탈을 따라 이어진 흙길과 나무 난간.
+        <span class="credit">사진: dom brassey draws comics · CC BY-SA 2.0 · 2013</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/signpost.jpg" width="960" height="640" loading="lazy" alt="도시 이름과 방향이 적힌 여러 개의 화살표 표지판과 그 뒤로 바다 건너 고층 빌딩">
+      <figcaption>도시 이름과 방향을 적은 화살표 표지판. 뒤로 바다 건너 고층 빌딩이 보인다.
+        <span class="credit">사진: dom brassey draws comics · CC BY-SA 2.0 · 2013</span></figcaption>
+    </figure>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 해파랑길의 개통과 전체 길이</h4>
+    <p>부산시(2020)는 해파랑길이 2016년에 개통했다고 쓴다. 구간별로 더 일찍 열렸는지는 확인하지 못했다 <span class="tag">확인 필요</span>. 전체 길이도 부산시는 770km, 두루누비 검색 요약은 750km로 다르다. 해설에서는 “700km가 넘는 길”처럼 말하고 1코스의 17.8km만 인용한다.</p>
+  </div>
+
+  <h3 id="s3-6">주제 6. 이기대 예술공원 사업 현황</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">시점</th><th scope="col">내용</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">2025. 2.</th><td>이기대 예술공원 125만㎡ 일원: 국제아트센터·숲속갤러리·오륙도아트센터. 국제아트센터 2026년 준공 목표, 목조 전망대 2028년 목표</td><td>부산시 2025. 2. 28.</td></tr>
+        <tr><th scope="row">2026. 11.</th><td>퐁피두 부산분관 백지화, 사업 전면 조정 전망. 아트 파빌리온 설치 용역 중단. 국비를 확보한 목조 전망대는 추진</td><td>KNN 2026. 11. 4.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 면적</h4>
+    <p>125만㎡는 예술공원 사업 대상 면적이다(부산시 2025). 연합뉴스(2020년경)에는 193만㎡, 공원 지정 면적 309만㎡(그중 사유지 101만㎡)라는 다른 숫자가 있다고 한다 <span class="tag">확인</span>. 공식 도시자연공원 면적은 확인하지 못했다. 면적을 물으면 “사업마다 기준이 달라 숫자가 다르다”고 답한다.</p>
+  </div>
+  <p class="col">이 사업은 계획이 바뀌는 중이라 ‘곧 이런 시설이 생긴다’고 말하지 않는다. “예술공원 계획이 있었고 2026년 11월 현재 조정되는 중”이라고만 한다 <span class="tag">확인 필요</span>.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">동생말에서 시작해 남쪽의 오륙도 해맞이공원으로 가는 방향으로 짰다. 부산역사문화대전이 소개하는 지점 순서는 아래와 같다.</p>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">순서</th><th scope="col">지점(부산역사문화대전)</th></tr></thead>
+      <tbody>
+        <tr><td>1~4</td><td>동생말 → 못난이 골짜기 → 목너머 → 이기대</td></tr>
+        <tr><td>5~8</td><td>장바위 → 남끝 → 처마 바위 → 박골새</td></tr>
+        <tr><td>9~12</td><td>농바위 → 산태골 → 용호동 포진지 → 오륙도 해맞이공원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 치마바위인가 처마바위인가</h4>
+    <p>부산역사문화대전의 공식 코스 목록은 “처마 바위”로 적는다. ‘치마(옷)를 닮았다’는 설명은 여행 기사 요약에서 나왔고 어느 쪽이 유래인지 확인하지 못했다. 이 자료에서는 ‘치마바위(처마 바위로 적는 자료도 있다)’로 쓴다. 지점의 실제 안내판 표기는 현장에서 확인한다 <span class="tag">확인 필요</span>.</p>
+  </div>
+  <p class="col">길이와 시간은 1절의 두 값을 따른다(4.7km·2시간 30분 / 3.95km·2시간). 아래 지점별 시간은 모두 <strong>가정</strong>이며, 걷는 속도와 사진 시간에 따라 달라진다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">지점</th><th scope="col">머무는 시간(가정)</th><th scope="col">다음 지점까지(가정)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">① 동생말 전망대</th><td>15분</td><td>구름다리까지 10분</td></tr>
+        <tr><th scope="row">② 구름다리</th><td>5분</td><td>어울마당까지 10분. 동생말~어울마당 구간은 1.26km</td></tr>
+        <tr><th scope="row">③ 어울마당</th><td>15분</td><td>농바위 쪽으로 40분</td></tr>
+        <tr><th scope="row">④ 농바위·치마바위 일대</th><td>15분</td><td>오륙도 해맞이공원까지 10분</td></tr>
+        <tr><th scope="row">⑤ 오륙도 해맞이공원</th><td>10분</td><td>(끝) 합계 약 2시간 안팎</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s4-1">① 동생말 전망대</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 전망대에서 바다 건너 마린시티 쪽 고층 건물들. 7~8월에는 해무가 마린시티를 감싼다고 부산시가 소개한다.</li>
+    <li><strong>이어지는 이야기:</strong> ‘동쪽 산의 끝’이라는 동생말 지명, 두 기생 이야기(3절 주제 1), 1993년 개방(2절).</li>
+    <li><strong>다음 자리로:</strong> “여기가 걷는 길의 출발점입니다. 오래 막혀 있던 해안선을 따라 바다 위를 건너는 다리 쪽으로 가 보겠습니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/dongbaek-mist.jpg" width="1920" height="1152" loading="lazy" alt="안개 낀 바다 건너 희미하게 보이는 고층 빌딩들과 앞쪽 평평한 바위 위에 서 있는 사람 한 명">
+    <figcaption>안개 낀 바다 건너 희미하게 보이는 고층 빌딩들. 앞쪽 평평한 바위 위에 사람이 한 명 서 있다.
+      <span class="credit">사진: Choi2451 · CC BY-SA 3.0 · 2014</span></figcaption>
+  </figure>
+
+  <h3 id="s4-2">② 구름다리</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 바위 해안 위를 건너는 구름다리와 바다.</li>
+    <li><strong>이어지는 이야기:</strong> 구름다리 5개소, 총 127m의 두 숫자(3절 자료마다 다름), 2005~2009년 산책로 조성(2절).</li>
+    <li><strong>다음 자리로:</strong> “다리를 건너면 널찍한 마당이 나옵니다. 바다 건너 대도시를 한눈에 볼 수 있는 자리입니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 어울마당</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 넓은 평지와 스탠드, 바다 위의 광안대교와 해운대 쪽 도시. 부산시(2020)는 영화 ‘해운대’ 촬영지, 불꽃축제·해맞이 명소로 소개한다.</li>
+    <li><strong>이어지는 이야기:</strong> 군사 통제로 막혀 있던 바닷가가 2005년 이후 시민의 쉼터가 된 과정(2절), 경관조명(2절 2024).</li>
+    <li><strong>다음 자리로:</strong> “여기서부터는 길이 거칠어집니다. 바위가 어떻게 만들어졌는지 보면서 남쪽으로 내려가겠습니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/gwangan-bridge.jpg" width="1920" height="1080" loading="lazy" alt="이기대 쪽 해안에서 바다 위 광안대교와 건너편 도시, 그 뒤로 산이 보이는 풍경">
+    <figcaption>이기대 쪽에서 본 바다 위의 광안대교와 건너편 도시, 뒤로 이어진 산.
+      <span class="credit">사진: The Big Cat (一只大猫) from Shanghai, China · CC BY 2.0 · 2007</span></figcaption>
+  </figure>
+
+  <h3 id="s4-4">④ 농바위·치마바위 일대</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 오륙도 못 미친 해안 절벽의 바위들. 농바위는 별칭 ‘부처바위’라는 소개가 있고, 세 개의 바위가 위태롭게 선 모양이라는 설명이 있다 <span class="tag">확인</span>. 이름 유래는 확인하지 못했다.</li>
+    <li><strong>이어지는 이야기:</strong> 해식애와 파식대지, 돌개구멍과 ‘공룡발자국’ 논란, 해녀막사 터(3절 주제 3·4).</li>
+    <li><strong>다음 자리로:</strong> “이제 길의 끝에서 이 해안이 오륙도와 만납니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 오륙도 해맞이공원</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 해파랑길 1코스 출발점 성격의 공원, 바다 위로 이어지는 오륙도 쪽 풍경. 오륙도 스카이워크는 35m 절벽 위 투명 바닥이라고 소개된다 <span class="tag">확인</span>.</li>
+    <li><strong>이어지는 이야기:</strong> 해파랑길 1코스 17.8km(3절 주제 5).</li>
+    <li><strong>마무리:</strong> “막혀 있던 해안이 걷는 길이 되고, 이 길이 다시 700km가 넘는 해파랑길의 첫 구간이 됩니다. 오륙도 이야기는 그쪽 자료로 이어집니다.”</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “대도시 한복판 바닷가에 어떻게 1993년까지 일반인이 들어가지 못한 해안 절벽길이 남았고, 그 길 위의 바위 구멍은 왜 ‘공룡 발자국’이라 불리다 돌개구멍이라는 설명으로 정리되었을까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>이 해안은 군사 보호구역과 작전지역이어서 1992년 무렵까지 출입이 통제되었고 1993년에 민간인에게 열렸다. 통제 덕에 거친 지형이 남았고, 2005년 이후 산책로가 놓였다. 화산활동으로 생긴 바위에 파도가 돌과 자갈을 굴려 만든 돌개구멍이 공룡 발자국처럼 보여 그렇게 불렸다. 공식 지질 해설은 돌개구멍이다. 일부 자료는 공룡 발자국 화석이라 쓰지만 이를 판정한 논문은 확인하지 못했다. (근거: 2절, 3절 주제 2·3)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“이곳은 이기대입니다. 한자로 두 기생의 터라는 뜻인데, 정확한 유래는 전설로만 전해집니다. 이 바닷가는 1993년까지 군사 지역이라 일반인이 들어올 수 없었습니다. 지금은 바다 건너 대도시를 바라보며 걷는 길이 되었습니다. 길을 따라가면서 이 바위가 어떻게 만들어졌는지도 들려 드리겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“이기대라는 이름은 ‘두 기생의 터’라는 뜻입니다. 1850년 기록에 이곳에 두 기생의 무덤이 있다고 소개되고, 임진왜란 때 두 기생이 왜장과 함께 바다에 떨어졌다는 전설도 전해 옵니다. 다만 어느 쪽이 사실인지는 확정되지 않았습니다. <span class="tag">줄일 때 생략</span> 한 신문 기사는 논개처럼 ‘의기대’라고 불러야 한다는 주장도 소개합니다.</p>
+    <p>이 해안의 또 다른 이야기는 막혀 있던 시간입니다. 이곳은 군사 보호구역이어서 1992년 무렵까지 일반인이 들어올 수 없었고, 1993년에 열렸습니다. 2005년부터 산책로가 본격적으로 만들어졌고, 2009년에는 갈맷길로 정비되었습니다. <span class="tag">줄일 때 생략</span> 오랜 통제 덕에 희귀한 식물이 남았다는 기록도 있습니다.</p>
+    <p>발아래 바위를 보시면 약 8천만 년 전 화산활동으로 만들어진 바위라고 합니다. 파도가 깎은 절벽과 평평한 바위 바닥, 그리고 바위에 팬 둥근 구멍이 보입니다. 이 구멍을 어떤 안내문은 공룡 발자국이라 부르지만, 부산국가지질공원의 설명은 바위틈의 자갈이 파도에 돌며 깎은 돌개구멍입니다. 그래서 공룡 발자국처럼 ‘보인다’고 말합니다. 2013년 이 일대는 부산국가지질공원으로 인증받았습니다.</p>
+    <p><span class="tag">줄일 때 생략</span> 이 길은 해파랑길 1코스의 일부이기도 합니다. 오륙도에서 시작해 고성 통일전망대까지 이어지는 길의 첫 구간입니다.</p>
+    <p>바다 건너 보이는 건 광안대교와 해운대 쪽 고층 건물들입니다. 군사 지역이었던 바닷가에서 도심의 불빛을 바라본다는 것, 이게 이기대의 가장 큰 매력입니다.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>얼마나 걸리나요?</td><td>부산관광공사는 4.7km 약 2시간 30분, 지질공원은 3.95km 평균 2시간으로 소개합니다.</td><td>왜 다른가요? → 시작·끝점 정의가 달라서로 보이나 공식 설명은 없다.</td></tr>
+        <tr><td>입장료와 시간은요?</td><td>무료이고 24시간 열려 있다고 안내됩니다. 다만 지질공원은 야간 출입을 자제하라고 안내합니다.</td><td>밤에 걸어도 되나요? → 동생말~어울마당에 22시까지 경관조명이 있다고 소개되나 야간 통제 규정은 확인하지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>이름은 무슨 뜻인가요?</td><td>二妓臺, 두 기생과 관련된 이름입니다. 무덤설과 임진왜란 전설이 전해집니다.</td><td>정말 있었던 일인가요? → 문헌 근거가 있다고 소개되는 것은 무덤 기록뿐이고, 투신 이야기는 전설이다.</td></tr>
+        <tr><td>진짜 공룡 발자국인가요?</td><td>공식 지질 해설은 파도가 만든 돌개구멍입니다.</td><td>그런데 화석이라는 소개도 있던데요? → 한국관광공사 소개와 2007년 기사가 그렇게 쓰지만 판정한 논문은 확인하지 못했다.</td></tr>
+        <tr><td>왜 1993년까지 못 들어갔나요?</td><td>군사 보호구역이자 작전지역이어서 출입이 통제되었습니다.</td><td>어느 부대인가요? → 구체적인 부대와 목적은 확인하지 못했다.</td></tr>
+        <tr><td>광안대교가 보이나요?</td><td>네, 어울마당과 동생말 쪽에서 조망됩니다.</td><td>영화 촬영지인가요? → 어울마당이 영화 ‘해운대’ 촬영지라고 부산시(2020)가 소개한다.</td></tr>
+        <tr><td>지금 공사 중인가요?</td><td>예술공원 사업은 조정되는 중이고 산책로 통제 공지는 찾지 못했습니다.</td><td>퐁피두는요? → 2026년 11월 보도에서 부산분관이 백지화되었다.</td></tr>
+        <tr><td>오륙도와는 어떻게 이어지나요?</td><td>산책로 남쪽 끝이 오륙도 해맞이공원이고 해파랑길 1코스 출발점입니다.</td><td>1코스는 얼마나 되나요? → 해운대 미포까지 17.8km(부산시 2020).</td></tr>
+        <tr><td>부산의 다른 해안길과 비교하면?</td><td>이기대는 군사 통제 때문에 해안 지형이 남은 점이 특징입니다.</td><td>광안리와 다른 점은? → 이 자료의 조사 범위에서는 비교 자료를 확인하지 못했다. 필요하면 해당 장소 자료를 본다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">전 구간 걷기 약 120분(3.95km·2시간 기준)을 가정하고, 20분이 줄어 100분이 남는 경우를 함께 준비한다. 지점별 시간은 가정이다. 시간이 크게 줄면 한쪽 끝만 본다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 120분(가정)</th><th scope="col">20분 단축, 100분(가정)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤ 전 구간</td><td>①→②→③→④. ⑤ 오륙도 해맞이공원은 차량으로 이동해 잠깐 들르거나 생략</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>③ 어울마당에서 바다를 보며</td><td>① 동생말에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>의기대 설, 희귀 식물, 해파랑길 전체 길이, 예술공원</td></tr>
+        <tr><th scope="row">더 줄이면</th><td>—</td><td>동생말~어울마당 1.26km 구간만 오가며 ①②③에 집중</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>사진·야경</td><td>① 동생말, ③ 어울마당</td><td>광안대교와 도심 풍경, 불꽃축제·해맞이 명소, 22시까지의 경관조명 <span class="tag">확인 필요</span></td></tr>
+        <tr><td>걷기</td><td>③ 어울마당 이후 바윗길 구간</td><td>해파랑길·갈맷길, 1993년 개방과 산책로 조성 과정</td></tr>
+        <tr><td>지질</td><td>④ 농바위 일대와 돌개구멍이 있는 해안</td><td>화산암, 돌개구멍과 ‘공룡발자국’ 논란, 2013년 지질공원 인증</td></tr>
+        <tr><td>체력이 약한 손님</td><td>① 동생말~③ 어울마당 왕복</td><td>동생말~어울마당은 1.26km로 짧은 구간. 오르막 구간이 있어 간식을 권한다는 안내가 있다(부산관광공사)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천·태풍·낙석</h3>
+  <ul class="col">
+    <li><strong>하차·주차:</strong> 이기대 공영주차장(유료)과 동생말 방면 주차장이 있다고 안내된다. 대형 차량의 승하차 위치와 요금은 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>대기·재집결:</strong> 전 구간은 한 방향으로 걷는 선형 코스라 출발점과 도착점이 다르다. 도착점 재집결 장소(오륙도 해맞이공원 주차 구역 등)와 차량 이동은 가정이며 사전 확인이 필요하다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>우천:</strong> 바윗길과 데크가 젖으면 미끄럽다. 비 오는 날은 ①②③ 구간으로 줄이는 것을 가정으로 한다.</li>
+    <li><strong>태풍·낙석:</strong> 낙석·태풍 통제 안내는 확인하지 못했다. 파도가 높은 날은 해안 쪽을 피하고 방문 전 남구청에 문의한다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>화장실:</strong> 동생말 전망대에 있다. 장애인 주차장·화장실도 안내된다(부산관광공사). 산책로 중간 화장실과 매점은 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">개방</th><td>24시간 상시, 연중무휴로 안내. 지질공원은 야간 출입 자제 안내. 야간 통제 규정 <span class="tag">확인 필요</span></td><td>부산관광공사, 한국관광공사 영문, 부산국가지질공원</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">입장료</th><td>무료</td><td>부산관광공사</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">교통</th><td>지하철 2호선 경성대·부경대역 5번 출구에서 버스 20·22·24·27·39·131번 → 이기대입구. 마을버스 남구2·남구8. 동생말까지 이기대입구에서 약 15분</td><td>부산국가지질공원, 부산관광공사, 부산시 스토리리포트</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">주차</th><td>이기대 공영주차장 유료. 요금·운영시간 <span class="tag">확인 필요</span></td><td>부산관광공사</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">해설 프로그램</th><td>이기대 지질해설 프로그램(2026. 3. 17. 해설 기록). 신청은 부산국가지질공원 051-888-3637, 평일 09:00~18:00</td><td>부산국가지질공원</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">문의</th><td>이기대 051-607-6398, 동생말전망대 051-607-6395, 관광 1330</td><td>부산관광공사, 한국관광공사 영문</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">공사·통제</th><td>산책로 통제 공지는 찾지 못함. 낙석·태풍 통제 <span class="tag">확인 필요</span></td><td>남구청 공원녹지과 051-607-4544(검색 요약) <span class="tag">확인</span></td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>이기대 해안산책로</td><td>Igidae Coastal Trail</td></tr>
+        <tr><td>이기대 절벽(한국관광공사)</td><td>Igidae Cliff</td></tr>
+        <tr><td>동생말 전망대</td><td>Dongsaengmal Observatory</td></tr>
+        <tr><td>어울마당</td><td>Eoulmadang</td></tr>
+        <tr><td>농바위</td><td>Nongbawi Rock</td></tr>
+        <tr><td>오륙도 해맞이공원</td><td>Oryukdo Sunrise Park</td></tr>
+        <tr><td>구름다리</td><td>Suspension (cloud) bridge</td></tr>
+        <tr><td>부산국가지질공원</td><td>Busan National Geopark</td></tr>
+        <tr><td>돌개구멍</td><td>Marine pothole</td></tr>
+        <tr><td>화산각력암</td><td>Volcanic breccia</td></tr>
+        <tr><td>응회질 퇴적암</td><td>Tuffaceous sedimentary rock</td></tr>
+        <tr><td>함각섬석암맥 · 벽옥</td><td>Hornblende megacryst-bearing dike · Jasper</td></tr>
+        <tr><td>해식애 · 파식대지</td><td>Sea cliff · Wave-cut platform</td></tr>
+        <tr><td>갈맷길 · 해파랑길</td><td>Galmaetgil Trails · Haeparang Trail</td></tr>
+        <tr><td>두 기생(二妓)</td><td>Two gisaeng</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 이기대 이름의 유래에서 단정할 수 있는 범위는?</summary>
+    <p>한자 표기가 二妓臺이고 두 기생과 관련된 이름이라는 점까지다. 1850년 『동래영지』의 무덤 기록은 소개된 내용이며 원문 대조를 못 했고, 임진왜란 투신 이야기는 전설이다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>2. 이기대는 왜 1993년까지 못 들어갔고 그 뒤 산책로는 어떻게 놓였나?</summary>
+    <p>군사 보호구역·작전지역이어서 출입이 통제되었고 1993년 민간인 출입이 허용되었다. 2005년 본격 산책로 조성, 2009년 갈맷길 정비, 2016년 해파랑길 개통으로 이어졌다. (근거: 2절 연표)</p>
+  </details>
+  <details class="col">
+    <summary>3. 바위의 구멍을 ‘공룡 발자국’이라 해도 되나?</summary>
+    <p>공식 지질 해설은 파도에 자갈이 돌며 깎은 돌개구멍이다. 공룡 발자국 화석이라는 소개도 있으나 판정한 논문은 확인하지 못했으므로 단정하지 않는다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>4. 산책로 길이와 시간으로 어떤 값을 말할 수 있나?</summary>
+    <p>4.7km·약 2시간 30분(부산관광공사)과 3.95km·평균 2시간(부산국가지질공원)을 함께 말한다. 동생말~어울마당 구간은 1.26km다. (근거: 1절 자료마다 다름)</p>
+  </details>
+  <details class="col">
+    <summary>5. 이 산책로는 오륙도와 어떻게 이어지나?</summary>
+    <p>산책로 남쪽 끝이 오륙도 해맞이공원이고, 해파랑길 1코스의 출발점이다. 1코스는 해운대 미포까지 17.8km다. (근거: 3절 주제 5, 4절 ⑤)</p>
+  </details>
+  <details class="col">
+    <summary>6. 2026년 현재 예술공원 사업은 어떤 상태인가?</summary>
+    <p>2025년 2월 125만㎡ 계획이 나왔으나 2026년 11월 퐁피두 부산분관이 백지화되어 사업이 크게 조정될 전망이다. 국비를 확보한 목조 전망대는 추진된다. 방문 전에 확인한다. (근거: 3절 주제 6)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문에 <span class="tag">확인</span>으로 표시했다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>위치, 산책로 4.7km·2시간 30분, 이름 전설, 교통·주차·문의</td><td><a href="https://www.visitbusan.net/v/7uJ">부산관광공사 이기대 해안산책로</a> · <a href="https://www.visitbusan.net/en/index.do?menuCd=DOM_000000302002001000&amp;uc_seq=323&amp;lang_cd=en">영문</a></td></tr>
+        <tr><td>3.95km·2시간, 지질, 돌개구멍, 교통</td><td><a href="https://www.busan.go.kr/geopark/igidae">부산국가지질공원 이기대</a> · <a href="http://www.busan.go.kr/geopark_en/igidae">영문</a></td></tr>
+        <tr><td>구름다리 5개소, 데크, 1993 개방, 1997·2005·2009 연표, 산책로 지점 순서</td><td><a href="https://busan.grandculture.net/Contents/Contents?contents_id=GC04213240">부산역사문화대전 이기대 해안 산책로</a></td></tr>
+        <tr><td>이기대 절벽, 동생말 전망대</td><td><a href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=73886">한국관광공사 Igidae Cliff</a> · <a href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=220539">Dongsaengmal Observatory</a></td></tr>
+        <tr><td>동생말 지명, 두 기생 전설, 해무 풍경</td><td><a href="https://www.busan.go.kr/news/storyreport/view?dataNo=66097&amp;curPage=1">부산시 스토리리포트(2021. 12. 1.)</a></td></tr>
+        <tr><td>어울마당, 해파랑길 1코스 17.8km, 개통 연도</td><td><a href="https://www.busan.go.kr/news/specnews/view?dataNo=64142">부산시(2020. 4. 7.)</a></td></tr>
+        <tr><td>이기대 예술공원 계획</td><td><a href="https://www.busan.go.kr/news/snsbusan01/view?dataNo=70956">부산시(2025. 2. 28.)</a></td></tr>
+        <tr><td>예술공원 사업 조정</td><td><a href="https://news.knn.co.kr/news/article/194044">KNN(2026. 11. 4.)</a></td></tr>
+        <tr><td>지질공원 인증 보도</td><td><a href="https://www.busan.go.kr/eng/bsnews01/795839">부산시 영문 보도(2013. 12. 3.)</a></td></tr>
+        <tr><td>지질해설 후기, 암석 표현</td><td><a href="https://www.busan.go.kr/geopark/review/1723145">부산국가지질공원 후기(2026. 3. 17.)</a></td></tr>
+        <tr><td>1992 통제, 다른 이름 설, 공룡 발자국 가능성, 희귀 식물</td><td><a href="https://hangyo.com/mobile/article.html?no=55954">한국교육신문(2007. 10. 26.)</a></td></tr>
+        <tr><td>해파랑길 1코스 소개</td><td><a href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=eb083ad2-c91b-4415-866e-03216731632c">한국관광공사 해파랑길 1코스</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>이기대 바위와 광안대교·마린시티</td><td>travel oriented</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:View_from_Igidae.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>이기대 해안 산책로</td><td>travel oriented</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Igidae_Trail_in_Busan.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>해안 바위와 해운대</td><td>dom brassey draws comics</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Haeundae_seen_from_Igidae_Coastal_Trail.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>해안 숲길</td><td>dom brassey draws comics</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Igidae_Coastal_Trail.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>방향 표지판과 해운대</td><td>dom brassey draws comics</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Haeundae_Skyline_Seen_from_Igidae_Coastal_Trail.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>안개 속 동백섬 쪽 바다</td><td>Choi2451</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Dongbaek_island_looking_from_Igidae_Park.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>이기대에서 본 광안대교</td><td>The Big Cat (一只大猫) from Shanghai, China</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Gwangan_Bridge_from_Igidae_Park.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 부산 이기대</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

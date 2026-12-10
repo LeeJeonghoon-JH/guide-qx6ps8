@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="maritime-museum">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgu83s5">
+<script src="../app/data.js?v=mxgu83s5" defer></script>
+<script src="../app/app.js?v=mxgu83s5" defer></script>
+<title>국립해양박물관 — 관광가이드 교육자료 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 범어사 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">국립해양박물관</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="maritime-museum">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">부산 영도의 동삼동 바닷가에는 왜 국가가 세운 해양박물관이 서 있고, 그 안의 큰 배 한 척은 바다와 사람의 어떤 관계를 보여 줄까?</h1>
+  <p class="g-lede">머리 사진 한가운데의 큰 배다. 흰 돛 두 개를 올린 목조 범선이 붉은 난간과 채색한 선실을 얹고 박물관 실내에 놓여 있다. 건물 바깥 사진은 구할 수 없었으므로, 이 장은 건물이 아니라 이 배에서 출발한다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>한 문장 정의: 국립해양박물관은 부산 영도 동삼동 바닷가에 있는 한국의 국가 해양박물관이다.</span></summary><p>상설 전시는 무료이고 월요일에 쉰다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>2012년 7월 9일: 개관식을 열었다.</span></summary><p>2009년 12월 착공, 2012년 5월 준공이다(세계일보·서울신문 2012).</p></details></li><li><details><summary><span class="g-num soft">3</span><span>역삼각형 건물: 개관 보도는 바다의 물방울을 형상화했다고 전한다.</span></summary><p>지하 1층~지상 4층이고 옥상에서 항구와 오륙도가 보인다고 소개된다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>조선통신사선 복원선: 실제 크기의 1/2로 복원한 배로, 국내 최대급 복제로 소개된다.</span></summary><p>이 박물관을 대표하는 소장품이다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>동삼동 패총: 사적 제266호로, 약 8,000~4,000년 전 신석기 시대 조개더미다.</span></summary><p>지정 연도는 1979년과 1981년으로 자료마다 다르다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 부산</p>
+  <h1>국립해양박물관<small>동삼동 바닷가의 조선통신사선과 8천 년 전 조개더미</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="2400" height="1594" alt="박물관 실내에 전시된 큰 목조 범선. 흰 돛 두 개와 붉은 난간, 채색한 선실이 보인다">
+    <figcaption>박물관 안에 놓인 조선통신사선 모습. Commons 제목은 ‘Ship for Joseon Tongsinsa’(2013)다.
+      <span class="credit">사진: HappyMidnight · CC BY-SA 3.0 · 2013</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 날짜가 달라 단정하지 말아야 할 내용, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보다. 2026년 12월 10일 기준으로 썼다. 공식 누리집(mmk.or.kr)은 2026년 10월 26일부터 12월 28일까지 서비스가 중단되어 있어, 이 자료의 운영 정보는 중단 기간에 공식 누리집이 올려 둔 PDF 안내문과 전화번호를 바탕으로 했다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <figure>
+    <img src="photos/ship-bow.jpg" width="1280" height="1676" loading="lazy" alt="뱃머리에 용 같은 그림이 그려져 있고 흰 돛이 달린 배를 앞에서 본 세로 사진">
+    <figcaption>같은 배를 앞에서 본 모습. 뱃머리에 용 같은 그림이 그려져 있고 뒤로 흰 돛이 보인다. 그림이 무엇을 뜻하는지는 이 자료에서 확인하지 못했다.
+      <span class="credit">사진: HappyMidnight · CC BY-SA 3.0 · 2013</span></figcaption>
+  </figure>
+  <p class="col">이 장을 다 읽으면 8천 년 전 조개더미에서 2012년 개관까지 이어지는 이 바닷가의 이야기로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">국립해양박물관은 부산 영도구 동삼동 바닷가에 있는 국가 해양박물관이다. 2012년 7월 9일 개관식을 열었고, 한국관광공사 영문 안내와 부산시 영문 페이지는 이곳을 한국의 3위 규모 박물관으로 소개한다. 상설 전시와 기획 전시는 무료이고, 4D영상관과 유료 특별전만 따로 요금이 있다. 가장 눈에 띄는 소장품은 조선통신사선을 2분의 1 규모로 복원한 배다. 박물관 둘레 동삼동에는 신석기 시대 조개더미인 동삼동 패총(사적 제266호)이 있어, 같은 바닷가에서 수천 년 전부터 사람이 바다와 살았다는 이야기를 함께 할 수 있다. 태종대는 별도 자료가 있으므로 6절 끝에서 한 줄만 연결한다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>부산광역시 영도구 해양로301번길 45(동삼동 1156). 영도국제크루즈터미널 앞</td></tr>
+        <tr><th scope="row">개관</th><td>2012년 7월 9일 개관식(서울신문 2012). 공식 법인 발족은 2015년 4월 20일이라는 설명도 있다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">건물</th><td>지하 1층~지상 4층. 대지 약 45,444㎡, 연면적 약 25,870㎡(수치는 자료마다 다름 <span class="tag">확인</span>)</td></tr>
+        <tr><th scope="row">건물 모양</th><td>바다의 물방울을 형상화한 역삼각형(세계일보 2012 개관 보도)</td></tr>
+        <tr><th scope="row">대표 소장품</th><td>조선통신사선 1/2 규모 복원선, 지구의·천구의, 해도첩, 죽도제찰, 자산어보 등</td></tr>
+        <tr><th scope="row">관람료</th><td>상설·기획 전시 무료. 4D영상관과 유료 특별전은 유료</td></tr>
+        <tr><th scope="row">휴관</th><td>매주 월요일(월요일이 공휴일이면 다음 평일)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">이 바닷가의 먼 과거</th></tr>
+        <tr><td class="year">약 8,000~4,000년 전</td><td>동삼동 패총을 남긴 신석기 시대 사람들이 바닷가에 살았다(사적 제266호 안내. 영문 표기는 기원전 5500~2000년)</td></tr>
+        <tr><td class="year">1929</td><td>동삼동 패총 최초 발견</td></tr>
+        <tr><td class="year">1979 또는 1981</td><td>사적 지정. 지정일 1979년 7월 26일이라는 자료와 1981년이라는 자료가 엇갈린다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2002</td><td>동삼동패총전시관 개관(무료, 월요일 휴관)</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">박물관을 짓다</th></tr>
+        <tr><td class="year">2008</td><td>국토해양부가 BTL 사업의 우선협상대상자로 태영건설 대표 컨소시엄을 지정했다고 소개된다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2009. 12.</td><td>착공</td></tr>
+        <tr><td class="year">2012. 5.</td><td>준공(공사 약 2년 6개월)</td></tr>
+        <tr><td class="year">2012. 7. 9.</td><td>개관식. 개관 특별전 ‘나의 바다, 우리의 미래’</td></tr>
+        <tr><td class="year">2012</td><td>건축 설계가 부산건축상 최우수상을 받음. 이듬해 한국건축문화대상 장려상</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">법인화와 전시 개편</th></tr>
+        <tr><td class="year">2014 → 2015</td><td>해양박물관법 제정(2014), 시행과 함께 특수법인 발족(2015. 4. 20.)이라고 소개된다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2022</td><td>개관 10주년을 계기로 기획전시실 등 시설 전면 교체 시작</td></tr>
+        <tr><td class="year">2023. 9.</td><td>3·4층 상설전시관 리뉴얼 재개관. 박물관 소개지는 “9월 재개관 예정”이라 썼고, 9월 15일이라는 보도 요약도 있다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2025. 3.</td><td>어린이박물관 새 단장 공개(3월 10일), 3월 11일 운영 시작</td></tr>
+        <tr><td class="year">2026. 5.</td><td>부산박물관이 동삼동 패총 발굴 현장을 공개. 26년 만의 조사라고 소개된다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2026. 10. 26.~12. 28.</td><td>공식 누리집 서비스 잠정 중단(보안 조치). 안내는 PDF·전화로</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">조개더미의 바닷가: 8천 년 전부터</h3>
+  <p class="col">동삼동 바닷가에 사람이 산 가장 오래된 증거는 박물관이 아니라 패총이다. 사적 제266호 동삼동 패총은 약 8,000년에서 4,000년 전 신석기 시대의 생활 흔적이다. 1호 주거지에서 조와 기장이 나왔고, 일본 규슈산 흑요석과 조몬토기도 나왔다고 정리되어 있다. <strong>무엇이 남았나:</strong> 조개더미 터와 2002년에 문을 연 작은 패총전시관. <strong>해설의 줄기:</strong> 바다를 건너 물건이 오갔다는 점이 국가 해양박물관 이야기와 이어진다.</p>
+
+  <h3 id="s2-2">국가 사업으로 짓다: 2008~2012</h3>
+  <p class="col">박물관은 BTL(민간이 짓고 정부가 임대료로 갚는 방식) 사업으로 추진되었다. 2008년 우선협상대상자를 정하고 2009년 12월 착공해 2012년 5월 준공했다. 총사업비는 서울신문 2012가 1,142억 원, 같은 신문 2016이 건축비 892억 원이라고 해서 숫자가 갈린다(3절 참고). <strong>왜 달라졌나:</strong> 부산 동삼동 일대를 해양 기관이 모이는 곳으로 키우려는 계획과 맞물렸다. <strong>지금 남은 것:</strong> 박물관 둘레에 한국해양과학기술원, 한국해양수산개발원, 국립해양조사원 등 해양 기관 10여 곳이 모인 해양클러스터가 있다고 소개된다 <span class="tag">확인</span>. 각 기관의 이전 시기는 이 자료에서 확인하지 못했다.</p>
+
+  <h3 id="s2-3">개관과 법인화: 2012~2015</h3>
+  <p class="col">2012년 7월 9일 개관식을 열고 개관 특별전 ‘나의 바다, 우리의 미래’를 열었다. 2014년 해양박물관법이 만들어지고 2015년 시행되면서 특수법인이 되었다고 소개된다. 그래서 한국어 위키는 2012년을 임시 개관, 2015년 4월 20일을 공식 개관으로 적는다. <strong>지금 남은 것:</strong> 이 때문에 ‘언제 개관했나’라는 질문에는 “2012년 7월 개관, 2015년 법인 출범”으로 나눠 답하는 편이 안전하다.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 개관일</h4>
+    <p>서울신문 2012-07-10과 영문 위키는 2012년 7월 9일 개관식이라고 쓴다. 세계일보 사전 보도(2012-07-03)는 7월 7일 개관이라고 썼는데, 개관 전 기사라 예정일로 보이나 확인하지는 못했다. 한국어 위키는 2012년 7월 임시 개관, 2015년 4월 20일 공식 개관으로 적는다. 손님에게는 “2012년 7월 9일 개관식”으로 말한다.</p>
+  </div>
+
+  <h3 id="s2-4">전시를 새로 짜다: 2022~2025</h3>
+  <p class="col">개관 10주년을 맞아 2022년부터 시설을 바꾸기 시작했다. 2023년 9월 3·4층 상설전시관이 다시 문을 열었고, 3층 도입부에 반구대 암각화 영상이 들어간다고 소개되나 이는 원문을 읽지 못한 검색 요약이다 <span class="tag">확인</span>. 2025년 3월에는 2층 어린이박물관이 ‘타임머신 타고 떠나는 바다 여행’을 주제로 새로 열었다. <strong>지금 남은 것:</strong> 리뉴얼 이후의 공식 층별 전시실 이름을 이 자료에서 확인하지 못했다. 3절 층별 표에서 자료마다 다른 점을 비교한다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 왜 부산 영도에 국가 해양박물관인가</h3>
+  <p class="col">확인된 사실부터 적는다. 박물관은 영도 동삼동의 혁신도시 부지에 BTL 사업으로 지었고(2008년 우선협상대상자 지정), 같은 지역에 해양 연구·행정 기관들이 모여 있다. 건물 설계는 “바다에서 발원하여 흐르고 바다를 연상시키는 공간”을 개념으로 삼고 인공지반을 써서 어디서나 바다가 보이게 했다고 설계사 자료에 적혀 있다. 한편 이 자료에서는 영도의 조선·수리 같은 해양 산업이 입지 이유였는지 확인하지 못했다. 입지 이유를 단정해서 말하지 말고 위 사실만 이어 말한다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">수치·내용</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">대지</th><td>45,444㎡</td><td>세계일보 2012, 설계사(정림건축) 자료</td></tr>
+        <tr><th scope="row"></th><td>45,000㎡(반올림), 45,386㎡</td><td>서울신문 2012, 한국어 위키</td></tr>
+        <tr><th scope="row">연면적</th><td>25,870㎡</td><td>세계일보 2012, 서울신문 2016, 한국어 위키</td></tr>
+        <tr><th scope="row"></th><td>25,803.49㎡(건축면적 15,393.62㎡)</td><td>설계사 자료</td></tr>
+        <tr><th scope="row">사업비</th><td>1,142억 원(그중 BTL 1,019억 원이라는 보도도 있음)</td><td>서울신문 2012, 노컷뉴스(검색 요약)</td></tr>
+        <tr><th scope="row"></th><td>건축비 892억 원</td><td>서울신문 2016</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 대지·연면적·사업비</h4>
+    <p>대지는 약 45,000㎡대로 일치하지만 소수점 아래와 자릿수가 다르고, 연면적은 25,870㎡와 25,803㎡로 갈린다. 사업비는 범위가 다를 가능성이 있다(총사업비와 건축비). 해설에서는 “대지 약 4만 5천㎡, 연면적 약 2만 6천㎡”처럼 어림으로 말한다.</p>
+  </div>
+  <figure>
+    <img src="photos/site-map.jpg" width="1280" height="1828" loading="lazy" alt="‘안내 Information’ 글자와 박물관 둘레 배치도가 그려진 세로 안내판">
+    <figcaption>‘안내 Information’이라고 적힌 박물관 둘레 배치도. 박물관과 주변 시설의 위치 관계는 현장에서 이 안내판으로 확인할 수 있다.
+      <span class="credit">사진: HappyMidnight · CC BY-SA 3.0 · 2013</span></figcaption>
+  </figure>
+
+  <h3 id="s3-2">주제 2. 조선통신사선 재현선</h3>
+  <p class="col">이 박물관을 대표하는 소장품은 조선통신사선 복원선이다. 서울신문 2012·2016, 한국관광공사 영문, 부산 안내 자료가 모두 1/2 규모 복원선이라고 소개하고, 국내 최대급 복제라고 한다. 조선통신사는 조선이 일본에 보낸 사절단이다. 복원선이 실제 통신사선을 얼마나 그대로 재현했는지, 어떤 자료를 바탕으로 만들었는지는 이 자료에서 확인하지 못했으므로 “1/2 규모로 복원했다”까지만 말한다. 아래 세 사진은 같은 배의 서로 다른 부분이다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/ship-cabin.jpg" width="1920" height="1275" loading="lazy" alt="초록 창호와 노랑·빨강 무늬 기둥이 있는 배의 선실">
+      <figcaption>선실. 초록 창호와 노랑·빨강 무늬를 칠한 기둥이 보인다.
+        <span class="credit">사진: HappyMidnight · CC BY-SA 3.0 · 2013</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/ship-winch.jpg" width="1920" height="1016" loading="lazy" alt="갑판 위의 나무 닻과 밧줄 감는 장치">
+      <figcaption>갑판 위의 나무 닻과 밧줄을 감는 장치.
+        <span class="credit">사진: HappyMidnight · CC BY-SA 3.0 · 2013</span></figcaption>
+    </figure>
+  </div>
+  <p class="col">사진에서 볼 것을 순서대로 말할 수 있다. 앞에서 보면 뱃머리의 그림과 흰 돛(1절), 갑판에서는 닻과 밧줄 장치, 위에서는 붉은 난간과 채색한 선실이다. 배를 가까이 보면서 “사절단이 탄 배도 이렇게 화려하게 꾸몄다”고 말하고 싶겠지만, 이 자료에는 실제 통신사선의 채색을 확인한 근거가 없다. 눈에 보이는 색과 무늬를 묘사하는 데서 멈춘다.</p>
+
+  <h3 id="s3-3">주제 3. 층별 전시 구성과 소장품</h3>
+  <p class="col">현재의 공식 층별표는 누리집이 중단되어 읽지 못했다. 아래는 자료별 구성이고, 특히 4층 전시실 이름이 갈린다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">층</th><th scope="col">박물관 소개지(ekr 2023)</th><th scope="col">한국관광공사 영문(개편 전)</th><th scope="col">2026 블로그성 안내</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1층</th><td>‘바다가 열리다’: 다목적홀·대강당·해양도서관·어린이자료실</td><td>(해당 구성 미확인)</td><td>(미확인)</td></tr>
+        <tr><th scope="row">2층</th><td>‘바다를 배우다’: 어린이박물관·기획전시실·수유실</td><td>어린이 전시, 기획전시실</td><td>(미확인)</td></tr>
+        <tr><th scope="row">3층</th><td>‘바다를 만나다’: 역사·문화 유물, 수족관, 해양체험</td><td>해양역사·인물, 해양문화, 해양생물, 해양체험, 수족관, 선박</td><td>해양관·수족관·미디어전시실</td></tr>
+        <tr><th scope="row">4층</th><td>‘바다로 나가다’: 해양산업관·해양과학관·해양영토관·4D영상관</td><td>해양영토, 해양과학, 해양산업, 4D</td><td>항해관·4D영상관, 기획전시실1</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 4층 전시실 이름</h4>
+    <p>4층을 ‘해양산업관·해양과학관·해양영토관’으로 적는 자료와 ‘항해관’으로 적는 자료가 있다. 2023년 리뉴얼 뒤 현재 이름이 공식 확인되지 않았다. 방문 전 전화(051-309-1900)나 현장 안내물로 확인하고, 그 전까지는 “3층은 역사·문화와 수족관, 4층은 산업·과학·영토와 4D영상”처럼 내용으로만 말한다.</p>
+  </div>
+
+  <h4>대표 소장품</h4>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">소장품</th><th scope="col">설명(소개된 범위)</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">조선통신사선 복원선</th><td>1/2 규모, 국내 최대급 복제</td><td>서울신문 2012·2016, 한국관광공사 영문</td></tr>
+        <tr><th scope="row">지구의·천구의</th><td>지구와 하늘을 본뜬 공 모양 도구</td><td>세계일보 2012</td></tr>
+        <tr><th scope="row">해도첩 ‘바다의 비밀’ 등</th><td>아시아 최초 공개라는 표현은 개관 보도의 문구</td><td>세계일보 2012, 서울신문 2016</td></tr>
+        <tr><th scope="row">죽도제찰(1786)</th><td>울릉도·독도 방면 항해를 금지한 경고판이라고 서술됨</td><td>세계일보 2012, 서울신문 2016</td></tr>
+        <tr><th scope="row">함경도해안실경지도첩, 자산어보, 조행일록</th><td>조행일록은 조운선 기록. 영문 위키는 Johaengilrok로 적고 표기가 ‘조행길록’으로도 보임</td><td>세계일보 2012, 서울신문 2016, 위키</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">『해동제국기』 소장 여부, 보물 지정 유물 번호, 거북선 관련 전시는 이 자료에서 근거를 찾지 못했다. 손님이 물으면 “확인하고 알려 드리겠습니다”로 답한다.</p>
+  <figure>
+    <img src="photos/clamp-saw.jpg" width="1920" height="1087" loading="lazy" alt="나무 틀에 톱날을 끈으로 당겨 맨 큰 틀톱">
+    <figcaption>박물관 소장 큰 틀톱. 나무 틀에 톱날을 끈으로 당겨 맨 도구다. 만든 때와 쓰임은 이 자료에서 확인하지 못했다. 전시 설명문을 읽어 두면 좋다.
+      <span class="credit">사진: HappyMidnight · CC BY-SA 3.0 · 2013</span></figcaption>
+  </figure>
+
+  <h4>소장품 수</h4>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">수치</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><td>개관 전시 12,069점</td><td>세계일보 2012</td></tr>
+        <tr><td>12,000점 이상</td><td>영문 위키</td></tr>
+        <tr><td>국내외 약 18,000점</td><td>서울신문 2016</td></tr>
+        <tr><td>14,000점 이상</td><td>한국관광공사 영문</td></tr>
+        <tr><td>22,000점 이상</td><td>한국어 위키</td></tr>
+        <tr><td>약 2만 6천 점</td><td>ekr 2023</td></tr>
+        <tr><td>29,111점(발간 연도 미상)</td><td>박물관 간행물 검색 요약</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 소장품 수</h4>
+    <p>1만 2천 점부터 2만 9천 점까지 자료마다 다르다. 개관 때는 전시 점수, 나중에는 전체 소장 점수를 센 것일 수 있으나 확인하지는 못했다. 최신 공식 수치를 찾지 못했으므로 “2만 점 이상으로 소개되는데 자료마다 다릅니다”로 말하는 것이 안전하다.</p>
+  </div>
+
+  <h3 id="s3-4">주제 4. 동삼동 패총: 바다와 살아온 8천 년</h3>
+  <figure>
+    <img src="photos/shell-midden.jpg" width="1920" height="1440" loading="lazy" alt="바닷가 잔디 언덕 아래로 작은 항구에 배들이 있고 뒤로 산과 마을이 보이는 풍경">
+    <figcaption>Commons 제목은 ‘Dongsam-dong Shell Midden’(2015)이다. 사진에는 바닷가의 잔디 언덕과 작은 항구의 배들, 그 뒤의 산과 마을이 보인다. 조개더미가 사진 어디인지는 사진만으로 짚지 않는다.
+      <span class="credit">사진: Donggeon · CC BY-SA 4.0 · 2015</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">지정</th><td>사적 제266호. 지정일은 1979년 7월 26일(한국학중앙연구원 위키형 이관 자료)과 1981년(한국학중앙연구원 백과 요약)으로 갈린다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">시대</th><td>신석기. 약 8,000~4,000년 전(영문 표기 기원전 5500~2000년)</td></tr>
+        <tr><th scope="row">면적</th><td>11,811㎡</td></tr>
+        <tr><th scope="row">발견·발굴</th><td>1929년 최초 발견. 2026년 5월 부산박물관이 발굴 현장을 공개했다고 소개된다. 미니어처 토기, 고래뼈, 작살, 항해 출발지 의례 흔적이 언급된다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">출토</th><td>1호 주거지에서 조·기장, 일본 규슈산 흑요석과 조몬토기</td></tr>
+        <tr><th scope="row">전시관</th><td>동삼동패총전시관. 2002년 개관, 무료, 월요일과 1월 1일 휴관, 연면적 약 484㎡, 전시실 2개, 유물 100여 점, 한국해양대 입구. 현재 운영 시간은 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">조선통신사선이 바다를 건너 일본으로 간 사절의 배라면, 규슈산 흑요석과 조몬토기가 나온 패총은 수천 년 전에도 바다를 건너 물건이 오갔음을 보여 준다. 이 둘을 “바다는 오랫동안 이 지역을 이어 주는 길이었다”로 묶으면 박물관 해설의 줄기가 된다. 지정 연도는 해설에서 “1970~80년대에 사적으로 지정”으로 어림해 말하고 연도를 확정하지 않는다. 박물관에서 패총까지 걸어갈 수 있는지와 걸리는 시간은 이 자료에서 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">박물관 안 관람 순서를 층 순서(1층→2층→3층→4층→옥상)로 가정했다. 2023년 리뉴얼 뒤의 현재 층별 전시실 이름은 자료마다 달라서 ‘자료마다 다름’으로 표시했고, 방문 전에 전화나 안내물로 확인한다(<span class="tag">확인 필요</span>).</p>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">순서</th><th scope="col">자리</th><th scope="col">핵심 이야기</th><th scope="col">층별 이름</th></tr></thead>
+      <tbody>
+        <tr><td>①</td><td>1층 로비·해양도서관</td><td>개관과 건물(2절)</td><td>‘바다가 열리다’(ekr 2023)</td></tr>
+        <tr><td>②</td><td>2층 어린이박물관</td><td>가족 손님용</td><td>‘바다를 배우다’(ekr 2023)</td></tr>
+        <tr><td>③</td><td>3층 선박 전시 구역</td><td>조선통신사선(3절 주제 2)</td><td>자료마다 다름, 현장 확인</td></tr>
+        <tr><td>④</td><td>3층 수족관</td><td>바다 생물과 체험</td><td>자료마다 다름</td></tr>
+        <tr><td>⑤</td><td>4층 전시실과 4D영상관</td><td>산업·과학·영토 또는 항해(3절)</td><td>자료마다 다름, 현장 확인</td></tr>
+        <tr><td>⑥</td><td>옥상 스카이파크</td><td>항구와 오륙도 조망</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s4-1">① 1층 로비와 해양도서관</h3>
+  <figure>
+    <img src="photos/library.jpg" width="1280" height="961" loading="lazy" alt="‘해양도서관’ 글자가 걸린 유리 출입구와 넓은 로비">
+    <figcaption>‘해양도서관’ 글자가 걸린 유리 출입구와 넓은 로비(2018).
+      <span class="credit">사진: 이강철 · CC BY-SA 3.0 · 2018</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 넓은 로비와 유리 출입구 위의 ‘해양도서관’ 글자. 해양도서관은 1층에 있고 개관 때 장서가 약 41,000권(서울신문 2016)이라고 소개되며, 위키는 5만여 권으로 적는다 <span class="tag">확인</span>.</li>
+    <li><strong>이어지는 이야기:</strong> 2012년 개관과 법인화(2절), 역삼각형 건물(1절).</li>
+    <li><strong>다음 자리로:</strong> “위층으로 올라가면 이 박물관이 모은 배와 옛 지도가 있습니다. 가족과 오신 분은 먼저 2층 어린이박물관을 보셔도 좋습니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 2층 어린이박물관</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 2025년 3월 새 단장한 어린이 전시. 주제는 ‘타임머신 타고 떠나는 바다 여행’이고 1부 바다로 모험을 떠나요, 2부 바다와 더불어 살아요, 3부 바다로 내일을 꿈꿔요로 짜였다. 5세 이하는 ‘섬마을 놀이터’를 쓴다(뉴시스 2025).</li>
+    <li><strong>이어지는 이야기:</strong> 전시를 새로 짠 흐름(2절 2022~2025). 예약 방식은 자료마다 달라 6절에서 비교한다.</li>
+    <li><strong>다음 자리로:</strong> “이제 3층으로 가서 바다를 건넌 배를 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 3층 선박 전시 구역: 조선통신사선</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 흰 돛 두 개와 붉은 난간, 채색한 선실, 뱃머리 그림(1절 사진), 갑판의 나무 닻과 밧줄 장치(3절 사진). 사진 속 배가 놓인 층은 한국관광공사 영문의 3층 ‘선박’ 구성을 근거로 추정한 것이어서 현장 확인이 필요하다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>이어지는 이야기:</strong> 1/2 규모 복원선(3절 주제 2), 8천 년 전 바다를 건넌 패총 이야기(3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “배를 타고 나가는 바다 쪽 이야기는 접어 두고, 바닷속 생물을 보러 가겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 3층 수족관</h3>
+  <figure>
+    <img src="photos/aquarium.jpg" width="1280" height="1707" loading="lazy" alt="둥근 창 너머로 파란 수조가 보이는 실내 공간과 난간">
+    <figcaption>둥근 창 너머로 파란 수조가 보이는 실내와 난간(세로 사진, 2026). 사진만으로는 이 자리가 수족관의 어느 구간인지 알 수 없다.
+      <span class="credit">사진: VN.NguyenDucDuy · CC BY-SA 4.0 · 2026</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 푸른 수조와 난간이 있는 실내. 수족관은 서울신문 2016이 398톤 해수의 원통형, ekr·부산 안내가 터널형으로 적어 형태 설명이 갈린다. 한국어 위키는 지름 11m, 깊이 4.8m라고 한다 <span class="tag">확인</span>.</li>
+    <li><strong>이어지는 이야기:</strong> 박물관의 해양 생물·체험 구성(3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “4층에서는 바다를 어떻게 이용하고 연구하는지를 봅니다. 4D영상관은 현장에서 표를 끊습니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 4층 전시실과 4D영상관</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 산업·과학·영토 관련 전시(또는 항해관, 자료마다 다름 <span class="tag">확인 필요</span>), 4D영상관. 4D영상관은 약 15분이고 20분마다 상영하며 현장 발권만 한다(공식 PDF).</li>
+    <li><strong>이어지는 이야기:</strong> 죽도제찰과 해도첩 같은 소장품(3절 주제 3), 박물관 둘레의 해양 기관(2절).</li>
+    <li><strong>다음 자리로:</strong> “옥상으로 올라가면 이 박물관이 바다를 마주 보는 이유를 눈으로 확인할 수 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 옥상 스카이파크 → 동삼동 패총 방향</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 옥상에서 보이는 항구와 오륙도(부산 안내 자료). 이 자료에서 옥상 개방 시간은 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>이어지는 이야기:</strong> 수천 년 전 조개더미와 지금의 항구가 같은 바닷가라는 점(3절 주제 4).</li>
+    <li><strong>마무리:</strong> “8천 년 전 사람들은 이 바닷가에서 조개를 먹고 바다 건너 흑요석을 들여왔습니다. 오늘 보신 큰 배는 그 바다 길의 훨씬 뒤 이야기입니다.” 패총을 이어 찾을지는 6절 일정에서 정한다.</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “부산 영도의 동삼동 바닷가에는 왜 국가가 세운 해양박물관이 서 있고, 그 안의 큰 배 한 척은 바다와 사람의 어떤 관계를 보여 줄까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>영도 동삼동 바닷가에는 약 8,000~4,000년 전 사람이 살며 남긴 패총(사적 제266호)이 있고, 규슈산 흑요석이 나올 만큼 바다를 건너 오간 흔적이 있다. 국가 해양박물관은 이 동삼동 혁신도시 부지에 BTL로 지어 2012년 7월 9일 개관식을 열었고 둘레에 해양 기관이 모였다. 박물관의 대표 소장품인 1/2 규모 조선통신사선 복원선은 바다를 건너 오간 사절의 역사를 보여 준다. 왜 하필 영도인지의 직접 근거는 이 자료에서 확인하지 못했다. (근거: 2절, 3절 주제 1·2·4)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여기가 국립해양박물관입니다. 건물은 바다의 물방울을 본떴다고 하고, 입장은 무료입니다. 안으로 들어가면 흰 돛을 올린 큰 배가 기다리고 있는데, 조선통신사가 일본으로 타고 간 배를 반 크기로 복원한 것입니다. 그런데 이 바닷가의 이야기는 그보다 훨씬 오래되었습니다. 바로 근처에 8천 년 전 조개더미가 있거든요.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“먼저 이 건물을 보시겠습니다. 위에서 보면 역삼각형인데, 개관 때 신문은 바다의 물방울을 형상화했다고 전했습니다. 2012년 7월에 문을 열었고, 지하 1층에서 지상 4층까지 있습니다. <span class="tag">줄일 때 생략</span> 영도국제크루즈터미널 앞이라 항구 풍경과 같이 보이는 건물입니다.</p>
+    <p>이 박물관의 대표 소장품은 지금 보시는 조선통신사선입니다. 조선통신사는 조선이 일본에 보낸 사절단인데, 이 배는 그 배를 2분의 1 크기로 복원한 것으로 국내 최대급 복제라고 소개됩니다. 흰 돛, 붉은 난간, 채색한 선실을 천천히 보세요. <span class="tag">줄일 때 생략</span> 갑판에는 나무 닻과 밧줄을 감는 장치도 있습니다.</p>
+    <p>위층에는 옛 지도책과 지구의, 울릉도·독도 쪽 항해를 금지했다는 경고판 죽도제찰 같은 소장품이 있습니다. 소장품이 정확히 몇 점인지는 자료마다 달라서, 2만 점이 넘는다고만 말씀드리겠습니다. <span class="tag">줄일 때 생략</span> 4D영상관은 현장에서 표를 사야 하고 유료입니다.</p>
+    <p>마지막으로, 이 바닷가가 오래된 곳이라는 점을 말씀드리고 싶습니다. 근처 동삼동에는 약 8천 년 전부터 4천 년 전까지 사람이 살았던 조개더미가 있고, 일본 규슈에서 온 흑요석이 나왔습니다. 바다는 오래전부터 사람과 물건을 이어 주던 길이었고, 이 박물관은 그 이야기를 모아 둔 곳입니다.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>입장료가 있나요?</td><td>상설·기획 전시는 무료입니다. 4D영상관과 유료 특별전만 유료입니다.</td><td>4D는 얼마? → 개인 5,000원, 15인 이상 단체 4,000원 등 공식 PDF의 금액이 있으나 방문 전 다시 확인한다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>소장품이 몇 점이에요?</td><td>2만 점 이상으로 소개되는데 자료마다 다릅니다.</td><td>정확한 수는? → 1만 2천 점부터 2만 9천 점까지 갈린다(3절). 최신 공식 수치는 확인하지 못했다.</td></tr>
+        <tr><td>건물이 왜 이런 모양이에요?</td><td>개관 보도는 바다의 물방울을 형상화한 역삼각형이라고 전했습니다.</td><td>박물관이 직접 한 설명인가요? → 박물관 자체 공식 해설문은 확인하지 못했다. 기사와 안내 자료의 표현이다.</td></tr>
+        <tr><td>통신사선은 진짜 배인가요?</td><td>실제 크기의 1/2로 복원한 배입니다.</td><td>실제 배를 얼마나 그대로 재현했나요? → 이 자료에서는 확인하지 못했다. “1/2 규모 복원”까지만 말한다.</td></tr>
+        <tr><td>한국에서 큰 박물관인가요?</td><td>부산시와 한국관광공사 영문 안내가 한국의 3위 규모 박물관으로 소개합니다.</td><td>무엇을 기준으로 3위인가요? → 기준은 확인하지 못했다.</td></tr>
+        <tr><td>아이와 가기 좋은가요?</td><td>2층 어린이박물관이 2025년 3월 새로 열었습니다.</td><td>예약이 필요한가요? → 자료마다 다르다. 누리집 사전 예약제라는 안내와 2층 안내데스크 선착순이라는 공식 PDF가 있다(6절).</td></tr>
+        <tr><td>외국어 해설이 있나요?</td><td>전시 해설은 매일 11시와 14시에 회당 30명이며, 외국인은 5일 전까지 전화로 신청합니다(공식 PDF).</td><td>영어 오디오가이드는? → 근거를 찾지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>태종대와 같이 갈 수 있나요?</td><td>버스로 이어 갈 수 있다고 소개됩니다. 태종대는 별도 자료를 참고한다.</td><td>몇 번 버스? → 66번이라는 오래된 안내와 17·186번이라는 2026 안내가 갈린다(6절).</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+  <div class="note col">
+    <h4>먼저 알아 둘 것</h4>
+    <p>공식 누리집(mmk.or.kr)은 2026년 10월 26일부터 12월 28일까지 서비스가 중단되어 있다. 중단 중 안내는 공식 PDF와 전화로 받는다. 대표전화 051-309-1900. 방문일이 12월 28일 이후라면 누리집의 새 안내가 위 정보와 다를 수 있다.</p>
+  </div>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">박물관 안 관람을 90분으로 가정하고, 70분만 남은 경우를 함께 준비한다. 지점별 시간은 가정이다. 이 자료에는 평균 관람 시간 근거가 없다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 90분(가정)</th><th scope="col">20분 단축, 70분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→③→④→⑤→⑥ (가족 손님은 ② 추가)</td><td>①→③→⑤. 수족관(④)과 옥상(⑥)은 생략</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>③ 통신사선 앞</td><td>③ 통신사선 앞에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>건물 위치 설명, 4D영상관, 소장품 수 비교, 도서관 장서</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>가족·아이</td><td>② 2층 어린이박물관, ④ 수족관</td><td>‘타임머신 타고 떠나는 바다 여행’ 주제, 바다 생물. 예약·회차 방식은 사전 확인</td></tr>
+        <tr><td>역사</td><td>③ 통신사선, ⑤ 죽도제찰·해도첩</td><td>조선통신사, 울릉도·독도 항해 금지 경고판, 동삼동 패총</td></tr>
+        <tr><td>바다 생물</td><td>④ 수족관</td><td>원통형 또는 터널형 수조(자료마다 다름)</td></tr>
+        <tr><td>짧은 일정</td><td>③ 통신사선 하나</td><td>30초 도입과 줄인 3분 해설</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천</h3>
+  <ul class="col">
+    <li>단체는 도착 후 1층이나 2층 안내데스크에서 서식을 쓴다. 30인 이상이 그 대상이다(공식 PDF). 단체 문의는 051-309-1901이다.</li>
+    <li>대형 차량 승하차 위치는 이 자료에서 확인하지 못했다 <span class="tag">확인 필요</span>. 주차장 안내는 아래 운영 정보 표에 있다.</li>
+    <li>재집결 장소와 시간은 가정이다. 건물 안은 넓으므로, 1층 로비를 기준으로 삼고 방문 전에 정한다 <span class="tag">확인 필요</span>.</li>
+    <li>비가 오는 날은 실내 전시 위주의 박물관이라 우천 대안으로 쓰기 좋다는 것이 가이드 판단이다. 동삼동 패총과 옥상은 우천 시 생략할 수 있다.</li>
+    <li>태종대와 이어 갈 때는 버스 노선을 먼저 확인한다. 태종대는 별도 자료를 참고한다.</li>
+  </ul>
+  <div class="note col">
+    <h4>자료마다 다름: 버스 노선</h4>
+    <p>부산 영문 안내와 부산 안내 자료(오래되었을 수 있음)는 남포역 6번 출구 또는 부산역에서 66번 버스를 안내한다. 2026 블로그형 자료는 남포역 6번 출구에서 17번·186번을 소개하고 정류소 ‘국립해양박물관’ 번호를 04186으로 적는다. 66번의 현재 경유 여부는 확인하지 못했다. 부산시티투어 그린라인이 선다는 요약도 있다 <span class="tag">확인 필요</span>.</p>
+  </div>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><td>관람 시간</td><td>화~금 09:00~18:00(입장 17:30), 토·일·공휴일 09:00~19:00(입장 18:30)</td><td>공식 PDF(중단기 안내)</td><td>2026-12-10</td></tr>
+        <tr><td>휴관</td><td>매주 월요일. 월요일이 공휴일이면 다음 평일</td><td>공식 PDF</td><td>2026-12-10</td></tr>
+        <tr><td>관람료</td><td>상설·기획 무료, 4D영상관·유료 특별전만 유료</td><td>한국관광공사 영문, 부산시 영문</td><td>2026-12-10</td></tr>
+        <tr><td>4D영상관</td><td>개인 5,000원, 15인 이상 단체 4,000원, 다자녀 4,000원, 장애인·유공자 2,000원. 한 부산 안내 자료는 4,000원·3,000원을 병기(오래된 가격으로 보임) <span class="tag">확인 필요</span></td><td>공식 PDF</td><td>2026-12-10</td></tr>
+        <tr><td>도서관·어린이박물관</td><td>도서관 화~일 09:00~17:30. 어린이박물관 화~일 10:00~17:00(4~9월 주말·공휴일 10:00~18:20)</td><td>공식 PDF</td><td>2026-12-10</td></tr>
+        <tr><td>전시 해설</td><td>매일 11:00·14:00, 회당 30명. 내국인은 현장 접수, 외국인은 5일 전까지 전화(051-309-1902)</td><td>공식 PDF</td><td>2026-12-10</td></tr>
+        <tr><td>단체</td><td>30인 이상은 1·2층 안내데스크에서 서식 작성. 문의 051-309-1901</td><td>공식 PDF</td><td>2026-12-10</td></tr>
+        <tr><td>주차</td><td>305면(대형 19, 장애인 9). 요금은 자료마다 다름 <span class="tag">확인 필요</span></td><td>한국관광공사 영문</td><td>2026-12-10</td></tr>
+        <tr><td>편의시설</td><td>카페 The Liter(4층), 수유실 2·4층. 식당·편의점·기념품숍·락커·휠체어·유아차 대여는 현재 입점·운영 여부 <span class="tag">확인 필요</span></td><td>공식 PDF 요약, 한국관광공사 영문(오래됨)</td><td>2026-12-10</td></tr>
+        <tr><td>외국어 오디오가이드</td><td>근거 없음 <span class="tag">확인 필요</span></td><td>대표전화 051-309-1900</td><td>2026-12-10</td></tr>
+        <tr><td>전시실 공사·휴관</td><td>공식 PDF에는 월요일 휴관 외 공사 언급이 없다. 외부 검색에서도 공지를 찾지 못했다 <span class="tag">확인 필요</span></td><td>대표전화 051-309-1900</td><td>2026-12-10</td></tr>
+        <tr><td>현재 기획전</td><td>테마전 ‘푸른 심장, 맹그로브’ 2026. 5. 19.~2027. 6. 27.(무료). 기획전 ‘개항, 부산항 150년’은 6월 30일~9월 27일이라는 요약과 10월 11일까지라는 블로그가 엇갈림 <span class="tag">확인 필요</span></td><td>블로그형 안내, 문화체육관광부 요약</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 어린이박물관 예약, 주차 요금</h4>
+    <p>어린이박물관은 블로그형 안내가 누리집 사전 예약제(개인은 30일 전부터, 회차 정원 60명, 단체는 평일 10~40명, 문의 051-309-1904)라고 쓰고, 공식 PDF는 개인은 2층 안내데스크 선착순, 단체는 2일 전 전화라고 쓴다. 누리집 중단 기간의 임시 방식일 수 있다. 주차 요금은 한국관광공사 영문이 2시간 1,000원, 10분당 100원, 일 상한 2,400원이라고 하고, 공식 안내물과 블로그는 기본 3시간 2,000원, 10분당 100원, 일 최대 10,000원, 30분 내 출차 무료, 카드만 가능이라고 한다. 후자가 최신으로 보이나 확인하지 못했다.</p>
+  </div>
+  <p class="col">확인일: 2026년 12월 10일. 박물관에서 부산역·남포동까지의 소요 시간은 이 자료에서 확인하지 못했다.</p>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>국립해양박물관</td><td>National Maritime Museum of Korea</td></tr>
+        <tr><td>조선통신사선</td><td>Joseon Tongsinsa ship</td></tr>
+        <tr><td>복원선</td><td>Replica ship (reconstructed vessel)</td></tr>
+        <tr><td>해양역사·인물</td><td>Maritime History and Figures</td></tr>
+        <tr><td>해양문화</td><td>Maritime Culture</td></tr>
+        <tr><td>해양생물</td><td>Maritime Life</td></tr>
+        <tr><td>해양체험</td><td>Maritime Experience</td></tr>
+        <tr><td>수족관</td><td>Aquarium</td></tr>
+        <tr><td>해양영토 · 해양과학 · 해양산업</td><td>Maritime Territory · Maritime Science · Maritime Industry</td></tr>
+        <tr><td>4D영상관</td><td>4D Theater</td></tr>
+        <tr><td>어린이박물관</td><td>Children’s Museum</td></tr>
+        <tr><td>해양도서관</td><td>Maritime Library</td></tr>
+        <tr><td>죽도제찰</td><td>Jukdo Jechal</td></tr>
+        <tr><td>함경도해안실경지도첩</td><td>Hamgyeong-do Coastal Map</td></tr>
+        <tr><td>동삼동 패총</td><td>Dongsam-dong Shell Midden</td></tr>
+        <tr><td>지구의 · 천구의</td><td>Terrestrial globe · Celestial globe</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">앞의 전시 영문 용어는 한국관광공사 영문의 공식 번역(개편 전 구성)이다. 개관 전시 ‘나의 바다, 우리의 미래’의 영문은 ‘My Sea, Our Future’와 ‘Our Sea, Human Future’로 두 가지가 보인다. 한국어 위키는 영문 별칭을 Korea National Maritime Museum으로 적는다. 박물관의 공식 영문 약칭은 확인하지 못했다.</p>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 국립해양박물관은 언제 개관했고, 개관일에 대해 자료가 어떻게 갈리나?</summary>
+    <p>2012년 7월 9일 개관식을 열었다. 세계일보 사전 보도는 7월 7일이라고 썼고, 한국어 위키는 2012년 7월 임시 개관, 2015년 4월 20일 특수법인 발족과 함께 공식 개관으로 적는다. (근거: 2절)</p>
+  </details>
+  <details class="col">
+    <summary>2. 대표 소장품 조선통신사선 복원선에 대해 말할 수 있는 것과 말하면 안 되는 것은?</summary>
+    <p>1/2 규모 복원선이고 국내 최대급 복제로 소개된다는 것까지 말할 수 있다. 실제 통신사선을 얼마나 그대로 재현했는지는 확인하지 못했으므로 단정하지 않는다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>3. 건물의 규모와 모양에 대해 확인된 것은?</summary>
+    <p>지하 1층~지상 4층이고, 개관 보도는 바다의 물방울을 형상화한 역삼각형이라고 전한다. 대지 약 45,444㎡, 연면적 약 25,870㎡이지만 자료마다 조금씩 다르다. (근거: 1절, 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>4. 동삼동 패총은 어떤 곳이고 지정 연도는 확정되었나?</summary>
+    <p>사적 제266호이고 약 8,000~4,000년 전 신석기 시대 조개더미다. 규슈산 흑요석과 조몬토기가 나왔다. 지정 연도는 1979년과 1981년으로 갈려 확정하지 않는다. (근거: 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>5. 방문 전에 전화나 안내물로 꼭 확인할 것 세 가지는?</summary>
+    <p>누리집이 2026년 10월 26일~12월 28일 중단 중이라는 점, 4층 현재 전시실 이름·공사 여부, 어린이박물관 예약 방식과 주차 요금이다. 휴관은 매주 월요일이다. (근거: 3절, 6절)</p>
+  </details>
+  <details class="col">
+    <summary>6. 소장품 수를 묻는 손님에게 어떻게 답하나?</summary>
+    <p>“2만 점 이상으로 소개되는데 자료마다 다릅니다”로 답한다. 개관 전시 12,069점부터 약 2만 6천 점, 29,111점까지 수치가 있다. (근거: 3절 소장품 수)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문에 <span class="tag">확인</span>으로 표시했다. 일부 출처는 원문을 요약기를 거쳐 읽었거나 검색 요약만 본 것이어서 본문에서 그 사실을 밝혔다. 공식 누리집은 mmk.or.kr이다. knmm.or.kr는 박물관과 무관한 사이트라는 경고가 있어 쓰지 않았다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">주장</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><td>누리집 중단 기간, 관람 시간·휴관, 4D 요금, 해설·단체 문의처</td><td><a href="https://www.mmk.or.kr/_public/uploadFiles/board_data/exhibition/RALSZ6CY5Y8CUHBYDE8U.pdf">국립해양박물관 공식 안내 PDF</a></td></tr>
+        <tr><td>위치, 3위 규모, 3층·4층 구성(개편 전), 영문 용어, 주차</td><td><a href="https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=79080">한국관광공사 영문 안내</a></td></tr>
+        <tr><td>대표전화, 무료 관람, 3위 규모</td><td><a href="https://www.busan.go.kr/eng/bsfacility01/795637">부산시 영문 시설 안내</a></td></tr>
+        <tr><td>역삼각형·물방울, 크루즈터미널 앞, 옥상 조망</td><td><a href="https://www.busannavi.net/eng/?p=7033">부산 안내(busannavi)</a></td></tr>
+        <tr><td>개관 전 보도: 건물 규모, 1만 2천 점, 개관 특별전, 소장품</td><td><a href="https://www.segye.com/newsView/20120703023068">세계일보(2012. 7. 3.)</a></td></tr>
+        <tr><td>2012. 7. 9. 개관, 통신사선, 사업비 1,142억</td><td><a href="https://m.go.seoul.co.kr/news/2012/07/10/20120710016018">서울신문(2012. 7. 10.)</a></td></tr>
+        <tr><td>수족관, 도서관 장서, 건축비 892억, 대강당</td><td><a href="https://m.go.seoul.co.kr/news/2016/10/03/20161003012004">서울신문(2016. 10. 3.)</a></td></tr>
+        <tr><td>층별 구성 ‘바다가 열리다’ 등, 소장품 약 2만 6천 점</td><td><a href="https://www.ekr.or.kr/Kkrpub/webzine/2023/07/subpage-003.html">ekr 웹진(2023. 7.)</a></td></tr>
+        <tr><td>어린이박물관 2025년 개편</td><td><a href="https://www.newsis.com/view/NISX20250310_0003092484">뉴시스(2025. 3. 10.)</a></td></tr>
+        <tr><td>설계 개념, 대지·연면적, 건축상</td><td><a href="https://junglim.com/en/?p=2241">정림건축 프로젝트 소개</a></td></tr>
+        <tr><td>동삼동 패총 지정 연도(1981)</td><td><a href="https://encykorea.aks.ac.kr/Article/E0071885">한국민족문화대백과사전 ‘동삼동 패총’</a></td></tr>
+        <tr><td>동삼동 패총 사적 제266호, 1979 지정, 출토품</td><td><a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/부산_동삼동_패총">한국학중앙연구원 부산 동삼동 패총</a></td></tr>
+        <tr><td>버스 17·186번, 정류소 번호</td><td><a href="https://info.koreacharts.com/citybus/station/BSB215470104/contents.html">koreacharts 정류소 정보</a></td></tr>
+        <tr><td>기획전, 어린이박물관 예약, 주차 요금(블로그성)</td><td><a href="https://keywordegg.com/mmk-maritime-museum-visit-guide">keywordegg 관람 안내</a></td></tr>
+        <tr><td>2015 공식 개관, 법 제정, 영문 별칭</td><td><a href="https://ko.wikipedia.org/wiki/국립해양박물관">한국어 위키 ‘국립해양박물관’</a> · <a href="https://en.wikipedia.org/wiki/National_Maritime_Museum_of_Korea">영문 위키</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>조선통신사선 재현선</td><td>HappyMidnight</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Ship_for_Joseon_Tongsinsa,_collections_of_National_Maritime_Museum,_South_Korea_02.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>재현선 뱃머리와 돛</td><td>HappyMidnight</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Ship_for_Joseon_Tongsinsa,_collections_of_National_Maritime_Museum,_South_Korea_01.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>박물관 배치 안내판</td><td>HappyMidnight</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Information_sign,_collections_of_National_Maritime_Museum,_South_Korea.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>재현선 선실 창호</td><td>HappyMidnight</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Ship_for_Joseon_Tongsinsa,_collections_of_National_Maritime_Museum,_South_Korea_04.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>재현선 갑판의 닻과 감개</td><td>HappyMidnight</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Ship_for_Joseon_Tongsinsa,_collections_of_National_Maritime_Museum,_South_Korea_03.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>큰 틀톱 소장품</td><td>HappyMidnight</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Large_Clamp_Saw,_collections_of_National_Maritime_Museum,_South_Korea.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>동삼동 패총 일대</td><td>Donggeon</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Dongsam-dong_Shell_Midden.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>해양도서관 입구</td><td>이강철</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Korea_National_Maritime_Museum_Maritime_Library.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>수족관 전시</td><td>VN.NguyenDucDuy</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Aquarium_exhibit_at_the_National_Maritime_Museum_of_Korea,_Busan.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 부산 국립해양박물관</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
