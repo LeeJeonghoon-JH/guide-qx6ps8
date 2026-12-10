@@ -233,7 +233,7 @@ writeFileSync(join(out, 'sw.js'), readFileSync(join(appSrc, 'sw.js'), 'utf8').re
 const rows = [];
 const places = [];
 const notes = [];
-const foodGroups = {}; // '식사 노트 slug#묶음 id' → { t: 묶음 제목, r: [{ n: 식당, d: 확인일 }], er: [응급실] }
+const foodGroups = {}; // '식사 노트 slug#묶음 id' → { t: 묶음 제목, r: [{ n: 식당, d: 확인일, k: 할랄|채식 }], er: [응급실] }
 let failed = false;
 
 for (const m of site.materials) {
@@ -276,10 +276,12 @@ for (const m of site.materials) {
         const h3 = strip(part.match(/^<h3\b[^>]*>([\s\S]*?)<\/h3>/)?.[1] || '');
         for (const tb of part.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/g)) {
           const heads = [...(tb[1].match(/<thead>([\s\S]*?)<\/thead>/)?.[1] || '').matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/g)].map((x) => strip(x[1]));
-          const ni = heads.indexOf('이름'), di = heads.indexOf('확인일'), hi = heads.indexOf('병원');
+          const ni = heads.indexOf('이름'), di = heads.indexOf('확인일'), hi = heads.indexOf('병원'), ki = heads.indexOf('종류');
           for (const tr of (tb[1].match(/<tbody>([\s\S]*?)<\/tbody>/)?.[1] || '').matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)) {
             const td = [...tr[1].matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g)].map((x) => strip(x[1]));
-            if (ni >= 0 && di >= 0 && td[ni]) r.push({ n: td[ni], d: (td[di]?.match(/\d{4}-\d{2}-\d{2}/) || [''])[0] });
+            // k: 종류 열에서 할랄/채식을 가른다(하루 한 장 '채식 2 · 할랄 2' 집계용).
+            const kd = ki >= 0 ? td[ki] || '' : '';
+            if (ni >= 0 && di >= 0 && td[ni]) r.push({ n: td[ni], d: (td[di]?.match(/\d{4}-\d{2}-\d{2}/) || [''])[0], k: /할랄|무슬림/.test(kd) ? '할랄' : /채식|비건|베지/i.test(kd) ? '채식' : '' });
             else if (hi >= 0 && /응급/.test(h3) && td[hi]) er.push(td[hi]);
           }
         }

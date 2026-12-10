@@ -8,6 +8,7 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const url = (p) => ROOT + p;
+  const isObj = (x) => x && typeof x === 'object' && !Array.isArray(x);
   const placeById = Object.fromEntries(D.places.map((p) => [p.id, p]));
   const placeHref = (p, sec) => url(`${p.doc}/${sec ? `#${sec}` : (p.anchor ? `#${p.anchor}` : '')}`);
   // 지역 탭: 정한 순서대로, 자료가 있는 지역만(새 지역은 뒤에 붙는다).
@@ -44,8 +45,18 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* 저장 공간 없음 */ } },
   };
   let user = ls.get('g:user', null);
-  const blank = () => ({ prog: {}, last: null, marks: [], known: {}, course: { items: [], cut: '' } });
-  let data = user ? { ...blank(), ...ls.get(`g:d:${user}`, {}) } : blank();
+  // 코스는 여러 개(기본 코스·비 올 때 …)를 courses에 두고 ci번째를 지금 코스로 쓴다. 예전 한 개짜리 course는 '기본 코스'가 된다.
+  const newCourse = (name = '기본 코스') => ({ name, start: '', where: '', date: '', items: [], cut: '' });
+  const blank = () => ({ prog: {}, last: null, marks: [], known: {}, courses: [newCourse()], ci: 0 });
+  const withCourses = (raw) => {
+    const d = { ...blank(), ...raw };
+    if (!Array.isArray(raw.courses) || !raw.courses.length) d.courses = [{ ...newCourse(), ...(isObj(raw.course) ? raw.course : {}) }];
+    delete d.course;
+    if (!(d.ci >= 0 && d.ci < d.courses.length)) d.ci = 0;
+    return d;
+  };
+  const loadData = (n) => withCourses(ls.get(`g:d:${n}`, {}) || {});
+  let data = user ? loadData(user) : blank();
   const save = () => { if (user) ls.set(`g:d:${user}`, data); };
   const readOf = (p) => (data.prog[p.id]?.read || []).filter((id) => p.secs.some((s) => s.id === id));
 
@@ -88,7 +99,7 @@
         n = n.trim(); if (!n) return;
         if (!names.includes(n)) { names.push(n); ls.set('g:users', names); }
         user = n; ls.set('g:user', n);
-        data = { ...blank(), ...ls.get(`g:d:${n}`, {}) };
+        data = loadData(n);
         close(); render();
       };
       $$('.opt', el).forEach((b) => b.addEventListener('click', () => use(b.dataset.n)));
@@ -150,7 +161,7 @@
 
   // ---------- 백업: 이름별 기록을 파일로 내보내고 불러온다(기기 안에서만) ----------
   const BACKUP_APP = 'guide-qx6ps8';
-  const tally = (d) => `읽은 절 ${Object.values(d.prog || {}).reduce((s, x) => s + (x?.read?.length || 0), 0)} · 책갈피 ${d.marks?.length || 0} · 코스 ${d.course?.items?.length || 0}곳 · 외운 카드 ${Object.keys(d.known || {}).length}`;
+  const tally = (d) => `읽은 절 ${Object.values(d.prog || {}).reduce((s, x) => s + (x?.read?.length || 0), 0)} · 책갈피 ${d.marks?.length || 0} · 코스 ${Array.isArray(d.courses) ? d.courses.length : d.course ? 1 : 0}개 · 외운 카드 ${Object.keys(d.known || {}).length}`;
   function exportData() {
     if (!user) return pickUser(false);
     const now = new Date();
@@ -161,16 +172,16 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     toast('파일로 저장했습니다');
   }
-  const isObj = (x) => x && typeof x === 'object' && !Array.isArray(x);
   const okShape = (d) => isObj(d) && (d.prog == null || isObj(d.prog)) && (d.marks == null || Array.isArray(d.marks))
-    && (d.known == null || isObj(d.known)) && (d.course == null || (isObj(d.course) && Array.isArray(d.course.items)));
+    && (d.known == null || isObj(d.known)) && (d.course == null || (isObj(d.course) && Array.isArray(d.course.items)))
+    && (d.courses == null || (Array.isArray(d.courses) && d.courses.every((c) => isObj(c) && Array.isArray(c.items))));
   function importData(file) {
     const r = new FileReader();
     r.onload = () => {
       let f = null;
       try { f = JSON.parse(r.result); } catch { /* 아래에서 거른다 */ }
       if (!isObj(f) || f.app !== BACKUP_APP || !okShape(f.data)) { toast('이 홈페이지의 백업 파일이 아닙니다'); return; }
-      const incoming = { ...blank(), ...f.data };
+      const incoming = withCourses(f.data);
       const name = String(f.name || '').trim().slice(0, 12);
       const names = ls.get('g:users', []);
       const targets = [...new Set([user, name].filter(Boolean))];
@@ -186,7 +197,7 @@
           const n = b.dataset.to;
           if (!names.includes(n)) { names.push(n); ls.set('g:users', names); }
           ls.set(`g:d:${n}`, incoming);
-          user = n; ls.set('g:user', n); data = { ...blank(), ...incoming };
+          user = n; ls.set('g:user', n); data = incoming;
           close(); render(); toast('불러왔습니다');
         }));
       });
@@ -248,27 +259,184 @@
   }
 
   const fmtMin = (m) => (m >= 60 ? `${Math.floor(m / 60)}시간${m % 60 ? ` ${m % 60}분` : ''}` : `${m}분`);
+  // 시각 계산: 출발 시각에서 머무는 시간과 이동시간을 차례로 더한다. 이동시간이 빈 구간 뒤로는 시각을 모른다.
+  const toMin = (s) => { const m = /^(\d{1,2}):(\d{2})/.exec(s || ''); return m ? +m[1] * 60 + +m[2] : null; };
+  const hhmm = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+  const MOVES = { walk: '도보', bus: '버스', subway: '지하철', car: '차·택시' };
+  const ico = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const MOVE_SVG = {
+    walk: ico('<circle cx="13" cy="4.5" r="2"/><path d="M13 8l-2 6 3 3 1 4M11 14l-3 7M11 9l-3 2v3M13 9l3 3h2"/>'),
+    bus: ico('<rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14M8 18v2.5M16 18v2.5M8.5 14.5h.01M15.5 14.5h.01"/>'),
+    subway: ico('<rect x="6" y="3" width="12" height="14" rx="4"/><path d="M6 10h12M9 17l-2 4M15 17l2 4"/>'),
+    car: ico('<path d="M4 17v-5l2-5h12l2 5v5zM4 17v2.5M20 17v2.5M4 12h16M8 14.5h.01M16 14.5h.01"/>'),
+  };
+  const PLUS = ico('<path d="M12 5v14M5 12h14"/>');
+  const FORK = ico('<path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 3c-2 1-3 4-3 8h3v10"/>');
+  const CHECK = '<svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>';
+  function plan(c) {
+    let t = toMin(c.start), move = 0, lunch = -1;
+    const n = c.items.length;
+    const rows = c.items.map((it, i) => {
+      const s = t, e = s == null ? null : s + it.min;
+      if (i < n - 1) { const mv = it.mv?.min || 0; move += mv; t = e == null || !mv ? null : e + mv; }
+      return { s, e };
+    });
+    // 점심: 12시를 처음 넘겨 끝나는 장소의 끝 시각(14시 전에 시작한 곳만)
+    rows.forEach((r, i) => { if (lunch < 0 && r.e != null && r.e >= 720 && r.s < 840) lunch = i; });
+    return { rows, end: n ? rows[n - 1].e : null, move, stay: c.items.reduce((s, it) => s + it.min, 0), gaps: c.items.slice(0, -1).filter((it) => !it.mv?.min).length, lunch };
+  }
+  const summaryOf = (c, pl) => [c.start ? `${c.start} 출발` : '', pl.end != null ? `${hhmm(pl.end)} 끝` : c.start ? '' : `머무는 시간 ${fmtMin(pl.stay)}`,
+    `이동 ${fmtMin(pl.move)}`, pl.gaps ? `${pl.gaps}구간 미입력` : ''].filter(Boolean).join(' · ');
+  const areasOf = (c) => [...new Set(c.items.map((it) => placeById[it.place]?.area).filter(Boolean))].join('·');
+  const curCourse = () => data.courses[data.ci] || data.courses[0];
+
+  // ---------- 미리 저장: 코스 장소의 자료·사진·식사 노트를 휴대폰 저장소(guide-saved)에 담는다 ----------
+  // sw.js는 인터넷이 끊기면 이 저장소에서도 찾아 보여 준다(새 판이 올라와도 지우지 않는다).
+  const OFF = 'guide-saved';
+  const canSave = 'caches' in window;
+  const swOn = 'serviceWorker' in navigator && location.protocol === 'https:';
+  const abs = (u) => new URL(u, location.href).href.split('#')[0];
+  const coursePages = (c) => {
+    const ids = [...new Set(c.items.map((it) => it.place))].filter((id) => placeById[id]);
+    const pages = new Set([abs(url('trip/')), abs(url(''))]);
+    for (const id of ids) {
+      const p = placeById[id], f = foodOf(p);
+      pages.add(abs(url(`${p.doc}/`)));
+      if (f) pages.add(abs(f.href));
+    }
+    return { ids, pages: [...pages] };
+  };
+  async function saveOffline(c, btn) {
+    const { ids, pages } = coursePages(c);
+    const cache = await caches.open(OFF);
+    navigator.storage?.persist?.().catch(() => {});
+    const seen = new Set(pages), queue = [...pages];
+    let bytes = 0, done = 0, fail = 0;
+    const put = async (u) => {
+      try {
+        const res = await fetch(u, { cache: 'no-cache' });
+        if (!res.ok) throw new Error(String(res.status));
+        const blob = await res.clone().blob();
+        bytes += blob.size;
+        await cache.put(u, res);
+        if (/text\/html/.test(res.headers.get('content-type') || '')) {
+          const doc = new DOMParser().parseFromString(await blob.text(), 'text/html');
+          for (const el of doc.querySelectorAll('img[src], script[src], link[rel="stylesheet"][href], link[rel="icon"][href]')) {
+            const v = new URL(el.getAttribute('src') || el.getAttribute('href'), u);
+            v.hash = '';
+            if (v.origin === location.origin && !seen.has(v.href)) { seen.add(v.href); queue.push(v.href); }
+          }
+        }
+      } catch { fail++; }
+      done++;
+      btn.textContent = `저장 중 ${done}/${seen.size}`;
+    };
+    btn.disabled = true;
+    while (queue.length) {
+      const batch = queue.splice(0);
+      let k = 0;
+      await Promise.all(Array.from({ length: 4 }, async () => { while (k < batch.length) await put(batch[k++]); }));
+    }
+    c.saved = { at: Date.now(), bytes, ids, n: done - fail, fail };
+    save(); renderTrip();
+    toast(fail ? `${fail}개 파일은 담지 못했습니다` : '미리 저장했습니다');
+  }
+  const mb = (b) => (b >= 1048576 ? `${Math.round(b / 1048576)}MB` : `${Math.max(1, Math.round(b / 1024))}KB`);
+  const md = (d) => `${d.getMonth() + 1}월 ${d.getDate()}일`;
+  function offText(c) {
+    if (!canSave) return '이 브라우저는 미리 저장을 지원하지 않습니다.';
+    if (!c.items.length) return '장소를 담으면 자료와 사진을 휴대폰에 저장해 둘 수 있습니다.';
+    if (!c.saved) return '장소 자료·사진·식사 노트를 휴대폰에 담아 두면 인터넷이 없어도 열립니다.';
+    const changed = coursePages(c).ids.some((id) => !c.saved.ids.includes(id));
+    return `저장됨 · 사진 포함 ${mb(c.saved.bytes)} · ${md(new Date(c.saved.at))}${changed ? ' · 코스에 새 장소가 있어 다시 저장해야 합니다' : ''}`;
+  }
+  async function checkOffline(c, el) {
+    if (!el || !canSave || !c.saved) return;
+    const cache = await caches.open(OFF);
+    const { ids } = coursePages(c);
+    let have = 0;
+    for (const id of ids) if (await cache.match(abs(url(`${placeById[id].doc}/`)))) have++;
+    el.hidden = false;
+    el.innerHTML = have === ids.length
+      ? `${CHECK}${ids.length}곳 자료가 휴대폰에 있어요${swOn ? ' · 비행기 모드에서도 열립니다' : ''}`
+      : `${ids.length}곳 가운데 ${have}곳만 휴대폰에 있습니다. 다시 저장하세요.`;
+    el.classList.toggle('bad', have !== ids.length);
+  }
+
   function renderTrip() {
-    const c = data.course;
-    const total = c.items.reduce((s, it) => s + it.min, 0);
+    document.body.classList.remove('g-day');
+    const c = curCourse();
+    const pl = plan(c);
+    const n = c.items.length;
     main.innerHTML = `${head('출장 준비', '')}
-      <h2 class="g-h2">내 코스${c.items.length ? ` · ${fmtMin(total)}` : ''}</h2>
-      ${c.items.length ? `<ol class="g-course">${c.items.map((it, i) => {
+      <div class="g-ctabs" role="group" aria-label="코스">${data.courses.map((x, k) => `<button type="button" aria-pressed="${k === data.ci}" data-ci="${k}">${esc(x.name)}</button>`).join('')}<button type="button" data-dup>+ 복제</button></div>
+      <h2 class="g-h2">내 코스 · <button class="g-where${c.where ? '' : ' empty'}" type="button" data-where>${esc(c.where || areasOf(c) || '어디로?')}</button></h2>
+      ${n ? `<p class="g-csub">${esc(summaryOf(c, pl))}</p>` : ''}
+      <label class="g-start"><b>출발</b><input type="time" data-start value="${esc(c.start)}" aria-label="출발 시각"></label>
+      ${!c.start && n ? '<p class="g-sub" style="margin:-8px 0 12px">출발 시각을 넣으면 장소마다 도착 시각과 점심 시각이 나옵니다.</p>' : ''}
+      ${n ? `<ol class="g-course">${c.items.map((it, i) => {
         const p = placeById[it.place];
         if (!p) return '';
-        return `<li><span class="g-num">${i + 1}</span>
-          <div class="row"><a class="nm" href="${placeHref(p)}" style="color:inherit;text-decoration:none">${esc(p.title)}</a><span>·</span><button class="min" type="button" data-min="${i}">${it.min}분</button>
-            <span class="tools"><button type="button" data-up="${i}" aria-label="위로"${i ? '' : ' disabled'}>↑</button><button type="button" data-down="${i}" aria-label="아래로"${i < c.items.length - 1 ? '' : ' disabled'}>↓</button><button type="button" data-rm="${i}" aria-label="빼기">×</button></span></div>
-          ${i < c.items.length - 1 ? `<textarea class="g-bubble" rows="1" data-link="${i}" placeholder="다음 장소로 이어 할 말">${esc(it.link || '')}</textarea>` : ''}</li>`;
+        const r = pl.rows[i], last = i === n - 1;
+        const tm = r.s != null ? `<span class="tm">${hhmm(r.s)}–${hhmm(r.e)}</span>` : '';
+        const wait = r.s == null && c.start ? '<div><span class="g-wait">이동시간을 넣으면 시각이 나와요</span></div>' : '';
+        const lunch = pl.lunch === i ? `<div><span class="g-lunch">${FORK}점심 ${hhmm(r.e)}</span></div>` : '';
+        const mv = last ? '' : it.mv?.min
+          ? `<button class="g-move" type="button" data-mv="${i}">${MOVE_SVG[it.mv.how] || ''}${MOVES[it.mv.how] || '이동'} ${it.mv.min}분</button>`
+          : `<button class="g-move empty" type="button" data-mv="${i}">${PLUS}이동시간 넣기</button>`;
+        return `<li><button class="g-num" type="button" data-edit="${i}" aria-label="${i + 1}번 ${esc(p.title)}: 자료 열기·순서 바꾸기">${i + 1}</button>
+          <div class="row"><button class="nm" type="button" data-edit="${i}">${esc(p.title)}</button><span>·</span><button class="min" type="button" data-min="${i}">${it.min}분</button>${tm}</div>
+          ${wait}${lunch}${last ? '' : `<textarea class="g-bubble" rows="1" data-link="${i}" placeholder="다음 장소로 이어 할 말">${esc(it.link || '')}</textarea>`}${mv}</li>`;
       }).join('')}</ol>
       <div class="g-cut"><b>⌛ 20분 줄면:</b><input data-cut value="${esc(c.cut)}" placeholder="뺄 곳·줄일 이야기를 적어 두기"></div>`
         : '<p class="g-empty">아직 담은 장소가 없습니다. 방문할 곳을 순서대로 담고, 장소 사이에 이어 할 말을 적어 보세요.</p>'}
       <button class="g-add" type="button">+ 장소 담기</button>
+      <div class="g-card g-off"><div class="top"><h3>현장에서 열기</h3>${canSave && n ? `<button class="g-btn square" type="button" data-save>${c.saved ? '다시 저장' : '이 코스 미리 저장'}</button>` : ''}</div>
+        <p>${esc(offText(c))}</p><p class="ok" data-offok hidden></p></div>
+      ${n ? '<a class="g-btn square g-dayopen" href="#day">하루 한 장 보기 ›</a>' : ''}
       ${departCheck(c)}
       <h2 class="g-h2">실무 노트</h2>
-      ${[...new Set(D.notes.map((n) => n.doc))].map((doc) => { const ns = D.notes.filter((n) => n.doc === doc);
-        return `<h3 class="g-h3">${esc(ns[0].dt || '')}</h3><ul class="g-links">${ns.map((n) => `<li><a href="${url(`${n.doc}/#${n.id}`)}">${esc(n.t)}${/휴무/.test(n.t) ? '<span class="g-chip">방문일 확인</span>' : ''}</a></li>`).join('')}</ul>`; }).join('')}`;
+      ${[...new Set(D.notes.map((x) => x.doc))].map((doc) => { const ns = D.notes.filter((x) => x.doc === doc);
+        return `<h3 class="g-h3">${esc(ns[0].dt || '')}</h3><ul class="g-links">${ns.map((x) => `<li><a href="${url(`${x.doc}/#${x.id}`)}">${esc(x.t)}${/휴무/.test(x.t) ? '<span class="g-chip">방문일 확인</span>' : ''}</a></li>`).join('')}</ul>`; }).join('')}`;
     const redraw = () => { save(); renderTrip(); };
+    checkOffline(c, $('[data-offok]', main));
+
+    // 코스 탭: 다른 코스로 바꾸기, 지금 코스를 한 번 더 누르면 이름 바꾸기·지우기
+    $$('[data-ci]', main).forEach((b) => b.addEventListener('click', () => {
+      const k = +b.dataset.ci;
+      if (k !== data.ci) { data.ci = k; redraw(); return; }
+      sheet(`<h2>코스 이름</h2><p>탭에 보이는 이름입니다. 예: 기본 코스, 비 올 때</p>
+        <form class="new"><input name="n" maxlength="12" value="${esc(c.name)}" autocomplete="off"><button class="g-btn square" type="submit">바꾸기</button></form>
+        ${data.courses.length > 1 ? '<div class="acts"><button class="g-btn line" type="button" data-del>이 코스 지우기</button></div>' : ''}`,
+      (el, close) => {
+        $('form', el).addEventListener('submit', (e) => { e.preventDefault(); const v = e.target.n.value.trim(); if (v) c.name = v; close(); redraw(); });
+        $('[data-del]', el)?.addEventListener('click', (e) => {
+          const b2 = e.currentTarget;
+          if (!b2.dataset.sure) { b2.dataset.sure = '1'; b2.textContent = '한 번 더 누르면 지워집니다'; return; }
+          data.courses.splice(data.ci, 1); data.ci = Math.max(0, data.ci - 1); close(); redraw(); toast('코스를 지웠습니다');
+        });
+      });
+    }));
+    // 복제: 지금 코스를 통째로 복사해 비 올 때·늦어질 때 쓸 대안 코스를 만든다.
+    $('[data-dup]', main).addEventListener('click', () => sheet(`<h2>코스 복제</h2><p>‘${esc(c.name)}’를 그대로 복사해 새 코스를 만듭니다. 복사한 뒤 장소와 순서를 바꿔 두세요.</p>
+      <div class="opts">${['비 올 때', '늦어질 때', '짧게'].filter((x) => !data.courses.some((y) => y.name === x)).map((x) => `<button class="opt" type="button" data-n="${x}">${x}</button>`).join('')}</div>
+      <form class="new"><input name="n" maxlength="12" placeholder="다른 이름" autocomplete="off"><button class="g-btn square" type="submit">만들기</button></form>`,
+    (el, close) => {
+      const mk = (v) => {
+        v = v.trim(); if (!v) return;
+        const copy = JSON.parse(JSON.stringify(c));
+        copy.name = v; delete copy.saved;
+        data.courses.push(copy); data.ci = data.courses.length - 1;
+        close(); redraw(); toast(`‘${v}’ 코스를 만들었습니다`);
+      };
+      $$('[data-n]', el).forEach((b) => b.addEventListener('click', () => mk(b.dataset.n)));
+      $('form', el).addEventListener('submit', (e) => { e.preventDefault(); mk(e.target.n.value); });
+    }));
+    $('[data-where]', main).addEventListener('click', () => sheet(`<h2>어디로 가나요?</h2><p>코스 제목과 하루 한 장 맨 위에 씁니다. 예: 부산 원도심</p>
+      <form class="new"><input name="n" maxlength="20" value="${esc(c.where)}" placeholder="${esc(areasOf(c) || '부산 원도심')}" autocomplete="off"><button class="g-btn square" type="submit">저장</button></form>`,
+    (el, close) => $('form', el).addEventListener('submit', (e) => { e.preventDefault(); c.where = e.target.n.value.trim(); close(); redraw(); })));
+    $('[data-start]', main).addEventListener('change', (e) => { c.start = e.target.value; redraw(); });
+
     // 장소 담기: 관광지 화면처럼 지역 탭과 이름 검색으로 찾는다. 이미 담은 곳은 '담음'.
     $('.g-add', main).addEventListener('click', () => sheet(`<h2>장소 담기</h2><p>누른 곳이 코스 끝에 붙습니다.</p>
       <label class="g-search">${SEARCH_SVG}<input type="search" placeholder="장소 이름 검색" aria-label="장소 이름 검색"></label>
@@ -290,15 +458,90 @@
       }));
     $$('[data-min]', main).forEach((b) => b.addEventListener('click', () => {
       const i = +b.dataset.min;
-      sheet(`<h2>머무는 시간</h2><div class="opts">${[20, 30, 40, 60, 90, 120, 150, 180].map((m) => `<button class="opt" type="button" data-m="${m}">${fmtMin(m)}</button>`).join('')}</div>`,
+      sheet(`<h2>머무는 시간</h2><div class="opts grid">${[20, 30, 40, 60, 90, 120, 150, 180].map((m) => `<button class="opt" type="button" data-m="${m}">${fmtMin(m)}</button>`).join('')}</div>`,
         (el, close) => $$('.opt', el).forEach((o) => o.addEventListener('click', () => { c.items[i].min = +o.dataset.m; close(); redraw(); })));
     }));
-    const move = (i, d) => { const [x] = c.items.splice(i, 1); c.items.splice(i + d, 0, x); redraw(); };
-    $$('[data-up]', main).forEach((b) => b.addEventListener('click', () => move(+b.dataset.up, -1)));
-    $$('[data-down]', main).forEach((b) => b.addEventListener('click', () => move(+b.dataset.down, 1)));
-    $$('[data-rm]', main).forEach((b) => b.addEventListener('click', () => { c.items.splice(+b.dataset.rm, 1); redraw(); }));
-    $$('[data-link]', main).forEach((t) => t.addEventListener('input', () => { c.items[+t.dataset.link].link = t.value; save(); }));
+    // 장소 번호·이름: 자료 열기, 순서 바꾸기, 빼기
+    $$('[data-edit]', main).forEach((b) => b.addEventListener('click', () => {
+      const i = +b.dataset.edit, p = placeById[c.items[i].place];
+      sheet(`<h2>${i + 1}. ${esc(p.title)}</h2><div class="opts">
+        <a class="opt row" href="${placeHref(p)}">자료 열기 <span style="margin-left:auto">›</span></a>
+        <button class="opt" type="button" data-a="-1"${i ? '' : ' disabled'}>앞으로 옮기기 ↑</button>
+        <button class="opt" type="button" data-a="1"${i < n - 1 ? '' : ' disabled'}>뒤로 옮기기 ↓</button>
+        <button class="opt" type="button" data-a="rm">코스에서 빼기</button></div>`,
+      (el, close) => $$('[data-a]', el).forEach((o) => o.addEventListener('click', () => {
+        if (o.dataset.a === 'rm') c.items.splice(i, 1);
+        else { const [x] = c.items.splice(i, 1); c.items.splice(i + +o.dataset.a, 0, x); }
+        close(); redraw();
+      })));
+    }));
+    // 이동시간: 다음 장소까지 어떻게·몇 분
+    $$('[data-mv]', main).forEach((b) => b.addEventListener('click', () => {
+      const i = +b.dataset.mv, it = c.items[i];
+      let how = it.mv?.how || 'walk';
+      sheet(`<h2>${esc(placeById[it.place].title)} → ${esc(placeById[c.items[i + 1].place].title)}</h2><p>어떻게 가고, 몇 분 걸리나요?</p>
+        <div class="g-seg" role="group" aria-label="이동 수단">${Object.entries(MOVES).map(([k, l]) => `<button type="button" data-h="${k}" aria-pressed="${k === how}">${l}</button>`).join('')}</div>
+        <div class="opts grid">${[5, 10, 15, 20, 25, 30, 40, 50, 60].map((m) => `<button class="opt" type="button" data-m="${m}"${it.mv?.min === m ? ' aria-pressed="true"' : ''}>${m}분</button>`).join('')}</div>
+        ${it.mv?.min ? '<div class="acts"><button class="g-btn line" type="button" data-clear>이동시간 지우기</button></div>' : ''}`,
+      (el, close) => {
+        $$('[data-h]', el).forEach((h) => h.addEventListener('click', () => {
+          how = h.dataset.h;
+          $$('[data-h]', el).forEach((x) => x.setAttribute('aria-pressed', String(x === h)));
+          if (it.mv?.min) { it.mv.how = how; save(); renderTrip(); }
+        }));
+        $$('[data-m]', el).forEach((o) => o.addEventListener('click', () => { it.mv = { how, min: +o.dataset.m }; close(); redraw(); }));
+        $('[data-clear]', el)?.addEventListener('click', () => { delete it.mv; close(); redraw(); });
+      });
+    }));
+    const grow = (t) => { t.style.height = 'auto'; t.style.height = `${t.scrollHeight + 3}px`; };
+    $$('[data-link]', main).forEach((t) => { grow(t); t.addEventListener('input', () => { c.items[+t.dataset.link].link = t.value; grow(t); save(); }); });
     $('[data-cut]', main)?.addEventListener('input', (e) => { c.cut = e.target.value; save(); });
+    $('[data-save]', main)?.addEventListener('click', (e) => saveOffline(c, e.currentTarget));
+  }
+
+  // ---------- 하루 한 장: 투어 당일 보거나 종이로 뽑는 한 장 ----------
+  const WD = '일월화수목금토';
+  function renderDay() {
+    document.body.classList.add('g-day');
+    const c = curCourse(), pl = plan(c), n = c.items.length;
+    const dt = /^\d{4}-\d{2}-\d{2}$/.test(c.date || '') ? new Date(`${c.date}T00:00`) : null;
+    const rows = c.items.map((it, i) => {
+      const p = placeById[it.place];
+      if (!p) return '';
+      const r = pl.rows[i], last = i === n - 1;
+      const chips = (pl.lunch === i ? `<span class="g-chip">점심 ${hhmm(r.e)}</span>` : '')
+        + (r.s == null && c.start && i && !c.items[i - 1].mv?.min ? '<span class="g-chip">이동시간 미입력</span>' : '');
+      return `<tr><td class="t">${r.s != null ? hhmm(r.s) : '–'}</td><td class="n"><b>${esc(p.title)}</b>${chips}${!last && it.mv?.min ? `<small>→ ${MOVES[it.mv.how] || '이동'} ${it.mv.min}분</small>` : ''}</td><td class="m">${it.min}분</td></tr>`;
+    }).join('');
+    const links = c.items.slice(0, -1).map((it, i) => (it.link?.trim() ? `<li><span class="k">${i + 1}→${i + 2}</span><span class="b">${esc(it.link.trim())}</span></li>` : '')).join('');
+    const groups = new Map(), regional = [];
+    for (const p of [...new Set(c.items.map((it) => placeById[it.place]).filter(Boolean))]) {
+      const f = foodOf(p);
+      if (f?.near) { if (!groups.has(f.g)) groups.set(f.g, []); groups.get(f.g).push(p); } else if (f) regional.push(p);
+    }
+    const food = [...groups.keys()].map((g) => {
+      const G = F.groups[g];
+      const veg = G.r.filter((x) => x.k === '채식').length, hal = G.r.filter((x) => x.k === '할랄').length, etc = G.r.length - veg - hal;
+      const parts = [veg ? `채식 ${veg}` : '', hal ? `할랄 ${hal}` : '', etc ? `기타 ${etc}` : '', G.er.length ? `응급실 ${G.er.length}(${G.er.join(', ')})` : ''].filter(Boolean).join(' · ');
+      return `<li><b>${esc(G.t.split(' — ')[0])}</b> — ${esc(parts || '식당 정보 없음')}</li>`;
+    }).join('') + (regional.length ? `<li><b>${esc(regional.map((p) => p.title).join(', '))}</b> — 가까운 묶음 없음, 지역 식사 노트 참고</li>` : '');
+    const stale = [...groups.keys()].flatMap((g) => F.groups[g].r.filter((x) => daysSince(x.d) > STALE_DAYS))
+      .map((x) => `<p class="st"><span class="g-chip g-stale">다시 확인 필요</span>${esc(x.n)} · 확인일 ${x.d ? `${+x.d.slice(5, 7)}월 ${+x.d.slice(8)}일` : '없음'}</p>`).join('');
+    const pill = [c.name, c.start ? `${c.start} 출발` : '출발 시각 미정', pl.end != null ? `${hhmm(pl.end)} 끝` : ''].filter(Boolean).join(' · ');
+    main.innerHTML = `<div class="g-daybar"><a href="#">‹ 출장 준비</a><h1>하루 한 장</h1><button class="pr" type="button" data-print>인쇄</button></div>
+      <article class="g-paper">
+        <h2 class="when"><button type="button" data-date class="${dt ? '' : 'nodate'}">${dt ? `${md(dt)}(${WD[dt.getDay()]})` : '날짜 정하기'}</button> · ${esc(c.where || areasOf(c) || '코스')}</h2>
+        <p class="pill">${esc(pill)}</p>
+        ${n ? `<table class="g-tt"><tbody>${rows}</tbody></table>` : '<p class="g-empty">코스에 담은 장소가 없습니다.</p>'}
+        ${links ? `<h3>이어 할 말</h3><ul class="g-say">${links}</ul>` : ''}
+        ${food ? `<h3>식당·응급실</h3><ul class="g-dfood">${food}</ul>${stale}<p class="er">응급실은 표에 확인일이 없어 출발 전에 운영 여부를 확인하세요.</p>` : ''}
+        ${c.cut?.trim() ? `<div class="g-cut"><b>⌛ 20분 줄면:</b><span>${esc(c.cut.trim())}</span></div>` : ''}
+        <p class="foot">휴대폰에 저장된 ‘${esc(c.name)}’로 만든 한 장 · ${md(new Date())}</p>
+      </article>`;
+    $('[data-print]', main).addEventListener('click', () => print());
+    $('[data-date]', main).addEventListener('click', () => sheet(`<h2>투어 날짜</h2><p>하루 한 장 맨 위에 씁니다.</p>
+      <form class="new"><input name="d" type="date" value="${esc(c.date || '')}"><button class="g-btn square" type="submit">저장</button></form>`,
+    (el, close) => $('form', el).addEventListener('submit', (e) => { e.preventDefault(); c.date = e.target.d.value; save(); close(); renderDay(); })));
   }
 
   // 복습: 회상 질문 / 외울 것 / 영어 카드 / 짝 비교
@@ -472,11 +715,12 @@
   function render() {
     if (screen === 'home') renderHome();
     else if (screen === 'places') renderPlaces();
-    else if (screen === 'trip') renderTrip();
+    else if (screen === 'trip') (location.hash === '#day' ? renderDay() : renderTrip());
     else if (screen === 'review') renderReview();
   }
 
   render();
+  if (screen === 'trip') addEventListener('hashchange', () => { render(); scrollTo(0, 0); });
   if (document.documentElement.classList.contains('g-doc')) initDoc();
   if (!user) pickUser(false);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register(url('sw.js')).catch(() => {});
