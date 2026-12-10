@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="yeosu">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxh6d08m">
+<script src="../app/data.js?v=mxh6d08m" defer></script>
+<script src="../app/app.js?v=mxh6d08m" defer></script>
+<title>여수 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 여수 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">여수</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="yeosu">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q">이순신은 왜 여수 바다에서 거북선을 만들어 출전했을까?</h1>
+  <p class="g-lede">머리 사진의 붉은 문 너머, 진남관의 넓은 지붕이다. 진남관은 정유재란으로 불탄 진해루 터에 1599년 지은 전라좌수영의 객사로, 지금도 현존하는 지방 관아 건물 가운데 가장 큰 규모다. 이 건물 앞에 서서 바다 쪽을 한 번 돌아본다. 이순신이 부임해 함대를 길러 낸 곳이 바로 이 항구다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>1479년: 여수에 전라좌도수군절도영(전라좌수영)이 설치되었다.</span></summary><p>이순신은 1591년 2월 전라좌수사로 부임했다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1592년 2월~4월: 『난중일기』에 거북선 돛베 29필(2월 8일)과 돛 제작(4월 초) 기록이 있다.</span></summary><p>임진왜란 초 거북선은 전라좌수영 본영·순천·방답 세 곳에서 만들었다고 본다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>진남관: 1599년 이시언이 정유재란에 불탄 진해루 터에 지었고, 1718년 중건했다.</span></summary><p>2001년 국보가 되었고, 2015년 12월부터 10년 해체 보수를 거쳐 2025년 5월 30일 다시 열었다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>1948년 10월 19일: 여수에 주둔한 국군 제14연대 일부 군인이 제주4·3사건 진압 명령을 거부한 일에서 시작한 여수·순천 10·19사건.</span></summary><p>2021년 특별법이 제정되었다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 여수는 조선 수군 전라좌수영이 있던 항구로, 진남관·거북선 유적과 오동도·향일암·박람회장의 바다 경관을 하루에 볼 수 있는 도시다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 전남 여수</p>
+  <h1>여수(麗水)<small>이순신의 전라좌수영과 거북선, 오동도 동백, 밤바다의 항구 도시</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="2400" height="1350" alt="붉은 기둥과 단청의 문 너머로 진남관 경내가 보인다">
+    <figcaption>진남관 경내의 문(현판에 欽彩門이라 적혀 있다). 진남관은 이순신이 지휘한 전라좌수영의 객사다. 사진은 해체 보수에 들어가기 전인 2015년 8월에 찍었다.
+      <span class="credit">사진: Mar del Este · CC BY-SA 4.0 · 2015</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 설명이 달라 현장에서 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보다. 어느 출처가 무엇이라고 하는지는 각 절의 노란 상자와 9절 ‘참고 자료’에 있다. 2026년 12월 10일 기준으로 썼다. 한산대첩·노량해전은 통영·남해 편에서, 순천은 순천 편에서 다룬다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 전라좌수영과 거북선, 진남관의 내력, 그리고 오동도·향일암·엑스포로 이어지는 오늘의 여수 이야기로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">여수는 전남 동남쪽 해안의 항구 도시다. 조선 때는 전라좌도 수군의 본영(전라좌수영)이 있었고, 이순신이 1591년 2월 전라좌수사로 부임해 임진왜란 첫해의 해전을 준비한 곳이다. 지금은 국보 진남관과 거북선 유적, 방파제로 이어진 동백섬 오동도, 일출 명소 향일암, 2012년 세계박람회가 열린 바다 풍경이 하루 코스로 묶인다. 사이사이 1948년 여수·순천 10·19사건이라는 무거운 역사도 이 도시에 새겨져 있다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>전남 여수시. 2026년 7월 전남광주통합특별시가 출범하면서 상급 행정구역 표기가 바뀐 것으로 보인다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">조선의 여수</th><td>전라좌수영(전라좌도수군절도영): 1479년 설치, 1895년 철폐</td></tr>
+        <tr><th scope="row">국가 지정</th><td>진남관(국보, 2001년 승격), 여수 선소 유적(사적, 1995년), 금오산 향일암 일원(명승, 2022년 12월 20일)</td></tr>
+        <tr><th scope="row">오동도</th><td>한려해상국립공원의 섬(1968년 편입). 방파제 768m로 육지와 이어진다</td></tr>
+        <tr><th scope="row">함께 볼 곳</th><td>이순신광장·거북선 재현선, 해상케이블카, 돌산대교, 2012 여수세계박람회장</td></tr>
+        <tr><th scope="row">다른 편</th><td>한산대첩·노량해전은 통영·남해 편, 순천은 순천 편</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/expo-panorama.jpg" width="1920" height="809" loading="lazy" alt="2012 여수세계박람회장을 스카이타워에서 내려다본 전경">
+    <figcaption>2012년 여수세계박람회장 전경(스카이타워에서). 여수 신항의 바다 위에 지은 박람회장이다.
+      <span class="credit">사진: Cesarexpo · CC BY-SA 3.0 · 2012</span></figcaption>
+  </figure>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">조선 수군의 본영</th></tr>
+        <tr><td class="year">1479</td><td>내례포에 전라좌도수군절도영 설치(전라좌수영의 시작)</td></tr>
+        <tr><td class="year">1591. 2.</td><td>이순신, 전라좌수사로 부임</td></tr>
+        <tr><td class="year">1592. 2.~4.</td><td>거북선 준비. 2월 8일 돛베 29필, 4월 초 돛 제작(『난중일기』)</td></tr>
+        <tr><td class="year">1592. 5. 29.(음)</td><td>사천 앞바다에서 거북선 첫 실전 투입(보도·해설 기준)</td></tr>
+        <tr><td class="year">1599</td><td>이시언이 불탄 진해루 터에 객사 진남관 건립</td></tr>
+        <tr><td class="year">1716·1718</td><td>화재로 소실(1716) → 중건(1718)</td></tr>
+        <tr><td class="year">1895</td><td>전라좌수영 철폐</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">근대 이후</th></tr>
+        <tr><td class="year">1935</td><td>오동도 방파제 완공(768m)</td></tr>
+        <tr><td class="year">1948. 10. 19.</td><td>여수 주둔 제14연대 일부가 제주4·3 진압 명령을 거부 → 여수·순천 10·19사건</td></tr>
+        <tr><td class="year">1963</td><td>진남관 보물 지정</td></tr>
+        <tr><td class="year">1968</td><td>오동도, 한려해상국립공원에 편입</td></tr>
+        <tr><td class="year">1984. 12. 15.</td><td>돌산대교 준공(길이 450m의 사장교)</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">현대: 해양 관광 도시</th></tr>
+        <tr><td class="year">1995. 4. 20.</td><td>여수 선소 유적 사적 지정</td></tr>
+        <tr><td class="year">2001. 4. 17.</td><td>진남관 국보 승격</td></tr>
+        <tr><td class="year">2009. 12. 20.</td><td>향일암 화재로 대웅전·종각·종무소 소실(2012년 5월 복원)</td></tr>
+        <tr><td class="year">2012. 5. 12.~8. 12.</td><td>여수세계박람회 개최(주제 ‘살아 있는 바다, 숨 쉬는 연안’)</td></tr>
+        <tr><td class="year">2014. 2.</td><td>실물 크기 거북선 재현선 제작(여수시 보도)</td></tr>
+        <tr><td class="year">2015. 12. 9.</td><td>진남관 해체 보수 착수</td></tr>
+        <tr><td class="year">2021. 7. 20.</td><td>「여수·순천 10·19사건 진상규명 및 희생자 명예회복에 관한 특별법」 공포</td></tr>
+        <tr><td class="year">2022. 12. 20.</td><td>금오산 향일암 일원 국가 명승 지정</td></tr>
+        <tr><td class="year">2025. 5. 30.</td><td>진남관 보수 후 다시 개방(10월 21일 완공 기념식)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">1479~1895 전라좌수영의 400여 년</h3>
+  <p class="col"><strong>무엇이:</strong> 1479년 내례포에 전라좌도수군절도영이 설치되고 수군절도사가 파견되었다. 전라좌도 바다를 지키는 본영이 여수에 자리 잡았다. <strong>왜:</strong> 남해안으로 드나드는 왜구를 막고 해안을 방어하기 위해서다. <strong>지금 남은 것:</strong> 구항 일대의 옛 수영 터, 진남관, 선소 유적. <strong>해설의 줄기:</strong> 여수는 ‘관광지가 되기 전에 수군 기지’였다. 3절 주제 1.</p>
+
+  <h3 id="s2-2">1591~1592 이순신의 부임과 거북선</h3>
+  <p class="col"><strong>무엇이:</strong> 1591년 2월 이순신이 전라좌수사로 부임해 성곽과 해자를 정비하고 함대를 준비했다. 『난중일기』에는 1592년 2월 8일 거북선에 쓸 돛베 29필을 받고 4월 초 돛을 만들기 시작한 기록이 있다. <strong>왜:</strong> 일본의 침략에 대비해서다. <strong>지금 남은 것:</strong> 선소 유적과 이순신광장의 거북선 재현선. 거북선 설계도와 치수는 전해지지 않아 재현선은 추정이다. <strong>해설의 줄기:</strong> 거북선은 ‘여수에서 만든 배’이고, 한산대첩·노량해전은 통영·남해 편으로 이어진다. 3절 주제 1.</p>
+
+  <h3 id="s2-3">1599~1718 진남관의 건립과 중건</h3>
+  <p class="col"><strong>무엇이:</strong> 정유재란으로 진해루가 불탄 자리에 1599년 이시언이 75칸 객사를 지었고, 1716년 화재로 사라진 것을 1718년 다시 세웠다. <strong>왜:</strong> 지방 관아의 객사(임금을 상징하는 전패를 모시고 사신을 맞는 건물)이자 수영의 중심 건물이었다. <strong>지금 남은 것:</strong> 국보 진남관. 3절 주제 2.</p>
+
+  <h3 id="s2-4">1948 여수·순천 10·19사건</h3>
+  <p class="col"><strong>무엇이:</strong> 1948년 10월 19일 여수에 주둔하던 국군 제14연대 일부 군인들이 제주4·3사건 진압 명령을 거부하며 일으킨 사건에서 시작해, 여수·순천 일대와 인근 지역에서 군인과 민간인의 희생으로 이어졌다. <strong>지금 남은 것:</strong> 2021년 특별법과 진상규명·희생자 명예회복 절차. <strong>해설의 줄기:</strong> 법이 정한 사건 이름과 확인된 날짜만 말한다. 3절 주제 3.</p>
+
+  <h3 id="s2-5">2012 박람회와 해양 도시</h3>
+  <p class="col"><strong>무엇이:</strong> 2012년 5월 12일부터 8월 12일까지 여수세계박람회가 열렸고 관람객은 약 820만 명으로 알려져 있다. 이를 계기로 제2돌산대교가 놓였다. <strong>지금 남은 것:</strong> 박람회장(해양공원)과 ‘빅오(Big-O)’ 해상 분수쇼. 3절 주제 6.</p>
+
+  <h3 id="s2-6">2015~2025 진남관 해체 보수</h3>
+  <p class="col"><strong>무엇이:</strong> 건물이 뒤틀리고 지반이 침식되어 2015년 12월 9일부터 건물 전체를 해체해 보수했고, 2025년 5월 30일 다시 개방했다. 사업비는 195억 원으로 보도되었다. <strong>지금 남은 것:</strong> 기둥 68개를 원래 수인 70개로 되돌린 지금의 진남관. 방문하는 손님은 2015년 이전 사진과 다르게 보인다. 3절 주제 2.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 전라좌수영과 거북선</h3>
+  <p class="col">전라좌수영은 전라좌도(전남 동쪽)의 수군을 거느린 본영이다. 아래에는 만호가 지키는 진과 포가 있었다. 이순신은 1591년 2월 부임해 이듬해 4월 임진왜란이 일어나기 전까지 성과 해자를 고치고 거북선을 준비했다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">거북선을 만든 곳(추정)</th><th scope="col">내용</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">전라좌수영 본영 선소</th><td>여수 시전동의 선소 유적. 사적(1995년 지정, 지정면적 18,541㎡). 세검정·군기고·단야로(대장간 터)가 확인되었다</td></tr>
+        <tr><th scope="row">순천 선소</th><td>당시 순천도호부 수군 기지(순천 편에서 다룬다)</td></tr>
+        <tr><th scope="row">방답진(돌산) 선소</th><td>돌산도의 방답진. 오늘날 여수시 돌산읍 일대</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">임진왜란 초 거북선은 전라좌수영 본영, 순천, 방답에 한 척씩 모두 세 척이라고 설명한다. 『난중일기』는 1592년 2월 8일 돛베 29필, 3월 27일 거북선 포 시험, 4월 11일 돛 제작을 적었다는 소개가 있다. 다만 착공일과 완공일은 확정된 기록이 없다. 거북선의 정확한 크기와 설계도 역시 전해지지 않는다. 판옥선과 기본 구조가 비슷하고, 앞에 용머리, 뒤에 거북 꼬리를 달았으며 좌우 포구멍이 여섯 개씩이라는 정도가 『난중일기』·장계 같은 단편 기록에서 추정한 내용이다.</p>
+  <figure>
+    <img src="photos/turtle-ship.jpg" width="2400" height="1800" loading="lazy" alt="항구 광장 앞에 놓인 거북선 재현선, 용머리와 두 개의 돛대가 보인다">
+    <figcaption>여수의 거북선 재현선. 여수시는 2009년 사업을 시작해 2014년 2월 실물 크기로 제작했다고 알려졌다.
+      <span class="credit">사진: Thu_Reyn · CC BY-SA 3.0 · 2018</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/seonso.jpg" width="1024" height="568" loading="lazy" alt="물이 고인 해자 같은 선소 터와 석축, 뒤로 도시가 보인다">
+    <figcaption>여수 선소 유적. 석축이 둘러진 선박 제작·수리 터다.
+      <span class="credit">사진: travel oriented · CC BY-SA 2.0 · 촬영일 미확인</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>선소 유적의 지정 연도는 한국민족문화대백과사전이 1995년 4월 20일로, 여수시 관광 페이지가 1955년으로 적어 서로 다르다. 이 자료는 대백과를 따랐다. 이순신광장 거북선 재현선의 길이·무게는 보도마다 달라 적지 않았다. 거북선 첫 실전을 1592년 음력 5월 29일 사천으로 소개하는 자료가 많지만 이는 통영·남해 편에서 다시 다룬다.</p>
+  </div>
+
+  <h3 id="s3-2">주제 2. 진남관의 건축</h3>
+  <p class="col">진남관(鎭南館)은 전라좌수영의 객사다. ‘남쪽의 왜적을 진압해 나라를 평안하게 한다’는 뜻을 담아 이시언이 이름을 붙였다고 한다. 1599년에 처음 지었고, 1716년 불에 타 1718년 다시 세웠다. 정면 15칸, 측면 5칸으로 앞이 아주 길고, 벽 없이 트인 마루에 둥근 기둥 70개(바깥 40, 안 30)가 선 큰 건물이다. 국내 보도는 ‘현존하는 지방 관아 가운데 가장 큰 규모’라 하고, 영문 보도는 가장 큰 단층 목조 건물이라 적어 표현이 다르다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">지정</th><td>1963년 1월 보물 → 2001년 4월 17일 국보. 옛 지정번호 국보 제304호(2021년 이후 번호 없이 ‘국보 여수 진남관’으로 부른다)</td></tr>
+        <tr><th scope="row">규모</th><td>정면 15칸·측면 5칸, 75칸, 팔작지붕. 건평 780㎡(보도) 또는 약 793㎡(여수시 영문) <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">구조</th><td>민흘림 둥근 기둥, 벽체와 창호 없이 통으로 열린 구조, 우물마루 바닥, 천장 없이 서까래가 드러난 연등천장, 처마를 받치는 활주</td></tr>
+        <tr><th scope="row">해체 보수</th><td>2015년 12월 9일 시작 → 2025년 5월 30일 재개방. 건물 전체 해체는 처음. 기둥 68개를 70개로 되돌리고 기와 5만 4천 장 사용. 원본 편액은 보존 처리 후 여수박물관 전시 예정(보도)</td></tr>
+        <tr><th scope="row">사업비</th><td>195억 원(보도). 영문 기사는 약 200억 원이라고도 적었다 <span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/jinnamgwan-side.jpg" width="2400" height="1800" loading="lazy" alt="진남관의 돌기단과 앞마당의 석물, 안내판">
+    <figcaption>진남관의 돌 기단과 앞마당. 해체 보수 이전인 2009년 모습이다.
+      <span class="credit">사진: JayHyuck Shin · CC BY-SA 2.0 · 2009</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>보수 전 사진을 쓸 때</h4>
+    <p>이 자료의 진남관 사진은 모두 2025년 재개방 이전 모습이다. 지금 현장은 기둥과 기와가 일부 바뀌어 사진과 다를 수 있다. 재개방 뒤 촬영된 자유 이용 사진은 찾지 못했다. 관람 시간·요금은 공식 페이지에서 확인하지 못했다(6절).</p>
+  </div>
+
+  <h3 id="s3-3">주제 3. 여수·순천 10·19사건과 특별법</h3>
+  <p class="col">이 절은 해설에 쓰는 말을 법과 확인된 날짜에 맞추기 위한 것이다. 사건의 성격을 가르는 논쟁이 오래 이어졌으므로, 안내할 때는 평가 대신 아래 사실만 말한다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">구분</th><th scope="col">확인된 내용</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">법이 정한 사건</th><td>특별법 제2조는 사건을 “정부 수립의 초기 단계에 여수에서 주둔하고 있던 국군 제14연대 일부 군인들이 국가의 ‘제주4·3사건’ 진압 명령을 거부하고 일으킨 사건”으로 시작한다고 적고, 1948년 10월 19일부터 1955년 4월 1일까지 이어진 지역의 혼란·무력 충돌·민간인 희생을 포함한다</td></tr>
+        <tr><th scope="row">발단</th><td>1948년 10월 19일 여수 주둔 제14연대 일부 병력의 출동 거부</td></tr>
+        <tr><th scope="row">이어진 일(보도)</th><td>10월 21일 여수·순천에 계엄령이 선포되었고, 10월 27일 진압이 끝났다고 정리된다. 이후 수년 동안 전남·전북·경남 일대에서 희생이 이어졌다</td></tr>
+        <tr><th scope="row">공식 조사</th><td>2009년 1월 8일 진실·화해를 위한 과거사정리위원회가 순천 일대에서 민간인 438명이 군경에 의해 집단 사살되었다고 결론지었다(보도)</td></tr>
+        <tr><th scope="row">특별법</th><td>2021년 6월 29일 국회 본회의 의결 → 2021년 7월 20일 공포(법률 제18303호). 공포 6개월 뒤 시행</td></tr>
+        <tr><th scope="row">절차</th><td>국무총리 소속의 진상규명 및 희생자 명예회복 위원회와 지방정부 소속 실무위원회가 희생자·유족을 심의한다. 2026년 개정으로 전라남도 표기가 전남광주통합특별시로 바뀌었다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>안내할 때</h4>
+    <p>사건의 명칭(‘반란’, ‘항쟁’ 등)과 희생자 규모·성격은 입장이 갈려 왔다. 법률상 이름은 ‘여수·순천 10·19사건’이다. 손님이 묻더라도 법의 정의, 확인된 날짜, 특별법 제정 사실을 말하고 평가는 하지 않는다. 희생자 수는 출처마다 달라 단정하지 않는다. 해마다 10월 19일을 전후해 추념행사가 열려 그 무렵에는 진남관 등의 행사 일정이 달라질 수 있다 <span class="tag">확인 필요</span>. 순천 쪽 이야기는 순천 편에서 다룬다.</p>
+  </div>
+
+  <h3 id="s3-4">주제 4. 동백과 오동도</h3>
+  <p class="col">오동도는 수정동 앞바다에 있는 면적 0.13㎢, 해안선 14km의 작은 섬이다. 멀리서 보면 오동잎처럼 보이고 예전에 오동나무가 많았다고 해서 이름이 붙었다고 한다. 섬 전체가 동백나무 등 상록수로 덮여 있어 3,000여 그루의 동백 군락으로 이름나 있다. 1935년 일제강점기에 방파제(길이 768m, 너비 7m)가 완공되어 육지와 이어졌고, 1968년 한려해상국립공원에 들어갔다. 남쪽 끝에는 오동도 등대가 있다.</p>
+  <figure>
+    <img src="photos/odongdo-bridge.jpg" width="2400" height="1350" loading="lazy" alt="난간이 있는 긴 방파제 길 끝에 숲이 우거진 오동도가 보인다">
+    <figcaption>오동도로 가는 방파제. 길 끝에 오동도가 숲으로 덮여 있다.
+      <span class="credit">사진: Kwj2772 · CC BY-SA 4.0 · 2019</span></figcaption>
+  </figure>
+  <div class="pair">
+    <figure>
+      <img src="photos/odongdo-train.jpg" width="2400" height="1600" loading="lazy" alt="방파제 위를 달리는 초록색 동백열차와 바다">
+      <figcaption>방파제를 오가는 동백열차.
+        <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2018</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/odongdo-camellia.jpg" width="2352" height="1824" loading="lazy" alt="붉은 동백꽃 두 송이와 짙은 녹색 잎">
+      <figcaption>오동도에서 찍은 동백꽃.
+        <span class="credit">사진: 阿橋 HQ · CC BY-SA 2.0 · 2014</span></figcaption>
+    </figure>
+  </div>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>방파제 길이는 768m(대백과)가 일반적이나 2015년 기사는 758m로 적었다. 동백은 출처에 따라 1~3월에 핀다고 하고 만개는 3월 중순으로 소개되어 해마다 달라진다. 방문일 개화 상황은 시청 안내를 본다. 동백열차 요금(편도 1,000원)과 운행시간도 6절에서 ‘확인 필요’로 적었다. 오동도가 국가 명승인지는 이번에 확인하지 못해 적지 않았다.</p>
+  </div>
+
+  <h3 id="s3-5">주제 5. 금오산 향일암</h3>
+  <p class="col">돌산도 남쪽 끝 금오산의 절벽 위에 자리한 암자다. 이름은 ‘해를 향한 암자’라는 뜻이고, 우리나라 4대 관음기도도량의 하나로 소개된다. 원효가 창건해 원통암이라 했다고 하며(영문 해설은 644년), 1715년(숙종 41) 인묵대사가 중건하고 향일암이라 불렀다. 2009년 12월 20일 화재로 대웅전과 종각, 종무소가 탔고 2012년 5월 복원되었다. 2022년 12월 20일 일출 경관과 거북 모양 바위, 자연 암석으로 이루어진 석문, 동백나무 숲이 어우러진 ‘금오산 향일암 일원’이 국가 명승으로 지정되었다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/hyangiram-guanyin.jpg" width="1920" height="1080" loading="lazy" alt="바위 벽 앞에 서 있는 흰 석조 관음상과 작은 동자상">
+      <figcaption>향일암 바위 앞의 관음상.
+        <span class="credit">사진: 날개 · CC BY-SA 3.0 · 2009</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/hyangiram-sea.jpg" width="1920" height="1080" loading="lazy" alt="절벽 위에서 내려다본 남해 바다와 암자 지붕 일부">
+      <figcaption>향일암에서 바라본 남해. 왼쪽 가장자리에 암자 지붕이 보인다.
+        <span class="credit">사진: 날개 · CC BY-SA 3.0 · 2009</span></figcaption>
+    </figure>
+  </div>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>창건 연도는 영문 해설만 644년이고 한국어 해설문에는 연도가 없어 단정하지 않는다. 사적이 아니라 명승이다. 일출 시각은 날짜마다 다르므로 기상청 자료로 확인한다. 이 자료의 향일암 사진은 지정·복원 이전인 2009년 것이다.</p>
+  </div>
+
+  <h3 id="s3-6">주제 6. 2012 엑스포와 해양도시</h3>
+  <p class="col">2012 여수세계박람회는 여수 신항 일대에서 ‘살아 있는 바다, 숨 쉬는 연안’을 주제로 2012년 5월 12일부터 8월 12일까지 열렸다. 관람객은 약 820만 명(목표 800만 명)이라고 보도되었다. 폐막 뒤 박람회장은 ‘여수세계박람회장’(관광공사 표기는 엑스포해양공원)으로 남았고, 바다 위에서 물과 불꽃, 영상으로 보여 주는 ‘빅오(Big-O) 해상 분수쇼’가 대표 볼거리다. 2026년은 4월 18일부터 수~일요일 오후 8시(7월 22일~8월 18일은 8시·9시)에 공연한다고 발표되었으나, 겨울 운영 여부는 확인하지 못했다 <span class="tag">확인 필요</span>. 2026년 9월~11월 열린 ‘여수세계섬박람회’는 2012년 박람회와 다른 행사다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/bigo-show.jpg" width="1920" height="1280" loading="lazy" alt="박람회장 바다 위에서 펼쳐지는 빅오 분수쇼">
+      <figcaption>빅오 쇼. 박람회 개막 첫 달(2012년 5월 25일)에 찍은 사진이다.
+        <span class="credit">사진: Jeongyeol Park · CC BY 3.0 · 2012</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/cable-car.jpg" width="1800" height="2400" loading="lazy" alt="바다 위를 지나는 붉은 케이블카와 돌산대교 쪽 항구 풍경">
+      <figcaption>여수 해상케이블카에서 내려다본 항구.
+        <span class="credit">사진: Toobigtokale · CC BY-SA 4.0 · 2022</span></figcaption>
+    </figure>
+  </div>
+  <p class="col"><strong>해상케이블카</strong>는 돌산공원과 자산공원(오동도 인근)을 잇는 약 1.5km 구간이다. 바닥이 투명한 ‘크리스탈 캐빈’은 별도 요금이다. <strong>돌산대교</strong>는 돌산도와 여수 본토를 잇는 길이 450m의 사장교로 1984년 12월 15일 준공되었고 야경으로 유명하다. 박람회에 맞춰 제2돌산대교도 놓였다. 이순신광장과 해양공원 일대의 야간 포장마차 거리(‘낭만포차’)는 노래 ‘여수 밤바다’로 널리 알려졌다. 운영 시간과 규정은 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+  <figure>
+    <img src="photos/dolsan-bridge.jpg" width="2400" height="1167" loading="lazy" alt="돌산공원에서 내려다본 돌산대교와 항구 풍경">
+    <figcaption>돌산공원에서 본 돌산대교. 케이블카 돌산 쪽 승강장이 이 공원에 있다.
+      <span class="credit">사진: Choi2451 · CC BY-SA 3.0 · 2018</span></figcaption>
+  </figure>
+  <figure class="portrait">
+    <img src="photos/dolsan-night.jpg" width="1280" height="1960" loading="lazy" alt="저녁 불빛이 켜진 돌산대교">
+    <figcaption>밤의 돌산대교. 2004년에 찍은 사진으로 현재 조명과 다를 수 있다.
+      <span class="credit">사진: Doo-ho Kim · CC BY-SA 2.0 · 2004</span></figcaption>
+  </figure>
+
+  <h3 id="s3-7">배경: 여수 음식</h3>
+  <p class="col">여수시는 2008년 ‘여수10미’를 처음 정한 뒤 재선정했고, 지금 목록에는 돌산갓김치, 게장백반, 서대회 등이 들어 있다고 소개된다. <strong>갓김치</strong>는 돌산읍이 전국 최대 주산지로 알려진 돌산갓으로 담근다. <strong>서대회</strong>는 서대(납작한 바닷물고기)를 막걸리 식초와 고추장으로 버무린 회다. <strong>게장백반</strong>은 게장을 곁들인 백반이다. 세 음식의 유래는 확인하지 못했으므로, 해설에서는 유래 대신 ‘여수에서 흔히 먹는 음식’ 정도로만 말한다. 10미 목록은 시청 공식 자료로 다시 확인한다 <span class="tag">확인 필요</span>.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">구항 쪽에서 시작해 점점 넓은 바다로 나가는 순서를 기본으로 가정했다. 이순신광장·진남관(구항) → 오동도 → 해상케이블카·돌산공원 → 돌산대교·밤바다. 향일암(돌산 남단)과 선소 유적은 시간이 있을 때의 선택 지점이다. 지점 사이 이동 시간은 이번에 확인하지 못했으므로 출장 전에 지도로 재 본다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 이순신광장·거북선 재현선</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 항구 앞 광장에 놓인 실물 크기의 거북선 재현선. 용머리와 두 개의 돛대, 판자로 덮은 둥근 지붕.</li>
+    <li><strong>이어지는 이야기:</strong> 거북선은 여수에서 만들었고 임진왜란 초 세 척(3절 주제 1). 설계도·치수는 전하지 않아 재현선은 추정이다.</li>
+    <li><strong>다음 자리로:</strong> “이 배를 지휘한 사람이 바로 이곳 전라좌수영의 사령관이었습니다. 그가 지휘하던 객사가 바로 뒤에 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 진남관</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 정면 15칸의 길고 낮은 지붕, 벽 없이 트인 마루와 70개의 기둥. 보수로 다시 열린 건물이라는 점.</li>
+    <li><strong>이어지는 이야기:</strong> 진해루 터, 1599년 이시언이 지은 객사, 1718년 중건, 2015~2025년 해체 보수(3절 주제 2). 전라좌수영 400여 년(2절).</li>
+    <li><strong>다음 자리로:</strong> “임진왜란이 끝난 바로 다음 해에 지은 건물입니다. 같은 도시의 동쪽 바다에는 방파제로 이어진 작은 섬이 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 오동도</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 768m 방파제 길과 동백열차, 숲으로 덮인 섬, 동백나무.</li>
+    <li><strong>이어지는 이야기:</strong> 1935년 방파제, 1968년 국립공원 편입, 3,000여 그루의 동백(3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “섬 건너편 높은 곳에서 오동도를 내려다보는 케이블카가 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 해상케이블카·돌산공원</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 바다 위를 건너는 약 1.5km 케이블카, 돌산대교, 항구의 조선소와 배.</li>
+    <li><strong>이어지는 이야기:</strong> 2012년 박람회와 해양도시, 돌산대교(1984, 3절 주제 6).</li>
+    <li><strong>다음 자리로:</strong> “해가 지면 저 다리에 불이 들어옵니다. 이 도시가 ‘밤바다’로 이름난 이유를 직접 보시죠.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 돌산대교·여수 밤바다(박람회장 포함)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 조명이 켜진 돌산대교, 해양공원 쪽 불빛. 박람회장의 빅오 쇼(운영하는 날에만, 3절 주제 6).</li>
+    <li><strong>이어지는 이야기:</strong> 엑스포 820만 명, 낭만포차 거리(운영은 확인 필요).</li>
+    <li><strong>다음 자리로(선택):</strong> “일출을 보려면 내일 이른 아침 돌산 남쪽 끝의 향일암으로 갑니다.”</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 향일암(선택)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 절벽을 따라 오르는 좁은 바위 길, 바위틈 석문, 암자와 그 앞에 펼쳐진 남해.</li>
+    <li><strong>이어지는 이야기:</strong> ‘해를 향한 암자’라는 이름, 4대 관음기도도량, 2009년 화재와 2012년 복원, 2022년 명승 지정(3절 주제 5).</li>
+    <li><strong>마무리:</strong> “조선 수군이 지키던 바다, 그 바다를 향해 지은 암자, 박람회로 다시 열린 항구까지 여수는 바다가 이야기를 이어 온 도시입니다.”</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 여수 선소 유적(선택)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 석축이 둘러진 옛 선박 제작·수리 터와 세검정, 군기고 터.</li>
+    <li><strong>이어지는 이야기:</strong> 거북선을 만든 곳으로 추정되는 본영 선소(3절 주제 1).</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “이순신은 왜 여수 바다에서 거북선을 만들어 출전했을까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>여수에는 1479년부터 전라좌수영, 곧 전라좌도 수군의 본영이 있었다. 이순신은 1591년 2월 전라좌수사로 부임해 성과 해자를 고치고 함대를 준비했고, 1592년 2월~4월 『난중일기』에 거북선 돛 준비 기록이 남아 있다. 거북선은 전라좌수영 본영·순천·방답 세 곳의 선소에서 만들어 임진왜란 초에 투입했다고 본다. 본영의 선소 유적이 지금도 여수 시전동에 사적으로 남아 있다. (근거: 2절, 3절 주제 1)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여수에 오신 것을 환영합니다. 여수는 관광지이기 전에 조선 수군의 본영이었습니다. 이순신 장군이 1591년에 이곳 전라좌수영 사령관으로 부임했고, 바로 앞바다에서 거북선을 만들어 임진왜란에 나갔습니다. 오늘 그 배를 닮은 재현선과, 장군의 지휘 본부였던 진남관, 그리고 지금은 동백과 밤바다로 이름난 오동도와 돌산대교를 함께 보겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“여수에는 1479년부터 전라좌수영이 있었습니다. 전라좌도 바다를 지키던 수군의 본영입니다. 1591년 2월 이순신 장군이 이곳 사령관으로 부임했고, 이듬해 4월 임진왜란이 일어나기 전까지 성곽과 해자를 고치고 배를 준비했습니다. 『난중일기』에는 1592년 2월 8일 거북선에 쓸 돛베 29필을 받았다는 기록이 있습니다. <span class="tag">줄일 때 생략</span> 거북선은 전라좌수영 본영, 순천, 방답 세 곳에서 만들었다고 보는데, 그림이나 치수는 전하지 않아서 지금 보시는 배는 추정해 만든 재현선입니다.</p>
+    <p>그 사령부의 객사가 바로 진남관입니다. 임진왜란이 끝난 다음 해인 1599년에 이시언 통제사가 불탄 진해루 터에 지었고, ‘남쪽의 왜적을 진압한다’는 뜻이 이름에 담겼습니다. 정면 15칸, 기둥 70개의 지방 관아로는 가장 큰 건물입니다. 2015년부터 10년 동안 해체 보수를 하고 2025년 5월에 다시 열었습니다. <span class="tag">줄일 때 생략</span> 보수하면서 일제가 훼손하기 전의 원래 기둥 수 70개로 되돌렸다고 합니다.</p>
+    <p>여수는 이 도시가 겪은 아픈 역사도 있습니다. 1948년 10월 19일 이곳에 주둔한 국군 제14연대 일부 군인들이 제주4·3사건 진압 명령을 거부한 일에서 시작된 여수·순천 10·19사건입니다. 2021년에 진상 규명과 희생자 명예 회복을 위한 특별법이 만들어졌습니다. <span class="tag">줄일 때 생략</span> 법이 정한 이름과 날짜만 말씀드리고, 평가는 하지 않겠습니다.</p>
+    <p>오늘의 여수는 바다로 이름난 도시입니다. 방파제로 육지와 이어진 오동도에는 3,000여 그루의 동백이 있고, 돌산 남쪽 끝 향일암은 ‘해를 향한 암자’라는 뜻의 일출 명소입니다. <span class="tag">줄일 때 생략</span> 2012년에는 이곳 신항 바다 위에서 세계박람회가 열려 약 820만 명이 다녀갔습니다.”</p>
+  </div>
+
+  <h3 id="s5-4">현장에서 한마디</h3>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디</strong></p>
+    <p>“이 배가 거북선입니다. 장군이 직접 설계도를 남긴 건 아니어서, 『난중일기』에 남은 몇 줄의 기록으로 짐작해 만든 배입니다. 앞에는 용머리가 있고 뒤에는 거북 꼬리가 있습니다.”</p>
+  </div>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디</strong></p>
+    <p>“이 건물에는 벽이 없죠. 기둥 70개가 지붕을 떠받치는 열린 마루입니다. 정면이 열다섯 칸이라 한눈에 다 담기지 않습니다. 임진왜란 바로 다음 해에 지었습니다.”</p>
+  </div>
+
+  <h3 id="s5-5">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>진남관이 이순신 장군이 쓰던 건물인가요?</td><td>아닙니다. 지금 건물은 이순신 사후 1599년 이시언이 지었습니다. 이순신의 지휘 거점은 그 자리에 있던 진해루로 소개됩니다.</td><td>진해루는 어떻게 되었나? → 정유재란(1597년)에 불탔고 그 터에 진남관을 지었다(여수시 영문, 문화유산 위키).</td></tr>
+        <tr><td>왜 이렇게 큰가요?</td><td>객사는 임금을 상징하는 전패를 모시는 건물이라 크게 지었고, 정면 15칸·측면 5칸으로 현존 지방 관아 중 가장 큽니다.</td><td>‘세계 최대 목조건물’인가? → 아니다. 국내 보도는 ‘지방 관아 가운데 가장 큰 규모’라 하고, 영문 보도는 ‘가장 큰 단층 목조 건물’이라 해 표현이 다르다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>거북선은 실제로 이렇게 생겼나요?</td><td>설계도와 정확한 치수가 전하지 않아, 『난중일기』·장계 같은 단편 기록으로 추정한 모습입니다.</td><td>거북선이 잠수함이었나? → 근거가 부족한 주장으로 다뤄진다. 기록에는 돌격선 성격이 나온다.</td></tr>
+        <tr><td>여순사건은 어떤 사건인가요?</td><td>법은 “여수에서 주둔하고 있던 국군 제14연대 일부 군인들이 제주4·3사건 진압 명령을 거부하고 일으킨 사건”에서 시작해 이후 지역의 희생으로 이어졌다고 정의합니다.</td><td>희생자는 몇 명인가? → 출처마다 달라 단정하지 않는다. 2009년 과거사정리위는 순천 일대 민간인 438명이 집단 사살되었다고 결론지었다(보도).</td></tr>
+        <tr><td>오동도에 걸어서 얼마나 걸리나요?</td><td>방파제 768m를 걸어 들어갑니다. 동백열차를 이용할 수도 있습니다.</td><td>열차 요금과 시간은? → 편도 1,000원, 12~13시 운행 중단 같은 안내가 있으나 출처마다 달라 현장 확인 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>동백은 언제 보나요?</td><td>1~3월에 피고, 3월 중순을 만개로 소개합니다.</td><td>지금은? → 시청 개화 안내를 본다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>향일암은 사적인가요?</td><td>아닙니다. 2022년 12월 20일 ‘금오산 향일암 일원’이 국가 명승이 되었습니다.</td><td>창건은 언제? → 원효 창건이라 하며 영문 해설은 644년, 한국어 해설은 연도 없음 <span class="tag">확인</span>.</td></tr>
+        <tr><td>박람회장에서 지금도 쇼를 하나요?</td><td>빅오 해상분수쇼가 2026년 4월 18일부터 운영된다고 발표되었습니다.</td><td>겨울은? → 확인하지 못했다. 여수광양항만공사·여수세계박람회장 공지를 본다 <span class="tag">확인 필요</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-6">부산과 견줄 때</h3>
+  <p class="col">부산 수영구의 ‘수영’이라는 지명은 조선의 경상좌수군절도영(경상좌수영)에서 왔다. 여수의 전라좌수영과 짝을 이루는 이름이어서, 부산에서 온 손님에게는 “여기가 전라좌수영, 부산 수영이 경상좌수영”이라고 설명하면 이해가 빠르다. 경상좌수영 사적공원의 현재 정보는 부산 편 자료로 확인한다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">하루 코스는 이순신광장·진남관 → 오동도 → 해상케이블카 → 돌산대교·밤바다로 가정했다. 지점별 시간은 가정이다. 향일암을 넣으면 하루가 더 걸린다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 하루(가정)</th><th scope="col">20분 단축</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>① 거북선(20분) → ② 진남관(40분) → ③ 오동도(80분) → ④ 케이블카(60분) → ⑤ 돌산대교·밤바다(저녁)</td><td>④ 케이블카를 빼거나 오동도에서 동백열차만 탄다</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>② 진남관 마루 앞에서</td><td>① 거북선 앞에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>진남관 해체 보수 수치, 여순사건 절차(법 정의와 날짜만), 엑스포 관람객 수, 음식 배경</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>이순신·역사</td><td>① 이순신광장, ② 진남관, ⑦ 선소 유적(선택)</td><td>전라좌수영 400여 년, 거북선 세 척, 객사 진남관의 중건과 보수</td></tr>
+        <tr><td>자연·산책</td><td>③ 오동도, ⑥ 향일암(선택)</td><td>3,000여 그루 동백, 방파제 768m, 4대 관음기도도량, 일출</td></tr>
+        <tr><td>야경·사진</td><td>④ 케이블카, ⑤ 돌산대교·밤바다</td><td>해상케이블카 1.5km, 돌산대교 1984년, 엑스포 박람회장</td></tr>
+        <tr><td>역사의 아픔에 관심</td><td>② 진남관</td><td>여수·순천 10·19사건: 법 정의·날짜·특별법만(3절 주제 3)</td></tr>
+        <tr><td>어르신·걷기 어려운 손님</td><td>① 이순신광장, ② 진남관, ④ 케이블카</td><td>오동도는 동백열차 이용, 향일암은 가파른 바위 길이라 생략을 권한다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천</h3>
+  <ul class="col">
+    <li>부산에서 여수까지는 승용차로 약 180km·2시간 15분(Rome2Rio), 시외버스는 부산종합터미널에서 약 2시간 35분, 서부(사상)터미널에서 약 2시간 27분으로 안내된다(아사마루 시간표). 모두 비공식 자료이므로 출발 전에 예매 사이트로 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>구항 쪽(이순신광장·진남관)은 서로 가까워 도보로 이어 가는 것으로 가정한다(거리 확인 필요).</li>
+    <li>오동도는 차량 진입이 막혀 있고 방파제를 걸어서 들어간다. 주차장은 입구 쪽에 두고 재집결 장소(입구)를 정한다. 주차 요금은 최초 30분 무료, 이후 30분당 500원, 일 최대 5,000원으로 안내된다 <span class="tag">확인 필요</span>.</li>
+    <li>비가 오면 진남관은 마루 안쪽에서 해설할 수 있어 우천 대안이 된다(가정). 오동도·케이블카·향일암은 비바람이 강하면 운행이나 탐방이 어렵다. 케이블카는 기상 상황에 따라 운행이 바뀐다 <span class="tag">확인 필요</span>.</li>
+    <li>화장실과 식사 장소의 위치는 이번에 확인하지 못했다 <span class="tag">확인 필요</span>. 식사는 갓김치·서대회·게장백반 같은 지역 음식 식당을 현지 안내소에서 확인한다.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <p class="col">확인일은 모두 2026년 12월 10일이다. 확인처는 각 줄에 적었다. 아래 표 대부분은 공식 페이지가 아니라 안내 사이트나 보도로 확인했으므로 방문 전 공식 확인이 필요하다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">진남관</th><td>2025년 5월 30일 재개방. 관람 시간·요금·휴관일은 여수시 공식 페이지에서 확인하지 못했다. 한 안내 사이트는 09:00~18:00·연중무휴·무료로 적었으나 갱신일이 일관되지 않는다. 문의 061-659-5710(안내 사이트 기재). 확인일 2026년 12월 10일 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">오동도</th><td>입장 무료·상시 개방으로 소개(여행정보 사이트). 동백열차 편도 1,000원(할인 500원), 09:30~17:00 또는 18:00, 12~13시 미운행, 출처마다 다름. 문의: 여수시청 공원과 061-659-1822. 확인일 2026년 12월 10일 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">해상케이블카</th><td>돌산공원~자산공원 약 1.5km. 09:30~21:30(블로그·예매 사이트), 일반 캐빈 왕복 대인 17,000원·크리스탈 캐빈 왕복 대인 24,000원으로 소개. 기상에 따라 변경. 공식 사이트 확인 필요, 확인일 2026년 12월 10일 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">향일암</th><td>05:00~19:00·연중무휴·무료로 소개(관광정보 사이트, 2026년 10월 31일 기준 표시). 문의 061-644-4742. 확인일 2026년 12월 10일 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">빅오 쇼</th><td>2026년 4월 18일 재개, 수~일 20:00(여수광양항만공사 발표 보도). 겨울 운영은 확인하지 못했다. 확인일 2026년 12월 10일 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">이순신광장 거북선 재현선</th><td>내부 관람·체험이 가능하다는 소개가 있으나 시간·요금은 확인하지 못했다. 거북선축제는 5월에 열린다는 보도(2024년 제58회). 확인일 2026년 12월 10일 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">낭만포차</th><td>운영 시간·위치 확인하지 못함 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>진남관</td><td>Jinnamgwan Hall (guesthouse of the Jeolla Left Naval Command)</td></tr>
+        <tr><td>전라좌수영</td><td>Jeolla Left Naval Command (Jeolla Jwasuyeong)</td></tr>
+        <tr><td>객사</td><td>Gaeksa (government guesthouse / Joseon-era local office annex)</td></tr>
+        <tr><td>국보</td><td>National Treasure</td></tr>
+        <tr><td>명승</td><td>Scenic Site</td></tr>
+        <tr><td>사적</td><td>Historic Site</td></tr>
+        <tr><td>거북선</td><td>Geobukseon (turtle ship)</td></tr>
+        <tr><td>선소 유적</td><td>Yeosu Seonso (shipyard) site</td></tr>
+        <tr><td>이순신광장</td><td>Yi Sun-sin Square</td></tr>
+        <tr><td>오동도</td><td>Odongdo Island</td></tr>
+        <tr><td>동백</td><td>Camellia (dongbaek)</td></tr>
+        <tr><td>동백열차</td><td>Dongbaek Train</td></tr>
+        <tr><td>향일암</td><td>Hyangiram Hermitage</td></tr>
+        <tr><td>여수 해상케이블카</td><td>Yeosu Maritime Cable Car</td></tr>
+        <tr><td>돌산대교</td><td>Dolsan Bridge</td></tr>
+        <tr><td>여수세계박람회</td><td>Expo 2012 Yeosu Korea</td></tr>
+        <tr><td>빅오 쇼</td><td>Big-O Show</td></tr>
+        <tr><td>여수·순천 10·19사건</td><td>Yeosu-Suncheon 10.19 Incident</td></tr>
+        <tr><td>돌산갓김치</td><td>Dolsan mustard greens kimchi (gat-kimchi)</td></tr>
+        <tr><td>서대회 · 게장</td><td>Seodae-hoe (seasoned raw tonguefish) · Gejang (marinated crab) <span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">영어 표기 가운데 진남관·거북선·오동도·향일암은 여수시·한국관광공사 영문 자료를 따랐고, 객사 설명과 음식 영어는 공식 표기를 확인하지 못해 설명형으로 적었다.</p>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 전라좌수영은 언제 설치되었고 이순신은 언제 부임했나?</summary>
+    <p>1479년 전라좌도수군절도영이 설치되었고, 이순신은 1591년 2월 전라좌수사로 부임했다. 1895년 철폐되었다. (근거: 2절, 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>2. 거북선은 어디서 만들었다고 보나, 근거는?</summary>
+    <p>전라좌수영 본영(여수 선소), 순천, 방답(돌산) 세 곳에서 한 척씩 만들었다고 본다. 근거는 『난중일기』의 1592년 2월 8일 돛베 29필, 4월 돛 제작 기록 등이고 설계도·치수는 전하지 않는다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>3. 진남관의 연도와 규모를 순서대로 말해 보자.</summary>
+    <p>1599년 이시언 건립 → 1716년 화재 → 1718년 중건 → 2001년 국보 승격 → 2015년 12월 9일 해체 보수 착수 → 2025년 5월 30일 재개방. 정면 15칸·측면 5칸·기둥 70개. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>4. 여수·순천 10·19사건을 해설할 때 말할 수 있는 것은?</summary>
+    <p>법이 정한 사건의 정의(1948년 10월 19일 여수 주둔 국군 제14연대 일부 군인들이 제주4·3사건 진압 명령을 거부한 사건에서 시작), 확인된 날짜, 2021년 특별법 제정 사실. 명칭 논쟁이나 희생자 수는 단정하지 않는다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>5. 오동도의 방파제와 동백에 대한 수치는?</summary>
+    <p>1935년 완공, 길이 768m, 너비 7m. 면적 0.13㎢, 동백 3,000여 그루. 1968년 한려해상국립공원에 편입. (근거: 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>6. 향일암의 이름 뜻과 지정 종목은?</summary>
+    <p>‘해를 향한 암자’. 2022년 12월 20일 ‘금오산 향일암 일원’이 국가 명승으로 지정되었다. 사적이 아니다. 2009년 12월 화재로 대웅전 등이 탔고 2012년 5월 복원했다. (근거: 3절 주제 5)</p>
+  </details>
+  <details class="col">
+    <summary>7. 2012 여수세계박람회의 주제·기간·관람객은?</summary>
+    <p>‘살아 있는 바다, 숨 쉬는 연안’, 2012년 5월 12일~8월 12일, 약 820만 명. 2026년 여수세계섬박람회와는 다른 행사다. (근거: 3절 주제 6)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문의 노란 상자에 적었다. 6절 운영 정보의 확인처는 그 표의 줄마다 적었다. 주장별 출처 전체는 같은 폴더의 research-notes.md에 있다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>진남관 건립·중건·지정·규모</td><td><a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/여수_진남관">한국학중앙연구원 문화유산 위키 ‘여수 진남관’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0036404">한국민족문화대백과사전 ‘여수 진남관’</a> · <a href="https://yeosu.go.kr/en/travel/10tour/jinnamgwan">여수시 영문 ‘Jinnamgwan’</a></td></tr>
+        <tr><td>진남관 해체 보수 2015~2025, 사업비, 기둥 70개</td><td><a href="https://www.kukinews.com/article/view/kuk202505260138">쿠키뉴스(2025. 5. 26.)</a> · <a href="https://www.asiae.co.kr/en/article/2025102111053547914">아시아경제 영문(2025. 10. 21.)</a></td></tr>
+        <tr><td>전라좌수영 설치·철폐, 이순신 부임</td><td><a href="https://www.yeosu.go.kr/www/yeosu/past/history/joseon/left_jeolla/screen_print.pdf?page=1">여수시 ‘전라좌수영’</a></td></tr>
+        <tr><td>거북선 기록, 척수</td><td><a href="https://www.yeosu.go.kr/www/yeosu/past/story/ship/screen_print.pdf?page=1">여수시 ‘거북선’</a></td></tr>
+        <tr><td>여수 선소 유적</td><td><a href="https://encykorea.aks.ac.kr/Article/E0036530">한국민족문화대백과사전 ‘여수 선소 유적’</a></td></tr>
+        <tr><td>돌산대교, 진남관·충민사 등 관련 유적</td><td><a href="https://www.yeosu.go.kr/www/yeosu/past/story/namdo_scene/screen_print.pdf?page=1">여수시 ‘남도의 정취’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0016140">한국민족문화대백과사전 ‘돌산도’</a></td></tr>
+        <tr><td>여수·순천 10·19사건 특별법 조문, 제정·시행</td><td><a href="https://www.law.go.kr">국가법령정보센터 ‘여수ㆍ순천 10ㆍ19사건 진상규명 및 희생자 명예회복에 관한 특별법’</a> · <a href="https://www.newsis.com/view/NISX20210629_0001493724">뉴시스 [일지] 여순사건 발발·특별법 제정까지(2021. 6. 29.)</a></td></tr>
+        <tr><td>오동도</td><td><a href="https://encykorea.aks.ac.kr/Article/E0038176">한국민족문화대백과사전 ‘오동도’</a></td></tr>
+        <tr><td>향일암 명승 지정, 이름·창건, 화재</td><td><a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/%EC%97%AC%EC%88%98_%EA%B8%88%EC%98%A4%EC%82%B0_%ED%96%A5%EC%9D%BC%EC%95%94_%EC%9D%BC%EC%9B%90">문화유산 위키 ‘여수 금오산 향일암 일원’</a> · <a href="https://www.asiae.co.kr/en/article/2022122015272758887">아시아경제 영문(2022. 12. 20.)</a> · <a href="https://m.go.seoul.co.kr/news/2011/11/16/20111116015003">서울신문(2011. 11. 16.)</a></td></tr>
+        <tr><td>2012 여수세계박람회, 관람객</td><td><a href="https://www.mcst.go.kr/site/s_policy/comm/studentNews/studentNewsView.jsp?pSeq=1464">문화체육관광부 기사</a> · <a href="https://www.segye.com/newsView/20130916004241">세계일보(2013. 9. 16.)</a></td></tr>
+        <tr><td>빅오 쇼 2026 운영</td><td><a href="https://breaknews.com/1201270">브레이크뉴스(2026. 4. 17.)</a></td></tr>
+        <tr><td>해상케이블카</td><td><a href="https://en.wikipedia.org/wiki/Yeosu_Maritime_Cable_Car">영어 위키백과 ‘Yeosu Maritime Cable Car’</a></td></tr>
+        <tr><td>부산 출발 이동</td><td>아사마루 시외버스 시간표(부산종합·서부터미널 → 여수종합터미널) · Rome2Rio(부산 → 여수)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 Wikimedia Commons와 Flickr(Openverse 검색)에서 받았고, 모두 저작자 표시가 필요한 CC BY 또는 CC BY-SA이다. 각 사진의 촬영자와 조건을 표시한다. 원본 크기와 주소는 같은 폴더의 photo-sources.json에 있다. 진남관 사진은 모두 2015년 해체 보수 이전의 것이다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>진남관 경내의 문</td><td>Mar del Este</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/Jinnamgwan_Yeosu_2015-08-13(2).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>박람회장 전경</td><td>Cesarexpo</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/Expo_2012_Yeosu_panoramic_view.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>거북선 재현선</td><td>Thu_Reyn</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/Turtle_Battle_Ship.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>선소 유적</td><td>travel oriented</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></td><td><a href="https://www.flickr.com/photos/99958070@N02/15342804401">Flickr</a></td></tr>
+        <tr><td>진남관 기단과 앞마당</td><td>JayHyuck Shin</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/Jinnamgwan_1.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>오동도 방파제</td><td>Kwj2772</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/On_the_Bridge_to_Odongdo,_Yeosu.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>동백열차</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/Odongdo_Dongbaeg_Train_20180929_001.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>오동도 동백꽃</td><td>阿橋 HQ</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/w/index.php?curid=91923357">Flickr</a></td></tr>
+        <tr><td>향일암 관음상</td><td>날개</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/The_Buddhist_Goddess_of_Mercy_at_Temple_of_Hyangiram_20091205.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>향일암에서 본 남해</td><td>날개</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/The_Namhae_sea_through_the_Temple_of_Hyangiram_20091205.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>빅오 쇼</td><td>Jeongyeol Park</td><td><a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/The_Big-O_Show(Yeosu_EXPO)_-_panoramio.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>해상케이블카에서 본 항구</td><td>Toobigtokale</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/Yeosu_Maritime_Cable_Car_View.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>돌산공원에서 본 돌산대교</td><td>Choi2451</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/Dolsan_Bridge_seen_from_Dolsan_Park,_Yeosu.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>밤의 돌산대교</td><td>Doo-ho Kim</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/Korea-Yeosu-Dolsan_Bridge_at_night-01.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 전남 여수</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
