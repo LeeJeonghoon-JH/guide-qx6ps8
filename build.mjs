@@ -233,6 +233,7 @@ writeFileSync(join(out, 'sw.js'), readFileSync(join(appSrc, 'sw.js'), 'utf8').re
 const rows = [];
 const places = [];
 const notes = [];
+const foodGroups = {}; // '식사 노트 slug#묶음 id' → { t: 묶음 제목, r: [{ n: 식당, d: 확인일 }], er: [응급실] }
 let failed = false;
 
 for (const m of site.materials) {
@@ -265,6 +266,26 @@ for (const m of site.materials) {
   } else {
     kind = 'notes';
     for (const n of raw.matchAll(/<h2 id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)) notes.push({ id: n[1], t: strip(n[2]), doc: m.slug, dt: m.title });
+    // 식사 노트: 묶음(h2)마다 식당(이름·확인일 열이 있는 표)과 응급실('응급' 소제목 아래 병원 열)을 뽑아
+    // 출장 준비 '출발 전 확인'에 쓴다. 해당 표가 없는 노트는 아무것도 안 생긴다.
+    for (const g of raw.split(/(?=<h2 id=")/)) {
+      const h = g.match(/^<h2 id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/);
+      if (!h) continue;
+      const r = [], er = [];
+      for (const part of g.split(/(?=<h3\b)/)) {
+        const h3 = strip(part.match(/^<h3\b[^>]*>([\s\S]*?)<\/h3>/)?.[1] || '');
+        for (const tb of part.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/g)) {
+          const heads = [...(tb[1].match(/<thead>([\s\S]*?)<\/thead>/)?.[1] || '').matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/g)].map((x) => strip(x[1]));
+          const ni = heads.indexOf('이름'), di = heads.indexOf('확인일'), hi = heads.indexOf('병원');
+          for (const tr of (tb[1].match(/<tbody>([\s\S]*?)<\/tbody>/)?.[1] || '').matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)) {
+            const td = [...tr[1].matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g)].map((x) => strip(x[1]));
+            if (ni >= 0 && di >= 0 && td[ni]) r.push({ n: td[ni], d: (td[di]?.match(/\d{4}-\d{2}-\d{2}/) || [''])[0] });
+            else if (hi >= 0 && /응급/.test(h3) && td[hi]) er.push(td[hi]);
+          }
+        }
+      }
+      if (r.length || er.length) foodGroups[`${m.slug}#${h[1]}`] = { t: strip(h[2]), r, er };
+    }
   }
 
   const place = mine[0] && kind === 'nine' ? { ...mine[0], hero: mine[0].heroRel } : null;
@@ -302,7 +323,21 @@ for (const m of site.materials) {
 
 for (const pr of pairs) for (const k of ['a', 'b']) if (!places.some((p) => p.id === pr[k])) { console.error(`짝 비교: 없는 장소 ${pr[k]}`); failed = true; }
 
-writeFileSync(join(out, 'app', 'data.js'), `window.GUIDE=${JSON.stringify({ title: site.title, built: ymd(new Date()), places, notes, pairs })};\n`);
+// 장소 ↔ 식사 노트(food-links.json): near = 묶음 제목에 이름이 있는 곳, region = 그 밖의 장소가 갈 지역 노트.
+const fl = existsSync(join(root, 'food-links.json')) ? JSON.parse(readFileSync(join(root, 'food-links.json'), 'utf8')) : { region: {}, near: {} };
+const food = { groups: foodGroups, near: {}, region: fl.region || {}, docs: {} };
+for (const doc of Object.values(food.region)) {
+  const mm = site.materials.find((x) => x.slug === doc);
+  if (mm) food.docs[doc] = mm.title; else { console.error(`식사 노트 없음: ${doc}`); failed = true; }
+}
+for (const [g, ids] of Object.entries(fl.near || {})) {
+  if (!foodGroups[g]) { console.error(`식사 노트 묶음 없음: ${g}`); failed = true; continue; }
+  for (const id of ids) {
+    if (!places.some((p) => p.id === id)) { console.error(`식사 노트 짝: 없는 장소 ${id}`); failed = true; } else food.near[id] = g;
+  }
+}
+
+writeFileSync(join(out, 'app', 'data.js'), `window.GUIDE=${JSON.stringify({ title: site.title, built: ymd(new Date()), places, notes, pairs, food })};\n`);
 
 // ---------- 앱 화면 4개 ----------
 const SCREENS = [

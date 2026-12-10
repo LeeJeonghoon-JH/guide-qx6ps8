@@ -18,6 +18,25 @@
   })();
   const SEARCH_SVG = '<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';
   const nameHit = (p, q) => p.title.toLowerCase().includes(q);
+  // 식사 노트 연결: 묶음 제목에 이름이 있는 곳은 그 묶음(near), 나머지는 지역 식사 노트, 노트가 없는 지역은 없음.
+  const F = D.food || { groups: {}, near: {}, region: {}, docs: {} };
+  function foodOf(p) {
+    const g = F.near[p.id];
+    if (g && F.groups[g]) { const [doc, id] = g.split('#'); return { near: true, g, href: url(`${doc}/#${id}`), t: F.groups[g].t }; }
+    const doc = F.region[p.area];
+    return doc ? { near: false, href: url(`${doc}/`), t: F.docs[doc] || '식사 노트' } : null;
+  }
+  const daysSince = (d, now = Date.now()) => {
+    const m = String(d || '').match(/(\d{4})-(\d{2})-(\d{2})/);
+    return m ? (now - new Date(+m[1], m[2] - 1, +m[3])) / 864e5 : Infinity;
+  };
+  // '과/와': 받침이 있으면 '과'. 괄호 속 영문은 떼고 보고, 끝이 숫자면 읽는 소리로 정한다.
+  const gwa = (s) => {
+    const t = String(s).replace(/\s*\([^)]*\)\s*$/, '');
+    const ch = t.charCodeAt(t.length - 1);
+    if (ch >= 0xac00 && ch <= 0xd7a3) return (ch - 0xac00) % 28 ? '과' : '와';
+    return /[013678]$/.test(t) ? '과' : '와';
+  };
 
   // ---------- 저장 ----------
   const ls = {
@@ -202,6 +221,32 @@
     draw();
   }
 
+  // 출발 전 확인: 내 코스 장소와 이어진 식사 노트 묶음에서 확인일이 STALE_DAYS일 넘은 식당만 모은다.
+  // 응급실 표에는 확인일 열이 없어 날짜로 거르지 못하므로 이름과 함께 '출발 전 확인'으로 적는다.
+  function departCheck(c) {
+    if (!c.items.length) return '';
+    const ps = [...new Set(c.items.map((it) => it.place))].map((id) => placeById[id]).filter(Boolean);
+    const groups = new Map(), regional = [], none = [];
+    for (const p of ps) {
+      const f = foodOf(p);
+      if (!f) none.push(p);
+      else if (f.near) { if (!groups.has(f.g)) groups.set(f.g, { f, ps: [] }); groups.get(f.g).ps.push(p); }
+      else regional.push({ p, f });
+    }
+    const cards = [...groups.values()].map(({ f, ps: gp }) => {
+      const g = F.groups[f.g];
+      const stale = g.r.filter((x) => daysSince(x.d) > STALE_DAYS);
+      const rest = !g.r.length ? '<li>이 묶음에는 식당이 없습니다. 편의점 대안을 보세요.</li>'
+        : stale.length ? stale.map((x) => `<li>${esc(x.n)} <span class="g-chip g-stale">다시 확인 필요</span><small>확인일 ${esc(x.d || '없음')}</small></li>`).join('')
+          : `<li>식당 ${g.r.length}곳 모두 ${STALE_DAYS}일 안에 확인함</li>`;
+      const er = g.er.length ? `<li>응급실 ${g.er.length}곳(${esc(g.er.join(', '))}): 표에 확인일이 없어 출발 전에 운영 여부 확인</li>` : '';
+      return `<div class="g-card g-check"><a class="t" href="${f.href}">${esc(g.t.split(' — ')[0])} 묶음 ›</a><div class="s">${gp.map((p) => esc(p.title)).join(', ')}</div><ul>${rest}${er}</ul></div>`;
+    }).join('');
+    const reg = regional.length ? `<p class="g-sub">가까운 묶음이 없는 곳: ${regional.map(({ p, f }) => `${esc(p.title)} → <a href="${f.href}">${esc(f.t)}</a>`).join(', ')}</p>` : '';
+    const no = none.length ? `<p class="g-sub">식사 노트가 없는 곳: ${none.map((p) => esc(p.title)).join(', ')}</p>` : '';
+    return `<h2 class="g-h2">출발 전 확인</h2><p class="g-sub">내 코스 장소 근처 식당 가운데 확인일이 ${STALE_DAYS}일 넘은 곳만 모았습니다.</p>${cards}${reg}${no}`;
+  }
+
   const fmtMin = (m) => (m >= 60 ? `${Math.floor(m / 60)}시간${m % 60 ? ` ${m % 60}분` : ''}` : `${m}분`);
   function renderTrip() {
     const c = data.course;
@@ -219,6 +264,7 @@
       <div class="g-cut"><b>⌛ 20분 줄면:</b><input data-cut value="${esc(c.cut)}" placeholder="뺄 곳·줄일 이야기를 적어 두기"></div>`
         : '<p class="g-empty">아직 담은 장소가 없습니다. 방문할 곳을 순서대로 담고, 장소 사이에 이어 할 말을 적어 보세요.</p>'}
       <button class="g-add" type="button">+ 장소 담기</button>
+      ${departCheck(c)}
       <h2 class="g-h2">실무 노트</h2>
       ${[...new Set(D.notes.map((n) => n.doc))].map((doc) => { const ns = D.notes.filter((n) => n.doc === doc);
         return `<h3 class="g-h3">${esc(ns[0].dt || '')}</h3><ul class="g-links">${ns.map((n) => `<li><a href="${url(`${n.doc}/#${n.id}`)}">${esc(n.t)}${/휴무/.test(n.t) ? '<span class="g-chip">방문일 확인</span>' : ''}</a></li>`).join('')}</ul>`; }).join('')}`;
@@ -272,7 +318,7 @@
     if (mode === 'pairs') D.pairs.forEach((pr, i) => {
       const a = placeById[pr.a], b = placeById[pr.b];
       if (!inScope(a) && !inScope(b)) return;
-      cards.push({ id: `p:${i}`, p: a, k: `짝 비교 · ${a.title}과 ${b.title}`, front: pr.q, pair: [a, b], size: '' });
+      cards.push({ id: `p:${i}`, p: a, k: `짝 비교 · ${a.title}${gwa(a.title)} ${b.title}`, front: pr.q, pair: [a, b], size: '' });
     });
     // 아직 모르는 카드가 앞에 온다.
     return cards.filter((c) => !data.known[c.id]).concat(cards.filter((c) => data.known[c.id]));
@@ -347,6 +393,12 @@
     const mine = D.places.filter((p) => p.doc === slug);
     markStale();
     if (!mine.length) return;
+    // 장소 페이지 끝: 근처 식당·응급실(확인된 묶음) 또는 지역 식사 노트로 가는 링크
+    for (const p of mine) {
+      const f = foodOf(p), endEl = document.getElementById(p.end);
+      if (!f || !endEl) continue;
+      endEl.insertAdjacentHTML('beforeend', `<div class="g-card g-food"><div class="k">${f.near ? '근처 식당·응급실' : '식당·응급실'}</div><a href="${f.href}">${esc(f.t)} ›</a><p>${f.near ? '채식·할랄 식당, 식당이 없을 때 편의점 대안, 가까운 응급실' : '이 장소 가까이로 확인된 묶음은 아직 없습니다. 지역 노트에서 동선에 맞는 곳을 찾아보세요.'}</p></div>`);
+    }
     // 절 시작 요소 목록(문서 순서)
     const secs = [];
     for (const p of mine) p.secs.forEach((s, i) => { const el = document.getElementById(s.id); if (el) secs.push({ p, s, el, i, last: i === p.secs.length - 1 }); });

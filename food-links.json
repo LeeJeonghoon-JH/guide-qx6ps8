@@ -1,0 +1,22 @@
+{
+  "설명": "장소 ↔ 식사 노트 묶음. near는 묶음 제목에 장소 이름이 있어 '근처'로 확인된 것만 넣는다(2026-12-10 사용자 결정: 제목에 없는 후보는 지역 노트로). region은 near에 없는 장소가 갈 지역 식사 노트. 둘 다 없으면 링크를 달지 않는다.",
+  "region": {
+    "부산": "busan-food",
+    "서울": "seoul-food"
+  },
+  "near": {
+    "busan-food#wondosim": ["jagalchi", "yongdusan", "gukje", "modern-history", "yeongdo-bridge"],
+    "busan-food#yeongdo": ["huinnyeoul", "kkangkkangi", "maritime-museum", "taejongdae"],
+    "busan-food#west-coast": ["songdo", "gamcheon", "dadaepo", "eulsukdo"],
+    "busan-food#namgu": ["unmc", "igidae", "oryukdo"],
+    "busan-food#haeundae-gijang": ["gwangalli", "haeundae", "gijang"],
+    "busan-food#north": ["beomeosa", "geumjeongsanseong", "dongnae", "citizen-park"],
+    "seoul-food#gwanghwamun-seochon": ["gyeongbokgung", "gwanghwamun", "cheonggyecheon", "deoksugung", "seochon", "seodaemun"],
+    "seoul-food#jongno-east": ["changdeokgung", "changgyeonggung", "jongmyo", "bukchon", "insadong", "gwangjang", "naksan"],
+    "seoul-food#myeongdong-yongsan": ["myeongdong", "namsan", "museum", "warmemorial"],
+    "seoul-food#dongdaemun-seongsu": ["ddp", "seongsu"],
+    "seoul-food#hongdae-yeouido": ["hongdae", "hangang"],
+    "seoul-food#gangnam-jamsil": ["gangnam", "lotte"],
+    "seoul-food#bukhansan": ["bukhansan"]
+  }
+}
