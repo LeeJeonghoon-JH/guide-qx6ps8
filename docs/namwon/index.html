@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="namwon">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxhc2fo4">
+<script src="../app/data.js?v=mxhc2fo4" defer></script>
+<script src="../app/app.js?v=mxhc2fo4" defer></script>
+<title>남원 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 남원 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">남원</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="namwon">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q">달나라를 본뜬 광한루는 어떻게 춘향의 무대가 되었을까?</h1>
+  <p class="g-lede">머리 사진의 누각과 그 앞의 물이다. 누각은 달나라의 궁전, 연못은 은하수를 뜻한다. 물에 비친 누각까지 한 번에 보며 왜 이런 정원을 만들었는지 생각해 본다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>1419년: 광한루의 시작은 황희가 남원 유배 중에 지은 광통루다.</span></summary><p>뒤에 정인지가 달나라 궁전의 이름을 빌려 광한루라 불렀다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>2026년 7월 1일: 광한루가 보물에서 국보로 올라갔다.</span></summary><p>정원 전체인 광한루원은 명승이다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1597년: 정유재란의 남원성 전투에서 군인과 백성이 함께 싸우다 숨졌다.</span></summary><p>그 무덤이 만인의총이다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>828년: 실상사는 홍척이 연 선종 산문의 절이다.</span></summary><p>구산선문 가운데 가장 먼저 문을 연 곳으로 꼽힌다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>2023년: 남원 유곡리와 두락리 고분군이 세계유산 ‘가야고분군’에 들었다.</span></summary><p>일곱 고분군 가운데 하나다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 지리산 서쪽</p>
+  <h1>남원(南原)<small>달나라를 본뜬 정원, 춘향의 고장, 성을 지킨 사람들</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1920" height="1280" alt="연못 건너편에 서 있는 2층 누각 광한루와 물에 비친 모습">
+    <figcaption>광한루원의 연못 너머로 본 광한루.
+      <span class="credit">사진: 문화재청(현 국가유산청) · 공공누리 제1유형 · 2015</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 설명이 달라 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 읽으면 누각의 이름, 연못과 오작교, 이야기와 소리의 전통으로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">남원은 전북특별자치도(2024년 1월 18일, 전라북도에서 이름이 바뀜) 동남쪽, 지리산 서쪽의 도시다. 전라도에서 영남으로 넘어가는 길목이라 정유재란 때 큰 싸움터가 되었고, 동쪽 운봉고원에는 가야의 무덤이 남아 있다. 관광 일정의 중심은 시내의 광한루원이다. 여기에 만인의총, 추어탕 거리를 붙이면 반나절, 운봉고원의 고분군과 실상사까지 가면 하루가 된다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>전북특별자치도 남원시</td></tr>
+        <tr><th scope="row">핵심 장소</th><td>광한루원(광한루·오작교·완월정), 만인의총, 실상사, 유곡리와 두락리 고분군</td></tr>
+        <tr><th scope="row">핵심 주제</th><td>누정 정원, 춘향전과 소리, 정유재란, 선종 사찰, 가야, 추어탕</td></tr>
+        <tr><th scope="row">이웃 편</th><td>지리산은 하동·함양 편, 판소리 일반 설명은 전주 편에서 다룬다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">가야와 신라</th></tr>
+        <tr><td class="year">5~6세기</td><td>운봉고원에 유곡리와 두락리 고분군이 만들어짐</td></tr>
+        <tr><td class="year">828</td><td>홍척이 실상사를 세우고 실상산문을 엶</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">조선</th></tr>
+        <tr><td class="year">1419</td><td>황희가 광통루를 지음</td></tr>
+        <tr><td class="year">1444</td><td>정인지가 ‘광한루’라 부름(연도는 자료에 따라 다름) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1461</td><td>부사 장의국이 은하수를 뜻하는 연못을 만듦. 오작교도 장의국 때의 일로 전함</td></tr>
+        <tr><td class="year">1468</td><td>실상사가 불에 타 오래 비어 있게 됨</td></tr>
+        <tr><td class="year">1582</td><td>정철이 연못에 삼신산 섬과 영주각을 둠</td></tr>
+        <tr><td class="year">1597</td><td>정유재란 남원성 전투. 광한루도 불탐</td></tr>
+        <tr><td class="year">1612</td><td>남원성에서 숨진 이들을 기리는 사당(충렬사)을 세움. 1653년 사액</td></tr>
+        <tr><td class="year">1626</td><td>부사 신감이 광한루를 다시 세움(1638·1639년으로 적은 자료도 있음) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1679~1700</td><td>실상사 중창, 1700년 36동을 세움</td></tr>
+        <tr><td class="year">1725</td><td>실상사 입구에 석장승을 세움</td></tr>
+        <tr><td class="year">1754</td><td>유진한의 「춘향가」. 춘향 이야기를 담은 이른 기록</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">근대와 현대</th></tr>
+        <tr><td class="year">1871</td><td>서원·사우 철폐령으로 충렬사가 헐림</td></tr>
+        <tr><td class="year">1931</td><td>춘향사당을 세우고 단오(음력 5월 5일)에 제사. 춘향제의 시작</td></tr>
+        <tr><td class="year">1964</td><td>만인의총을 옛 남원역 부근에서 지금 자리로 옮김</td></tr>
+        <tr><td class="year">1969</td><td>연못을 넓히고 완월정을 세움(1971년이라 한 자료도 있음) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1981</td><td>만인의총 사적 재지정</td></tr>
+        <tr><td class="year">2008</td><td>광한루원이 명승이 됨(1983년에는 사적으로 지정)</td></tr>
+        <tr><td class="year">2016. 5.</td><td>만인의총 관리가 국가(당시 문화재청)로 넘어감</td></tr>
+        <tr><td class="year">2018</td><td>유곡리와 두락리 고분군 사적 지정</td></tr>
+        <tr><td class="year">2023. 9.</td><td>가야고분군 세계유산 등재</td></tr>
+        <tr><td class="year">2024. 1. 18.</td><td>전북특별자치도 출범</td></tr>
+        <tr><td class="year">2025. 5.</td><td>고분군 홍보관 개관</td></tr>
+        <tr><td class="year">2026. 7. 1.</td><td>광한루 국보 지정</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">누각에서 정원으로</h3>
+  <p class="col"><strong>무엇이:</strong> 작은 누각이 연못·다리·섬을 갖춘 정원이 되었다. <strong>왜:</strong> 고을 관아가 손님을 맞고 시를 짓던 자리를 신선과 달의 세계로 꾸몄다. <strong>지금 남은 것:</strong> 광한루, 연못, 오작교, 삼신산 섬. <strong>해설의 줄기.</strong></p>
+
+  <h3 id="s2-2">1597년의 전쟁</h3>
+  <p class="col"><strong>무엇이:</strong> 남원성이 함락되고 많은 사람이 숨졌으며 광한루도 불탔다. <strong>왜:</strong> 다시 쳐들어온 일본군이 전라도를 노렸고, 남원은 그 길목이었다. <strong>지금 남은 것:</strong> 만인의총과 충렬사, 전쟁 뒤 다시 세운 광한루. <strong>해설의 줄기.</strong></p>
+
+  <h3 id="s2-3">이야기가 장소를 바꾸다</h3>
+  <p class="col"><strong>무엇이:</strong> 관아의 누각이 춘향과 몽룡이 처음 만난 곳으로 알려졌다. <strong>왜:</strong> 판소리 「춘향가」와 소설 「춘향전」이 널리 사랑받았고, 1931년부터 제사와 축제가 이어졌다. <strong>지금 남은 것:</strong> 춘향사당, 월매집, 춘향제. <strong>해설의 줄기.</strong></p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 광한루원: 땅 위에 옮긴 하늘</h3>
+  <p class="col">광한(廣寒)은 달 속 궁전이라는 ‘광한청허부’에서 온 말이다. 누각이 달의 궁전이면 앞의 연못은 은하수이고, 그 위의 다리는 까마귀와 까치가 놓아 견우와 직녀를 만나게 한다는 오작교다. 연못의 세 섬은 신선이 산다는 삼신산(봉래·방장·영주)이다. 이 배치를 먼저 말해 주면 손님이 정원 전체를 한 장의 그림으로 본다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col"></th><th scope="col">뜻</th><th scope="col">볼 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">광한루</th><td>달의 궁전</td><td>정면 5칸·측면 4칸 팔작지붕, 동쪽에 덧댄 온돌방 건물(익루), 북쪽의 오르는 계단채. 국보(2026)</td></tr>
+        <tr><th scope="row">연못</th><td>은하수</td><td>요천의 물을 끌어 만들었다고 전함</td></tr>
+        <tr><th scope="row">오작교</th><td>견우직녀의 다리</td><td>물이 통하는 무지개 모양 구멍 4개의 돌다리</td></tr>
+        <tr><th scope="row">삼신산</th><td>신선의 섬</td><td>세 섬과 영주각. 방장산은 지리산의 다른 이름이기도 하다</td></tr>
+        <tr><th scope="row">완월정</th><td>달을 즐기는 정자</td><td>20세기에 새로 세운 수중 누각. 옛 건물로 말하지 않는다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/ojakgyo.jpg" width="1920" height="1280" loading="lazy" alt="연못을 가로지르는 구멍 네 개의 긴 돌다리 오작교">
+    <figcaption>오작교. 아치 구멍 네 개로 양쪽 물이 통한다.
+      <span class="credit">사진: 문화재청(현 국가유산청) · 공공누리 제1유형 · 2015</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/wanwoljeong.jpg" width="1920" height="1280" loading="lazy" alt="붉은 기둥을 물가에 세운 2층 누각 완월정">
+    <figcaption>완월정. 광한루와 닮았지만 현대에 지은 누각이다.
+      <span class="credit">사진: 문화재청(현 국가유산청) · 공공누리 제1유형 · 2015</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>보물인가, 국보인가</h4>
+    <p>1963년 보물로 지정되었던 광한루는 2026년 7월 1일 국보가 되었다. 예전 안내판·책·블로그의 ‘보물 제281호’는 지난 정보다. 국가유산은 이제 번호 없이 이름으로 부른다.</p>
+  </div>
+
+  <h3 id="s3-2">주제 2. 춘향전과 남원의 소리</h3>
+  <p class="col">「춘향전」은 지은이와 지은 때를 모르는 판소리계 소설이다. 여러 설화를 바탕으로 판소리 「춘향가」가 먼저 만들어지고 소설로 정착했다고 보는 견해가 널리 받아들여진다. 단옷날 광한루에서 남원 부사의 아들 이몽룡이 그네 타는 춘향을 보고 사랑에 빠지고, 이별 뒤 새 부사의 수청 강요를 춘향이 거절해 옥에 갇히며, 몽룡이 암행어사가 되어 돌아와 구한다. 판본이 매우 많고, 널리 읽힌 것은 전주에서 찍은 완판본 「열녀춘향수절가」다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">읽는 눈</th><th scope="col">손님에게 건넬 말</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">사랑 이야기</th><td>신분이 다른 두 젊은이의 만남과 약속</td></tr>
+        <tr><th scope="row">저항 이야기</th><td>권력의 강요를 거절한 사람, 백성을 괴롭힌 관리의 처벌</td></tr>
+        <tr><th scope="row">소설과 역사</th><td>춘향과 몽룡은 이야기 속 인물이다. “실제로 살던 집”이라고 말하지 않는다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/wolmae.jpg" width="1920" height="1280" loading="lazy" alt="대숲 앞의 초가 건물, 월매집의 부용당">
+    <figcaption>월매집의 부용당. 소설 속 춘향의 집을 꾸며 놓은 공간이다.
+      <span class="credit">사진: 문화재청(현 국가유산청) · 공공누리 제1유형 · 2015</span></figcaption>
+  </figure>
+  <h3 id="s3-3">춘향사당과 바뀐 영정</h3>
+  <p class="col">춘향사당(열녀춘향사)은 일제강점기인 1931년 남원 사람들이 세웠고, 이때의 제사가 춘향제의 출발이다. 걸려 있는 영정에도 역사가 있다. 오래 걸려 있던 김은호의 그림은 화가의 친일 행적 때문에 2020년에 내렸고, 2023년 5월 김현철이 새로 그린 영정을 모셨다. 새 영정의 나이와 얼굴을 두고 지역에서 논란이 있었다. 이후 다시 바뀌었는지는 방문 전에 확인한다 <span class="tag">확인 필요</span>.</p>
+  <figure>
+    <img src="photos/chunhyang-shrine.jpg" width="1920" height="1440" loading="lazy" alt="단청한 사당 안에 모신 초록 저고리 붉은 치마의 춘향 영정">
+    <figcaption>2012년의 춘향사당. 사진 속 영정은 지금 걸린 것이 아니라 2020년에 내린 옛 영정이다.
+      <span class="credit">사진: Namwon030 · CC BY-SA 3.0 · 2012</span></figcaption>
+  </figure>
+  <p class="col"><strong>소리의 고장.</strong> 남원 운봉의 비전마을은 동편제의 큰 명창 송흥록과 관련된 곳으로, 마을 일대에 ‘국악의 성지’가 있고 시내에는 국립민속국악원이 있다. 판소리가 무엇인지, 유네스코 등재 이야기는 전주 편으로 넘긴다.</p>
+
+  <h3 id="s3-4">주제 3. 만인의총: 성과 함께한 사람들</h3>
+  <p class="col">1597년 음력 8월, 일본군 좌군 약 5만 6천 명이 남원성을 에워쌌다. 성에는 전라병사 이복남의 조선군 1천여 명과 명나라 부총병 양원의 군사 3천 명이 있었다. 성은 16일 무렵 함락되었고 양원은 빠져나갔다. 이복남, 남원부사 임현, 김경로, 이원춘, 오응정 등이 전사했다. 국가유산청 만인의총 누리집은 성의 백성 6천여 명을 포함해 1만여 명이 순절했다고 적는다.</p>
+  <p class="col">전쟁 뒤 돌아온 사람들이 시신을 한 무덤에 모셨다. 1612년 사당을 세웠고 1653년 ‘충렬사’ 이름을 받았다. 1871년 철폐된 뒤에는 단을 쌓아 제사를 이었으나 일제강점기에 제단이 부서지고 제사가 금지되었다. 광복 뒤 다시 세웠고, 1964년 옛 남원역 부근에서 지금의 향교동으로 옮겼다.</p>
+  <div class="note col">
+    <h4>숫자와 말투</h4>
+    <p>‘만인(萬人)’은 이름이자 추모의 표현이다. 일본 쪽 기록을 근거로 희생자를 3,700여 명으로 보는 연구도 있다 <span class="tag">확인</span>. “1만여 명이 순절했다고 전합니다”처럼 말하고, 일본인 손님에게도 사실만 담담히 전한다.</p>
+  </div>
+  <figure>
+    <img src="photos/manin-tomb.jpg" width="1920" height="1285" loading="lazy" alt="돌 둘레석을 두른 큰 둥근 무덤과 옆의 비석">
+    <figcaption>만인의총. 한 사람의 무덤이 아니라 함께 묻힌 사람들의 무덤이다.
+      <span class="credit">사진: Jjw · CC BY-SA 4.0 · 2013</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/chungnyeolsa.jpg" width="1920" height="1285" loading="lazy" alt="‘충렬사’ 한글 현판이 걸린 사당 정면">
+    <figcaption>충렬사.
+      <span class="credit">사진: Jjw · CC BY-SA 4.0 · 2013</span></figcaption>
+  </figure>
+
+  <h3 id="s3-5">주제 4. 실상사: 들판에 내려앉은 선종 사찰</h3>
+  <p class="col">신라 흥덕왕 3년(828) 홍척이 당에서 선(禪)을 배우고 돌아와 열었다. 신라 말에 지방에서 일어난 아홉 선종 문파를 구산선문이라 하는데, 실상산문이 그 첫머리로 꼽힌다. 깊은 산비탈이 아니라 지리산 자락의 평지에 있다. 1468년 화재로 오래 비었다가 17세기 말에 다시 일어섰고, 1882년 방화 뒤 또 중건했다. 절터는 사적이다. 나라의 기운이 일본으로 빠져나가는 것을 막으려 이 자리에 절을 세웠다는 풍수 이야기가 전하는데, 역사 사실이 아니라 전해 오는 말로 소개한다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">볼 것</th><th scope="col">지정</th><th scope="col">한마디</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">백장암 삼층석탑</th><td>국보</td><td>본절과 떨어진 암자에 있다. 몸돌의 조각이 화려하다</td></tr>
+        <tr><th scope="row">동·서 삼층석탑</th><td>보물</td><td>탑 꼭대기 장식(상륜부)이 잘 남았다. 국보 승격을 추진한다는 2025년 보도가 있었다</td></tr>
+        <tr><th scope="row">석등</th><td>보물</td><td>두 탑 사이, 법당 앞</td></tr>
+        <tr><th scope="row">철조여래좌상</th><td>보물</td><td>약사전의 큰 쇠 불상. 높이는 약 2.7m로 소개된다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">석장승</th><td>국가민속문화유산</td><td>절 입구에 3기. 1725년에 세움</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/silsangsa.jpg" width="1920" height="1268" loading="lazy" alt="너른 마당에 선 두 삼층석탑과 석등, 뒤의 법당">
+    <figcaption>법당(보광전) 앞의 두 탑과 석등.
+      <span class="credit">사진: Black207 · CC BY-SA 4.0 · 2017</span></figcaption>
+  </figure>
+  <div class="pair">
+    <figure>
+      <img src="photos/iron-buddha.jpg" width="1606" height="2400" loading="lazy" alt="법당 안의 큰 철불 좌상">
+      <figcaption>약사전 철조여래좌상.
+        <span class="credit">사진: Black207 · CC BY-SA 4.0 · 2017</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/jangseung.jpg" width="1024" height="683" loading="lazy" alt="벙거지를 쓰고 눈이 불거진 돌장승과 곁의 작은 비">
+      <figcaption>실상사 석장승. 툭 불거진 눈과 주먹코로 잡귀를 막고 절의 경계를 알렸다.
+        <span class="credit">사진: 국가유산청 · 공공누리 제1유형</span></figcaption>
+    </figure>
+  </div>
+
+  <h3 id="s3-6">주제 5. 유곡리와 두락리 고분군: 고원의 가야</h3>
+  <p class="col">남원 동쪽 운봉고원(아영면)의 능선에 5~6세기의 봉토 무덤 40여 기가 모여 있다. 가야의 서북쪽 가장자리, 백제와 맞닿은 자리다. 일제강점기에 심하게 도굴되었지만 2013년 32호분 발굴에서 청동거울과 금동신발 조각 등이 나왔다. 백제 무령왕릉 출토품과 닮은 이 물건들은 무덤 주인의 높은 지위와 백제와의 교류를 보여 준다. 가야 방식과 백제의 영향이 함께 보이는 것이 이 고분군의 핵심이다.</p>
+  <p class="col">2018년 사적이 되었고, 2023년 9월 세계유산 ‘가야고분군’(Gaya Tumuli)의 일곱 곳 가운데 하나로 올랐다. 나머지는 김해 대성동, 함안 말이산, 합천 옥전, 고령 지산동, 고성 송학동, 창녕 교동과 송현동이다. 가야 전반은 김해 편에서 다룬다.</p>
+  <figure>
+    <img src="photos/tombs.jpg" width="2400" height="1600" loading="lazy" alt="풀로 덮인 둥근 봉분 32호분과 앞의 안내 표지">
+    <figcaption>32호분. 청동거울이 나온 무덤이다.
+      <span class="credit">사진: 국가유산청 · 공공누리 제1유형 · 2015</span></figcaption>
+  </figure>
+  <figure class="portrait">
+    <img src="photos/mirror.jpg" width="762" height="596" loading="lazy" alt="녹과 붉은 흔적이 남은 둥근 청동거울과 무늬 확대 사진">
+    <figcaption>출토 청동거울(짐승 무늬 띠를 두른 수대경).
+      <span class="credit">사진: 국가유산청 · 공공누리 제1유형</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>‘기문국’이라는 이름</h4>
+    <p>이 지역 세력을 ‘기문(己汶)’으로 부르는 설명이 있으나, 『일본서기』 등의 기록을 근거로 삼는 것을 두고 반대가 있었다. 해설에서는 “운봉고원의 가야 세력”이라고 말하면 안전하다 <span class="tag">확인</span>.</p>
+  </div>
+
+  <h3 id="s3-7">주제 6. 남원 추어탕</h3>
+  <p class="col">추(鰍)는 미꾸라지 종류를 뜻한다. 남원에서는 미꾸라지와 조금 다른 미꾸리를 주로 쓴다고 소개하며, 시래기를 넣어 끓이고 초피(제피)가루를 뿌려 먹는다. 남원시 자료는 1959년 무렵 문을 연 ‘새집’을 가장 오래된 추어 음식점으로 꼽는다. 광한루원 주변에 추어탕 거리가 있다. 외국인에게는 갈아서 끓이는지 통째로 넣는지 식당에 물어 알려 주고, 초피의 얼얼한 향은 조금씩 넣게 한다.</p>
+  <figure>
+    <img src="photos/chueotang.jpg" width="820" height="461" loading="lazy" alt="뚝배기에 담긴 추어탕과 부추, 초피가루와 들깨가루 통">
+    <figcaption>추어탕과 부추, 초피·들깨가루. 남원에서 찍은 사진인지는 확인하지 못했다.
+      <span class="credit">사진: 도매지기 · CC BY 4.0 · 2016</span></figcaption>
+  </figure>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">시내(광한루원 → 만인의총)를 보고 동쪽(고분군 → 실상사)으로 나가는 하루 동선을 가정했다. 반나절이면 ①~⑦만 돈다. 정원 안 순서는 입구와 인파에 맞춰 바꾼다. 지점 사이 이동 시간은 지도로 확인한다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 완월정</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 물가에 선 붉은 기둥의 누각.</li>
+    <li><strong>이어지는 이야기:</strong> 달을 즐기는 정자라는 이름. 이 정원의 주제가 ‘달’임을 먼저 연다. 현대에 지은 건물이다.</li>
+    <li><strong>다음 자리로:</strong> “달을 보러 온 정원입니다. 이제 은하수를 건너는 다리로 가겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 오작교</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 아치 구멍 네 개의 돌다리와 연못.</li>
+    <li><strong>이어지는 이야기:</strong> 견우와 직녀, 은하수 연못, 장의국.</li>
+    <li><strong>다음 자리로:</strong> “다리 위에서 연못 속 섬들을 보세요. 신선이 사는 산입니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 광한루 앞과 삼신산 연못</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 2층 누각, 오르는 계단채, 물 위의 섬.</li>
+    <li><strong>이어지는 이야기:</strong> 황희의 광통루, 광한루라는 이름, 정철의 삼신산, 1597년 화재와 중건, 2026년 국보(3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “조선의 관리들이 시를 짓던 이 누각에서, 이야기 속 도령은 그네 타는 아가씨를 보았습니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 춘향사당</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 사당 현판과 영정.</li>
+    <li><strong>이어지는 이야기:</strong> 1931년 건립과 춘향제, 영정 교체(3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “이야기 속 인물에게 제사를 지낼 만큼 사랑받았습니다. 그의 집을 상상해 꾸민 곳으로 가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 월매집</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 초가와 마당, 대숲.</li>
+    <li><strong>이어지는 이야기:</strong> 「춘향가」의 줄거리와 남원의 소리. 실제 인물의 집이 아니다.</li>
+    <li><strong>다음 자리로:</strong> “여기까지가 이야기의 남원입니다. 점심 뒤에는 실제로 있었던 남원의 가장 아픈 날을 만나겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 만인의총</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 큰 둥근 무덤과 비석.</li>
+    <li><strong>이어지는 이야기:</strong> 1597년 남원성 전투, 함께 묻힌 군인과 백성(3절 주제 3). 짧게 묵념을 권할 수 있다.</li>
+    <li><strong>다음 자리로:</strong> “무덤을 돌본 것은 살아남은 사람들이었습니다. 그들이 이은 제사의 자리를 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 충렬사</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 충렬사 현판과 제향 공간.</li>
+    <li><strong>이어지는 이야기:</strong> 사액, 철폐, 일제의 금지, 1964년 이장, 2016년 국가 관리.</li>
+    <li><strong>다음 자리로:</strong> “이제 시간을 천 년 더 거슬러 고원 위로 올라갑니다.”</li>
+  </ul>
+
+  <h3 id="s4-8">⑧ 유곡리와 두락리 고분군(하루 일정)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 능선을 따라 이어지는 봉분, 32호분.</li>
+    <li><strong>이어지는 이야기:</strong> 백제와 맞닿은 가야, 청동거울, 세계유산(3절 주제 5).</li>
+    <li><strong>다음 자리로:</strong> “왕국은 사라졌고, 신라 말 이 산자락에는 새로운 생각인 선(禪)이 자리 잡았습니다.”</li>
+  </ul>
+
+  <h3 id="s4-9">⑨ 실상사(하루 일정)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 입구의 석장승 → 두 탑과 석등 → 약사전 철불.</li>
+    <li><strong>이어지는 이야기:</strong> 828년 홍척, 구산선문(3절 주제 4).</li>
+    <li><strong>마무리:</strong> “달의 누각에서 시작해 땅을 지킨 사람들과 산의 절까지, 남원을 한 바퀴 돌았습니다.”</li>
+  </ul>
+  <p class="col">백장암 삼층석탑은 본절에서 따로 올라가야 하므로 단체 일정에서는 대개 설명만 한다. 백장암의 사진은 이 자료에 넣지 않았다.</p>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “달나라를 본뜬 광한루는 어떻게 춘향의 무대가 되었을까?”에 1분 동안 소리 내어 답한 뒤 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>황희의 광통루가 광한루(달의 궁전)가 되고, 연못(은하수)·오작교·삼신산을 갖춘 정원이 되었다. 사랑하는 이가 만나는 다리와 달의 누각이라는 무대 위에서 「춘향가」와 「춘향전」이 단옷날의 첫 만남을 그렸고, 1931년 춘향사당과 제사, 춘향제가 그 연결을 굳혔다. (근거: 3절 주제 1·2)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여기는 지상에 만든 달나라입니다. 저 누각이 달의 궁전 광한루, 이 연못이 은하수, 저 다리가 견우와 직녀가 만나는 오작교예요. 그리고 한국 사람이라면 누구나 아는 사랑 이야기 ‘춘향전’이 바로 여기서 시작합니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“600년 전, 재상 황희가 남원에 유배 와서 작은 누각을 지었습니다. 뒤에 학자 정인지가 달 속 궁전의 이름을 따 광한루라 불렀지요. <span class="tag">줄일 때 생략</span> 연못을 파서 은하수로 삼고, 시인으로도 유명한 정철은 신선이 사는 세 섬을 만들었습니다.</p>
+    <p>이 정원은 1597년 전쟁 때 불탔고, 지금의 누각은 17세기에 다시 세운 것입니다. 2026년에 국보가 되었습니다.</p>
+    <p>소설 속에서 부사의 아들 몽룡은 단옷날 이 누각에 올랐다가 그네 타는 춘향을 봅니다. 두 사람은 사랑을 약속하지만 헤어지고, 새 부사의 강요를 거절한 춘향은 옥에 갇힙니다. 몽룡이 암행어사가 되어 돌아와 춘향을 구합니다. <span class="tag">줄일 때 생략</span> 이 이야기는 소설보다 먼저 소리꾼의 판소리로 불렸다고 봅니다.</p>
+    <p>춘향은 지어낸 인물이지만 남원 사람들은 1931년에 사당을 짓고 제사를 지냈습니다. 그것이 지금의 춘향제입니다. <span class="tag">줄일 때 생략</span> 사당의 영정은 2023년에 새 그림으로 바뀌었습니다.</p>
+    <p><span class="tag">줄일 때 생략</span> 남원에는 소설이 아닌 이야기도 있습니다. 1597년 성을 지키다 숨진 군인과 백성이 함께 묻힌 만인의총입니다.”</p>
+  </div>
+
+  <h3 id="s5-4">현장에서 한마디</h3>
+  <div class="terms-box col">
+    <p><strong>오작교에서</strong></p>
+    <p>“하늘의 연인은 일 년에 한 번 이 다리를 건넙니다. 오늘은 여러분이 건너 보세요.”</p>
+  </div>
+  <div class="terms-box col">
+    <p><strong>만인의총에서</strong></p>
+    <p>“이름이 남은 장수보다 이름이 남지 않은 사람이 훨씬 많은 무덤입니다.”</p>
+  </div>
+
+  <h3 id="s5-5">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답(근거)</th></tr></thead>
+      <tbody>
+        <tr><td>춘향은 실제 인물인가요?</td><td>소설과 판소리의 주인공입니다.</td><td>그런데 왜 사당이 있나? → 1931년 남원 사람들이 춘향의 절개를 기려 세웠고 제사가 축제로 이어졌다(3절 주제 2).</td></tr>
+        <tr><td>광한루는 처음 그대로인가요?</td><td>1597년에 불타 17세기에 다시 세웠습니다.</td><td>정원의 다른 건물은? → 완월정은 20세기, 월매집은 이야기를 꾸민 공간이다(3절 주제 1·2).</td></tr>
+        <tr><td>왜 남원에서 큰 전투가 났나요?</td><td>전라도로 들어가는 길목이었기 때문입니다.</td><td>정말 만 명인가요? → 국내 기록은 1만여 명, 더 적게 보는 연구도 있다(3절 주제 3).</td></tr>
+        <tr><td>가야는 경남 아닌가요?</td><td>가야의 세력은 지리산 서쪽 운봉고원까지 닿았습니다.</td><td>어떻게 아나? → 2013년 32호분의 발굴품과 무덤 구조(3절 주제 5).</td></tr>
+        <tr><td>절의 장승은 왜 무섭게 생겼나요?</td><td>나쁜 기운이 들어오지 못하게 지키는 역할입니다.</td><td>언제 세웠나? → 1725년(3절 주제 4).</td></tr>
+        <tr><td>추어탕에 생선 모양이 있나요?</td><td>식당과 조리법에 따라 다릅니다. 주문 전에 확인해 드리겠습니다.</td><td>무엇을 뿌리나? → 초피가루. 향이 강하니 조금씩(3절 주제 6).</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col"><strong>부산과 비교.</strong> 부산 손님에게는 “동래성(1592)이 임진왜란 초 부산의 싸움이었다면, 남원성(1597)은 정유재란에서 전라도의 길목이었다”고 이어 줄 수 있다. 동래성 이야기는 동래 편에서 다룬다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">부산에서 가는 길</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">전세버스·차</th><td>편도 약 2시간 30분 안팎으로 보되, 출발지·정체에 따라 지도로 확인한다. 고분군·실상사는 남원 동쪽이라 귀로에 넣는 순서도 가능하다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">시외버스</th><td>부산서부(사상) → 남원, 하루 4회·약 2시간 40분으로 안내됨(비공식 시간표 사이트). 터미널·예매처에서 확인 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">열차</th><td>남원역은 전라선이다. 부산 직통 편은 확인하지 못했으니 코레일에서 환승 경로를 확인한다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">시내 → 운봉·산내</th><td>대중교통은 배차를 확인해야 한다. 하루에 모두 보려면 차량 일정으로 잡는다 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">예정 시간과 20분 단축</h3>
+  <p class="col">광한루원 1시간 30분, 만인의총 40분을 가정했다(이동·식사 제외, 지점별 시간은 가정).</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정(가정)</th><th scope="col">20분 단축</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">광한루원</th><td>①→⑤ 90분</td><td>①→②→③→④ 75분. 월매집 생략</td></tr>
+        <tr><th scope="row">만인의총</th><td>⑥→⑦ 40분</td><td>⑥ 위주 35분</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>건축 칸수, 영정 교체의 자세한 경위, 충렬사 변천</td></tr>
+        <tr><th scope="row">하루 일정</th><td>⑧ 40분, ⑨ 1시간</td><td>고분군은 32호분만 35분, 실상사는 장승·두 탑·철불 45분</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>사진·야경</td><td>광한루원(저녁)</td><td>달의 누각, 은하수 연못</td></tr>
+        <tr><td>문학·공연</td><td>④⑤, 국립민속국악원 공연</td><td>춘향전과 소리</td></tr>
+        <tr><td>역사</td><td>⑥⑦, ⑧</td><td>정유재란, 가야와 백제</td></tr>
+        <tr><td>불교·미술</td><td>⑨</td><td>구산선문, 석탑·철불·장승</td></tr>
+        <tr><td>음식</td><td>추어탕 거리</td><td>미꾸리, 시래기, 초피</td></tr>
+        <tr><td>지리산 자연</td><td>(이 일정 밖)</td><td>하동·함양 편의 지리산 설명을 참고</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-4">하차·대기·재집결·우천·편의</h3>
+  <ul class="col">
+    <li>대형버스 승하차·주차 위치는 광한루원, 만인의총, 고분군, 실상사 모두 사전에 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>광한루원은 들어간 문과 나가는 문을 정해 알리고, 재집결은 오작교 입구처럼 눈에 띄는 곳으로 한다.</li>
+    <li>춘향제 기간(2026년은 4월 30일~5월 6일)에는 매우 붐빈다. 다음 해 일정은 남원시 공지로 확인한다.</li>
+    <li>비가 오면 고분군(흙길·경사)을 줄이고 홍보관과 시내 실내 공간을 먼저 본다.</li>
+    <li>누각에 오를 수 있는지는 보존 상황에 따라 다를 수 있으므로 현장에서 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>화장실은 광한루원 안팎을 먼저 이용한다. 고원 쪽은 위치를 미리 확인하고, 점심은 추어탕을 못 먹는 손님의 대체 메뉴가 있는 식당으로 잡는다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-5">운영 정보</h3>
+  <p class="col">확인일은 모두 2026년 12월 10일이다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">광한루원</th><td>4~10월 08:00~21:00, 11~3월 08:00~20:00. 어른 4,000원·청소년 2,000원·어린이 1,500원, 18시 이후 무료로 안내됨(관광 기사). 상품권 환급·단체 요금·주차료는 조건 확인. 확인처: 063-620-8907 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">만인의총</th><td>3~10월 09:00~18:00, 11~2월 09:00~17:00. 월요일 휴관. 관람료·주차 무료. 확인처: 만인의총 누리집, 063-636-9321</td></tr>
+        <tr><th scope="row">실상사</th><td>관람 시간·요금을 공식 자료로 확인하지 못함. 확인처: 실상사 063-636-3031 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">고분군·홍보관</th><td>홍보관은 2025년 5월 개관. 관람 시간·휴관일·주차는 확인하지 못함. 확인처: 남원시 문화관광 부서 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">국립민속국악원 공연</th><td>광한루원 공연과 상설 공연 일정은 namwon.gugak.go.kr에서 확인 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <p class="col">공식 영문 표기를 모두 확인하지는 못했다. 방문 전 국가유산청·한국관광공사 영문 사이트와 대조한다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>광한루원 · 광한루</td><td>Gwanghalluwon Garden · Gwanghallu Pavilion</td></tr>
+        <tr><td>오작교 · 완월정</td><td>Ojakgyo Bridge · Wanwoljeong Pavilion</td></tr>
+        <tr><td>은하수 · 삼신산</td><td>The Milky Way · Three mountains of the immortals</td></tr>
+        <tr><td>춘향전 · 춘향제</td><td>The Tale of Chunhyang (Chunhyangjeon) · Chunhyang Festival</td></tr>
+        <tr><td>판소리 · 동편제</td><td>Pansori (epic chant) · Dongpyeonje (eastern school)</td></tr>
+        <tr><td>암행어사</td><td>Secret royal inspector</td></tr>
+        <tr><td>정유재란</td><td>Second Japanese invasion of Korea (1597)</td></tr>
+        <tr><td>만인의총 · 충렬사</td><td>Tomb of Ten Thousand Patriots (Manin Cemetery) · Chungnyeolsa Shrine</td></tr>
+        <tr><td>실상사 · 구산선문</td><td>Silsangsa Temple · Nine Mountain Schools of Seon (Zen)</td></tr>
+        <tr><td>삼층석탑 · 철조여래좌상</td><td>Three-story stone pagoda · Seated iron Buddha</td></tr>
+        <tr><td>석장승</td><td>Stone guardian posts (jangseung)</td></tr>
+        <tr><td>가야고분군</td><td>Gaya Tumuli (UNESCO World Heritage)</td></tr>
+        <tr><td>청동거울 · 금동신발</td><td>Bronze mirror · Gilt-bronze shoes</td></tr>
+        <tr><td>추어탕 · 초피</td><td>Chueo-tang (loach soup) · Chopi (Korean pepper)</td></tr>
+        <tr><td>국보 · 보물 · 명승</td><td>National Treasure · Treasure · Scenic Site</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 광한루원의 누각·연못·다리·섬은 각각 무엇을 뜻하나?</summary>
+    <p>달의 궁전, 은하수, 견우직녀의 오작교, 신선의 삼신산. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>2. 광한루의 지정 변화는?</summary>
+    <p>1963년 보물, 2026년 7월 1일 국보. 광한루원 전체는 명승이다. (근거: 2절, 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>3. 춘향사당의 영정에는 어떤 일이 있었나?</summary>
+    <p>김은호의 영정을 친일 행적 문제로 2020년에 내리고 2023년 김현철의 새 영정을 모셨다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>4. 만인의총을 두 문장으로 설명하면?</summary>
+    <p>1597년 정유재란 때 남원성을 지키다 숨진 군인과 백성을 함께 모신 무덤이다. 1964년 지금 자리로 옮겼고 국가가 관리한다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>5. 실상사의 창건과 대표 문화유산은?</summary>
+    <p>828년 홍척, 실상산문. 백장암 삼층석탑(국보), 동·서 삼층석탑과 철조여래좌상(보물), 석장승(국가민속문화유산). (근거: 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>6. 유곡리와 두락리 고분군은 왜 중요한가?</summary>
+    <p>5~6세기 운봉고원의 가야 무덤 40여 기. 청동거울·금동신발 등 백제와의 교류를 보여 주며 2023년 세계유산 가야고분군에 들었다. (근거: 3절 주제 5)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 확인했다. 일부는 검색 결과 요약으로 확인했고, 주장별 근거와 한계는 같은 폴더의 research-notes.md에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>광한루원 연혁(1419·1444·1461·1582·1597·1639·1794·1969), 오작교 구멍 4개, 명승 2008</td><td><a href="https://encykorea.aks.ac.kr/Article/E0005333">대백과 ‘광한루원’</a></td></tr>
+        <tr><td>광한루 구조(정면 5칸·측면 4칸·익루), 1638년 재건설, 국보 2026-07-01</td><td><a href="https://encykorea.aks.ac.kr/Article/E0005330">대백과 ‘광한루’</a></td></tr>
+        <tr><td>광한루 국보 지정 발표, 1626년 중건</td><td><a href="https://view.asiae.co.kr/article/2026070108215341435">아시아경제(2026-07-01)</a> · <a href="https://www.mt.co.kr/policy/2026/07/01/2026070113084137560">머니투데이(2026-07-01)</a></td></tr>
+        <tr><td>춘향전의 성격·줄거리·이본, 유진한(1754)</td><td><a href="https://encykorea.aks.ac.kr/Article/E0058064">대백과 ‘춘향전’</a></td></tr>
+        <tr><td>춘향사당 1931, 춘향제의 시작, 2026년 제96회 일정</td><td><a href="https://www.kukinews.com/article/view/kuk202209110028">쿠키뉴스</a> · <a href="https://mobile.newsis.com/view/NISX20260401_0003574047">뉴시스(2026-04-01)</a></td></tr>
+        <tr><td>춘향 영정 철거(2020)·새 영정(2023)과 논란</td><td><a href="https://www.sedaily.com/article/13682371">서울경제</a> · <a href="https://www.nongmin.com/article/20230615500188">농민신문(2023-06-15)</a> · <a href="https://www.sisajournal.com/news/articleView.html?idxno=265807">시사저널</a></td></tr>
+        <tr><td>송흥록·비전마을·국악의 성지</td><td><a href="https://www.jjan.kr/article/20240625580347">전북일보</a> · <a href="https://namwon.gugak.go.kr/resources/doc/2026_namwon_plan.pdf">국립민속국악원 2026 업무계획</a></td></tr>
+        <tr><td>남원성 전투 병력·순절자, 충렬사 변천, 이장, 관리 이관</td><td><a href="https://www.khs.go.kr/agapp/public/html/HtmlPage.do?pg=%2Fmanin%2F01%2Fsub01_01.jsp&amp;pageNo=79010000&amp;siteCd=MANIN">국가유산청 만인의총 ‘만인의총이란?’</a></td></tr>
+        <tr><td>전사한 장수, 1981년 사적 지정</td><td><a href="https://encykorea.aks.ac.kr/Article/E0017697">대백과 ‘만인의총’</a></td></tr>
+        <tr><td>희생자 수를 3,735명으로 보는 연구</td><td><a href="https://scholar.kyobobook.co.kr/article/detail/4010027371111">교보 스콜라 수록 논문</a></td></tr>
+        <tr><td>만인의총 관람 시간·휴관·요금·전화</td><td><a href="https://www.khs.go.kr/agapp/public/html/HtmlPage.do?pg=%2Fmanin%2F04%2Fsub02_01_01.jsp&amp;pageNo=76010100&amp;siteCd=MANIN">국가유산청 만인의총 관람 안내</a></td></tr>
+        <tr><td>실상사 창건·화재·중창, 지정 문화유산 목록</td><td><a href="https://encykorea.aks.ac.kr/Article/E0033656">대백과 ‘실상사’</a></td></tr>
+        <tr><td>실상사 석장승 위치·연대·지정</td><td><a href="https://encykorea.aks.ac.kr/Article/E0012063">대백과 ‘남원 실상사 석장승’</a></td></tr>
+        <tr><td>철불 높이, 풍수 이야기, 쌍탑 국보 추진</td><td><a href="https://www.imaeil.com/page/view/2017071300514091998">매일신문(2017)</a> · <a href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=49b07a31-1add-4412-83a9-72a52cedb22b">대한민국 구석구석</a> · <a href="https://www.jjan.kr/articleAmp/20250813580111">전북일보(2025)</a></td></tr>
+        <tr><td>고분 40여 기, 32호분 2013 발굴품, 사적 2018, 세계유산 2023-09-17</td><td><a href="https://v.daum.net/v/20240223050314039">서울신문(2024, 다음)</a> · <a href="https://www.pressian.com/pages/articles/190574">프레시안(사적 지정)</a></td></tr>
+        <tr><td>‘기문국’ 명칭 반대 의견, 고분군 홍보관 개관</td><td><a href="https://knnews.co.kr/news/articleView.php?idxno=1256977">경남신문</a> · <a href="https://www.jjan.kr/articleAmp/20250514580182">전북일보(2025-05-14)</a></td></tr>
+        <tr><td>추어탕 재료, 1959년 ‘새집’(남원기네스), 추어거리</td><td><a href="https://www.jjan.kr/article/20110505395257">전북일보(2011)</a> · <a href="https://knnews.co.kr/m2/mView.php?idxno=1555053">경남신문(팔도핫플레이스)</a></td></tr>
+        <tr><td>전북특별자치도 출범 2024-01-18</td><td><a href="https://jjan.kr/article/20240118580332">전북일보(2024-01-18)</a></td></tr>
+        <tr><td>광한루원 관람 시간·요금</td><td><a href="https://thetravelnews.co.kr/2026/11/namwon-gwanghalluwon-autumn-wedding-night-tour/">여행 기사(2026-11)</a> · <a href="https://www.telltrip.com/domestic-travel/namwon-gwanghalluwon-lotus-night-view/">텔트립</a></td></tr>
+        <tr><td>부산서부→남원 시외버스, 자동차 소요 시간</td><td><a href="https://en.bustime.co.kr/plans/intercity/busanseobu/namwon/details.html">버스타임</a> · <a href="https://www.rome2rio.com/s/Busan/Namwon">Rome2Rio</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">Wikimedia Commons와 국가유산청 국가유산포털에서 받았다. 큰 사진은 비율을 유지해 줄였고 자르지 않았다. 원본 주소는 photo-sources.json에도 있다.</p>
+  <div class="table-wrap sources">
+<table>
+<thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+<tbody>
+<tr><td>광한루와 연못</td><td>문화재청</td><td><a href="http://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EA%B4%91%ED%95%9C%EB%A3%A8%EC%9B%90_%EA%B4%91%ED%95%9C%EB%A3%A8_%EC%A0%84%EB%A9%B4_%EC%97%B0%EC%A7%801_(%EC%B4%AC%EC%98%81%EB%85%84%EB%8F%84_2015%EB%85%84).jpg">Wikimedia Commons</a></td></tr>
+<tr><td>오작교</td><td>문화재청</td><td><a href="http://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EA%B4%91%ED%95%9C%EB%A3%A8%EC%9B%90_%EC%98%A4%EC%9E%91%EA%B5%901_(%EC%B4%AC%EC%98%81%EB%85%84%EB%8F%84_2015%EB%85%84).jpg">Wikimedia Commons</a></td></tr>
+<tr><td>완월정</td><td>문화재청</td><td><a href="http://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EA%B4%91%ED%95%9C%EB%A3%A8%EC%9B%90_%EC%99%84%EC%9B%94%EC%A0%951_(%EC%B4%AC%EC%98%81%EB%85%84%EB%8F%84_2015%EB%85%84).jpg">Wikimedia Commons</a></td></tr>
+<tr><td>춘향사당 옛 영정</td><td>Namwon030</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Shrine_of_Chunhyang.JPG">Wikimedia Commons</a></td></tr>
+<tr><td>월매집 부용당</td><td>문화재청</td><td><a href="http://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EA%B4%91%ED%95%9C%EB%A3%A8%EC%9B%90_%EC%9B%94%EB%A7%A4%EC%A7%91_%EB%B6%80%EC%9A%A9%EB%8B%B92_(%EC%B4%AC%EC%98%81%EB%85%84%EB%8F%84_2015%EB%85%84).jpg">Wikimedia Commons</a></td></tr>
+<tr><td>만인의총</td><td>Jjw</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Manin_Cemetery_of_Righteous_Fighters_in_Namwon_20131109.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>충렬사</td><td>Jjw</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Chungryeolsa_in_Namwon_20131109.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>실상사 탑과 법당</td><td>Black207</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EC%8B%A4%EC%83%81%EC%82%AC_%EB%8C%80%EC%9B%85%EC%A0%84%EA%B3%BC_%ED%83%91.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>실상사 철조여래좌상</td><td>Black207</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EC%8B%A4%EC%83%81%EC%82%AC_%EC%B2%A0%EC%A1%B0%EC%97%AC%EB%9E%98%EC%A2%8C%EC%83%81.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>실상사 석장승</td><td>국가유산청</td><td><a href="http://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccimId=1634471&amp;ccbaKdcd=18&amp;ccbaAsno=0000150000000&amp;ccbaCtcd=35">국가유산포털</a></td></tr>
+<tr><td>고분군 32호분</td><td>국가유산청</td><td><a href="http://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccimId=5187221&amp;ccbaKdcd=13&amp;ccbaAsno=0005420000000&amp;ccbaCtcd=35">국가유산포털</a></td></tr>
+<tr><td>출토 청동거울</td><td>국가유산청</td><td><a href="http://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccimId=5187224&amp;ccbaKdcd=13&amp;ccbaAsno=0005420000000&amp;ccbaCtcd=35">국가유산포털</a></td></tr>
+<tr><td>추어탕</td><td>도매지기</td><td><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Chueotang_chopi_(Zanthoxylum_piperitum)_deulkkae_(Perilla_frutescens)_buchu_(Allium_tuberosum).jpg">Wikimedia Commons</a></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<footer>관광가이드 교육자료 · 남원</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
