@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="kkangkkangi">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgxonrr">
+<script src="../app/data.js?v=mxgxonrr" defer></script>
+<script src="../app/app.js?v=mxgxonrr" defer></script>
+<title>깡깡이마을 — 관광가이드 교육자료 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 범어사 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">깡깡이마을</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="kkangkkangi">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">왜 이 작은 마을에서는 배를 만들지 않고 고치며, 왜 그 일을 ‘깡깡이’라는 소리로 부를까?</h1>
+  <p class="g-lede">머리 사진에서 바다로 튀어나온 땅 위, 물이 아닌 뭍에 올려져 줄지어 선 크고 작은 배들을 보자. 배는 바다에 있어야 할 것 같은데, 이 마을에서는 땅 위에서 고치고 있다. 그 옆으로 조선소와 공장 지붕이 빽빽하게 붙어 있다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>깡깡이: 배 표면의 녹과 조개 같은 부착물을 망치로 두드려 떼는 일, 또는 그때 나는 ‘깡깡’ 소리.</span></summary><p>이 일을 한 여성들이 ‘깡깡이 아지매’다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>수리조선 마을: 대평동은 영도대교 맞은편에서 일제강점기부터 조선소가 모이고, 해방 뒤 수리조선 중심으로 바뀐 마을이다.</span></summary><p>“대평동에서 못 고치는 배는 없다”는 말이 전한다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1970~80년대: 원양어업 붐을 타고 수리조선이 전성기를 누렸다.</span></summary><p>1980년대에 쇠퇴하고 1997년 IMF가 쇠퇴를 앞당겼다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>예술마을: 2015년 무렵 부산시 사업에 선정돼 공공예술과 마을박물관·안내센터가 생기며 깡깡이예술마을로 알려졌다.</span></summary><p>사업 시작 시점은 자료마다 표현이 다르다 [확인] .</p></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 깡깡이마을은 영도 대평동의 수리조선소 마을로, 배를 고치는 소리와 그 일을 한 아지매들의 노동을 예술마을의 이름으로 기억하는 곳이다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 부산</p>
+  <h1>깡깡이마을<small>일본인 조선소 터에서 수리조선소 마을, 그리고 예술마을까지</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1400" height="894" alt="하늘에서 본 바다로 튀어나온 땅과 뭍에 올려진 배들, 공장 지붕, 뒤쪽 시가지와 둥근 산">
+    <figcaption>해질녘 하늘에서 본 깡깡이마을 전경. 바다로 튀어나온 땅에 크고 작은 배들이 뭍에 올려져 늘어서 있고, 조선소와 공장 지붕이 빽빽하다. 뒤로 시가지와 둥근 산이 이어진다.
+      <span class="credit">사진: 제작: 써머트리, 임성환; 발행: 부산광역시 관광정책과 · 공공누리 제1유형 · 2024</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 연도가 달라 단정하지 말아야 하거나 한 곳의 소개에만 근거한 내용, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보다. 2026년 12월 10일 기준으로 썼다. 깡깡이마을 공식 누리집은 조사 때 열리지 않아(인증서 오류) 한국관광공사·부산시 영문 안내와 언론 보도를 근거로 삼았다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 일본인 조선소에서 시작해 수리조선소 마을이 되고 예술마을이 된 영도 대평동의 이야기로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">깡깡이마을은 부산 영도구 대평동 일대를 가리킨다. 자갈치시장과 영도대교, 남항대교 맞은편에 있고, 땅 모양이 버선을 닮았다고 소개된다(한국관광공사·부산시 영문 안내). 배 표면에 붙은 녹슨 페인트와 조개껍데기를 망치로 두드려 벗길 때 ‘깡깡’ 소리가 난다고 해서 이 작업을 깡깡이라 부르고, 이 일을 하던 여성 노동자를 ‘깡깡이 아지매’라 한다. 지금은 수리조선소 마을이면서, 마을 곳곳에 공공예술 작품과 안내센터·박물관이 들어선 ‘깡깡이예술마을’이기도 하다. 영도대교, 흰여울문화마을, 태종대, 국립해양박물관은 따로 정리한 자료가 있으니, 이 장에서는 깡깡이마을을 영도 이야기의 한 갈래로만 연결한다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>부산광역시 영도구 대평동. 영도다리를 건너 오른쪽(한국관광공사). 영도에는 지하철이 없다(주간경향)</td></tr>
+        <tr><th scope="row">이름</th><td>배의 녹과 부착물을 망치로 칠 때 나는 ‘깡깡’ 소리에서 왔다. 한창때는 소리가 산복도로까지 들렸다고 소개된다(한국관광공사)</td></tr>
+        <tr><th scope="row">속담</th><td>“대평동에서 못 고치는 배는 없다”(부산시 영문 안내)</td></tr>
+        <tr><th scope="row">핵심 산업</th><td>선박 수리. 새 배를 만드는 조선보다 고치는 수리조선이 중심이다(주간경향)</td></tr>
+        <tr><th scope="row">수리조선소 수</th><td>자료마다 ‘십여 곳’, ‘8곳’ 등으로 다르다(3절 표 참고) <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">공공예술</th><td>벽화 ‘우리 모두의 어머니’(2017) 등 작품, 안내센터, 마을박물관, 선박체험관</td></tr>
+        <tr><th scope="row">영문 표기</th><td>KANGKANGEE Arts Village(부산시·한국관광공사 영문)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">이 마을의 이야기는 땅을 메우고 조선소가 들어서며 시작되었다. 아래 연표에서 연도가 자료마다 다른 곳에는 <span class="tag">확인</span>을 붙였다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">개항과 조선소의 시작</th></tr>
+        <tr><td class="year">1876</td><td>개항. 이후 선박 수요가 늘었다고 소개된다(블로그 정리, 단일 출처) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1887 또는 1910 이후</td><td>일본인이 영도에 ‘다나카 조선소’를 세웠다. 설립 연도를 1887년으로 쓴 자료(블로그)와 1910년 병합 뒤 최초의 근대식 조선소로 쓴 자료(한국관광공사)가 엇갈린다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1916</td><td>매축공사로 땅이 조성되었다(한국관광공사). 블로그는 1916~1926년 매립 기간에 조선소와 수리업이 집중되었다고 쓴다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1887~1937</td><td>종업원 5인 이상 일본인 조선소가 30여 곳이었다고 소개된다(블로그, 단일 출처) <span class="tag">확인</span></td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">해방과 수리조선의 전성기</th></tr>
+        <tr><td class="year">해방 뒤</td><td>시설을 불하받은 업체들이 조선업을 이었고 점차 수리조선 중심이 되었다(한국관광공사). 피난민이 판잣집을 짓고 정착했다(디자인정글)</td></tr>
+        <tr><td class="year">1970~80년대</td><td>원양어업 붐. 수리조선 전성기, ‘부산 조선업의 메카’로 불렸다(한국관광공사·디자인정글)</td></tr>
+        <tr><td class="year">1980년대 이후</td><td>쇠퇴. 1997년 IMF가 쇠퇴를 앞당겼다(agenda21). 울산·거제에 밀려 수리조선 위주가 되었다(주간경향)</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">예술마을과 오늘</th></tr>
+        <tr><td class="year">2015~2016</td><td>부산시 ‘상상예술마을’ 공모 선정(agenda21) 또는 도시재생 뉴딜 사업 선정(디자인정글). 2016년 본격 추진(ktriptips) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2017</td><td>벽화 ‘우리 모두의 어머니’(대동대교맨션). 10월 26~28일 공공예술 페스티벌(부산시 영문 공지)</td></tr>
+        <tr><td class="year">2018</td><td>영도도선 복원 사업, 문체부 추가 지원, 8월 선박체험관 시범 운영</td></tr>
+        <tr><td class="year">2026</td><td>4월 보도: 40년 넘게 일한 이복순(73)씨는 수백 명이던 깡깡이 아지매가 반 넘게 줄고 외국인 노동자로 채워졌다고 말했다(헤럴드경제)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/sunset-aerial.jpg" width="1400" height="1050" loading="lazy" alt="해질녘 하늘에서 본 포구, 정박한 배들과 조선소, 건너편 시가지와 산 위로 지는 해">
+    <figcaption>해질녘 하늘에서 본 포구. 정박한 배들과 조선소가 보이고, 건너편 시가지와 산 위로 해가 진다. 이 마을은 이렇게 바다와 시가지 사이에 놓여 있다.
+      <span class="credit">사진: 제작: 써머트리, 임성환; 발행: 부산광역시 관광정책과 · 공공누리 제1유형 · 2024</span></figcaption>
+  </figure>
+
+  <h3 id="s2-1">전환점 1. 일본인 조선소와 매축: 바다가 땅이 되고 배를 고치는 곳이 되다</h3>
+  <p class="col">개항 뒤 선박 수요가 늘자 일본인이 영도에 조선소를 세웠고, 1916년 무렵 매축공사로 땅이 만들어지면서 조선소와 수리업이 이곳에 모였다고 소개된다. 이 마을 이야기의 줄기는 ‘일제강점기에 일본인 조선소가 들어선 땅’이라는 데서 출발한다. 다만 다나카 조선소의 설립 연도는 1887년설과 1910년 이후설이 엇갈리고, ‘한국 최초의 근대식 조선소’라는 평가도 한국관광공사 영문 안내와 블로그가 근거를 달리해 확정하지 못한다 <span class="tag">확인</span>. <strong>지금 남은 것:</strong> 수리조선소와 부품 공장이 모인 땅의 모양, 그리고 안내센터와 박물관이 쓰는 1900년대 초 일제 양식 건물(agenda21).</p>
+
+  <h3 id="s2-2">전환점 2. 해방과 불하: 조선에서 수리조선으로</h3>
+  <p class="col">해방 뒤 일본인이 남긴 시설을 불하받은 업체들이 조선업을 이어 갔고, 차츰 새 배를 만드는 일보다 고치는 일이 중심이 되었다. 피난민이 판잣집을 짓고 정착해 마을의 노동력이 되었다고 한다. <strong>왜:</strong> 큰 배를 새로 짓는 조선업은 뒤에 울산·거제로 쏠렸고, 영도에는 고치는 일이 남았다. <strong>지금 남은 것:</strong> “대평동에서 못 고치는 배는 없다”는 말과, 배를 뭍에 올려 고치는 풍경.</p>
+
+  <h3 id="s2-3">전환점 3. 1970~80년대 전성기와 쇠퇴</h3>
+  <p class="col">원양어업이 번성하던 1970~80년대에 먼 바다에 나갔다 온 배가 이곳으로 와 수리를 받았다. 소리는 산복도로까지 들렸다고 소개된다. 이후 1980년대에 쇠퇴했고 1997년 IMF가 쇠퇴를 가속했다. 러시아 선박 수리로 한동안 활기를 되찾았으나, 러시아-우크라이나 전쟁 뒤 입항이 끊겨 조선소가 멈추고 빈집이 늘었다고 디자인정글은 쓴다. <strong>지금 남은 것:</strong> 가동 중인 수리조선소들과 비어 가는 건물. agenda21은 건물의 71.9%가 노후했다고 쓴다.</p>
+
+  <h3 id="s2-4">전환점 4. 예술마을 사업(2015년 무렵~): 산업 현장을 기억하는 방식</h3>
+  <p class="col">쇠퇴하는 산업 마을을 되살리려고 부산시가 공모 사업을 벌였고, 깡깡이마을이 선정되었다. 영도구가 토지와 건물을 사서 고쳤고, 문체부가 2018년 추가 지원을 했으며, 문화예술 플랜비와 대평동마을회 등이 사업에 참여했다고 소개된다(agenda21·디자인정글). <strong>왜:</strong> 일하는 마을을 없애지 않고, 그 노동의 기억을 작품과 박물관으로 남기려 했다. <strong>지금 남은 것:</strong> 벽화와 설치 작품, 안내센터, 생활문화센터(마을박물관), 선박체험관, 해상투어.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 다나카 조선소와 예술마을 사업</h4>
+    <p>다나카 조선소 설립은 1887년(블로그, 단일 출처)과 1910년 병합 뒤(한국관광공사)로 엇갈린다. 예술마을 사업의 출발도 ‘2015년 상상예술마을 공모 선정’(agenda21), ‘2015년 도시재생 뉴딜 사업 선정’(디자인정글), ‘2016년 본격 추진’(ktriptips)으로 표현이 다르며, 같은 사업의 다른 표현인지 조사 범위에서는 확정하지 못했다. 손님에게는 “2015~2016년 무렵”으로 말하고 연도를 단정하지 않는다.</p>
+  </div>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. ‘깡깡이’라는 이름과 깡깡이 아지매의 노동</h3>
+  <p class="col">깡깡이는 배 표면에 붙은 녹슨 페인트와 조개껍데기를 망치로 두드려 벗기는 일, 또는 그때 나는 소리다. 헤럴드경제는 해면·홍합 같은 부착물을 떼어 내는 일이라고 설명한다. 서울신문은 깡깡이 아지매를 자갈치 아지매, 재첩국 아지매와 함께 ‘3대 아지매’로 소개하며, 이들이 선체 표면과 탱크 안쪽의 녹을 망치로 직접 떼어 냈다고 쓴다. 주간경향은 ‘추운 겨울 선체의 녹을 떼던 여성들’이라고 소개한다. 위험도 컸다. 부산일보(2011)는 비계(‘아시바’)에서 일하다 다치는 사고를 전한다.</p>
+  <figure>
+    <img src="photos/alley-gears.jpg" width="1400" height="933" loading="lazy" alt="회색 공장 벽을 따라 난 골목에 놓인 녹슨 큰 톱니바퀴와 기계 부품">
+    <figcaption>회색 공장 벽을 따라 난 골목에 녹슨 큰 톱니바퀴와 기계 부품이 놓여 있다. 이 마을이 기계와 쇠로 일하는 곳임을 보여 준다.
+      <span class="credit">사진: 제작·발행: 부산광역시 · 공공누리 제1유형 · 2017</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">알려진 것</th><th scope="col">내용</th><th scope="col">근거와 한계</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">하던 일</th><td>선체 표면과 탱크 내부의 녹을 망치로 직접 제거</td><td>서울신문(2021). 구체 작업 방식은 더 확인하지 못함</td></tr>
+        <tr><th scope="row">임금</th><td>전시된 월급명세서에서 당시 대기업 회사원의 약 2배</td><td>서울신문. 연도는 기사에 없음</td></tr>
+        <tr><th scope="row">위험</th><td>비계에서 일하다 다치는 사고</td><td>부산일보(2011). 구체 통계는 찾지 못함 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">누가</th><td>여성이 중심이었다고 소개된다</td><td>‘여성만 했다’고 단정할 근거는 부족하다. 말할 때는 “여성 노동자가 많았다고 소개된다” 정도로 한다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">오늘</th><td>수백 명이던 아지매가 반 넘게 줄고 외국인 노동자로 채워졌다</td><td>헤럴드경제(2026. 4.), 이복순(73)씨 구술 한 건</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">이 노동은 전시로도 소개되었다. 서울신문에 따르면 국립민속박물관 특별전 “부산, 바다와 뭍의 나들목”(2021)에서 월급명세서와 1970년대 최민식 사진이 전시되었고, 이어 부산박물관에서도 열렸다. 부산근현대역사관은 문진우의 1983년 사진 ‘영도 수리조선 깡깡이 작업 현장’을 공공누리 제4유형(변경금지)으로 공개한다. 영도 아지매들의 구술을 모은 자료는 이 조사에서 찾지 못했다.</p>
+
+  <h3 id="s3-2">주제 2. 근대 조선소의 시작: 근거의 한계</h3>
+  <p class="col">‘한국 최초의 근대식 조선소’라는 말은 자주 쓰이지만 근거가 얇다. 한국관광공사 영문 안내는 ‘Korea’s first modern shipyard’라고 쓰고, 블로그는 엔진 동력선을 처음 보급했다는 이유를 든다. agenda21은 ‘late 19th century, Korea’s first motorized ship’이라고 쓴다. 학술 근거는 확인하지 못했다. 그래서 손님에게는 “일본인이 세운 근대식 조선소가 이곳에서 시작했다고 소개된다” 정도로 말하는 편이 안전하다 <span class="tag">확인</span>.</p>
+  <div class="note col">
+    <h4>‘대풍포’ 이름은 단정하지 않는다</h4>
+    <p>한 블로그는 대평동의 옛 이름을 ‘풍발포 또는 대풍포’라 소개하며, 바람이 잔잔하길 바라며 대평동으로 바뀌었다고 쓴다. 그러나 한자 표기와 뜻, 매립 시기에 대한 공식 문헌 근거는 이 조사에서 찾지 못했다. 한자를 풀어 말하지 않는다 <span class="tag">확인 필요</span>.</p>
+  </div>
+
+  <h3 id="s3-3">주제 3. 수리조선 산업의 생태계</h3>
+  <p class="col">수리조선소 한 곳만으로 배가 고쳐지지는 않는다. 용접·도장·기계·전기 같은 공업사와 부품업체가 마을에 함께 모여 있다는 점이 ‘못 고치는 배가 없다’는 말의 바탕으로 소개된다. 다만 그 수는 발표마다 다르다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">출처</th><th scope="col">수리조선소</th><th scope="col">공업사·부품업체</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">ktriptips</th><td>십여 곳</td><td>200여 개</td></tr>
+        <tr><th scope="row">부산시 영문</th><td>10여 곳</td><td>200여 개</td></tr>
+        <tr><th scope="row">한국관광공사(2023. 2. 기준)</th><td>8곳</td><td>260여 개</td></tr>
+        <tr><th scope="row">agenda21</th><td>8곳 잔존, 건물 71.9% 노후</td><td>(수치 없음)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 수리조선소·부품업체 수</h4>
+    <p>‘십여 곳’과 ‘8곳’, ‘200여 개’와 ‘260여 개’는 발표 시점과 집계 기준이 달라 보인다. 가장 최신의 공식 수치는 확인하지 못했다. 손님에게는 “여덟 곳에서 십여 곳 정도로 소개된다”로 말하고 숫자를 단정하지 않는다 <span class="tag">확인</span>.</p>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/ship-slipway.jpg" width="1400" height="933" loading="lazy" alt="뭍 위 받침대에 올려진 커다란 배의 뱃머리와 주변 작업 설비">
+      <figcaption>뭍 위 받침대에 올려진 커다란 배의 뱃머리. 아래쪽은 붉은 칠이고 주변에 작업 설비가 있다.
+        <span class="credit">사진: 제작·발행: 부산광역시 · 공공누리 제1유형 · 2017</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/ship-repair.jpg" width="1400" height="933" loading="lazy" alt="물가에 정박한 녹슨 어선과 노란 장비, 뒤쪽 고층 건물">
+      <figcaption>물가에 정박해 녹슨 선체를 드러낸 어선과 노란 장비. 바로 뒤에 고층 건물이 보인다.
+        <span class="credit">사진: 제작: 하이픈그룹; 발행: 부산관광공사 글로벌마케팅팀 · 공공누리 제1유형 · 2024</span></figcaption>
+    </figure>
+  </div>
+  <p class="col">두 사진 모두 ‘수리 중인 배’의 모습이다. 큰 배는 물 밖으로 올려 아래쪽을 손보고, 작은 배는 물가에서 선체의 녹을 드러낸 채 작업을 기다린다.</p>
+
+  <h3 id="s3-4">주제 4. 예술마을 사업과 공공예술</h3>
+  <p class="col">예술마을 사업의 주체는 부산시, 영도구, 문체부, 문화예술 플랜비, 영도문화도시센터, 사단법인 대평동마을회 등으로 소개된다(agenda21). 계획 예산은 유로로 표기되어, 공공예술 45만, 마을박물관 54만, 도선 복원 12만 유로 등이다. 총사업비는 약 280만 유로로 표기되나 원화 환산과 원문은 확인하지 못했다 <span class="tag">확인</span>.</p>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">대상</th><th scope="col">알려진 내용</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">벽화 ‘우리 모두의 어머니’</th><td>2017년, 대동대교맨션. 주간경향 제목은 ‘엄마의 얼굴’. 작가는 확인하지 못했다</td><td>디자인정글, 주간경향</td></tr>
+        <tr><th scope="row">‘페인팅 시티’ 연작</th><td>‘페인팅 시티_동명기술창고’, ‘페인팅 시티, 도선장 가는 길’</td><td>디자인정글</td></tr>
+        <tr><th scope="row">‘그때 왜 그랬어요’ · ‘바다의 추억’</th><td>앞의 작품은 바다 쪽에서 더 잘 보인다고 소개된다. 뒤의 작품은 조타기를 가상으로 체험한다</td><td>한국관광공사</td></tr>
+        <tr><th scope="row">해상투어 유람선</th><td>외관 디자인은 태국 디자이너 루킷 쿠완하와테</td><td>한국관광공사</td></tr>
+        <tr><th scope="row">깡깡이생활문화센터</th><td>마을 소유 폐유치원을 고쳐 마을박물관과 대평마을다방으로 쓴다. 디딤틀(족장·비계) 등 장비와 생활사 물건을 전시한다고 소개된다</td><td>디자인정글, 한국관광공사</td></tr>
+        <tr><th scope="row">선박체험관</th><td>예인선을 고쳐 만들었고, 실제 망치로 녹슨 닻을 두드려 볼 수 있다. 대평동 봉래장 위치. 2018. 8. 31. 시범 운영</td><td>한국관광공사, news1</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/painted-boat.jpg" width="1400" height="933" loading="lazy" alt="선체에 알록달록한 그림을 입히고 타이어를 둘러 단 흰 배가 물가에 떠 있고 뒤로 아파트가 보인다">
+    <figcaption>선체에 알록달록한 그림을 입히고 타이어를 둘러 단 흰 배가 물가에 떠 있다. 뒤로 아파트가 보인다. 사진 제목은 ‘깡깡이 예술마을’이다.
+      <span class="credit">사진: 제작: 하이픈그룹; 발행: 부산관광공사 글로벌마케팅팀 · 공공누리 제1유형 · 2024</span></figcaption>
+  </figure>
+  <p class="col">위 사진의 배가 해상투어 유람선인지는 출처에 적혀 있지 않으므로 단정하지 않는다.</p>
+
+  <h3 id="s3-5">주제 5. 대평동 도선: 다리가 생기기 전의 길</h3>
+  <p class="col">영도다리가 놓이기 전, 영도와 육지 사이는 배가 이었다. 한겨레(2008)에 따르면 1890년 영도 주민이 돈을 모아 나룻배 뱃길을 열었고, 1901년에는 일본인이 별도 뱃길을 냈으며(지금 통통배의 시초), 1910년에는 디젤선이 등장했다. 나룻배 수익은 옥성학교(지금의 영도초)의 운영에 쓰였다. 1934년 영도다리가 개통하면서 주민의 나룻배는 사라지고 일본인 쪽 노선이 지금의 노선으로 이어졌다고 한다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">구간</th><td>대평동 도선장 ↔ 자갈치(남포동). 버스로는 10분 넘게 걸리는 거리를 배로는 약 5분(한겨레 2008)</td></tr>
+        <tr><th scope="row">부산일보 2011</th><td>취재 때 남포동 도선장에 통통배가 없었고, 어릴 때 편도 30원이었다고 전한다</td></tr>
+        <tr><th scope="row">복원</th><td>2018년 영도도선 복원 사업(agenda21)</td></tr>
+        <tr><th scope="row">현재 운항</th><td>운항 여부·요금·시간표를 최신 자료에서 확인하지 못했다 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">영도대교의 개통과 도개 이야기는 별도 자료에서 다룬다. 이 장에서는 “다리 이전에는 배가 이 마을과 자갈치를 이었다”는 한 줄로만 연결한다.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">영도대교를 건너 대평동에 들어가, 마을 입구의 안내센터에서 시작해 골목과 공공예술, 물가를 거치는 순서를 가정했다. 실제 길과 걷는 시간, 개방 여부는 출장 전에 지도와 전화로 확인한다 <span class="tag">확인 필요</span>. 조사 범위에서는 지점별 정확한 위치를 확인하지 못했으므로 보이는 것은 사진과 자료가 말하는 범위로만 적는다.</p>
+
+  <h3 id="s4-1">① 깡깡이 안내센터</h3>
+  <figure>
+    <img src="photos/info-center.jpg" width="1400" height="933" loading="lazy" alt="컨테이너로 지은 듯한 2층 건물에 깡깡이 안내센터 간판이 걸리고 계단과 주황 고깔이 놓여 있다">
+    <figcaption>컨테이너로 지은 듯한 2층 건물에 ‘깡깡이 안내센터’ 간판이 걸려 있다. 계단과 주황 고깔이 보인다.
+      <span class="credit">사진: 제작: 하이픈그룹; 발행: 부산관광공사 글로벌마케팅팀 · 공공누리 제1유형 · 2024</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> ‘깡깡이 안내센터’ 간판이 붙은 2층 건물과 계단.</li>
+    <li><strong>이어지는 이야기:</strong> 마을 소개와 투어 접수, 산업 현장이라 개별 방문보다 정기투어를 권한다는 안내(1절, 6절).</li>
+    <li><strong>다음 자리로:</strong> “이곳은 관광지이기 전에 일터입니다. 그 일터가 어떻게 시작됐는지 먼저 골목에서 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 공장 벽 골목</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 회색 공장 벽과 녹슨 톱니바퀴·기계 부품(3절 사진).</li>
+    <li><strong>이어지는 이야기:</strong> 수리조선 산업의 생태계, 공업사와 부품업체(3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “이 부품들이 어디로 가는지, 조선소 문 앞에서 볼 수 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 조선소 앞 골목</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> ‘조선’과 ‘안전 제일’ 글자가 붙은 철문, 좁은 골목, 멀리 빨간 크레인(6절 사진).</li>
+    <li><strong>이어지는 이야기:</strong> 일본인 조선소에서 수리조선소로(2절), 깡깡이 아지매의 노동(3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “문 안쪽은 일하는 곳이라 들어갈 수 없습니다. 대신 물가에서 배를 볼 수 있는 자리로 가겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 물가의 수리 중인 배</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 물가에 정박한 녹슨 선체와 장비, 뭍에 올려진 큰 배(3절 사진).</li>
+    <li><strong>이어지는 이야기:</strong> 깡깡이 소리, 수리조선소 수(3절 주제 1·3).</li>
+    <li><strong>다음 자리로:</strong> “이 노동을 마을이 어떻게 기억하는지, 예술 작품에서 이어 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 벽화와 공공예술</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 대동대교맨션의 벽화 ‘우리 모두의 어머니’와 선체에 그림을 입힌 배의 모습(3절 주제 4).</li>
+    <li><strong>이어지는 이야기:</strong> 예술마을 사업, 2015~2016년 무렵의 출발(2절 전환점 4).</li>
+    <li><strong>다음 자리로:</strong> “이 마을과 자갈치를 잇던 배 이야기로 마무리하겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 도선장(마무리)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 물 건너 자갈치 쪽 시가지. 운항 여부는 확인 필요(3절 주제 5).</li>
+    <li><strong>이어지는 이야기:</strong> 다리 이전의 나룻배, 대평동↔자갈치 약 5분.</li>
+    <li><strong>마무리:</strong> “배를 고치는 소리가 산복도로까지 들리던 마을이, 이제는 그 소리를 기억하는 마을이 되었습니다.”</li>
+  </ul>
+  <div class="note col">
+    <h4>영도 안의 다른 장소와 연결</h4>
+    <p>영도대교, 흰여울문화마을, 태종대, 국립해양박물관은 따로 정리한 자료가 있다. 깡깡이마을에서는 “영도에는 이런 일터의 얼굴도 있다”는 한두 줄로만 연결하고, 바다 풍경과 해양 문화는 각 장에 맡긴다.</p>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “왜 이 작은 마을에서는 배를 만들지 않고 고치며, 왜 그 일을 ‘깡깡이’라는 소리로 부를까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>개항 뒤 일본인 조선소가 영도에 들어서고 매축으로 땅이 만들어지며 대평동이 조선소 마을이 되었다. 해방 뒤 불하받은 업체들이 수리조선 중심으로 이어 갔고, 1970~80년대 원양어업 붐에 전성기를 누렸다. 배 표면의 녹과 조개를 망치로 두드려 떼어 내는 소리가 ‘깡깡’이어서 이 일을 깡깡이, 이 일을 한 여성들을 깡깡이 아지매라 부른다. 쇠퇴한 뒤에는 예술마을 사업으로 그 노동을 기억하는 마을이 되었다. (근거: 2절, 3절 주제 1)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여기는 영도 대평동, 깡깡이마을입니다. 배를 새로 만드는 곳이 아니라 고치는 마을이에요. 배 표면의 녹을 망치로 두드릴 때 ‘깡깡’ 소리가 난다고 해서 이 일을 깡깡이라고 부릅니다. 그 일을 하던 여성들이 깡깡이 아지매이고, 지금은 이 소리를 기억하는 예술마을이 되었습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“여기가 영도 대평동입니다. 건너편이 자갈치시장이고, 바로 눈앞에 크고 작은 배들이 물이 아니라 땅 위에 올라와 있죠. 이 마을은 배를 고치는 마을입니다. 이곳에서는 ‘대평동에서 못 고치는 배는 없다’는 말이 전해 옵니다. <span class="tag">줄일 때 생략</span> 옛 이름이 대풍포였다고 소개하는 글도 있지만, 한자와 뜻은 아직 확인되지 않아 말씀드리지 않겠습니다.</p>
+    <p>이야기는 일제강점기로 거슬러 올라갑니다. 개항 뒤 일본인이 영도에 조선소를 세웠고, 1916년 무렵에는 바다를 메운 땅에 조선소와 수리업이 모였습니다. 최초의 근대식 조선소였다는 이야기가 있지만 연도는 자료마다 달라서 ‘이곳에서 시작했다고 소개된다’ 정도로만 말씀드립니다. 해방 뒤에는 일본인이 남긴 시설을 업체들이 이어받았고, 점차 새 배를 만드는 일보다 고치는 일이 중심이 되었습니다.</p>
+    <p>1970~80년대에는 원양어업이 번성해서 이곳이 가장 바빴습니다. 한창때는 망치 소리가 산복도로까지 들렸다고 합니다. 배의 녹과 조개껍데기를 망치로 두드려 떼는 일을 ‘깡깡이’라고 하고, 그 일을 하던 여성들을 ‘깡깡이 아지매’라고 부릅니다. <span class="tag">줄일 때 생략</span> 자갈치 아지매, 재첩국 아지매와 함께 부산의 3대 아지매로 소개되기도 합니다.</p>
+    <p>하지만 1980년대에 쇠퇴했고, 1997년 IMF가 더 큰 타격을 주었습니다. 오늘날에도 일하시는 분들이 계시지만, 올해 보도에는 수백 명이던 아지매가 절반 넘게 줄고 그 자리를 외국인 노동자가 채우고 있다고 했습니다.</p>
+    <p>그래서 부산시가 2015년 무렵 예술마을 사업을 시작했습니다. 산업 현장을 없애지 않고 그 노동을 기억하자는 겁니다. 그래서 이 마을에는 안내센터, 마을박물관, 벽화와 공공예술이 있습니다. 여기는 지금도 일하는 곳이니, 조선소 안쪽은 들어가지 않고 사진도 일하시는 분이 나오지 않게 조심해 주세요.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>깡깡이가 무슨 뜻인가요?</td><td>배 표면의 녹과 조개껍데기를 망치로 두드려 벗길 때 나는 ‘깡깡’ 소리, 또는 그 일입니다.</td><td>지금도 그렇게 하나요? → 이 조사에서는 현재 작업 방식을 확인하지 못했다. “예전에 이렇게 했다고 소개된다”로 말한다.</td></tr>
+        <tr><td>지금도 배를 고치나요?</td><td>수리조선소 8곳에서 십여 곳이 가동 중이라고 소개되는데, 숫자는 자료마다 다릅니다.</td><td>정확히 몇 곳? → 최신 공식 수치를 확인하지 못했다. 숫자를 단정하지 않는다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>한국 최초의 조선소인가요?</td><td>일본인이 세운 근대식 조선소가 이곳에서 시작했다고 소개됩니다. ‘최초’의 근거는 약합니다.</td><td>언제 세웠나요? → 1887년설과 1910년 이후설이 엇갈려 확정하지 못한다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>아지매는 지금도 일하시나요?</td><td>2026년 보도에 따르면 수백 명이던 아지매가 반 넘게 줄고 외국인 노동자가 채우고 있습니다.</td><td>왜 줄었나요? → 보도는 40년 넘게 일한 이복순(73)씨의 말을 전한다. 구체 원인 통계는 찾지 못했다.</td></tr>
+        <tr><td>혼자 가도 되나요?</td><td>산업 현장이라 개별 방문보다 정기투어를 권한다는 안내가 있습니다(공식 투어 안내를 인용한 검색 요약).</td><td>정기투어 요금은? → 2023년 2월 기준 한국관광공사 자료를 쓰되 최신 확인이 필요하다(6절) <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>배를 탈 수 있나요?</td><td>해상투어 유람선이 있고 남항 일대를 20분 정도 돈다고 소개됩니다.</td><td>도선(통통배)은? → 대평동↔자갈치 약 5분이라는 2008년 기사가 있으나 현재 운항은 확인하지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">식사를 뺀 예정 60분 코스를 가정하고, 40분만 남은 경우를 함께 준비한다. 지점별 시간은 모두 가정이며 실제 동선은 출장 전에 확인한다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 60분(가정)</th><th scope="col">20분 단축, 40분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤→⑥</td><td>①→③→④. 공장 벽 골목(②), 공공예술(⑤), 도선장(⑥)은 생략</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>④ 물가에서 수리 중인 배를 보며</td><td>① 안내센터 앞에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>대풍포 이름, 3대 아지매, 도선, 예산·사업 주체</td></tr>
+        <tr><th scope="row">남길 이야기</th><td>2절 전환점 4개, 3절 주제 1·4</td><td>깡깡이의 뜻, 수리조선 마을, 2026년의 아지매 감소</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>산업유산</td><td>③ 조선소 앞 골목, ④ 물가</td><td>일본인 조선소, 불하, 수리조선, 부품업체 생태계</td></tr>
+        <tr><td>공공예술·사진</td><td>⑤ 벽화와 공공예술, ① 안내센터</td><td>예술마을 사업, 벽화 ‘우리 모두의 어머니’, 선체에 그림을 입힌 배</td></tr>
+        <tr><td>가족</td><td>선박체험관(대평동 봉래장), 해상투어</td><td>망치로 닻 두드려 보기, 깡깡이 소리. 12세 미만은 보호자 동반이라는 조건 <span class="tag">확인 필요</span></td></tr>
+        <tr><td>짧은 일정</td><td>① 안내센터 → ④ 물가</td><td>깡깡이의 뜻과 아지매 한 가지만</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천</h3>
+  <ul class="col">
+    <li>하차 위치와 대형 차량 진입 가능 여부는 확인하지 못했다. 안내센터는 주차가 불가하다는 안내가 있다(ktriptips, 시점 불명) <span class="tag">확인 필요</span>.</li>
+    <li>재집결 장소는 가정이다. 안내센터 앞을 집결지로 삼고, 단체에게 시간과 장소를 먼저 말해 준다.</li>
+    <li>화장실 위치는 확인하지 못했다 <span class="tag">확인 필요</span>. 출발 전에 안내센터에서 확인한다.</li>
+    <li>비 오는 날은 바깥 지점을 줄이고 마을박물관·선박체험관 위주로 옮기는 것을 가이드 판단으로 고려한다. 기상특보 때는 해상투어가 취소된다는 안내가 있다(검색 요약) <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-4">작업 중인 조선소: 안전과 촬영 예절</h3>
+  <figure>
+    <img src="photos/shipyard-gate.jpg" width="1400" height="933" loading="lazy" alt="조선과 안전 제일 글자와 안전 표지가 붙은 푸른 철문, 옆의 좁은 골목과 영도조선 간판 건물, 뒤로 빨간 크레인">
+    <figcaption>‘조선’과 ‘안전 제일’ 글자, 안전 표지가 붙은 푸른 철문. 옆 좁은 골목에 ‘영도조선’ 간판이 붙은 건물이 있고 뒤로 빨간 크레인이 보인다.
+      <span class="credit">사진: 제작·발행: 부산광역시 · 공공누리 제1유형 · 2017</span></figcaption>
+  </figure>
+  <p class="col">조선소 작업장과 촬영 규정의 구체 문구는 확인하지 못했다. 아래는 근거 있는 규정이 아니라 가이드의 판단 수준의 원칙이다.</p>
+  <ul class="col">
+    <li><strong>일하는 사람을 존중한다:</strong> 이곳은 관광지이기 전에 지금도 가동 중인 일터다. 작업자의 얼굴이 정면으로 나오게 찍지 않고, 가까이서 찍을 때는 먼저 양해를 구한다.</li>
+    <li><strong>출입 금지 구역에 들어가지 않는다:</strong> ‘안전 제일’ 표지가 붙은 철문 안쪽, 뭍에 올려진 배 밑과 비계 근처에는 들어가지 않는다. 안쪽에서 보고 싶다는 요청이 있으면 정기투어나 공식 안내를 따르게 한다. 산업 현장이라 개별 방문보다 정기투어를 권한다는 안내가 있다(검색 요약) <span class="tag">확인 필요</span>.</li>
+    <li><strong>소리와 길을 비운다:</strong> 단체가 좁은 골목을 막지 않게 줄지어 서고, 큰 소리로 말하지 않는다. 지게차와 트럭이 오갈 수 있다.</li>
+    <li><strong>드론과 장비:</strong> 드론이나 삼각대 사용 가능 여부는 확인하지 못했다. 쓰지 않도록 안내하는 편이 안전하다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-5">운영 정보</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><td>안내센터 주소</td><td>대평북로 36(우 49039). 다른 자료에는 대평로 42(대평동2가)도 있다 <span class="tag">확인 필요</span></td><td>ktriptips, 한국관광공사 영문</td><td>2026-12-10</td></tr>
+        <tr><td>안내센터 전화</td><td>051-418-3336. 051-418-1863은 생활문화센터 또는 예전 번호로 소개된다 <span class="tag">확인 필요</span></td><td>ktriptips, 검색 요약</td><td>2026-12-10</td></tr>
+        <tr><td>안내센터 운영</td><td>10:00~17:00(점심 12~13시), 월요일 휴무, 입장 무료. 시점 불명 <span class="tag">확인 필요</span></td><td>ktriptips, 한국관광공사 영문</td><td>2026-12-10</td></tr>
+        <tr><td>정기투어</td><td>주말만, 사전예약제. 해상 13·14·15시(20분, 6,000원), 마을 14:20(40분, 6,000원), 통합 14:00(70분, 1만 원, 음료 포함). 2023년 2월 기준 <span class="tag">확인 필요</span></td><td>한국관광공사 한국어 기사</td><td>2026-12-10</td></tr>
+        <tr><td>투어 조건</td><td>유람선은 실물 신분증 필수, 만 12세 미만 보호자 동반(영문은 13세 미만), 기상특보 때 취소, 평일은 10인 이상 단체 예약(월요일 제외). 공식 투어 페이지를 인용한 검색 요약 <span class="tag">확인 필요</span></td><td>공식 누리집(조사 때 열리지 않음)</td><td>2026-12-10</td></tr>
+        <tr><td>유람선·도선 현재 운항</td><td>현재 운항 여부와 요금·시간표를 확인하지 못했다 <span class="tag">확인 필요</span></td><td>안내센터 051-418-3336에 전화</td><td>2026-12-10</td></tr>
+        <tr><td>교통</td><td>영도에는 지하철이 없다. 지하철 1호선 남포역에서 걸어서 약 18분(검색 요약). 2017년 안내는 남포역 6번 출구에서 버스 6번 영도전화국 하차 후 도보 7분이다 <span class="tag">확인 필요</span></td><td>부산시 영문(2017), 주간경향</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 안내센터와 투어 요금</h4>
+    <p>안내센터 주소는 ‘대평북로 36’과 ‘대평로 42’로, 전화는 051-418-3336과 051-418-1863으로 엇갈린다. 투어 요금도 한국관광공사 한국어 기사(해상 6,000원)와 ktriptips(마을투어 시설이용료 6,000원, 마을 입장료 무료), 한국관광공사 영문(무료 입장 표기)이 다르고 통합투어 요금도 출처마다 다르다. 출장 전에 안내센터에 전화해 최종 확인한다.</p>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>깡깡이마을 · 깡깡이예술마을</td><td>KANGKANGEE Arts Village (Kkangkkangi)</td></tr>
+        <tr><td>깡깡이 아지매</td><td>Kkangkkangi Ajuma (women workers who chipped rust off hulls)</td></tr>
+        <tr><td>수리조선소</td><td>Ship repair yard</td></tr>
+        <tr><td>수리조선</td><td>Ship repair (industry)</td></tr>
+        <tr><td>조선소 · 조선업</td><td>Shipyard · Shipbuilding</td></tr>
+        <tr><td>불하</td><td>Disposal of vested property</td></tr>
+        <tr><td>안내센터</td><td>Information Center</td></tr>
+        <tr><td>생활문화센터 · 마을박물관</td><td>Living Culture Center · Village Museum</td></tr>
+        <tr><td>해상투어 · 마을투어 · 통합투어</td><td>Sea Tour · Village Tour · Combined Tour</td></tr>
+        <tr><td>공공예술</td><td>Public art</td></tr>
+        <tr><td>도선 · 통통배</td><td>Ferry boat · Small motor ferry</td></tr>
+        <tr><td>비계</td><td>Scaffolding</td></tr>
+        <tr><td>선체의 녹을 떼어 냄</td><td>Chipping rust off a ship’s hull</td></tr>
+        <tr><td>물양장</td><td>Small quay (for unloading)</td></tr>
+        <tr><td>원양어업</td><td>Deep-sea fishing</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">로마자 ‘Kkangkkangi’는 문화체육관광부 표기법식이고, 민간과 검색 결과에서는 Ganggangi, Kangkangee 등이 섞여 쓰인다. 부산시·한국관광공사 영문은 ‘Kangkangee’를 쓴다. 생활문화센터의 공식 영문명은 확인하지 못했다.</p>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. ‘깡깡이’는 무슨 뜻이고, 깡깡이 아지매는 누구인가?</summary>
+    <p>배 표면의 녹슨 페인트와 조개 같은 부착물을 망치로 두드려 벗길 때 나는 ‘깡깡’ 소리, 또는 그 일이다. 그 일을 한 여성 노동자가 깡깡이 아지매이고, 자갈치·재첩국 아지매와 함께 ‘3대 아지매’로 소개된다. 여성만 했다고 단정할 근거는 부족하다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>2. 이 마을이 수리조선소 마을이 된 과정을 시대순으로 말해 보자.</summary>
+    <p>개항 뒤 일본인 조선소(설립 연도 1887년설·1910년 이후설) → 1916년 무렵 매축으로 땅 조성 → 해방 뒤 시설을 불하받은 업체들이 수리조선 중심으로 → 1970~80년대 원양어업 붐으로 전성기 → 1980년대 쇠퇴, 1997년 IMF. (근거: 2절)</p>
+  </details>
+  <details class="col">
+    <summary>3. 수리조선소가 몇 곳인지 물으면 어떻게 답하는가?</summary>
+    <p>‘십여 곳’(ktriptips·부산시 영문)과 ‘8곳’(한국관광공사 2023·agenda21)으로 자료마다 달라 숫자를 단정하지 않고 “여덟 곳에서 십여 곳 정도로 소개된다”고 답한다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>4. 예술마을 사업에서 생긴 것을 세 가지 이상 들어 보자.</summary>
+    <p>벽화 ‘우리 모두의 어머니’(2017), 깡깡이 안내센터, 깡깡이생활문화센터(마을박물관·대평마을다방), 선박체험관, 해상투어 유람선, ‘페인팅 시티’ 등 공공예술 작품. (근거: 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>5. 조선소 앞에서 손님이 사진을 찍겠다고 하면 무엇을 말해 주는가?</summary>
+    <p>지금도 가동 중인 일터이므로 작업자 얼굴이 정면으로 나오지 않게 하고, 철문 안쪽 등 출입 금지 구역에는 들어가지 않으며, 좁은 골목을 막지 않는다. 구체 규정은 확인하지 못해 가이드 판단 수준의 안내다. (근거: 6절)</p>
+  </details>
+  <details class="col">
+    <summary>6. ‘대풍포’에 대해 물으면 어떻게 답하는가?</summary>
+    <p>한 블로그가 옛 이름을 ‘풍발포 또는 대풍포’라 소개하지만, 한자와 뜻의 공식 근거를 확인하지 못했다고 밝히고 한자를 풀지 않는다. (근거: 3절 주제 2의 ‘대풍포’ 노트)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문에 <span class="tag">확인</span>으로 표시했다. 공식 누리집(kangkangee.com)은 조사 때 인증서 오류로 열리지 않았다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">주장</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><td>위치, 이름(깡깡 소리), 수리조선소 수, 운영 정보</td><td><a href="https://www.ktriptips.com/kor/tourspot/2554070">ktriptips ‘깡깡이마을’</a></td></tr>
+        <tr><td>속담, 수리조선소 수, 2017 공공예술 페스티벌</td><td><a href="https://www.busan.go.kr/eng/bsnews01/1154120">부산시 영문 안내(2017)</a></td></tr>
+        <tr><td>다나카 조선소(1910 이후), 1916 매축, 수리조선소 8곳·부품업체 260여 개, 투어 요금(2023. 2. 기준), 유람선, 선박체험관</td><td><a href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=3f8fe6f5-8674-4dd8-ba2e-a33ea0177052">한국관광공사 한국어 안내</a> · <a href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=246d77d8-85f8-4b56-a2d1-d63e050176b8">한국관광공사(깡깡이 이름)</a></td></tr>
+        <tr><td>볼거리, 안내센터 운영 정보, 영문 표기</td><td><a href="https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=199645">한국관광공사 영문</a></td></tr>
+        <tr><td>사업 주체·예산(유로), IMF, 도선 복원, 일제 양식 건물</td><td><a href="https://obs.agenda21culture.net/en/good-practices/kangkangee-arts-village-project-kav">agenda21 Kangkangee Arts Village Project</a></td></tr>
+        <tr><td>해방 뒤 정착, 벽화·작품, 러시아 선박 수리, 사업 선정(2015)</td><td><a href="https://design.co.kr/article/139550/">디자인정글</a></td></tr>
+        <tr><td>수리조선 위주, 영도 지하철 없음, ‘엄마의 얼굴’</td><td><a href="https://weekly.khan.co.kr/article/202501080600041">주간경향(2025. 1.)</a></td></tr>
+        <tr><td>깡깡이 아지매 현황(2026. 4.), 부착물 제거</td><td><a href="https://www.heraldk.com/article/2026042722515555521">헤럴드경제(2026. 4. 27.)</a></td></tr>
+        <tr><td>3대 아지매, 월급명세서, 전시</td><td><a href="https://m.seoul.co.kr/news/2021/07/05/20210705024005">서울신문(2021. 7. 5.)</a></td></tr>
+        <tr><td>비계 사고</td><td><a href="https://www.busan.com/view/busan/view.php?code=20110216000197">부산일보(2011. 2. 17.)</a></td></tr>
+        <tr><td>대평동 도선(1890~1934)</td><td><a href="https://hangyo.com/news/article.html?no=57340">한겨레(2008)</a></td></tr>
+        <tr><td>1983 수리조선 깡깡이 작업 현장 사진</td><td><a href="https://www.busan.go.kr/mmch/archiv/1701782?curPage=68">부산근현대역사관(공공누리 제4유형)</a></td></tr>
+        <tr><td>선박체험관 시범 운영(2018. 8. 31.)</td><td><a href="https://www.news1.kr/amp/local/busan-gyeongnam/3414277">news1(제목·캡션만 확인)</a></td></tr>
+        <tr><td>다나카 조선소 1887, 대풍포(약한 근거)</td><td><a href="https://busanstory.tistory.com/95">블로그 ‘busanstory’</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 모두 부산관광아카이브에서 받았고, 공공누리 이용 조건에 따라 제공처와 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>하늘에서 본 깡깡이마을과 수리조선소</td><td>제작: 써머트리, 임성환; 발행: 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA007445&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>해질녘 대평동 포구</td><td>제작: 써머트리, 임성환; 발행: 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA007446&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>녹슨 기계 부품이 놓인 골목</td><td>제작·발행: 부산광역시</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA006103&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>뭍에 올린 배</td><td>제작·발행: 부산광역시</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA006106&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>수리 중인 어선</td><td>제작: 하이픈그룹; 발행: 부산관광공사 글로벌마케팅팀</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA011859&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>그림을 입힌 배</td><td>제작: 하이픈그룹; 발행: 부산관광공사 글로벌마케팅팀</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA011858&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>깡깡이 안내센터</td><td>제작: 하이픈그룹; 발행: 부산관광공사 글로벌마케팅팀</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA011869&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>조선소 철문과 골목</td><td>제작·발행: 부산광역시</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA006104&amp;menuCd=36">부산관광아카이브</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 부산 깡깡이마을</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

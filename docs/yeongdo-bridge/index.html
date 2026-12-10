@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="yeongdo-bridge">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgxonrr">
+<script src="../app/data.js?v=mxgxonrr" defer></script>
+<script src="../app/app.js?v=mxgxonrr" defer></script>
+<title>영도대교 — 관광가이드 교육자료 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 범어사 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">영도대교</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="yeongdo-bridge">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">자동차가 오가는 큰 다리가 왜 한쪽을 하늘로 들어 올렸다가, 47년 동안 멈췄다가, 다시 들어 올리게 되었을까?</h1>
+  <p class="g-lede">머리 사진에서 비스듬히 들린 상판과 그 아래 흰 물살을 내며 지나가는 배를 먼저 본다. 이 다리가 ‘건너는 다리’이면서 ‘배에게 길을 내주는 다리’라는 사실이 한 장면에 다 들어 있다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>1934년: 영도와 부산 본토를 잇는 다리가 개통되었다.</span></summary><p>개통 때 이름은 ‘부산대교’였고 시민은 ‘영도다리’라 불렀다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>일엽식 도개교: 한쪽 끝의 축을 중심으로 상판 한 경간을 통째로 들어 올려 큰 배를 통과시킨다.</span></summary><p>도개 구간은 31.3m다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>피란민의 만남의 장소: 한국전쟁 때 헤어진 가족이 “영도다리에서 만나자”고 약속했고, 다리 아래에는 점바치 골목이 생겼다.</span></summary></details></li><li><details><summary><span class="g-num soft">4</span><span>1966년 중단, 2013년 복원: 교통량 증가와 상수도관 설치로 도개가 멈췄고, 47년 만인 2013년 11월 27일 복원 개통식에서 다시 들어 올렸다.</span></summary></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 영도대교는 섬과 뭍을 이어 온 1934년 도개교로, 피란 시절의 기억을 품고 2013년 도개 기능을 되찾았으나 2026년 10월부터 도개를 잠정 멈춘 다리다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 부산</p>
+  <h1>영도대교<small>섬과 뭍을 잇고, 피란민을 만나게 하고, 다시 들어 올린 다리</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1400" height="786" alt="높은 곳에서 본 영도대교, 한쪽 상판이 비스듬히 들려 있고 그 아래로 배가 흰 물살을 내며 지나간다">
+    <figcaption>높은 곳에서 본 영도대교. 한쪽 상판이 비스듬히 들려 있고, 그 아래로 배가 흰 물살을 내며 지나간다. 뒤로 아치 모양의 다리와 시가지가 보인다.
+      <span class="credit">사진: 제작: 부산광역시 시민사진기자 정을호; 발행: 부산광역시 · 공공누리 제1유형 · 2018</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 날짜가 달라 단정하지 말아야 할 내용, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보다. 2026년 12월 10일 기준으로 썼다. 이 날짜까지 도개(다리 들기)는 2026년 10월 10일부터 잠정 중단된 상태이고, 재개 공지는 확인하지 못했다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 1934년 개통, 피란민의 만남의 장소, 2013년 복원이라는 세 장면으로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">영도대교는 부산 중구 중앙동·남포동 쪽 뭍과 영도구 대교동을 잇는 다리다. 한쪽 상판만 들어 올리는 일엽식 도개교이고, 국내 최초의 도개교로 소개된다. 일제강점기인 1934년에 놓였고, 한국전쟁 때는 흩어진 가족이 “영도다리에서 만나자”고 약속하던 곳으로 기억된다. 1966년에 도개가 멈췄다가 2013년 복원 공사를 거쳐 47년 만에 다시 들어 올려졌다. 그러나 2026년 10월 10일부터는 구동설비 이상 징후로 도개 행사가 잠정 중단되어 있다. 차량과 사람의 통행은 정상이다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>부산 중구(중앙동·남포동 쪽) ↔ 영도구 대교동. 주소는 영도구 태종로 46으로 안내된다(비짓부산)</td></tr>
+        <tr><th scope="row">형식</th><td>한쪽 상판만 들어 올리는 일엽식 도개교. 국내 최초의 도개교로 소개된다</td></tr>
+        <tr><th scope="row">개통</th><td>1934년. 달은 11월 23일과 3월로 자료가 엇갈린다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">길이·폭</th><td>복원 뒤 길이 약 214.7m, 너비 25.3m, 왕복 6차로(한국민족문화대백과). 옛 다리 폭은 18.3m</td></tr>
+        <tr><th scope="row">도개 구간</th><td>육지 쪽 31.3m. 2013년 부산시 안내는 590t, 약 75도까지 약 2분이라고 적었다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">지정</th><td>2006년 11월 25일 부산시 기념물 제56호. 국가유산청 지정은 아니다</td></tr>
+        <tr><th scope="row">현재 상태</th><td>도개 행사 2026년 10월 10일부터 잠정 중단, 재개 날짜 미공지. 통행은 정상. 입장 무료, 상시 개방</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">개통과 도개의 시절</th></tr>
+        <tr><td class="year">1931. 3. 8.</td><td>착공. 공사에 3년 7개월이 걸렸고, 총공사비는 700만 8천 원, 연인원 약 43만 8천 명이 동원되었다고 소개된다(한국건설산업연구원)</td></tr>
+        <tr><td class="year">1934</td><td>개통. 11월 23일이라는 자료와 3월이라는 자료가 있다 <span class="tag">확인</span>. 개통식에는 부산·김해·밀양 등에서 약 6만 명이 모였다고 보도되었다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1934~1966</td><td>하루 2~7차례 상판을 들어 올림. 도개교 방식은 배의 통행을 지키려는 해운업계의 반대 때문에 채택되었다고 소개된다</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">피란과 도개 중단</th></tr>
+        <tr><td class="year">1950~1953</td><td>한국전쟁. 흩어진 가족이 “영도다리에서 만나자”고 약속하는 만남의 장소가 되었고, 다리 아래에 점바치(점쟁이) 골목이 생겼다</td></tr>
+        <tr><td class="year">1966. 9.</td><td>도개 중단. 교통량 증가와 다리 아래 상수도관 설치 때문이라는 설명이 많다(백과는 도개 기계 노후도 함께 꼽는다)</td></tr>
+        <tr><td class="year">1980</td><td>새 연륙교 ‘부산대교’ 개통. 이때 옛 다리가 ‘영도대교’라는 이름을 공식으로 얻었다 <span class="tag">확인</span></td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">복원과 도개 재개</th></tr>
+        <tr><td class="year">2003</td><td>안전 점검에서 위험 판정을 받았다고 보도되었다</td></tr>
+        <tr><td class="year">2006. 11. 25.</td><td>부산시 기념물 제56호로 지정</td></tr>
+        <tr><td class="year">2007~2013</td><td>복원 사업. 2010~2011년 옛 교량 철거·확장, 2013년 12월 31일 준공(백과). 착수·철거 시점과 비용은 자료마다 다르다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2013. 11. 27.</td><td>복원 개통식. 47년 만에 다시 상판을 들어 올렸다. 이튿날부터 매일 낮 12시에 15분 도개</td></tr>
+        <tr><td class="year">이후</td><td>매일 14시 도개로 바뀐 뒤, 평소에는 토요일 14:00~14:15 도개. 2025년 여름 폭염으로 낮 도개가 자주 취소되자 토요일 야간(20:00) 도개를 시도했다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2026. 10. 10.</td><td>구동설비 이상 징후로 도개 잠정 중단. 정밀점검·정비 뒤 재개한다고만 알려졌고, 12월 10일 현재 재개 공지를 확인하지 못했다 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">전환점 1. 섬과 뭍 사이에 다리가 놓이다: 1934년</h3>
+  <p class="col">영도는 옛 이름이 절영도(絶影島)인 섬이다. 1931년 착공한 다리는 1934년 개통되어 영도와 부산 본토를 처음으로 이었다. 일제가 영도의 조선소 물류와 대륙 보급 수송에 이 다리를 활용했고 한국인 노동이 동원되었다고 소개된다. 이 말은 빼지 말고 함께 전한다. 배가 드나드는 물길 위에 다리를 놓아야 했기 때문에 한쪽 상판을 들어 올리는 도개교로 지어졌다. <strong>지금 남은 것:</strong> 같은 자리, 같은 일엽식 도개 구조(복원 때 폭과 차로는 넓어졌다).</p>
+
+  <h3 id="s2-2">전환점 2. 피란민의 만남의 장소: 1950~1953년</h3>
+  <p class="col">한국전쟁 때 부산은 피란수도였다. 피난길에 흩어진 가족은 “영도다리에서 만나자”고 약속했고, 다리는 ‘제1호 만남의 광장’으로 불렸다고 한다. 다리 아래와 근처 남포동에는 피란민을 상대로 한 점집이 모여 점바치 골목이 되었다. 이 이야기는 일화와 보도로 널리 전해지며, 3절에서 숫자와 함께 다시 본다. <strong>해설의 줄기:</strong> 이 다리는 공학 구조물이기 전에 한 세대의 기억이다. <strong>지금 남은 것:</strong> 점바치 골목 자체는 거의 사라지고, 다리 아래의 ‘영도 점바치 골목 기록관’과 영도 쪽 노래비가 이야기를 이어 준다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s2-3">전환점 3. 도개가 멈추다: 1966년</h3>
+  <p class="col">1966년 9월 도개가 멈췄다. 자동차가 늘어나 다리를 자주 막기 어려워졌고, 다리 아래에 상수도관이 설치된 것이 이유로 꼽힌다. 그 뒤 47년 동안 이 다리는 들리지 않는 다리로 지냈다. 1980년 새 다리 ‘부산대교’가 영도 봉래동과 중구 중앙동 사이에 놓이면서 영도의 교통 부담이 나뉘었고, 옛 다리는 영도대교라는 이름을 공식으로 얻었다. <strong>지금 남은 것:</strong> 두 이름. 공식 이름은 영도대교, 시민의 입에서는 여전히 영도다리다.</p>
+
+  <h3 id="s2-4">전환점 4. 철거 대신 복원: 2006~2013년</h3>
+  <p class="col">다리가 낡아 위험하다는 판정이 나왔지만 부산은 철거 대신 2006년 기념물 지정과 복원을 택했다. 옛 교량을 철거하고 폭을 넓혀 왕복 6차로로 다시 지었고, 2013년 11월 27일 복원 개통식에서 47년 만에 상판이 올라갔다. 공사비는 롯데가 부산롯데타운 개발과 연계해 기부했다는 설명이 널리 있다 <span class="tag">확인</span>. <strong>지금 남은 것:</strong> 도개 장치가 달린 다리, 그리고 유지·점검이 계속 필요한 구동설비.</p>
+  <figure>
+    <img src="photos/old-bridge-2008.jpg" width="1280" height="960" loading="lazy" alt="2008년 바다 쪽에서 본 복원 공사 전의 옛 다리, 회색 콘크리트 교각이 줄지어 서 있다">
+    <figcaption>2008년 바다 쪽에서 본 복원 공사 전의 옛 다리. 회색 콘크리트 교각이 늘어서 있다. 지금의 다리와 견주어 보면 복원 전후가 읽힌다.
+      <span class="credit">사진: Seongryong Hong · CC BY 3.0 · 2008</span></figcaption>
+  </figure>
+
+  <h3 id="s2-5">전환점 5. 다시 멈춘 도개: 2026년</h3>
+  <p class="col">복원 뒤 도개는 매일 낮 12시 15분으로 시작해 매일 14시, 이어 평소 토요일 14:00로 바뀌었다. 2026년 7월 25일과 8월에는 매주 토요일 20:00~20:15 야간 도개를 했고 9월부터 토요일 14:00 재개를 예고했다. 그러다 10월 10일부터 구동설비 이상 징후로 도개가 잠정 중단되었다. 정밀점검과 정비가 끝나야 재개되며 날짜는 알려지지 않았다. <strong>지금 남은 것:</strong> 다리는 쓸 수 있지만 상판이 올라가는 장면은 보지 못할 수 있다. 일정 짤 때 이 점이 가장 큰 변수다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 섬과 뭍을 이은 첫 다리와 도개의 원리</h3>
+  <p class="col">영도대교는 한쪽 끝의 회전축을 중심으로 한 경간 전체를 위로 들어 올리는 일엽도개교(single-leaf bascule)다. 한국건설산업연구원은 압록강철교에 이어 국내 두 번째 가동교라고 설명하고, 부산시와 언론은 국내 최초의 도개교로 소개한다. 두 표현은 기준이 다르게 보이므로 손님에게는 “우리나라에서 상판을 들어 올리는 도개교의 대표 사례”처럼 말하는 편이 안전하다 <span class="tag">확인</span>. 도개 구간은 육지 쪽 31.3m이고, 1,000t급 배가 지나갈 수 있게 올렸다고 한다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/raised-top.jpg" width="1400" height="787" loading="lazy" alt="바로 위에서 내려다본 다리, 들린 상판 때문에 생긴 틈 양쪽으로 배가 지나가는 청록색 바다">
+      <figcaption>바로 위에서 내려다본 모습. 상판이 들려 생긴 틈 양쪽 청록색 바다로 배가 지나간다.
+        <span class="credit">사진: 제작: 부산광역시 시민사진기자 정을호; 발행: 부산광역시 · 공공누리 제1유형</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/raised-boats.jpg" width="1400" height="786" loading="lazy" alt="들린 상판 아래 물길로 여러 척의 배가 지나가는 장면과 뒤쪽의 아치 다리와 시가지">
+      <figcaption>들린 상판 아래 물길로 배가 여러 척 지난다. 뒤로 아치 다리와 시가지가 보인다(2018).
+        <span class="credit">사진: 제작: 부산광역시 시민사진기자 정을호; 발행: 부산광역시 · 공공누리 제1유형 · 2018</span></figcaption>
+    </figure>
+  </div>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">구분</th><th scope="col">1934년 원래 다리</th><th scope="col">복원 뒤</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">길이</th><td>약 214.6m</td><td>약 214.7m</td></tr>
+        <tr><th scope="row">폭</th><td>18.3m(왕복 4차로)</td><td>25.3m(왕복 6차로)</td></tr>
+        <tr><th scope="row">도개 구간</th><td>육지 쪽 31.3m</td><td>31.3m</td></tr>
+        <tr><th scope="row">올림·내림</th><td>올리는 데 약 4분, 내리는 데 약 2분(2013년 재개 행사 때 보도)</td><td>같음</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 길이·폭, 도개 각도</h4>
+    <p>원래 다리는 길이 214.6m·폭 18.3m·높이 7.2m(서울신문 2013)나 214.63m(한국건설산업연구원)로 적힌다. 복원 뒤는 214.7m·25.3m(백과)가 많지만 214.8m로 적은 기사도 있다. 부산시 영문 안내에 214.7m와 폭 18m가 함께 나오는 것은 복원 뒤 길이와 옛 폭을 섞은 것으로 보인다. 도개 각도는 75도(부산시 영문, 코리아헤럴드)와 약 70도(건설산업연구원, 옛 다리 설명)가 있다. 손님에게는 “약 70~75도”로 말하고 숫자를 단정하지 않는다.</p>
+  </div>
+  <figure>
+    <img src="photos/fishing-boats.jpg" width="1920" height="1280" loading="lazy" alt="앞쪽 부두에 정박한 어선들 너머로 낮게 놓인 다리와 시가지, 뒤쪽으로 산">
+    <figcaption>앞쪽 부두에 어선들이 정박해 있고, 그 너머로 다리가 낮게 놓여 있다. 이 물길이 다리를 들어 올려야 했던 이유와 닿는다(2024).
+      <span class="credit">사진: S h y numis · CC BY 4.0 · 2024</span></figcaption>
+  </figure>
+  <p class="col">왜 굳이 들어 올리는 방식이었을까. 해운업계가 배의 통행을 가로막는다며 낮은 고정 다리에 반대했기 때문이라고 소개된다. 일본인 설계자 등 설계·시공 주체는 이번 자료에서 확인하지 못했다. 일제강점기에 건설되었다는 사실까지만 쓴다.</p>
+
+  <h3 id="s3-2">주제 2. 피란민의 만남의 장소: “영도다리에서 만나자”</h3>
+  <p class="col">한국전쟁 중 흩어진 가족이 “영도다리에서 만나자”고 약속했다는 이야기는 부산의 피란 시절을 대표하는 일화다. 끝내 만나지 못한 사람의 사연까지 전해지지만 이는 일화 수준이므로 “이렇게 전해집니다”라고 말한다. 이 이야기에 노래 ‘굳세어라 금순아’가 따라붙는다. 현인이 불렀고 강사랑이 작사, 박시춘이 작곡했으며, 흥남부두에서 헤어진 가족을 그리는 내용이다. 제목만 언급하고 가사는 인용하지 않는다. 가수 현인의 노래비와 동상이 영도 쪽 다리 끝 경찰서 인근에 있다고 보도되었으나 정확한 위치는 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+  <p class="col">점바치는 점쟁이의 경상도 말이다. 6·25 때 남포동 영도다리 아래에 피란민을 상대로 한 점집이 모여 처음에는 노점, 나중에는 판잣집으로 자리 잡았다고 부산시가 2019년 소개했다. 규모는 자료마다 다르다. 지금은 골목이 거의 사라졌고, 다리 아래 ‘영도 점바치 골목 기록관’에서 과거를 볼 수 있다. 2026년 야간 도개 행사에서는 점바치 골목을 디지털로 재현한 체험이 있었다고 보도되었다.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 점바치 점집 수</h4>
+    <p>전성기 점집 수를 부산시 2019년 글은 50곳 넘는다고 하고, 노컷뉴스 2014년 기사는 50여 곳, 트윅 2014년 기사는 80여 곳이라고 적었다. 2014년 기사는 남은 곳을 2~3곳으로 전한다. 손님에게는 “많을 때 수십 곳”이라고만 말한다.</p>
+  </div>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">주제</th><th scope="col">확인된 것</th><th scope="col">말할 때 주의</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">만남의 장소</th><td>여러 보도가 ‘이산가족 만남의 장소’로 소개</td><td>일화이므로 전해진다고 표현</td></tr>
+        <tr><th scope="row">점바치 골목</th><td>부산시 2019년 글이 형성 과정과 쇠퇴, 기록관을 소개</td><td>점집 수는 자료마다 다름</td></tr>
+        <tr><th scope="row">굳세어라 금순아</th><td>현인 노래, 강사랑 작사, 박시춘 작곡. 1953년 발표(검색 요약)</td><td>가사 전문은 말하지 않고 제목만 언급</td></tr>
+        <tr><th scope="row">노래비·동상</th><td>영도 쪽 다리 끝 경찰서 인근(2014년 보도)</td><td>정확한 위치는 현장 전 확인</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-3">주제 3. 철거 대신 복원: 2013년 재개통</h3>
+  <p class="col">복원은 낡은 다리를 헐고 새로 짓되 도개 기능을 되살리는 일이었다. 옛 교량을 철거하고 폭을 18.3m에서 25.3m로 넓혀 왕복 6차로로 만들었다. 복원 개통식은 2013년 11월 27일 14시 자갈치시장 옆에서 열렸고 당일 통행이 막혔다. 기관장과 시민 5천여 명이 참석했고 구경까지 합쳐 약 7만 명이라는 보도가 있는 반면 노컷뉴스는 주변 관중 2,000여 명으로 적었다. 이튿날부터 매일 낮 12시에 15분씩 도개했다.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 복원 공사 시기·비용, 개통식 인원, 부산대교 길이, 개명 연도, 개통일</h4>
+    <p><strong>복원 공사 시기:</strong> 부산시 영문은 2007년 착공 뒤 6년 공사, 코리아헤럴드는 2010년 철거·복원 시작, 백과는 2011년 4월~11월 구교량 철거·확장, 노컷뉴스는 4년 공사로 적는다. 손님에게는 “2007년 무렵 사업이 시작되어 2013년에 끝났다” 정도로 말한다.</p>
+    <p><strong>복원 비용:</strong> 롯데가 전액 1,100억 원을 기부했다는 설명(2026년 영도다리축제 홍보부스)과 2010년 보도의 1,000억 원이 엇갈린다. 한국전력과 롯데가 수중 전력구 이설비 184억 7천만 원을 놓고 소송했다는 보도도 있다(검색 요약).</p>
+    <p><strong>개통식 인원:</strong> 위 본문의 5천 명·7만 명·2,000명은 집계 기준이 다르다.</p>
+    <p><strong>부산대교 길이:</strong> 한국민족문화대백과는 길이 841m·폭 20m·1980년 완공, 한국관광공사 영문은 694m로 적는다.</p>
+    <p><strong>개명 연도:</strong> 1980년 부산대교 개통 때 영도대교로 개명했다는 설명이 백과 기준이고, 부산시 영문 검색 요약의 1982년은 근거가 약하다.</p>
+    <p><strong>개통일:</strong> 1934년은 일치하나 11월 23일(건설산업연구원, 부산시 영문)과 3월 준공·개통(백과)으로 갈린다.</p>
+  </div>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">이름</th><th scope="col">무엇을 가리키나</th><th scope="col">비고</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">영도다리</th><td>시민이 부르는 이름. 1934년 개통 때부터 쓰였다</td><td>피란 시절 이야기·축제 이름에 쓰임</td></tr>
+        <tr><th scope="row">부산대교(1934)</th><td>개통 당시 공식 이름</td><td>1980년 새 다리에 이름을 넘김</td></tr>
+        <tr><th scope="row">영도대교</th><td>1980년 이후 공식 이름</td><td>옆 새 다리가 ‘부산대교’</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-4">주제 4. 도개 운영의 변화와 2026년 중단</h3>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr><td class="year">2013. 11. 28.~</td><td>매일 12:00, 15분(부산시 영문, 코리아헤럴드)</td></tr>
+        <tr><td class="year">2015~2019</td><td>매일 14:00, 15분(백과, 2019년 부산시 글)</td></tr>
+        <tr><td class="year">2025년 여름</td><td>낮 폭염으로 취소가 잦아 토요일 야간(20:00) 도개를 시도 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2026. 7. 25.~8월</td><td>매주 토요일 20:00~20:15 야간 도개. 주차 불가, 대중교통 이용 안내</td></tr>
+        <tr><td class="year">2026. 9.~</td><td>토요일 14:00~14:15 재개 예정으로 공지</td></tr>
+        <tr><td class="year">2026. 10. 10.~</td><td>구동설비 이상 징후로 잠정 중단. 재개 날짜 미공지</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">매일에서 주 1회(토요일)로 바뀐 시점의 공지는 이번에 찾지 못했다 <span class="tag">확인 필요</span>. 중단 전 평소 운영은 토요일 14:00~14:15 약 15분이었고 도개 중에는 차량을 통제하며 악천후에는 취소되었다. 2026년 10월 중단 소식은 KNN과 YTN 보도로 확인했고, 재개는 전문업체의 정밀점검과 정비 뒤라고만 알려졌다. 12월 10일 현재 재개 공지는 찾지 못했다.</p>
+  <figure>
+    <img src="photos/raised-crowd.jpg" width="1400" height="933" loading="lazy" alt="다리 위에서 빨간 철골 사이로 높이 들린 상판을 구경하는 많은 사람들">
+    <figcaption>다리 위에서 빨간 철골 사이로 높이 들린 상판을 구경하는 사람들(2024). 도개가 이어지던 때의 구경 풍경이다.
+      <span class="credit">사진: 제작: 써머트리, 임성환; 발행: 부산광역시 관광정책과 · 공공누리 제1유형 · 2024</span></figcaption>
+  </figure>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">남포동 쪽 다리 입구에서 시작해 관람 자리, 영도 쪽 노래비·점바치 기록, 롯데백화점 옥상으로 이어지는 순서를 가정했다. 지점별 시간과 순서는 가정이고 실제 걷는 거리·출구는 출장 전에 지도로 확인한다 <span class="tag">확인 필요</span>. 남포역 6·8번 출구에서 도보 약 4분이라고 안내된다(비짓부산).</p>
+
+  <h3 id="s4-1">① 남포동 쪽 다리 입구</h3>
+  <figure>
+    <img src="photos/nameplate.jpg" width="1280" height="853" loading="lazy" alt="다리 입구 돌기둥에 붙은 影島大橋 한자 이름표와 그 아래 안내판, 빨간 난간">
+    <figcaption>다리 입구 돌기둥에 붙은 ‘影島大橋’ 한자 이름표와 그 아래 안내판. 옆으로 빨간 난간이 이어진다(2020).
+      <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2020</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 돌기둥의 한자 이름표와 안내판, 빨간 난간.</li>
+    <li><strong>이어지는 이야기:</strong> 두 이름, 영도다리와 영도대교(3절 주제 3), 1934년 개통(2절).</li>
+    <li><strong>다음 자리로:</strong> “이름은 이 다리를 영도대교라 쓰지만 부산 사람들은 영도다리라고 부릅니다. 이 다리가 하늘로 올라가던 자리를 보러 갑니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 관람 자리: 다리 위 보행로</h3>
+  <figure>
+    <img src="photos/raised-front.jpg" width="1400" height="933" loading="lazy" alt="정면에서 본 높이 들린 회색 상판과 빨간 철골, 앞쪽의 사람들과 버스">
+    <figcaption>정면에서 본 높이 들린 회색 상판과 빨간 철골. 앞쪽에 인파와 버스가 보인다(2024).
+      <span class="credit">사진: 제작: 써머트리, 임성환; 발행: 부산광역시 관광정책과 · 공공누리 제1유형 · 2024</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 도개 구간의 상판 경계, 빨간 철골. 도개가 가능한 때는 상판이 이 사진처럼 올라간다.</li>
+    <li><strong>이어지는 이야기:</strong> 일엽식 도개 구조(3절 주제 1), 1966년 중단과 2013년 복원(2절). 도개가 중단된 날이면 이 자리에서 사진 대신 구조를 설명한다(6절 대안).</li>
+    <li><strong>다음 자리로:</strong> “이 다리가 오래 이야기로 남은 건 올라가서만이 아닙니다. 영도 쪽으로 건너가서 피란 시절 흔적을 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 다리 건너 영도 쪽: 노래비와 점바치 기록</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 영도 쪽 다리 끝 근처의 현인 노래비·동상, 다리 아래 점바치 골목 기록관. 두 곳의 정확한 위치와 운영시간은 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>이어지는 이야기:</strong> “영도다리에서 만나자”와 ‘굳세어라 금순아’, 점바치 골목(2절 전환점 2, 3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “이 다리의 앞뒤 풍경을 한눈에 보려면 높은 곳으로 올라가야 합니다. 남포동으로 돌아가 롯데백화점 옥상을 확인하겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 롯데백화점 광복점 옥상(근거 범위에서)</h3>
+  <figure>
+    <img src="photos/night-view.jpg" width="1920" height="1280" loading="lazy" alt="해질녘 높은 곳에서 본 다리와 불 켜진 도로, 왼쪽의 항구에 정박한 배들과 고층 건물">
+    <figcaption>해질녘 높은 곳에서 본 다리와 불 켜진 도로. 왼쪽으로 항구의 배들과 고층 건물이 보인다. 촬영 위치는 자료에 없다(2020).
+      <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2020</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 높은 곳에서 본 다리와 항구, 시가지. 2010년 보도는 11층 옥상 전망대(2009년 12월 17일 개장)를 소개했고, 현재 층별 안내에는 13층 전망대로 표기되어 있다 <span class="tag">확인 필요</span>. 최신 위치·무료 여부·운영시간은 확인하지 못했다.</li>
+    <li><strong>이어지는 이야기:</strong> 복원 공사비를 롯데가 기부했다는 설명(3절 주제 3). 이 자리는 도개를 위에서 보기 좋다는 개인 후기가 있을 뿐이다. 도개가 중단된 지금은 다리 전경 감상으로 대신한다.</li>
+    <li><strong>마무리:</strong> “뭍에서 섬으로, 피란민의 기억으로, 그리고 다시 올라간 다리까지. 이 다리 하나에 부산의 80년이 들어 있습니다.”</li>
+  </ul>
+  <div class="note col">
+    <h4>다른 곳과 이어 말하기</h4>
+    <p>영도대교는 부산 해설의 연결 지점이다. 바로 옆 자갈치시장은 피란 시절 이야기와, 영도 쪽 깡깡이마을은 조선소 이야기와, 흰여울문화마을은 피난민 정착 마을 이야기와, 태종대와 국립해양박물관은 영도와 바다 이야기와 이어진다. 각각은 별도 자료를 본다.</p>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “자동차가 오가는 큰 다리가 왜 한쪽을 하늘로 들어 올렸다가, 47년 동안 멈췄다가, 다시 들어 올리게 되었을까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>1934년 영도와 뭍을 잇는 다리를 놓으면서 배가 지나가야 하는 물길 때문에 한쪽 상판을 들어 올리는 도개교로 지었다. 한국전쟁 때는 흩어진 가족이 “영도다리에서 만나자”고 약속하던 곳이 되었다. 1966년 교통량 증가와 상수도관 설치로 도개가 멈췄고, 낡은 다리를 철거하지 않고 2006년 지정·복원해 2013년 11월 27일 47년 만에 다시 들어 올렸다. 다만 2026년 10월 10일부터는 구동설비 이상 징후로 도개가 잠정 중단되어 있다. (근거: 2절, 3절 주제 1·3·4)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“지금 건너시는 이 다리가 영도다리입니다. 공식 이름은 영도대교고요. 1934년에 놓인 이 다리는 한쪽 상판이 하늘로 올라가는 도개교입니다. 그런데 이 다리가 유명한 건 올라가서만이 아닙니다. 한국전쟁 때 헤어진 가족들이 ‘영도다리에서 만나자’고 약속하던 곳이어서입니다. 지금은 안전 점검 때문에 상판이 올라가는 모습을 잠시 볼 수 없지만, 이 다리가 가진 이야기는 그대로입니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“영도는 원래 섬입니다. 옛 이름은 절영도라고 합니다. 1934년에 이 섬과 부산 본토를 잇는 다리가 처음 놓였습니다. 배가 드나드는 물길 위의 다리라서 한쪽 상판을 들어 올리는 도개교로 지었습니다. 한쪽 끝의 축을 중심으로 31미터가 넘는 상판을 통째로 올립니다. <span class="tag">줄일 때 생략</span> 이 다리를 놓을 때 일제가 영도 조선소의 물류와 대륙 보급 수송에 활용했고, 한국인 노동이 동원되었다고 알려져 있습니다.</p>
+    <p>이 다리가 사람들 가슴에 남은 것은 한국전쟁 때문입니다. 부산은 피란수도였고, 전국에서 사람들이 몰려왔습니다. 피난길에 가족과 헤어진 사람들은 ‘영도다리에서 만나자’고 약속했다고 합니다. 그래서 이 다리를 제1호 만남의 광장이라고도 부릅니다. 이렇게 전해집니다. <span class="tag">줄일 때 생략</span> 다리 아래에는 피란민을 상대로 한 점집이 모여 점바치 골목이 생겼고, ‘굳세어라 금순아’라는 노래도 이 시절의 이야기와 함께 기억됩니다. 지금 점바치 골목은 거의 사라지고 기록관이 남아 있다고 합니다.</p>
+    <p>1966년에 다리는 더 이상 올라가지 않게 되었습니다. 자동차가 늘었고 다리 아래에 상수도관이 놓였기 때문이라고 합니다. 한동안 낡아서 위험하다는 판정까지 받았지만, 부산은 이 다리를 헐지 않고 복원했습니다. 2013년 11월 27일, 47년 만에 상판이 다시 올라갔습니다. 폭은 넓어져서 지금은 왕복 6차로입니다.</p>
+    <p>한때는 토요일 오후 2시마다 15분씩 이 상판이 올라갔습니다. 다만 2026년 10월 10일부터 구동설비 이상 징후 때문에 도개가 잠정 중단되어 있습니다. 점검과 정비가 끝나면 다시 재개된다고 합니다. 지금은 올라가는 모습 대신, 이 다리가 배를 위해 길을 내주도록 지어졌다는 것과, 이곳에서 사람들이 기다렸다는 것을 기억해 주시면 좋겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>오늘 다리가 올라가나요?</td><td>2026년 10월 10일부터 구동설비 이상 징후로 도개가 잠정 중단되어 있습니다. 평소에는 토요일 14:00에 약 15분 올라갔습니다.</td><td>언제 다시 하나요? → 재개 날짜는 공지되지 않았고 12월 10일 현재 재개 공지는 확인하지 못했다. 방문 전 부산시설공단 051-780-0094에 확인한다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>왜 한동안 안 올리다 다시 올리나요?</td><td>1966년 교통량 증가와 상수도관 설치로 멈췄고, 2013년 복원하면서 47년 만에 다시 올렸습니다.</td><td>왜 철거하지 않았나? → 2006년 부산시 기념물로 지정되었고 복원을 택했다. 철거·복원 논의의 상세 경위는 자료를 못 찾았다.</td></tr>
+        <tr><td>왜 영도다리와 영도대교, 두 이름인가요?</td><td>개통 때 이름은 부산대교였고 시민은 영도다리라 불렀습니다. 1980년 새 다리가 부산대교가 되면서 이 다리가 영도대교라는 공식 이름을 얻었습니다.</td><td>개명이 정확히 언제? → 1980년이 백과 기준이다. 1982년이라는 근거 약한 표기도 있다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>점쟁이는 지금도 있나요?</td><td>골목은 거의 사라졌고, 다리 아래 점바치 골목 기록관에서 과거를 볼 수 있습니다.</td><td>기록관 운영시간은? → 확인하지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>일본이 지은 다리인가요?</td><td>일제강점기에 건설되었고 한국인 노동이 동원되었다고 알려져 있습니다.</td><td>설계는 누가? → 설계자와 시공사는 확인하지 못했다. 단정하지 않는다.</td></tr>
+        <tr><td>‘굳세어라 금순아’ 노래비는 어디 있나요?</td><td>영도 쪽 다리 끝 경찰서 인근에 현인 노래비와 동상이 있다고 보도되었습니다.</td><td>정확한 주소는? → 확인하지 못했다. 현장 안내판이나 지도 앱으로 확인한다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>롯데는 왜 복원에 돈을 냈나요?</td><td>롯데가 복원 공사비를 기부했다는 설명이 있습니다.</td><td>얼마? → 1,100억 원과 1,000억 원이 엇갈린다. 부산롯데타운 개발 기부채납과 연결된다는 설명이 있다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>입장료가 있나요?</td><td>없습니다. 무료이고 상시 개방입니다.</td><td>차로 가도 되나요? → 도개 행사 때는 차량을 통제했고 주차는 상시 확인하지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">자갈치시장과 묶어 도보로 다니는 60분 코스를 가정하고, 40분만 남은 경우를 함께 준비한다. 지점별 시간은 가정이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 60분(가정)</th><th scope="col">20분 단축, 40분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④</td><td>①→②. 영도 쪽(③)과 롯데 옥상(④)은 생략</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>② 다리 위 관람 자리</td><td>② 다리 위에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>일제 건설·노동 동원 부연, 점바치 골목, 노래, 롯데 기부</td></tr>
+        <tr><th scope="row">도개가 안 되는 날</th><td>② 구조 설명 5분 추가</td><td>② 구조 설명을 1분으로 줄임</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">도개 중단 때의 대안 해설</h3>
+  <p class="col">2026년 10월 10일부터 도개가 잠정 중단되어 있으므로 일정을 짤 때 ‘올라가는 다리를 본다’를 전제로 삼지 않는다. 다음 순서로 바꿔 말한다.</p>
+  <ul class="col">
+    <li>이 사진 속 모습(3절 사진)을 보여 주고 “평소 토요일 14:00에 이렇게 올라갑니다. 지금은 점검 중입니다”라고 말한다.</li>
+    <li>다리 위에서 도개 구간(육지 쪽 31.3m)의 경계를 짚어 구조를 설명한다.</li>
+    <li>이야기의 무게를 피란민의 만남의 장소, 복원 과정, 두 이름으로 옮긴다.</li>
+    <li>재개 공지가 나왔는지는 부산시설공단 051-780-0094로 방문 직전에 확인한다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-3">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>역사·전쟁</td><td>② 다리 위, ③ 영도 쪽 노래비</td><td>피란수도 부산, “영도다리에서 만나자”, 점바치 골목</td></tr>
+        <tr><td>사진</td><td>② 다리 위 정면, ④ 높은 곳(근거 범위에서)</td><td>빨간 철골, 다리 전경. 도개가 가능한 때는 토요일 14:00 전후</td></tr>
+        <tr><td>고령 손님(피란 세대 기억)</td><td>② 다리 위, 가까운 곳의 앉을 자리</td><td>“영도다리에서 만나자” 일화, 노래. 기억을 묻되 캐묻지 않는다</td></tr>
+        <tr><td>짧은 일정</td><td>① 입구, ② 다리 위</td><td>두 이름, 도개 구조, 도개 중단 상황 한 줄</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-4">하차·대기·재집결·우천</h3>
+  <ul class="col">
+    <li>대형 차량의 승하차 위치와 주차는 확인하지 못했다. 사전에 확인한다 <span class="tag">확인 필요</span>. 도개 행사 때는 차량을 통제하고 야간 행사 때는 주차 불가였다.</li>
+    <li>다리 위 보행로는 폭이 한정되어 단체가 멈춰 서 해설하기 어렵다. 입구 쪽 넓은 곳에서 먼저 설명하고 이동한다.</li>
+    <li>재집결 장소는 남포역 6·8번 출구 앞 같은 눈에 띄는 곳을 가정한다(<span class="tag">확인 필요</span>). 출구에서 다리까지 도보 약 4분이다.</li>
+    <li>우천 시 다리 위 해설은 짧게 하고, 롯데백화점 안의 실내를 확인해 쉴 곳으로 쓴다(운영 확인 필요). 악천후에는 도개도 취소되었다.</li>
+    <li>화장실·식사는 근처 자갈치시장과 남포동 상가를 이용한다고 가정하되 위치는 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-5">운영 정보</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><td>도개 현황</td><td>2026년 10월 10일부터 잠정 중단. 재개 날짜 미공지. 차량·보행 통행은 정상</td><td>KNN(2026. 10. 9.), YTN(2026. 10. 9.)</td><td>2026-12-10</td></tr>
+        <tr><td>평소 도개</td><td>토요일 14:00~14:15(약 15분). 도개 중 차량 통제, 악천후 시 취소</td><td>부산시 영문, 비짓부산</td><td>2026-12-10</td></tr>
+        <tr><td>재개 여부 문의</td><td>부산시설공단 051-780-0094(행사), 1670-8114(비짓부산 표기)</td><td>부산시 영문, 비짓부산</td><td>2026-12-10</td></tr>
+        <tr><td>입장·개방</td><td>무료, 상시 개방</td><td>비짓부산</td><td>2026-12-10</td></tr>
+        <tr><td>교통</td><td>도시철도 1호선 남포역 6·8번 출구 도보 약 4분. 영도다리 정류장 버스 6·7·8·9·17·30·71·82·85·88·113·186·190·508</td><td>비짓부산</td><td>2026-12-10</td></tr>
+        <tr><td>주차</td><td>상시 주차 정보 확인 못함 <span class="tag">확인 필요</span></td><td>부산시설공단</td><td>2026-12-10</td></tr>
+        <tr><td>점바치 골목 기록관</td><td>운영시간·입장료 확인 못함 <span class="tag">확인 필요</span></td><td>영도구청</td><td>2026-12-10</td></tr>
+        <tr><td>롯데백화점 광복점 옥상</td><td>위치(11층 또는 13층)·무료 여부 확인 못함. 영업시간은 10:30~20:00으로 검색됨 <span class="tag">확인 필요</span></td><td>롯데백화점</td><td>2026-12-10</td></tr>
+        <tr><td>영도다리축제</td><td>영도구 주최. 제34회는 2026년 10월 30일~11월 1일, 장소는 봉래동 물양장·아미르공원 일원. 관람객 약 16만 명, 문의 051-403-1862. 2027년 일정 <span class="tag">확인 필요</span></td><td>KNN(2026. 11. 3.), 영도구</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">확인일: 2026년 12월 10일. 도개 재개 여부가 가장 자주 바뀌는 정보이므로 출장 직전에 다시 확인한다.</p>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>영도대교</td><td>Yeongdo Bridge</td></tr>
+        <tr><td>영도다리</td><td>Yeongdo Bridge (local name)</td></tr>
+        <tr><td>도개교</td><td>Bascule bridge · Drawbridge</td></tr>
+        <tr><td>일엽식 도개교</td><td>Single-leaf bascule bridge</td></tr>
+        <tr><td>도개(다리 들기) 행사</td><td>Bridge-lifting event</td></tr>
+        <tr><td>부산대교</td><td>Busan Bridge</td></tr>
+        <tr><td>점바치 골목</td><td>Jeombachi Alley (fortune-tellers’ alley)</td></tr>
+        <tr><td>피란민 · 피란수도</td><td>Korean War refugees · Wartime provisional capital</td></tr>
+        <tr><td>이산가족</td><td>Separated families</td></tr>
+        <tr><td>기념물</td><td>City monument (Busan Monument)</td></tr>
+        <tr><td>복원</td><td>Restoration</td></tr>
+        <tr><td>구동설비</td><td>Drive mechanism</td></tr>
+        <tr><td>일제강점기</td><td>Japanese colonial period</td></tr>
+        <tr><td>절영도</td><td>Jeoryeongdo (old name of Yeongdo)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 영도대교는 왜 한쪽 상판을 들어 올리는 도개교로 지었나?</summary>
+    <p>배가 다니는 물길 위의 다리여서, 낮은 고정 다리에 반대한 해운업계의 입장 때문에 도개 방식이 채택되었다고 소개된다. 한쪽 끝 축을 중심으로 육지 쪽 31.3m 구간을 통째로 올리는 일엽식이다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>2. “영도다리에서 만나자”는 어떤 이야기이고, 어떻게 말해야 하나?</summary>
+    <p>한국전쟁 때 헤어진 가족이 영도다리에서 만나기로 약속했다는 이야기로, 일화이므로 “이렇게 전해집니다”라고 말한다. 다리 아래 점바치 골목도 이 시절에 생겼다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>3. 1934년부터 2026년까지 도개의 변화를 연도로 말해 보자.</summary>
+    <p>1934 개통과 도개 → 1966 도개 중단 → 2013년 11월 27일 복원 개통식으로 47년 만에 재개 → 매일 12시, 14시를 거쳐 토요일 14:00 → 2026년 10월 10일 구동설비 이상 징후로 잠정 중단. (근거: 2절 연표, 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>4. 영도다리, 영도대교, 부산대교의 관계를 설명해 보자.</summary>
+    <p>1934년 개통 때 공식 이름이 부산대교, 시민은 영도다리라 불렀다. 1980년 새 연륙교가 부산대교로 개통하면서 옛 다리가 영도대교가 되었다. 개명 연도는 1982년이라는 근거 약한 표기도 있다. (근거: 3절 주제 3 이름 표와 자료마다 다름)</p>
+  </details>
+  <details class="col">
+    <summary>5. 지금 손님이 “오늘 다리가 올라가나요?”라고 물으면 어떻게 답하나?</summary>
+    <p>2026년 10월 10일부터 구동설비 이상 징후로 잠정 중단 중이고, 12월 10일 기준 재개 공지는 확인하지 못했다고 답한다. 평소 토요일 14:00에 약 15분 올라갔다고 덧붙이고 대안 해설로 넘어간다. 방문 직전 부산시설공단에 확인한다. (근거: 6절)</p>
+  </details>
+  <details class="col">
+    <summary>6. 복원 공사에 대해 단정해서 말하면 안 되는 것은 무엇인가?</summary>
+    <p>복원 공사 시작·철거 시점과 비용(1,100억 원 대 1,000억 원)은 자료마다 다르다. “2007년 무렵 시작해 2013년에 끝났다”처럼 범위로 말한다. (근거: 3절 주제 3 자료마다 다름)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문에 <span class="tag">확인</span>으로 표시했다. 부산시 한국어 영도대교 페이지와 부산역사문화대전 영도대교 항목은 이번에 열리지 않아 쓰지 못했다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">주장</th><th scope="col">출처 링크</th></tr></thead>
+      <tbody>
+        <tr><td>위치·주소·교통·무료 개방·버스, 영문 표기</td><td><a href="https://www.visitbusan.net/v/8vjB">비짓부산 ‘영도대교’</a></td></tr>
+        <tr><td>2013년 복원 개통, 도개 구간·75도, first drawbridge</td><td><a href="https://www.busan.go.kr/eng/bsnews01/798757">부산시 영문(2013)</a></td></tr>
+        <tr><td>2026년 야간 도개, 9월 재개 예정, 관람 위치</td><td><a href="https://www.busan.go.kr/eng/bsnews01/1743033">부산시 영문(2026)</a></td></tr>
+        <tr><td>점바치 골목, 매일 14시 도개</td><td><a href="https://www.busan.go.kr/news/storyreport/view?dataNo=63632">부산시 스토리(2019. 12. 25.)</a></td></tr>
+        <tr><td>2026년 10월 도개 잠정 중단</td><td><a href="https://news.knn.co.kr/news/article/193012">KNN</a> · <a href="https://www.ytn.co.kr/_ln/0115_202610091014246722">YTN(2026. 10. 9.)</a></td></tr>
+        <tr><td>2026년 영도다리축제, 롯데 기부 설명</td><td><a href="https://news.knn.co.kr/news/article/193938">KNN(2026)</a></td></tr>
+        <tr><td>2026년 야간 도개, 점바치 디지털 재현</td><td><a href="https://www.segye.com/newsView/20260729503386">세계일보(2026. 7. 29.)</a></td></tr>
+        <tr><td>영도대교 개요, 1934년 3월, 복원, 기념물 지정일</td><td><a href="https://encykorea.aks.ac.kr/Article/E0037298">한국민족문화대백과사전 ‘영도대교’</a></td></tr>
+        <tr><td>부산대교 길이·폭, 1980년 개통과 개명</td><td><a href="https://encykorea.aks.ac.kr/Article/E0024225">한국민족문화대백과사전 ‘부산대교’</a></td></tr>
+        <tr><td>1934년 착공·준공, 공사 규모, 일엽도개교 구조, 가동교</td><td><a href="https://www.cerik.re.kr/board/debate/1401">한국건설산업연구원</a></td></tr>
+        <tr><td>2013년 복원 개통식, 기념물 제56호, 1966년 중단</td><td><a href="https://m.seoul.co.kr/news/2013/11/27/20131127800082">서울신문(2013. 11. 27.)</a> · <a href="https://www.koreaherald.com/view.php?ud=20131127000977">코리아헤럴드(2013. 11. 27.)</a></td></tr>
+        <tr><td>개통식 인파, 점바치 숫자</td><td><a href="https://www.nocutnews.co.kr/news/1162678">노컷뉴스(2014. 1. 7.)</a></td></tr>
+        <tr><td>해운업계 반대, 만남의 장소, 점바치 숫자</td><td><a href="https://www.twig24.com/news/travel-news/2014/01/09/20140109017004">트윅(2014. 1. 9.)</a></td></tr>
+        <tr><td>굳세어라 금순아, 절영도</td><td><a href="https://www.sidae.com/article/2019041009008085000">시대(2019. 4. 10.)</a></td></tr>
+        <tr><td>롯데백화점 광복점 옥상 전망대(2010)</td><td><a href="https://knnews.co.kr/news/articleView.php?idxno=884727">경남신문(2010)</a></td></tr>
+        <tr><td>전력구 이설비 소송</td><td><a href="https://m.go.seoul.co.kr/news/2010/11/16/20101116015011">서울신문(2010. 11. 16.)</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>들어 올린 영도대교와 지나는 배</td><td>제작: 부산광역시 시민사진기자 정을호; 발행: 부산광역시</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA005328&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>복원 전 옛 영도대교(2008)</td><td>Seongryong Hong</td><td><a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Busan_100_2331.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>위에서 본 도개 장면</td><td>제작: 부산광역시 시민사진기자 정을호; 발행: 부산광역시</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA005333&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>도개 중 다리 아래를 지나는 배들</td><td>제작: 부산광역시 시민사진기자 정을호; 발행: 부산광역시</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA005334&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>영도대교와 어선들</td><td>S h y numis</td><td><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Yeongdo_Bridge_and_Fishing_Boats_in_Busan%27s_Old_Downtown.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>도개를 구경하는 사람들</td><td>제작: 써머트리, 임성환; 발행: 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA007601&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>'影島大橋' 다리 이름표</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Yeongdo_Bridge_20200523_001.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>정면에서 본 들린 상판</td><td>제작: 써머트리, 임성환; 발행: 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA007600&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>영도대교 야경</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Yeongdo_Bridge_20200522_001.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 부산 영도대교</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

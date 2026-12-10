@@ -294,6 +294,13 @@
       "source": "../교육자료/modern-history/modern-history-guide.html"
     },
     {
+      "slug": "yeongdo-bridge",
+      "area": "부산",
+      "title": "영도대교",
+      "summary": "원도심과 영도를 잇는 도개교. 2026-10-10부터 도개 잠정 중단(방문 전 확인). 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
+      "source": "../교육자료/yeongdo-bridge/yeongdo-bridge-guide.html"
+    },
+    {
       "slug": "unmc",
       "area": "부산",
       "title": "재한유엔기념공원",
@@ -306,6 +313,13 @@
       "title": "흰여울문화마을",
       "summary": "영도 바닷가 절벽 위에 선 마을과 그 아래 해안 산책로. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/huinnyeoul/huinnyeoul-guide.html"
+    },
+    {
+      "slug": "kkangkkangi",
+      "area": "부산",
+      "title": "깡깡이마을",
+      "summary": "영도 대평동의 수리조선소 마을. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
+      "source": "../교육자료/kkangkkangi/kkangkkangi-guide.html"
     },
     {
       "slug": "songdo",
