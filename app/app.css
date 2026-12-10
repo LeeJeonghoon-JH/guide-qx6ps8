@@ -93,15 +93,17 @@ button { font: inherit; color: inherit; }
 .g-seg button[aria-pressed="true"] { background: var(--g-teal); color: #fff; }
 
 /* 지역 탭 6개(시안 08·09·10): 낱알 알약을 3칸씩 두 줄로. 복습은 '전체'까지 4칸+3칸. */
-.g-areas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 8px; margin: 14px 0; }
+.g-areas { display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px 8px; margin: 14px 0; }
+.g-areas button { grid-column: span 4; }
+.g-areas.k43 button, .g-areas.k44 button { grid-column: span 3; }
+.g-areas.k43 button:nth-child(n+5) { grid-column: span 4; }
 .g-areas button { min-height: 48px; border: 1px solid var(--g-line); background: #f3ece2; border-radius: 999px; font-weight: 600; font-size: 0.9375rem; cursor: pointer; padding: 2px 4px; line-height: 1.2; color: var(--g-ink); }
 /* 글자를 키워 칸이 좁아지면 수가 이름 아래로 내려간다(이름은 끊지 않는다). */
 .g-areas button .a { white-space: nowrap; }
 .g-areas button .n { font-weight: 500; display: inline-block; }
 .g-areas button[aria-pressed="true"] { background: var(--g-teal); border-color: var(--g-teal); color: #fff; }
-.g-areas.rv { grid-template-columns: repeat(12, 1fr); gap: 8px 6px; margin: 12px 0 10px; }
-.g-areas.rv button { grid-column: span 3; min-height: 44px; background: var(--g-card); font-size: 0.875rem; word-break: keep-all; }
-.g-areas.rv button:nth-child(n+5) { grid-column: span 4; }
+.g-areas.rv { gap: 8px 6px; margin: 12px 0 10px; }
+.g-areas.rv button { min-height: 44px; background: var(--g-card); font-size: 0.875rem; word-break: keep-all; }
 .g-areas.rv button[data-rarea=""] { border-color: var(--g-teal); }
 .g-areas.rv button[aria-pressed="true"] { background: var(--g-teal); color: #fff; }
 

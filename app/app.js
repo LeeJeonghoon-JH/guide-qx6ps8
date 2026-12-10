@@ -12,7 +12,9 @@
   const placeById = Object.fromEntries(D.places.map((p) => [p.id, p]));
   const placeHref = (p, sec) => url(`${p.doc}/${sec ? `#${sec}` : (p.anchor ? `#${p.anchor}` : '')}`);
   // 지역 탭: 정한 순서대로, 자료가 있는 지역만(새 지역은 뒤에 붙는다).
-  const AREA_ORDER = ['서울', '경기·강원', '부산', '경남·울산', '경북·대구', '호남'];
+  const AREA_ORDER = ['서울', '경기·강원', '충청', '부산', '경남·울산', '경북·대구', '호남'];
+  // 탭 칸 나누기(12칸 격자): 관광지·장소 담기는 늘 3칸씩 줄을 늘리고, 작은 복습 탭만 7개는 4+3, 8개는 4+4.
+  const gridK = (n) => (n === 7 ? ' k43' : n === 8 ? ' k44' : '');
   const AREAS = (() => {
     const have = [...new Set(D.places.map((p) => p.area))];
     return [...AREA_ORDER.filter((a) => have.includes(a)), ...have.filter((a) => !AREA_ORDER.includes(a))];
@@ -587,7 +589,7 @@
     };
     main.innerHTML = `${head('복습')}
       <div class="g-seg" role="group" aria-label="복습 갈래">${modes.map(([k, l]) => `<button type="button" aria-pressed="${k === mode}" data-mode="${k}">${l}</button>`).join('')}</div>
-      <div class="g-areas rv" role="group" aria-label="지역">${[['', '전체'], ...areasW.map((a) => [a, a])].map(([a, t]) => `<button type="button" aria-pressed="${a === rarea && (!!a || !only)}" data-rarea="${esc(a)}">${esc(t).replace('·', '·<wbr>')}</button>`).join('')}</div>
+      <div class="g-areas rv${gridK(areasW.length + 1)}" role="group" aria-label="지역">${[['', '전체'], ...areasW.map((a) => [a, a])].map(([a, t]) => `<button type="button" aria-pressed="${a === rarea && (!!a || !only)}" data-rarea="${esc(a)}">${esc(t).replace('·', '·<wbr>')}</button>`).join('')}</div>
       <label class="g-search sm">${SEARCH_SVG}<input type="search" value="${esc(rq)}" placeholder="장소 이름으로 좁히기" aria-label="장소 이름으로 좁히기"></label>
       <div class="g-filter" data-places>${placeChips()}</div>
       ${c ? `<div class="g-card g-flash" role="button" tabindex="0" aria-label="눌러서 뒤집기">

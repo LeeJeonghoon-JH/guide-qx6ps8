@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="gongju">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxhbru9c">
+<script src="../app/data.js?v=mxhbru9c" defer></script>
+<script src="../app/app.js?v=mxhbru9c" defer></script>
+<title>공주 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 공주 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">공주</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="gongju">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q">도읍을 잃고 내려온 백제는 공주에서 어떻게 다시 강국이 되었을까?</h1>
+  <p class="g-lede">머리 사진에서 성벽 아래로 흐르는 금강과 가파른 비탈이다. 북쪽은 강, 둘레는 산비탈인 이 지형을 먼저 눈에 담는다. 한강의 도읍을 잃은 백제가 새 왕성으로 고른 자리가 이런 곳이었다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>475년: 고구려에 한성을 잃은 백제가 웅진(공주)으로 도읍을 옮겼다.</span></summary><p>538년 사비로 옮길 때까지 공산성이 왕성이었다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>521년: 무령왕이 중국 양나라에 백제가 다시 강국이 되었다고 알렸다.</span></summary><p>‘갱위강국(更爲强國)’이라 부르는 선언이다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1971년: 배수로 공사 중에 도굴되지 않은 무령왕릉이 발견되었다.</span></summary><p>지석 덕분에 무덤 주인을 확실히 알 수 있었다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>국제 교류: 무령왕릉의 벽돌무덤 양식은 중국 남조, 왕과 왕비의 관재인 금송은 일본과 이어진다.</span></summary><p>출토품은 4,600여 점이고 국립공주박물관에서 만난다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>2018년: 마곡사가 ‘산사, 한국의 산지승원’의 하나로 세계유산이 되었다.</span></summary><p>개울을 사이에 둔 남원과 북원의 배치가 특징이다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 충남 공주</p>
+  <h1>공주(公州)<small>쫓겨 내려온 백제가 다시 일어선 금강의 옛 도읍, 웅진</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1920" height="1651" alt="공산성에서 내려다본 금강과 강가의 누각">
+    <figcaption>공산성에서 내려다본 금강. 북쪽은 강, 둘레는 비탈이다.
+      <span class="credit">사진: Kyle Magnuson from Los Angeles, United States · CC BY 2.0 · 2008</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 설명이 달라 현장에서 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 읽으면 웅진 천도, 무령왕, 바다 건너의 교류로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">공주의 옛 이름은 웅진(熊津), 우리말로 ‘고마나루’(곰 나루)다. 475년 고구려의 공격으로 한성이 함락되자 백제는 이곳으로 도읍을 옮겼고, 538년 사비(부여)로 옮기기까지 64년 동안 머물렀다. 그 왕성이 <strong>공산성</strong>, 왕들의 무덤이 <strong>무령왕릉과 왕릉원</strong>이며, 두 곳은 2015년 유네스코 세계유산 ‘백제역사유적지구’에 들었다. 시 서북쪽의 <strong>마곡사</strong>는 2018년 ‘산사, 한국의 산지승원’에 든 일곱 절 가운데 하나다. 한 도시에서 서로 다른 두 세계유산을 만나는 셈이다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">공산성</th><td>사적 ‘공주 공산성’(1963년 1월 21일 지정). 공주시 웅진로 280</td></tr>
+        <tr><th scope="row">왕릉원</th><td>사적 ‘공주 무령왕릉과 왕릉원’(1963년 지정, 옛 이름 ‘송산리 고분군’). 공주시 왕릉로 37</td></tr>
+        <tr><th scope="row">박물관</th><td>국립공주박물관. 무령왕릉 출토품을 전시. 공주시 관광단지길 34</td></tr>
+        <tr><th scope="row">마곡사</th><td>태화산, 대한불교조계종 제6교구 본사. 공주시 사곡면 마곡사로 966</td></tr>
+        <tr><th scope="row">세계유산</th><td>백제역사유적지구(2015, 공주·부여·익산 8곳) / 산사, 한국의 산지승원(2018, 일곱 산사)</td></tr>
+        <tr><th scope="row">범위</th><td>부여·익산 유산은 부여 편에, 산사 세계유산의 일반 설명은 통도사 편에 맡기고 여기서는 공주 것만 다룬다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">★ 표시는 해설의 줄기가 될 사건이다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">웅진 백제</th></tr>
+        <tr><td class="year">475 ★</td><td><strong>웅진 천도.</strong> 한성 함락 뒤 금강을 낀 산성으로 물러남. 남은 것: 공산성</td></tr>
+        <tr><td class="year">477~479</td><td>삼근왕 재위. 2025년 조사에서 왕릉원 2호분의 주인으로 추정됨</td></tr>
+        <tr><td class="year">501 ★</td><td>동성왕이 위사좌평 백가가 보낸 자객에게 죽고 무령왕 즉위</td></tr>
+        <tr><td class="year">521 ★</td><td>양나라에 사신. 다시 강국이 되었다고 알리고 ‘영동대장군’ 작호를 받음</td></tr>
+        <tr><td class="year">523·525 ★</td><td>무령왕이 523년 5월 62세로 죽고, 525년 8월 무덤에 안장</td></tr>
+        <tr><td class="year">526·529</td><td>성왕 4년 웅진성 수리. 왕비는 526년 11월 죽어 529년 2월 합장</td></tr>
+        <tr><td class="year">538</td><td>성왕이 사비(부여)로 천도. 웅진은 지방의 북방성이 됨</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">왕도 이후: 지방의 중심</th></tr>
+        <tr><td class="year">660</td><td>나당연합군이 사비를 치자 의자왕이 웅진성으로 피함</td></tr>
+        <tr><td class="year">822</td><td>김헌창이 이곳 웅천주를 근거로 난을 일으킴</td></tr>
+        <tr><td class="year">940</td><td>고려 태조 때 ‘공주(公州)’라는 이름이 됨</td></tr>
+        <tr><td class="year">1624</td><td>이괄의 난으로 인조가 공산성에 피신. 뒤로 ‘쌍수산성’이라고도 부름 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1651</td><td>각순대사가 마곡사의 대웅보전·영산전 등을 고쳐 지었다고 전함</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">근현대: 다시 드러난 백제</th></tr>
+        <tr><td class="year">1898·1946</td><td>김구가 마곡사에서 출가(법명 원종)하고, 광복 뒤 다시 찾아옴</td></tr>
+        <tr><td class="year">1971 ★</td><td><strong>무령왕릉 발견.</strong> 7월 5일 배수로 공사 중 입구가 드러남</td></tr>
+        <tr><td class="year">1974</td><td>무령왕릉 출토품 12종목 17건 국보 지정</td></tr>
+        <tr><td class="year">1993</td><td>공산성의 영동루(동문)·금서루(서문) 복원</td></tr>
+        <tr><td class="year">2015 ★</td><td>백제역사유적지구 세계유산 등재</td></tr>
+        <tr><td class="year">2018</td><td>마곡사, 산사 세계유산 등재</td></tr>
+        <tr><td class="year">2021</td><td>‘송산리 고분군’을 ‘공주 무령왕릉과 왕릉원’으로 명칭 변경</td></tr>
+        <tr><td class="year">2025</td><td>1월 마곡사 오층석탑 국보 지정. 6월 왕릉원 1~4호분 재조사 성과 발표</td></tr>
+        <tr><td class="year">2026</td><td>11월 공산성 쌍수정 일대 백제 왕궁지 발굴 성과 공개</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">475~501 물러난 도읍, 흔들리는 왕권</h3>
+  <p class="col"><strong>무엇이:</strong> 도읍이 한강에서 금강으로 옮겨졌다. <strong>왜:</strong> 고구려에 한성이 함락되었기 때문이다. 공산성은 북쪽이 금강이고 둘레가 가파른 산이라 방어에 유리했다. 천도 뒤에는 귀족 세력 다툼 속에 동성왕이 시해되는 등 정치가 불안했다. <strong>지금 남은 것:</strong> 공산성의 지형과 성벽, 왕릉원의 돌방무덤(1~5호분). <strong>해설의 줄기:</strong> “이 도시는 위기에서 시작했다.”</p>
+
+  <h3 id="s2-2">501~538 무령왕과 성왕, 다시 강국</h3>
+  <p class="col"><strong>무엇이:</strong> 무령왕이 고구려·말갈의 공격을 막아 내고 양나라와 관계를 두텁게 했다. 아들 성왕은 538년 더 넓은 사비로 도읍을 옮겼다. <strong>왜:</strong> 나라를 안정시킨 힘이 있었기에 다음 도읍을 계획할 수 있었다고 이야기를 잇는다. <strong>지금 남은 것:</strong> 무령왕릉과 4,600여 점의 출토품.</p>
+
+  <h3 id="s2-3">538~조선 왕도에서 지방의 성으로</h3>
+  <p class="col"><strong>무엇이:</strong> 공산성은 사비 시기의 북방성, 통일신라 웅천주의 치소, 조선 충청 지역의 거점으로 계속 쓰였다. <strong>왜:</strong> 금강을 낀 요충지였기 때문이다. <strong>지금 남은 것:</strong> 지금 보는 돌성벽과 문루, 쌍수정. <strong>주의:</strong> 눈앞의 돌성벽과 누각을 “백제 때 것”이라고 말하지 않는다. 백제 때는 흙성이었고, 지금 모습은 뒷시대에 돌로 고쳐 쌓고 복원한 것이다.</p>
+
+  <h3 id="s2-4">1971~현재 땅속에서 돌아온 백제</h3>
+  <p class="col"><strong>무엇이:</strong> 무령왕릉 발견 뒤 공주는 ‘출토품으로 백제를 증명하는 도시’가 되었고, 조사는 지금도 이어진다. <strong>왜:</strong> 도굴되지 않은 왕릉과 만든 때를 밝힌 지석이 함께 나왔기 때문이다. <strong>지금 남은 것:</strong> 왕릉원, 국립공주박물관, 발굴이 이어지는 공산성 왕궁지.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 공산성: 백제의 터 위에 조선의 돌성</h3>
+  <p class="col">공산성은 금강 남쪽 기슭의 해발 110m 동쪽 봉우리와 85m 서쪽 봉우리를 에워싼 산성이다. 동서 약 800m, 남북 약 400m의 긴 네모꼴이다. 동쪽 일부는 흙성이고 대부분은 돌성이다. 성곽길은 약 2.6km로 자주 안내되지만 한국민족문화대백과 쪽 둘레는 2.2~2.5km로 다르게 실려 있어, 현장에서는 “한 바퀴 2km가 넘는다”고 말한다. <span class="tag">확인</span></p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">시대</th><th scope="col">이름</th><th scope="col">성의 구실</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">백제 웅진기</th><td>웅진성</td><td>왕성</td></tr>
+        <tr><th scope="row">백제 사비기</th><td>웅진성</td><td>5방 가운데 북방성</td></tr>
+        <tr><th scope="row">통일신라</th><td>(웅천주의 중심 성)</td><td>지방 행정의 중심</td></tr>
+        <tr><th scope="row">고려</th><td>공주산성·공산성</td><td>지방의 성</td></tr>
+        <tr><th scope="row">조선 인조 이후</th><td>쌍수산성</td><td>감영이 한때 성안에 있었고 왕의 피난처가 됨</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/wall.jpg" width="1920" height="1076" loading="lazy" alt="비탈을 따라 이어지는 공산성의 돌성벽">
+    <figcaption>비탈을 따라 오르내리는 돌성벽. 백제의 흙성 터를 뒷시대에 돌로 고쳐 쌓았다.
+      <span class="credit">사진: Korearoadtour · CC BY-SA 4.0 · 2016</span></figcaption>
+  </figure>
+  <p class="col"><strong>왕궁은 어디였나.</strong> 쌍수정 앞 광장 일대가 백제 왕궁터로 추정되어 왔다. 2026년 11월 11일 국가유산청은 이 일대 발굴 성과를 공개했다. 가운데 너비 10m의 길 양옆에 궐(闕, 대궐 문 좌우의 높은 시설)이 마주 선 <strong>문궐</strong>, 정면 7칸·측면 3칸의 대형 건물터, 긴 회랑 모양 건물터, 연못터 등이다. 대형 건물터의 구조는 부여·익산의 왕궁 관련 건물터와 닮았다. 발굴 중인 구역을 가까이 볼 수 있는지는 방문 전에 확인한다. <span class="tag">확인 필요</span></p>
+  <p class="col"><strong>땅속의 갑옷.</strong> 2011년 성안의 연못에서 옻칠 갑옷과 말 갑옷(마갑)이 나왔다. 갑옷에는 ‘정관 19년(645년)’이라는 글씨가 있어, 백제 말기에도 이 성이 중요했음을 보여 준다.</p>
+
+  <h3 id="s3-2">주제 2. 무령왕릉: 주인이 이름표를 남긴 무덤</h3>
+  <p class="col">왕릉원에는 지금 7기의 무덤이 정비되어 있다. 1~5호분은 돌로 방을 만든 굴식 돌방무덤, 6호분과 무령왕릉은 벽돌무덤이다. 1~6호분은 일제강점기에 조사되었는데, 1~4호분은 조사 전에 이미 도굴된 상태였다. 무령왕릉은 1971년 6호분의 물막이 배수로를 파다가 발견되어, 도굴되지 않은 모습으로 조사되었다.</p>
+  <figure>
+    <img src="photos/tombs.jpg" width="1920" height="1440" loading="lazy" alt="잔디로 덮인 왕릉원의 둥근 봉분들">
+    <figcaption>왕릉원의 5·6호분과 무령왕릉 일대(2010년 촬영).
+      <span class="credit">사진: Ryuch · CC BY-SA 3.0 · 2010</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">비교</th><th scope="col">1~5호분</th><th scope="col">무령왕릉(7호분)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">짓는 법</th><td>돌방무덤(백제의 전통)</td><td>벽돌무덤(중국 남조 양나라의 양식)</td></tr>
+        <tr><th scope="row">내부</th><td>냇자갈·벽돌 널받침</td><td>연꽃무늬 벽돌, 터널형 천장. 남북 4.2m·동서 2.72m·높이 2.93m</td></tr>
+        <tr><th scope="row">주인</th><td>대부분 확정 못 함(2호분은 삼근왕으로 추정)</td><td>지석으로 확인: 무령왕과 왕비</td></tr>
+        <tr><th scope="row">발견 상태</th><td>1~4호분은 도굴된 상태</td><td>도굴되지 않음</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">벽돌은 네 장을 눕혀 쌓고 한 장을 세워 쌓기를 되풀이했다. 벽에는 등잔을 놓는 작은 감 다섯 개가 있다(북벽 1, 동·서벽 2씩).</p>
+  <p class="col"><strong>지석이 말해 주는 것.</strong> “영동대장군 백제 사마왕이 62세 되던 계묘년(523) 5월 7일에 붕어하시고 을사년(525) 8월 12일에 대묘에 안장했다”는 뜻의 글이 새겨져 있다. ‘사마’는 무령왕의 이름이고, ‘영동대장군’은 양나라에서 받은 작호다. 이 돌은 땅의 신에게서 무덤 터를 샀다는 문서(매지권)이기도 하다. 삼국시대 무덤 가운데 주인과 만든 때를 이렇게 분명히 밝힌 것이 처음이다.</p>
+  <div class="note col">
+    <h4>발굴이 남긴 아쉬움</h4>
+    <p>취재진과 구경꾼이 몰린 가운데 첫 조사가 하룻밤 사이에 끝났다. 발굴에 참여한 사람들이 뒷날 아쉬움을 밝혔고, 지금은 ‘서두른 발굴’의 사례로 자주 이야기된다. 손님이 좋아하는 대목이지만 사람을 탓하는 말투는 피한다.</p>
+  </div>
+  <p class="col"><strong>이름이 바뀐 까닭.</strong> 2021년 사적 ‘공주 송산리 고분군’이 ‘공주 무령왕릉과 왕릉원’이 되었다. 널리 알려진 무령왕릉을 이름에 담고 왕릉의 격을 드러내려는 것이었다. 옛 안내서와 유네스코 영문 자료에는 ‘Songsan-ri’가 남아 있으니 같은 곳이라고 설명하면 된다.</p>
+
+  <h3 id="s3-3">주제 3. 국립공주박물관: 무덤 속 물건 읽기</h3>
+  <p class="col">1층 웅진백제실이 무령왕릉 출토품 전시실이다. 무덤 바닥과 같은 크기의 진열장에 널길과 널방에 놓였던 석수, 제사 그릇, 왕과 왕비의 목관을 원래 배치대로 두었다. 2층은 충청남도 역사문화실이다.</p>
+  <figure>
+    <img src="photos/museum.jpg" width="1920" height="1080" loading="lazy" alt="국립공주박물관 건물과 앞마당">
+    <figcaption>국립공주박물관(2023년 촬영).
+      <span class="credit">사진: Seohae1999 · CC BY-SA 3.0 · 2023</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">유물</th><th scope="col">볼 곳</th><th scope="col">할 이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">석수(진묘수)</th><td>머리의 나뭇가지 모양 쇠뿔, 다리 옆 불꽃무늬, 붉은 입술</td><td>널길 가운데에서 바깥을 보며 무덤을 지켰다. 높이 약 31cm. 국보 명칭은 ‘무령왕릉 석수’, 박물관은 ‘진묘수’라 부른다</td></tr>
+        <tr><th scope="row">지석 2매</th><td>왕과 왕비의 글, 뒷면의 방위 표시와 매지문</td><td>무덤 주인을 알려 준 결정적 증거. 왕비 때 뒷면을 다시 썼다</td></tr>
+        <tr><th scope="row">왕의 금제 관식</th><td>덩굴과 불꽃 모양, 금실로 단 달개</td><td>널 안 머리 쪽에서 두 장이 포개져 나왔다</td></tr>
+        <tr><th scope="row">목관</th><td>나무의 두께와 크기</td><td>일본산 금송. 바다를 건너온 나무다</td></tr>
+        <tr><th scope="row">왕비 베개</th><td>붉은 칠, 금박 거북등무늬, 봉황 머리</td><td>살아서 쓰던 것이 아니라 장례용이다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/jinmyosu.jpg" width="1920" height="1507" loading="lazy" alt="머리에 쇠뿔이 달린 무령왕릉 석수">
+      <figcaption>무령왕릉 석수(진묘수). 국보.
+      <span class="credit">사진: 국립중앙박물관 · 공공누리 제1유형</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/epitaph.jpg" width="1881" height="1551" loading="lazy" alt="글자를 새긴 네모난 무령왕릉 지석">
+      <figcaption>무령왕릉 지석 2매 가운데 글자 면 하나. 국보.
+      <span class="credit">사진: 국립중앙박물관 · 공공누리 제1유형</span></figcaption>
+    </figure>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/diadem.jpg" width="1920" height="1551" loading="lazy" alt="불꽃 모양의 무령왕 금제 관식 한 쌍">
+      <figcaption>무령왕 금제 관식. 국보.
+      <span class="credit">사진: 국립중앙박물관 · 공공누리 제1유형</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/coffins.jpg" width="1920" height="1189" loading="lazy" alt="전시실에 놓인 무령왕과 왕비의 목관">
+      <figcaption>박물관의 왕과 왕비 목관. 일본산 금송이다.
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+    </figure>
+  </div>
+  <div class="note col">
+    <h4>전시 위치는 확인</h4>
+    <p>국가유산포털은 왕비의 금제 관식 소재지를 서울 용산구로 적고 있다. 왕의 관식과 달리 공주에 진품이 있다고 단정하지 말고, 전시실 설명표를 보고 말한다 <span class="tag">확인 필요</span>. 순회·특별전에 나간 유물도 있을 수 있다.</p>
+  </div>
+
+  <h3 id="s3-4">주제 4. 웅진 천도와 백제의 국제교류</h3>
+  <p class="col">웅진 시기 백제는 바다로 중국 남조, 일본과 오갔다. 무령왕은 512년과 521년 양나라에 사신을 보냈고, 513년과 516년에는 오경박사를 일본에 보낸 기록이 이어진다. 세계유산위원회가 백제역사유적지구를 올린 까닭도 고대 동아시아의 교류(기준 ii)와 사라진 백제 문명의 증거(기준 iii)다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">증거</th><th scope="col">이어지는 곳</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">벽돌무덤 구조</th><td>중국 남조(양)</td></tr>
+        <tr><th scope="row">청자 등 중국 도자기, 오수전</th><td>중국</td></tr>
+        <tr><th scope="row">금송 목관</th><td>일본</td></tr>
+        <tr><th scope="row">황색·녹색 유리구슬의 납</th><td>산지가 태국으로 분석(무령왕릉, 왕릉원 2호분)</td></tr>
+        <tr><th scope="row">성벽의 판축·벽주 건물</th><td>중국·일본과 주고받은 토목 기술</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>무령왕의 출생과 계보</h4>
+    <p>지석으로 462년생이라는 것은 확인된다. 아버지는 동성왕이라는 기록과 개로왕의 동생 곤지라는 설이 갈린다. 일본 규슈 앞 섬에서 태어나 ‘사마(섬)’라 불렸다는 이야기는 『일본서기』에서 온 것이니 “일본 기록에 따르면”이라고 붙인다 <span class="tag">확인</span>.</p>
+  </div>
+
+  <h3 id="s3-5">주제 5. 마곡사: 개울을 사이에 둔 두 영역</h3>
+  <p class="col">마곡사는 태화산 자락의 절이다. 개울을 경계로 <strong>남원</strong>(영산전과 선 수행 공간)과 <strong>북원</strong>(대광보전을 중심으로 한 예불 공간)으로 나뉜 배치가 특징이며, 18세기에 지금의 가람 구조를 갖추었다. 창건은 640년 자장설과 9세기 무염 관련 설 등이 전해 확정하지 않는다. 백제 땅에 신라 승려 자장이 절을 지었다고 보기 어렵다는 지적도 있다 <span class="tag">확인</span>.</p>
+  <figure>
+    <img src="photos/magoksa.jpg" width="1920" height="1285" loading="lazy" alt="마곡사 북원 마당의 오층석탑과 대광보전, 뒤의 대웅보전">
+    <figcaption>북원. 오층석탑, 대광보전, 그 뒤 위쪽의 2층 대웅보전이 한 줄로 보인다.
+      <span class="credit">사진: Jjw · CC BY-SA 3.0 · 2011</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">건물·탑</th><th scope="col">지정</th><th scope="col">볼 점</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">영산전</th><td>보물</td><td>1651년 고쳐 지었다는, 마곡사에서 가장 오래된 건물. 맞배지붕. 천불을 모셔 ‘천불전’. 현판은 세조의 글씨라고 전함</td></tr>
+        <tr><th scope="row">대광보전</th><td>보물</td><td>비로자나불을 서쪽 불단에 모셔 동쪽을 본다. 불타 다시 지은 해를 국가유산청은 1813년으로 적는다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">대웅보전</th><td>보물</td><td>밖에서 보면 2층인 팔작지붕. 석가모니·약사·아미타 삼존. 현판은 김생의 글씨라고 전함</td></tr>
+        <tr><th scope="row">오층석탑</th><td><strong>국보</strong>(2025년 1월 9일)</td><td>고려 후기(14세기경). 꼭대기의 1.8m 금동보탑은 원나라에서 유행한 라마식 탑 모양으로, 우리 석탑 가운데 유일하다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/pagoda.jpg" width="1607" height="2400" loading="lazy" alt="꼭대기에 금동보탑을 올린 마곡사 오층석탑">
+      <figcaption>오층석탑. 맨 위의 금동보탑을 본다.
+      <span class="credit">사진: Jjw · CC BY-SA 3.0 · 2011</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/daeung.jpg" width="1920" height="1285" loading="lazy" alt="2층 지붕의 마곡사 대웅보전">
+      <figcaption>대웅보전. 밖에서는 2층으로 보인다.
+      <span class="credit">사진: Jjw · CC BY-SA 3.0 · 2011</span></figcaption>
+    </figure>
+  </div>
+  <p class="col"><strong>백범 김구.</strong> 김구는 1896년 명성황후 시해에 대한 원수를 갚는다며 일본인을 처단해 옥에 갇혔고, 탈옥해 1898년 마곡사에서 머리를 깎고 법명 ‘원종’을 받았다. 이듬해 절을 떠났다가 광복 뒤 1946년 다시 찾았다. 공주시는 대광보전과 응진전 사이의 향나무를 이때 심은 나무로, 출가 때 머문 곳을 백련암으로 안내한다. 경내에는 백범당이 있고 ‘백범 명상길’이 이어진다. 처단한 일본인의 신분은 자료마다 ‘장교’ 등으로 달리 적으니 단정하지 않는다 <span class="tag">확인</span>.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">공산성에서 시작해 왕릉원·박물관으로 옮기고 마곡사에서 끝내는 순서를 가정했다. 백제 이야기가 ‘왕성 → 무덤 → 유물’로 쌓이고, 마곡사에서 그 뒤의 시간을 만난다. 성안 걷기 순서와 소요 시간은 출장 전에 지도로 확인한다 <span class="tag">확인 필요</span>. 월요일에는 박물관이 쉰다.</p>
+
+  <h3 id="s4-1">① 공산성 금서루(서문)</h3>
+  <figure>
+    <img src="photos/geumseoru.jpg" width="1920" height="1280" loading="lazy" alt="돌성벽 위에 선 공산성 서문 금서루">
+    <figcaption>서문 금서루. 1993년에 복원했다.
+      <span class="credit">사진: Jung Mookyung · CC BY-SA 4.0 · 2016</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 성의 서쪽 문루. 1993년에 복원한 건물이다. 4~11월 주말에는 수문병 교대식이 열린다고 안내된다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>이어지는 이야기:</strong> 475년 천도(2절), 성의 여러 이름(3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “문은 후대에 되살린 것이지만 산과 강은 그때 그대로입니다. 성벽에 올라 백제가 왜 여기를 골랐는지 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 성벽길의 금강 전망(공산정 방면)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 발아래 금강과 강 건너 시가지, 비탈을 따라 오르내리는 돌성벽(머리 사진·3절 첫 사진).</li>
+    <li><strong>이어지는 이야기:</strong> 방어에 유리한 지형, 흙성에서 돌성으로(3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “강을 해자 삼은 성이었습니다. 그러면 왕은 성안 어디에 살았을까요?”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 쌍수정과 왕궁지</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 쌍수정과 그 앞의 평평한 터(사진 없음 — 현장에서 확인).</li>
+    <li><strong>이어지는 이야기:</strong> 2026년 공개된 문궐·대형 건물터(3절 주제 1), 인조의 피난(2절).</li>
+    <li><strong>다음 자리로:</strong> “같은 땅에 백제의 궁궐과 조선의 임금 이야기가 겹쳐 있습니다. 왕이 살던 곳을 봤으니, 이제 왕이 잠든 곳으로 가겠습니다.” (④를 보면 ④ 뒤에)</li>
+  </ul>
+
+  <h3 id="s4-4">④ 만하루와 연지(선택)</h3>
+  <figure>
+    <img src="photos/manharu.jpg" width="1920" height="1280" loading="lazy" alt="금강가의 누각 만하루와 계단식 돌 연못">
+    <figcaption>만하루와 연지. 뒤로 금강이 흐른다.
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 강가의 누각과, 돌을 계단처럼 쌓아 내려간 깊은 연못.</li>
+    <li><strong>이어지는 이야기:</strong> 성의 물 확보와 암문. 연지는 백제 때부터 쓴 것으로 추정된다(충청남도 지정 ‘공주공산성연지’).</li>
+    <li><strong>다음 자리로:</strong> “성은 담만이 아니라 물이 있어야 버팁니다.” 계단과 비탈이 있어 어르신 단체는 생략한다.</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 무령왕릉과 왕릉원(차로 약 2km)</h3>
+  <figure>
+    <img src="photos/replica.jpg" width="1920" height="1169" loading="lazy" alt="연꽃무늬 벽돌로 쌓은 무령왕릉 내부 재현 모형">
+    <figcaption>무령왕릉 내부를 재현한 모형. 실제 무덤이 아니라는 점을 먼저 말한다.
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 구릉 남쪽 비탈에 둥글게 솟은 봉분들(3절 주제 2 사진), 내부를 재현한 모형전시관. <strong>실제 무덤 안에는 들어갈 수 없다.</strong></li>
+    <li><strong>이어지는 이야기:</strong> 1971년의 발견, 돌방무덤과 벽돌무덤의 차이, 지석(3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “방금 본 벽돌방은 재현이고, 그 방에 있던 진짜 물건들은 걸어서 갈 수 있는 박물관에 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 국립공주박물관 웅진백제실</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 입구에서 바깥을 보던 석수, 지석, 관식, 목관.</li>
+    <li><strong>이어지는 이야기:</strong> 지석 → 석수 → 관식 → 목관(금송) 순으로 ‘누구의 무덤인가, 어떻게 지켰나, 어디와 오갔나’(3절 주제 3·4).</li>
+    <li><strong>다음 자리로:</strong> “백제가 떠난 뒤에도 공주의 시간은 이어집니다. 산속 절 마곡사로 갑니다.” (차로 약 30분)</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 마곡사: 남원 → 개울 → 북원</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 영산전(남원), 개울의 다리, 오층석탑·대광보전·대웅보전(북원)이 차례로 놓인 모습.</li>
+    <li><strong>이어지는 이야기:</strong> 두 영역의 배치, 탑 위의 탑, 백범(3절 주제 5).</li>
+    <li><strong>마무리:</strong> “무덤과 성은 1,500년 전에 멈춘 시간이고, 이 절은 지금도 사람이 살며 수행하는 시간입니다. 공주는 그 두 가지 세계유산을 하루에 보는 곳입니다.”</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “도읍을 잃고 내려온 백제는 공주에서 어떻게 다시 강국이 되었을까?”에 1분 동안 소리 내어 답한 뒤 펼쳐 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>475년 금강을 낀 방어에 유리한 웅진으로 옮겼다. 초기의 정치 혼란을 지나 501년 즉위한 무령왕이 고구려의 공격을 막고 양나라와 교류하며 521년 다시 강국이 되었다고 알렸다. 무령왕릉의 벽돌무덤·중국 도자기·일본 금송은 그 교류의 증거이고, 이 힘이 538년 사비 천도로 이어졌다. (근거: 2절, 3절 주제 2·4)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여기 공주는 백제의 두 번째 도읍입니다. 서울 한강가의 도읍을 고구려에 잃고 475년에 이 금강가로 내려왔지요. 그런데 50년도 안 되어 중국에 ‘우리는 다시 강국이 되었다’고 알립니다. 그 중심에 있던 왕의 무덤이, 도굴되지 않은 채 1971년에 나타났습니다. 오늘은 성, 무덤, 유물 순서로 그 이야기를 따라갑니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“백제는 처음에 지금의 서울에 있었습니다. 475년 고구려에 한성이 함락되면서 이곳 웅진으로 도읍을 옮깁니다. 북쪽에는 금강이 흐르고 둘레는 가파른 산이라 몸을 지키기 좋았습니다. <span class="tag">줄일 때 생략</span> ‘웅진’은 곰 나루라는 뜻이고, 곰과 나무꾼의 전설이 전하는 고마나루가 지금도 있습니다.</p>
+    <p>지금 보시는 성이 공산성입니다. 백제 때는 흙으로 쌓은 성이었고, 눈앞의 돌성벽은 뒤에 고쳐 쌓은 것입니다. <span class="tag">줄일 때 생략</span> 2026년 11월에는 성안에서 백제 왕궁의 출입 시설인 문궐이 발굴 성과로 공개되었습니다.</p>
+    <p>나라를 다시 일으킨 사람이 25대 무령왕입니다. 521년 중국 양나라에 사신을 보내 백제가 다시 강국이 되었다고 알립니다. 523년에 세상을 떠나 525년에 묻혔습니다.</p>
+    <p>그 무덤이 1971년, 옆 무덤의 배수로를 파다가 우연히 나타났습니다. 도둑이 든 적 없는 상태였고, 무엇보다 ‘영동대장군 백제 사마왕’이라고 새긴 돌판이 있었습니다. 삼국시대 왕릉 가운데 주인을 이렇게 분명히 알 수 있는 곳입니다.</p>
+    <p>무덤은 중국 양나라식 벽돌무덤이고, 왕의 관은 일본에서 자라는 금송으로 만들었습니다. <span class="tag">줄일 때 생략</span> 구슬의 납 성분은 태국과 이어집니다. 백제는 바다를 통해 넓게 오간 나라였습니다.</p>
+    <p><span class="tag">줄일 때 생략</span> 538년 아들 성왕은 도읍을 부여로 옮깁니다. 공주는 왕도 자리를 내주었지만, 땅속에 남긴 것들이 오늘 이 도시를 세계유산 도시로 만들었습니다.”</p>
+  </div>
+
+  <h3 id="s5-4">현장에서 한마디</h3>
+  <div class="terms-box col">
+    <p><strong>왕릉원 봉분 앞에서</strong></p>
+    <p>“이 둥근 언덕 가운데 주인의 이름을 확실히 아는 것은 하나입니다. 이름을 어떻게 알았을까요? 돌판에 적어 넣었기 때문입니다.”</p>
+  </div>
+  <div class="terms-box col">
+    <p><strong>석수 앞에서</strong></p>
+    <p>“작지요? 30cm 남짓입니다. 그런데 1,400년이 넘도록 입구에서 바깥을 노려보며 왕과 왕비를 지켰습니다. 머리의 뿔을 찾아보세요.”</p>
+  </div>
+
+  <h3 id="s5-5">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>무덤 안에 들어갈 수 있나요?</td><td>아니요. 보존을 위해 실제 무덤은 막혀 있고 모형전시관에서 내부를 봅니다.</td><td>언제부터? → 널리 1997년이라고 하지만 공식 자료로 확인하지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>유물은 진짜인가요?</td><td>박물관 웅진백제실이 무령왕릉 출토품 전시실입니다. 왕릉원 전시관의 것은 재현입니다.</td><td>몇 점? → 4,600여 점(대백과). 집계 방식에 따라 다른 숫자도 있다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>왜 중국식 무덤인가요?</td><td>무령왕 때 양나라와 활발히 교류하며 새 양식을 받아들였습니다.</td><td>그럼 백제 것이 아닌가? → 벽돌 네 장 눕히고 한 장 세우는 쌓기는 중국의 세 장·한 장과 다르고, 관재·장신구 등 백제와 일본의 요소가 함께 있다.</td></tr>
+        <tr><td>무령왕은 일본에서 태어났나요?</td><td>『일본서기』가 규슈 앞 섬에서 태어났다고 전합니다. 이름 ‘사마’가 섬을 뜻한다는 풀이와 이어집니다.</td><td>한국 기록도? → 한국 쪽 기록은 계보를 다르게 적는다. “일본 기록에 따르면”이라고 말한다.</td></tr>
+        <tr><td>이 성벽이 백제 때 것인가요?</td><td>성의 자리와 흙성은 백제로 올라가지만, 보이는 돌성벽은 대부분 뒷시대에 고쳐 쌓은 것입니다.</td><td>문루는? → 금서루와 영동루는 1993년 복원했다.</td></tr>
+        <tr><td>마곡사 탑 꼭대기는 왜 다르게 생겼나요?</td><td>원나라에서 유행한 라마식 탑 모양의 금동보탑을 올렸습니다. 고려와 원의 교류를 보여 줍니다.</td><td>언제 국보? → 2025년 1월 9일.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-6">부산 손님에게 잇는 말</h3>
+  <p class="col">부산 쪽 고대사가 가야 이야기(복천동 고분군 등)와 닿아 있다면, 공주는 같은 시대 서쪽의 백제 이야기다. 가야와 백제의 관계는 이 장에서 확인하지 않았으니 “같은 삼국시대의 다른 나라” 정도로만 잇는다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">공산성 60분, 왕릉원 40분, 박물관 50분, 마곡사 60분(이동 별도)으로 가정했다. 모두 어림이며 실측이 아니다. 아래는 가장 흔한 ‘백제 반나절’(공산성 → 왕릉원 → 박물관, 150분)을 줄이는 경우다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 150분(가정)</th><th scope="col">20분 단축, 130분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①②③(④) → ⑤ → ⑥</td><td>① → ② 짧게 → ⑤ → ⑥. 성은 40분으로</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>② 금강 전망에서</td><td>이동 차 안에서</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>왕궁지(③)·연지(④), 곰 전설, 인조, 유리구슬</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">마곡사를 넣는 하루 일정에서 20분이 줄면 남원(영산전)을 건너뛰지 말고 대웅보전·백범 이야기를 줄여, ‘두 영역’과 탑을 남긴다.</p>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>고대사·고고학</td><td>⑤ ⑥</td><td>지석, 돌방무덤과 벽돌무덤, 2025·2026년 새 조사</td></tr>
+        <tr><td>일본 손님</td><td>⑥</td><td>금송 관, 사마왕의 출생 전승, 오경박사</td></tr>
+        <tr><td>중국어권 손님</td><td>⑤ ⑥</td><td>양나라 작호, 벽돌무덤, 오수전과 도자기</td></tr>
+        <tr><td>걷기·풍경</td><td>② 성벽길</td><td>금강과 성, 야경</td></tr>
+        <tr><td>불교·건축</td><td>⑦ 마곡사</td><td>남원·북원, 금동보탑, 2층 대웅보전</td></tr>
+        <tr><td>근현대사</td><td>⑦ 백범당</td><td>김구의 출가와 1946년 방문</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">부산에서 가기</h3>
+  <ul class="col">
+    <li><strong>차량:</strong> 부산역에서 공산성까지 도로 약 300km, 정체와 휴식을 뺀 계산값 약 3시간 45분(OpenStreetMap 경로 계산, 2026년 12월 10일). 실제로는 편도 4시간 이상을 잡고, 당일 왕복은 현장 시간이 짧아 1박을 검토한다.</li>
+    <li><strong>대중교통:</strong> 공주시의 고속·시외버스 안내에서 부산 직행 노선을 찾지 못했다 <span class="tag">확인 필요</span>. KTX로 대전까지 간 뒤 공주행 시외버스(유성·동대전 방면 노선 있음)로 갈아타는 방법을 먼저 알아본다. KTX 공주역은 호남선이라 부산에서는 갈아타야 하고 시내와도 떨어져 있으니 예매 전에 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>시내 이동:</strong> 공산성↔왕릉원은 도로 약 2km, 왕릉원↔박물관은 가깝고 산책길로 이어진다. 공산성·마곡사 사이는 약 20~25km, 30분 안팎이다. 터미널에서 공산성·왕릉원은 101·125번 시내버스, 박물관은 108번(125번은 문예회관 하차 후 800m), 마곡사는 770번(약 40분)이다.</li>
+  </ul>
+
+  <h3 id="s6-4">하차·대기·재집결·우천·혼잡</h3>
+  <ul class="col">
+    <li>공산성은 주차장(승용차·버스 무료)에서 금서루로 오른다. 재집결은 금서루 아래로 정하면 찾기 쉽다(가정).</li>
+    <li>성벽길은 비탈과 계단을 오르내린다. 비·눈·결빙 때는 금서루와 평탄한 곳만 보고 박물관 시간을 늘린다. 위험 구간과 통제 여부는 당일 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>우천 대안은 박물관(실내)과 왕릉원 모형전시관이다.</li>
+    <li>10월 백제문화제 기간에는 공산성 일대가 붐빈다. 연도별 일정을 확인한다.</li>
+    <li>화장실: 박물관 배치도에 화장실과 버스 전용 주차장이 표시되어 있다. 다른 곳의 화장실 위치와 단체 식당은 이번 조사에서 확인하지 못했다 <span class="tag">확인 필요</span>. 식사는 공산성 앞 시내 쪽에서 해결하는 동선을 먼저 검토한다(가정).</li>
+    <li>마곡사는 주차장에서 걸어 들어간다. 걷는 거리와 대형버스 자리를 전화로 확인한다 <span class="tag">확인 필요</span>. 법당 안 촬영과 소음은 삼간다.</li>
+  </ul>
+
+  <h3 id="s6-5">운영 정보</h3>
+  <p class="col">확인일은 모두 2026년 12월 10일이다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">공산성</th><td>3~10월 09:00~18:00, 11~2월 09:00~17:00(마감 30분 전까지 입장). 설·추석 당일과 1월 1일 휴무. 확인처: 공주 문화관광 ‘공산성’, 041-856-7700</td></tr>
+        <tr><th scope="row">왕릉원</th><td>시간·휴무는 공산성과 같음. 확인처: 공주 문화관광 ‘공주 무령왕릉과 왕릉원’, 041-856-3151</td></tr>
+        <tr><th scope="row">요금(두 곳 각각)</th><td>어른 3,000원, 청소년·군인 2,000원, 어린이 1,000원. 20명 이상 단체 2,500·1,500·500원. 통합권(왕릉원·공산성·석장리박물관) 어른 6,000원은 입장료 안내 표(2013년 2월 적용)에 있으니 매표소에 확인 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">국립공주박물관</th><td>09:00~18:00, 무료(기획전은 유료일 수 있음). 월요일 휴관(월요일이 공휴일이면 다음 첫 평일), 1월 1일·설·추석 당일 휴관. 041-850-6300. 확인처: 박물관 누리집</td></tr>
+        <tr><th scope="row">마곡사</th><td>관람료 무료(마곡사 누리집·공주시), 주차 무료(승용차 280여 대, 공주시). 마곡사 누리집과 충남 관광 자료에는 옛 요금표가 남아 있으니 혼동하지 않는다. 041-841-6220</td></tr>
+        <tr><th scope="row">해설 예약</th><td>공산성 문화관광해설 문의는 입장료 안내에 041-840-2357로 적혀 있다 <span class="tag">확인 필요</span>. 외부 가이드의 해설 가능 여부와 박물관 전시실 해설 규칙도 확인</td></tr>
+        <tr><th scope="row">공사·휴실</th><td>2026년 12월 10일 현재 공산성·왕릉원·마곡사의 휴관 공지는 찾지 못했다. 공산성 왕궁지는 발굴이 이어지는 곳이라 일부 출입 제한이 있을 수 있다 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>백제역사유적지구</td><td>Baekje Historic Areas</td></tr>
+        <tr><td>산사, 한국의 산지승원</td><td>Sansa, Buddhist Mountain Monasteries in Korea</td></tr>
+        <tr><td>공주 공산성</td><td>Gongsanseong Fortress, Gongju</td></tr>
+        <tr><td>공주 무령왕릉과 왕릉원</td><td>Tomb of King Muryeong and Royal Tombs, Gongju (옛 표기 Royal Tombs in Songsan-ri)</td></tr>
+        <tr><td>국립공주박물관</td><td>Gongju National Museum</td></tr>
+        <tr><td>마곡사</td><td>Magoksa Temple</td></tr>
+        <tr><td>웅진 · 사비</td><td>Ungjin · Sabi</td></tr>
+        <tr><td>천도</td><td>Relocation of the capital</td></tr>
+        <tr><td>벽돌무덤 · 돌방무덤</td><td>Brick chamber tomb · Stone chamber tomb</td></tr>
+        <tr><td>지석(묘지석)</td><td>Epitaph stone</td></tr>
+        <tr><td>석수(진묘수)</td><td>Stone guardian animal</td></tr>
+        <tr><td>관 꾸미개(관식)</td><td>Diadem ornament</td></tr>
+        <tr><td>금송</td><td>Japanese umbrella pine (Sciadopitys)</td></tr>
+        <tr><td>왕궁터 · 문궐</td><td>Royal palace site · Gate towers (que)</td></tr>
+        <tr><td>비로자나불</td><td>Vairocana Buddha</td></tr>
+        <tr><td>오층석탑 · 금동보탑</td><td>Five-story stone pagoda · Gilt-bronze finial pagoda</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 백제가 웅진을 도읍으로 삼은 기간과 계기는?</summary>
+    <p>475년 고구려에 한성이 함락되어 옮겼고, 538년 성왕이 사비로 옮길 때까지다. (근거: 2절)</p>
+  </details>
+  <details class="col">
+    <summary>2. 무령왕릉의 주인을 어떻게 알았나?</summary>
+    <p>지석에 ‘영동대장군 백제 사마왕’과 사망·안장 날짜(523년·525년)가 새겨져 있었다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>3. 백제의 국제교류를 보여 주는 증거 셋은?</summary>
+    <p>중국 남조식 벽돌무덤, 중국 도자기·오수전, 일본산 금송 목관. 유리구슬의 납 산지 태국도 들 수 있다. (근거: 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>4. 공산성의 돌성벽을 설명할 때 주의할 점은?</summary>
+    <p>백제 때는 흙성이었고 지금의 돌성벽은 뒷시대에 고쳐 쌓았으며, 금서루·영동루는 1993년 복원이다. (근거: 2절, 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>5. 마곡사 배치의 특징과 국보 하나는?</summary>
+    <p>개울을 사이에 둔 남원과 북원. 국보는 꼭대기에 금동보탑을 올린 오층석탑(2025년 지정). (근거: 3절 주제 5)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 6절 운영 정보의 확인처는 그 표의 줄마다 적었다. 주장별 주소는 같은 폴더의 research-notes.md에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>공산성 지정·규모·문루·이름·660년·822년·피난</td><td><a href="https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=13&amp;ccbaAsno=0000120000000&amp;ccbaCtcd=34">국가유산청 ‘공주 공산성’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0004450">한국민족문화대백과 ‘공주 공산성’</a></td></tr>
+        <tr><td>웅진 시기, 축성 기술, 옻칠 갑옷, 세계유산 평가</td><td><a href="http://www.gongju.go.kr/tour/sub01_01_02.do">공주시 ‘세계유산 공산성’</a> · <a href="https://whc.unesco.org/en/decisions/?id_decision=6366">세계유산위원회 결정</a></td></tr>
+        <tr><td>2026년 왕궁지 발굴(문궐 등)</td><td><a href="https://m.korea.kr/briefing/pressReleaseView.do?newsId=156788680">국가유산청 보도자료(2026. 11. 11.)</a></td></tr>
+        <tr><td>왕릉원 구성·구조</td><td><a href="https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=13&amp;ccbaAsno=0000130000000&amp;ccbaCtcd=34">국가유산청 ‘공주 무령왕릉과 왕릉원’</a> · <a href="http://www.gongju.go.kr/tour/sub01_01_03.do">공주시 ‘세계유산’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0004482">대백과(모형전시관)</a></td></tr>
+        <tr><td>무령왕릉 발견·규모·벽돌 쌓기·지석·유물 수·금송</td><td><a href="https://encykorea.aks.ac.kr/Article/E0019018">한국민족문화대백과 ‘무령왕릉’</a> · <a href="https://contents.history.go.kr/mobile/eh/view.do?levelId=eh_r0110_0010&amp;code=eh_age_10">우리역사넷 ‘무령왕릉’</a></td></tr>
+        <tr><td>무령왕의 생애·계보·521년</td><td><a href="https://encykorea.aks.ac.kr/Article/E0019017">대백과 ‘무령왕’</a> · <a href="https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_n100930&amp;code=kc_age_10">우리역사넷 ‘무령왕’</a></td></tr>
+        <tr><td>명칭 변경(2021)</td><td><a href="https://edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=01580966629178480">이데일리 보도</a></td></tr>
+        <tr><td>2호분·삼근왕 추정, 유리구슬 납 산지</td><td><a href="https://khs.go.kr/newsBbz/selectNewsBbzView.do?newsItemId=155705467&amp;sectionId=b_sec_1&amp;mn=NS_01_02_02">국가유산청 보도자료(2025. 6. 17.)</a></td></tr>
+        <tr><td>박물관 전시·관람 안내</td><td><a href="https://gongju.museum.go.kr/kor/sub01_01_01.do">국립공주박물관 관람 안내</a> · <a href="https://gongju.museum.go.kr/prog/prmntDspyRelic/kor/sub02_01_01/list.do">웅진백제실</a></td></tr>
+        <tr><td>석수·지석·관식·베개</td><td>국가유산청 국가유산포털 각 국보 항목</td></tr>
+        <tr><td>고마나루와 지명</td><td><a href="https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=15&amp;ccbaAsno=0000210000000&amp;ccbaCtcd=34">국가유산청 명승 ‘공주 고마나루’</a></td></tr>
+        <tr><td>마곡사 연혁·배치·김구</td><td><a href="http://www.gongju.go.kr/tour/sub01_01_05.do">공주시 ‘세계유산 마곡사’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0017282">대백과 ‘마곡사’</a> · <a href="https://www.khs.go.kr/cop/bbs/selectBoardArticle.do?nttId=89217&amp;bbsId=BBSMSTR_1008&amp;mn=NS_01_09_01">월간 국가유산사랑 ‘백범 김구와 불교’</a></td></tr>
+        <tr><td>마곡사 전각·석탑</td><td>국가유산청 <a href="https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=11&amp;ccbaAsno=0003480000000&amp;ccbaCtcd=34">오층석탑</a> · <a href="https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=12&amp;ccbaAsno=0008000000000&amp;ccbaCtcd=34">영산전</a> · <a href="https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=12&amp;ccbaAsno=0008010000000&amp;ccbaCtcd=34">대웅보전</a> · <a href="https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=12&amp;ccbaAsno=0008020000000&amp;ccbaCtcd=34">대광보전</a></td></tr>
+        <tr><td>교통</td><td><a href="https://tour.gongju.go.kr/kr/sub06_09_01_03.do">공주시 시외버스 안내</a> · <a href="https://gongju.museum.go.kr/kor/sub01_04.do">박물관 오시는 길</a> · <a href="http://www.magoksa.or.kr/bbs/content.php?co_id=1050">마곡사 오시는 길</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았다. 비율을 유지한 채 크기만 줄였다. 원본 크기와 내려받은 주소는 photo-sources.json에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>공산성에서 내려다본 금강과 강가의 누각</td><td>Kyle Magnuson from Los Angeles, United States</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Baekje_Historic_Areas_Gongsanseong_Fortress.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>비탈을 따라 이어지는 공산성의 돌성벽</td><td>Korearoadtour</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EA%B3%B5%EC%A3%BC%EA%B3%B5%EC%82%B0%EC%84%B1-Gongsanseong-Fortress-9.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>돌성벽 위에 선 공산성 서문 금서루</td><td>Jung Mookyung</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EA%B3%B5%EC%82%B0%EC%84%B1_%EA%B8%88%EC%84%9C%EB%A3%A8.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>금강가의 누각 만하루와 계단식 돌 연못</td><td>Bernard Gagnon</td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Lotus_Pond_and_Manharu_Pavillion_02.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>잔디로 덮인 왕릉원의 둥근 봉분들</td><td>Ryuch</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Tombs_of_No._5,_No_6,_and_Muryeong.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>연꽃무늬 벽돌로 쌓은 무령왕릉 내부 재현 모형</td><td>Bernard Gagnon</td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:King_Muryeong_Tomb_01.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>국립공주박물관 건물과 앞마당</td><td>Seohae1999</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Gongju_National_Museum_2023.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>머리에 쇠뿔이 달린 무령왕릉 석수</td><td>국립중앙박물관</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%AC%B4%EB%A0%B9%EC%99%95%EB%A6%89_%EC%84%9D%EC%88%98.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>글자를 새긴 네모난 무령왕릉 지석</td><td>국립중앙박물관</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%AC%B4%EB%A0%B9%EC%99%95%EB%A6%89_%EC%A7%80%EC%84%9D_02.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>불꽃 모양의 무령왕 금제 관식 한 쌍</td><td>국립중앙박물관</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%AC%B4%EB%A0%B9%EC%99%95_%EA%B8%88%EC%A0%9C%EA%B4%80%EC%8B%9D.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>전시실에 놓인 무령왕과 왕비의 목관</td><td>Bernard Gagnon</td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Wooden_coffins_of_KIng_Muryeong_and_his_queen.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>마곡사 북원 마당의 오층석탑과 대광보전, 뒤의 대웅보전</td><td>Jjw</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Magoksa.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>꼭대기에 금동보탑을 올린 마곡사 오층석탑</td><td>Jjw</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Magoksa_Pagoda.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>2층 지붕의 마곡사 대웅보전</td><td>Jjw</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Magoksa_Daewoongjeon.JPG">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 충남 공주</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
