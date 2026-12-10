@@ -273,6 +273,20 @@
       "source": "../교육자료/maritime-museum/maritime-museum-guide.html"
     },
     {
+      "slug": "chinatown",
+      "area": "부산",
+      "title": "부산 차이나타운",
+      "summary": "부산역 앞 초량동, 청관거리에서 차이나타운까지. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
+      "source": "../교육자료/chinatown/chinatown-guide.html"
+    },
+    {
+      "slug": "choryang-ibagu",
+      "area": "부산",
+      "title": "초량이바구길",
+      "summary": "부산역 뒤 산복도로 마을길과 168계단(지금은 엘리베이터). 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
+      "source": "../교육자료/choryang-ibagu/choryang-ibagu-guide.html"
+    },
+    {
       "slug": "jagalchi",
       "area": "부산",
       "title": "자갈치시장",

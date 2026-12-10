@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="choryang-ibagu">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgynh3b">
+<script src="../app/data.js?v=mxgynh3b" defer></script>
+<script src="../app/app.js?v=mxgynh3b" defer></script>
+<title>초량이바구길 — 관광가이드 교육자료 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 범어사 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">초량이바구길</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="choryang-ibagu">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">부산역 바로 앞 큰길에서 몇 걸음만 올라가면 왜 피란민의 계단 마을과 100년 된 병원 건물이 이어지고, 이 길에는 왜 ‘이바구’라는 이름이 붙었을까?</h1>
+  <p class="g-lede">머리 사진에서 레일 아래로 펼쳐진 비탈 주택가와 그 너머의 고층 건물을 본다. 집들이 산비탈에 층층이 붙어 있고, 저 아래 평지에는 도심이 있다. 이 높이 차이가 이 길의 모든 이야기가 시작되는 자리다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>이바구길: ‘이바구’는 이야기를 뜻하는 부산 사투리다.</span></summary><p>부산역 건너편 남선창고 터에서 산복도로 까꼬막까지 이어진다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>168계단: 피란민 윗동네와 부두·부산역을 잇던 생활 통로다.</span></summary><p>모노레일을 거쳐 지금은 경사형 엘리베이터가 있다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>구 백제병원: 국가등록문화재 제647호, 2014년 12월 26일 등록.</span></summary><p>병원에서 중국요리점, 예식장, 카페로 쓰임이 바뀌었다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>장기려: 청십자의료보험조합을 1968년 초량동에서 발족한 의사다.</span></summary><p>더 나눔센터가 그를 기린다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 초량이바구길은 산복도로 르네상스로 다시 열린, 피란민의 계단 마을과 근대 건물의 이야기를 걸어서 듣는 길이다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 부산</p>
+  <h1>초량이바구길<small>부산역 앞 창고 터에서 산복도로 까꼬막까지, 이야기로 오르는 길</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1400" height="934" alt="가파른 철골 레일 위의 빨간 모노레일 차량과 아래로 내려다보이는 산비탈 주택가, 고층 건물">
+    <figcaption>가파른 철골 레일 위의 빨간 모노레일 차량. 2020년 촬영, 사진 제목은 ‘168계단 모노레일’이다. 지금은 이 자리에 경사형 엘리베이터가 있고 모노레일은 철거되었다고 2026년 7월 기사가 전한다(2절, 3절 주제 5).
+      <span class="credit">사진: 제작 (주)써머트리; 발행 부산광역시, 부산관광공사 · 공공누리 제1유형 · 2020</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 한 곳의 요약에만 근거하거나 자료마다 숫자·날짜가 달라 단정하지 말아야 할 내용, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 초량동 산비탈의 100년 이야기로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">초량이바구길은 부산 동구 초량동에서 부산역 건너편 남선창고 터를 출발해 산복도로 위쪽 마을까지 오르는 도보 코스다. ‘이바구’는 이야기를 뜻하는 부산 사투리로, 이야기를 나누며 걷는 길이라는 뜻을 담았다. 한국전쟁 피란민이 올라앉은 산비탈 마을, 1920년대 근대 건물, 모노레일에서 엘리베이터로 바뀐 168계단, 의사 장기려와 시인 김민부의 이야기가 한 길에 모여 있다. 이 길은 부산시와 동구가 추진한 ‘산복도로 르네상스 프로젝트’의 성과물로 소개된다. 차이나타운은 부산역 건너편의 인접 지역이므로 별도 자료로 이어서 다룬다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>부산광역시 동구 초량동. 출발점은 도시철도 1호선 부산역 7번 출구 부근(동구청 약도)</td></tr>
+        <tr><th scope="row">이름</th><td>‘이바구’는 이야기를 뜻하는 부산 사투리, ‘까꼬막’은 언덕배기를 가리키는 말로 한국관광공사가 소개한다</td></tr>
+        <tr><th scope="row">조성</th><td>산복도로 르네상스 프로젝트의 성과물(서울신문 2013). 2013년 개통, 개통 시기는 자료마다 다르다(2절)</td></tr>
+        <tr><th scope="row">지점 구성</th><td>동구청 약도는 남선창고 터·구 백제병원부터 유치환의 우체통까지 번호 지점 9곳을 안내한다</td></tr>
+        <tr><th scope="row">길이·시간</th><td>동구청 약도 기준 약 2.67km, 약 56분(아래 note 참고)</td></tr>
+        <tr><th scope="row">교통</th><td>도시철도 1호선 부산역 7번 출구 도보 약 2분, 초량역 1번 출구 도보 약 8분(비짓부산)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 길이와 시간</h4>
+    <p>동구청 약도는 지점 01~09 전체를 “약 2.67km, 약 56분”으로 적는다. 한국관광공사 페이지는 “약 1.5km”라고 쓰는데 정보 갱신이 2014년 5월이라 코스가 늘어나기 전 수치일 가능성이 있다(추정). 2013년 Korea Times도 1.5km로 썼고, 검색 요약에는 “2km 남짓”도 보인다. 손님에게는 “코스를 어디까지 잡느냐에 따라 1.5km에서 2.7km 안팎”이라고 말한다.</p>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">근대 초량: 창고와 병원</th></tr>
+        <tr><td class="year">1900</td><td>초량객주 정치국이 남선창고를 지었다고 소개된다. 부산 최초의 근대 물류창고, 함경도 물자를 보관했다고 한다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1920년대</td><td>백제병원과 남선창고가 초량을 대표하는 1920년대 건물로 소개된다(비짓부산 영문)</td></tr>
+        <tr><td class="year">1921~1922</td><td>백제병원 개원(자료마다 1921·1922) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1927</td><td>서양식 벽돌 건물 건립, 건립자 최용해(부산역사문화대전)</td></tr>
+        <tr><td class="year">1932~1933</td><td>병원 폐업. 1933년 동양척식주식회사가 건물을 중국인에게 팔고 중국요리점 봉래각이 들어섰다(개업 연도 1932·1933) <span class="tag">확인</span></td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">피란민 마을과 산복도로</th></tr>
+        <tr><td class="year">1950~1953</td><td>한국전쟁 피란민이 산복도로 윗동네에 정착. 168계단이 생활 통로가 됨 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1964 · 1969</td><td>1964년 10월 17일 초량 산복도로 개통, 1969년 12월 1일 초량~수정동 구간 준공(부산시보 2019)</td></tr>
+        <tr><td class="year">1960~70년대</td><td>판자집에서 아스팔트를 칠한 천막집, 슬레이트집으로 바뀜(Korea Times 2013)</td></tr>
+        <tr><td class="year">1953~1972</td><td>백제병원 건물이 신세계 예식장으로 쓰이다 1972년 화재로 내부가 불탐(3절 주제 2)</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">산복도로 르네상스와 관광지화</th></tr>
+        <tr><td class="year">2009</td><td>남선창고가 철거되고 붉은 벽돌 담장만 남았다고 소개된다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2010. 3.</td><td>산복도로 르네상스 마스터플랜 착수보고회 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2013</td><td>이바구길 개통(2월 초 또는 3월, 아래 note). 이바구공작소 개관 3월 6일 <span class="tag">확인</span>, 장기려기념 더 나눔센터 개관 4월 1일</td></tr>
+        <tr><td class="year">2014. 12. 26.</td><td>구 백제병원 국가등록문화재 제647호 등록</td></tr>
+        <tr><td class="year">2016</td><td>168계단 모노레일 운영(시작 6월·8월, 아래 note). 유치환 우체통 전망대 8월 개관 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2017</td><td>구 백제병원이 뉴욕타임스 ‘세계 명소 52곳’에 선정(동구청 약도)</td></tr>
+        <tr><td class="year">2021. 11. 19.</td><td>백제병원 문화재 재지정(부산역사문화대전)</td></tr>
+        <tr><td class="year">2023 · 2024</td><td>2023년 5월 모노레일을 경사형 엘리베이터로 바꾼다고 발표, 2024년 8월 ‘168 더 데크’ 준공식 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2025. 3. 11.</td><td>경사형 엘리베이터 ‘초량168하늘길’ 가동 예정으로 보도(2025. 2. 27.). 개통 연도는 아래 note 참고</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">창고와 병원의 초량: 1900~1930년대</h3>
+  <p class="col">개항 뒤 초량은 부산항과 부산역에 가까운 물류의 땅이었다. 이 시기의 흔적이 길의 출발점인 남선창고 터와 구 백제병원이다. 남선창고는 1900년 초량객주가 지은 부산 최초의 근대 물류창고로 소개되지만 이 연도는 한 곳의 요약에서만 확인되어 단정하지 않는다 <span class="tag">확인</span>. <strong>무엇이 남았나:</strong> 창고는 2009년 철거되어 붉은 벽돌 담장 터만 남았고, 병원 건물은 외형이 보존되어 있다.</p>
+
+  <h3 id="s2-2">피란민이 올라앉은 비탈: 한국전쟁과 산복도로</h3>
+  <p class="col">한국전쟁 때 임시수도 부산으로 몰려온 피란민은 평지에 자리가 없어 산비탈로 올라갔고, 부두·부산역·국제시장으로 가는 계단을 하루에도 여러 번 오르내렸다. 1960년대에 산복도로가 놓이면서 윗동네와 아랫동네가 차도로 이어졌지만, 계단은 그대로 주민의 길로 남았다. <strong>해설의 줄기:</strong> 이 길의 중심 이야기는 ‘높은 곳에 올라앉은 사람들의 삶’이다. <strong>지금 무엇이 남았나:</strong> 168계단, 비탈의 좁은 골목, 이야기를 모아 둔 전시관.</p>
+
+  <h3 id="s2-3">산복도로 르네상스: 2010~2013</h3>
+  <p class="col">부산시는 낡은 산복도로 마을을 허물지 않고 이야기와 생활 환경을 살리는 방향으로 ‘산복도로 르네상스 프로젝트’를 추진했다. 2010년 3월 마스터플랜 착수보고회가 열렸고, 이바구길은 그 성과물로 2013년 문을 열었다. 개통 시기는 자료마다 다르다. <strong>지금 무엇이 남았나:</strong> 이바구공작소, 더 나눔센터 같은 전시·기념 공간.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 개통 시기</h4>
+    <p>서울신문 2013년 3월 30일 기사는 “지난달 초 개통”이라고 적어 2013년 2월 초로 읽힌다. Korea Times 2013년 6월 7일 기사는 3월에 투어 프로그램이 시작되었다고 쓴다. 이바구공작소 개관은 3월 6일로 소개된다 <span class="tag">확인</span>. 손님에게는 “2013년 초에 열렸다”고 말한다.</p>
+  </div>
+
+  <h3 id="s2-4">문화재와 관광지로: 2014~2017</h3>
+  <p class="col">2014년 12월 구 백제병원이 국가등록문화재 제647호가 되었고, 2017년에는 뉴욕타임스 ‘세계 명소 52곳’에 오른 것으로 동구청 약도가 소개한다. 2016년에는 168계단에 모노레일이 놓이고 유치환 우체통 전망대가 문을 열었다. <strong>지금 무엇이 남았나:</strong> 건물 외형과 카페·출판사 사무실, 전망대.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 모노레일 운영 시작</h4>
+    <p>모노레일 정식 운영은 2016년 8월이라는 요약과 2016년 6월이라는 요약이 엇갈린다 <span class="tag">확인</span>. 총사업비는 국·시비 23억 원, 계단 폭을 3m에서 8m로 넓혔다고 부산시보 2019년 기사가 전한다.</p>
+  </div>
+
+  <h3 id="s2-5">모노레일에서 엘리베이터로: 2023~2025</h3>
+  <p class="col">168계단의 모노레일은 8인승이었고, 경사형 엘리베이터로 교체한다는 계획이 2023년 5월 발표된 것으로 소개된다 <span class="tag">확인</span>. 새 엘리베이터는 길이 약 60m, 12인승, 사업비 23억 2,800만 원, 이름은 주민 공모로 정한 ‘초량168하늘길’이다(2025년 2월 27일 보도). <strong>지금 무엇이 남았나:</strong> 엘리베이터가 하단 문화전시공간, 중간 김민부전망대, 상단 명란브랜드연구소에 선다(2026년 7월 기사). 상세는 3절 주제 5.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 엘리베이터 개통 연도</h4>
+    <p>2025년 2월 27일 보도는 3월 11일 가동 예정이라고 쓴다. 2026년 7월 18일 기사는 “지난 3월 11일 개통, 모노레일은 철거됨”으로 연도 없이 서술한다. 두 기사를 이으면 2025년 3월 개통으로 읽는 것이 자연스럽지만 이는 추정이다. 블로그에는 “2024년에 들어섰다”는 글도 있으나 신뢰하기 어렵다. 모노레일을 철거한 시점은 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+  </div>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 산복도로와 피란민의 삶: 168계단</h3>
+  <p class="col">168계단은 산복도로 윗동네와 부두·부산역·국제시장을 잇던 생활 통로다. 한국전쟁 피란민이 산비탈에 터를 잡으며 생겼다고 소개된다 <span class="tag">확인</span>. 까꼬막 판자촌에는 상수도가 들어오지 않아 주민들이 계단으로 물을 길어 올렸다(비짓부산 영문). 계단 입구 왼쪽에는 옛 우물 터가 있다고 부산시보 2019년 기사가 쓴다. 주민의 증언으로 “한 계단 오르고 한 번 쉬고”라는 표현이 소개되지만 이 인용문은 한 곳의 요약에서만 확인했다 <span class="tag">확인</span>.</p>
+  <figure>
+    <img src="photos/steps-168.jpg" width="1400" height="934" loading="lazy" alt="양옆 집 사이로 곧게 올라가는 좁고 가파른 돌계단, 오른쪽 벽의 작은 안내판">
+    <figcaption>양옆 집 사이로 곧게 오르는 좁은 돌계단. 오른쪽 벽에 작은 안내판이 붙어 있다. 사진 제목은 ‘168계단’, 2020년 촬영.
+      <span class="credit">사진: 제작 (주)써머트리; 발행 부산광역시, 부산관광공사 · 공공누리 제1유형 · 2020</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">서술</th><th scope="col">내용</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">경사 45도, 길이 40m</th><td>가파른 계단 구간 서술</td><td>부산시보 2017</td></tr>
+        <tr><th scope="row">경사 30도 넘음</th><td>각도만 언급</td><td>부산시보 2019</td></tr>
+        <tr><th scope="row">35~40도</th><td>위키 서술</td><td>위키(보조)</td></tr>
+        <tr><th scope="row">모노레일 60m, 33도</th><td>모노레일 기준 수치</td><td>동구청 영문(검색 요약)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 168계단의 경사</h4>
+    <p>경사는 30도 넘음, 33도, 35~40도, 45도로 자료마다 다르다. 길이도 계단 40m와 모노레일 60m가 섞여 있다. 손님에게는 “매우 가파른 계단”이라고만 하고 수치를 단정하지 않는다. 168이라는 숫자의 유래는 이번 조사에서 확인하지 못했다. 계단 수를 세어 보려는 손님이 있다면 현장에서 함께 세어 본다.</p>
+  </div>
+  <p class="col">이 계단의 주변에서는 초량교회도 거론된다. 외국 선교사가 세운 교회로 신사참배에 반대하고 항일운동의 거점이 되었다고 Korea Times 2013과 비짓부산 영문이 소개한다(교회 나이는 기사 기준 121년). 영화 ‘쇼핑왕 루이’의 촬영지라는 점은 부산시보 2017년 기사에 나온다.</p>
+
+  <h3 id="s3-2">주제 2. 백제병원, 건물 한 채에 겹친 100년</h3>
+  <p class="col">구 백제병원은 부산 최초의 근대식 개인 종합병원으로 소개된다. 국가등록문화재 제647호이고 동구 중앙대로209번길 16, 면적 385.5㎡다. 지금은 지하 1층·지상 4층으로 소개되며 1층 카페와 2층 출판사 사무실이 들어서 있다 <span class="tag">확인</span>. 병원 건물은 1927년 최용해가 지었고, 그 뒤 쓰임이 여러 번 바뀌었다.</p>
+  <figure>
+    <img src="photos/baekje-hospital.jpg" width="1400" height="932" loading="lazy" alt="길모퉁이의 붉은 벽돌 4층 근대 건물과 세로로 긴 창들, 앞 도로와 전선">
+    <figcaption>길모퉁이에 선 붉은 벽돌 4층 근대 건물. 세로로 긴 창이 줄지어 있다. 사진 제목은 ‘백제병원’, 2019년 촬영.
+      <span class="credit">사진: 제작 (주)써머트리, 이음미디어(주); 발행 부산광역시, 부산관광공사 · 공공누리 제1유형 · 2019</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr><td class="year">1921~1927</td><td>백제의원·백제병원 개업과 건물 건립(아래 note)</td></tr>
+        <tr><td class="year">1932</td><td>건립자 최용해가 폐업하고 일본으로 감. 인체 표본 소유 물의와 경영난이 사유로 소개된다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1933</td><td>동양척식주식회사가 중국인 양모민에게 매각, 중국요리점 봉래각(개업 1932·1933 엇갈림)</td></tr>
+        <tr><td class="year">1942</td><td>봉래각 폐업, 일본군 부대가 장교 숙소로 접수</td></tr>
+        <tr><td class="year">광복 후</td><td>부산치안사령부</td></tr>
+        <tr><td class="year">1950</td><td>중화민국 임시 대사관(잠시)</td></tr>
+        <tr><td class="year">1953</td><td>불하되어 신세계 예식장</td></tr>
+        <tr><td class="year">1972</td><td>화재로 내부 소실, 시의 철거 명령으로 5층을 해체</td></tr>
+        <tr><td class="year">현재</td><td>외형을 보존하고 내부는 카페와 출판사 사무실</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 개원 연도와 건립 연도</h4>
+    <p>부산역사문화대전은 건물을 1927년 최용해가 지은 것으로, 병원 개원은 1922년으로 쓴다(초량3동 467). 국가유산청 요약은 1921년 백제의원 개업이라 하고, Korea Times와 한국관광공사는 1922년이라 쓰며, 국가유산포털은 시대를 “1920년대”로만 적는다. 두 서술이 서로 다른 사건, 곧 병원 업의 시작과 건물 준공을 말하는 것일 가능성이 있다(추정). 해설에서는 “1920년대”라고 말한다. 봉래각 개업은 1932년과 1933년이 엇갈린다 <span class="tag">확인</span>.</p>
+  </div>
+  <figure>
+    <img src="photos/baekje-interior.jpg" width="1400" height="933" loading="lazy" alt="흰 벽과 오래된 나무 문, 위층으로 이어지는 계단이 있는 건물 안">
+    <figcaption>흰 벽과 오래된 나무 문, 위층으로 오르는 계단이 보이는 실내. 사진 제목은 ‘옛백제병원’, 2017년 촬영.
+      <span class="credit">사진: 제작 부산광역시; 발행 부산광역시 · 공공누리 제1유형 · 2017</span></figcaption>
+  </figure>
+  <p class="col">이 건물에서 해설의 요점은 ‘한 건물이 시대마다 다른 주인을 만났다’는 것이다. 병원에서 중국요리점으로, 군 숙소와 치안사령부로, 예식장으로, 다시 카페로 이어졌다. 이 건물이 이바구길의 첫 지점이고 문화재 안내판의 설명이 이 순서를 따른다(동구청 약도는 현재를 “출판사 사무실과 카페”로 소개한다).</p>
+
+  <h3 id="s3-3">주제 3. 이 길의 사람들: 장기려와 김민부</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">장기려</th><td>1943년 국내 최초로 간 일부 절제 수술, 한국전쟁 때 부산으로 피란, 1968년 청십자의료보험조합 창설, 은퇴 뒤에도 무료 진료. 1951년 부산복음병원 설립에 참여했다는 요약도 있다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">청십자의료보험조합</th><td>1968년 5월 초량동 복음병원 분원에서 발족. 장기려는 1979년 막사이사이상을 받았고, 국민의료보험은 1989년 전면 시행(서울신문 2013)</td></tr>
+        <tr><th scope="row">더 나눔센터</th><td>2013년 4월 1일 개관, 시비 7.48억 원, 연면적 383㎡. 관람 약 30분, 입장 무료(동구청 약도, 한국관광공사)</td></tr>
+        <tr><th scope="row">김민부</th><td>부산 동구 수정동 출생, 본명 김병석, 시인이자 방송작가. 「기다리는 마음」을 쓴 사람, 1962년 부산문화방송 입사로 소개된다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">김민부전망대</th><td>영초윗길26번길 14. 벽면에 「기다리는 마음」을 새김, 부산 시가지와 항구 조망(동구청 약도)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">장기려는 ‘가난한 환자의 의사’로 알려져 있다. 한국관광공사 안내에는 돈이 없는 환자에게 “닭 두 마리를 처방하라”고 했다는 일화가 실려 있다. 해설에서는 일화로만 소개하고 사실 확인 대상으로 단정하지 않는다. 장기려의 생몰 연도는 이번 조사에서 원문으로 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+  <figure>
+    <img src="photos/minbu-viewpoint.jpg" width="1400" height="933" loading="lazy" alt="나무 데크 전망 자리에서 내려다본 시가지와 항구, 멀리 바다와 산">
+    <figcaption>나무 데크 전망 자리에서 내려다본 시가지와 항구, 멀리 바다와 산. 사진 제목은 ‘동구 김민부 전망대’, 2017년 촬영.
+      <span class="credit">사진: 제작 부산광역시; 발행 부산광역시 · 공공누리 제1유형 · 2017</span></figcaption>
+  </figure>
+  <p class="col">김민부의 노랫말은 저작권이 있으므로 이 자료에는 싣지 않는다. 전망대 벽면에서 직접 읽도록 안내하면 된다. 김민부의 생몰 연도도 신문 서술이라 원문 대조가 필요하다 <span class="tag">확인 필요</span>.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 더 나눔센터 날짜와 이름 표기</h4>
+    <p>서울신문 2013년 기사에는 센터 개소일을 “1966년 4월 1일 초량복음병원 분원 개원일”로 적은 대목이 있어, 2013년 4월 1일 센터 개관과 혼동한 오기로 보인다(추정). 장기려의 영문 표기는 Chang Kee-ryo, Jang Ki-ryeo, Jang Ki-ryo가 섞여 있다. 유치환의 연서 이야기는 초량 우체국과 이 우체통의 직접 연결을 확인하지 못해 이 자료에서 다루지 않는다.</p>
+  </div>
+
+  <h3 id="s3-4">주제 4. 산복도로 르네상스와 마을 관광</h3>
+  <p class="col">산복도로 르네상스는 부산시 원도심 창조도시 프로젝트의 일부로, 낡은 마을을 철거하는 대신 이야기와 생활을 살리려는 사업이다. 서울신문은 이바구길을 그 성과물로 소개한다. 총사업비는 “이바구길 총 68억 원”이라는 요약이 있으나 출처 기사를 특정하지 못했고, 프로젝트 전체의 총사업비와 단계별 연도는 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+  <figure>
+    <img src="photos/mural-wall.jpg" width="1400" height="933" loading="lazy" alt="나무판 벽에 그린 엄마와 아이들 그림, 벽 위 옛 사진 액자, 뒤로 알록달록한 계단">
+    <figcaption>나무판 벽에 그린 엄마와 아이들 그림. 벽 위에 옛 사진 액자가 걸려 있고 뒤로 알록달록한 계단이 보인다. 사진 제목은 ‘이바구길’, 2024년 촬영.
+      <span class="credit">사진: 제작 하이픈그룹; 발행 부산관광공사 글로벌마케팅팀 · 공공누리 제1유형 · 2024</span></figcaption>
+  </figure>
+  <p class="col">마을 관광의 모습은 지점마다 다르다. 이바구공작소와 망양로산복도로전시관은 마을의 이야기를 전시하고, 명란브랜드연구소와 168 더 데크는 쉼터와 행사 공간으로 쓰인다. 이바구캠프는 빈집을 고친 도시민박촌이다. 동구 문화관광과가 마을 해설사 프로그램 ‘산복도로 소풍’을 운영했다는 요약이 있으나 지금도 운영하는지는 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s3-5">주제 5. 모노레일에서 엘리베이터로</h3>
+  <figure>
+    <img src="photos/monorail-2017.jpg" width="1400" height="933" loading="lazy" alt="빨간 모노레일 차량과 레일, 그 옆 붉은 벽돌 건물 지붕 위의 사람 모양 조형물">
+    <figcaption>빨간 모노레일 차량과 레일, 옆 붉은 벽돌 건물 지붕 위의 사람 모양 조형물. 사진 제목은 ‘동구 168계단 모노레일’, 2017년 촬영. 지금은 경사형 엘리베이터로 바뀌었고 모노레일은 철거되었다고 2026년 7월 기사가 전한다.
+      <span class="credit">사진: 제작 부산광역시; 발행 부산광역시 · 공공누리 제1유형 · 2017</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">모노레일(2016~)</th><th scope="col">경사형 엘리베이터(2025~)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">정원·규모</th><td>8인승</td><td>12인승, 길이 약 60m</td></tr>
+        <tr><th scope="row">사업비</th><td>국·시비 23억 원, 계단 폭 3m에서 8m로 확장(부산시보 2019)</td><td>23억 2,800만 원(2025. 2. 27. 보도)</td></tr>
+        <tr><th scope="row">이용</th><td>코로나 전 하루 1,300~1,500명으로 소개된다 <span class="tag">확인</span></td><td>정차: 하단 문화전시공간, 중간 김민부전망대, 상단 명란브랜드연구소</td></tr>
+        <tr><th scope="row">운행 정보</th><td>여름 7~21시, 겨울 7~20시, 우천 중단(2017년 정보, 지금은 무효)</td><td>운행시간·요금·점검일은 공식 확인 못 함 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">모노레일이 노약자와 관광객의 길을 열었다면, 엘리베이터는 더 큰 정원으로 그 역할을 이어받았다. 한 시설의 설명에서 엘리베이터가 세계 경사형 엘리베이터 콘테스트 1위를 했다는 서술(Elevator World 주관)이 있으나 연도와 원문 근거가 불분명하다 <span class="tag">확인</span>. 계단과 이바구길 전 구간은 연중무휴 무료로 개방된다(2026년 7월 기사).</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">부산역·초량역 쪽에서 출발해 백제병원, 인물사 담장을 지나 168계단 엘리베이터로 오른 뒤 전망대와 전시 공간을 보고 내려오는 순서를 가정했다. 동구청 약도의 지점 번호(01~09) 순서를 따랐고, 시간과 순서는 가정이다. 실제 동선은 방문 전에 지도로 확인한다 <span class="tag">확인 필요</span>.</p>
+  <figure>
+    <img src="photos/ibagu-station.jpg" width="1400" height="933" loading="lazy" alt="골목 모퉁이 쉼터 건물과 그 옆으로 올라가는 계단길">
+    <figcaption>골목 모퉁이의 쉼터 건물과 그 옆으로 올라가는 계단길. 사진 제목은 ‘초량이바구길’이며 연도는 적혀 있지 않다. 이 건물이 어느 시설인지는 자료에서 확인하지 못해 이름을 붙이지 않는다 <span class="tag">확인 필요</span>.
+      <span class="credit">사진: 제작 부산관광공사; 발행 부산관광공사 · 공공누리 제1유형</span></figcaption>
+  </figure>
+
+  <h3 id="s4-1">① 부산역 7번 출구 → 남선창고 터</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 큰길가에 남은 붉은 벽돌 담장 터. 창고 건물은 없다.</li>
+    <li><strong>이어지는 이야기:</strong> 부산 최초의 근대 물류창고, 1900년 건립(한 곳 근거)과 2009년 철거(2절).</li>
+    <li><strong>다음 자리로:</strong> “창고 맞은편에 같은 시대에 지은 병원 건물이 있습니다. 가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 구 백제병원</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 길모퉁이의 붉은 벽돌 4층 건물, 세로로 긴 창.</li>
+    <li><strong>이어지는 이야기:</strong> 병원에서 중국요리점·예식장·카페까지 쓰임이 바뀐 건물, 등록문화재 제647호(3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “건물 이야기는 여기까지고, 이제 동네 사람들의 이야기로 올라가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 동구 인물사 담장(담장갤러리)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 초량초등학교 담장에 이어진 담장 갤러리. 동구청 약도는 지점 02로 안내한다. 담장의 구체적인 그림과 인물은 이번 자료에서 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>이어지는 이야기:</strong> 이 동네를 거쳐 간 사람들, 특히 장기려의 이야기(3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “이 동네 사람들이 매일 오르내리던 계단이 바로 위에 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 168계단과 엘리베이터 하단</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 양옆 집 사이로 곧게 올라가는 가파른 계단, 옆에서 오르내리는 엘리베이터.</li>
+    <li><strong>이어지는 이야기:</strong> 피란민의 생활 통로, 물을 길어 올리던 계단, 모노레일에서 엘리베이터로(2절, 3절 주제 1·5).</li>
+    <li><strong>다음 자리로:</strong> “체력이 괜찮으면 계단으로, 아니면 엘리베이터로 올라갑니다. 중간에 전망대가 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 김민부전망대 (엘리베이터 중간 정차)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 부산 시가지와 항구, 멀리 바다와 산. 벽면에 새겨진 노랫말.</li>
+    <li><strong>이어지는 이야기:</strong> 김민부(3절 주제 3). 전망대에서는 부산 도심이 이렇게 가까이 내려다보이므로 피란민의 위치가 그대로 보인다.</li>
+    <li><strong>다음 자리로:</strong> “위로 한 번 더 올라가면 마을의 이야기를 모아 둔 곳이 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 이바구공작소와 망양로산복도로전시관</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 마을의 사진과 이야기를 전시한 공간. 산복도로 위의 골목.</li>
+    <li><strong>이어지는 이야기:</strong> 산복도로 르네상스와 마을 관광(3절 주제 4). 월요일은 휴관이다.</li>
+    <li><strong>다음 자리로:</strong> “이 마을에서 피란 시절 가난한 환자를 돌보던 의사를 기리는 곳이 가깝습니다.”</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 장기려기념 더 나눔센터</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 의료인 장기려의 삶을 보여 주는 전시, 관람은 약 30분.</li>
+    <li><strong>이어지는 이야기:</strong> 청십자의료보험조합, 한국전쟁 때 피란 온 의사(3절 주제 3).</li>
+    <li><strong>마무리:</strong> “산비탈에서 이야기를 이어 온 사람들을 만났습니다. 부산역 건너편에는 차이나타운 이야기가 이어집니다.” 선택 지점으로 유치환 우체통 전망대(지점 09, 시간이 되면)가 있다.</li>
+  </ul>
+  <div class="note col">
+    <h4>자료마다 다름: 유치환 우체통과 느린 우체통</h4>
+    <p>우체통 전망대는 2016년 8월 개관으로 소개된다 <span class="tag">확인</span>. 느린 우체통에 넣은 편지가 도착하는 기간은 동구청 약도가 “1년 뒤”, 한국관광공사 이바구길 페이지(구정보)가 “6개월 뒤”라고 적어 엇갈린다. 방문 때 현장 안내를 확인한다 <span class="tag">확인 필요</span>.</p>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 이바구공작소 주소와 전화</h4>
+    <p>동구청 약도는 망양로486번길 14-133, 051-463-0289로 안내하고, 다른 자료에는 14-13, 051-468-0289로 적혀 있다 <span class="tag">확인 필요</span>. 방문 전에 동구청 안내로 확인한다.</p>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “부산역 바로 앞 큰길에서 몇 걸음만 올라가면 왜 피란민의 계단 마을과 100년 된 병원 건물이 이어지고, 이 길에는 왜 ‘이바구’라는 이름이 붙었을까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>초량은 부산항과 부산역에 가까운 물류의 땅이어서 1920년대에 병원과 창고 같은 근대 건물이 들어섰다. 한국전쟁 때 몰려온 피란민은 평지에 자리가 없어 산비탈에 올라앉았고, 부두와 시장으로 오르내리던 계단이 168계단이다. 부산시가 이 마을을 허물지 않고 이야기를 살리는 산복도로 르네상스를 추진하며 이바구길을 열었고, ‘이바구’는 이야기를 뜻하는 사투리다. (근거: 1절, 2절, 3절 주제 1·4)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“지금부터 걷는 길의 이름은 초량이바구길입니다. ‘이바구’는 부산 사투리로 ‘이야기’라는 뜻이에요. 여기 오르는 길 하나에 1920년대 병원 건물과 한국전쟁 피란민의 계단 마을, 그리고 한국 의료보험의 씨앗을 뿌린 의사 이야기까지 담겨 있습니다. 걸으면서 하나씩 들려 드리겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“여기 큰길가에 붉은 벽돌 담장이 보이시죠. 이곳에는 부산 최초의 근대 물류창고라고 소개되는 남선창고가 있었습니다. <span class="tag">줄일 때 생략</span> 지금은 철거되고 담장 터만 남았습니다. 맞은편에 보이는 붉은 벽돌 건물이 구 백제병원입니다. 1920년대에 지어졌고, 병원으로 시작해 중국요리점, 예식장을 거쳐 지금은 카페와 출판사 사무실이 됐습니다. 국가등록문화재 제647호입니다.</p>
+    <p>이제 산을 올라갑니다. 한국전쟁 때 부산은 임시수도였고, 전국에서 피란민이 몰려왔습니다. 평지에 자리가 없어 산비탈에 올라앉았고, 부두와 시장으로 일하러 가려면 계단을 오르내려야 했습니다. 그 계단이 168계단입니다. 물이 안 나와서 계단으로 물을 길어 올렸다고 합니다. <span class="tag">줄일 때 생략</span> 한때는 이 계단 옆으로 빨간 모노레일이 다녔고, 지금은 경사형 엘리베이터가 그 자리를 이어받았습니다.</p>
+    <p>이 길에서 꼭 기억하실 분이 의사 장기려입니다. 피란 온 이 도시에서 가난한 환자를 돌봤고, 1968년 초량동에서 청십자의료보험조합이 시작되었습니다. 한국 의료보험의 씨앗 가운데 하나로 이야기됩니다. <span class="tag">줄일 때 생략</span> 이 길의 전망대는 시인 김민부의 이름을 달고 있어서 부산 항구를 내려다볼 수 있습니다.</p>
+    <p>이 길은 부산시가 낡은 마을을 허물지 않고 이야기를 살리려는 산복도로 르네상스 사업으로 만들었습니다. 이름 그대로 이바구, 곧 이야기가 있는 길입니다.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>‘이바구’가 무슨 뜻인가요?</td><td>이야기를 뜻하는 부산 사투리입니다. ‘까꼬막’은 언덕배기를 뜻합니다.</td><td>까꼬막이 표준어 가풀막에서 왔나요? → 한국어 방언 설은 확인하지 못했다. “언덕배기라 붙은 이름”까지만 말한다.</td></tr>
+        <tr><td>백제병원이 왜 유명한가요?</td><td>부산 최초의 근대식 개인 종합병원으로 소개되고, 국가등록문화재 제647호이며 2017년 뉴욕타임스 ‘세계 명소 52곳’에 올랐습니다.</td><td>지금도 병원인가요? → 아니다. 1층 카페와 2층 출판사 사무실로 쓰인다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>168계단은 왜 생겼나요?</td><td>피란민이 사는 산동네와 부두·부산역·시장을 잇는 생활 통로였습니다.</td><td>168계단 경사가 몇 도인가요? → 자료마다 30도 넘음에서 45도까지 다르다(3절 주제 1). “매우 가파르다”고 답한다.</td></tr>
+        <tr><td>모노레일은 어디 갔나요?</td><td>경사형 엘리베이터로 바뀌었고, 모노레일은 철거되었다고 2026년 7월 기사가 전합니다.</td><td>엘리베이터는 무료인가요, 몇 시까지인가요? → 이번 조사에서 확인하지 못했다. 현장 안내를 보거나 동구청 미래사업단에 확인한다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>장기려는 누구인가요?</td><td>청십자의료보험조합을 1968년 초량동에서 시작한 의사입니다.</td><td>생몰 연도는? → 원문으로 확인하지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>월요일에 가도 되나요?</td><td>전망대와 데크는 열려 있지만 공작소·전시관·나눔센터·우체통 실내는 휴관입니다.</td><td>공휴일은? → 위 시설은 공휴일에도 쉬는 것으로 안내된다(동구청 약도).</td></tr>
+        <tr><td>차이나타운과는 어떤 관계인가요?</td><td>부산역 건너편 초량의 인접 지역입니다. 별도 자료로 이어서 말합니다.</td><td>백제병원과 중국인의 관계는? → 1933년 중국인이 건물을 사서 중국요리점 봉래각을 열었다(3절 주제 2).</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">부산의 다른 장소와 견줄 때는 감천문화마을이 비슷한 산비탈 피란촌이다. 이 자료 조사 범위에서 두 곳을 직접 비교한 근거는 확인하지 못했으므로 “둘 다 산비탈에 피란민이 올라앉은 마을”이라는 정도로만 말한다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">식사를 뺀 예정 120분 코스를 가정하고, 100분만 남은 경우를 함께 준비한다. 지점별 시간은 가정이다. 동구청 약도의 전체 코스 소요는 약 56분(걷는 시간만)이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 120분(가정)</th><th scope="col">20분 단축, 100분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤→⑥→⑦(+우체통 선택)</td><td>②→④→⑤→⑦. ①③⑥과 우체통은 생략하거나 말로만</td></tr>
+        <tr><th scope="row">오르는 법</th><td>걷는 구간은 계단·엘리베이터를 섞어서</td><td>엘리베이터로 올라가 내려오며 보기(점검 중이면 불가)</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>④ 168계단 아래에서</td><td>② 백제병원 앞에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>남선창고 터, 모노레일 사업비, 김민부, 산복도로 소풍</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>역사·전쟁</td><td>④ 168계단, ⑥ 이바구공작소</td><td>한국전쟁 피란민, 산복도로, 물 긷기</td></tr>
+        <tr><td>건축</td><td>② 구 백제병원 외관</td><td>1927년 붉은 벽돌 건물, 병원에서 카페까지 쓰임의 변화</td></tr>
+        <tr><td>사진·전망</td><td>⑤ 김민부전망대, 엘리베이터 상단</td><td>항구와 시가지, 산비탈 집들, 골목 벽화</td></tr>
+        <tr><td>체력 약한 손님</td><td>엘리베이터 이용, ⑤ 전망대 중심</td><td>모노레일에서 엘리베이터로, 장기려 이야기(앉아서 말하기 좋은 곳에서)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천·계단 안전</h3>
+  <ul class="col">
+    <li>대형 차량의 승하차·주차 위치는 사전에 확인한다 <span class="tag">확인 필요</span>. 부산역에서 걸어서 출발하면 하차 문제가 줄어든다(출구에서 도보 약 2분).</li>
+    <li>엘리베이터 승차 대기가 길 수 있다. 12인승이므로 20명이 넘는 단체는 두 번에 나눠 타고, 상단·중간 정차 지점에서 모이도록 정한다. 재집결 장소는 ⑤ 전망대 앞을 가정한다 <span class="tag">확인 필요</span>.</li>
+    <li>168계단은 매우 가파르다. 올라가는 데 자신이 없는 손님은 엘리베이터를 쓰게 하고, 비가 오면 계단이 미끄러우니 걸어 내려오는 것을 피한다. 엘리베이터 점검 때는 계단뿐이므로 체력 약한 손님이 있는 일정에서는 방문 전에 가동 여부를 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>우천 때는 이바구공작소, 전시관, 더 나눔센터 같은 실내 지점을 중심으로 줄인다. 월요일은 이 실내 시설이 모두 휴관이므로 일정을 다른 날로 옮기는 것을 권한다.</li>
+    <li>산복도로 윗동네는 주민이 사는 마을이다. 조용히 다니도록 손님에게 미리 말하고, 집과 사람을 찍을 때 주의시킨다.</li>
+    <li>화장실: 유치환 우체통 전망대에 있다고 안내된다. 나머지 지점은 확인하지 못했다 <span class="tag">확인 필요</span>. 식사는 부산역·초량 쪽에서 하는 것으로 가정한다.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><td>이바구공작소</td><td>화~토 10~19시, 일 9~18시, 월·공휴일 휴관, 무료. 주소·전화는 자료마다 다름(4절) <span class="tag">확인 필요</span></td><td>동구청 약도</td><td>2026-12-10</td></tr>
+        <tr><td>망양로산복도로전시관</td><td>화~일 10~19시(일 9~18시), 월·공휴일 휴관. 망양로 488</td><td>동구청 약도</td><td>2026-12-10</td></tr>
+        <tr><td>장기려기념 더 나눔센터</td><td>화~토 10~19시, 일 9~18시, 월 휴관, 무료. 영초윗길 48, 051-468-1248. 소형차 3대 무료 주차</td><td>동구청 약도</td><td>2026-12-10</td></tr>
+        <tr><td>유치환 우체통 전망대</td><td>화~토 10~19시, 일 9~18시, 월·공휴일·설·추석 연휴 휴관. 망양로580번길 2, 051-469-9818. 주차 불가, 화장실 있음, 전망대는 상시 개방</td><td>동구청 약도, 한국관광공사 영문</td><td>2026-12-10</td></tr>
+        <tr><td>명란브랜드연구소</td><td>화~일 10~19시, 월·공휴일 휴관. 영초윗길 22-1, 051-462-9182</td><td>동구청 약도</td><td>2026-12-10</td></tr>
+        <tr><td>168 더 데크</td><td>데크는 상시 개방, 행사는 3~11월 개별 공지. 2026년 11월 미드나잇 피크닉 개최</td><td>동구청 약도, 부산시보 2026. 11. 16.</td><td>2026-12-10</td></tr>
+        <tr><td>경사형 엘리베이터</td><td>운행시간·요금·점검일 <span class="tag">확인 필요</span>. 문의 동구청 미래사업단 051-440-4781(검색 요약)</td><td>—</td><td>2026-12-10</td></tr>
+        <tr><td>교통</td><td>부산역 7번 출구 도보 2분, 초량역 1번 출구 도보 8분. 부산역 하차 버스 26·27·40·41·59·81·87·103·1003·1004. 산복도로 윗동네 마을버스 번호·배차 <span class="tag">확인 필요</span></td><td>비짓부산 영문</td><td>2026-12-10</td></tr>
+        <tr><td>주차·안내</td><td>공영주차장 이용, 이바구길 모바일 앱, 관광안내 1330</td><td>비짓부산 영문</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">방문 전에 전화로 한 번 더 확인한다. 2017년 기사의 마을버스(190번·103번)와 모노레일 운행시간은 지금 맞는지 확인되지 않았다.</p>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>초량이바구길</td><td>Choryang Ibagu-gil (Story Way)</td></tr>
+        <tr><td>이바구 · 까꼬막</td><td>Ibagu (story) · Kkakkomak (a hilly path)</td></tr>
+        <tr><td>산복도로</td><td>Mountainside road (Sanbok-doro)</td></tr>
+        <tr><td>산복도로 르네상스 프로젝트</td><td>Sanbok-doro Renaissance Project</td></tr>
+        <tr><td>구 백제병원</td><td>Former Baekje Hospital</td></tr>
+        <tr><td>남선창고 터</td><td>Namseon Warehouse Site</td></tr>
+        <tr><td>168계단</td><td>168 Stairs (168 Steps)</td></tr>
+        <tr><td>경사형 엘리베이터 · 모노레일</td><td>Inclined elevator · Monorail</td></tr>
+        <tr><td>김민부전망대</td><td>Kim Min-bu Observatory</td></tr>
+        <tr><td>이바구공작소</td><td>Ebagu Archive Center (표기 불일치)</td></tr>
+        <tr><td>장기려기념 더 나눔센터</td><td>Chang Kee-ryo Memorial Hall</td></tr>
+        <tr><td>유치환 우체통 전망대</td><td>Yoo Chi-hwan Postbox Observatory</td></tr>
+        <tr><td>피란민 · 임시수도</td><td>Korean War refugees · Wartime provisional capital</td></tr>
+        <tr><td>국가등록문화재</td><td>Registered cultural heritage (Korea)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">영문 표기는 자료마다 다르다(공작소는 Ebagu Archive Center, Ebagu Crafts Workshop, Ibagu Crafts Workshop, 우체통은 Yoo·Yu Chi-hwan, 장기려는 Chang Kee-ryo·Jang Ki-ryeo). 손님에게는 한 가지를 정해 일관되게 쓰고, 168계단 엘리베이터의 공식 영문명은 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. ‘이바구’는 무슨 뜻이고, 이 길은 누가 왜 만들었나?</summary>
+    <p>이바구는 이야기를 뜻하는 부산 사투리다. 부산시와 동구가 추진한 산복도로 르네상스 프로젝트의 성과물로 2013년에 열렸다. (근거: 1절, 2절)</p>
+  </details>
+  <details class="col">
+    <summary>2. 168계단은 왜 생겼고 지금은 어떻게 바뀌었나?</summary>
+    <p>한국전쟁 피란민이 산비탈에 올라앉아 부두와 시장으로 오르내리던 생활 통로다. 2016년 모노레일이 놓였고, 지금은 경사형 엘리베이터(길이 약 60m, 12인승)가 있으며 모노레일은 철거되었다고 보도되었다. (근거: 2절, 3절 주제 1·5)</p>
+  </details>
+  <details class="col">
+    <summary>3. 구 백제병원 건물의 쓰임이 어떻게 바뀌었는지 순서대로 말해 보자.</summary>
+    <p>병원(1920년대) → 중국요리점 봉래각(1930년대) → 일본군 장교 숙소 → 부산치안사령부 → 예식장(1953) → 1972년 화재 → 외형 보존, 내부 카페·출판사 사무실. 2014년 국가등록문화재 제647호. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>4. 장기려는 어떤 일을 했고 이 길에서 어디서 만나나?</summary>
+    <p>1968년 초량동에서 청십자의료보험조합을 시작했고, 한국전쟁 때 부산으로 피란 온 의사다. 더 나눔센터가 그를 기리는 공간이다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>5. 길이와 개통 시기 같은 숫자가 자료마다 다를 때 손님에게 어떻게 말하나?</summary>
+    <p>길이는 “1.5km에서 2.7km 안팎”, 개통은 “2013년 초”라고 말하고 단정하지 않는다. 엘리베이터 개통 연도와 백제병원 개원 연도도 자료가 엇갈린다. (근거: 1절 note, 2절 note들)</p>
+  </details>
+  <details class="col">
+    <summary>6. 월요일에 이 길을 가야 한다면 무엇이 열려 있고 무엇이 닫혀 있나?</summary>
+    <p>전망대와 168 더 데크는 열려 있지만 이바구공작소, 전시관, 나눔센터, 우체통 실내는 휴관이다. 실외 중심으로 일정을 짠다. (근거: 5절 질문표, 6절 운영 정보)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문에 note나 <span class="tag">확인</span>으로 표시했다. 일부는 요약 기능을 거친 열람이므로 숫자는 원문으로 다시 확인한다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">주장</th><th scope="col">출처 링크</th></tr></thead>
+      <tbody>
+        <tr><td>지점 순서, 길이 약 2.67km·56분, 운영시간, 백제병원 NYT 2017</td><td><a href="https://www.bsdonggu.go.kr/tour/index.donggu?menuCd=DOM_000000307001002001&amp;cpath=%2Ftour">동구청 이바구길 약도</a></td></tr>
+        <tr><td>길이 약 1.5km, ‘이바구’·‘까꼬막’ 설명, 닭 두 마리 일화</td><td><a href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=38b1bfd8-bca1-4f82-9be1-9ef33ea9c2cc">한국관광공사 이바구길</a></td></tr>
+        <tr><td>길이 1.5km, 3월 투어 시작, 초량교회, 판자집 변화</td><td><a href="https://www.koreatimes.co.kr/southkorea/20130607/old-alley-tells-story-of-war-poverty-and-development-in-busan">Korea Times(2013. 6. 7.)</a></td></tr>
+        <tr><td>이바구길 개통 시기, 장기려 청십자, 더 나눔센터</td><td><a href="https://m.go.seoul.co.kr/news/2013/03/30/20130330009015">서울신문(2013. 3. 30.)</a></td></tr>
+        <tr><td>산복도로 르네상스 마스터플랜 착수보고회</td><td><a href="https://m.go.seoul.co.kr/news/2010/03/24/20100324025010">서울신문(2010. 3. 24.)</a></td></tr>
+        <tr><td>168계단 경사·길이(2017), 우체통 1년 뒤 도착, 영화 촬영지</td><td><a href="https://www.busan.go.kr/news/storyreport/view?dataNo=59145">부산시보(2017. 9. 5.)</a></td></tr>
+        <tr><td>산복도로 개통 연도, 모노레일 사업비, 계단 폭, 우물 터</td><td><a href="https://www.busan.go.kr/news/storyreport/view?dataNo=63202">부산시보(2019. 8. 15.)</a></td></tr>
+        <tr><td>168 더 데크 행사(2026. 11.)</td><td><a href="https://www.busan.go.kr/news/totalnews01/view?dataNo=73555">부산시보(2026. 11. 16.)</a></td></tr>
+        <tr><td>엘리베이터 이름 ‘초량168하늘길’, 콘테스트 서술</td><td><a href="https://www.busan.go.kr/futureheritage/simin01/1728374">부산시 미래유산</a></td></tr>
+        <tr><td>백제병원 건립·용도 변화, 2021 재지정</td><td><a href="https://busan.grandculture.net/Contents/Contents?dataType=01&amp;contents_id=GC04203806&amp;isTreeSpread=Y&amp;RequestBy=%ED%95%AD%EB%AA%A9%EB%A7%81%ED%81%AC">부산역사문화대전 ‘백제병원’</a></td></tr>
+        <tr><td>등록 번호·면적·등록일</td><td><a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=4412106470000&amp;pageNo=1_1_1_1">국가유산포털</a> · <a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/%EB%B6%80%EC%82%B0_%EA%B5%AC_%EB%B0%B1%EC%A0%9C%EB%B3%91%EC%9B%90">한국학중앙연구원 문화유산 위키</a></td></tr>
+        <tr><td>엘리베이터 2025년 3월 가동 예정, 사양·사업비</td><td><a href="https://www.twig24.com/news/local_bs/2025/02/27/20250227500103">트윅24(2025. 2. 27.)</a></td></tr>
+        <tr><td>엘리베이터 개통·모노레일 철거, 정차 지점, 무료 개방</td><td><a href="https://news-wa.com/article/travel/tour-korea/2026/07/18/20260718500022">뉴스와(2026. 7. 18.)</a></td></tr>
+        <tr><td>영문 지점 순서, 물 긷기, 교통, 주차·앱</td><td><a href="https://visitbusan.net/index.do?menuCd=DOM_000000302004001000&amp;uc_seq=58&amp;lang_cd=en">비짓부산 영문</a> · <a href="https://www.visitbusan.net/index.do?menuCd=DOM_000000301001001000&amp;uc_seq=2594&amp;lang_cd=en">비짓부산 영문(교통)</a></td></tr>
+        <tr><td>우체통 전망대 운영·화장실</td><td><a href="https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=68408">한국관광공사 영문</a></td></tr>
+        <tr><td>장기려 더 나눔센터, 남선창고 소개</td><td><a href="https://www.ktriptips.com/kor/culture/1945293">K Trip Tips 더 나눔센터</a> · <a href="https://www.ktriptips.com/kor/tourspot/1942299">K Trip Tips 남선창고</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">조사하지 못한 것: 엘리베이터 운행시간·요금, 모노레일 철거일, 마을버스 번호, 장기려·김민부 생몰 연도, 168계단 조망 9경 선정 연도, 산복도로 르네상스 총사업비.</p>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 모두 부산관광아카이브에서 공공누리 조건으로 받았고, 각 사진의 이용 조건에 따라 촬영·제공과 조건을 표시한다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>168계단 모노레일과 산복도로 아래 시가지</td><td>제작 (주)써머트리; 발행 부산광역시, 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA004071&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>168계단</td><td>제작 (주)써머트리; 발행 부산광역시, 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA004070&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>옛 백제병원 건물</td><td>제작 (주)써머트리, 이음미디어(주); 발행 부산광역시, 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA004348&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>옛 백제병원 안 계단</td><td>제작 부산광역시; 발행 부산광역시</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA006018&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>김민부 전망대</td><td>제작 부산광역시; 발행 부산광역시</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA006045&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>골목 벽화와 계단</td><td>제작 하이픈그룹; 발행 부산관광공사 글로벌마케팅팀</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA011523&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>모노레일과 계단 옆 조형물</td><td>제작 부산광역시; 발행 부산광역시</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA006048&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>이바구 정거장과 계단 골목</td><td>제작 부산관광공사; 발행 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA004951&amp;menuCd=36">부산관광아카이브</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 부산 초량이바구길</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

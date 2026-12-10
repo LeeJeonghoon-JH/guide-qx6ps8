@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="chinatown">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgynh3b">
+<script src="../app/data.js?v=mxgynh3b" defer></script>
+<script src="../app/app.js?v=mxgynh3b" defer></script>
+<title>부산 차이나타운 — 관광가이드 교육자료 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 범어사 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">부산 차이나타운</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="chinatown">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">부산역 바로 맞은편 거리가 왜 ‘상해’거리라고 불리고, 이 거리의 뿌리는 어디에 있을까?</h1>
+  <p class="g-lede">머리 사진 한가운데 걸린 ‘上海門’ 현판이다. 이 문의 이름이 이 거리가 지금 어떤 이름으로 불리는지, 그리고 그 이름이 어떤 도시와 연결되는지를 알려 준다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>1884: 청국 영사관이 초량에 설치되고 주변에 청국 조계가 정해졌다.</span></summary><p>중국인 점포 겸 주택이 모여 ‘청관 거리’가 되었다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1993: 부산시와 상하이시가 자매결연을 맺었고, 그 기념으로 이 거리를 ‘상해거리’라 부르게 되었다.</span></summary></details></li><li><details><summary><span class="g-num soft">3</span><span>1999~2007: 1999년 103억 5천만 원으로 상해문 등 조형물과 기반시설을 설치했고, 2007년 7월 ‘동구 차이나타운 특구’로 지정되었다.</span></summary></details></li><li><details><summary><span class="g-num soft">4</span><span>1953: 부산역전 대화재로 중앙동 텍사스촌이 소실되어 청관 거리 일부로 옮겨 왔다.</span></summary><p>이것이 텍사스거리의 출발이다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 부산 차이나타운은 청국 조계의 청관 거리에서 출발해 1993년 상하이와의 자매결연으로 중국풍 상해거리가 된, 부산역 앞의 외국인 거리다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 부산</p>
+  <h1>부산 차이나타운<small>청국 조계의 청관 거리에서 상해거리와 텍사스거리까지</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1400" height="887" alt="붉은 기둥과 녹색 기와지붕을 얹은 중국식 문, 가운데 ‘上海門’ 현판">
+    <figcaption>상해문. 앞 화단과 뒤편 건물들이 함께 보이는 입구 풍경.
+      <span class="credit">사진: 제작 (주)써머트리, 이음미디어(주); 발행 부산광역시, 부산관광공사 · 공공누리 제1유형</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처가 하나뿐이거나 출처끼리 내용이 달라 단정하지 말아야 할 내용, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <figure>
+    <img src="photos/gate-night.jpg" width="1400" height="933" loading="lazy" alt="밤에 불을 밝힌 중국식 문 위의 ‘차이나타운’ 글자와 늘어진 홍등 줄">
+    <figcaption>밤에는 문 위 ‘차이나타운’ 글자와 그 앞으로 늘어진 홍등이 눈에 들어온다.
+      <span class="credit">사진: 제작 써머트리, 신경민; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2025</span></figcaption>
+  </figure>
+  <p class="col">이 장을 다 읽으면 1884년 청국 영사관에서 1993년 자매결연까지 이어지는 140년의 이야기로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">부산 차이나타운은 동구 초량동, 부산역 맞은편에 있는 중국풍 거리다. 부산관광공사 영문 안내는 부산 최대의 중국인 거주 지역, ‘Busan’s little China’라고 소개한다. 이름은 청관(淸館) 거리에서 차이나타운, 상해거리로 겹겹이 쌓였다. 처음 이 자리에 청국 영사관과 조계가 생긴 것은 1884년이고, 지금의 중국풍 거리 모습은 1993년 부산과 상하이의 자매결연 뒤에 만들어졌다. 그래서 이 장소는 ‘옛 화교 거리’와 ‘새로 조성한 테마 거리’가 한 자리에 겹쳐 있는 곳이라는 점을 먼저 기억하면 해설의 갈피가 잡힌다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>부산 동구 초량동, 부산역 맞은편. 주소 동구 중앙대로179번길 1(한국관광공사·비짓부산 영문)</td></tr>
+        <tr><th scope="row">구간</th><td>상해문(입구)에서 동화문(반대편 끝)까지 약 600m를 중국풍으로 조성(경향신문 2004)</td></tr>
+        <tr><th scope="row">이름</th><td>청관 거리 → 차이나타운 → 상해거리(1993 자매결연 기념 명칭). 특구 정식명은 ‘동구 차이나타운 특구’(2007년 7월 지정)</td></tr>
+        <tr><th scope="row">볼거리</th><td>상해문, 동화문, 용 문양 아치와 가로등, 홍등, 초량 근현대사 전시관, 화교중학교 삼국지 벽화, 만두집·중식당</td></tr>
+        <tr><th scope="row">축제</th><td>부산 차이나타운 문화축제. 2026년 제23회는 10월 16~18일</td></tr>
+        <tr><th scope="row">2026년 변화</th><td>7월 8일 ‘부산 동구 크루즈 관광특구’ 지정(부산시 보도)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">청관 거리의 형성</th></tr>
+        <tr><td class="year">1884</td><td>청국 영사관이 지금의 초량 화교학교 자리에 설치되고 주변에 청국 조계가 정해졌다. 중국인 점포 겸 주택이 모여 청관 거리가 시작되었다(부산역사문화대전 ‘초량 청관 거리’)</td></tr>
+        <tr><td class="year">1887</td><td>청국 조계지를 얻었다는 한국 화교사 정리가 소개된다. 같은 항목의 ‘1890년대 형성’과 연도 표현이 다르다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">청일전쟁 이후</td><td>영사관을 잃고 청관이 쇠락해 일본인이 장악했고, 1901년경부터 중국인이 다시 들어왔다고 소개된다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">일제강점기</td><td>이곳은 ‘지나마치’라 불린 중국인 거리였다(비즈한국 2017)</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">전쟁 뒤의 화교와 텍사스거리</th></tr>
+        <tr><td class="year">1951</td><td>신발원(만두집) 개업(비즈한국). 같은 해 부산화교중고등학교가 세워졌다고 하나 위키 한 곳에서만 확인된다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1953</td><td>부산역전 대화재로 중앙동 텍사스촌이 소실되고 청관 거리 일부로 이동</td></tr>
+        <tr><td class="year">1980년대 말</td><td>미군이 줄면서 거리가 쇠퇴(오마이뉴스 2005)</td></tr>
+        <tr><td class="year">1990년대</td><td>한러 수교 뒤 러시아 선원과 보따리상으로 번성(부산역사문화대전·오마이뉴스)</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">상해거리와 특구</th></tr>
+        <tr><td class="year">1993</td><td>부산시와 상하이시 자매결연. 상해거리라는 명칭이 생김</td></tr>
+        <tr><td class="year">1998</td><td>두 도시가 서로 상대 도시의 상징 거리를 만들기로 합의(경향신문 2004)</td></tr>
+        <tr><td class="year">1999</td><td>103억 5천만 원으로 상해문 등 조형물·기반시설 설치. 완공 연도는 자료마다 다르다(3절 주제 3) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2002</td><td>‘상해 테마 거리’ 가로환경정비 사업 시작</td></tr>
+        <tr><td class="year">2004</td><td>제1회 상해거리 축제</td></tr>
+        <tr><td class="year">2007. 7.</td><td>‘동구 차이나타운 특구’ 지정</td></tr>
+        <tr><td class="year">2012</td><td>현재 이름 ‘부산 차이나타운 특구 문화축제’가 되었다(그해 제9회)</td></tr>
+        <tr><td class="year">2026. 7. 8.</td><td>‘부산 동구 크루즈 관광특구’ 지정. 10월 16~18일 제23회 축제</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">청관 거리의 출발: 영사관과 조계</h3>
+  <p class="col">1884년 청국 영사관이 초량에 설치되고 그 주변에 청국 조계가 정해지면서 중국인 점포 겸 주택이 모였다. 부산역사문화대전은 이곳을 ‘초량 청관 거리’라는 항목으로 다루며 형성 시기를 1890년대로 적는다. 다른 서술은 1884년 조청 수륙무역장정에 따라 땅이 청 상인에게 주어졌다고 구술한다. 청일전쟁 뒤 한때 쇠락했다가 중국인이 다시 들어왔다는 서술도 있으나 원문을 확인하지 못했다. <strong>해설의 줄기:</strong> 이 거리는 ‘테마파크’가 아니라 실제 외국인 거주지에서 시작되었다. <strong>무엇이 남았나:</strong> 청국 영사관 자리에 서 있는 초량 화교학교.</p>
+
+  <h3 id="s2-2">전쟁 뒤: 화교 학교와 텍사스거리</h3>
+  <p class="col">한국전쟁 뒤 이 일대의 성격은 둘로 갈렸다. 한쪽에는 1951년 문을 연 만두집 신발원이 있다. 신발원은 처음에는 국제시장 쪽에서 장사하다 지금 자리로 옮겼고, 지금도 공갈빵·호떡 같은 것을 판다. 다른 쪽에는 1953년 부산역전 대화재가 있었다. 이 불로 중구 중앙동의 텍사스촌이 소실되어 청관 거리 일부로 옮겨 왔다. 1980년대 말 미군이 줄면서 쇠퇴했고, 1990년대 한러 수교 뒤에는 러시아 선원과 보따리상이 모여 간판에 러시아어가 들어섰다. <strong>무엇이 남았나:</strong> 상해거리 한쪽에 붙어 있는 러시아어 간판 거리(3절 주제 4).</p>
+
+  <figure>
+    <img src="photos/cheonggwan-1904.jpg" width="1920" height="1252" loading="lazy" alt="채색한 옛 엽서 속 기와집 거리와 큰 나무, 여러 옷차림의 사람들, 아래의 ‘Main Street, Fusan, Korea’ 글자">
+    <figcaption>1904년경 부산 초량 청관 거리를 담은 옛 엽서(Commons 제목 ‘1904년경 부산 초량 청관거리’). 기와집이 늘어선 길에 갓과 흰옷 차림 사람들과 다른 옷차림의 사람들이 함께 보이고, 아래에 ‘Main Street, Fusan, Korea’라고 적혀 있다.
+      <span class="credit">사진: 한국저작권위원회(기여: 부경근대사료연구소) · CC BY 4.0 · 1904</span></figcaption>
+  </figure>
+
+  <h3 id="s2-3">1993년의 전환점: 자매결연과 상해거리</h3>
+  <p class="col">1993년 부산시와 상하이시가 자매결연을 맺었다. 1998년 두 도시는 서로 상대 도시의 상징 거리를 만들기로 합의했고, 부산에서 그 대상이 이 거리였다. 1999년 103억 5천만 원으로 상해문을 비롯한 조형물과 기반시설을 설치했고, 2002년 가로환경정비 사업이 이어졌다. 2007년 7월에는 ‘동구 차이나타운 특구’로 지정되었다. <strong>해설의 줄기:</strong> 지금 보는 홍등·패루 풍경은 1990년대 말 이후 도시 사업의 결과이고, 그 밑에 청관 거리의 역사가 깔려 있다. <strong>지금 남은 것:</strong> 상해문, 동화문, 용 문양 아치, 12간지 바닥 상감.</p>
+
+  <h3 id="s2-4">2026년의 전환점: 크루즈 관광특구</h3>
+  <p class="col">2026년 7월 8일 부산시는 ‘부산 동구 크루즈 관광특구’를 지정했다. 면적은 1.48㎢이고 범위는 부산항국제여객터미널에서 부산역, 차이나타운, 초량전통시장, 초량이바구길 일대로 알려져 있다. 전국에서 처음 크루즈를 주제로 한 특구다. 기존 차이나타운 특구와 어떤 관계인지는 해당 보도에 설명이 없고, 구체 사업과 일정도 확인하지 못했다 <span class="tag">확인 필요</span>. 초량이바구길은 별도 자료에서 다루므로 여기서는 ‘같은 특구 안의 이웃 동선’으로만 연결한다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 청관 — 청국 조계에서 시작된 거리</h3>
+  <p class="col">‘청관’은 청나라 사람들의 관(館)이 있던 거리라는 뜻으로 읽는다. 부산역사문화대전은 초량 청관 거리의 이칭으로 ‘상해 거리’를 함께 적고, 영문으로는 Cheonggwan Street in Choryang으로 쓴다. 이 거리의 뿌리를 설명할 때는 세 가지를 구분해 말한다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">구분</th><th scope="col">내용</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1884년</th><td>청국 영사관이 지금의 초량 화교학교 자리에 설치되고 주변에 조계가 정해졌다</td><td>부산역사문화대전 ‘초량 청관 거리’</td></tr>
+        <tr><th scope="row">1890년대</th><td>청관 거리가 형성된 시기로 서술</td><td>같은 항목. 1887년 조계지 획득이라는 정리와는 연도가 다르다</td></tr>
+        <tr><th scope="row">일제강점기</th><td>‘지나마치’라 불린 중국인 거리</td><td>비즈한국 2017</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">정리하면 ‘1884년 영사관 설치, 1890년대 거리 형성’ 정도로 말하는 것이 안전하다. 청일전쟁 뒤 쇠락과 재유입, 산둥 출신이 대부분이라는 서술은 요약본으로만 확인했으므로 손님에게는 “그렇게 알려져 있다”고 말한다 <span class="tag">확인</span>.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/donghwa-gate.jpg" width="1920" height="1440" loading="lazy" alt="붉은 기둥의 중국식 문과 그 너머 거리를 걷는 사람들">
+      <figcaption>붉은 기둥의 중국식 문. 한자 현판이 걸려 있다. 상해문 반대편 끝의 동화문과 같은 형식으로 보이지만 현판 글자를 확정하지 못했다.
+        <span class="credit">사진: Henri Bergius · CC BY-SA 2.0 · 2008</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/banner-2011.jpg" width="1920" height="1280" loading="lazy" alt="‘CHINA TOWN 차이나타운’과 ‘Choryang shopping area for foreigners’ 글자가 적힌 붉은 아치와 뒤의 유리 고층 건물">
+      <figcaption>2011년 사진. 붉은 아치에 ‘Choryang shopping area for foreigners’라는 영어 문구가 보인다. 뒤로 유리 고층 건물이 있어 옛 거리와 도심이 맞닿은 모습이다.
+        <span class="credit">사진: Jirka Matousek · CC BY 2.0 · 2011</span></figcaption>
+    </figure>
+  </div>
+
+  <h3 id="s3-2">주제 2. 부산 화교의 삶과 변화</h3>
+  <p class="col">부산의 화교는 청관 거리만의 이야기가 아니다. 6·25 전후에 영주동 충효촌, 거제리 인애촌, 서면 신촌 같은 집단 거주지가 있었다고 소개된다 <span class="tag">확인</span>. 화교 학교는 대만 교육과정과 교과서를 쓰고, 한국어 교사를 빼면 대부분 대만 교육을 받은 교사라는 서술이 있다(부산역사문화대전 ‘부산 속의 중국, 차이나타운의 중국인’). 경향신문 2004년 기사는 학생 수가 한때 1,200여 명에서 300여 명으로 줄었다고 쓴다.</p>
+  <p class="col">제도의 영향도 컸다. 구술에 바탕한 서술로, 1962년 화폐개혁 때 1인당 교환액이 500원으로 제한되어 화교 경제가 타격을 입었고, 화교 음식점은 면적이 165.3㎡(50평) 이하로 제한되었다고 한다. 1961년 외국인토지법으로 소유가 제한되었다는 설명도 있다 <span class="tag">확인</span>. 1992년 한중 수교 뒤 정책이 달라졌다는 서술이 이어진다.</p>
+  <div class="note col">
+    <h4>자료마다 다름 — 화교 인구</h4>
+    <p>경향신문 2004년 기사는 “1970년대 1만 명이던 화교가 지금은 1,000여 명, 화교 업체 18곳”이라고 쓴다. 반면 2007년 부산화교협회 호적부 기준으로 2,117명(주로 동구·중구)이라는 소개가 있다 <span class="tag">확인</span>. 두 숫자는 집계 대상과 범위가 달라 서로 비교할 수 없다. 전국 수치도 1930년 약 9만 명, 1970년 약 4만 명, 최근 약 1만 8천 명 등 자료마다 달라 “자료마다 다르다”고만 말한다.</p>
+  </div>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">수치</th><th scope="col">범위</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><td>1,000여 명(2004)</td><td>부산 화교로 서술, 범위 불명</td><td>경향신문 2004</td></tr>
+        <tr><td>2,117명(2007)</td><td>부산화교협회 호적부, 주로 동구·중구</td><td>검색 요약 <span class="tag">확인</span></td></tr>
+        <tr><td>학생 1,200여 명 → 300여 명(2004)</td><td>화교학교</td><td>경향신문 2004</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-3">주제 3. 상해거리와 상해문 — 자매도시의 상징</h3>
+  <p class="col">상해거리는 1993년 부산시와 상하이시의 자매결연을 기념해 붙은 이름이다. 상해문은 폭 15.7m, 높이 11.1m(경향 2004)이고, 반대편 끝의 동화문은 청나라 양식의 보조문이다. 그 사이 약 600m 구간에 용 문양 아치와 가로등, 석등, 12간지 바닥 상감, 경극 ‘패왕별희’ 상징물이 놓였다. 부산관광공사 영문 안내는 홍등과 조각상, 초량 근현대사 전시관의 옛 사진, 화교중학교의 삼국지 벽화도 소개한다.</p>
+  <div class="note col">
+    <h4>자료마다 다름 — 상해문은 언제 세워졌나</h4>
+    <p>부산역사문화대전 ‘초량 청관 거리’는 1999년에 103억 5천만 원으로 상해문 등을 설치했다고 적는다. 다른 부산역사문화대전 항목에는 2002년 중국 고위 인사가 지켜보는 가운데 건립되었다는 문장이 있다고 소개된다 <span class="tag">확인</span>. 위키는 ‘1993년 이후 건립’이라고만 한다. 경향신문 2004는 1998년 합의 뒤 600m를 조성했다고 하므로 2004년 이전에 완공된 것은 확실하다. 준공일을 확정할 근거는 찾지 못했다. 해설에서는 “1999년에 사업이 시작되었고 완공 연도는 자료마다 다르다”고 말한다.</p>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/gate-sign.jpg" width="1920" height="1440" loading="lazy" alt="파란 하늘 아래 화려한 지붕의 패루와 가운데 ‘차이나타운’ 현판, 앞의 횡단보도">
+      <figcaption>낮에 본 ‘차이나타운’ 현판의 패루. 앞 횡단보도를 사람들이 건넌다. 이 문을 지나면 거리가 시작된다.
+        <span class="credit">사진: Christophe95 · CC BY-SA 4.0 · 2018</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/lantern-street.jpg" width="1400" height="933" loading="lazy" alt="밤거리 위로 줄줄이 걸린 홍등과 양옆의 붉은 간판 가게들">
+      <figcaption>밤의 상해거리. 홍등이 거리 위로 이어지고 양옆에 붉은 간판의 가게가 늘어서 있다.
+        <span class="credit">사진: 제작 써머트리, 신경민; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2025</span></figcaption>
+    </figure>
+  </div>
+
+  <h3 id="s3-4">주제 4. 텍사스거리 — 항구가 부른 또 하나의 외국인 거리</h3>
+  <p class="col">상해거리 한쪽에는 ‘TEXAS STREET’라는 아치로 들어가는 또 다른 거리가 있다. 부산역사문화대전은 1953년 부산역전 대화재로 중앙동 텍사스촌이 소실되고 일부가 청관 거리로 옮겨 왔다고 서술한다. 이름의 유래를 서부 텍사스풍 술집에서 찾는 설은 오마이뉴스(2005)가 ‘일설’로 소개하고, 그 기사는 노골적인 홍등가라기보다 자연스럽게 형성된 거리로 서술한다. 1990년대 한러 수교 뒤 러시아 선원이 몰리며 간판이 러시아어로 바뀌었다. 비즈한국은 화교가 쇠퇴한 뒤 러시아인이 들어와 ‘초량 텍사스’로도 불린다고 쓴다.</p>
+  <div class="note col">
+    <h4>근거의 범위 — 위키 기반 서술</h4>
+    <p>1999년 러시아인 상주 약 200명, 2003년 러시아 댄서 비자 중단, 2018년 주한미군 출입제한 같은 내용은 영문 위키 ‘Texas Street’에만 있고 그 항목 자체에 출처 품질 경고가 붙어 있다 <span class="tag">확인</span>. 유흥 성격이 남아 있다는 서술도 위키·리뷰·오래된 기사뿐이고 최근 공식 자료는 찾지 못했다. 손님에게는 수치를 말하지 않고 “러시아·중국·필리핀 업소가 섞여 있다고 소개된다” 정도로 말한다.</p>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/texas-street.jpg" width="1920" height="1440" loading="lazy" alt="‘TEXAS STREET’ 글자가 붙은 아치 입구와 그 너머 거리, 걷는 사람과 차">
+      <figcaption>‘TEXAS STREET’ 글자가 붙은 아치 입구. 그 너머로 거리가 이어진다.
+        <span class="credit">사진: Christophe95 · CC BY-SA 4.0 · 2018</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/russian-sign.jpg" width="960" height="1280" loading="lazy" alt="밤 건물 벽의 한글 ‘마리나레지던스 호텔’ 간판과 러시아어 ‘단기 임대’ 문구, 전화번호">
+      <figcaption>2025년 밤 사진. 한글 호텔 간판 옆에 러시아어로 ‘단기 임대’라는 뜻의 문구와 전화번호가 적혀 있다.
+        <span class="credit">사진: Прикли · CC BY 4.0 · 2025</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">부산역 앞에서 출발해 상해문으로 들어가고, 상해거리를 따라 걷다 텍사스거리 입구까지 보고 돌아오는 순서를 가정했다. 지점별 시간은 가정이다. 출구 번호는 자료마다 달라 방문 전에 지도로 확인한다 <span class="tag">확인 필요</span>. 초량이바구길은 별도 자료가 있으니 5번 지점 뒤에 “이 특구 안에 이바구길이 이어진다” 정도로만 잇는다.</p>
+
+  <h3 id="s4-1">① 부산역 출구 → 건널목 앞(약 5분)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 길 건너로 보이는 중국식 문과 ‘차이나타운’ 현판(사진 gate-sign 참조).</li>
+    <li><strong>이어지는 이야기:</strong> 이 거리가 부산역 바로 맞은편에 있는 이유, 1884년 영사관(2절).</li>
+    <li><strong>다음 자리로:</strong> “저 문이 거리의 입구입니다. 이름이 왜 상해문인지 들으며 가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 상해문(약 8분)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 붉은 기둥과 녹색 기와지붕, 가운데 ‘上海門’ 현판(머리 사진).</li>
+    <li><strong>이어지는 이야기:</strong> 1993년 부산-상하이 자매결연과 상징 거리 합의, 완공 연도 충돌(2절, 3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “이 문 너머 거리는 원래 청나라 사람들이 모여 살던 청관이었습니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 상해거리 홍등 아래(약 10분)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 거리 위로 줄줄이 걸린 홍등, 양옆 붉은 간판의 가게(사진 lantern-street).</li>
+    <li><strong>이어지는 이야기:</strong> 1999년 조형물 설치, 용 문양 아치와 가로등, 12간지 바닥 상감(2절, 3절 주제 3). 신발원의 1951년 만두 이야기(2절).</li>
+    <li><strong>다음 자리로:</strong> “긴 벽에 그림이 이어집니다. 옛 이야기들이 그려져 있습니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/mural-night.jpg" width="1400" height="933" loading="lazy" alt="홍등 아래 긴 벽에 그려진 옛 인물 그림들">
+    <figcaption>홍등 아래 긴 벽에 그려진 옛 인물 그림들. 부산관광공사 영문 안내는 화교중학교의 삼국지 벽화를 소개하지만, 사진 속 그림이 그것인지는 확인하지 못했다.
+      <span class="credit">사진: 제작 써머트리, 신경민; 발행 부산광역시 관광정책과 · 공공누리 제1유형</span></figcaption>
+  </figure>
+
+  <h3 id="s4-4">④ 벽화와 초량 근현대사 전시관(약 7분)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 벽에 이어진 인물 그림. 전시관에는 초량 옛 사진이 있다고 소개된다(비짓부산 영문).</li>
+    <li><strong>이어지는 이야기:</strong> 청관 거리의 옛 모습, 1904년경 엽서(2절). 화교 학교와 화교 사회의 변화(3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “옛 사진 속 거리와 지금 거리를 비교해 보셨나요. 이제 이 거리의 다른 얼굴로 가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 동화문과 텍사스거리 입구(약 10분)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 반대편 끝의 동화문, ‘TEXAS STREET’ 아치와 러시아어 간판.</li>
+    <li><strong>이어지는 이야기:</strong> 1953년 대화재와 텍사스촌 이동, 러시아 선원(2절, 3절 주제 4).</li>
+    <li><strong>마무리:</strong> “청나라 사람들의 거리, 미군과 러시아 선원의 거리, 그리고 지금 관광객의 거리가 한 구역에 겹쳐 있습니다. 이 특구는 2026년에 크루즈 관광특구로도 묶였고, 근처 초량이바구길까지 이어집니다.”</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “부산역 바로 맞은편 거리가 왜 ‘상해’거리라고 불리고, 이 거리의 뿌리는 어디에 있을까?”에 1분 동안 소리 내어 답한 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>1884년 청국 영사관과 조계가 초량에 생기면서 중국인 점포와 주택이 모인 청관 거리가 시작되었다. 이후 한국전쟁과 미군, 러시아 선원의 시기를 거치며 성격이 겹쳤다. 1993년 부산시와 상하이시가 자매결연을 맺고 그 기념으로 이 거리를 상해거리라 부르게 되었고, 1999년 상해문 등 조형물을 설치해 지금의 중국풍 거리가 되었다. (근거: 2절, 3절 주제 1·3)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“지금 보시는 문이 상해문입니다. 부산역 바로 맞은편에 중국식 문이 서 있는 것이 이상하지 않으세요? 이 거리의 뿌리는 1884년 이 자리에 세워진 청나라 영사관입니다. 그리고 ‘상해’라는 이름은 1993년 부산과 상하이가 자매도시가 된 것을 기념해 붙었습니다. 140년이 넘는 이야기가 이 문 하나에 겹쳐 있습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“이 거리는 두 겹입니다. 아래 겹은 1884년입니다. 이때 청나라 영사관이 이 자리에 설치되고 주변에 청나라 사람들의 조계가 정해졌습니다. 중국인 가게 겸 집이 모여서 ‘청관’이라 불린 거리가 시작되었습니다. <span class="tag">줄일 때 생략</span> 일제강점기에는 ‘지나마치’라고도 불렸다고 합니다.</p>
+    <p>한국전쟁 뒤에는 이야기가 갈립니다. 1951년에 문을 연 만두집 신발원은 지금도 공갈빵과 호떡을 팝니다. <span class="tag">줄일 때 생략</span> 1953년 부산역 앞에 큰 불이 나서 중구의 텍사스촌이 타 버렸고, 그 일부가 이 거리로 옮겨 왔다고 합니다. 이후 미군이 줄면서 쇠퇴했고, 1990년대 한러 수교 뒤에는 러시아 선원들이 이곳을 찾아 간판이 러시아어로 바뀌었습니다.</p>
+    <p>위 겹은 1993년에 얹혔습니다. 부산과 중국 상하이가 자매결연을 맺었고, 1998년 서로 상대 도시의 상징 거리를 만들기로 했습니다. 부산에서는 이 거리가 그 자리가 되었습니다. 그래서 이름이 상해거리이고, 입구의 이 문이 상해문입니다. 1999년에 100억 원이 넘는 사업비로 조형물과 기반시설을 설치했고, 약 600미터 구간에 홍등과 용 문양 아치, 가로등이 놓였습니다. <span class="tag">줄일 때 생략</span> 문이 정확히 언제 완공되었는지는 자료마다 다릅니다.</p>
+    <p>2007년에는 ‘동구 차이나타운 특구’로 지정되었고, 해마다 가을에 축제가 열립니다. <span class="tag">줄일 때 생략</span> 올해 2026년 7월에는 이 일대가 크루즈 관광특구로도 지정되었습니다. 청나라 거리에서 출발해 상하이와의 우정의 거리가 된 곳, 지금 걸으시는 이 길이 그 두 겹을 함께 보여 줍니다.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>왜 상해거리라고 부르나요?</td><td>1993년 부산시와 상하이시가 자매결연을 맺은 것을 기념해 붙은 이름입니다.</td><td>중국 쪽에도 부산 거리가 있나요? → 1998년 두 도시가 서로 상징 거리를 만들기로 합의했다는 기록까지 확인했다. 상하이 쪽 거리의 이름·현황은 이 자료에 근거가 없다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>인천 차이나타운과 어떻게 다른가요?</td><td>부산은 1884년 영사관과 청관 거리에서 출발했고, 지금의 상해거리는 1993년 자매결연 뒤에 조성되었습니다.</td><td>어느 쪽이 더 오래됐나요? → 비교할 수치를 확보하지 못했다. 부산 쪽 연도만 말한다.</td></tr>
+        <tr><td>지금도 화교가 사나요?</td><td>산둥 출신이 기원으로 알려져 있고 지금은 대만 국적이 많다고 소개됩니다. 화교 학교도 운영됩니다.</td><td>몇 명인가요? → 1,000여 명(2004 기사)과 2,117명(2007 호적부 기준)이 있으나 집계 기준이 달라 비교할 수 없다.</td></tr>
+        <tr><td>왜 러시아 간판이 많나요?</td><td>1990년대 한러 수교 뒤 러시아 선원이 몰리며 간판이 바뀌었다고 알려져 있습니다.</td><td>지금도 그런가요? → 러시아·중국·필리핀 업소가 섞여 있다고 소개된다(위키). 최근 공식 자료는 못 찾았다.</td></tr>
+        <tr><td>공갈빵·만두는 어디가 유명한가요?</td><td>1951년에 문을 연 신발원이 언론에 소개되어 있습니다.</td><td>지금 영업하나요? → 영업시간은 확정 근거가 없다. 방문 전 확인한다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>언제 가야 축제를 볼 수 있나요?</td><td>2024~2026년에는 10월 중순 3일간 열렸습니다.</td><td>예전에도 그랬나요? → 2012년 자료에는 매년 6월(그해 6.22~24)로 나온다. 바뀐 시점은 확인하지 못했다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">식사를 뺀 예정 40분 코스(4절의 ①~⑤)를 가정하고, 20분만 남은 경우를 함께 준비한다. 지점별 시간은 가정이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 40분(가정)</th><th scope="col">20분 단축</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤</td><td>①→②→③. 전시관(④)과 동화문·텍사스거리 입구(⑤)는 생략</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>② 상해문 앞</td><td>② 상해문 앞에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>일제강점기 지나마치, 1953 대화재, 러시아 선원, 특구 지정 연도, 크루즈 특구</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>중화권 손님</td><td>② 상해문, ③ 상해거리, 전시관</td><td>상하이와의 자매결연과 상징 거리 합의. 중문 표기 釜山中華街·上海街를 함께 보여 준다</td></tr>
+        <tr><td>역사에 관심</td><td>② 상해문, ④ 전시관과 벽화</td><td>1884 영사관·조계, 1904년경 엽서, 화교 학교, 제도의 영향</td></tr>
+        <tr><td>음식에 관심</td><td>③ 상해거리의 만두집·중식당</td><td>1951년 신발원, 공갈빵. 짜장면 기원은 근거 부족으로 말하지 않는다</td></tr>
+        <tr><td>짧은 일정·부산역 환승</td><td>① 부산역 앞에서 상해문까지</td><td>30초 도입만. “이 문 뒤에 140년의 이야기가 있다”</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천</h3>
+  <ul class="col">
+    <li>대형 차량의 승하차 위치는 정해진 값이 없다. 부산역 앞 정차 가능 여부와 시간을 사전에 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>재집결 장소는 근거가 없으므로 가정으로 두고, 상해문 앞 같은 눈에 띄는 지점과 시간을 방문 전에 정한다.</li>
+    <li>화장실 위치는 확인하지 못했다. 부산역 안 시설 등을 사전에 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>비 오는 날은 전시관과 가게 안을 늘리고 바깥 걷는 구간을 줄인다. 전시관 개관 시간은 확인이 필요하다 <span class="tag">확인 필요</span>.</li>
+    <li>밤 방문은 홍등 풍경이 좋으나 거리가 붐빌 수 있다. 시간대별 혼잡 정보는 근거가 없다.</li>
+  </ul>
+
+  <h3 id="s6-4">텍사스거리 안내 시 주의</h3>
+  <ul class="col">
+    <li>상해거리와 이어져 있어 동선에서 입구가 눈에 띄지만, 유흥 성격이 남아 있다는 서술은 위키·리뷰·오래된 기사뿐이고 최근 공식 자료가 없다. 단정하지 않는다.</li>
+    <li>단체 동선에 넣을지는 가이드가 손님 구성(가족·연령)과 시간대를 보고 판단한다. 낮에는 한산하고 밤에는 술집과 식당이 활기를 띤다는 평이 있으나 이는 리뷰 수준의 근거다.</li>
+    <li>넣는다면 입구에서 간판과 역사 이야기만 하고 멈추는 방식이 가능하다. 위키 기반 수치는 말하지 않는다.</li>
+  </ul>
+
+  <h3 id="s6-5">운영 정보</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><td>개방</td><td>24시간·연중. 상점 시간은 점포마다 다르다</td><td>한국관광공사 영문, 비짓부산</td><td>2026-12-10</td></tr>
+        <tr><td>지하철</td><td>도시철도 1호선 부산역 1·5번 출구(비짓부산), 1번 출구(부산시 안내), 8·10번 출구(한국관광공사). 출구 번호가 자료마다 다르다 <span class="tag">확인 필요</span></td><td>비짓부산, 부산시, 한국관광공사</td><td>2026-12-10</td></tr>
+        <tr><td>버스</td><td>2·26·27·41·59·67·87·167번 부산역 하차</td><td>비짓부산</td><td>2026-12-10</td></tr>
+        <tr><td>주차</td><td>비짓부산은 차이나타운 공영주차장(유료)을 소개하고 한국관광공사는 ‘주차 불가’로 표기. 요금 <span class="tag">확인 필요</span></td><td>비짓부산, 한국관광공사</td><td>2026-12-10</td></tr>
+        <tr><td>화장실</td><td>위치 <span class="tag">확인 필요</span></td><td>한국관광공사에 항목만 있음</td><td>2026-12-10</td></tr>
+        <tr><td>문의</td><td>동구청 051-440-4062(부산시·한국관광공사 행사 페이지), 1330. 051-440-4815는 일부 사이트에만 있다 <span class="tag">확인 필요</span></td><td>부산시, 한국관광공사</td><td>2026-12-10</td></tr>
+        <tr><td>축제</td><td>2025년 10.17~19, 2026년 제23회 10.16~18, 부산역·차이나타운 일대. 2026년 행사는 끝났고 2027년 일정 <span class="tag">확인 필요</span></td><td>부산시 영문 행사 안내</td><td>2026-12-10</td></tr>
+        <tr><td>크루즈 관광특구</td><td>2026년 7월 8일 지정. 구체 사업·일정 <span class="tag">확인 필요</span></td><td>부산시 보도자료</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름 — 축제 시기</h4>
+    <p>부산역사문화대전 ‘부산 차이나타운 특구 문화 축제’는 매년 6월 개최(2012년은 6월 22~24일)라고 쓴다. 반면 2024~2026년은 10월 중순 3일간 열렸다. 6월에서 10월로 바뀐 시점과 이유는 확인하지 못했다. 회차는 2004년 시작, 2012년 제9회, 2026년 제23회로 연속 개최를 가정하면 맞는다.</p>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>부산 차이나타운 · 상해거리</td><td>Busan Chinatown · Busan Shanghai Street</td></tr>
+        <tr><td>상해문</td><td>Shanghai Gate (上海門)</td></tr>
+        <tr><td>동화문</td><td>Donghwamun Gate</td></tr>
+        <tr><td>초량 근현대사 전시관</td><td>Choryang Modern History Gallery</td></tr>
+        <tr><td>청관 거리</td><td>Cheonggwan Street</td></tr>
+        <tr><td>청국 조계 · 영사관</td><td>Qing concession · Consulate</td></tr>
+        <tr><td>화교</td><td>Overseas Chinese</td></tr>
+        <tr><td>화교학교</td><td>Overseas Chinese school</td></tr>
+        <tr><td>자매결연 · 자매도시</td><td>Sister-city agreement · Sister city</td></tr>
+        <tr><td>부산 차이나타운 문화축제</td><td>Busan Chinatown Culture Festival</td></tr>
+        <tr><td>홍등</td><td>Red lantern</td></tr>
+        <tr><td>패루(중국식 문)</td><td>Paifang (Chinese-style gate)</td></tr>
+        <tr><td>공갈빵</td><td>Gonggalppang (hollow Chinese-style bread)</td></tr>
+        <tr><td>텍사스거리</td><td>Texas Street · Russia Town</td></tr>
+        <tr><td>크루즈 관광특구</td><td>Cruise tourism special zone <span class="tag">확인 필요</span></td></tr>
+        <tr><td>관광특구</td><td>Tourism special zone</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">크루즈 관광특구의 공식 영문명은 확인하지 못했다. ‘Busan Chinatown Special Zone’도 공식 표기로는 확인하지 못했다. 중문 표기는 釜山中華街(한국관광공사 번체)와 上海街(비짓부산 간체)가 있다.</p>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 이 거리의 뿌리는 언제, 무엇에서 시작되었나?</summary>
+    <p>1884년 청국 영사관이 초량에 설치되고 주변에 청국 조계가 정해지면서 중국인 점포 겸 주택이 모인 청관 거리가 시작되었다. 형성 시기를 1890년대로 적는 서술도 있다. (근거: 2절, 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>2. ‘상해거리’라는 이름은 왜 붙었나?</summary>
+    <p>1993년 부산시와 상하이시가 자매결연을 맺은 것을 기념해 붙었다. 1998년 서로 상대 도시의 상징 거리를 만들기로 합의했고, 1999년 상해문 등을 설치했다. (근거: 2절, 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>3. 상해문이 언제 지어졌는지 물으면 어떻게 말하나?</summary>
+    <p>“1999년에 사업이 시작되었고 완공 연도는 자료마다 다릅니다.” 2002년 건립이라는 문장이 다른 항목에 있고, 2004년 이전에 완공된 것은 확실하다. (근거: 3절 주제 3 note)</p>
+  </details>
+  <details class="col">
+    <summary>4. 화교 인구를 묻는 손님에게 숫자를 말해도 되는가?</summary>
+    <p>말하지 않는 편이 안전하다. 2004년 기사의 1,000여 명과 2007년 호적부의 2,117명은 집계 기준이 달라 비교할 수 없다. (근거: 3절 주제 2 note)</p>
+  </details>
+  <details class="col">
+    <summary>5. 텍사스거리는 어떻게 생겼고 어떻게 설명하나?</summary>
+    <p>1953년 부산역전 대화재로 중앙동 텍사스촌이 소실되고 일부가 청관 거리로 옮겨 왔다. 1990년대 한러 수교 뒤 러시아 선원이 오며 간판이 러시아어가 되었다. 위키뿐인 수치와 유흥 성격은 단정하지 않는다. (근거: 2절, 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>6. 축제는 언제 열리나?</summary>
+    <p>2024~2026년은 10월 중순 3일간이고, 2026년 제23회는 10월 16~18일이었다. 2012년 자료에는 매년 6월로 나오며 바뀐 시점은 확인하지 못했다. 2027년 일정은 확인 필요. (근거: 6절 note)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문에 note 또는 <span class="tag">확인</span>으로 표시했다. 검색 요약만 본 항목은 원문을 열람하지 못했다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>청관 거리 연혁, 상해문 사업, 1953 대화재, 이칭 상해 거리</td><td><a href="https://busan.grandculture.net/Contents/Contents?dataType=01&amp;contents_id=GC04202570&amp;isTreeSpread=Y&amp;RequestBy=%ED%95%AD%EB%AA%A9%EB%A7%81%ED%81%AC">부산역사문화대전 ‘초량 청관 거리’</a></td></tr>
+        <tr><td>축제 연혁, 6월 개최, 짜장면 먹기 대회(2012)</td><td><a href="https://busan.grandculture.net/Contents/Contents?RequestBy=%ED%95%AD%EB%AA%A9%EB%A7%81%ED%81%AC&amp;contents_id=GC04214103&amp;dataType=01&amp;gcode=&amp;isTreeSpread=Y">부산역사문화대전 ‘부산 차이나타운 특구 문화 축제’</a></td></tr>
+        <tr><td>1884 조청 무역장정 구술, 화교 학교, 제도 영향</td><td><a href="https://busan.grandculture.net/Contents/Contents?RequestBy=%ED%95%AD%EB%AA%A9%EB%A7%81%ED%81%AC&amp;contents_id=GC04219112&amp;dataType=01&amp;gcode=&amp;isTreeSpread=Y">부산역사문화대전 ‘부산 속의 중국, 차이나타운의 중국인’</a></td></tr>
+        <tr><td>600m 구간, 상해문 규모, 1998 합의, 화교 감소</td><td><a href="https://www.khan.co.kr/article/200405212151391">경향신문(2004. 5. 21.)</a></td></tr>
+        <tr><td>텍사스거리 변천, 이름 유래 일설</td><td><a href="https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0000261340">오마이뉴스(2005. 6. 12.)</a></td></tr>
+        <tr><td>지나마치, 신발원 1951</td><td><a href="https://bizhankook.com/articles/12539.html">비즈한국(2017. 1. 17.)</a></td></tr>
+        <tr><td>개요, 주소, 볼거리, 운영 정보</td><td><a href="https://www.visitbusan.net/en/index.do?menuCd=DOM_000000301001001000&amp;uc_seq=415&amp;lang_cd=en">비짓부산 영문</a> · <a href="https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=104564">한국관광공사 영문</a> · <a href="https://www.visitbusan.net/index.do?menuCd=DOM_000000601001001000&amp;uc_seq=415&amp;lang_cd=cnb">비짓부산 중문</a></td></tr>
+        <tr><td>크루즈 관광특구 지정(2026. 7. 8.)</td><td><a href="https://www.busan.go.kr/mayor/news/1739369?curPage=5">부산시 보도</a></td></tr>
+        <tr><td>2025·2026 축제 일정</td><td><a href="https://www.busan.go.kr/eng/bsevents/1698723?curPage=2">부산시 영문 행사(2025)</a> · <a href="https://www.busan.go.kr/zhs/bsnews01/1759057">부산시 행사(2026)</a></td></tr>
+        <tr><td>부산 화교 인구(전국 추이 포함, 검색 요약)</td><td><a href="https://www.kyeongin.com/article/1711179">경인일보</a> · <a href="https://www.scmp.com/week-asia/society/article/3004369/why-are-ethnic-chinese-leaving-south-korea-their-thousands">SCMP</a></td></tr>
+        <tr><td>화교학교(위키), 텍사스거리(위키)</td><td><a href="https://en.wikipedia.org/wiki/Overseas_Chinese_High_School,_Busan">Wikipedia</a> · <a href="https://en.wikipedia.org/wiki/Texas_Street">Wikipedia ‘Texas Street’</a> · <a href="https://en.wikipedia.org/wiki/Busan_Shanghai_Street">‘Busan Shanghai Street’</a></td></tr>
+        <tr><td>한국 지역 개관(목록만 확인)</td><td><a href="https://encykorea.aks.ac.kr/Contents/Item/E0066982">한국민족문화대백과 ‘부산광역시 동구’</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 부산관광아카이브, Wikimedia Commons 등에서 받았고, 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>상해문</td><td>제작 (주)써머트리, 이음미디어(주); 발행 부산광역시, 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA004309&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>밤의 차이나타운 문과 홍등</td><td>제작 써머트리, 신경민; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA018412&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>1904년경 초량 청관거리</td><td>한국저작권위원회(기여: 부경근대사료연구소)</td><td><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:1904%EB%85%84%EA%B2%BD_%EB%B6%80%EC%82%B0_%EC%B4%88%EB%9F%89_%EC%B2%AD%EA%B4%80%EA%B1%B0%EB%A6%AC.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>패루 문과 거리(2008)</td><td>Henri Bergius</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Busan_chinatown.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>차이나타운 입구 아치(2011)</td><td>Jirka Matousek</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Busan_Chinatown.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>'차이나타운' 패루</td><td>Christophe95</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Chinatown_gate_in_Busan.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>홍등 걸린 차이나타운 거리</td><td>제작 써머트리, 신경민; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA018414&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>텍사스거리 입구</td><td>Christophe95</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Texas_Street_in_Busan.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>러시아어 간판</td><td>Прикли</td><td><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Sign_in_Russian_in_Busan_on_Texas_Street.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>차이나타운 벽화 거리</td><td>제작 써머트리, 신경민; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA018415&amp;menuCd=36">부산관광아카이브</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 부산 차이나타운</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
