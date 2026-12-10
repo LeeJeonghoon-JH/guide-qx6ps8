@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="mungyeong">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxh9qjym">
+<script src="../app/data.js?v=mxh9qjym" defer></script>
+<script src="../app/app.js?v=mxh9qjym" defer></script>
+<title>문경새재 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* DDP·오륙도 자료와 같은 틀. 읽기용 한 단, 비교·목록은 표. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 연표 시대 색 */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">문경새재</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="mungyeong">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q">선비가 과거 보러 넘던 고개에 왜 성문을 세 겹이나 세웠을까?</h1>
+  <p class="g-lede">머리 사진 왼쪽의 ‘문경새재 과거 길’ 돌과, 길 끝에 가로로 놓인 성벽이다. 돌은 선비의 길을 말하고 성벽은 전쟁의 대비를 말한다. 한 사진에 두 이야기가 함께 들어 있다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>1414년: 태종 때 문경새재가 영남과 서울 쪽을 잇는 관도(官道)로 열렸다.</span></summary><p>영남대로의 이름난 고갯길이다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1592년: 임진왜란 때 신립은 험한 조령을 지키지 않고 충주 탄금대에서 싸우다 패했다.</span></summary><p>조령을 지키자는 건의는 부장 김여물 등이 했다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1594년·1708년: 전쟁 중에 제2관문 자리에 먼저 성을 쌓았고 숙종 때 주흘관·조곡관·조령관의 세 관문을 갖추었다.</span></summary><p>처음 성을 쌓은 사람은 신충원이다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>2007년: 문경새재 옛길은 국가 명승으로 지정되었다.</span></summary><p>세 관문은 이보다 앞선 1966년에 사적이 되었다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>1994년: 문경 석탄산업을 대표하던 은성광업소가 문을 닫았다.</span></summary><p>1999년 그 자리에 문경석탄박물관이 열렸다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 경북 문경</p>
+  <h1>문경새재(聞慶새재)<small>과거 보러 가던 고개, 나라를 막던 세 겹의 문, 그리고 석탄의 도시</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1920" height="1257" alt="‘문경새재 과거 길’이라 새긴 돌과 그 너머 잔디밭 끝의 제1관문 성벽, 구름 걸린 산">
+    <figcaption>제1관문 앞의 ‘문경새재 과거 길’ 돌. 길 끝에 주흘관의 성벽이 가로로 놓여 있다.
+      <span class="credit">사진: Tungdangthanh · CC BY-SA 4.0 · 2016</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 설명이 달라 현장에서 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보다. 2026년 12월 10일 기준으로 썼다. 1592년의 날짜는 사료의 음력 날짜다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 읽으면 영남대로, 임진왜란의 조령, 세 관문의 이야기로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">문경새재는 경북 문경에서 충북 괴산(연풍) 쪽으로 백두대간을 넘는 고갯길이다. 한자로는 조령(鳥嶺)이라 한다. 조선시대 영남과 서울 쪽을 잇는 영남대로의 이름난 구간이었고, 임진왜란 뒤에는 세 개의 관문을 갖춘 방어선이 되었다. 지금은 도립공원의 흙길 산책로다. 같은 문경의 가은읍에는 석탄을 캐던 은성광업소 자리에 석탄박물관이 있어, 조선의 길과 근대의 산업을 하루에 함께 다룰 수 있다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>경북 문경시 문경읍 상초리 일원(도립공원 관리사무소: 문경읍 새재로 932). 고갯마루는 해발 642m</td></tr>
+        <tr><th scope="row">지정</th><td>명승 ‘문경새재’(2007년 12월 17일), 사적 ‘문경 조령 관문’(1966년 3월 22일). 문경새재도립공원(1981년 6월 4일). 옛 안내판의 ‘명승 제32호’, ‘사적 제147호’ 같은 번호는 지금 국가유산 이름에 붙이지 않는다</td></tr>
+        <tr><th scope="row">관문</th><td>문경 쪽부터 제1관문 주흘관 → 제2관문 조곡관 → 제3관문 조령관</td></tr>
+        <tr><th scope="row">함께 볼 곳</th><td>옛길박물관, 문경새재 오픈세트장, 가은읍의 문경에코월드(석탄박물관·가은오픈세트장)</td></tr>
+        <tr><th scope="row">다른 편</th><td>선비·서원·유교 이야기는 안동·영주 편에서 다룬다. 이 편은 ‘길·방어·석탄’에 집중한다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">길이 열리다</th></tr>
+        <tr><td class="year">삼국·고려</td><td>큰길은 새재가 아니라 하늘재(계립령)였다</td></tr>
+        <tr><td class="year">1414</td><td>태종 14년, 문경새재가 관도로 열림 <strong>★해설의 줄기</strong></td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">전쟁과 관문</th></tr>
+        <tr><td class="year">1592. 4.</td><td>임진왜란. 문경현감 신길원 순국(27일), 신립의 탄금대 패전(28일) <strong>★</strong></td></tr>
+        <tr><td class="year">1594</td><td>신충원이 지금의 제2관문 자리에 성을 쌓음 <strong>★</strong></td></tr>
+        <tr><td class="year">1708</td><td>숙종 34년, 주흘관·조령관을 세우고 조곡관을 크게 고쳐 세 관문 체제를 갖춤 <strong>★</strong></td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">석탄과 관광</th></tr>
+        <tr><td class="year">1938</td><td>가은에서 은성무연탄광 개발 착수</td></tr>
+        <tr><td class="year">1966</td><td>문경 조령 관문 사적 지정</td></tr>
+        <tr><td class="year">1974~1977</td><td>세 관문 보수·복원(제2관문 1975년, 제3관문 1977년 복원)</td></tr>
+        <tr><td class="year">1981</td><td>문경새재도립공원 지정</td></tr>
+        <tr><td class="year">1994. 7. 31.</td><td>은성광업소 폐광 <strong>★</strong></td></tr>
+        <tr><td class="year">1999. 5.</td><td>문경석탄박물관 개관</td></tr>
+        <tr><td class="year">2000</td><td>제1관문 뒤에 KBS 사극 세트장(고려시대 배경) 건립</td></tr>
+        <tr><td class="year">2007. 12. 17.</td><td>문경새재 국가 명승 지정</td></tr>
+        <tr><td class="year">2008~2009</td><td>세트장을 조선시대 모습으로 새로 지음(2008), 옛길박물관 개관(2009)</td></tr>
+        <tr><td class="year">2018</td><td>석탄박물관과 가은오픈세트장 등을 묶은 문경에코월드(에코랄라) 운영 시작</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">1414 하늘재에서 새재로</h3>
+  <p class="col"><strong>무엇이:</strong> 영남에서 한강 쪽으로 넘는 큰길이 하늘재에서 새재로 옮겨 갔다. <strong>왜:</strong> 조선이 서울 중심의 길을 정비하면서 새재가 영남대로의 관도가 되었다(옮긴 까닭을 자세히 적은 자료는 확인하지 못했다). <strong>지금 남은 것:</strong> 길가의 원터·주막 자리·교귀정·비석들. <strong>해설의 줄기:</strong> ‘이 흙길이 조선의 국도였다’. 3절 주제 1.</p>
+
+  <h3 id="s2-2">1592 지키지 않은 고개</h3>
+  <p class="col"><strong>무엇이:</strong> 부산에 상륙한 일본군이 북상해 조령을 넘었고, 충주 탄금대에서 신립의 군대가 크게 졌다. <strong>왜:</strong> 신립은 조령에서는 기병을 쓸 수 없으니 평지에서 싸워야 한다고 보았다. <strong>지금 남은 것:</strong> 신길원 현감 충렬비, 그리고 ‘여기를 지켰더라면’ 하는 오랜 이야기. <strong>해설의 줄기:</strong> 세 관문이 생긴 이유. 3절 주제 2.</p>
+
+  <h3 id="s2-3">1594~1708 세 겹의 문</h3>
+  <p class="col"><strong>무엇이:</strong> 1594년 응암(제2관문 자리)에 먼저 성을 쌓았고, 1708년(숙종 34) 앞뒤에 관문을 더하고 크게 고쳤다. <strong>왜:</strong> 전쟁에서 조령을 비워 둔 일을 되풀이하지 않기 위해서였다. <strong>지금 남은 것:</strong> 세 관문과 성벽. 주흘관이 옛 모습을 가장 잘 간직하고, 나머지 둘은 1970년대에 복원한 부분이 있다. 3절 주제 3.</p>
+
+  <h3 id="s2-4">1938~1999 검은 산업</h3>
+  <p class="col"><strong>무엇이:</strong> 가은의 탄광이 일제강점기에 열려 광복 뒤 대한석탄공사의 은성광업소가 되었고, 1994년 문을 닫은 뒤 박물관이 되었다. <strong>왜:</strong> 석탄은 난방과 산업의 연료였지만, 석유·가스가 퍼지며 수요가 줄고 1989년부터 석탄산업 합리화가 추진되었다. <strong>지금 남은 것:</strong> 실제 갱도(은성갱), 사택촌 재현, 연탄 모양의 박물관 건물. 3절 주제 4.</p>
+
+  <h3 id="s2-5">2000~지금 길과 촬영장의 관광</h3>
+  <p class="col"><strong>무엇이:</strong> 사극 세트장이 들어서고, 옛길이 명승이 되고, 옛길박물관이 문을 열었다. <strong>왜:</strong> 보존된 옛길과 산세가 사극 촬영에 알맞았다. 문경시는 조령산·주흘산의 산세가 고려 수도 개성의 송악산과 닮았다고 설명한다. <strong>지금 남은 것:</strong> 조선시대 궁궐과 마을을 재현한 오픈세트장. 3절 주제 5.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 영남대로와 과거길</h3>
+  <p class="col">영남에서 서울로 가는 고개로는 새재 말고도 죽령과 추풍령이 있었다. 과거를 보러 가는 선비들이 새재를 즐겨 넘었다는 이야기가 널리 전한다. ‘죽령을 넘으면 죽죽 미끄러지고, 추풍령을 넘으면 추풍낙엽처럼 떨어진다’는 말 때문이라고 한다. 옛 시험장의 마음을 보여 주는 <strong>속설</strong>이지, 기록으로 확인한 통행 통계는 아니다. 손님에게도 ‘이런 말이 전합니다’로 소개한다.</p>
+  <p class="col">지명도 과거 이야기와 어울린다. 문경(聞慶)은 ‘경사스러운 소식을 듣는다’는 뜻이고, 고려 때 이름 문희(聞喜)는 ‘기쁜 소식을 듣는다’는 뜻이다. 제3관문 못 미처의 책바위에는, 어느 부잣집 아들이 3년 동안 집 담장의 돌을 이곳으로 옮기고 뜻을 이루었다는 전설이 있어 지금도 시험 합격을 비는 사람이 찾는다.</p>
+  <figure>
+    <img src="photos/chaekbawi.jpg" width="1283" height="1210" loading="lazy" alt="눈 쌓인 숲속, 흰 소원지를 두른 둥근 돌탑과 그 위의 바위">
+    <figcaption>책바위. 돌단에 소원을 적은 종이가 둘러져 있다.
+      <span class="credit">사진: Visviva · 퍼블릭 도메인 · 2007</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">‘새재’라는 이름</th><th scope="col">풀이</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">鳥嶺(조령)</th><td>새도 날아서 넘기 힘든 고개</td></tr>
+        <tr><th scope="row">草岾(초점)</th><td>억새 같은 풀이 우거진 고개. 『세종실록지리지』의 표기</td></tr>
+        <tr><th scope="row">사이재</th><td>하늘재와 이우릿재(이화령) 사이의 고개</td></tr>
+        <tr><th scope="row">새(新)재</th><td>새로 낸 고개</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">문경시는 네 가지를 함께 소개한다. 하나만 정답처럼 말하지 않는다.</p>
+
+  <h3 id="s3-2">주제 2. 1592년, 조령은 왜 비어 있었나</h3>
+  <p class="col">1592년 4월 14일 부산에 침입한 일본군은 15일 동래성을 함락하고 북쪽으로 올라갔다. 조정은 신립을 보내 막게 했다. 충주에서 부장 김여물 등은 적은 군대로 대군을 막을 곳은 험한 조령뿐이라고 했으나, 신립은 그곳에서는 기병을 쓸 수 없으니 평지에서 싸워야 한다며 탄금대에 배수진을 쳤다. 27일 고니시 유키나가의 군대가 조령을 넘어 충주의 단월역에 이르렀고, 28일 조선군은 크게 졌다. 신립과 김여물은 강에 몸을 던졌다. <span class="tag">확인</span> 대백과의 임진왜란 항목 표는 전투일을 26일로 적어, 날짜는 ‘4월 말’이라고 말해도 된다.</p>
+  <p class="col">같은 4월 27일, 문경현감 신길원은 피하지 않고 고을을 지키다 붙잡혔고, 항복과 관인 내놓기를 거절하다 죽임을 당했다. 1706년 나라에서 충렬비를 세웠고, 비는 지금 도립공원 안에 있다(경상북도 유형문화유산).</p>
+  <div class="note col">
+    <h4>신립 평가는 한쪽으로 몰지 않는다</h4>
+    <p>‘조령만 지켰으면 이겼다’는 말은 결과를 알고 하는 평가다. 확실한 것은 조령 방어 건의가 있었고, 신립이 기병을 이유로 평지를 택했다는 점이다. 훈련 안 된 병사를 산에 흩어 놓기 어려웠으리라는 해석도 언론에 소개되지만, 사료의 말로 옮기지는 않는다.</p>
+  </div>
+  <figure>
+    <img src="photos/chungryeol.jpg" width="1600" height="1200" loading="lazy" alt="붉은 난간과 단청 지붕의 작은 비각 안에 선 비석">
+    <figcaption>신길원 현감 충렬비를 보호하는 비각.
+      <span class="credit">사진: 골뱅이 · CC BY-SA 3.0 · 2010</span></figcaption>
+  </figure>
+
+  <h3 id="s3-3">주제 3. 세 관문 비교</h3>
+  <p class="col">전쟁 중 영의정 류성룡이 조령에 관문을 두자고 거듭 주장했고, 충주 사람으로 지세를 잘 알던 수문장 신충원이 1594년 응암에 성을 쌓았다. 이것이 지금 제2관문의 시작이다. 전쟁 뒤 한동안 잊혔다가 1708년(숙종 34)에 크게 정비되었다. 남쪽의 적은 주흘관이, 북쪽의 적은 고갯마루의 조령산성(조령관)이 맡는 모양이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">주흘관(主屹關)</th><th scope="col">조곡관(鳥谷關)</th><th scope="col">조령관(鳥嶺關)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">순서</th><td>제1관문(문경 쪽 입구)</td><td>제2관문(가운데)</td><td>제3관문(고갯마루, 충북 경계)</td></tr>
+        <tr><th scope="row">세운 때</th><td>1708년, 초곡성과 함께</td><td>1594년 성을 쌓고 1708년 크게 증축</td><td>1708년, 조령산성의 문루</td></tr>
+        <tr><th scope="row">지금 모습</th><td>홍예문과 좌우 성벽이 옛 모습대로 남음</td><td>1975년 복원</td><td>불탄 뒤 1977년 복원</td></tr>
+        <tr><th scope="row">다른 이름</th><td>영남제일관(반대쪽 면 현판)</td><td>조동문, 중성(中城)</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <figure>
+    <img src="photos/gate1-front.jpg" width="1920" height="1167" loading="lazy" alt="돌로 쌓은 홍예문 위에 ‘주흘관’ 현판을 단 문루">
+    <figcaption>주흘관 한쪽의 현판 ‘主屹關(주흘관)’.
+      <span class="credit">사진: Korea.net / 해외문화홍보원(Republic of Korea) · CC BY-SA 2.0 · 2014</span></figcaption>
+  </figure>
+    <figure>
+    <img src="photos/gate1-back.jpg" width="1920" height="1185" loading="lazy" alt="파란 하늘 아래 ‘영남제일관’ 현판을 단 문루와 돌계단">
+    <figcaption>반대쪽 현판 ‘嶺南第一關(영남제일관)’. 오른쪽부터 읽는다.
+      <span class="credit">사진: Korea.net / 해외문화홍보원(Republic of Korea) · CC BY-SA 2.0 · 2014</span></figcaption>
+  </figure>
+  </div>
+  <div class="pair">
+    <figure>
+    <img src="photos/gate2.jpg" width="1920" height="1440" loading="lazy" alt="소나무 숲 앞의 밝은 돌 성벽과 ‘조곡관’ 현판의 문루">
+    <figcaption>조곡관. 좌우 계곡이 좁아지는 자리에 서 있다.
+      <span class="credit">사진: hyolee2 · CC BY-SA 4.0 · 2015</span></figcaption>
+  </figure>
+    <figure>
+    <img src="photos/gate3.jpg" width="1920" height="1280" loading="lazy" alt="눈이 남은 비탈을 따라 이어지는 성벽 끝의 조령관 문루">
+    <figcaption>조령관과 산비탈을 따라 오르는 성벽.
+      <span class="credit">사진: Jhkangphoto · CC BY-SA 3.0 · 2013</span></figcaption>
+  </figure>
+  </div>
+  <div class="note col">
+    <h4>거리</h4>
+    <p>주흘관에서 조곡관까지는 3.0km다(문경시). 조곡관에서 조령관까지는 흔히 3.5km 안팎, 전체 약 6.5km로 소개되지만, 문경시 ‘문경새재길’ 소개의 구간 거리(조곡약수 → 동화원 2.3km → 조령관 2.2km)를 더하면 더 길다. <span class="tag">확인</span> 단체에게는 “1관문에서 2관문 3km, 3관문은 그 뒤로 한참 더 오르막”이라고 안내하고 현장 이정표를 따른다.</p>
+  </div>
+
+  <h3 id="s3-4">주제 4. 석탄의 문경: 은성광업소</h3>
+  <p class="col">가은의 은성탄광은 1938년 12월 일본 회사가 무연탄광으로 개발을 시작했고, 1950년 대한석탄공사가 생기면서 국영 탄광이 되었다. 1963년 뚫은 은성갱은 폐광 때까지 쓰였다. 박물관의 설명으로는 갱도의 깊이가 약 800m, 파 들어간 길이를 모두 더하면 400km이고, 이곳에서 일한 사람은 4,300명이다. 광부들은 하루 세 번 교대(갑방·을방·병방)로 8시간씩 일했다.</p>
+  <p class="col">1979년 10월 27일 큰 화재 사고로 44명이 목숨을 잃었다. 석탄 수요가 줄면서 1994년 7월 31일 광업소가 문을 닫았고, 문경은 시설을 헐지 않고 남겨 1999년 5월 석탄박물관을 열었다. 언론은 탄광 전성기에 문경 인구가 16만 명에 이르렀다고 전한다.</p>
+  <div class="pair">
+    <figure>
+    <img src="photos/coal-museum.jpg" width="1200" height="787" loading="lazy" alt="둥근 원통 모양의 석탄박물관 건물과 앞 정원">
+    <figcaption>문경석탄박물관. 연탄을 본뜬 둥근 건물이다.
+      <span class="credit">사진: [문경석탄박물관] 한국민족문화대백과사전 · ⓒ 한국학중앙연구원/유남해 · 공공누리 제1유형 · 2014</span></figcaption>
+  </figure>
+    <figure>
+    <img src="photos/coal-exhibit.jpg" width="1200" height="800" loading="lazy" alt="‘석탄산업의 역사’ 제목 아래 설명판과 광산 도구가 진열된 전시실">
+    <figcaption>석탄산업의 역사 전시실(2014년 촬영. 지금 전시와 다를 수 있다).
+      <span class="credit">사진: [문경석탄박물관 2층전시실] 한국민족문화대백과사전 · ⓒ 한국학중앙연구원/유남해 · 공공누리 제1유형 · 2014</span></figcaption>
+  </figure>
+  </div>
+  <div class="note col">
+    <h4>말할 때</h4>
+    <p>‘산업화를 떠받친 땔감’이라는 자랑과 사고·진폐증의 아픔을 함께 말한다. 가족 중에 광부가 있는 손님도 있다. 외국 손님에게는 연탄(briquette)이 무엇인지부터 설명하면 쉽다.</p>
+  </div>
+
+  <h3 id="s3-5">주제 5. 오픈세트장: 개성에서 한양으로</h3>
+  <p class="col">제1관문 뒤 용사골의 세트장은 2000년 KBS가 고려시대 대하드라마(태조 왕건 등)를 찍으려고 지었다. 2008년에는 고려 세트를 허물고 조선시대 모습으로 새로 지었다. 광화문·경복궁·동궁·궐내각사·양반집 등 100동이 넘는다. 문경시는 새재 세트장에서 「대조영」, 「성균관 스캔들」, 「추노」, 「해를 품은 달」, 영화 「관상」 등을 찍었다고 소개한다.</p>
+  <p class="col">손님에게 가장 분명히 해야 할 말은 “이 궁궐은 <strong>촬영용 세트</strong>”라는 것이다. 서울의 진짜 광화문·경복궁이 아니며, 크기와 배치도 다르다.</p>
+  <figure>
+    <img src="photos/openset.jpg" width="1600" height="1200" loading="lazy" alt="산을 배경으로 광화문을 본뜬 세트 문루와 걸어가는 관람객">
+    <figcaption>오픈세트장의 광화문 세트. 뒤로 주흘산 쪽 능선이 보인다.
+      <span class="credit">사진: 골뱅이 · CC BY-SA 3.0 · 2010</span></figcaption>
+  </figure>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">문경 쪽 주차장에서 올라갔다가 돌아오는 길을 기본으로 한다. ①~⑤가 기본, ⑥~⑧은 시간이 있을 때다. 지점 사이 걷는 시간은 출장 전에 지도로 확인한다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 입구: 과거 길 돌과 옛길박물관</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> ‘문경새재 과거 길’ 돌(머리 사진)과 옛길박물관.</li>
+    <li><strong>이어지는 이야기:</strong> 1414년의 관도, 죽령·추풍령 속설, 문경이라는 이름(3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “선비의 길이라고 적혀 있지요. 그런데 길 끝에 보이는 것은 서원이 아니라 성벽입니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/oldroad-museum.jpg" width="1600" height="946" loading="lazy" alt="한옥 지붕을 얹은 2층 옛길박물관과 입구로 들어가는 사람들">
+    <figcaption>옛길박물관. 2009년 문을 열었고 괴나리봇짐 속 물건, 영남대로, 역과 원 자료를 전시한다.
+      <span class="credit">사진: 골뱅이 · CC BY-SA 3.0 · 2010</span></figcaption>
+  </figure>
+
+  <h3 id="s4-2">② 제1관문 주흘관</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 돌 홍예문, 양쪽 면의 서로 다른 현판, 좌우로 산까지 이어지는 성벽. 근처에 신길원 현감 충렬비와 옛 수령들의 선정비.</li>
+    <li><strong>이어지는 이야기:</strong> 1592년의 조령과 1708년의 관문(3절 주제 2·3).</li>
+    <li><strong>다음 자리로:</strong> “문을 지나며 양쪽 현판을 비교해 보세요. 이 문에는 이름이 하나 더 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 오픈세트장(주흘관 안쪽 왼편)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 광화문 세트, 기와집과 초가.</li>
+    <li><strong>이어지는 이야기:</strong> 2000년 고려 세트에서 2008년 조선 세트로(3절 주제 5).</li>
+    <li><strong>다음 자리로:</strong> “여기는 드라마의 조선이고, 길을 조금 더 오르면 진짜 조선의 여관 터가 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 조령원터</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 길 오른편의 돌담과 그 안의 옛 모습 건물.</li>
+    <li><strong>이어지는 이야기:</strong> 원(院)은 길 가는 관원과 여행객이 묵던 시설이다. 호서와 영남의 물건이 오가던 자리이기도 하다. 근처에는 1983년 되살린 주막이 있다.</li>
+    <li><strong>다음 자리로:</strong> “여관에서 하룻밤 자고 올라가면, 경상도의 새 감사가 도장을 넘겨받던 정자가 나옵니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/wonteo.jpg" width="1920" height="1440" loading="lazy" alt="돌담 안에 초가 건물들이 둘러선 원터 마당">
+    <figcaption>조령원터 안. 마당을 둘러 초가가 서 있다(2007년 촬영).
+      <span class="credit">사진: Visviva · 퍼블릭 도메인 · 2007</span></figcaption>
+  </figure>
+
+  <h3 id="s4-5">⑤ 교귀정과 용추</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 돌 축대 위의 정자와 계곡의 폭포·바위 글씨.</li>
+    <li><strong>이어지는 이야기:</strong> 교귀정(交龜亭)은 떠나는 경상감사와 새 감사가 관인을 주고받던 곳이다. 터만 남았던 것을 1999년 다시 지었다. 용추에는 1699년에 새긴 큰 글씨가 있다.</li>
+    <li><strong>다음 자리로:</strong> “돌아가시는 분은 여기까지, 더 걷는 분은 오른쪽의 한글 비석을 놓치지 마세요.”</li>
+  </ul>
+  <figure>
+    <img src="photos/gyogwi.jpg" width="1920" height="1440" loading="lazy" alt="돌 축대 위에 현판을 건 팔작지붕 정자">
+    <figcaption>교귀정. 새 감사의 업무가 이 고개에서 시작되었다(2007년 촬영).
+      <span class="credit">사진: Visviva · 퍼블릭 도메인 · 2007</span></figcaption>
+  </figure>
+
+  <h3 id="s4-6">⑥ (선택) 산불됴심 표석 → 제2관문 조곡관</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 다듬지 않은 돌에 한글로 새긴 ‘산불됴심’, 계곡이 좁아지는 곳의 조곡관.</li>
+    <li><strong>이어지는 이야기:</strong> 교귀정을 지나 조곡관 못 미처에 선 높이 183cm 남짓의 돌이다. 조선 후기 것으로 추정한다. ‘조심’의 옛 표기 ‘됴심’이 남았고, 누구나 알아보도록 한글로 썼으리라 본다(경상북도 문화유산자료 ‘조령 산불됴심 표석’). 조곡관은 1594년 처음 성을 쌓은 자리다(3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “폭이 좁아진 것이 보이시죠? 적은 병력으로 막을 자리를 고른 것입니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/bulbi.jpg" width="1920" height="1440" loading="lazy" alt="쇠 난간 안에 선 바위, 세로로 새긴 ‘산불됴심’ 붉은 글씨">
+    <figcaption>‘산불됴심’ 표석(2007년 촬영).
+      <span class="credit">사진: Visviva · 퍼블릭 도메인 · 2007</span></figcaption>
+  </figure>
+
+  <h3 id="s4-7">⑦ (전일 일정) 책바위 → 제3관문 조령관</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 소원을 단 돌단, 고갯마루의 관문. 조령관 지붕의 빗물은 남쪽은 낙동강, 북쪽은 남한강으로 흐른다고 문경시는 설명한다.</li>
+    <li><strong>이어지는 이야기:</strong> 과거 합격의 소원(3절 주제 1), 북쪽을 막는 조령산성.</li>
+    <li><strong>다음 자리로:</strong> “여기를 넘으면 충청도입니다. 선비는 서울로, 우리는 다시 문경으로 내려갑니다.”</li>
+  </ul>
+
+  <h3 id="s4-8">⑧ (차로 이동) 가은: 석탄박물관·은성갱</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 연탄 모양 건물, 실제 갱도 전시장, 탄광 사택촌.</li>
+    <li><strong>이어지는 이야기:</strong> 은성광업소 56년과 광부의 생활(3절 주제 4).</li>
+    <li><strong>마무리:</strong> “문경은 사람이 넘어가던 길의 고장이었고, 땅속으로 길을 낸 고장이기도 합니다.”</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “선비가 과거 보러 넘던 고개에 왜 성문을 세 겹이나 세웠을까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>새재는 1414년 관도로 열린 영남대로의 고개라 사람과 물자가 모두 지나는 길이었고, 그래서 적에게도 서울로 가는 길이었다. 1592년 이 고개를 지키지 않아 일본군이 넘어갔고 신립은 탄금대에서 졌다. 그 경험으로 1594년 가운데 자리에 먼저 성을 쌓고, 1708년 앞(주흘관)과 고갯마루(조령관)까지 갖춰 세 겹이 되었다. (근거: 2절, 3절 주제 1~3)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여기 돌에 ‘과거 길’이라고 적혀 있습니다. 조선시대 영남의 선비들이 시험을 보러 서울로 넘던 고개, 문경새재입니다. 그런데 저 앞을 보면 성벽이 길을 가로막고 있지요. 이런 문이 이 고개에 세 개 있습니다. 평화로운 길에 왜 성문을 세웠는지, 걸으면서 말씀드리겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“문경새재는 한자로 조령, 새도 넘기 힘든 고개라는 뜻으로 풀이합니다. <span class="tag">줄일 때 생략</span> 억새가 우거진 고개, 두 고개 사이의 재라는 풀이도 있습니다. 1414년 조선 태종 때 나라의 길로 열려 영남과 서울을 잇는 큰길이 되었습니다.</p>
+    <p>과거를 보러 가는 선비들이 이 길을 좋아했다고 합니다. <span class="tag">줄일 때 생략</span> 죽령은 죽죽 미끄러지고 추풍령은 추풍낙엽처럼 떨어진다는 말이 있었거든요. 문경이라는 이름도 ‘경사스러운 소식을 듣는다’는 뜻입니다.</p>
+    <p>그런데 1592년 임진왜란이 일어납니다. 부산에 상륙한 일본군이 올라오는데, 조선의 장수 신립은 이 험한 고개를 지키지 않고 충주의 평지에서 싸웠습니다. 기병을 쓰기 위해서였지만 크게 졌습니다. <span class="tag">줄일 때 생략</span> 같은 때 문경현감 신길원은 항복을 거절하고 목숨을 잃었습니다.</p>
+    <p>그 뒤 1594년에 이 길 가운데 좁은 곳에 성을 쌓았고, 1708년 숙종 때 앞뒤를 더해 주흘관, 조곡관, 조령관 세 관문을 갖추었습니다. 선비의 길이 방어선이 된 것입니다.</p>
+    <p><span class="tag">줄일 때 생략</span> 문경의 길 이야기는 여기서 끝나지 않습니다. 가은에는 땅속 400km의 갱도를 냈던 탄광이 있었고, 지금은 석탄박물관이 되었습니다.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>왜 ‘새재’인가요?</td><td>새도 넘기 힘든 고개(鳥嶺)라는 풀이가 가장 알려져 있습니다.</td><td>다른 설은? → 억새 우거진 고개, 두 고개 사이, 새로 낸 고개(3절 주제 1).</td></tr>
+        <tr><td>신립은 왜 여기를 안 지켰나요?</td><td>산에서는 기병을 쓸 수 없다고 보고 평지를 택했습니다.</td><td>반대한 사람은? → 부장 김여물 등이 조령에서 막자고 했다(대백과 ‘탄금대전투’).</td></tr>
+        <tr><td>이 성문은 옛날 그대로인가요?</td><td>주흘관은 홍예문과 성벽이 옛 모습을 잘 간직하고, 조곡관과 조령관은 1970년대에 복원했습니다.</td><td>언제 처음 세웠나? → 조곡관 자리 1594년, 주흘관·조령관 1708년.</td></tr>
+        <tr><td>궁궐은 진짜인가요?</td><td>아닙니다. 드라마·영화 촬영용 세트입니다.</td><td>왜 여기에? → 옛길이 잘 남고 산세가 개성 송악산을 닮았다는 것이 문경시 설명이다.</td></tr>
+        <tr><td>왜 석탄을 더 안 캐나요?</td><td>석유·가스가 퍼지며 수요가 줄었고 1989년부터 합리화 정책으로 탄광이 정리되었습니다. 은성광업소는 1994년에 닫았습니다.</td><td>사고는 없었나? → 1979년 화재로 44명이 숨졌다(석탄박물관 연혁).</td></tr>
+        <tr><td>걷기 힘든가요?</td><td>문경시는 어린이·노약자도 걷기 쉬운 평탄한 길이라 소개합니다. 그래도 3관문까지는 편도 6km가 넘는 오르막입니다.</td><td>탈것은? → 전동차가 있다(어른 편도 2,000원). 타는 구간은 확인 필요.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-5">부산과 잇기</h3>
+  <div class="terms-box col">
+    <p>“부산에서 동래성 이야기를 들으신 분 계시죠? 1592년 4월 15일 동래성을 무너뜨린 일본군이 열흘 남짓 뒤에 넘은 고개가 바로 여기입니다.” (4월 15일 동래성 함락 → 4월 27일 조령 통과)</p>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">기본 동선(①~⑤ 왕복)을 150분으로 <strong>가정</strong>했다. 걷는 속도와 인원에 따라 달라지므로 답사나 지도로 확인한다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 150분(가정)</th><th scope="col">20분 단축, 130분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>① 박물관 → ② 주흘관 → ③ 세트장 → ④ 원터 → ⑤ 교귀정 → 돌아오기</td><td>박물관 관람을 빼고 돌 앞에서 설명만. 교귀정이 빠듯하면 ④ 원터에서 돌아온다</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>② 주흘관 앞</td><td>② 주흘관 앞(‘줄일 때 생략’ 빼기)</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>이름의 네 설, 신길원, 석탄</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">반나절을 더 쓸 수 있으면 조곡관 왕복(1관문에서 편도 3.0km)이나 가은 에코월드 가운데 <strong>하나만</strong> 고른다. 새재와 가은은 떨어져 있어 차로 옮겨야 한다(이동 시간 <span class="tag">확인 필요</span>).</p>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>역사·전쟁</td><td>②, ⑥ 조곡관</td><td>1592년 조령, 세 관문</td></tr>
+        <tr><td>드라마·사진</td><td>③ 세트장</td><td>촬영작, 고려에서 조선 세트로</td></tr>
+        <tr><td>걷기·자연</td><td>④~⑥ 흙길과 계곡</td><td>영남대로, 용추, 산불됴심</td></tr>
+        <tr><td>시험을 앞둔 가족</td><td>① 과거 길 돌, ⑦ 책바위</td><td>죽령·추풍령 속설, 문경이라는 이름</td></tr>
+        <tr><td>산업·근현대, 아이 동반</td><td>⑧ 에코월드</td><td>은성광업소, 갱도, 연탄</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">부산에서 가기</h3>
+  <ul class="col">
+    <li><strong>차·전세버스:</strong> 문경시는 부산에서 약 3시간 35분으로 안내한다(상주영천고속도로 → 중부내륙고속도로 → 문경새재IC). 당일 경로와 시간은 내비게이션으로 다시 본다. 당일 왕복이면 길에서만 7시간 안팎이 되므로 현장 시간을 짧게 잡거나 1박을 검토한다.</li>
+    <li><strong>시외버스:</strong> 부산동부(노포)터미널에서 점촌행이 있다. 한 시간표 사이트는 첫차 08:40(11:50 도착), 막차 19:35(22:45 도착)로 적는다 <span class="tag">확인 필요</span>. 점촌에서 문경새재까지는 시내버스 21번(약 45분) 또는 문경 터미널을 거쳐 환승한다. 문경 시내버스는 2025년 1월부터 무료다(문경시).</li>
+    <li><strong>철도:</strong> 문경역(중부내륙선)은 충주·판교 방향 노선이라 부산에서 바로 가지 않는다. 김천역에서 점촌 방면 열차나 시외버스로 갈아타는 방법이 문경시 안내에 있다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-4">하차·대기·재집결·우천</h3>
+  <ul class="col">
+    <li>도립공원 주차장에서 내려 ① 입구까지 걸어간다. 대형버스 승하차 위치와 대기 장소는 관리사무소에 확인한다 <span class="tag">확인 필요</span>. 재집결 장소는 ‘과거 길 돌’이나 옛길박물관 앞처럼 눈에 띄는 곳으로 정한다(가정).</li>
+    <li>비·눈·더위: 흙길 대신 옛길박물관(①)과 주흘관까지만 걷거나, 실내가 많은 석탄박물관으로 바꾼다. 은성갱은 실제 갱도라 걷기 불편한 손님은 미리 확인한다.</li>
+    <li>반려동물은 도립공원에 들어갈 수 없다(문경시 이용안내).</li>
+    <li>해설 지원: 20명 이상이면 문화관광해설사 동행을 신청할 수 있다(054-550-6397). 근무시간은 3~11월 10:00~17:00, 12~2월 10:00~16:00. 외국어 해설 가능 여부는 확인 필요.</li>
+    <li>화장실 위치(특히 관문 사이), 식사 장소, 휠체어·유모차 대여 방법은 이번에 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-5">운영 정보</h3>
+  <p class="col">확인일은 모두 2026년 12월 10일이고, 확인처는 문경시 문화관광 누리집(gbmg.go.kr/tour)이다. 따로 적은 것은 그 줄에 밝혔다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">도립공원</th><td>탐방로 상시 개방, 입장료 없음. 관리사무소 054-571-0709</td></tr>
+        <tr><th scope="row">오픈세트장</th><td>09:00~18:00(11~2월 09:00~17:00). 1월 1일·설날·추석 당일 휴장. 어른 2,000원, 청소년·군인 1,000원, 어린이 500원(20명 이상 1,500·800·400원). 6세 이하·65세 이상 면제. 054-572-1150</td></tr>
+        <tr><th scope="row">옛길박물관</th><td>무료. 3~10월 09:00~18:00, 11~2월 09:00~17:00(마감 30분 전 입장 마감). 1월 1일·설날·추석 당일 휴관. 단체 054-550-8372</td></tr>
+        <tr><th scope="row">전동차</th><td>편도 어른 2,000원, 청소년·군인 800원, 어린이 500원. 운행 구간·시간·휴무 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">주차</th><td>이용안내 쪽은 ‘무료’(08:30~17:30), 같은 누리집의 ‘관광지요금자료’에는 25인승 이상 버스 4,000원 표가 남아 있다 <span class="tag">확인 필요</span> 054-571-4358</td></tr>
+        <tr><th scope="row">문경에코월드</th><td>어른 10,000원, 청소년·어린이 9,000원, 경로 5,000원(단체 9,000·8,000·5,000원). 4~9월 평일 10:00~19:00·주말 09:00~19:00, 10~11월과 2~3월 09:00~18:00, 12~1월 09:00~17:30(마감 1시간 전 입장 마감). 연중무휴 표기. 모노레일·체험 요금은 표기가 엇갈린다 <span class="tag">확인 필요</span> 054-572-6854</td></tr>
+        <tr><th scope="row">예약</th><td>단체 할인·해설은 전화로 미리 확인한다. 석탄박물관만 따로 보는 요금은 확인하지 못했다 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <p class="col">명승·조령 관문의 영문명은 국가유산포털 표기이고, 나머지는 로마자와 풀이 번역이다.</p>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>문경새재</td><td>Mungyeongsaejae Pass</td></tr>
+        <tr><td>문경 조령 관문</td><td>Gates of Joryeong Path, Mungyeong</td></tr>
+        <tr><td>주흘관 · 조곡관 · 조령관</td><td>Juheulgwan · Jogokgwan · Joryeonggwan Gate</td></tr>
+        <tr><td>영남대로</td><td>Yeongnam Great Road (the Joseon highway to the southeast)</td></tr>
+        <tr><td>과거</td><td>state civil service examination</td></tr>
+        <tr><td>과거길</td><td>the road to the state examination</td></tr>
+        <tr><td>원(院)</td><td>state-run inn for travelers</td></tr>
+        <tr><td>주막</td><td>roadside tavern</td></tr>
+        <tr><td>관인 인수인계(교귀)</td><td>handover of the official seal</td></tr>
+        <tr><td>홍예문</td><td>arched gateway</td></tr>
+        <tr><td>임진왜란</td><td>Japanese invasion of 1592 (Imjin War)</td></tr>
+        <tr><td>옛길박물관</td><td>Museum of Old Roads</td></tr>
+        <tr><td>문경석탄박물관</td><td>Mungyeong Coal Museum</td></tr>
+        <tr><td>무연탄 · 연탄</td><td>anthracite · coal briquette</td></tr>
+        <tr><td>갱도 · 막장</td><td>mine shaft / tunnel · coal face</td></tr>
+        <tr><td>오픈세트장</td><td>outdoor drama set (open film set)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 세 관문의 이름과 세운 때를 문경 쪽부터 말해 보자.</summary>
+    <p>주흘관(1708), 조곡관(1594년 성을 쌓고 1708년 증축), 조령관(1708). (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>2. 신립은 왜 조령 대신 탄금대를 택했나?</summary>
+    <p>조령에서는 기병을 쓸 수 없으니 평지에서 싸워야 한다고 보았다. 김여물 등은 조령에서 막자고 했다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>3. ‘새재’ 이름의 풀이를 두 가지 이상 말해 보자.</summary>
+    <p>새도 넘기 힘든 고개, 억새가 우거진 고개(초점), 두 고개 사이의 재, 새로 낸 고개. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>4. 교귀정은 무엇을 하던 곳인가?</summary>
+    <p>떠나는 경상감사와 새로 오는 감사가 관인을 주고받던 곳. 1999년 다시 지었다. (근거: 4절 ⑤)</p>
+  </details>
+  <details class="col">
+    <summary>5. 은성광업소의 시작과 끝, 그 뒤를 말해 보자.</summary>
+    <p>1938년 개발 착수 → 1950년 대한석탄공사 → 1994년 7월 31일 폐광 → 1999년 5월 석탄박물관 개관. (근거: 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>6. 오픈세트장을 소개할 때 꼭 해야 할 말은?</summary>
+    <p>진짜 궁궐이 아니라 촬영용 세트다. 2000년 고려 배경으로 지었다가 2008년 조선 모습으로 새로 지었다. (근거: 3절 주제 5)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 문경시 누리집 일부 쪽은 마지막 수정일이 2018년이다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>명승 지정일, 1414년 관도, 영남대로</td><td><a href="https://digital.khs.go.kr/heri/heriDetail.do?ctptUid=13898859699903502913&amp;ctptNo=1353700320000">국가유산 디지털 서비스 ‘문경새재’</a> · <a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?VdkVgwKey=15,00320000,37">국가유산포털 명승</a></td></tr>
+        <tr><td>조령 관문 사적 지정, 영문명</td><td><a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?VdkVgwKey=13,01470000,37">국가유산포털 ‘문경 조령 관문’</a></td></tr>
+        <tr><td>관문 축성·복원 연도, 구조</td><td><a href="https://encykorea.aks.ac.kr/Article/E0019388">대백과 ‘문경 조령 관문’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0053469">‘주흘산 조령관문 일원’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0051706">‘조령’(높이, 원터, 이름)</a></td></tr>
+        <tr><td>신충원·류성룡의 설관, 이름 풀이, 교귀정·산불됴심비</td><td><a href="https://www.gbmg.go.kr/tour/contents.do?mId=0101010200">문경시 ‘문경새재의 유래’</a></td></tr>
+        <tr><td>공원 연혁, 문화유산 목록</td><td><a href="https://www.gbmg.go.kr/tour/contents.do?mId=0101010100">문경시 ‘문경새재도립공원’</a></td></tr>
+        <tr><td>구간 거리, 원터·교귀정·조령관 설명</td><td><a href="https://www.gbmg.go.kr/tour/contents.do?mId=0502020000">문경시 ‘문경새재길’</a></td></tr>
+        <tr><td>신길원 충렬비, 산불됴심비 크기</td><td><a href="https://www.gbmg.go.kr/tour/contents.do?mId=0101020200">문경시 ‘각종비석’</a></td></tr>
+        <tr><td>용추 바위 글씨, 주막 복원</td><td><a href="https://www.gbmg.go.kr/tour/contents.do?mId=0101020500">문경시 ‘새재 둘러보기’</a></td></tr>
+        <tr><td>하늘재</td><td><a href="https://www.gbmg.go.kr/tour/contents.do?mId=0101020000">문경시 ‘새재 개관·유적’</a></td></tr>
+        <tr><td>탄금대 전투 경과, 조령 방어 건의</td><td><a href="https://encykorea.aks.ac.kr/Article/E0058773">대백과 ‘탄금대전투’</a></td></tr>
+        <tr><td>부산진·동래성 날짜</td><td><a href="https://encykorea.aks.ac.kr/Article/E0047674">대백과 ‘임진왜란’</a></td></tr>
+        <tr><td>과거길 속설, 책바위, 문경·문희의 뜻</td><td><a href="https://www.khan.co.kr/article/200401131554511/amp">경향신문(2004)</a> · <a href="https://www.segye.com/newsView/20261116505453">세계일보</a>(전설 소개)</td></tr>
+        <tr><td>석탄박물관 연혁(1938~1999, 1979년 사고)</td><td><a href="https://www.gbmg.go.kr/tour/contents.do?mId=0108020000">문경시 ‘석탄박물관’</a></td></tr>
+        <tr><td>은성갱 수치, 교대 근무</td><td><a href="https://www.gbmg.go.kr/tour/contents.do?mId=0108020500">문경시 ‘은성갱도’</a></td></tr>
+        <tr><td>전성기 인구, 보존 결정, 2018년 에코월드 연계</td><td><a href="https://v.daum.net/v/UKr7Z9rNlM">언론 기획 ‘광부백년’(다음 뉴스)</a></td></tr>
+        <tr><td>오픈세트장 연혁·촬영작·요금</td><td><a href="https://www.gbmg.go.kr/tour/contents.do?mId=0101040000">문경시 ‘문경새재 오픈세트장’</a></td></tr>
+        <tr><td>이용시간·주차·전동차</td><td><a href="https://www.gbmg.go.kr/tour/contents.do?mId=0101010400">문경시 ‘이용안내’</a> · <a href="https://www.gbmg.go.kr/tour/contents.do?mId=0701020000">‘관광지요금자료’</a></td></tr>
+        <tr><td>옛길박물관 이용</td><td><a href="https://www.gbmg.go.kr/tour/contents.do?mId=0110010300">문경시 ‘옛길박물관 이용 안내’</a></td></tr>
+        <tr><td>에코월드 시간·요금</td><td><a href="https://www.gbmg.go.kr/tour/contents.do?mId=0108010000">문경시 ‘문경에코월드 소개’</a></td></tr>
+        <tr><td>부산·점촌 교통, 시내버스</td><td><a href="https://www.gbmg.go.kr/tour/contents.do?mId=0101010300">문경시 ‘오시는길’</a> · <a href="https://en.bustime.co.kr/plans/terminals/busandongbu-nopo/details.html">bustime 부산동부 시간표</a></td></tr>
+        <tr><td>문화관광해설사</td><td><a href="https://www.gbmg.go.kr/tour/contents.do?mId=0703010000">문경시 ‘해설소개’</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 비율을 유지한 채 저장했고 자르지 않았다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>‘과거 길’ 돌과 제1관문</td><td>Tungdangthanh</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Joryeong_Mungyeong_Gateway_1_-_Juheulgwan_Gate.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>책바위</td><td>Visviva</td><td><a href="https://commons.wikimedia.org/wiki/File:Saejae_Chaekbawi.jpg">퍼블릭 도메인</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Saejae_Chaekbawi.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>신길원 현감 충렬비각</td><td>골뱅이</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Governor_Sin_Gilwon%27s_Memorial_Stone,_Mungyeong_(%EB%AC%B8%EA%B2%BD_%EC%8B%A0%EA%B8%B8%EC%9B%90_%ED%98%84%EA%B0%90_%EC%B6%A9%EB%A0%AC%EB%B9%84)_-_panoramio.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>주흘관</td><td>Korea.net / 해외문화홍보원(Republic of Korea)</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Korea_Munggyeongsaejae_01_(15016986620).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>영남제일관 현판</td><td>Korea.net / 해외문화홍보원(Republic of Korea)</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Korea_Munggyeongsaejae_06_(15180643706).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>조곡관</td><td>hyolee2</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Mungyeong_Saejae_Second_Gate.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>조령관</td><td>Jhkangphoto</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Jhk_(10)%EC%83%88%EC%9E%AC.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>석탄박물관</td><td>한국학중앙연구원(촬영 유남해)</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://encykorea.aks.ac.kr/Article/E0069318">한국민족문화대백과사전</a></td></tr>
+        <tr><td>석탄산업 전시실</td><td>한국학중앙연구원(촬영 유남해)</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://encykorea.aks.ac.kr/Article/E0069318">한국민족문화대백과사전</a></td></tr>
+        <tr><td>오픈세트장</td><td>골뱅이</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Gwanghwamun,_KBS_Mungyeon_Studio_(%EA%B4%91%ED%99%94%EB%AC%B8,_%EB%AC%B8%EA%B2%BD_KBS_%EC%B4%AC%EC%98%81%EC%9E%A5)_-_panoramio.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>옛길박물관</td><td>골뱅이</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Museum_of_Old_Roads,_Mungyeong_(%EB%AC%B8%EA%B2%BD_%EC%98%9B%EA%B8%B8_%EB%B0%95%EB%AC%BC%EA%B4%80)_-_panoramio.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>조령원터</td><td>Visviva</td><td><a href="https://commons.wikimedia.org/wiki/File:Joryeong_wonteo.jpg">퍼블릭 도메인</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Joryeong_wonteo.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>교귀정</td><td>Visviva</td><td><a href="https://commons.wikimedia.org/wiki/File:Saejae_Gyogwijeong.jpg">퍼블릭 도메인</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Saejae_Gyogwijeong.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>산불됴심 표석</td><td>Visviva</td><td><a href="https://commons.wikimedia.org/wiki/File:Saejae_dyosimbi.jpg">퍼블릭 도메인</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Saejae_dyosimbi.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 경북 문경</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
