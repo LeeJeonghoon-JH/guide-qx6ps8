@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="jeju-haenyeo">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxhd6mgj">
+<script src="../app/data.js?v=mxhd6mgj" defer></script>
+<script src="../app/app.js?v=mxhd6mgj" defer></script>
+<title>제주 해녀·민속·돌문화 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">제주 해녀·민속·돌문화</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="jeju-haenyeo">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q">숨을 참고 하는 바다 일이 어떻게 인류의 유산이 되었을까?</h1>
+  <p class="g-lede">머리 사진에서 해녀가 안고 있는 둥근 테왁이다. 몸을 띄우는 도구이고, 아래에 달린 그물 망사리에 거둔 것을 담는다. 산소통은 어디에도 없다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>2016년: 제주해녀문화가 유네스코 인류무형문화유산에 올랐다.</span></summary><p>영문 명칭은 Culture of Jeju Haenyeo (women divers)다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1932년: 제주 해녀들이 해녀조합의 수탈에 맞서 항일운동을 벌였다.</span></summary><p>제주항일기념관 자료로 연인원 17,130명, 집회·시위 238회다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1423년: 정의현의 관아가 지금의 성읍마을로 옮겨 왔다.</span></summary><p>그 뒤 약 500년 동안 고을의 중심이었다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>2014년: 제주 밭담이 FAO 세계중요농업유산이 되었다.</span></summary><p>총길이는 약 2만 2천 km로 추정한다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>2,371명: 2025년 말 제주 해녀 수이며 10년 전의 절반 가까이로 줄었다.</span></summary><p>70세 이상이 63%다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 제주 3편</p>
+  <h1>해녀·민속·돌문화<small>바다밭의 여자들, 돌로 지은 마을</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1920" height="1280" alt="검은 잠수복 차림에 테왁과 망사리를 든 해녀들이 바닷가에 선 모습">
+    <figcaption>잠수복을 입고 테왁과 망사리를 든 제주 해녀들. 가슴께의 둥근 흰 것이 테왁이다.
+      <span class="credit">사진: idobi · CC BY-SA 3.0 · 2012</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 설명이 다르거나 근거가 약해 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 내용이다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 읽으면 물질 기술과 공동체의 약속, 1932년의 항일운동, 2016년 유네스코 등재로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">제주 해녀는 산소 공급 장치 없이 바다에 들어가 전복·소라·미역 같은 것을 거두는 여성들이다. 바다 일과 밭일을 함께 했다. 뭍에서는 돌이 많고 바람이 센 땅에 맞춰 밭담을 두르고, 초가 지붕을 줄로 얽고, 대문 대신 정낭을 걸쳤다. 이 편은 해녀박물관(제주시 구좌읍 하도리 일대)과 성읍민속마을(서귀포시 표선면)을 두 축으로 삼아 제주 사람의 살림을 읽는다. 화산 지형·세계자연유산, 4·3, 제주시 원도심은 같은 제주 시리즈의 다른 편에서 다룬다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">핵심 장소</th><td>해녀박물관·제주해녀항일운동기념탑, 성읍마을(남문·돌하르방·초가·정의향교), 밭담이 이어지는 마을길</td></tr>
+        <tr><th scope="row">핵심 주제</th><td>해녀문화, 해녀항일운동, 읍성 마을, 돌문화, 신화, 제주어, 음식</td></tr>
+        <tr><th scope="row">국제 등재</th><td>제주해녀문화(유네스코 인류무형문화유산, 2016), 밭담 농업(FAO 세계중요농업유산, 2014), 해녀어업(FAO 세계중요농업유산, 2023)</td></tr>
+        <tr><th scope="row">국가 지정</th><td>국가무형유산 ‘해녀’(2017), 국가민속문화유산 ‘제주 성읍마을’(1984), 천연기념물 ‘제주 성읍리 느티나무 및 팽나무 군’(1964)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/haenyeo-shore.jpg" width="1920" height="1275" loading="lazy" alt="검은 잠수복을 입은 해녀가 바닷가 자갈에 앉아 그물 주머니를 정리하는 모습">
+    <figcaption>물질을 마치고 갯가에서 망사리를 다루는 해녀(2007).
+      <span class="credit">사진: karendotcom127 · CC BY 2.0 · 2007</span></figcaption>
+  </figure>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">조선: 읍성과 돌</th></tr>
+        <tr><td class="year">1423</td><td>정의현 관아가 고성리(지금의 성산읍)에서 성읍으로 옮겨 옴</td></tr>
+        <tr><td class="year">1754</td><td>제주목사 김몽규가 옹중석(翁仲石)을 성문 밖에 세웠다는 기록</td></tr>
+        <tr class="era colonial"><th colspan="2" scope="colgroup">일제강점기: 바다의 수탈과 저항</th></tr>
+        <tr><td class="year">1895 무렵</td><td>부산 영도에서 제주 해녀의 뭍 원정 물질이 처음 보인다는 설명 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1920</td><td>제주도해녀어업조합 설립. 뒤에 관 주도 조직이 되어 도사(島司)가 조합장을 겸함</td></tr>
+        <tr><td class="year">1932. 1.</td><td>세화 장날을 중심으로 해녀항일운동</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">현대: 줄어드는 사람, 늘어나는 지정</th></tr>
+        <tr><td class="year">1970년대</td><td>고무잠수복이 널리 퍼짐</td></tr>
+        <tr><td class="year">1984</td><td>성읍마을 국가 지정(지금의 국가민속문화유산)</td></tr>
+        <tr><td class="year">2006</td><td>해녀박물관 개관</td></tr>
+        <tr><td class="year">2014</td><td>제주 밭담 FAO 세계중요농업유산</td></tr>
+        <tr><td class="year">2015</td><td>제주해녀어업 국가중요어업유산 제1호</td></tr>
+        <tr><td class="year">2016</td><td>제주해녀문화 유네스코 인류무형문화유산 등재</td></tr>
+        <tr><td class="year">2017</td><td>‘해녀’ 국가무형유산 지정(당시 명칭 국가무형문화재)</td></tr>
+        <tr><td class="year">2023</td><td>제주해녀어업 FAO 세계중요농업유산</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">1423 산간의 읍성 마을</h3>
+  <p class="col"><strong>무엇이:</strong> 정의현의 관아가 바닷가 고성리에서 성읍으로 옮겨 왔다. <strong>왜:</strong> 옛 자리는 고을 동쪽에 치우쳐 행정이 불편했고 왜구의 침입이 잦았다. <strong>지금 남은 것:</strong> 현무암 성곽과 문루, 현감의 집무처 일관헌, 정의향교, 돌하르방, 사람이 사는 초가. <strong>해설의 줄기:</strong> 성읍은 박물관이 아니라 옛 고을 중심지에 지금도 사람이 사는 마을이다.</p>
+
+  <h3 id="s2-2">1932 해녀가 거리로 나서다</h3>
+  <p class="col"><strong>무엇이:</strong> 하도리를 비롯한 구좌 일대 해녀들이 장날 장터와 길에서 집단 시위를 벌였다. <strong>왜:</strong> 해녀를 보호한다던 조합이 도리어 채취물을 낮은 값에 넘기는 통로가 되었다. <strong>지금 남은 것:</strong> 해녀박물관 앞의 제주해녀항일운동기념탑. <strong>해설의 줄기:</strong> 해녀는 ‘강한 어머니’ 이미지 이전에 조직된 직업인이었다. 3절 주제 2.</p>
+
+  <h3 id="s2-3">1970년대 이후 옷이 바뀌고 사람이 줄다</h3>
+  <p class="col"><strong>무엇이:</strong> 무명 물옷이 고무잠수복으로 바뀌었다. 몸이 덜 식어 물속에 오래 있을 수 있게 된 대신 부력을 누를 납 띠를 차게 되었고, 수확이 늘면서 잠수병과 바다 자원 고갈 문제가 따라왔다. 해녀 수는 2015년 4,377명에서 2025년 말 2,371명이 되었다. <strong>지금 남은 것:</strong> 고령의 해녀, 지원 정책, 그리고 여러 겹의 국내외 지정. 3절 주제 1.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 물질: 숨, 도구, 약속</h3>
+  <p class="col">유네스코 설명으로 해녀는 산소마스크 없이 수심 10m 안팎까지 들어가 한 번에 1분쯤 숨을 참고, 하루에 길게는 7시간, 한 해 90일가량 일한다. 물 위로 올라와 참았던 숨을 내뱉을 때 나는 휘파람 같은 소리가 <strong>숨비소리</strong>다. 기량에 따라 <strong>하군·중군·상군</strong>으로 나뉘고, 경험 많은 상군이 무리를 이끈다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">이름</th><th scope="col">무엇인가</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">테왁</th><td>물에 뜨는 도구. 가슴에 안고 헤엄치며 숨을 고른다</td></tr>
+        <tr><th scope="row">망사리</th><td>테왁에 매단 그물 주머니. 거둔 것을 담는다</td></tr>
+        <tr><th scope="row">빗창</th><td>길이 30cm쯤의 쇠 도구. 바위에 붙은 전복을 떼어 낸다</td></tr>
+        <tr><th scope="row">물소중이</th><td>고무옷 이전에 입던 전통 물질옷. ‘물옷’이라고도 했다</td></tr>
+        <tr><th scope="row">불턱</th><td>돌을 둘러 불을 쬐던 곳. 옷을 갈아입고 쉬며, 기술을 전하고 마을 바다 일을 의논했다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <figure>
+    <img src="photos/tools.jpg" width="1920" height="1275" loading="lazy" alt="‘해녀복과 도구’라는 제목 아래 옛 물옷과 쇠 도구가 걸린 전시장">
+    <figcaption>전시된 해녀복과 도구. 흰 저고리와 물옷, 갈고리 모양 도구들(2007).
+      <span class="credit">사진: karendotcom127 · CC BY 2.0 · 2007</span></figcaption>
+  </figure>
+    <figure>
+    <img src="photos/bulteok.jpg" width="1920" height="1275" loading="lazy" alt="바위를 배경으로 불가에 둘러앉은 해녀 모형 세 사람">
+    <figcaption>불턱을 재현한 전시. 불을 가운데 두고 둘러앉았다(2007).
+      <span class="credit">사진: karendotcom127 · CC BY 2.0 · 2007</span></figcaption>
+  </figure>
+  </div>
+  <p class="col"><strong>공동체의 약속.</strong> 해녀들은 해녀회(잠수회)를 만들어 언제 들어갈지, 언제 무엇을 따지 않을지를 스스로 정해 왔다. FAO는 채취를 막고 푸는 때를 해녀들이 정해 자원을 지키는 방식과, 힘이 약한 구성원을 함께 돌보는 공동체를 이 어업의 특징으로 든다. <strong>잠수굿</strong>은 바다의 용왕에게 안전과 풍요를 비는 굿이고, <strong>해녀노래</strong>는 배를 저어 바다로 나갈 때 부르던 노래다. 유네스코 목록의 ‘제주해녀문화’는 물질 기술만이 아니라 이 굿과 노래, 전승 방식까지 묶은 것이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">지정·등재</th><th scope="col">해</th><th scope="col">대상</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">국가중요어업유산 제1호</th><td>2015</td><td>제주해녀어업</td></tr>
+        <tr><th scope="row">유네스코 인류무형문화유산</th><td>2016</td><td>제주해녀문화</td></tr>
+        <tr><th scope="row">국가무형유산</th><td>2017</td><td>‘해녀’(제주만이 아니라 한반도 전역의 해녀)</td></tr>
+        <tr><th scope="row">FAO 세계중요농업유산</th><td>2023</td><td>제주해녀어업 시스템(어업과 농업을 함께 하는 생업)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>숫자로 보는 지금</h4>
+    <p>제주도 조사로 2025년 말 해녀는 2,371명이다. 2024년보다 252명 줄었고 70세 이상이 1,500명(63%)이다. “해녀문화는 살아 있지만 이어 갈 사람이 빠르게 줄고 있다”까지 함께 말한다.</p>
+  </div>
+
+  <h3 id="s3-2">주제 2. 해녀박물관과 1932년 해녀항일운동</h3>
+  <p class="col">해녀박물관은 2006년 제주시 구좌읍에 문을 열었다. 제1전시실은 해녀의 집과 살림, 마을 신앙과 세시풍속, 제2전시실은 불턱과 물질 도구, 제3전시실은 해녀의 생애를 다룬다. 박물관 앞 일대는 항일운동에 나선 해녀들이 모였던 곳이고, 제주해녀항일운동기념탑이 있다. 공식 누리집은 기념탑 자리를 구좌읍 상도리 ‘연두망 작은동산’, 시위 참여자들이 두 번째로 모인 곳이라고 설명한다.</p>
+  <figure>
+    <img src="photos/museum.jpg" width="1920" height="1440" loading="lazy" alt="돌빛 원통형 지붕이 있는 해녀박물관 건물과 잔디 마당">
+    <figcaption>해녀박물관 건물과 앞마당.
+      <span class="credit">사진: Vanbasten 23 · CC BY-SA 3.0</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr><td class="year">1930~31</td><td>성산포·하도리에서 조합이 채취물 값을 낮게 매기자 해녀들이 공동 대응을 모색. 1931년 12월 요구 10개 항을 정함</td></tr>
+        <tr><td class="year">1932. 1. 7.</td><td>세화 장날, 하도리 해녀 300여 명이 장터까지 행진. 면장의 약속을 받고 흩어짐</td></tr>
+        <tr><td class="year">1. 12.</td><td>순시하던 제주도사(해녀조합장 겸임)를 해녀들이 에워싸고 담판. 요구를 들어주겠다는 약속을 받음</td></tr>
+        <tr><td class="year">그 뒤</td><td>일제 경찰이 청년 활동가와 주동자를 대거 검거. 해녀들의 항의가 이어짐</td></tr>
+        <tr><td class="year">1. 27.</td><td>종달리 해녀의 마지막 시위가 진압됨</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">요구에는 지정판매 반대, 조합 재정 공개, 어린 사람과 40세 이상 여성의 조합비 면제, 도사의 조합장 겸임 반대, 일본인 상인 배제 등이 들어 있었다. 먹고사는 요구가 식민 행정에 맞서는 싸움이 되었다. 국가보훈처는 2022년 1월의 독립운동가로 해녀 <strong>부춘화·김옥련·부덕량</strong>을 선정했다. 부덕량은 고문 후유증으로 28세에 세상을 떠났다.</p>
+
+  <h3 id="s3-3">주제 3. 성읍마을: 500년 고을의 중심</h3>
+  <p class="col">조선의 제주는 제주목·정의현·대정현의 세 고을로 나뉘었고, 성읍은 그중 정의현의 읍치였다. 바닷가가 아닌 중산간에 성을 두른 고을이다. 성 동·서·남쪽에 문이 있고, 안에는 일관헌과 정의향교, 민가가 있다. 일관헌 둘레의 늙은 느티나무와 팽나무들은 1964년 천연기념물이 되었다(2021년부터 지정번호는 쓰지 않는다).</p>
+  <figure>
+    <img src="photos/south-gate.jpg" width="1920" height="1280" loading="lazy" alt="검은 돌 성벽 사이에 선 기와지붕 문루">
+    <figcaption>정의읍성 남문과 현무암 성벽. 문 앞에 돌하르방이 마주 선다.
+      <span class="credit">사진: Trainholic · CC BY-SA 4.0 · 2021</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/village.jpg" width="1920" height="1280" loading="lazy" alt="줄로 얽은 둥근 초가지붕이 모여 있는 마을을 높은 곳에서 본 풍경">
+    <figcaption>성읍마을의 초가 지붕과 마을길. 멀리 오름이 보인다.
+      <span class="credit">사진: Trainholic · CC BY-SA 4.0 · 2021</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/hyanggyo.jpg" width="1920" height="1440" loading="lazy" alt="大成殿 현판이 걸린 단층 기와 건물">
+    <figcaption>정의향교의 대성전. 공자를 비롯한 성현을 모시는 건물이다.
+      <span class="credit">사진: Seefooddiet · CC BY-SA 4.0 · 2025</span></figcaption>
+  </figure>
+
+  <h3 id="s3-4">주제 4. 돌·바람·집: 돌하르방, 밭담, 초가, 정낭</h3>
+  <p class="col"><strong>돌하르방.</strong> 성문 앞에 마주 세운 돌사람이다. 문헌에는 ‘옹중석’, 민간에서는 ‘벅수머리’ 등으로 불렀고, ‘돌하르방’은 1971년 문화재 지정을 앞두고 공식 이름이 되었다. 지금은 제주특별자치도 민속문화유산이다. 벙거지를 쓰고 두 손을 배에 얹었으며, 성문을 지키는 수호신이자 경계의 표지였다. 1754년 김몽규 목사가 세웠다는 기록이 있지만, 그것이 처음이었는지는 학자마다 다르게 본다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">고을</th><th scope="col">남은 수</th><th scope="col">평균 키·모습</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">제주목</th><td>23기(서울로 옮긴 2기 포함)</td><td>181.6cm. 이목구비가 굵고 뚜렷하다</td></tr>
+        <tr><th scope="row">정의현(성읍)</th><td>12기</td><td>141.4cm. 선이 단정하다</td></tr>
+        <tr><th scope="row">대정현</th><td>12기</td><td>136.2cm. 둥글고 소탈하다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">모두 합쳐 47기이고, 서울의 2기를 빼고 45기로 적은 자료도 있다. 공항이나 기념품 가게의 돌하르방은 이 옛 석상을 본뜬 새 것이다.</p>
+  <figure>
+    <img src="photos/hareubang.jpg" width="1920" height="1280" loading="lazy" alt="검은 돌담 앞에 벙거지를 쓰고 선 돌하르방 두 기">
+    <figcaption>성읍마을 성문 앞의 돌하르방. 제주시에 남은 것보다 키가 작다.
+      <span class="credit">사진: Trainholic · CC BY-SA 4.0 · 2021</span></figcaption>
+  </figure>
+  <p class="col"><strong>밭담.</strong> 밭을 일구며 골라낸 현무암을 경계에 쌓았다. 바람을 누그러뜨려 흙과 씨가 날리지 않게 하고, 말과 소가 밭에 들어오지 못하게 하며, 내 밭과 남의 밭을 가른다. 이어 놓으면 약 2만 2천 km로 추정해 ‘흑룡만리(黑龍萬里)’라고 부른다. 2013년 국가중요농업유산, 2014년 FAO 세계중요농업유산(Jeju Batdam Agricultural System)이 되었다. 돌 사이의 틈으로 바람이 새어 나가게 쌓는 모습을 가까이에서 보여 준다.</p>
+  <figure>
+    <img src="photos/batdam.jpg" width="1920" height="1440" loading="lazy" alt="현무암 담이 푸른 밭을 둘러싼 풍경">
+    <figcaption>구좌읍 월정리의 밭을 두른 밭담.
+      <span class="credit">사진: Sgroey · CC BY-SA 4.0 · 2024</span></figcaption>
+  </figure>
+  <p class="col"><strong>초가.</strong> 벽은 돌로 두껍게 두르고, 지붕은 새(띠)로 이은 뒤 바람에 날리지 않도록 줄을 촘촘히 얽었다. 한 울타리 안에 <strong>안거리(안채)</strong>와 <strong>밖거리(바깥채)</strong>를 두고 부모 세대와 자녀 세대가 나눠 살았다. 부엌은 <strong>정지</strong>, 곡식 곳간은 <strong>고팡</strong>이라 한다. <strong>통시</strong>는 변소와 돼지우리를 겸한 곳으로, 여기서 나온 거름(돗거름)을 밭에 냈다.</p>
+  <figure>
+    <img src="photos/choga.jpg" width="1920" height="1280" loading="lazy" alt="돌담 너머로 보이는 줄로 얽은 낮은 초가">
+    <figcaption>성읍마을의 고창환 고택. 낮고 둥근 지붕을 줄로 눌러 얽었다.
+      <span class="credit">사진: Trainholic · CC BY-SA 4.0 · 2021</span></figcaption>
+  </figure>
+  <p class="col"><strong>정낭.</strong> 대문 대신, 구멍 뚫은 돌기둥(정주석)에 긴 나무를 걸친다. 흔히 하나면 잠깐 외출, 둘이면 좀 더 긴 외출, 셋이면 먼 곳에 가 한동안 비운다는 뜻으로 설명하고, 모두 내려놓으면 집에 사람이 있다는 표시다. 마소가 마당의 곡식과 텃밭에 들어오지 못하게 하는 구실도 했다. 단계별 풀이는 자료마다 조금씩 다르다 <span class="tag">확인</span>.</p>
+  <figure>
+    <img src="photos/jeongnang.jpg" width="1920" height="1440" loading="lazy" alt="돌기둥 두 개 사이에 나무 막대 세 개가 가로로 걸린 모습">
+    <figcaption>정낭 세 개가 모두 걸린 집 입구.
+      <span class="credit">사진: Seefooddiet · CC BY-SA 4.0 · 2025</span></figcaption>
+  </figure>
+
+  <h3 id="s3-5">주제 5. 설문대할망과 삼성 신화</h3>
+  <p class="col"><strong>설문대할망</strong>은 제주 땅을 만든 거대한 여신이다. 치마에 흙을 담아 날라 섬을 만들었고, 치마에서 흘러내린 흙이 360여 오름이, 마지막에 쏟아부은 흙이 한라산이 되었다. 속곳 한 벌을 지어 주면 뭍까지 다리를 놓겠다고 했지만 명주가 한 통 모자라(100통 중 99통) 다리는 끝내 놓이지 못했다. 마지막은 한라산 물장오리에 빠졌다는 이야기, 오백 아들에게 먹일 죽을 끓이다 솥에 빠졌다는 이야기 등 여러 갈래다. 뒤의 이야기에서 아들들은 영실의 ‘오백장군’ 바위가 되었다.</p>
+  <p class="col"><strong>삼성 신화</strong>는 사람과 나라의 시작 이야기다. 땅의 구멍(모흥혈, 지금의 삼성혈)에서 고을나·양을나·부을나 세 신인이 솟아났고, 오곡 씨앗과 송아지·망아지를 가지고 바다를 건너온 벽랑국의 세 공주를 맞아 농사를 시작했다. 현장 해설은 4편(원도심)에서 다룬다. 두 이야기를 나란히 놓으면 ‘땅은 여신이 빚었고, 사람은 땅에서 솟았으며, 씨앗은 바다를 건너왔다’로 정리된다.</p>
+
+  <h3 id="s3-6">주제 6. 제주어</h3>
+  <p class="col">제주말은 육지 사람이 알아듣기 어려울 만큼 어휘와 어미가 다르고, 표준어에서 사라진 아래아(ㆍ) 소리가 남아 있다. 유네스코는 2010년 제주어를 ‘심각한 위기의 언어(critically endangered)’로 분류했다. 유창하게 쓰는 사람은 주로 고령층이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">제주어</th><th scope="col">뜻</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">혼저 옵서예</th><td>어서 오세요</td></tr>
+        <tr><th scope="row">폭싹 속았수다</th><td>정말 수고하셨습니다(‘속다’에 애쓰다·수고하다의 뜻이 있다). 같은 이름의 드라마(2025)로 알려졌다</td></tr>
+        <tr><th scope="row">하르방 · 할망</th><td>할아버지 · 할머니</td></tr>
+        <tr><th scope="row">바당</th><td>바다</td></tr>
+        <tr><th scope="row">올레</th><td>큰길에서 집 마당으로 이어지는 좁은 골목</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-7">주제 7. 음식: 바람과 돌의 밥상</h3>
+  <p class="col">제주도가 정한 7대 향토음식은 <strong>자리물회, 갈치국, 성게국, 한치물회, 옥돔구이, 빙떡, 고기국수</strong>다. 빙떡은 얇게 부친 메밀전병에 무나물을 넣어 만 것이고, 자리물회는 작은 자리돔을 썰어 찬 국물에 말아 먹는다. <strong>몸국</strong>은 돼지를 삶은 국물에 모자반(‘몸’)을 넣어 끓인 잔치 음식으로, 한 마리를 온 마을이 나눠 먹던 문화를 말해 준다. 성읍마을은 좁쌀로 빚는 <strong>오메기술</strong>과 이를 증류한 <strong>고소리술</strong>로도 알려져 있다.</p>
+  <div class="pair">
+    <figure>
+    <img src="photos/bingtteok.jpg" width="1002" height="671" loading="lazy" alt="접시에 놓인 둥글게 만 메밀전병">
+    <figcaption>빙떡. 메밀 반죽을 얇게 부쳐 무나물을 말았다.
+      <span class="credit">사진: Tong-Seob Kim · CC BY-SA 3.0 · 2008</span></figcaption>
+  </figure>
+    <figure>
+    <img src="photos/jari-mulhoe.jpg" width="1002" height="671" loading="lazy" alt="채 썬 채소와 자리돔을 붉은 국물에 만 그릇">
+    <figcaption>자리물회.
+      <span class="credit">사진: Tong-Seob Kim · CC BY-SA 3.0 · 2008</span></figcaption>
+  </figure>
+  </div>
+  <p class="col">손님 안내: 빙떡은 메밀, 몸국과 고기국수는 돼지고기가 들어간다. 알레르기와 종교 식단을 미리 묻는다. 물회와 자리돔은 제철이 있으니 식당에 확인한다 <span class="tag">확인 필요</span>.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">해녀박물관(동북쪽 바닷가)에서 성읍마을(남동쪽 중산간)로 내려가는 하루 일부 일정을 가정했다. 두 곳 사이의 이동 시간은 지도로 확인한다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 해녀박물관 전시실</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 해녀의 집, 불턱, 테왁·망사리·빗창, 물옷과 고무옷.</li>
+    <li><strong>이어지는 이야기:</strong> 숨과 도구, 공동체의 약속(3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “이 도구를 든 분들이 90여 년 전에는 이것을 들고 거리로 나섰습니다. 밖의 탑으로 가겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 앞마당과 제주해녀항일운동기념탑</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 기념탑과 바다 쪽 마을.</li>
+    <li><strong>이어지는 이야기:</strong> 1932년 세화 장날의 행진과 도사와의 담판(3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “이제 바다를 떠나 산 쪽 옛 고을로 갑니다. 창밖의 검은 돌담을 눈여겨보세요.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 이동 중 차창: 밭담</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 밭마다 두른 낮은 현무암 담.</li>
+    <li><strong>이어지는 이야기:</strong> 바람·마소·경계, 흑룡만리와 세계중요농업유산(3절 주제 4). 설문대할망 이야기도 차 안에서 하기 좋다(주제 5).</li>
+    <li><strong>다음 자리로:</strong> “담이 높아지고 문루가 보이면 500년 고을 정의현에 도착한 것입니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 성읍 남문과 돌하르방</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 현무암 성벽, 문루, 마주 선 돌하르방.</li>
+    <li><strong>이어지는 이야기:</strong> 1423년의 읍치 이전(2절), 세 고을 돌하르방의 차이(3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “문지기를 지나 사람이 사는 골목으로 들어갑니다. 목소리를 조금 낮춰 주세요.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 초가 골목과 정낭</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 줄로 얽은 지붕, 돌벽, 올레, 정낭. 안내를 받으면 통시와 안거리·밖거리.</li>
+    <li><strong>이어지는 이야기:</strong> 바람에 맞춘 집, 세대가 나눠 사는 살림(3절 주제 4), 제주어 몇 마디(주제 6).</li>
+    <li><strong>다음 자리로:</strong> “정낭이 알려 주던 집의 안부를 보셨으니, 이번에는 고을을 다스리던 자리로 가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 일관헌·느티나무와 팽나무·정의향교</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 관아 건물, 그늘을 드리운 큰 나무, 향교의 대성전.</li>
+    <li><strong>이어지는 이야기:</strong> 현감의 집무처와 지방 교육(3절 주제 3), 오메기술·고소리술과 음식(주제 7).</li>
+    <li><strong>마무리:</strong> “바다에서는 숨을 나누는 약속이, 뭍에서는 돌을 쌓는 지혜가 제주 사람의 살림을 지켰습니다.”</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “숨을 참고 하는 바다 일이 어떻게 인류의 유산이 되었을까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>값이 인정된 것은 잠수 기록이 아니라 문화 전체다. 장비 없이 하는 물질 기술이 세대를 이어 전해졌고, 해녀회가 따는 때를 정해 바다를 지켰으며, 불턱·잠수굿·해녀노래로 공동체를 이뤘다. 1932년에는 함께 부당한 수탈에 맞섰다. 이 모두가 2016년 유네스코 인류무형문화유산 ‘제주해녀문화’로 인정받았다. (근거: 2절, 3절 주제 1·2)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“제주에는 산소통 없이 바다에 들어가는 할머니들이 있습니다. 해녀입니다. 한 번 숨을 참고 내려갔다가 올라오며 ‘호이’ 하고 휘파람 같은 숨비소리를 냅니다. 이분들의 일과 약속이 2016년 유네스코 인류무형문화유산이 되었습니다. 오늘은 그 바다에서 시작해 돌로 지은 옛 마을까지 가 보겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“해녀는 둥근 테왁에 몸을 기대 숨을 고르고, 바닷속에서 전복과 소라를 거둡니다. 거둔 것은 테왁 아래 그물인 망사리에 담습니다. 수심 10m 안팎을 1분쯤 숨 참고 다녀옵니다. <span class="tag">줄일 때 생략</span> 기량에 따라 하군, 중군, 상군으로 부르고 상군이 무리를 이끕니다.</p>
+    <p>혼자 많이 따는 일이 아닙니다. 언제 들어가고 언제 따지 않을지를 해녀들이 함께 정했습니다. 물에서 나오면 불턱에 둘러앉아 몸을 녹이며 기술을 가르치고 마을 일을 의논했습니다. <span class="tag">줄일 때 생략</span> 바다의 용왕에게 안전을 비는 잠수굿과 배를 저으며 부르던 해녀노래도 함께 전해집니다.</p>
+    <p>1932년 1월에는 해녀들이 거리로 나섰습니다. 자신들을 보호한다던 조합이 채취물을 헐값에 넘기게 했기 때문입니다. 세화 장날에 모여 일본인 도사를 에워싸고 요구를 내걸었습니다. <span class="tag">줄일 때 생략</span> 기록으로는 연인원 1만 7천여 명, 238차례의 집회와 시위로 이어졌습니다.</p>
+    <p>지금 해녀는 2025년 말 기준 2,371명이고 열에 여섯이 일흔을 넘었습니다. 2016년 유네스코 등재에는 이 문화를 이어 가자는 뜻이 담겨 있습니다. <span class="tag">줄일 때 생략</span> 2023년에는 해녀어업이 FAO 세계중요농업유산도 되었습니다.”</p>
+  </div>
+
+  <h3 id="s5-4">현장에서 한마디</h3>
+  <div class="terms-box col">
+    <p><strong>돌하르방 앞에서</strong></p>
+    <p>“공항에서 보신 돌하르방의 원조가 이런 분들입니다. 원래는 기념품이 아니라 성문을 지키는 돌이었습니다. 제주시, 성읍, 대정의 돌하르방은 키와 얼굴이 서로 다릅니다.”</p>
+  </div>
+  <div class="terms-box col">
+    <p><strong>정낭 앞에서</strong></p>
+    <p>“막대 세 개가 다 걸려 있으면 주인이 멀리 갔다는 뜻입니다. 지금 이 집에는 가도 될까요, 안 될까요?”</p>
+  </div>
+
+  <h3 id="s5-5">부산과 잇기</h3>
+  <p class="col">부산 영도와 해안의 해녀를 아는 손님에게는 “제주 해녀의 뭍 원정 물질(출가물질)이 처음 보이는 곳이 1895년 부산 영도라는 설명이 있습니다”라고 이을 수 있다. 근거가 지역 언론 한 곳이므로 ‘설명이 있다’까지만 말한다 <span class="tag">확인</span>.</p>
+
+  <h3 id="s5-6">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>정말 산소통이 없나요?</td><td>없습니다. 숨을 참고 들어갑니다.</td><td>얼마나 깊이, 오래? → 유네스코 설명으로 10m 안팎, 한 번에 1분쯤(3절 주제 1).</td></tr>
+        <tr><td>왜 여자가 하나요?</td><td>제주에서 오랫동안 여성이 맡아 온 생업입니다. 원인에 대한 여러 설은 단정하지 않습니다.</td><td>남자 해녀도 있나? → 2025년 조사에 남성 21명이 잡힌다는 보도가 있다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>해녀는 몇 명 남았나요?</td><td>2025년 말 2,371명, 70세 이상 63%입니다.</td><td>줄어드는 속도는? → 2015년 4,377명에서 10년 만에 45.8% 감소.</td></tr>
+        <tr><td>돌하르방을 만지면 아들을 낳나요?</td><td>그런 속설을 말하는 사람이 있지만, 원래 구실은 성문의 수호와 경계 표지입니다. <span class="tag">확인</span></td><td>지정 문화유산 돌하르방은 손대지 않도록 안내한다.</td></tr>
+        <tr><td>성읍에는 사람이 사나요?</td><td>삽니다. 주민의 마당과 집은 허락 없이 들어가지 않습니다.</td><td>입장료는? → 무료로 안내된다. 다만 방문 전에 확인한다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>제주말은 한국어가 아닌가요?</td><td>‘제주 방언’으로도, 별도 언어(제주어)로도 부릅니다. 유네스코는 2010년 위기 언어 목록에 올렸습니다.</td><td>쓰는 사람은? → 주로 고령층이다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">관람 시간은 박물관 60분, 성읍 60분으로 가정하고 이동 시간은 따로 잡는다. 20분이 줄면 한쪽에서 10분씩 줄인다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 120분(가정)</th><th scope="col">20분 단축, 100분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①② 60분, ④⑤⑥ 60분</td><td>① 제2전시실 중심 + ② 50분, ④⑤ 50분</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>② 기념탑 앞</td><td>① 불턱 앞에서 ‘줄일 때 생략’을 빼고</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>지정 연표, 향교, 제주어 표, 삼성 신화</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>여성사·사회사</td><td>①②</td><td>해녀회, 1932년 항일운동, 부춘화·김옥련·부덕량</td></tr>
+        <tr><td>환경·지속가능성</td><td>①</td><td>따는 때를 정하는 약속, 2023년 FAO 등재, 해녀 감소</td></tr>
+        <tr><td>건축·생활</td><td>⑤</td><td>초가 지붕, 안거리·밖거리, 통시, 정낭</td></tr>
+        <tr><td>어린이·가족</td><td>④⑤</td><td>설문대할망, 돌하르방 얼굴 비교, 정낭 퀴즈</td></tr>
+        <tr><td>음식</td><td>식사 시간</td><td>7대 향토음식, 몸국과 잔치, 오메기술</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">운영 정보(2026년 12월 10일 확인)</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">해녀박물관</th><td>제주시 구좌읍 해녀박물관길 26. 09:00~18:00(매표 17:00 마감). 월요일, 1월 1일, 설날, 추석 휴관(월요일이 공휴일·대체공휴일이면 그다음 첫 비공휴일). 문의 064-782-9898. 확인처: 해녀박물관 누리집. 매표 마감을 17:10으로 보여 주는 안내도 있었다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">박물관 요금</th><td>어른(25~64세) 1,100원, 청소년(13~24세) 500원, 12세 이하·65세 이상 무료, 10명 이상 단체 800원·300원. 확인처는 박물관 안내를 옮긴 언론 보도(2026. 12. 9.)이므로 단체 예약 전에 박물관에 확인 <span class="tag">확인 필요</span>. 주차 무료(같은 보도)</td></tr>
+        <tr><th scope="row">성읍마을</th><td>서귀포시 표선면 성읍리. 입장·주차 무료로 안내된다. 관람 시간 표기는 10:00~17:00 등 자료마다 다르다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">성읍 해설</th><td>문화관광해설: 3~10월 10:00~16:30, 11~2월 09:00~15:30, 점심 12:00~13:00 제외, 약 60분(비짓제주). 예약 064-710-6810·6797(비짓제주). 다른 번호를 적은 자료도 있으니 통화로 확인 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">체험</th><td>비짓제주 안내: 3~10월에 오메기술(월), 제주민요(수), 고소리술(토) 오전 체험. 올해 운영 여부 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-4">제주공항에서</h3>
+  <p class="col">부산에서 제주로 가는 길은 자연유산 편(jeju-nature)에 정리했다. 이 편은 제주공항 기준이다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">해녀박물관</th><td>대중교통: 101번 급행 → 세화환승정류장 하차 → 도보 약 10분. 제주버스터미널에서는 201번(‘해녀박물관 입구’, 도보 약 5분) 또는 260번. 노선 개편이 잦으니 bus.jeju.go.kr에서 확인 <span class="tag">확인 필요</span>. 차량 소요 시간은 지도로 확인</td></tr>
+        <tr><th scope="row">성읍마을</th><td>차량: 제주시에서 번영로(97번 도로)로 약 40분. 버스 번호·하차 정류장 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-5">하차·대기·재집결, 날씨, 화장실·식사</h3>
+  <ul class="col">
+    <li><strong>재집결:</strong> 박물관은 매표소 앞, 성읍은 하차한 주차장으로 정하고 시각을 말한다. 대형버스 자리는 미리 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>비·강풍:</strong> 박물관을 길게, 성읍은 남문과 초가 한 곳만 본다. 월요일은 박물관이 쉬므로 성읍과 밭담 중심으로 바꾼다.</li>
+    <li><strong>화장실·식사:</strong> 성읍은 화장실이 있다고 안내된다. 박물관·식당 단체석은 예약 때 확인 <span class="tag">확인 필요</span>.</li>
+    <li><strong>판매 권유:</strong> 성읍에서는 해설 끝에 특산품 판매로 이어졌다는 방문 후기가 있다. 어떤 해설을 신청하는지 확인하고, 구입은 자유라고 손님에게 말해 둔다.</li>
+    <li><strong>해녀 촬영:</strong> 물질하거나 쉬는 해녀를 가까이에서 찍을 때는 먼저 허락을 구한다. 물질 시연을 넣고 싶으면 장소·시간·요금을 따로 확인한다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <thead><tr><th scope="col">우리말</th><th scope="col">영어</th></tr></thead>
+      <tbody>
+        <tr><td>제주해녀문화(유네스코)</td><td>Culture of Jeju Haenyeo (women divers)</td></tr>
+        <tr><td>제주해녀어업 시스템(FAO)</td><td>Jeju Haenyeo Fisheries System</td></tr>
+        <tr><td>제주 밭담 농업 시스템(FAO)</td><td>Jeju Batdam Agricultural System</td></tr>
+        <tr><td>해녀박물관</td><td>Haenyeo Museum</td></tr>
+        <tr><td>해녀항일운동</td><td>Haenyeo Anti-Japanese Movement</td></tr>
+        <tr><td>물질</td><td>breath-hold diving for seafood</td></tr>
+        <tr><td>테왁 · 망사리</td><td>tewak (float) · mangsari (net bag)</td></tr>
+        <tr><td>빗창</td><td>bitchang (abalone pry bar)</td></tr>
+        <tr><td>숨비소리</td><td>sumbisori (whistling sound of exhaling)</td></tr>
+        <tr><td>불턱</td><td>bulteok (stone-ringed fire shelter)</td></tr>
+        <tr><td>잠수굿</td><td>jamsugut (divers’ ritual for the sea deity)</td></tr>
+        <tr><td>성읍마을</td><td>Seongeup Folk Village</td></tr>
+        <tr><td>돌하르방</td><td>dol hareubang (stone grandfather)</td></tr>
+        <tr><td>초가</td><td>thatched-roof house</td></tr>
+        <tr><td>정낭</td><td>jeongnang (wooden gate poles)</td></tr>
+        <tr><td>설문대할망</td><td>Seolmundae Halmang, the giant creator goddess</td></tr>
+        <tr><td>제주어</td><td>Jejueo / the Jeju language</td></tr>
+        <tr><td>몸국 · 빙떡</td><td>pork and gulfweed soup · buckwheat crepe roll with radish</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">유네스코·FAO 명칭 외의 풀이는 현장 설명용으로 옮긴 말이며 공식 영문 표기로 확인한 것은 아니다.</p>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 해녀의 도구 세 가지와 쓰임은?</summary>
+    <p>테왁은 몸을 띄우는 도구, 망사리는 거둔 것을 담는 그물, 빗창은 전복을 떼는 쇠 도구다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>2. 1932년 해녀들은 왜, 어떻게 맞섰나?</summary>
+    <p>해녀조합이 관 주도가 되어 채취물을 낮은 값에 넘기게 했다. 1월 7일 세화 장날 행진, 12일 도사와의 담판, 검거에 대한 항의가 이어졌고 27일 마지막 시위가 진압되었다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>3. 해녀 관련 국제 등재 두 가지와 해는?</summary>
+    <p>2016년 유네스코 인류무형문화유산(해녀문화), 2023년 FAO 세계중요농업유산(해녀어업). 2014년의 FAO 등재는 해녀가 아니라 밭담이다. (근거: 2절, 3절 주제 1·4)</p>
+  </details>
+  <details class="col">
+    <summary>4. 성읍은 어떤 곳이었나?</summary>
+    <p>1423년부터 약 500년 동안 정의현의 읍치였던 읍성 마을이다. 지금도 주민이 살고 1984년 국가민속문화유산 지정을 받았다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>5. 밭담의 구실 세 가지는?</summary>
+    <p>바람을 누그러뜨려 흙과 씨를 지키고, 마소를 막고, 밭의 경계를 가른다. (근거: 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>6. 설문대할망은 왜 뭍까지 다리를 놓지 못했나?</summary>
+    <p>속곳 한 벌에 필요한 명주 100통 가운데 99통만 모였기 때문이라고 전한다. (근거: 3절 주제 5)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 확인했다. 일부는 검색 결과 요약으로 확인했고, 주장별 근거와 한계는 같은 폴더의 research-notes.md에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+<tr><td>유네스코 등재·물질 수치·계급</td><td><a href="https://ich.unesco.org/en/RL/culture-of-jeju-haenyeo-women-divers-01068">유네스코 ‘Culture of Jeju Haenyeo’</a> · <a href="https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=%2Funesco%2FCulHeritage%2FCulHeritage_19.jsp&amp;pageNo=5_1_2_0">국가유산포털 ‘제주해녀문화’</a></td></tr>
+<tr><td>해녀어업 FAO·국가어업유산</td><td><a href="https://www.fao.org/giahs/giahs-around-the-world/korea-jeju-haenyeo-fisheries-system/en">FAO GIAHS</a> · <a href="https://www.hankookilbo.com/news/article/201512172081372400">한국일보(2015)</a></td></tr>
+<tr><td>해녀 수·연령</td><td><a href="https://www.jejusori.net/news/articleView.html?idxno=443079">제주의소리</a> · <a href="https://www.newsnjeju.com/news/articleView.html?idxno=303581">뉴스N제주</a></td></tr>
+<tr><td>도구·불턱·물옷·고무옷</td><td><a href="https://encykorea.aks.ac.kr/Article/E0062484">대백과 ‘해녀’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0079868">대백과 ‘물소중이’</a> · <a href="https://www.jejusori.net/news/articleView.html?idxno=508020">제주의소리(해녀복)</a> · <a href="https://webzine.nfm.go.kr/2016/10/20/%EA%B9%80%EC%B0%BD%EC%9D%BC-%ED%81%90%EB%A0%88%EC%9D%B4%ED%84%B0%EA%B0%80-%EC%B6%94%EC%B2%9C%ED%95%98%EB%8A%94/">국립민속박물관 웹진</a></td></tr>
+<tr><td>해녀항일운동</td><td><a href="https://www.jeju.go.kr/hangil/contents/haenyeo.htm">제주항일기념관</a> · <a href="https://www.munhwa.com/article/11277807">문화일보(이달의 독립운동가)</a></td></tr>
+<tr><td>해녀박물관·기념탑·운영</td><td><a href="https://www.jeju.go.kr/haenyeo/index.htm">해녀박물관</a> · <a href="https://www.jeju.go.kr/haenyeo/museum/haenyeo.htm">기념탑 안내</a> · <a href="https://www.famtimes.co.kr/news/articleView.html?idxno=706486">FAM타임스(요금·교통)</a></td></tr>
+<tr><td>성읍마을 지정·읍치·시설</td><td><a href="http://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1483901880000">국가유산포털 ‘제주 성읍마을’</a> · <a href="https://www.famtimes.co.kr/news/articleView.html?idxno=706293">FAM타임스(정의현성)</a> · <a href="https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500351">비짓제주</a></td></tr>
+<tr><td>느티나무·팽나무 군</td><td><a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1363901610000">국가유산포털</a></td></tr>
+<tr><td>돌하르방</td><td><a href="https://www.jeju.go.kr/culture/folklore/religious/religious05/religiousHarubang.htm">제주특별자치도 ‘돌하르방’</a></td></tr>
+<tr><td>밭담</td><td><a href="https://openknowledge.fao.org/server/api/core/bitstreams/b73c4a4c-0d26-4e2c-954b-a69eb688ee3e/content">FAO 자료(PDF)</a> · <a href="http://www.jejusori.net/news/articleView.html?idxno=143295">제주의소리(2014)</a></td></tr>
+<tr><td>초가·정낭</td><td><a href="https://jeju.go.kr/culture/folklore/life/dwelling/dwelling01.htm">제주특별자치도 ‘초가’</a> · <a href="https://folkency.nfm.go.kr/topic/detail/10748">한국민속대백과 ‘안거리·밖거리’</a> · <a href="https://www.crms.go.kr/lay1/S1T409C412/contents.do">중앙전파관리소 ‘정낭’</a></td></tr>
+<tr><td>설문대할망·삼성 신화</td><td><a href="https://encykorea.aks.ac.kr/Article/E0028698">대백과 ‘설문대할망’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0026659">대백과 ‘삼성신화’</a></td></tr>
+<tr><td>제주어</td><td><a href="https://www.koreatimes.co.kr/www/nation/2023/07/113_280951.html">The Korea Times(2023)</a> · <a href="https://m.seoul.co.kr/news/2025/03/11/20250311500064">서울신문(2025)</a></td></tr>
+<tr><td>향토음식</td><td><a href="https://oldlib.jejunu.ac.kr/bitstream/2020.oak/21597/2/%ec%a0%9c%ec%a3%bc%207%eb%8c%80%20%ed%96%a5%ed%86%a0%ec%9d%8c%ec%8b%9d%ec%9d%98%20%ec%a1%b0%eb%a6%ac%ed%91%9c%ec%a4%80%ed%99%94.pdf">제주대 ‘제주 7대 향토음식의 조리표준화’(PDF)</a> · <a href="https://www.segye.com/newsView/20220306504159">세계일보(2022)</a> · <a href="https://www.segye.com/newsView/20260904508284">세계일보(몸국)</a></td></tr>
+<tr><td>부산 영도 출가물질</td><td><a href="https://www.jnuri.net/news/article.html?no=64602">제이누리</a></td></tr></tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">모두 Wikimedia Commons에서 받아 크기만 줄였다(자르지 않음). 빙떡·자리물회는 원본이 작아 그대로 썼다. 전시 사진 두 장(도구·불턱)은 2007년 제주의 박물관 전시를 찍은 것으로, 지금의 전시 모습과 다를 수 있다. 원본 주소는 photo-sources.json에도 있다.</p>
+  <div class="table-wrap sources">
+<table>
+<thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+<tbody>
+<tr><td>테왁을 든 해녀들</td><td>idobi</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Haenyo_8101.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>갯가의 해녀</td><td>karendotcom127</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Korea-Jeju-Haenyeo-02.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>해녀복과 도구 전시</td><td>karendotcom127</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Korea-Jeju-Haenyeo-06.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>불턱 재현 전시</td><td>karendotcom127</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Korea-Jeju-Haenyeo-05.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>해녀박물관</td><td>Vanbasten 23</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Haenyeo_Museum.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>정의읍성 남문</td><td>Trainholic</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Jeongeui_Eupseong_South_Gate.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>성읍마을 전경</td><td>Trainholic</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Seongeup_Historic_Village.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>정의향교 대성전</td><td>Seefooddiet</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Seongeup_Folk_Village_10.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>성읍 돌하르방</td><td>Trainholic</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Seongeup_Historic_Village_Dol_hareubang.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>월정리 밭담</td><td>Sgroey</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Jeju_traditional_stone_walls_woljeongri_jeju_korea.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>고창환 고택</td><td>Trainholic</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Go_Chang-hwan%27s_Historic_House_in_Seongeup_Village,_Jeju.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>정낭</td><td>Seefooddiet</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Seongeup_Folk_Village_06.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>빙떡</td><td>Tong-Seob Kim</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Korean_cuisine-Jeju_Island-Bingtteok-01.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>자리물회</td><td>Tong-Seob Kim</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Korean_cuisine-Jeju-Jari_mulhoe-Sliced_raw_damselfish_with_spicy_sauce-01.jpg">Wikimedia Commons</a></td></tr></tbody>
+</table>
+  </div>
+</section>
+
+<footer>관광통역안내사 교육용. 운영 정보는 방문 전에 다시 확인한다.</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
