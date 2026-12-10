@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="jeonju">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxhalfyf">
+<script src="../app/data.js?v=mxhalfyf" defer></script>
+<script src="../app/app.js?v=mxhalfyf" defer></script>
+<title>전주 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 전주 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">전주</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="jeonju">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q">한옥마을 지붕 아래 전주는 무엇을 지켜 왔을까?</h1>
+  <p class="g-lede">머리 사진에서 빽빽한 검은 기와지붕과 그 뒤 높은 건물이 맞닿은 선이다. 기와지붕이 모인 곳이 한옥마을이고, 그 안과 곁에 왕의 초상을 모신 전각, 서양식 성당, 옛 성문이 걸어서 이어지는 거리에 있다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>1410년: 태조 이성계의 초상을 모시는 전각(지금의 경기전)이 전주에 섰다.</span></summary><p>처음 이름은 어용전이고 1442년부터 경기전이라 했다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1592년: 전주사고의 조선왕조실록을 정읍 내장산으로 옮겨 지켜 냈다.</span></summary><p>안의와 손홍록 등의 공이 컸다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1767년: 불탄 전주부성 남문을 다시 세우며 풍남문이라 이름 지었다.</span></summary><p>왕조의 고향이라는 뜻의 ‘풍패(豊沛)’에서 따왔다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>1791년: 윤지충과 권상연이 제사를 지내지 않았다는 이유로 전주에서 처형되었다.</span></summary><p>그 터 일대에 1908~1914년 전동성당이 섰다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>1977년: 교동·풍남동의 한옥 밀집 지역이 한옥보존지구로 묶였다.</span></summary><p>2002년 무렵 ‘전주한옥마을’로 가꾸어졌고 2010년 국제슬로시티가 되었다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 전북 전주</p>
+  <h1>전주(全州)<small>왕의 초상을 지킨 도시, 순교의 터, 기와지붕 아래의 맛과 소리</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1920" height="1139" alt="언덕에서 내려다본 전주 한옥마을의 검은 기와지붕과 그 너머 고층 건물">
+    <figcaption>언덕에서 본 전주 한옥마을. 앞은 기와지붕, 뒤는 지금의 시가지다.
+      <span class="credit">사진: Korea.net / KOCIS (Jeon Han) · CC BY-SA 2.0 · 2012</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 설명이 달라 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 읽으면 조선 왕실의 본향, 실록과 어진, 순교의 기억, 한옥·한지·소리·음식으로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">전주는 전북특별자치도의 도청 소재지다. 조선을 세운 이성계 집안의 본관(전주 이씨)이 이곳이어서 조선 왕실의 본향으로 불렸고, 호남을 다스리던 전라감영과 전주부성이 있었다. 관광 일정의 중심은 교동·풍남동 일대의 전주 한옥마을이며, 경기전·전동성당·풍남문·오목대가 그 둘레에 붙어 있어 반나절 도보 해설에 알맞다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>전북특별자치도 전주시 완산구</td></tr>
+        <tr><th scope="row">핵심 장소</th><td>오목대, 한옥마을, 경기전(어진박물관·전주사고), 전동성당, 풍남문</td></tr>
+        <tr><th scope="row">핵심 주제</th><td>태조 어진과 실록, 천주교 순교, 전주부성, 근대 한옥촌, 음식·한지·판소리</td></tr>
+        <tr><th scope="row">대표 음식</th><td>전주비빔밥, 콩나물국밥</td></tr>
+        <tr><th scope="row">이웃 편</th><td>조선왕조실록 일반과 사고 제도는 합천 해인사 등 기존 편의 설명에 맡기고, 여기서는 전주사고만 다룬다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">고려 말·조선 전기</th></tr>
+        <tr><td class="year">1380</td><td>이성계가 운봉(황산) 싸움에서 왜구를 이기고 돌아가는 길에 오목대에서 잔치를 열었다고 전함</td></tr>
+        <tr><td class="year">1410</td><td>태조 어진을 모시는 어용전 건립</td></tr>
+        <tr><td class="year">1442</td><td>전주의 어용전을 경기전이라 부르기 시작</td></tr>
+        <tr><td class="year">1445</td><td>전주에 실록을 처음 보관(성안 승의사)</td></tr>
+        <tr><td class="year">1473</td><td>경기전 동쪽에 실록각을 짓고 실록을 옮김</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">전쟁과 조선 후기</th></tr>
+        <tr><td class="year">1592</td><td>임진왜란. 실록과 어진을 내장산으로 피난</td></tr>
+        <tr><td class="year">1597</td><td>정유재란으로 경기전 소실</td></tr>
+        <tr><td class="year">1614</td><td>경기전 중건</td></tr>
+        <tr><td class="year">1767</td><td>화재 뒤 남문을 다시 세워 풍남문이라 함(중건을 1768년으로 적는 자료도 있음)</td></tr>
+        <tr><td class="year">1791</td><td>윤지충·권상연 순교</td></tr>
+        <tr><td class="year">1872</td><td>낡은 태조 어진을 새로 옮겨 그림(지금 국보인 그 어진)</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">근대에서 지금</th></tr>
+        <tr><td class="year">1891</td><td>보두네 신부가 남문 밖에 정착</td></tr>
+        <tr><td class="year">1900</td><td>고종이 오목대·이목대에 비를 세움</td></tr>
+        <tr><td class="year">1908~1914</td><td>전동성당 건축(내부 마무리는 1931년)</td></tr>
+        <tr><td class="year">일제강점기</td><td>성벽이 헐리고 남문만 남음. 교동·풍남동에 한옥이 모여들기 시작</td></tr>
+        <tr><td class="year">1975</td><td>전주대사습놀이 부활</td></tr>
+        <tr><td class="year">1977</td><td>한옥보존지구 지정</td></tr>
+        <tr><td class="year">1978~1982</td><td>풍남문 복원 공사</td></tr>
+        <tr><td class="year">1991</td><td>경기전 사적 지정, 전주사고(실록각) 복원</td></tr>
+        <tr><td class="year">2002</td><td>월드컵을 앞두고 ‘전주한옥마을’로 정비</td></tr>
+        <tr><td class="year">2003</td><td>판소리, 유네스코 인류 구전 및 무형유산 걸작 선정</td></tr>
+        <tr><td class="year">2010</td><td>국제슬로시티 지정</td></tr>
+        <tr><td class="year">2012</td><td>유네스코 음식창의도시 선정. 태조 어진 국보 승격</td></tr>
+        <tr><td class="year">2024. 1.</td><td>전라북도가 전북특별자치도가 됨</td></tr>
+        <tr><td class="year">2026. 12.</td><td>‘한지 제작의 전통 지식과 기술 및 문화적 실천’ 유네스코 인류무형문화유산 등재</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">왕조의 본향</h3>
+  <p class="col"><strong>무엇이:</strong> 전주에 태조의 초상을 모신 전각과 실록 보관소가 생겼다. <strong>왜:</strong> 전주가 왕실 이씨의 본관이었기 때문이다. <strong>지금 남은 것:</strong> 경기전, 어진, 복원한 전주사고, 오목대의 비. <strong>해설의 줄기.</strong></p>
+
+  <h3 id="s2-2">전쟁: 지키고 옮기고 다시 세우다</h3>
+  <p class="col"><strong>무엇이:</strong> 임진왜란 때 실록과 어진을 산으로 옮겼고, 정유재란 때 경기전은 불탔다. <strong>왜:</strong> 다른 곳의 실록이 사라지는 상황에서 전주의 한 벌이 유일한 원본 줄기가 되었기 때문에 의미가 크다. <strong>지금 남은 것:</strong> 서울대 규장각에 있는 전주사고본(정족산사고본에 포함), 1614년에 중건한 경기전. <strong>해설의 줄기.</strong></p>
+
+  <h3 id="s2-3">순교와 성당</h3>
+  <p class="col"><strong>무엇이:</strong> 처형 터가 있던 남문 밖에 큰 벽돌 성당이 섰다. <strong>왜:</strong> 유교 제사를 중심으로 한 국가 질서와 새 신앙이 부딪쳤고, 신앙의 자유를 얻은 뒤 교회가 그 기억의 자리를 마련했다. <strong>지금 남은 것:</strong> 전동성당. <strong>해설의 줄기.</strong></p>
+
+  <h3 id="s2-4">성이 사라지고 한옥마을이 남다</h3>
+  <p class="col"><strong>무엇이:</strong> 전주부성은 헐리고 남문만 남았으며, 성 동남쪽에 한옥촌이 생겼다. <strong>왜:</strong> 일제강점기의 도시 개편과, 일본 상인이 성안 상권으로 들어온 데 대한 반발이 배경으로 설명된다 <span class="tag">확인</span>. <strong>지금 남은 것:</strong> 풍남문, 교동·풍남동의 기와지붕. <strong>해설의 줄기.</strong></p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 경기전과 태조 어진</h3>
+  <p class="col">경기전(慶基殿)은 태조 이성계의 어진(임금의 초상)을 모신 곳이다. 1410년 전주·경주·평양에 어용전을 두었고, 1442년 전주는 경기전, 경주는 집경전, 평양은 영종전이라 했다. 지금의 건물은 정유재란에 불탄 것을 1614년에 다시 지은 것이다. 경내 전체는 사적 ‘전주 경기전’, 가운데 건물은 보물 ‘경기전 정전’이다.</p>
+  <p class="col">정전 앞으로 지붕을 내밀어 낸 공간이 있고 양옆으로 긴 회랑이 붙는다. 대백과는 이 구성이 왕릉의 정자각과 비슷하다고 설명한다.</p>
+  <figure>
+    <img src="photos/jeongjeon.jpg" width="1920" height="1280" loading="lazy" alt="앞으로 지붕을 내민 단청 전각과 양옆의 붉은 기둥 회랑">
+    <figcaption>경기전 정전(2023년 모습).
+      <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2023</span></figcaption>
+  </figure>
+  <p class="col">지금 전하는 태조 어진은 1872년(고종 9) 옛 그림이 낡자 화원 박기준·조중묵·백은배 등이 새로 옮겨 그린 것이다. 익선관을 쓰고 청룡포를 입은 전신상이며, 오른쪽 눈썹 위의 작은 사마귀까지 옮겼다. 하나 남은 태조의 전신 어진으로 알려져 있고, 2012년 보물에서 국보(‘조선태조어진’)로 올랐다. 옛 그림은 세초해 땅에 묻었다고 한다.</p>
+  <figure class="portrait">
+    <img src="photos/eojin.jpg" width="1000" height="1500" loading="lazy" alt="푸른 곤룡포에 금빛 용 흉배를 달고 붉은 어좌에 앉은 임금의 정면 초상">
+    <figcaption>태조 어진. 곤룡포가 붉은색이 아니라 푸른색이라는 점을 짚는다. 이 사진 속 그림이 진본인지 전시용 모사본인지는 사진 정보에 없다.
+      <span class="credit">사진: Kwon jung sik · CC BY-SA 4.0 · 2008</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>말할 때</h4>
+    <ul>
+      <li>“태조가 살아 있을 때 그린 그 그림”이라고 하지 않는다. 1872년에 옮겨 그린 것이다.</li>
+      <li>평소 어진박물관에서 보는 것이 진본인지는 전시 시기마다 다를 수 있다. 박물관에 확인한다 <span class="tag">확인 필요</span>.</li>
+    </ul>
+  </div>
+
+  <h3 id="s3-2">주제 2. 전주사고: 한 벌이 남은 까닭</h3>
+  <p class="col">전주의 실록은 1445년 성안 승의사에 처음 두었고, 1464년 진남루를 거쳐 1473년 경기전 동쪽의 새 실록각으로 옮겼다. 1592년 임진왜란이 나자 6월 22일 실록을 정읍 내장산 은봉암으로 옮겼다. 경기전 참봉 오희길, 유신, 그리고 실록을 지키던 유생 안의와 손홍록의 공이 컸다. 내장산에서 1년 남짓 숨겨 지킨 뒤 해주를 거쳐 묘향산으로 옮겼고, 전쟁 뒤 1603년 강화로 보내 새로 찍는 바탕으로 삼았다.</p>
+  <p class="col">전주사고본은 강화 마니산을 거쳐 정족산 사고에 보관되었고, 지금은 정족산사고본의 일부로 서울대학교 규장각한국학연구원에 있다. 지금 경기전의 2층 누각 ‘實錄閣(실록각)’은 1991년에 복원한 것이다. 기둥으로 띄운 아래층은 비워 두고 위층에 보관하는 모양이다.</p>
+  <figure>
+    <img src="photos/sago.jpg" width="1920" height="1280" loading="lazy" alt="돌 받침 위 붉은 기둥으로 띄워 올린 2층 목조 누각 실록각">
+    <figcaption>복원한 전주사고의 실록각. 현판 ‘實錄閣’을 가리켜 본다.
+      <span class="credit">사진: Motoko C. K. · CC BY 4.0 · 2024</span></figcaption>
+  </figure>
+  <p class="col">부산 손님에게는 한마디를 덧붙일 수 있다. 조선 후기의 또 다른 사고본인 태백산사고본은 1980년대에 부산의 국가기록원 시설로 옮겨 보존하고 있다.</p>
+
+  <h3 id="s3-3">주제 3. 전동성당: 순교의 기억</h3>
+  <p class="col">1791년 윤지충(바오로)은 어머니 상을 치르며 신주를 불태우고 제사를 지내지 않았다는 이유로 외종사촌 권상연(야고보)과 함께 참수되었다(진산 사건). 한국 천주교의 첫 순교로 꼽힌다. 처형된 곳은 전주 남문(풍남문) 밖이다. 두 사람은 2014년 시복되었고, 2021년 발굴이 확인된 유해가 전동성당에 모셔졌다.</p>
+  <p class="col">꼭 100년 뒤인 1891년 보두네 신부가 남문 밖에 집을 마련해 정착했다. 성당은 서울 명동성당을 맡았던 프와넬 신부의 설계로 1908년 착공해 1914년 준공했고, 내부는 1931년에 마무리되었다. 회색과 붉은 벽돌로 쌓은 로마네스크 양식에 비잔틴 요소가 섞였다고 설명한다. 헐린 전주 성벽의 돌을 주춧돌에 썼다고 전한다. 1981년 사적으로 지정되었고, 1956년까지 전주교구의 주교좌 성당이었다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col"></th><th scope="col">전주 전동성당</th><th scope="col">서울 명동성당</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">겉모습</th><td colspan="2">벽돌로 쌓은 성당으로 서로 닮았다</td></tr>
+        <tr><th scope="row">아치</th><td>반원 아치(로마네스크)</td><td>뾰족 아치(고딕)</td></tr>
+        <tr><th scope="row">종탑</th><td>둥근 지붕의 탑</td><td>뾰족한 첨탑</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/cathedral.jpg" width="1920" height="1291" loading="lazy" alt="가운데 높은 종탑과 양옆 작은 둥근 탑을 가진 붉은 벽돌 성당">
+      <figcaption>전동성당 정면. 둥근 지붕의 탑 셋이 보인다.
+        <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2023</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/cathedral-inside.jpg" width="1152" height="1920" loading="lazy" alt="돌기둥과 반원 아치가 줄지은 성당 내부와 긴 나무 의자">
+      <figcaption>성당 안(2014). 팔각 돌기둥과 반원 아치를 본다.
+        <span class="credit">사진: Choi2451 · CC BY-SA 3.0 · 2014</span></figcaption>
+    </figure>
+  </div>
+  <div class="note col">
+    <h4>종교 해설에서 주의할 것</h4>
+    <ul>
+      <li>어느 쪽이 옳았다고 판정하는 말투를 피한다. “제사를 어떻게 볼 것인가를 두고 국가와 신앙이 부딪쳤다”고 설명한다.</li>
+      <li>지금도 미사를 드리는 성당이다. 미사 시간 관람 제한, 정숙, 모자·사진 예절을 먼저 안내한다.</li>
+      <li>성벽 돌·벽돌 이야기는 “전한다”를 붙인다.</li>
+    </ul>
+  </div>
+
+  <h3 id="s3-4">주제 4. 풍남문과 오목대: 왕조의 고향이라는 표지</h3>
+  <p class="col">풍남문은 전주부성의 남문이며 보물 ‘전주 풍남문’이다. 성은 고려 말에 쌓았고, 1734년 고쳐 쌓을 때 남문에 2층 문루 ‘명견루’를 세웠다. 1767년 화재로 남문과 서문이 타자 전라감사 홍낙인이 다시 짓고 풍남문이라 했다. ‘풍(豊)’은 한나라 고조의 고향 풍패(豊沛)에서 온 말로, 전주가 왕조의 고향이라는 뜻이다. 일제강점기를 전후해 성벽과 다른 문이 헐리고 남문만 남았으며, 1978년부터 1982년까지 옹성과 함께 복원했다.</p>
+  <figure>
+    <img src="photos/pungnammun.jpg" width="1920" height="1006" loading="lazy" alt="돌 축대의 무지개문 위에 2층 문루를 올린 풍남문과 양옆의 작은 누각">
+    <figcaption>풍남문. 사진의 면에는 ‘湖南第一城(호남제일성)’ 편액이 걸려 있다. ‘豊南門’ 편액은 남쪽 면이다.
+      <span class="credit">사진: Minseong Kim · CC BY-SA 4.0 · 2014</span></figcaption>
+  </figure>
+  <p class="col">오목대는 경기전에서 동남쪽으로 약 500m 떨어진 언덕이다. 1380년 이성계가 남원 운봉에서 왜구를 크게 이기고 개경으로 돌아가던 길에 여기서 잔치를 열었다고 전한다. 이때 한 고조 유방의 ‘대풍가’를 읊었다는 이야기가 유명하지만 해석이 섞여 있으니 “그렇게 전한다”고만 한다 <span class="tag">확인</span>. 1900년 고종은 친필로 ‘太祖高皇帝駐蹕遺址(태조고황제주필유지: 태조가 머무른 터)’라 쓴 비를 세웠다. 맞은편 이목대에는 태조의 윗대 조상 목조(이안사)가 살던 터라는 비가 있다. 대한제국이 황실의 뿌리를 기리던 일로 읽는다. 두 곳은 전북특별자치도 기념물이다.</p>
+  <figure>
+    <img src="photos/omokdae-stele.jpg" width="1920" height="1280" loading="lazy" alt="난간을 두른 작은 비각 속에 비가 서 있는 오목대 언덕">
+    <figcaption>오목대의 비각. 고종의 글씨를 새긴 비가 안에 있다.
+      <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2023</span></figcaption>
+  </figure>
+
+  <h3 id="s3-5">주제 5. 한옥마을: 조선의 마을인가, 근대의 마을인가</h3>
+  <p class="col">많은 손님이 “조선시대 마을”로 안다. 실제로는 일제강점기, 1930년 전후부터 교동·풍남동 일대에 모여 지은 도시형 한옥이 바탕이다 <span class="tag">확인</span>. 유리창과 실내 화장실을 갖춘 근현대 한옥이 많다. 1977년 한옥보존지구로 묶이자 보존은 되었지만 고쳐 짓기가 어려워 주민 불만이 컸고, 1987년 미관지구로 바뀌었다. 2002년 월드컵을 앞두고 전통문화 구역으로 정비하면서 지금의 이름과 모습이 알려졌고, 2010년 국제슬로시티가 되었다. 지금은 상업화와 정주 인구 감소가 과제로 꼽힌다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">손님의 생각</th><th scope="col">해설에서 바로잡는 말</th></tr></thead>
+      <tbody>
+        <tr><td>수백 년 된 집들이다</td><td>왕실 유적은 오래되었지만 살림집 한옥은 대부분 20세기 이후의 것</td></tr>
+        <tr><td>민속촌 같은 전시장이다</td><td>사람이 살고 장사하는 동네</td></tr>
+        <tr><td>집이 몇 채인가</td><td>자료마다 500여~800여 채로 다르다. “수백 채”라고 말한다 <span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/omokdae.jpg" width="1920" height="1280" loading="lazy" alt="계단 위에 선 팔작지붕의 오목대 누각">
+    <figcaption>오목대의 누각. 여기 언덕에서 한옥마을 지붕을 내려다본다.
+      <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2023</span></figcaption>
+  </figure>
+
+  <h3 id="s3-6">주제 6. 맛: 유네스코 음식창의도시</h3>
+  <p class="col">전주는 2012년 국내 처음으로 유네스코 음식창의도시가 되었다. 한 가지 음식이 아니라 도시의 음식 문화와 그것을 이어 가는 활동에 주는 이름이다. 전주비빔밥은 콩나물, 황포묵(녹두묵에 치자 물을 들인 노란 묵), 고추장, 쇠고기 육회, 접장(간장의 하나), 참기름, 달걀이 기본이고 콩나물국을 곁들인다. 유래는 분명하지 않다. 대백과는 여러 설 가운데 궁중음식에서 나와 서민 음식이 되었다는 설이 가장 타당해 보인다고 적는다. 콩나물국밥은 전주 사람들의 아침·해장 음식으로 알려져 있다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/bibimbap.jpg" width="1920" height="1440" loading="lazy" alt="돌그릇에 육회와 노른자, 노란 황포묵, 채소를 둘러 담은 전주비빔밥">
+      <figcaption>전주비빔밥. 노란 띠 모양이 황포묵이다.
+        <span class="credit">사진: cube300 · CC BY-SA 2.0 · 2007</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/gukbap.jpg" width="1920" height="1280" loading="lazy" alt="뚝배기에 콩나물과 파를 담은 콩나물국밥과 밑반찬">
+      <figcaption>콩나물국밥.
+        <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2023</span></figcaption>
+    </figure>
+  </div>
+  <div class="note col">
+    <h4>식사 안내</h4>
+    <p>육회와 날달걀이 올라갈 수 있다. 못 먹는 손님, 채식·할랄 손님은 주문 전에 고기(육회·볶음·국물)와 달걀, 고추장 성분을 식당에 확인한다.</p>
+  </div>
+
+  <h3 id="s3-7">주제 7. 한지와 판소리</h3>
+  <p class="col">전주는 조선 때 좋은 종이를 조정에 올리던 한지 산지다. 한지는 닥나무 껍질의 섬유를 풀어 발로 떠서 말린 종이다. 2026년 12월 2일 중국 샤먼에서 열린 유네스코 위원회에서 ‘한지 제작의 전통 지식과 기술 및 문화적 실천’이 인류무형문화유산 대표목록에 올랐다. 전주 한 도시가 아니라 한국의 한지 문화 전체가 등재된 것이니 “전주 한지가 유네스코에 올랐다”고 줄여 말하지 않는다.</p>
+  <figure>
+    <img src="photos/hanji.jpg" width="1023" height="685" loading="lazy" alt="작업장에서 큰 발틀로 종이를 뜨는 장인">
+    <figcaption>한지를 뜨는 모습. 촬영 장소는 확인하지 못해 전주 공방이라고 말하지 않는다.
+      <span class="credit">사진: theaucitron · CC BY-SA 2.0 (Flickr)</span></figcaption>
+  </figure>
+  <p class="col">판소리는 소리꾼 한 사람이 북 치는 고수와 함께 긴 이야기를 노래(창), 말(아니리), 몸짓(발림)으로 풀어내는 공연이다. 지금 주로 전하는 것은 춘향가·심청가·흥보가·수궁가·적벽가의 다섯 마당이다. 1964년 국가무형문화재(현 국가무형유산)로 지정되었고, 2003년 유네스코 ‘인류 구전 및 무형유산 걸작’에 뽑혀 2008년 대표목록에 들었다. 전주에서는 단오 무렵 소리 겨루기인 전주대사습놀이가 열리며, 끊겼던 대회를 1975년에 되살렸다.</p>
+  <figure>
+    <img src="photos/pansori.jpg" width="1920" height="1280" loading="lazy" alt="흰 한복의 소리꾼이 서서 노래하고 고수가 북 곁에 앉은 무대">
+    <figcaption>판소리 공연(흥보가, 2006년 촬영). 서 있는 소리꾼과 앉은 고수. 전주에서 찍은 사진은 아니다.
+      <span class="credit">사진: Brian Negin (bdnegin) · CC BY-SA 3.0 · 2006</span></figcaption>
+  </figure>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">오목대에서 마을을 먼저 내려다보고, 태조로를 따라 경기전 → 전동성당 → 풍남문으로 내려오는 순서다. 버스 하차 위치에 따라 거꾸로 걸어도 된다. 오목대는 계단을 올라야 한다.</p>
+
+  <h3 id="s4-1">① 오목대</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 누각, 고종의 비각, 아래로 펼쳐진 기와지붕.</li>
+    <li><strong>이어지는 이야기:</strong> 1380년의 잔치와 1900년의 비(3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “600여 년 전 장군이 머문 언덕에서 내려다보이는 저 지붕들은 의외로 젊은 마을입니다. 내려가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 한옥마을 골목(태조로)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 기와지붕, 유리창을 낸 한옥, 가게와 살림집.</li>
+    <li><strong>이어지는 이야기:</strong> 일제강점기의 한옥촌, 1977년 보존지구, 슬로시티(3절 주제 5).</li>
+    <li><strong>다음 자리로:</strong> “마을 서쪽 끝 긴 담장 안은 임금의 초상을 모신 곳입니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 경기전 홍살문</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 정문 안의 붉은 홍살문과 곧게 뻗은 돌길. 정문 밖에는 말에서 내리라는 하마비가 있다.</li>
+    <li><strong>이어지는 이야기:</strong> 왕조의 본향, 1410년 어용전.</li>
+    <li><strong>다음 자리로:</strong> “붉은 문을 지나면 신성한 영역입니다. 가운데 길은 비켜 걷고 정전으로 가 보겠습니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/hongsalmun.jpg" width="1920" height="1280" loading="lazy" alt="나무 사이 돌길 위에 선 붉은 홍살문과 그 뒤의 문">
+    <figcaption>경기전 홍살문.
+      <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2023</span></figcaption>
+  </figure>
+
+  <h3 id="s4-4">④ 정전과 어진박물관</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 정전의 내민 지붕과 회랑, 박물관의 어진과 가마.</li>
+    <li><strong>이어지는 이야기:</strong> 1614년 중건, 1872년 어진, 푸른 곤룡포(3절 주제 1). 정전 단청공사 중에는 안쪽에 들어갈 수 없으니 박물관에서 설명한다.</li>
+    <li><strong>다음 자리로:</strong> “이 초상과 함께 산속으로 피난한 것이 하나 더 있습니다. 역사책입니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 전주사고(실록각)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 기둥 위에 띄운 2층 누각, ‘實錄閣’ 현판, 전시.</li>
+    <li><strong>이어지는 이야기:</strong> 1592년 내장산 피난, 안의·손홍록(3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “조선이 기록을 지킨 담장 밖에는, 조선의 법도에 맞서 목숨을 잃은 이들을 기억하는 건물이 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 전동성당</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 둥근 탑 셋, 회색·붉은 벽돌, 반원 아치.</li>
+    <li><strong>이어지는 이야기:</strong> 1791년 순교, 1908~1914년 건축(3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “두 사람이 처형된 곳은 성의 남문 밖이었습니다. 그 문이 지금도 서 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 풍남문</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 무지개문, 2층 문루, 편액, 둥글게 감싼 옹성.</li>
+    <li><strong>이어지는 이야기:</strong> 1767년의 이름 ‘풍남’, 사라진 성벽, 성당 주춧돌 이야기(3절 주제 4).</li>
+    <li><strong>마무리:</strong> “성벽은 사라졌지만 문 하나가 남아 ‘왕조의 고향’이라는 이름을 지금도 말합니다. 곁의 남부시장 쪽에서 콩나물국밥으로 쉬어 가겠습니다.”</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “한옥마을 지붕 아래 전주는 무엇을 지켜 왔을까?”에 1분 동안 소리 내어 답한 뒤 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>왕조의 본향으로서 태조 어진(경기전)과 실록(전주사고)을 지켰고, 남문 하나(풍남문)와 순교의 기억(전동성당)이 남았다. 근대에 모인 한옥촌과 비빔밥·한지·판소리가 생활 속에서 이어진다. (근거: 3절 주제 1~7)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여기 전주는 조선을 세운 이성계 집안의 고향입니다. 그래서 임금의 초상을 모신 전각이 있고, 전쟁 속에서 조선의 역사책을 지켜 낸 이야기가 있습니다. 오늘은 초상, 성당, 성문, 그리고 기와지붕 마을과 음식을 차례로 만나겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“경기전은 태조 이성계의 초상을 모신 곳입니다. 1410년에 처음 세웠고, 전쟁에 탄 건물을 1614년에 다시 지었습니다. 지금 전하는 초상은 1872년에 옛 그림을 보고 새로 그린 것으로 국보입니다. <span class="tag">줄일 때 생략</span> 임금의 옷이 붉은색이 아니라 푸른색인 점을 눈여겨보세요.</p>
+    <p>이곳에는 조선왕조실록을 보관하던 서고도 있었습니다. 1592년 임진왜란이 나자 사람들이 실록을 내장산으로 옮겨 지켰고, 전주의 이 한 벌이 남아 오늘까지 전합니다. <span class="tag">줄일 때 생략</span> 이름을 기억할 만한 사람이 선비 안의와 손홍록입니다.</p>
+    <p>담장 밖의 벽돌 성당은 전동성당입니다. 1791년, 제사를 거부한 천주교인 윤지충과 권상연이 이곳 남문 밖에서 처형되었습니다. 그 기억의 자리에 1914년 성당이 섰습니다. <span class="tag">줄일 때 생략</span> 서울 명동성당을 지은 프와넬 신부가 설계했습니다.</p>
+    <p><span class="tag">줄일 때 생략</span> 남문의 이름 풍남은 왕조의 고향이라는 뜻입니다. 성벽은 사라지고 이 문만 남았습니다.</p>
+    <p>마지막으로 이 기와 마을은 조선시대 모습 그대로가 아니라 대부분 20세기에 지은 집들입니다. 사람이 살며 지켜 온 동네이고, 여기서 비빔밥과 종이, 판소리가 지금도 이어집니다.”</p>
+  </div>
+
+  <h3 id="s5-4">현장에서 한마디</h3>
+  <div class="terms-box col">
+    <p><strong>어진 앞에서</strong></p>
+    <p>“임금님 눈썹 위를 보세요. 작은 사마귀까지 옮겨 그렸습니다.”</p>
+  </div>
+  <div class="terms-box col">
+    <p><strong>비빔밥 상에서</strong></p>
+    <p>“노란 띠가 황포묵입니다. 녹두묵에 치자로 색을 냈습니다.”</p>
+  </div>
+
+  <h3 id="s5-5">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답(근거)</th></tr></thead>
+      <tbody>
+        <tr><td>이 초상은 태조 때 그림인가요?</td><td>아닙니다. 1872년에 새로 옮겨 그린 것입니다.</td><td>그런데 왜 국보인가? → 옛 본을 충실히 옮긴, 남아 있는 대표 태조 어진이어서 조선 전기 초상 형식을 보여 준다(3절 주제 1).</td></tr>
+        <tr><td>실록 원본이 여기 있나요?</td><td>없습니다. 전주사고본은 서울대 규장각에 있고, 여기 건물은 1991년 복원입니다.</td><td>다른 실록은? → 태백산사고본은 부산의 국가기록원 시설에 있다(3절 주제 2).</td></tr>
+        <tr><td>왜 제사를 안 지냈다고 처형했나요?</td><td>당시 조선은 유교 제례를 국가와 가족 질서의 바탕으로 여겼고, 신주를 태운 일을 큰 죄로 다루었습니다.</td><td>지금 천주교는 제사를 어떻게 보나? → 현장에서는 단정하지 말고 “뒤에 교회의 태도도 바뀌었다” 정도로 답하고 자세한 것은 확인해 둔다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>한옥마을 집들은 얼마나 오래됐나요?</td><td>대부분 20세기 이후에 지었습니다.</td><td>왜 여기 모였나? → 일제강점기 성안 상권 변화에 대한 반발로 설명된다. 정설처럼 단정하지 않는다(3절 주제 5).</td></tr>
+        <tr><td>비빔밥은 전주가 원조인가요?</td><td>비빔밥은 여러 지역에 있고 유래도 분명하지 않습니다. 전주식이 대표 가운데 하나입니다.</td><td>전주식의 특징은? → 콩나물, 황포묵, 육회(3절 주제 6).</td></tr>
+        <tr><td>한지는 왜 오래가나요?</td><td>닥나무의 긴 섬유로 떠서 질깁니다.</td><td>유네스코 등재는? → 2026년 12월 ‘한지 제작의 전통 지식과 기술 및 문화적 실천’이 올랐다(3절 주제 7).</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">부산에서 가는 길</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">고속버스</th><td>부산종합버스터미널(노포) → 전주고속버스터미널 약 3시간~3시간 10분(시간표 안내 사이트, 확인일 2026-12-10). 시각·요금은 예매처 확인 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">시외버스</th><td>부산서부(사상) → 전주시외버스터미널 약 3시간(직행 기준). 5시간 넘게 걸리는 편도 있으니 확인 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">전세버스·차</th><td>편도 3시간 이상을 잡고 지도로 확인. 당일 왕복이면 현지 체류가 4시간 안팎으로 줄어든다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">열차</th><td>부산에서 전주로 바로 가는 편은 확인하지 못했다. 환승 경로는 코레일에서 확인 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">주차</th><td>한옥마을 제1~3 공영주차장 1시간 2,400원, 1일 14,400원(2025년 9월 보도). 대성동 제4 공영주차장은 무료·셔틀 운행으로 보도. 대형버스 하차·주차 위치는 확인하지 못함 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">예정 시간과 20분 단축</h3>
+  <p class="col">도보 2시간 30분(식사 제외)을 가정했다. 시간은 모두 가정이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정(가정)</th><th scope="col">20분 단축</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">① 오목대</th><td>25분</td><td>생략하고 골목에서 지붕을 보며 설명(−20분 가운데 대부분)</td></tr>
+        <tr><th scope="row">② 골목</th><td>30분(자유 시간 포함)</td><td>25분</td></tr>
+        <tr><th scope="row">③④⑤ 경기전</th><td>55분</td><td>55분(줄이지 않는다)</td></tr>
+        <tr><th scope="row">⑥ 전동성당</th><td>25분</td><td>25분</td></tr>
+        <tr><th scope="row">⑦ 풍남문</th><td>15분</td><td>25분(오목대에서 못 한 마을 이야기를 이동 중에)</td></tr>
+        <tr><th scope="row">합계</th><td>150분</td><td>130분</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>대풍가, 어진을 그린 화원 이름, 명동성당 비교, 이목대</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>역사</td><td>경기전·전주사고</td><td>어진, 실록 피난</td></tr>
+        <tr><td>종교·건축</td><td>전동성당</td><td>순교, 로마네스크, 명동성당 비교</td></tr>
+        <tr><td>사진·한복 체험</td><td>골목, 오목대</td><td>지붕선, 근대 한옥</td></tr>
+        <tr><td>음식</td><td>비빔밥 식당, 남부시장</td><td>음식창의도시, 황포묵, 콩나물</td></tr>
+        <tr><td>공예·공연</td><td>한지 체험·소리 공연(예약)</td><td>한지 등재, 판소리 다섯 마당</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-4">하차·대기·재집결·우천·편의</h3>
+  <ul class="col">
+    <li>대형버스 승하차 위치를 사전에 정하고, 재집결은 경기전 정문 앞처럼 찾기 쉬운 곳으로 한다.</li>
+    <li>주말과 연휴에는 골목이 붐빈다. 모이는 시각을 두 번 말하고 지도 사진을 보여 준다.</li>
+    <li>비가 오면 오목대를 빼고 어진박물관·실록각 전시·성당 순으로 실내 시간을 늘린다.</li>
+    <li>오목대 계단이 힘든 손님은 아래에서 기다리게 하거나 일정에서 뺀다.</li>
+    <li>한옥마을 관광안내소(기린대로 99)가 있다. 화장실·단체 식당 위치는 답사나 지도로 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>살림집 마당과 창 안을 찍지 않도록 안내한다.</li>
+  </ul>
+
+  <h3 id="s6-5">운영 정보</h3>
+  <p class="col">확인일은 모두 2026년 12월 10일이다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">경기전·어진박물관</th><td>동절기(11~2월) 09:00~18:00, 입장은 17:00까지(어진박물관 누리집). 다른 계절은 3~5월·9~10월 19:00, 6~8월 20:00 마감으로 안내됨. 전주시 한옥마을 영문 안내는 10:00~18:00로 달라 방문 전 재확인 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">관람료</th><td>어른 3,000원, 청소년 2,000원, 어린이 1,000원. 어진박물관은 별도 요금 없음. 매월 마지막 수요일 무료로 안내됨 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">공사·휴관</th><td>정전 단청공사로 정전 구역 출입 제한(예정 2026. 3. 26.~12. 17., 연장 가능). 어진박물관 12월 14일 지상층 부분 휴관 공지, 1월 1일 휴관. 확인처: 어진박물관 063-231-0090 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">경기전 해설</th><td>홍살문에서 10·11·14·15·16시 출발한다는 안내와, 영어 해설 11·14시라는 해외 안내서 정보가 있다. 공식 확인 못 함 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">전동성당</th><td>09:00~17:00, 미사 시간 제외, 무료(전주시 한옥마을 영문 안내). 단체 방문·내부 해설 가능 여부는 성당에 확인 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">오목대·풍남문</th><td>바깥에서 보는 곳. 풍남문 문루에 오를 수 있는지는 확인하지 못함 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">한지·판소리 체험</th><td>전주천년한지관 등 시설의 시간·예약과 상설 공연 일정은 확인하지 못함 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <p class="col">장소 이름은 전주시 한옥마을 영문 안내를 따랐고, 나머지는 설명용 번역이다. 방문 전 국가유산청·한국관광공사 영문 표기와 대조한다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>전주 한옥마을</td><td>Jeonju Hanok Village</td></tr>
+        <tr><td>경기전</td><td>Gyeonggijeon Shrine</td></tr>
+        <tr><td>어진 · 태조 어진</td><td>Royal portrait · Portrait of King Taejo</td></tr>
+        <tr><td>홍살문</td><td>Red arrow gate (Hongsalmun)</td></tr>
+        <tr><td>전주사고 · 조선왕조실록</td><td>Jeonju History Archive · Annals of the Joseon Dynasty</td></tr>
+        <tr><td>전동성당</td><td>Jeondong Catholic Cathedral</td></tr>
+        <tr><td>순교 · 시복</td><td>Martyrdom · Beatification</td></tr>
+        <tr><td>풍남문 · 전주부성</td><td>Pungnammun Gate · Jeonju walled town</td></tr>
+        <tr><td>오목대 · 이목대</td><td>Omokdae · Imokdae</td></tr>
+        <tr><td>조선 왕실의 본향</td><td>Ancestral home of the Joseon royal family</td></tr>
+        <tr><td>음식창의도시</td><td>UNESCO Creative City of Gastronomy</td></tr>
+        <tr><td>비빔밥 · 황포묵</td><td>Bibimbap (mixed rice) · Yellow mung bean jelly</td></tr>
+        <tr><td>콩나물국밥</td><td>Bean sprout soup with rice</td></tr>
+        <tr><td>한지 · 닥나무</td><td>Hanji (Korean paper) · Paper mulberry</td></tr>
+        <tr><td>판소리 · 소리꾼 · 고수</td><td>Pansori · Singer · Drummer</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 지금의 태조 어진은 언제 그린 것이며 문화유산 지정은?</summary>
+    <p>1872년에 옮겨 그렸고, 2012년 국보로 올랐다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>2. 전주사고의 실록은 어떻게 남았고 지금 어디 있나?</summary>
+    <p>1592년 내장산으로 옮겨 지켰고, 정족산사고본의 일부로 서울대 규장각에 있다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>3. 전동성당이 그 자리에 선 까닭은?</summary>
+    <p>1791년 윤지충·권상연이 처형된 남문 밖의 순교 터이기 때문이다. 1908년 착공해 1914년 준공했다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>4. ‘풍남문’이라는 이름의 뜻은?</summary>
+    <p>한 고조의 고향 풍패에서 따온 ‘풍’으로, 전주가 왕조의 고향임을 나타낸다. 1767년 화재 뒤에 붙였다. (근거: 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>5. “한옥마을은 조선시대 마을인가요?”에 어떻게 답하나?</summary>
+    <p>살림집 대부분은 일제강점기 이후의 도시 한옥이고, 1977년 보존지구를 거쳐 2000년대에 지금의 모습이 되었다. (근거: 3절 주제 5)</p>
+  </details>
+  <details class="col">
+    <summary>6. 한지의 유네스코 등재를 정확히 말하면?</summary>
+    <p>2026년 12월 ‘한지 제작의 전통 지식과 기술 및 문화적 실천’이 인류무형문화유산 대표목록에 올랐다. 전주만의 등재가 아니다. (근거: 3절 주제 7)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 확인했다. 일부는 검색 결과 요약으로 확인했고, 주장별 근거와 한계는 같은 폴더의 research-notes.md에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>경기전 창건·명칭·중건·지정</td><td><a href="https://encykorea.aks.ac.kr/Article/E0002336">한국민족문화대백과 ‘전주 경기전’</a></td></tr>
+        <tr><td>태조 어진</td><td><a href="https://www.jjan.kr/article/20250825580279">전북일보(2025)</a> · <a href="https://m.seoul.co.kr/news/2008/03/06/20080306027003">서울신문(2008)</a></td></tr>
+        <tr><td>전주사고·실록 피난</td><td><a href="https://encykorea.aks.ac.kr/Article/E0049663">대백과 ‘전주사고’</a> · <a href="https://theme.archives.go.kr/next/sillok/sub2_3.do">국가기록원 ‘조선왕조실록’</a> · <a href="https://dh.aks.ac.kr/sillokwiki/index.php/%EC%A0%84%EC%A3%BC%EC%82%AC%EA%B3%A0(%E5%85%A8%E5%B7%9E%E5%8F%B2%E5%BA%AB)">실록위키(1991년 복원)</a></td></tr>
+        <tr><td>전동성당</td><td><a href="https://encykorea.aks.ac.kr/Article/E0049684">대백과 ‘전주 전동성당’</a> · <a href="https://m.seoul.co.kr/news/2025/03/07/20250307022002">서울신문(2025)</a> · <a href="https://www.khan.co.kr/article/202112090838001">경향신문(2021, 유해)</a></td></tr>
+        <tr><td>풍남문</td><td><a href="https://encykorea.aks.ac.kr/Article/E0060353">대백과 ‘전주 풍남문’</a></td></tr>
+        <tr><td>오목대·이목대</td><td><a href="https://encykorea.aks.ac.kr/Article/E0038237">대백과 ‘오목대와 이목대’</a> · <a href="https://jjan.kr/article/20210204726053">전북일보(대풍가)</a></td></tr>
+        <tr><td>한옥마을</td><td><a href="https://www.hankyung.com/amp/2015110401581">한국경제(2015)</a> · <a href="https://www.jjan.kr/articleAmp/20231012580252">전북일보(2023)</a> · <a href="https://koreascience.or.kr/article/JAKO201376451073553.pdf">학술논문(보존 정책 변천)</a></td></tr>
+        <tr><td>비빔밥·음식창의도시</td><td><a href="https://encykorea.aks.ac.kr/Article/E0049662">대백과 ‘전주비빔밥’</a> · <a href="https://news.mtn.co.kr/news-detail/2026072711044111245">MTN(2026)</a></td></tr>
+        <tr><td>한지 등재</td><td><a href="https://www.segye.com/newsView/20261202519647">세계일보(2026. 12. 2.)</a></td></tr>
+        <tr><td>판소리·대사습</td><td><a href="https://theme.archives.go.kr/next/koreaOfRecord/Pansori.do">국가기록원 ‘판소리’</a> · <a href="https://www.segye.com/newsView/20240520515278">세계일보(2024)</a></td></tr>
+        <tr><td>운영 시간·공사</td><td><a href="https://www.jeonju.go.kr/eojinmuseum/index.9is">어진박물관</a> · <a href="https://hanok.jeonju.go.kr/contents/en_place">전주시 한옥마을 영문 안내</a> · <a href="https://travelmapjourney.com/jeonju-gyeonggijeon-construction-visit-guide/">공사 중 관람 안내(민간)</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">Wikimedia Commons와 Flickr에서 받아 크기만 줄였다(자르지 않음). 원본 주소는 photo-sources.json에도 있다.</p>
+  <div class="table-wrap sources">
+<table>
+<thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+<tbody>
+<tr><td>언덕에서 본 한옥마을</td><td>Korea.net / Korean Culture and Information Service (Jeon Han)</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Jeonju_Hanok_maeul_,_2012.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>경기전 정전</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Jeonju_Gyeonggijeon_20230408_056.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>태조 어진</td><td>Kwon jung sik</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EA%B5%AD%EB%B3%B4_%EC%A0%9C_317%ED%98%B8_%ED%83%9C%EC%A1%B0%EC%96%B4%EC%A7%84.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>전주사고 실록각</td><td>Motoko C. K.</td><td><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EC%A0%84%EC%A3%BC%EC%82%AC%EA%B3%A0_%EC%A0%95%EB%A9%B4.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>전동성당 정면</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Jeondong_Catholic_Cathedral_20230408_001.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>전동성당 내부</td><td>Choi2451</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:The_inside_of_Jeondong_cathedral.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>풍남문</td><td>Minseong Kim</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Pungnammun_Jeonju.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>오목대 비각</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Omokdae_20230408_008.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>오목대 누각</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Omokdae_20230408_015.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>전주비빔밥</td><td>by cube300 at Flickr</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Korean_cuisine-Jeonju_bibimbap-02.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>콩나물국밥</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Kongnamul_gukbap_20230408_001.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>한지 뜨기</td><td>theaucitron</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></td><td><a href="https://www.flickr.com/photos/9190330@N06/6319759614">Flickr</a></td></tr>
+<tr><td>판소리 공연</td><td>by bdnegin (Brian Negin)</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Korean_music-Pansori-Heungbuga-01.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>경기전 홍살문</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Jeonju_Gyeonggijeon_20230408_007.jpg">Wikimedia Commons</a></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<footer>관광가이드 교육자료 · 전주</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
