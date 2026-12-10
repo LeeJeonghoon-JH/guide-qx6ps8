@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="suyeong-fortress">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxh02y37">
+<script src="../app/data.js?v=mxh02y37" defer></script>
+<script src="../app/app.js?v=mxh02y37" defer></script>
+<title>수영사적공원 — 관광가이드 교육자료 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 범어사 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">수영사적공원</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="suyeong-fortress">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">주택가 한가운데의 이 공원은 어떻게 조선 수군의 군영 터가 되었다가, 25의용과 안용복, 수영야류의 이야기를 한자리에 모으는 곳이 되었을까?</h1>
+  <p class="g-lede">머리 사진에서 숲 한가운데 놓인 둥근 지붕의 건물을 먼저 찾고, 그 바깥을 빽빽이 둘러싼 주택가를 본다. 지금은 주택가 속의 녹지이지만, 이 땅은 조선 시대 수군 군영이 있던 자리다. 성곽은 사라지고 터와 몇몇 유적만 남았다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>경상좌수영: 조선 경상좌도의 수군 군영이 있던 터로, 1895년 군제개혁 때 폐영되었다.</span></summary><p>지금의 성곽은 없고 성지 유적과 남문 홍예가 남았다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>25의용: 임진왜란 때 성민과 수군 25인이 7년 동안 항전했다고 전하는 이야기.</span></summary><p>1609년 동래부사 이안눌이 사적을 기록해 ‘의용’으로 표창했고, 1853년 사적비를 세우며 ‘의용단’이라 불렀다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>지정 번호: 좌수영성지 기념물 제8호, 25의용단 기념물 제12호, 곰솔 천연기념물 제270호, 푸조나무 제311호.</span></summary><p>국가 사적은 아니다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>민속예술: 수영야류(1971)와 좌수영어방놀이(1978)는 국가무형유산이다.</span></summary><p>공원의 수영민속예술관에서 전수교육이 이루어진다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 수영사적공원은 경상좌수영의 터에 25의용의 기억과 수영 사람들의 놀이가 쌓인, 부산 도심 속의 역사 공원이다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 부산</p>
+  <h1>수영사적공원<small>경상좌수영 터에서 25의용과 민속예술의 마당까지</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1400" height="786" alt="하늘에서 내려다본 숲 속 둥근 반원형 지붕 건물과 그 주변의 주택가">
+    <figcaption>수영사적공원 상공에서 본 모습. 숲 한가운데의 둥근 지붕 건물과 둘레의 주택가가 함께 보인다.
+      <span class="credit">사진: 제작 부산관광 시민사진기자 정을호; 발행 부산광역시 · 공공누리 제1유형 · 2019</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 내용이 달라 단정하지 말아야 하거나 요약 자료로만 확인한 내용, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 군영의 역사, 임진왜란의 25인, 마을 사람들의 놀이라는 세 줄기로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">수영사적공원은 부산 수영구 수영동에 있는 공원이다. 조선의 경상좌도 수군절도사영, 곧 경상좌수영이 있던 터로, 성곽은 사라지고 성지 유적만 남아 있다. 공원 안에는 남문의 홍예(아치형 문), 25의용단, 안용복장군 충혼사당과 충혼탑, 송씨할매당·할배당, 곰솔과 푸조나무, 수영민속예술관이 자리한다고 소개된다. 공원 소개 글은 이 안의 문화재를 유형문화재 3종, 무형문화재 3종, 천연기념물 2종, 비지정문화재 5종으로 묶어 설명한다. 한 장소 안에 수군의 역사, 임진왜란의 기억, 독도와 얽힌 인물, 마을의 놀이가 겹쳐 있어, 가이드가 주제를 고르는 솜씨가 그대로 드러나는 곳이다.</p>
+  <p class="col">이름 때문에 흔히 생기는 오해가 있다. ‘사적공원’이라는 이름과 달리 좌수영성지는 국가 사적이 아니라 부산광역시 기념물 제8호다. 손님에게는 “공원 이름에 사적이 들어갈 뿐, 지정 등급은 부산시 기념물”이라고 정확히 말한다. 같은 수영구의 F1963(옛 고려제강 공장을 고친 문화 공간)은 별도 자료가 있으니 일정을 묶을 때 그쪽을 본다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>부산 수영구 수영성로 43(수영동). 도시철도 2·3호선 수영역에서 걸어서 약 5분</td></tr>
+        <tr><th scope="row">성격</th><td>경상좌도 수군절도사영(경상좌수영) 터. 1895년 군제개혁으로 영이 폐지되었다</td></tr>
+        <tr><th scope="row">지정 번호</th><td>좌수영성지 부산시 기념물 제8호, 25의용단 부산시 기념물 제12호(모두 1972. 6. 26.)</td></tr>
+        <tr><th scope="row">천연기념물</th><td>곰솔 제270호(1982. 11. 9.), 푸조나무 제311호</td></tr>
+        <tr><th scope="row">무형유산</th><td>수영야류(1971), 좌수영어방놀이(1978), 모두 국가무형유산</td></tr>
+        <tr><th scope="row">입장</th><td>무료, 연중무휴·24시간으로 소개된다 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">군영의 시대</th></tr>
+        <tr><td class="year">조선 초</td><td>좌수영은 원래 동래 감만리포(지금의 남구 감만동)에 있었다. 태종 때 울산 개운포로, 임진왜란 직전 동래 남촌으로 옮겼다는 설명이 있으나 연대는 불확실하다</td></tr>
+        <tr><td class="year">1592</td><td>임진왜란 발발. 경상좌수사 박홍이 성을 버리고 달아났다는 서술이 징비록 인용으로 전한다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1592~1598</td><td>성민과 수군 25인이 7년간 유격전으로 항전했다고 전한다(25의용)</td></tr>
+        <tr><td class="year">1609</td><td>동래부사 이안눌이 25인의 사적을 기록하고 ‘의용’으로 표창 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1636</td><td>감만리포로 이전</td></tr>
+        <tr><td class="year">1652</td><td>동래 남촌 옛터로 돌아옴. 이후 폐영까지 243년을 이곳에 있었다</td></tr>
+        <tr><td class="year">1670</td><td>성내에 어방(漁坊)을 두어 어업 기술을 지도했다고 소개된다. 좌수영어방놀이의 배경 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1692</td><td>성 중수. 남문의 건립 추정 연도도 1692년</td></tr>
+        <tr><td class="year">1853</td><td>경상좌수사 장인식이 사적비를 세우고 ‘의용단’이라 명명</td></tr>
+        <tr><td class="year">1872</td><td>성을 대대적으로 수리, 수문 4곳</td></tr>
+        <tr><td class="year">1895. 7.</td><td>군제개혁으로 수영 혁파(폐영)</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">근대와 도시화</th></tr>
+        <tr><td class="year">일제강점기</td><td>남문이 옛 수영초등학교의 교문으로 쓰였다. 수영기로회가 25의용의 제사를 주관</td></tr>
+        <tr><td class="year">1962</td><td>수영초등학교가 광안동으로 옮기며 남문 홍예가 공원 입구(동편)로 이동</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">문화재 지정과 공원</th></tr>
+        <tr><td class="year">1971. 2. 24.</td><td>수영야류 국가무형유산 지정(옛 중요무형문화재)</td></tr>
+        <tr><td class="year">1972. 6. 26.</td><td>좌수영성지(기념물 제8호), 25의용단(기념물 제12호), 남문(유형문화재) 지정</td></tr>
+        <tr><td class="year">1974</td><td>25의용단 정화공사. 비석단, 의용제인비 25기, 내삼문, 담장</td></tr>
+        <tr><td class="year">1978. 5. 9.</td><td>좌수영어방놀이 국가무형유산 지정</td></tr>
+        <tr><td class="year">1982. 11. 9.</td><td>곰솔 천연기념물 제270호 지정</td></tr>
+        <tr><td class="year">2000~2001</td><td>25의용단 보수공사(2000년 5월~2001년 3월)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">공원이 조성된 연도는 이번 조사에서 찾지 못했다 <span class="tag">확인 필요</span>. 푸조나무의 천연기념물 지정일과 남문의 지정 번호도 같다.</p>
+
+  <h3 id="s2-1">전환점 1. 임진왜란과 25의용(1592~1609)</h3>
+  <p class="col">전쟁 첫머리에 경상좌수사가 성을 버렸다는 서술이 전한다. 징비록을 인용한 기사는 군선 73척을 가라앉히고 달아나 수군 1만여 명이 흩어졌다고 쓴다. 그 뒤 남은 성민과 수군 25인이 유격전으로 항전했고, 1609년 이안눌이 이를 기록해 ‘의용’으로 표창했다. <strong>무엇이 달라졌나:</strong> 군영의 이야기가 패전의 기억에서 마을의 자긍심으로 바뀌었다. <strong>지금 남은 것:</strong> 25의용단의 사당과 비석. 다만 ‘7년 유격전’과 25인이라는 규모는 후대의 기록이므로 손님에게는 “기록에 따르면”으로 시작한다.</p>
+
+  <h3 id="s2-2">전환점 2. 터를 다지고 거두다(1652~1895)</h3>
+  <p class="col">1652년 남촌 옛터로 돌아온 좌수영은 1692년 성을 고쳐 쌓고 1872년 대대적으로 수리했다. 석축 성곽의 둘레는 1,193보, 높이는 13척이며, 동 영일문·서 홍요문·남 주작문·북 홍진문의 네 문을 두었고 남문이 가장 컸다. 1895년 군제개혁으로 수영이 혁파되면서 243년의 군영 역사는 끝났다. <strong>지금 남은 것:</strong> 성곽 대신 성지의 흔적과 남문 홍예.</p>
+
+  <h3 id="s2-3">전환점 3. 학교 문이 되었다가 공원 입구가 된 남문(일제강점기~1962)</h3>
+  <p class="col">군영이 사라진 뒤 남문 홍예는 수영초등학교의 교문으로 쓰였다. 1962년 학교가 광안동으로 옮기면서 홍예가 공원 입구 쪽으로 자리를 옮겼다. <strong>왜 중요한가:</strong> 지금 보는 남문이 ‘원래 있던 자리 그대로’가 아닐 수 있다는 점을 알려 주기 때문이다(3절 주제 1). <strong>지금 남은 것:</strong> 홍예와 양쪽 석축.</p>
+
+  <h3 id="s2-4">전환점 4. 문화재로 지정되고 놀이가 이어지다(1971~1982)</h3>
+  <p class="col">1971년 수영야류, 1972년 좌수영성지·25의용단·남문, 1978년 좌수영어방놀이, 1982년 곰솔이 차례로 지정되었다. 군영 터가 유적, 의례, 놀이, 나무를 아우르는 문화재의 집합지가 된 시기다. <strong>해설의 줄기:</strong> 군영의 터 → 25의용 → 마을의 놀이, 이 세 단계로 이야기를 잇는다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 좌수영과 수군, 그리고 남문</h3>
+  <p class="col">경상좌수영은 남해안 4군영을 관할한 수군 총괄 군영이라고 소개된다 <span class="tag">확인</span>. 4군영의 구체 명칭은 이번 조사에서 확인하지 못했다. 성곽의 규모와 문은 다음과 같다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">성곽</th><td>석축, 둘레 1,193보, 높이 13척</td></tr>
+        <tr><th scope="row">네 문</th><td>동 영일문, 서 홍요문, 남 주작문, 북 홍진문. 남문이 가장 크다</td></tr>
+        <tr><th scope="row">남문 현황</th><td>홍예와 양쪽 석축 위의 박견(狛犬, 돌로 만든 짐승 조각)만 남았다. 수영구는 남문 복원 계획을 두고 있다</td></tr>
+        <tr><th scope="row">남문의 건립</th><td>1692년 성을 중수할 때 지은 것으로 추정</td></tr>
+        <tr><th scope="row">수문</th><td>1872년 수리 때 4곳</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/south-gate.jpg" width="1400" height="933" loading="lazy" alt="돌로 쌓은 아치형 문과 양옆의 돌 조각, 비석, 그 뒤의 숲">
+    <figcaption>수영성남문. 돌로 쌓은 아치형 문 양옆에 돌 조각과 비석이 서 있다.
+      <span class="credit">사진: 제작 써머트리, 신경민; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2025</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>자료마다 다름: 남문은 어디에 있었나</h4>
+    <p>1962년 학교가 옮기며 홍예가 공원 입구로 이동했다는 설명이 있다. 한편 남문의 원래 자리는 지금 공원 입구가 아니라 약 200m 떨어진 곳이라는 요약 자료도 있다 <span class="tag">확인</span>. 손님에게는 “지금 보는 문은 옛 남문의 홍예로, 원래 자리는 자료마다 달리 설명한다”고 말하고 원위치를 단정하지 않는다. 남문의 문화재 지정 번호도 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+  </div>
+
+  <h3 id="s3-2">주제 2. 25의용과 임진왜란</h3>
+  <p class="col">25의용단은 부산시 기념물 제12호(1972. 6. 26.), 주소는 수영동 362번지, 관리 단체는 수영고적민속보존회다. 25인은 좌수영 수군과 성민으로 전하며 개별 이름은 이번 조사에서 확인하지 못했다. 후대의 포상은 이렇게 이어졌다. 1853년 사적비를 세워 ‘의용단’이라 이름 붙였고, 순조 때 동래부사 오한원이 후손의 역(役)을 면제했으며, 집집마다 ‘의용’ 표지를 달았다는 기사가 있다.</p>
+  <figure>
+    <img src="photos/uiyong.jpg" width="1400" height="933" loading="lazy" alt="높은 곳에서 본 숲 속 붉은 기둥의 전통 건물들과 계단, 뒤로 보이는 고층 아파트와 산">
+    <figcaption>25의용사 건립문. 숲 속 붉은 기둥의 전통 건물들과 계단 뒤로 고층 아파트와 산이 보인다.
+      <span class="credit">사진: 제작 써머트리, 신경민; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2025</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">대목</th><th scope="col">자료의 서술</th><th scope="col">안내할 때</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">박홍의 도주</th><td>징비록을 인용한 언론 기사가 군선 73척 자침, 언양 도주, 수군 1만여 명 해체라고 쓴다</td><td>평가가 담긴 서술이므로 “기록에 따르면”</td></tr>
+        <tr><th scope="row">25인의 항전</th><td>7년 유격전이라는 서술은 후대 기록</td><td>규모와 기간을 단정하지 않는다</td></tr>
+        <tr><th scope="row">표창 연도</th><td>한국민족문화대백과 1609년. 한 기사는 “전쟁이 끝난 17년 뒤”라고 쓴다</td><td>1609년으로 말한다(아래 note)</td></tr>
+        <tr><th scope="row">정화공사 문 이름</th><td>대백과는 내삼문, 한 기사는 외삼문</td><td>문 이름은 말하지 않아도 된다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 표창 연도와 제향 시기</h4>
+    <p>전쟁이 1598년에 끝났다면 17년 뒤는 1615년경으로 1609년과 맞지 않는다. 이 자료는 대백과의 1609년을 따랐다. 제사 시기도 갈린다. 대백과는 1853년 기록 기준으로 봄·가을 두 차례, 한 요약은 음력 3월과 9월 말 정일, 다른 자료는 음력 9월 추모제라고 쓴다. 지금의 일정은 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+  </div>
+
+  <h3 id="s3-3">주제 3. 안용복 이야기와 서로 다른 해석</h3>
+  <p class="col">공원 안에는 안용복장군 충혼사당과 충혼탑이 있고, 안용복은 독도가 조선 땅임을 일본에 확인받은 인물로 소개된다. 건립 연도는 이번 조사에서 찾지 못했다 <span class="tag">확인 필요</span>.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/shrine.jpg" width="1400" height="933" loading="lazy" alt="잔디 마당 끝의 기와 대문과 양옆의 비석, 동상">
+      <figcaption>안용복장군사당. 잔디 마당 끝에 기와 대문이 서 있고 양옆에 비석과 동상이 보인다.
+        <span class="credit">사진: 제작 써머트리, 신경민; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2025</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/statue.jpg" width="1400" height="933" loading="lazy" alt="받침대 위에서 칼을 든 장군 동상과 주변의 소나무">
+      <figcaption>안용복장군동상. 받침대 위에 칼을 든 장군이 서 있고 둘레에 소나무가 있다.
+        <span class="credit">사진: 제작 써머트리, 신경민; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2025</span></figcaption>
+    </figure>
+  </div>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">구분</th><th scope="col">한국 쪽 서술</th><th scope="col">일본 쪽 서술</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1693년</th><td>울릉도에서 안용복·박어둔이 일본으로 끌려가 호키(백기주) 태수에게 항의했다는 국가기록원 서술</td><td>(이 자료에서 별도 서술을 확인하지 못함)</td></tr>
+        <tr><th scope="row">1696년 1월</th><td>막부가 “조선에 더 가깝다”며 조선 땅임을 확인했다는 국가기록원 서술</td><td>막부가 울릉도 도항만 금지했고 다케시마(독도) 도항은 금지하지 않았다는 내각관방 영토자료의 설명 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">1696년 2차 도일</th><td>한국 학술 논문 중에는 영유권과 무관하다고 보는 것도 있다 <span class="tag">확인</span></td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 같은 사건, 다른 해석</h4>
+    <p>1696년 막부의 조치를 한국 자료는 조선 땅의 확인으로, 일본 정부 자료는 울릉도 도항 금지에 한정된 조치로 설명한다. 안용복이 동래 수군이었다는 점과 1696년 이후의 처벌(사형 논의 후 유배)은 요약 자료 한 건뿐이어서 원문을 확인하지 못했다 <span class="tag">확인 필요</span>. 건립 경위도 모른다. 가이드는 사건의 사실과 각국의 입장을 구분해 말하고, 판정은 하지 않는다. 일본인 손님에게는 “한국 쪽 자료와 일본 쪽 입장이 다르다”는 점만 짧게 전한다.</p>
+  </div>
+
+  <h3 id="s3-4">주제 4. 수영의 민속예술</h3>
+  <figure>
+    <img src="photos/madang.jpg" width="1400" height="933" loading="lazy" alt="철골 지붕 아래 넓은 붉은 바닥 마당과 객석, 끝의 전통 양식 무대 건물">
+    <figcaption>야외놀이마당. 철골 지붕 아래 넓은 붉은 바닥의 마당과 객석이 있고, 끝에 전통 양식의 무대 건물이 보인다.
+      <span class="credit">사진: 제작 써머트리, 신경민; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2025</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">종목</th><th scope="col">내용</th><th scope="col">지정</th></tr></thead>
+      <tbody>
+        <tr><td>수영야류</td><td>양반·영노·할미영감·사자무의 4과장(원문 안의 과장 순서 표기는 엇갈린다). 1930년대에 끊겼다가 광복 직후 되살아났다. 유래설이 둘이다. 약 200년 전 좌수영 수사가 초계 밤마리의 대광대패를 불렀다는 설, 수영 사람이 밤마리 장터에서 보고 왔다는 설. 1860~70년대 공연 증언이 있다</td><td>국가무형유산(1971. 2. 24.). 옛 중요무형문화재 제43호 <span class="tag">확인</span></td></tr>
+        <tr><td>좌수영어방놀이</td><td>후릿그물로 고기를 잡을 때 부르는 노래와 놀이. 내왕소리·사리소리·칭칭소리의 3마당. 1670년 성내에 어방을 두었다는 배경이 소개된다</td><td>국가무형유산(1978. 5. 9.). 옛 제62호</td></tr>
+        <tr><td>수영농청놀이</td><td>수영 지역의 농청 놀이</td><td>부산시 무형문화재 제2호로 소개된다 <span class="tag">확인</span></td></tr>
+        <tr><td>송씨할매당·할배당</td><td>안용복 사당과 함께 수영 사람들의 신앙이 담긴 곳. 유래와 전설은 이번 조사에서 확인하지 못했다 <span class="tag">확인 필요</span></td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">전승은 (사)수영고적민속예술보존협회가 맡고(1971년 창립이라는 요약이 있다 <span class="tag">확인</span>), 수영민속예술관에서 전수교육이 이루어진다. 수영전통민속예술축제는 매년 6월 첫째 주 토요일에 열린다. 정기공연의 현재 일정은 찾지 못했고, 2015년 자료에 월 마지막 수요일 15시라는 과거 일정이 있을 뿐이다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s3-5">주제 5. 두 그루의 천연기념물</h3>
+  <figure>
+    <img src="photos/pujo-tree.jpg" width="1400" height="933" loading="lazy" alt="굵은 줄기가 여러 갈래로 뻗은 아주 큰 고목과 난간">
+    <figcaption>천연기념물 제311호 푸조나무. 굵은 줄기가 여러 갈래로 뻗은 큰 고목 앞에 난간이 있다.
+      <span class="credit">사진: 제작 써머트리, 신경민; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2025</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col"></th><th scope="col">곰솔</th><th scope="col">푸조나무</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">지정</th><td>천연기념물 제270호(1982. 11. 9.)</td><td>천연기념물 제311호(지정일 확인 필요)</td></tr>
+        <tr><th scope="row">나이</th><td>약 400년</td><td>약 500년(추정)</td></tr>
+        <tr><th scope="row">크기</th><td>높이 22m(대백과), 가슴높이 둘레 4m</td><td>높이 15m 이상, 가지 폭 20m 이상, 줄기가 밑에서 두 갈래</td></tr>
+        <tr><th scope="row">뜻</th><td>군사들의 무사를 비는 신목</td><td>마을 수호목(지신목)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 곰솔의 높이와 푸조나무의 내력</h4>
+    <p>곰솔의 높이는 대백과가 22m, 다른 기록이 23.6m라고 해서 갈린다 <span class="tag">확인</span>. 푸조나무를 임진왜란 뒤 성을 다시 쌓던 때 심었다는 말은 기사 필자의 추정이므로 사실처럼 말하지 않는다. 나이는 모두 추정치다.</p>
+  </div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">수영역에서 걸어 공원 입구의 남문 홍예를 지나, 사적관과 놀이마당, 25의용단, 안용복 사당, 나무 순으로 도는 길을 가정했다. 공원 안의 실제 배치와 거리, 걷는 시간은 현장 지도로 확인한다 <span class="tag">확인 필요</span>. 곰솔과 푸조나무가 서 있는 자리도 아직 확인하지 못했다.</p>
+
+  <h3 id="s4-1">① 수영역 → 남문 홍예(공원 입구)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 돌로 쌓은 아치형 문과 양옆 석축의 돌 조각.</li>
+    <li><strong>이어지는 이야기:</strong> 성곽은 없고 문만 남은 까닭, 수영초등학교 교문으로 쓰이다 입구로 옮겨진 내력(2절, 3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “문 안쪽에 이 문 너머에서 일하던 수군의 군영이 있었습니다. 그 군영의 기록을 먼저 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 수영사적관</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 철골 지붕 아래 붉은 기둥의 전통 양식 건물 정면.</li>
+    <li><strong>이어지는 이야기:</strong> 좌수영의 위치 이전과 폐영(2절). 안의 전시 내용은 이번 조사에서 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>다음 자리로:</strong> “군영이 무너지는 순간에 남은 사람들이 있었다고 합니다. 그분들을 모신 곳으로 가겠습니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/history-hall.jpg" width="1400" height="933" loading="lazy" alt="철골 지붕 아래 붉은 기둥의 전통 양식 건물 정면">
+    <figcaption>수영사적관. 철골 지붕 아래 붉은 기둥의 전통 양식 건물이 정면으로 보인다.
+      <span class="credit">사진: 제작 써머트리, 신경민; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2025</span></figcaption>
+  </figure>
+
+  <h3 id="s4-3">③ 25의용단</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 숲 속 붉은 기둥의 전통 건물과 계단, 비석(의용제인비 25기가 있다고 전한다).</li>
+    <li><strong>이어지는 이야기:</strong> 25의용, 1609년 표창, 1853년 의용단(2절, 3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “임진왜란 이후에도 이 바닷가에서 지켜진 이야기가 또 있습니다. 안용복이라는 이름을 들어 보셨나요.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 안용복장군 사당과 동상</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 잔디 마당 끝의 기와 대문과 비석, 칼을 든 장군 동상.</li>
+    <li><strong>이어지는 이야기:</strong> 안용복 이야기와 한국·일본 자료의 차이(3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “군인과 영웅의 이야기를 보았으니, 이곳 사람들이 즐기던 놀이를 볼 차례입니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 야외놀이마당</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 넓은 붉은 바닥 마당과 객석, 끝의 전통 양식 무대.</li>
+    <li><strong>이어지는 이야기:</strong> 수영야류, 좌수영어방놀이, 6월 첫째 토요일 축제(3절 주제 4). 공연 일정은 확인 필요.</li>
+    <li><strong>다음 자리로:</strong> “놀이판이 열리던 마을을 오래 지켜본 나무가 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 푸조나무와 곰솔</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 줄기가 여러 갈래로 뻗은 푸조나무의 굵은 몸통.</li>
+    <li><strong>이어지는 이야기:</strong> 신목과 마을 수호목, 400년·500년이라는 추정 나이(3절 주제 5).</li>
+    <li><strong>마무리:</strong> “군영, 의용, 놀이. 세 가지가 한 터에 겹쳐 있는 곳이 수영입니다.” 시간이 남으면 같은 수영구의 F1963으로 이어질 수 있다. 이동 시간은 확인 필요.</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “주택가 한가운데의 이 공원은 어떻게 조선 수군의 군영 터가 되었다가, 25의용과 안용복, 수영야류의 이야기를 한자리에 모으는 곳이 되었을까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>이곳은 조선 경상좌도 수군의 군영, 경상좌수영의 터였다. 임진왜란 때 성민과 수군 25인이 항전했다는 이야기가 25의용단으로 남았고, 군영이 1895년 폐지된 뒤 성곽은 사라졌지만 남문 홍예와 성지가 남았다. 수영 사람들은 야류와 어방놀이를 이어 왔고, 1970년대에 이것들이 하나씩 문화재로 지정되면서 한 터에 역사 유적과 놀이가 모였다. 안용복의 사당과 동상, 곰솔과 푸조나무가 더해졌다. (근거: 2절, 3절 주제 2·4·5)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여기는 수영사적공원입니다. 지금은 주택가 속의 공원이지만, 조선 시대에는 경상좌도 수군의 본부, 경상좌수영이 있던 자리입니다. 성은 사라졌지만 이 아치형 남문과 터가 남았고, 임진왜란 때 싸웠다고 전하는 25인의 사당, 독도와 인연이 깊은 안용복의 사당, 수백 년 된 나무가 한자리에 있습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“이 공원이 서 있는 땅은 조선 시대 경상좌수영의 터입니다. 좌수영은 남해안 수군을 이끌던 군영이라고 소개됩니다. 석축 성곽의 둘레가 1천 보가 넘었다고 하는데, 지금은 성은 없고 문 하나가 남아 있습니다. <span class="tag">줄일 때 생략</span> 그 문도 원래 자리에 있는지는 자료마다 설명이 다릅니다. 한때는 학교 정문으로 쓰이기도 했습니다.</p>
+    <p>이 땅에서 가장 유명한 이야기는 임진왜란 때의 25의용입니다. 기록에 따르면 전쟁이 터지자 군영의 지휘관이 달아났고, 남은 성민과 수군 25인이 유격전으로 항전했다고 합니다. 1609년 동래부사가 이 사적을 기록해 ‘의용’으로 표창했고, 1853년에는 비를 세워 의용단이라 불렀습니다. <span class="tag">줄일 때 생략</span> 지금의 25의용단은 부산시 기념물 제12호입니다.</p>
+    <p>공원에는 안용복을 모신 사당과 동상도 있습니다. 안용복은 조선 후기에 울릉도와 독도 근처에서 일본과 맞섰던 인물로 소개됩니다. 다만 그가 일본에서 무엇을 확인받았는지는 한국과 일본의 자료가 서로 다르게 설명합니다. 저는 두 나라가 이렇게 다르게 말한다는 사실까지만 전해 드립니다.</p>
+    <p>이곳은 놀이의 마당이기도 합니다. 수영야류는 양반을 풍자하는 탈놀이고, 좌수영어방놀이는 고기 잡는 노래입니다. 둘 다 국가무형유산입니다. <span class="tag">줄일 때 생략</span> 마지막으로 푸조나무와 곰솔을 보시죠. 푸조나무는 500년쯤 된 것으로 추정되는 천연기념물이고, 곰솔은 군사들의 무사를 비는 신목이었다고 합니다.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>성은 어디 갔나요?</td><td>도시화로 철거되고 성지 유적만 남았다고 소개됩니다.</td><td>언제 철거됐나요? → 구체 시기와 경위는 확인하지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>수영사적공원은 국가 사적인가요?</td><td>아닙니다. 좌수영성지는 부산시 기념물 제8호입니다.</td><td>그럼 이름은 왜? → 공원의 이름일 뿐이라고 설명한다.</td></tr>
+        <tr><td>25의용은 누구인가요?</td><td>임진왜란 때 항전했다고 전하는 좌수영 수군과 성민 25인입니다.</td><td>이름이 있나요? → 개별 이름은 확인하지 못했다.</td></tr>
+        <tr><td>안용복은 독도와 어떤 관계인가요?</td><td>한국 쪽 자료는 그를 독도가 조선 땅임을 일본에 확인받은 인물로 소개합니다.</td><td>일본은 어떻게 보나요? → 일본 정부 자료는 1696년 막부의 조치가 울릉도 도항 금지에 한정됐다고 설명한다. 두 설명이 다르다고만 말한다.</td></tr>
+        <tr><td>공연을 볼 수 있나요?</td><td>정기공연 일정은 고정이 아니므로 전화 확인이 필요합니다. 6월 첫째 주 토요일에는 축제가 있습니다.</td><td>수영야류는 어떤 공연? → 양반 풍자의 탈놀이 4과장이다. 과장 순서는 자료마다 엇갈려 순서를 단정하지 않는다.</td></tr>
+        <tr><td>나무는 몇 살인가요?</td><td>곰솔 약 400년, 푸조나무 약 500년으로 추정됩니다.</td><td>정확한 나이는? → 추정치다. 곰솔 높이도 22m와 23.6m로 기록이 갈린다.</td></tr>
+        <tr><td>입장료가 있나요?</td><td>무료로 소개됩니다. 수영민속예술관 이용도 무료입니다.</td><td>주차는? → 공영주차장이 있다는 안내와 유료 요금 안내가 있다 <span class="tag">확인 필요</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">공원 안을 도는 예정 60분 코스를 가정하고, 40분만 남은 경우를 함께 준비한다. 지점별 시간은 가정이며, 공원 안 실제 거리는 확인하지 못했다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 60분(가정)</th><th scope="col">20분 단축, 40분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤→⑥</td><td>①→③→④→⑥. 사적관(②)과 놀이마당(⑤)은 지나치며 한 문장으로만</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>③ 25의용단 앞에서</td><td>① 남문 앞에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>남문 위치 논쟁, 표창 연도 차이, 수영농청놀이, 송씨할매당</td></tr>
+        <tr><th scope="row">반드시 남길 것</th><td>군영 → 25의용 → 놀이</td><td>군영 → 25의용 → 놀이 한 줄씩</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>역사</td><td>① 남문, ③ 25의용단</td><td>좌수영의 폐영, 25의용, 1609년 표창, 후대의 포상</td></tr>
+        <tr><td>일본인 손님</td><td>③ 25의용단, ④ 안용복 사당</td><td>임진왜란의 25의용은 “기록에 따르면”으로, 안용복은 한국 자료와 일본 입장이 다르다는 사실만. 판정하지 않는다</td></tr>
+        <tr><td>민속·공연</td><td>⑤ 야외놀이마당, 수영민속예술관</td><td>수영야류의 4과장과 유래설, 어방놀이 3마당. 6월 첫째 주 토요일 축제</td></tr>
+        <tr><td>나무·산책</td><td>⑥ 푸조나무와 곰솔</td><td>신목과 마을 수호목, 나이 추정치, 두 천연기념물의 번호</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천</h3>
+  <ul class="col">
+    <li>대형 버스의 승하차 위치와 주차는 확인하지 못했다 <span class="tag">확인 필요</span>. 수영역에서 걸어서 약 5분이라는 소개가 있다.</li>
+    <li>재집결 장소와 시간은 가정이다. 야외놀이마당(⑤)의 객석처럼 앉을 곳이 있는 곳을 후보로 현장에서 정한다.</li>
+    <li>화장실이 있다고 소개되지만 위치는 모른다 <span class="tag">확인 필요</span>. 입구에서 위치를 먼저 확인한다.</li>
+    <li>비 오는 날은 지붕이 있는 야외놀이마당과 사적관 앞을 중심으로 해설을 옮기고, 나무와 사당은 짧게 본다. 실내 전시가 열려 있는지는 확인 필요.</li>
+    <li>같은 수영구의 F1963과 하루 일정으로 묶을 수 있다. 이동 방법과 시간은 별도 자료와 지도로 확인한다.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <div class="table-wrap col">
+    <table class="sources">
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><td>개방</td><td>연중무휴·24시간으로 소개 <span class="tag">확인 필요</span></td><td>수영구청, 수영민속예술관 전화</td><td>2026-12-10</td></tr>
+        <tr><td>입장료</td><td>무료로 소개. 수영민속예술관 이용도 무료</td><td>수영구청</td><td>2026-12-10</td></tr>
+        <tr><td>교통</td><td>도시철도 2·3호선 수영역에서 도보 약 5분</td><td>지도, 도시철도 안내</td><td>2026-12-10</td></tr>
+        <tr><td>출구 번호</td><td>공원 방면 정확한 출구는 모른다. 숙소 광고에 “2호선 11·13번 출구” 언급이 있으나 신뢰가 낮다 <span class="tag">확인 필요</span></td><td>지도</td><td>2026-12-10</td></tr>
+        <tr><td>주차</td><td>공영주차장이 있다는 안내와 유료(30분 300원, 이후 10분 100원)라는 안내가 갈린다. 민속예술관 주차는 무료라는 안내가 있다 <span class="tag">확인 필요</span></td><td>수영구청</td><td>2026-12-10</td></tr>
+        <tr><td>대형 버스</td><td>못 찾음 <span class="tag">확인 필요</span></td><td>수영구청</td><td>2026-12-10</td></tr>
+        <tr><td>화장실</td><td>있다고 소개. 위치 확인 필요 <span class="tag">확인 필요</span></td><td>현장 안내도</td><td>2026-12-10</td></tr>
+        <tr><td>수영민속예술관</td><td>이용 시간·휴관은 전화 문의</td><td>051-752-2947</td><td>2026-12-10</td></tr>
+        <tr><td>공연</td><td>정기공연의 현재 일정 못 찾음 <span class="tag">확인 필요</span></td><td>수영고적민속예술보존협회, 수영구청</td><td>2026-12-10</td></tr>
+        <tr><td>축제</td><td>수영전통민속예술축제, 매년 6월 첫째 주 토요일</td><td>수영민속예술관</td><td>2026-12-10</td></tr>
+        <tr><td>문의 전화</td><td>051-752-2947, 051-610-4067, 051-610-4372 등 자료마다 다르다 <span class="tag">확인 필요</span></td><td>수영구청</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 문의 전화와 주차</h4>
+    <p>전화번호는 자료마다 세 가지가 나온다. 요금 정보도 최신인지 확인하지 못했다. 방문 전에 수영구청과 협회에 전화로 확인한다.</p>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>수영사적공원</td><td>Suyeong Historic Park</td></tr>
+        <tr><td>경상좌수영 · 수군절도사영</td><td>Gyeongsang Left Naval Command (공식 표기 <span class="tag">확인 필요</span>) · Naval commander’s headquarters</td></tr>
+        <tr><td>좌수영성지</td><td>Fortress site of Jwasuyeong</td></tr>
+        <tr><td>25의용단</td><td>25 Uiyongdan altar</td></tr>
+        <tr><td>안용복 · 안용복 장군</td><td>An Yong-bok · General An Yong-bok</td></tr>
+        <tr><td>수영야류</td><td>Suyeong Yaryu (공식 영문 <span class="tag">확인 필요</span>)</td></tr>
+        <tr><td>좌수영어방놀이</td><td>Jwasuyeong Eobang Nori (공식 영문 <span class="tag">확인 필요</span>)</td></tr>
+        <tr><td>곰솔 · 푸조나무</td><td>Black pine · Muku tree (영문 <span class="tag">확인 필요</span>)</td></tr>
+        <tr><td>천연기념물 · 기념물</td><td>Natural Monument · Monument</td></tr>
+        <tr><td>국가무형유산</td><td>National Intangible Heritage</td></tr>
+        <tr><td>임진왜란</td><td>Imjin War (Japanese invasions of Korea, 1592)</td></tr>
+        <tr><td>홍예 · 성문</td><td>Arched gate · Fortress gate</td></tr>
+        <tr><td>탈놀이 · 풍자</td><td>Mask dance drama · Satire</td></tr>
+        <tr><td>독도 · 다케시마(일본 명칭)</td><td>Dokdo · Takeshima (Japanese name)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 수영사적공원은 국가 사적인가? 좌수영성지와 25의용단의 지정 등급과 번호는?</summary>
+    <p>국가 사적이 아니다. 좌수영성지는 부산시 기념물 제8호, 25의용단은 제12호이며 모두 1972년 6월 26일에 지정되었다. (근거: 1절, 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>2. 경상좌수영이 폐영된 해와 이유는? 그 전에 터가 몇 번 옮겨졌나?</summary>
+    <p>1895년 군제개혁으로 폐영되었다. 조선 초 동래 감만리포에서 개운포, 남촌으로 옮겼다는 설명이 있고 1636년 감만리포로 갔다가 1652년 남촌 옛터로 돌아와 폐영까지 243년을 있었다. 앞쪽 이전 연대는 불확실하다. (근거: 2절 연표)</p>
+  </details>
+  <details class="col">
+    <summary>3. 25의용 이야기에서 단정하지 말아야 할 것은 무엇인가?</summary>
+    <p>‘7년 유격전’과 25인이라는 규모는 후대의 기록이고, 박홍의 도주는 평가가 담긴 서술이다. 표창 연도는 대백과의 1609년을 따르지만 한 기사의 서술과 맞지 않는다. 제사 시기도 자료마다 다르다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>4. 일본인 손님에게 안용복을 어떻게 말할까?</summary>
+    <p>1696년 막부의 조치를 한국 자료는 조선 땅의 확인으로, 일본 정부 자료는 울릉도 도항 금지에 한정된 것으로 설명한다. 가이드는 두 설명이 다르다는 사실만 전하고 판정하지 않는다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>5. 수영야류와 좌수영어방놀이의 지정 연도와 특징은?</summary>
+    <p>수영야류는 1971년, 좌수영어방놀이는 1978년에 국가무형유산이 되었다. 야류는 양반·영노·할미영감·사자무의 4과장이고, 어방놀이는 내왕소리·사리소리·칭칭소리의 3마당이다. (근거: 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>6. 두 천연기념물의 번호와 나이를 말해 보자.</summary>
+    <p>곰솔은 제270호(1982년)로 약 400년, 푸조나무는 제311호로 약 500년이다. 모두 추정치이고, 곰솔의 높이는 22m와 23.6m로 기록이 갈린다. (근거: 3절 주제 5)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문에 <span class="tag">확인</span>으로 표시했다. 수영구청·국가유산포털·부산역사문화대전·비짓부산의 원문은 이번에 직접 읽지 못했으므로 방문 전에 대조한다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>좌수영 이전·성곽 규모·문·폐영, 기념물 제8호</td><td><a href="https://encykorea.aks.ac.kr/Article/E0053097">한국민족문화대백과사전 ‘경상좌수영성지’</a></td></tr>
+        <tr><td>25의용단, 1609 표창, 1853 의용단, 기념물 제12호</td><td><a href="https://encykorea.aks.ac.kr/Article/E0045035">한국민족문화대백과사전 ‘25의용단’</a></td></tr>
+        <tr><td>곰솔 천연기념물 제270호</td><td><a href="https://encykorea.aks.ac.kr/Article/E0024244">한국민족문화대백과사전 ‘좌수영성지 곰솔’</a></td></tr>
+        <tr><td>수영야류</td><td><a href="https://encykorea.aks.ac.kr/Article/E0031569">한국민족문화대백과사전 ‘수영야류’</a></td></tr>
+        <tr><td>좌수영어방놀이</td><td><a href="https://encykorea.aks.ac.kr/Article/E0053098">한국민족문화대백과사전 ‘좌수영어방놀이’</a></td></tr>
+        <tr><td>남문의 이동과 현황</td><td><a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/경상좌수영성_남문터">경상좌수영성 남문터(한국학중앙연구원 위키)</a></td></tr>
+        <tr><td>푸조나무 천연기념물 제311호</td><td><a href="https://m.seoul.co.kr/news/2011/01/27/20110127021004">서울신문(2011. 1. 27.)</a></td></tr>
+        <tr><td>25의용 서사, 박홍의 도주, 제향</td><td><a href="https://hangyo.com/mobile/article.html?no=56327">한교 기사 ‘25의용단’</a></td></tr>
+        <tr><td>공원 소개, 문화재 구성</td><td><a href="https://xn--ok0b236bp0a.com/place/8089">공원 소개 페이지</a> · <a href="https://world.nol.com/en/content/pois/bd8d397a-ef91-4348-8009-1f4e7aff9692">NOL World</a></td></tr>
+        <tr><td>수영민속예술관, 축제, 문의</td><td><a href="https://www.ktriptips.com/kor/culture/130203">ktriptips ‘수영민속예술관’</a></td></tr>
+        <tr><td>안용복 1693년·1696년, 한국 측 서술</td><td><a href="https://theme.archives.go.kr/next/dokdo/primaryList01.do">국가기록원 독도 주제</a></td></tr>
+        <tr><td>안용복 1696년, 일본 측 입장</td><td><a href="https://www.cas.go.jp/jp/ryodo_kr/ryodo/takeshima01-01.html">일본 내각관방 영토자료</a> <span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 모두 부산관광아카이브의 공공누리 자료다. 각 사진의 제작·제공과 이용 조건을 표시한다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>하늘에서 본 수영사적공원</td><td>제작 부산관광 시민사진기자 정을호; 발행 부산광역시</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA004766&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>수영성 남문</td><td>제작 써머트리, 신경민; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA018182&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>25의용단</td><td>제작 써머트리, 신경민; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA018191&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>안용복 장군 사당</td><td>제작 써머트리, 신경민; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA018184&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>안용복 장군 동상</td><td>제작 써머트리, 신경민; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA018186&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>야외놀이마당</td><td>제작 써머트리, 신경민; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA018178&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>푸조나무(천연기념물)</td><td>제작 써머트리, 신경민; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA018183&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>수영사적관</td><td>제작 써머트리, 신경민; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA018179&amp;menuCd=36">부산관광아카이브</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 부산 수영사적공원</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

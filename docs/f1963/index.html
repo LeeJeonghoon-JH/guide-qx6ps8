@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="f1963">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxh02y37">
+<script src="../app/data.js?v=mxh02y37" defer></script>
+<script src="../app/app.js?v=mxh02y37" defer></script>
+<title>F1963 — 관광가이드 교육자료 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 범어사 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">F1963</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="f1963">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">와이어를 만들던 공장이 어떻게 책과 전시, 정원이 있는 문화공간이 되었고, 이름의 ‘F’와 ‘1963’은 무엇을 뜻할까?</h1>
+  <p class="g-lede">머리 사진 가운데의 긴 건물 몸체와 그 외벽이다. 금속 패널로 보이는 벽에 큰 유리창이 이어져 있어 한눈에는 새 건물 같지만, 이 건물의 바탕은 1963년에 지은 공장이다. 새로 지은 듯한 겉모습과 공장이라는 바탕 사이의 거리가 이 장 전체의 질문이 된다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>이름: F는 Factory, 1963은 수영공장 완공 연도다.</span></summary><p>고려제강의 모태 공장이 이곳이다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>공장 45년: 1963년부터 2008년까지 와이어를 만들었다.</span></summary><p>숫자로는 45년이다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>전환점 2014~2017: 2014 부산비엔날레 특별 전시장, 2016년 재생 건축 공개, 2017년 1월 부산시와 고려제강의 20년 무상 사용 협약.</span></summary></details></li><li><details><summary><span class="g-num soft">4</span><span>건축: 조병수가 공장의 골조와 형태를 남기고 벽을 유리·익스팬디드 메탈로 바꾸었다.</span></summary><p>공장 중앙을 잘라 중정을 냈다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: F1963은 고려제강의 옛 와이어 공장을 버리지 않고 고쳐, 전시·책·정원을 담은 부산의 복합문화공간이다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 부산</p>
+  <h1>F1963<small>와이어 공장에서 책과 전시와 정원이 있는 복합문화공간으로</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1400" height="933" alt="금속 패널 외벽에 큰 유리창이 이어진 긴 공장 건물과 앞쪽의 잎 진 나무들, 화단">
+    <figcaption>금속 패널로 둘러싼 긴 공장 건물. 앞에는 잎이 진 나무들과 화단이 있다.
+      <span class="credit">사진: 제작 하이픈그룹; 발행 부산관광공사 글로벌마케팅팀 · 공공누리 제1유형 · 2025</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 날짜가 달라 단정하지 말아야 할 내용, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 공장 45년과 재생 10년 남짓의 이야기로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <figure>
+    <img src="photos/aerial.jpg" width="1400" height="862" loading="lazy" alt="높은 곳에서 내려다본 낮은 공장 지붕들과 단지, 뒤로 보이는 아파트와 산">
+    <figcaption>높은 곳에서 본 F1963 일대. 낮게 깔린 공장 지붕들 뒤로 아파트와 산이 보인다. 이곳이 주택가 한가운데의 옛 공장 터라는 점을 읽을 수 있다.
+      <span class="credit">사진: 제작 하이픈그룹; 발행 부산관광공사 글로벌마케팅팀 · 공공누리 제1유형 · 2025</span></figcaption>
+  </figure>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">F1963은 부산 수영구 망미동에 있는 복합문화공간이다. 고려제강(Kiswire)의 옛 수영공장을 고쳐 만들었고, 공식 누리집은 전시, 도서관, 서점, 공연, 카페, 식당이 한곳에 있다고 소개한다. 이름의 F는 Factory(공장)이고 1963은 수영공장이 완공된 해다. 운영 개념으로는 FACTORY, FINE ARTS, FAMILY, FOREST 네 가지를 내세운다. 단지에 들어가는 것 자체는 무료이고, 시설마다 시간과 요금이 다르다. 한국관광공사 영문 안내는 “Free, 09:00-24:00”에 “시설마다 다름”을 덧붙인다.</p>
+  <p class="col">누리집은 ‘문화재단1963’이 운영한다고 표기한다. 부산시, 부산문화재단, 고려제강이 협업했다는 설명도 있으나 이 부분은 검색 요약 수준이어서 가이드 말로는 “민간 기업과 부산시가 함께 만든 공간”까지만 쓴다. 현대자동차그룹의 이야기 글은 이곳을 ‘부산의 테이트 모던’이라 부르는데, 기업이 쓴 홍보 문구이므로 “그렇게 불리기도 한다” 정도로 소개한다. 같은 수영구에 수영사적공원이 있어 묶어 갈 수 있다. 수영사적공원은 별도 자료를 보고, 두 곳 사이의 거리와 이동 시간은 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>부산 수영구 구락로123번길 20(망미동), 우편번호 48212. 전화 051-756-1963</td></tr>
+        <tr><th scope="row">정체</th><td>고려제강 옛 수영공장을 고친 복합문화공간. 전시·도서관·서점·공연·카페·식당</td></tr>
+        <tr><th scope="row">이름</th><td>F는 Factory, 1963은 수영공장이 완공된 해</td></tr>
+        <tr><th scope="row">운영 개념</th><td>FACTORY, FINE ARTS, FAMILY, FOREST</td></tr>
+        <tr><th scope="row">운영</th><td>누리집에 ‘문화재단1963’ 운영으로 표기</td></tr>
+        <tr><th scope="row">입장</th><td>단지는 무료, 시설별로 다름. 도서관은 유료</td></tr>
+        <tr><th scope="row">2026년 12월 현재</th><td>장 미셸 오토니엘 ‘In the Labyrinth of Love(사랑 안의 미로)’ 전시가 12월 31일까지 석천홀과 달빛가든에서 열린다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">와이어 공장의 시간</th></tr>
+        <tr><td class="year">1963</td><td>고려제강 수영공장 완공. 고려제강의 모태 공장</td></tr>
+        <tr><td class="year">1963~2008</td><td>와이어(로프) 생산. 공식 자료는 45년이라 하고, 서울신문 2016년 기사는 “50년 넘게”라고 쓴다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2008</td><td>와이어 생산 종료, 공장 이전. 이후 상태는 자료마다 다르다 <span class="tag">확인</span></td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">전시장에서 재생으로</th></tr>
+        <tr><td class="year">2014. 9. 20.~11. 22.</td><td>2014 부산비엔날레 특별 전시장으로 사용(기간은 검색 요약) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2016. 8.</td><td>부산시와 고려제강이 복합문화공간 조성·운영 협약(MOU)을 맺는다고 보도. 민관협력 문화재생의 국내 첫 사례로 소개, 국·시비 32억 원</td></tr>
+        <tr><td class="year">2016. 8~9월</td><td>재생 건축을 공개하고 2016 부산비엔날레 특별 전시장으로 사용. 관람객 17만 명 이상이라고 보도</td></tr>
+        <tr><td class="year">2016. 11 말~</td><td>비엔날레 뒤 조성 공사 계획. 2017년 연말 준공 목표(계획)</td></tr>
+        <tr><td class="year">2017. 1.</td><td>부산시가 갤러리·문화공간을 20년 무상 사용하기로 고려제강과 협약</td></tr>
+        <tr><td class="year">2016~2021</td><td>정원을 5년에 걸쳐 단계적으로 조성</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">입점과 정원의 시대</th></tr>
+        <tr><td class="year">2021. 4. 8.</td><td>현대 모터스튜디오 부산 개관. F1963 안의 신축 건물이며 단지의 6번째 공간 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2024. 12. 13.</td><td>‘F1963 정원’이 부산시 제1호 민간정원으로 지정</td></tr>
+        <tr><td class="year">2026. 8. 28.~12. 31.</td><td>장 미셸 오토니엘 전시. 부산시가 WDC 부산의 첫 공식 협력 전시로 알린 전시</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">연표에서 개관일을 한 줄로 쓰지 못하는 이유가 있다. 정식 개관일은 이번 조사에서 확인하지 못했다. 가이드는 “2016년 부산비엔날레를 계기로 모습을 드러냈다”까지만 말하는 것이 안전하다.</p>
+
+  <h3 id="s2-1">공장의 45년: 숫자를 어떻게 말할까</h3>
+  <p class="col">1963년 완공부터 2008년 생산 종료까지는 45년이다. 공식 소개와 현대자동차그룹 글이 모두 45년이라 쓴다. 서울신문 2016년 기사의 “50년 넘게”는 이 숫자와 맞지 않는 것으로 보인다(추정). 손님에게는 “45년 동안 와이어를 만들던 공장”이라 말하고, “50년 넘게”라는 표현을 들었다면 계산이 맞지 않는다고 설명할 수 있다. 공장은 45년 동안 증축을 거듭하며 몸체가 커졌고, 이 덧붙은 몸체가 뒤에 나오는 재생 건축의 출발점이 된다. <strong>지금 남은 것:</strong> 이름 속의 1963, 그리고 공장 구조를 살린 건물.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 2008년 이후</h4>
+    <p>현대자동차그룹 글은 공장 이전 뒤 건물이 방치되었다고 쓰고, 아시아경제 영문 기사(2024)는 고려제강이 창고로 썼다고 쓴다. 두 서술이 충돌하므로 “2008년 생산을 멈춘 뒤 한동안 비어 있거나 창고로 쓰였다”처럼 폭을 두고 말한다.</p>
+  </div>
+
+  <h3 id="s2-2">전시장으로 먼저 열리다: 2014 비엔날레</h3>
+  <p class="col">2014년 9월 20일부터 11월 22일까지 열린 부산비엔날레에서 이 공장이 특별 전시장으로 쓰였다. 기간은 검색 요약이어서 날짜까지 말할 때는 조심한다. 이 경험이 중요한 까닭은 “빈 공장도 전시장이 된다”는 점을 도시가 먼저 확인했기 때문이다(해석). <strong>무엇이 왜 달라졌나:</strong> 폐공장에서 도시가 쓰는 전시 공간으로. <strong>지금 남은 것:</strong> 거친 공장 공간이 전시에 어울린다는 인식과 현재의 갤러리·전시 기능.</p>
+
+  <h3 id="s2-3">민관협력의 틀: 2016 협약에서 2017 무상 사용 협약까지</h3>
+  <p class="col">2016년 8월 서울신문 보도는 부산시와 고려제강이 복합문화공간을 조성하고 운영하기로 한 협약을 민관협력 문화재생의 국내 첫 사례이자 기업 메세나의 대표 사례로 소개하고, 국비와 시비 32억 원이 들어간다고 쓴다. 이 보도에는 무상 사용 조건이 나오지 않는다. 20년 무상 사용은 2017년 1월 부산시 영문 자료에 처음 나온다. 따라서 “2016년 협약으로 20년 무상 사용이 정해졌다”는 식으로 합쳐 말하지 않는다. <strong>해설의 줄기:</strong> 기업은 공간을 내놓고, 도시는 공공 문화 기능을 채운다.</p>
+
+  <h3 id="s2-4">재개관 시점은 단정하지 않는다</h3>
+  <div class="note col">
+    <h4>자료마다 다름: 언제 열었나</h4>
+    <p>건축 매체는 “2016년 8월 재개관”이라 하고, 공식 소개는 “2016년 비엔날레를 계기로 탄생”이라고만 쓴다(날짜 없음). 검색 요약에는 2016년 9월 비엔날레 기간에 개장했다는 말이 있다. 한편 부산시의 2017년 9월 공지는 이곳을 “복합문화시설로 변환 중”이라고 쓰고, 2017년 연말 준공 계획도 있었다. 정식 개관일은 확인하지 못했으므로 “2016년 비엔날레 때 처음 공개되고, 이후 단계적으로 채워졌다”로 말한다.</p>
+  </div>
+
+  <h3 id="s2-5">입점과 정원: 2021년 이후</h3>
+  <p class="col">현대 모터스튜디오 부산은 2021년 4월 8일 문을 열었다(개관일은 건축 매체 기사로 확인, 연도는 기사 날짜로 추정). 이 건물은 고려제강이 지은 신축 건물에 현대자동차가 들어간 형태이고, 공장을 고친 건물과 시간대가 다르다. 정원은 2016년부터 5년 동안 단계적으로 만들어졌고, 2024년 12월 13일 부산시 제1호 민간정원으로 지정되었다. 아시아경제 영문 기사는 지정으로 인한 재정 부담이나 규제는 없다고 서술한다. <strong>지금 남은 것:</strong> 소리길, 달빛, 단풍의 세 구역.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 공장 흔적을 어떻게 남겼나</h3>
+  <p class="col">공식 소개는 공장의 자리를 지금의 공간 이름으로 이어 설명한다. 이 설명을 손에 쥐고 걸으면 “여기가 원래 무엇이었습니다”라는 말을 지점마다 할 수 있다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">지금 공간</th><th scope="col">공장이었을 때</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">석천홀</th><td>설비 라인이 있던 자리</td><td>F1963 공식 소개</td></tr>
+        <tr><th scope="row">동서고전 지혜의 북타워</th><td>대형 크레인이 있던 자리</td><td>F1963 공식 소개</td></tr>
+        <tr><th scope="row">F1963스퀘어</th><td>천장을 허문 곳</td><td>F1963 공식 소개</td></tr>
+        <tr><th scope="row">소리길(대나무 산책로)</th><td>옛 공장 바닥 콘크리트를 디딤돌로 씀</td><td>F1963 공식 시설 안내</td></tr>
+        <tr><th scope="row">달빛가든</th><td>옛 공장 뒷마당. 영문 기사는 옛 폐수처리장 터라 설명</td><td>F1963 공식 시설 안내, 아시아경제 영문</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">달빛가든의 두 설명은 같은 곳을 다르게 부른 서술 차이로 보인다. 손님에게는 “공장 뒤편이던 터”라고 말하면 두 자료와 모두 어긋나지 않는다.</p>
+  <figure>
+    <img src="photos/bamboo.jpg" width="1400" height="933" loading="lazy" alt="키 큰 대나무 사이로 이어지는 돌길">
+    <figcaption>키 큰 대나무 사이로 돌길이 이어진다. 소리길이라는 이름의 대나무 산책로가 이런 모습으로 소개되지만, 이 사진이 정확히 어느 구간인지는 사진 제목만으로 확정하지 않는다.
+      <span class="credit">사진: 제작 하이픈그룹; 발행 부산관광공사 글로벌마케팅팀 · 공공누리 제1유형 · 2025</span></figcaption>
+  </figure>
+
+  <h3 id="s3-2">주제 2. 공장을 버리지 않고 고친 건축</h3>
+  <p class="col">설계는 조병수(조병수건축연구소)가 맡았다. 건축 매체 디자인 매거진의 설명을 요약하면 방식은 한 문장이다. 새로 짓지 않고, 있는 것을 최대한 쓴다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">기존 구조</th><td>기존 골조와 형태를 유지했다</td></tr>
+        <tr><th scope="row">벽</th><td>전면 벽을 유리와 익스팬디드 메탈로 바꿨다</td></tr>
+        <tr><th scope="row">중정</th><td>공장 중앙을 잘라 중정을 만들었다</td></tr>
+        <tr><th scope="row">지붕 트러스</th><td>트러스를 건축 재료로 다시 썼다</td></tr>
+        <tr><th scope="row">콘크리트</th><td>걷어낸 콘크리트도 재사용했다</td></tr>
+        <tr><th scope="row">몸체</th><td>공장이 45년 동안 증축하며 커진 몸체를 그대로 출발점으로 삼았다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 트러스의 재질</h4>
+    <p>지붕 트러스를 목재라고 쓴 자료와 거친 철골이라고 쓴 자료가 있다. 가이드 해설에서는 “지붕을 받치던 트러스를 다시 썼다”까지만 말하고 재질은 단정하지 않는다.</p>
+  </div>
+  <figure>
+    <img src="photos/courtyard.jpg" width="1400" height="933" loading="lazy" alt="회색 콘크리트 마당과 옛 공장 건물 벽, 큰 철문, 뒤쪽의 나무들">
+    <figcaption>회색 콘크리트 마당 한쪽에 옛 공장 건물 벽과 큰 철문이 보이고, 뒤에는 나무들이 서 있다. 2018년에 찍은 시민사진기자의 사진이어서 지금 모습과 다를 수 있다.
+      <span class="credit">사진: 제작 부산광역시 시민사진기자 정해진; 발행 부산광역시 · 공공누리 제1유형 · 2018</span></figcaption>
+  </figure>
+  <p class="col">이 사진에서 볼 것은 공장의 흔적이 거친 채로 남아 있다는 점이다. 큰 철문과 콘크리트 마당은 “고쳤다”보다 “남겼다”에 가까운 장면이다. 다만 사진 한 장이 단지 전체를 대표하지는 않으므로, 현장에서 직접 보고 말한다. 건축상 수상 여부는 근거를 찾지 못해 언급하지 않는다. 현대 모터스튜디오 부산은 이와 별개로 최욱(원오원아키텍츠)이 설계했고, 폭 12m·길이 90m의 건물에 크레인과 컨테이너를 모티브로 삼았으며 와이어 장력으로 지지한다고 소개된다 <span class="tag">확인</span>. 와이어 공장 터에 와이어를 구조로 쓴 건물이 들어선 점이 이야기가 이어지는 지점이다(해석).</p>
+
+  <h3 id="s3-3">주제 3. 입점 시설 읽기: 같은 단지, 다른 시간</h3>
+  <p class="col">F1963 안의 시설을 “다 같이 공장이었다”고 묶으면 틀린다. 시설마다 생긴 시기와 건물 성격이 다르다. 현대 모터스튜디오 부산은 2021년 개관한 신축 건물이고, 도서관은 2018년 개관 예정이라는 블로그 글과 2019년 2월 27일까지의 시범사업이라는 검색 요약만 있어 정확한 개관일을 확인하지 못했다. YES24 중고서점은 2017년 3~4월경 개점 계획이 보도되었으나 실제 개점일은 확인하지 못했다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">시설</th><th scope="col">성격</th><th scope="col">시간대·근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">석천홀</th><td>공연·전시 홀. 2,046.2㎡(620평), 800명(공연 500석)</td><td>옛 설비 라인 자리</td></tr>
+        <tr><th scope="row">현대 모터스튜디오 부산</th><td>자동차 전시 공간</td><td>2021년 4월 개관, 신축</td></tr>
+        <tr><th scope="row">F1963 도서관</th><td>도서관(유료)</td><td>개관일 확인 필요</td></tr>
+        <tr><th scope="row">YES24@F1963</th><td>중고서점</td><td>개점일 확인 필요</td></tr>
+        <tr><th scope="row">테라로사 · 마이클스 어반팜테이블 · 아보제철소 · 프라하993</th><td>카페·식당·맥주</td><td>개점 시기 확인 필요</td></tr>
+        <tr><th scope="row">국제갤러리 부산</th><td>갤러리</td><td>개관 연도 확인 필요</td></tr>
+        <tr><th scope="row">고려제강 기념관</th><td>기업 기념관. 구락로141번길 63. 슬로건 “Wire Connects the World”</td><td>개관일·시간·요금 확인 필요. 051-760-2604</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/library.jpg" width="1400" height="933" loading="lazy" alt="톱니 모양 유리 천장 아래 긴 나무 책상과 서가가 놓인 넓은 실내">
+    <figcaption>톱니 모양 유리 천장 아래 긴 나무 책상과 서가가 있는 넓은 실내. 도서관 공간으로 보인다.
+      <span class="credit">사진: 제작 하이픈그룹; 발행 부산관광공사 글로벌마케팅팀 · 공공누리 제1유형 · 2025</span></figcaption>
+  </figure>
+  <p class="col">톱니 모양 천장은 공장 건물에서 흔히 보는 지붕 형태와 닮았다고 말할 수 있지만, 이 사진 속 지붕이 옛 공장 지붕을 그대로 쓴 것인지는 사진만으로 단정할 수 없다. 건축 자료가 말하는 것은 지붕 트러스를 건축 재료로 다시 썼다는 데까지다. 고려제강 기념관은 단지 입구 쪽이 아니라 구락로141번길에 따로 있으므로, 이용하려면 위치와 개관 사정을 미리 확인한다.</p>
+
+  <h3 id="s3-4">주제 4. 정원이라는 두 번째 재생</h3>
+  <p class="col">건물을 고친 뒤 이곳이 한 번 더 바뀐 것이 정원이다. 아시아경제 영문 기사에 따르면 정원은 세 구역이다. 소리길은 대나무숲, 달빛은 옛 폐수처리장 터에 만든 야간 경관, 단풍은 느티나무와 단풍나무 그늘이다. 기사는 2024년 12월 13일 부산시 제1호 민간정원으로 지정되었고 지정에 따른 재정 부담이나 규제는 없다고 쓴다. 정원의 면적과 설계자는 확인하지 못했다. 영문 기사는 구역 이름을 Sorigil, Dalbit, Danpung으로 쓰지만 공식 표기는 Moonlight(달빛)이므로, 손님에게는 공식 표기를 쓴다.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">망미역에서 마을버스로 들어와 광장에서 시작해 석천홀, 도서관과 서점, 소리길, 달빛가든을 도는 순서를 가정했다. 시간과 순서는 모두 가정이고, 망미역에서 걸어서 가는 시간과 화장실 위치는 확인하지 못했다(<span class="tag">확인 필요</span>). 대형 버스로 오면 하차 지점이 달라지므로 6절의 주차 안내를 먼저 본다.</p>
+
+  <h3 id="s4-1">① 입구와 F1963스퀘어</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 금속 패널 외벽과 큰 유리창이 이어진 긴 건물, 그리고 천장을 허문 광장 공간.</li>
+    <li><strong>이어지는 이야기:</strong> 이름의 뜻과 공장 45년(1절, 2절), 벽을 유리와 익스팬디드 메탈로 바꾼 건축(3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “이 광장 지붕이 있던 자리가 공장 천장이었습니다. 이제 공장 기계가 서 있던 자리로 들어가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 석천홀</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 천장이 높은 대공간. 옛 설비 라인이 있던 자리다.</li>
+    <li><strong>이어지는 이야기:</strong> 설비 라인 자리와 크기(3절 주제 1·3), 2026년 오토니엘 전시가 석천홀과 달빛가든에서 열린다(2절).</li>
+    <li><strong>다음 자리로:</strong> “공장 한가운데를 잘라 낸 중정을 지나 책이 있는 곳으로 가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 중정과 책의 공간(도서관·서점)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 중정으로 들어오는 빛, 톱니 모양 천장 아래의 서가와 긴 책상.</li>
+    <li><strong>이어지는 이야기:</strong> 공장 중앙을 잘라 낸 중정(3절 주제 2), 큰 크레인 자리에 선 북타워(3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “이제 건물 밖으로 나가 공장 바닥이 길이 된 곳을 걷겠습니다.” 도서관 입장은 유료이므로 안으로 들어갈지는 손님의 뜻을 묻는다(6절).</li>
+  </ul>
+
+  <h3 id="s4-4">④ 소리길</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 대나무 사이로 난 길과 바닥의 콘크리트 디딤돌.</li>
+    <li><strong>이어지는 이야기:</strong> 옛 공장 바닥 콘크리트를 재사용한 디딤돌(3절 주제 1), 정원의 소리길 구역(3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “대나무숲을 지나면 공장 뒷마당이던 곳이 나옵니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 달빛가든</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 정원과 전시 설치물(오토니엘 전시 기간이면 작품). 야간 경관을 위한 정원이다.</li>
+    <li><strong>이어지는 이야기:</strong> 옛 뒷마당 또는 폐수처리장 터, 2024 민간정원 지정(2절, 3절 주제 4).</li>
+    <li><strong>마무리:</strong> “고려제강이 공장을 내려놓은 자리에 도시가 책과 전시, 정원을 채웠습니다. 이곳을 한마디로 하면 버리지 않고 고쳐 쓴 공장입니다.”</li>
+  </ul>
+  <p class="col">여유가 있으면 현대 모터스튜디오 부산(2021년 신축)을 한 곳 더 넣을 수 있다. 같은 수영구의 수영사적공원과 묶어 갈 수 있다는 점은 별도 자료에서 이어 말하고, 두 곳 사이의 이동은 <span class="tag">확인 필요</span>.</p>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “와이어를 만들던 공장이 어떻게 책과 전시, 정원이 있는 문화공간이 되었고, 이름의 ‘F’와 ‘1963’은 무엇을 뜻할까?”에 1분 동안 소리 내어 답한 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>F는 Factory, 1963은 고려제강 수영공장이 완공된 해다. 이 공장은 1963년부터 2008년까지 45년 동안 와이어를 만들었다. 2014년 부산비엔날레 특별 전시장으로 쓰이며 가능성을 보였고, 2016년 재생 건축이 공개되었으며, 2017년 1월 부산시가 고려제강과 20년 무상 사용 협약을 맺었다. 조병수는 공장의 골조와 형태를 남기고 벽을 유리와 익스팬디드 메탈로 바꾸었으며, 중정을 내고 지붕 트러스와 콘크리트를 다시 썼다. 이후 도서관, 서점, 갤러리, 정원이 채워졌다. (근거: 2절, 3절 주제 2)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여기가 F1963입니다. 이름의 F는 공장, 숫자 1963은 이 공장이 지어진 해입니다. 고려제강이 45년 동안 와이어를 만들던 곳이고, 지금은 전시와 책, 정원이 있는 문화공간이 되었습니다. 건물을 헐지 않고 고쳐 썼다는 점이 이곳의 핵심입니다. 걸으면서 공장이었던 흔적을 몇 군데 찾아보겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“F1963의 F는 Factory, 공장이라는 뜻입니다. 1963은 이곳에 고려제강 수영공장이 완공된 해입니다. 고려제강은 와이어를 만드는 회사이고, 이 공장에서 2008년까지 45년 동안 와이어를 만들었습니다. 공식 설명으로는 고려제강의 모태가 된 공장입니다.</p>
+    <p>공장이 문을 닫은 뒤 이곳은 한동안 비어 있거나 창고로 쓰였습니다. 그러다 2014년 부산비엔날레 특별 전시장이 되었고, 2016년에는 지금의 재생 건축이 공개되었습니다. <span class="tag">줄일 때 생략</span> 2016년 보도에서는 부산시와 고려제강의 협약을 민관협력 문화재생의 국내 첫 사례로 소개했습니다. 이어 2017년에는 부산시가 이 공간을 20년 동안 무상으로 쓰기로 고려제강과 협약했습니다.</p>
+    <p>이 건물을 설계한 사람은 건축가 조병수입니다. 그는 새로 짓지 않고 공장의 골조와 형태를 남겼습니다. 벽은 유리와 금속 소재로 바꾸고, 공장 한가운데를 잘라 마당을 냈으며, 걷어낸 콘크리트와 지붕 트러스도 다시 썼습니다. 지금 서 계신 광장은 천장을 허문 곳이고, 석천홀은 옛 설비 라인이 있던 자리입니다. <span class="tag">줄일 때 생략</span> 책이 있는 북타워는 큰 크레인이 있던 자리라고 합니다.</p>
+    <p>공장 흔적은 바깥에도 남았습니다. 소리길 바닥의 디딤돌은 옛 공장 바닥 콘크리트이고, 달빛가든은 공장 뒤편이던 터입니다. 이 정원은 2024년 12월 부산시 제1호 민간정원으로 지정되었습니다. <span class="tag">줄일 때 생략</span> 단지 안 현대 모터스튜디오는 2021년에 문을 연 신축 건물이어서, 공장을 고친 건물과는 다른 시간에 속합니다.</p>
+    <p>정리하면 F1963은 버려진 공장을 허물지 않고, 도시와 기업이 함께 문화 공간으로 고쳐 쓴 곳입니다.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>입장료가 있나요?</td><td>단지는 무료입니다. 시설마다 달라서 도서관은 유료입니다.</td><td>도서관은 얼마인가요? → 비회원 1일 10,000원(만 16세 이상), 연회원 150,000원, 학생 50,000원이다. 문의 051-752-7478.</td></tr>
+        <tr><td>F1963은 무슨 뜻인가요?</td><td>Factory의 F와 공장 완공 연도 1963입니다.</td><td>왜 1963년인가요? → 고려제강 수영공장이 그해 완공되었고, 고려제강의 모태 공장이다.</td></tr>
+        <tr><td>언제 문을 열었나요?</td><td>2016년 비엔날레를 계기로 모습을 드러냈습니다.</td><td>정확한 날짜는? → 정식 개관일은 확인하지 못했다. 2016년 8월 재개관, 9월 비엔날레 기간 개장 등 자료마다 다르다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>누가 설계했나요?</td><td>조병수 건축가입니다.</td><td>모터스튜디오도요? → 아니다. 현대 모터스튜디오 부산은 최욱(원오원아키텍츠)이 설계했다.</td></tr>
+        <tr><td>지붕은 원래 공장 것인가요?</td><td>지붕 트러스를 건축 재료로 다시 썼다고 합니다.</td><td>목재인가요, 철골인가요? → 자료마다 달라 단정하지 않는다.</td></tr>
+        <tr><td>현대차가 지은 건물인가요?</td><td>아닙니다. 고려제강이 지은 신축 건물에 현대 모터스튜디오가 들어왔고, 2021년 4월에 열었습니다.</td><td>언제까지 쓰나요? → 확인하지 못했다.</td></tr>
+        <tr><td>몇 시간 걸리나요?</td><td>근거 자료가 없어 일정에 맞춰 말합니다.</td><td>대략이라도? → 6절의 예정 시간 표는 가정임을 밝히고 보여 준다.</td></tr>
+        <tr><td>월요일에 가도 되나요?</td><td>갤러리, 도서관, 화수목, 아보제철소는 쉽니다. YES24, 테라로사, 프라하993은 엽니다.</td><td>모터스튜디오는? → 매월 첫째 월요일에 쉬고, 나머지 월요일은 연다.</td></tr>
+        <tr><td>대형 버스는 어디에 세우나요?</td><td>1주차장에서 안내원 지시에 따르며 최대 4대입니다. 만차면 진입할 수 없습니다.</td><td>미리 연락해야 하나요? → 확인하지 못했다. 051-756-1963에 문의한다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">식사를 뺀 예정 90분 코스를 가정하고, 70분만 남은 경우를 함께 준비한다. 노트에 소요 시간 근거가 없으므로 지점별 시간은 모두 가정이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 90분(가정)</th><th scope="col">20분 단축, 70분(가정)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤</td><td>①→②→④→⑤. 책의 공간(③) 안은 생략하고 중정만 지난다</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>① 광장에서 도입, ⑤ 달빛가든에서 마무리</td><td>② 석천홀 앞에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>협약 순서(2016·2017), 북타워의 크레인 자리, 현대 모터스튜디오 이야기</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>책·카페</td><td>③ 책의 공간(도서관·YES24), 테라로사</td><td>도서관은 유료이니 먼저 알린다. 책장 앞 사진은 건물의 공장 흔적과 함께 말한다</td></tr>
+        <tr><td>건축·디자인</td><td>① 광장, ② 석천홀, 중정</td><td>조병수의 재생 방식(3절 주제 2), 모터스튜디오의 와이어 장력 구조(최욱)</td></tr>
+        <tr><td>가족</td><td>④ 소리길, ⑤ 달빛가든, 유리온실(예술책, 자유 이용)</td><td>대나무 산책로, 정원 세 구역, 공장 바닥이 디딤돌이 된 이야기</td></tr>
+        <tr><td>짧은 일정</td><td>① 광장 → ② 석천홀 → ④ 소리길</td><td>이름의 뜻, 45년, 공장을 고친 건축 한 가지만</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/bookshelf.jpg" width="1400" height="933" loading="lazy" alt="천장까지 닿는 높은 책장이 벽 전체를 채운 실내와 낮은 책 진열대">
+    <figcaption>천장까지 닿는 높은 책장이 벽 전체를 채운 실내. 앞쪽에는 낮은 책 진열대가 있다. 어느 시설인지는 사진 제목만으로 확정하지 않는다.
+      <span class="credit">사진: 제작 하이픈그룹; 발행 부산관광공사 글로벌마케팅팀 · 공공누리 제1유형 · 2025</span></figcaption>
+  </figure>
+
+  <h3 id="s6-3">하차·대기·재집결·우천</h3>
+  <ul class="col">
+    <li>대형 버스는 1주차장에서 안내원의 지시를 따른다. 최대 4대이고 만차이면 진입할 수 없으므로 단체는 사전 연락이 필요한지 051-756-1963으로 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>2022년 8월 공지 기준으로 제1주차장은 이른 오전에 차고, 주말·공휴일에는 이웃한 코스트코 때문에 혼잡하다. 이 경우 구락로141번길(수영고가차도 아랫길)의 제2주차장과 고려제강 본사 주차장을 안내한다.</li>
+    <li>재집결 장소는 근거가 없으므로 현장에서 광장(F1963스퀘어) 같은 눈에 띄는 곳으로 정한다(가정).</li>
+    <li>우천 시는 건물 안 위주로 석천홀과 책의 공간을 먼저, 소리길과 달빛가든은 비가 그칠 때 간다. 걷는 길의 지붕 여부는 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+    <li>화장실 위치는 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-4">시설별 운영 정보</h3>
+  <p class="col">시간은 공식 첫 화면과 도서관 누리집을 2026년 12월 10일에 열람한 값이다. 입점 시설은 바뀔 수 있어, 공식 목록이 최신이고 검색 목록(복순도가, 뜰과숲 등)과 다르다는 점을 감안한다.</p>
+  <div class="table-wrap sources col">
+    <table>
+      <thead><tr><th scope="col">시설</th><th scope="col">시간</th><th scope="col">휴무</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><td>현대 모터스튜디오 부산(무료)</td><td>10:00~20:00, 투어 10:00~17:00</td><td>매월 첫째 월요일, 1/1, 설·추석 <span class="tag">확인 필요</span></td><td>F1963 공식 첫 화면</td><td>2026-12-10</td></tr>
+        <tr><td>YES24@F1963</td><td>매일 10:00~21:00</td><td>표기 없음</td><td>F1963 공식 첫 화면</td><td>2026-12-10</td></tr>
+        <tr><td>테라로사</td><td>매일 9:00~21:00(주문 마감 20:30)</td><td>표기 없음</td><td>F1963 공식 첫 화면</td><td>2026-12-10</td></tr>
+        <tr><td>마이클스 어반팜테이블(루프탑)</td><td>평일 11:30~22:00, 주말 11:00~22:00, 브레이크 14:30~17:00</td><td>1/1, 설·추석</td><td>F1963 공식 첫 화면</td><td>2026-12-10</td></tr>
+        <tr><td>국제갤러리 부산</td><td>화~일 10:00~18:00</td><td>월</td><td>F1963 공식 첫 화면</td><td>2026-12-10</td></tr>
+        <tr><td>아보제철소(해산물)</td><td>화~일 11:30~21:00</td><td>월, 설·추석</td><td>F1963 공식 첫 화면</td><td>2026-12-10</td></tr>
+        <tr><td>프라하993(체코 맥주)</td><td>매일 11:00~22:30</td><td>표기 없음</td><td>F1963 공식 첫 화면</td><td>2026-12-10</td></tr>
+        <tr><td>화수목(꽃·정원 클래스)</td><td>화~일 11:00~18:00</td><td>월</td><td>F1963 공식 첫 화면</td><td>2026-12-10</td></tr>
+        <tr><td>F1963 도서관</td><td>화~일 10:00~18:00. 5~10월은 화~토 10:00~19:00, 일 10:00~18:00</td><td>월, 1/1, 설·추석 당일, 12/25</td><td>F1963 도서관 누리집</td><td>2026-12-10</td></tr>
+        <tr><td>석천홀·유리온실·광장·소리길·달빛가든·브릿지</td><td>개별 시간 표기 없음 <span class="tag">확인 필요</span></td><td>— <span class="tag">확인 필요</span></td><td>F1963 공식 누리집</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 모터스튜디오 휴무 표현</h4>
+    <p>공간 안내는 “매월 첫째 주 월요일 등”, 공식 첫 화면은 “매월 첫째 월요일”이라 쓴다. 같은 뜻으로 보이지만 답사 전에 다시 확인한다.</p>
+  </div>
+
+  <h3 id="s6-5">가는 길과 주차</h3>
+  <div class="table-wrap sources col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><td>도시철도</td><td>3호선 망미역 4번 출구 → 마을버스 수영구 2번 → 산정아파트 정류장</td><td>F1963 공식 오시는 길</td><td>2026-12-10</td></tr>
+        <tr><td>시내버스</td><td>54번 고려제강 정류장. 부산역에서는 40번으로 수영교차로(수영역)에서 54번으로 환승</td><td>F1963 공식 오시는 길</td><td>2026-12-10</td></tr>
+        <tr><td>김해공항</td><td>리무진 2번(수영) → 수영교차로 → 마을버스 2번. 또는 경전철 대저 → 3호선 수영역 → 54번</td><td>F1963 공식 오시는 길</td><td>2026-12-10</td></tr>
+        <tr><td>걷는 시간</td><td>망미역에서 도보 시간 <span class="tag">확인 필요</span></td><td>—</td><td>—</td></tr>
+        <tr><td>주차</td><td>1·2주차장 09:00~24:00. 30분 1,500원, 입점 시설 이용 등록 시 3시간 무료. 폐장 후 출차 불가</td><td>F1963 공식 오시는 길</td><td>2026-12-10</td></tr>
+        <tr><td>대형 버스</td><td>1주차장에서 안내원 지시, 최대 4대, 만차 시 진입 불가</td><td>F1963 공식 오시는 길</td><td>2026-12-10</td></tr>
+        <tr><td>문의</td><td>051-756-1963(단지), 051-752-7478(도서관)</td><td>F1963 공식·도서관 누리집</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">2026년 12월 현재 휴관이나 폐점 공지는 공식 첫 화면에서 보지 못했다. 오토니엘 전시는 12월 31일까지 진행 중이어서 그 기간에는 석천홀과 달빛가든의 동선이 평소와 다를 수 있다 <span class="tag">확인 필요</span>.</p>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>F1963</td><td>F1963 (F = Factory, 1963 = year of completion)</td></tr>
+        <tr><td>고려제강</td><td>Kiswire</td></tr>
+        <tr><td>고려제강 기념관</td><td>Kiswire Museum</td></tr>
+        <tr><td>와이어 · 와이어 로프 공장</td><td>Wire · Wire rope factory</td></tr>
+        <tr><td>F1963 도서관</td><td>F1963 Art Library (부산시 영문 표기)</td></tr>
+        <tr><td>석천홀</td><td>Seokcheon Hall</td></tr>
+        <tr><td>F1963스퀘어</td><td>F1963 Square</td></tr>
+        <tr><td>소리길</td><td>Sorigil</td></tr>
+        <tr><td>달빛가든</td><td>Moonlight Garden</td></tr>
+        <tr><td>현대 모터스튜디오 부산</td><td>Hyundai Motorstudio Busan</td></tr>
+        <tr><td>YES24 중고서점</td><td>YES24@F1963</td></tr>
+        <tr><td>국제갤러리 부산</td><td>Kukje Gallery Busan</td></tr>
+        <tr><td>민간정원</td><td>Private garden (officially designated by the city)</td></tr>
+        <tr><td>공장 재생 · 문화재생</td><td>Factory regeneration · Cultural regeneration</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">고려제강의 영문명은 아시아경제 영문 기사가 Goryeo Steel로, 부산시가 Kiswire로 쓴다. 공식 영문은 Kiswire로 통일해 말한다. 정원 구역은 영문 기사가 Dalbit로 쓰지만 공식 표기는 Moonlight다.</p>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. F1963이라는 이름은 무엇을 뜻하나?</summary>
+    <p>F는 Factory, 1963은 고려제강 수영공장이 완공된 해이다. (근거: 1절, 2절 연표)</p>
+  </details>
+  <details class="col">
+    <summary>2. 와이어 공장은 몇 년 동안 돌았고, “50년 넘게”라는 표현은 왜 조심해야 하나?</summary>
+    <p>1963년부터 2008년까지 45년이다. 서울신문 2016년 기사의 “50년 넘게”는 이 계산과 맞지 않는 것으로 보인다. (근거: 2절 ‘공장의 45년’)</p>
+  </details>
+  <details class="col">
+    <summary>3. 2014년부터 2017년까지 이 공장에는 무슨 일이 있었나?</summary>
+    <p>2014년 부산비엔날레 특별 전시장으로 쓰였고, 2016년 재생 건축이 공개되어 비엔날레 전시장이 되었으며, 2017년 1월 부산시가 20년 무상 사용 협약을 맺었다. 2016년 협약 보도에는 무상 사용 조건이 없었다. (근거: 2절)</p>
+  </details>
+  <details class="col">
+    <summary>4. 조병수의 재생 방식을 세 가지 말해 보자.</summary>
+    <p>기존 골조와 형태 유지, 전면 벽을 유리와 익스팬디드 메탈로 교체, 공장 중앙을 잘라 중정을 낸 것이 대표적이다. 지붕 트러스와 콘크리트를 재사용한 점도 있다. 트러스 재질은 단정하지 않는다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>5. 현대 모터스튜디오 부산은 공장을 고친 건물인가?</summary>
+    <p>아니다. 2021년 4월 8일 개관한 신축 건물이고 단지의 6번째 공간이다. 설계는 최욱(원오원아키텍츠). (근거: 2절, 3절 주제 2·3)</p>
+  </details>
+  <details class="col">
+    <summary>6. 월요일에 방문하면 어느 시설이 쉬나?</summary>
+    <p>국제갤러리 부산, 아보제철소, 화수목, F1963 도서관이 쉰다. 현대 모터스튜디오는 매월 첫째 월요일만 쉰다. 방문 전에 다시 확인한다. (근거: 6절 시설별 표)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문에 <span class="tag">확인</span>으로 표시했다. 일부 자료는 검색 요약이어서 숫자와 고유명사는 원문과 다시 맞춰 본다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>위치, 이름의 뜻, 운영 개념, 공장 흔적 활용</td><td><a href="https://www.f1963.org/ko/?c=about&amp;s=1">F1963 공식 소개</a></td></tr>
+        <tr><td>소리길·달빛가든, 석천홀 면적</td><td><a href="https://www.f1963.org/ko/?c=facil&amp;s=2">F1963 공식 시설 안내</a></td></tr>
+        <tr><td>시설별 운영 시간, 운영 주체 표기</td><td><a href="https://www.f1963.org">F1963 공식 첫 화면</a></td></tr>
+        <tr><td>교통, 주차, 대형 버스</td><td><a href="https://www.f1963.org/ko/?c=contact&amp;s=3">F1963 오시는 길</a></td></tr>
+        <tr><td>주차 안내 공지(2022. 8. 18.)</td><td><a href="https://www.f1963.org/ko/?c=contact&amp;s=1&amp;gbn=view&amp;ix=60">F1963 공지</a></td></tr>
+        <tr><td>도서관 운영 시간, 요금</td><td><a href="https://f1963library.org/?c=library&amp;s=3">F1963 도서관</a></td></tr>
+        <tr><td>고려제강 기념관</td><td><a href="http://kiswiremuseum.com">KISWIRE MUSEUM</a></td></tr>
+        <tr><td>2014 비엔날레 전시장 사용</td><td><a href="https://m.go.seoul.co.kr/news/2016/08/22/20160822500123">서울신문(2016. 8. 22.)</a></td></tr>
+        <tr><td>2016 협약, 민관협력 사례, 32억 원, “50년 넘게”</td><td><a href="https://m.go.seoul.co.kr/news/2016/08/23/20160823014016">서울신문(2016. 8. 23.)</a></td></tr>
+        <tr><td>조병수 설계, 재생 방식, 2016년 8월 재개관</td><td><a href="https://design.co.kr/article/25947/">디자인 매거진(조병수)</a></td></tr>
+        <tr><td>현대 모터스튜디오 부산 개관, 최욱 설계</td><td><a href="https://design.co.kr/article/19270/">디자인 매거진(모터스튜디오)</a></td></tr>
+        <tr><td>2017 무상 사용 협약</td><td><a href="https://www.busan.go.kr/eng/bsnews01/1151164">부산시 영문 소식</a></td></tr>
+        <tr><td>정원 조성, 민간정원 지정, 영문 이름 표기</td><td><a href="https://www.asiae.co.kr/en/article/2024121308103483187">아시아경제 영문(2024. 12. 13.)</a></td></tr>
+        <tr><td>2026 오토니엘 전시</td><td><a href="https://www.busan.go.kr/mayor/news/1751367?curPage=4">부산시 보도자료</a></td></tr>
+        <tr><td>무료 입장, 영문 표기</td><td><a href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=187060">한국관광공사 영문</a></td></tr>
+        <tr><td>‘부산의 테이트 모던’, 공장 45년, 방치</td><td><a href="https://www.hyundaimotorgroup.com/ko/story/CONT0000000000055393">현대자동차그룹 이야기</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 부산관광아카이브의 공공누리 자료이고, 각 사진의 촬영·제공과 이용 조건을 표시한다. courtyard 사진만 2018년 시민사진기자 촬영이고, 나머지는 2025년 하이픈그룹이 제작하고 부산관광공사가 발행했다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>F1963 공장 건물 외관</td><td>제작 하이픈그룹; 발행 부산관광공사 글로벌마케팅팀</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA013853&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>F1963 단지 전경</td><td>제작 하이픈그룹; 발행 부산관광공사 글로벌마케팅팀</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA013878&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>대나무숲 길</td><td>제작 하이픈그룹; 발행 부산관광공사 글로벌마케팅팀</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA013811&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>옛 공장 건물과 마당</td><td>제작 부산광역시 시민사진기자 정해진; 발행 부산광역시</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA005315&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>F1963 안 도서관</td><td>제작 하이픈그룹; 발행 부산관광공사 글로벌마케팅팀</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA013845&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>높은 책장 서가</td><td>제작 하이픈그룹; 발행 부산관광공사 글로벌마케팅팀</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA013877&amp;menuCd=36">부산관광아카이브</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 부산 F1963</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
