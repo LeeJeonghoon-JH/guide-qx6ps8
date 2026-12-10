@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="jeju-city">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxhdkt7e">
+<script src="../app/data.js?v=mxhdkt7e" defer></script>
+<script src="../app/app.js?v=mxhdkt7e" defer></script>
+<title>제주 원도심·역사 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 이 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">제주 원도심·역사</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="jeju-city">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q">땅에서 솟은 세 사람의 섬은 어떻게 ‘제주’가 되었을까?</h1>
+  <p class="g-lede">머리 사진의 관덕정에서 벽이 없는 사방의 기둥 사이를 본다. 1448년 병사들의 훈련을 위해 세운 이 건물 앞마당에서, 섬을 다스리던 관아와 옛 성안의 길이 만난다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>삼성혈: 고·양·부 세 성의 시조가 땅에서 솟았다고 전하는 세 구멍이다.</span></summary><p>1526년 목사 이수동이 돌담을 두르고 제사를 정했다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1105년: 고려가 탐라를 탐라군으로 삼아 독자적인 나라 체제가 끝났다.</span></summary><p>1294년 원에게서 돌려받은 뒤 이름을 ‘제주’로 고치고 목사를 보냈다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1448년: 병사 훈련을 위한 건물 관덕정이 세워졌다.</span></summary><p>이름은 활쏘기로 덕을 본다는 옛 글에서 왔고, 1963년 보물이 되었다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>1273년: 삼별초가 항파두리에서 여몽연합군에 패해 항몽 전쟁이 끝났다.</span></summary><p>삼별초는 1271년 진도에서 패한 뒤 제주로 건너왔다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>1840년: 추사 김정희가 제주 대정현에 유배되어 1848년까지 지냈다.</span></summary><p>이 시기 1844년에 〈세한도〉를 그렸다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 제주 4편 / 4</p>
+  <h1>제주 원도심·역사<small>탐라의 구멍에서 관덕정 마당까지, 섬을 다스리고 섬에 온 사람들</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="2048" height="1536" alt="돌계단 위에 사방이 트인 기와 건물 관덕정과 오른쪽의 깃대">
+    <figcaption>관덕정. 사방이 트인 이 건물 앞마당이 제주 원도심 이야기의 중심이다.
+      <span class="credit">사진: Abasaa · 퍼블릭 도메인 · 2014</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 설명이 달라 현장에서 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 정보다. 2026년 12월 10일 기준으로 썼다. 화산·동굴·세계자연유산은 1편(자연유산), 4·3은 2편, 해녀·민속·돌문화는 3편에서 다룬다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 읽으면 삼성혈의 건국 이야기, 탐라가 고려의 고을이 된 과정, 관아와 유배가 남긴 흔적으로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">제주 원도심은 옛 제주읍성 안쪽이다. 건국 신화의 현장인 삼성혈, 조선 시대 섬의 행정 중심인 제주목 관아와 관덕정, 유배 온 선비를 기리는 오현단, 허물어지고 일부가 남은 성벽, 광복 뒤 생긴 동문시장이 걸어서 이을 수 있는 거리에 모여 있다. 섬 서쪽에는 삼별초의 마지막 거점 항파두리, 추사 김정희의 유배지, 하멜 표착 기념비가 있어 반나절 코스로 더할 수 있다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">중심</th><td>제주시 이도동·삼도동 일대 원도심. 관덕정·제주목 관아(관덕로)</td></tr>
+        <tr><th scope="row">핵심 유산</th><td>삼성혈(사적), 제주 관덕정(보물), 제주목 관아(사적), 오현단·제주성지(제주도 기념물), 용연·용두암(제주도 기념물)</td></tr>
+        <tr><th scope="row">원도심 밖</th><td>항파두리 항몽 유적(사적, 애월), 김정희 유배지(사적, 서귀포 대정), 하멜기념비(서귀포 안덕)</td></tr>
+        <tr><th scope="row">지정번호</th><td>번호 없이 ‘사적’, ‘보물’로 부른다. 옛 자료의 ‘사적 제134호’ 같은 번호는 말하지 않는다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">탐라</th></tr>
+        <tr><td class="year">신화</td><td>고을나·양을나·부을나 세 신인이 모흥혈(삼성혈)에서 솟아났다고 전함</td></tr>
+        <tr><td class="year">662</td><td>백제와 가까웠던 탐라가 신라에 복속</td></tr>
+        <tr><td class="year">1105</td><td>고려가 탐라군 설치. 1153년에는 현이 됨</td></tr>
+        <tr class="era silla"><th colspan="2" scope="colgroup">항몽과 원 간섭</th></tr>
+        <tr><td class="year">1271</td><td>진도에서 패한 삼별초가 김통정의 지휘로 제주에 들어옴</td></tr>
+        <tr><td class="year">1273</td><td>여몽연합군에 항파두리성 함락. 이후 원이 총관부를 두고 직접 다스림</td></tr>
+        <tr><td class="year">1276</td><td>원이 목마장을 두고 몽골인 목자(목호)를 보냄</td></tr>
+        <tr><td class="year">1294~1295</td><td>원이 탐라를 고려에 돌려줌. ‘제주’로 고치고 목(牧)을 둠</td></tr>
+        <tr><td class="year">1374</td><td>최영이 이끈 고려군이 목호의 난을 진압</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">조선: 관아와 유배의 섬</th></tr>
+        <tr><td class="year">1445</td><td>탐라 시절부터 남은 지배층 칭호 폐지</td></tr>
+        <tr><td class="year">1448</td><td>관덕정 건립(1480년 중수)</td></tr>
+        <tr><td class="year">1526</td><td>목사 이수동이 삼성혈에 돌담·홍문·비를 세움</td></tr>
+        <tr><td class="year">1578</td><td>유배 와 죽은 김정을 기리는 사당(충암사) 건립. 뒤의 귤림서원</td></tr>
+        <tr><td class="year">1653</td><td>네덜란드 선원 하멜 일행 제주 표착</td></tr>
+        <tr><td class="year">1840~1848</td><td>김정희의 대정현 유배</td></tr>
+        <tr><td class="year">1871 · 1892</td><td>서원 철폐령으로 귤림서원 훼철, 뒤에 그 자리에 오현단 마련</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">근현대: 헐림과 되살림</th></tr>
+        <tr><td class="year">1920년대</td><td>산지항 축항 공사(1926~)에 제주읍성 성돌을 씀. 일제강점기에 관아 건물 대부분 사라짐</td></tr>
+        <tr><td class="year">1945</td><td>광복 뒤 동문시장 형성(1954년 화재 뒤 지금 자리) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1963</td><td>관덕정 보물 지정</td></tr>
+        <tr><td class="year">1964</td><td>삼성혈 사적 지정</td></tr>
+        <tr><td class="year">1978</td><td>항파두리 정비, 항몽순의비 건립(1997년 사적)</td></tr>
+        <tr><td class="year">1980</td><td>산방산 해안에 하멜기념비 건립</td></tr>
+        <tr><td class="year">1991~2006</td><td>제주목 관아 터 발굴, 사적 지정(1993), 복원(2002년 1단계, 2006년 망경루)</td></tr>
+        <tr><td class="year">2007</td><td>서귀포 김정희 유배지 사적 지정</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/old-plaza.jpg" width="1920" height="1232" loading="lazy" alt="옛 흑백 사진 속 넓은 마당과 처마가 긴 관덕정">
+    <figcaption>1920년대의 관덕정과 앞마당. 파리외방전교회 자료의 옛 사진이다.
+      <span class="credit">사진: Paris Foreign Missions Society · 퍼블릭 도메인 · 1924</span></figcaption>
+  </figure>
+
+  <h3 id="s2-1">탐라에서 제주로 <span class="tag">해설의 줄기</span></h3>
+  <p class="col"><strong>무엇이:</strong> 섬의 독자적인 나라 탐라가 신라·고려와 관계를 맺다가 1105년 고을이 되고, 원 간섭기를 거쳐 ‘제주’가 되었다. <strong>왜:</strong> 고려의 지방 행정에 편입되었고, 삼별초 진압 뒤에는 원이 목마장으로 눈여겨보았다. <strong>지금 남은 것:</strong> 삼성혈의 제사, ‘탐라’라는 이름, 항파두리의 토성.</p>
+  <h3 id="s2-2">제주목 관아의 섬 <span class="tag">해설의 줄기</span></h3>
+  <p class="col"><strong>무엇이:</strong> 목사가 머무는 관아와 관덕정이 섬의 행정·군사 중심이 되었다. <strong>왜:</strong> 바다 건너 먼 섬을 중앙이 파견한 관리가 다스려야 했다. <strong>지금 남은 것:</strong> 원래 건물인 관덕정과, 발굴 뒤 복원한 관아 건물.</p>
+  <h3 id="s2-3">밖에서 온 사람들 <span class="tag">해설의 줄기</span></h3>
+  <p class="col"><strong>무엇이:</strong> 유배 온 선비와 표류해 온 서양인이 섬에 이야기를 남겼다. <strong>왜:</strong> 육지에서 멀리 떨어진 섬이라 유배지가 되었고, 바닷길 위에 있어 배가 표착했다. <strong>지금 남은 것:</strong> 오현단, 추사 유배지와 〈세한도〉, 하멜기념비.</p>
+  <h3 id="s2-4">헐리고 되살린 원도심</h3>
+  <p class="col"><strong>무엇이:</strong> 성벽과 관아가 일제강점기에 대부분 사라지고, 1990년대부터 관아를 복원했다. <strong>왜:</strong> 항만 공사와 도로 개설에 성돌이 쓰였고, 1991년 발굴로 관아의 배치를 확인할 수 있었다. <strong>지금 남은 것:</strong> 오현단 남쪽 성벽 일부, 복원된 제주목 관아.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 삼성혈과 탐라: 땅에서 솟은 시조</h3>
+  <p class="col">삼성혈은 품(品)자 모양으로 놓인 세 구멍이다. 위쪽에서 고을나, 왼쪽에서 양을나, 오른쪽에서 부을나가 솟았다고 전한다. 세 사람은 사냥하며 살다가 벽랑국(자료에 따라 일본국)에서 온 세 공주와 혼인하고, 공주들이 가져온 곡식 씨앗과 송아지·망아지로 농사를 짓기 시작했다. 사냥하던 섬에 농경과 목축이 들어온 이야기로 읽으면 쉽게 전달된다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">때</th><th scope="col">삼성혈에 더해진 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1526</th><td>목사 이수동: 구멍 둘레 돌담, 홍문, 혈비. 후손의 봄·가을 제사와 도민의 혈제</td></tr>
+        <tr><th scope="row">1698</th><td>삼을나를 모시는 사당(지금의 삼성전)</td></tr>
+        <tr><th scope="row">1849</th><td>숭보당 건립으로 지금 규모를 갖춤</td></tr>
+        <tr><th scope="row">지금</th><td>4월 10일·10월 10일 삼성전 춘추대제, 12월 10일 도민제인 건시대제</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/samseonghyeol.jpg" width="1920" height="1440" loading="lazy" alt="잔디밭에 낮은 돌기둥이 둥글게 둘러선 삼성혈">
+    <figcaption>삼성혈. 돌기둥 둘레 안쪽, 오목하게 꺼진 곳에 구멍이 있다.
+      <span class="credit">사진: Grapesurgeon · CC BY-SA 4.0 · 2026</span></figcaption>
+  </figure>
+  <p class="col">역사 기록 속 탐라는 백제와 가까이 지내다 662년 신라에 복속했고, 당·일본과도 교류했다. 고려 때 1105년 탐라군, 1153년 탐라현이 되었고, 지배층의 칭호인 성주·왕자는 상징으로 남다가 조선 1445년에 폐지되었다.</p>
+
+  <h3 id="s3-2">주제 2. 관덕정과 제주목 관아</h3>
+  <p class="col">관덕정은 1448년(세종 30) 목사 신숙청(안무사로 적은 자료도 있다)이 군사 훈련을 위해 세운 건물이다. 1480년 목사 양찬이 고쳐 지었고 그 뒤 여러 번 손보았으며, 지금 모습에는 1969년 보수가 들어 있다. 정면 5칸·측면 4칸의 팔작지붕 건물로 사방이 트였고, 안쪽 벽에는 벽화 7폭이 남아 있다. ‘관덕(觀德)’은 “활쏘기는 훌륭한 덕을 보는 것(射者所以觀盛德也)”이라는 글에서 따왔다.</p>
+  <p class="col">관아는 1434년 큰불로 모두 타서 다시 지었고, 일제강점기에 관덕정만 남기고 대부분 사라졌다. 1991년부터 발굴해 1993년 사적으로 지정했으며, 2002년까지 홍화각·연희각·우련당·귤림당 등을, 2006년에 2층 누각 망경루를 복원했다. 복원에 쓴 기와 5만여 장은 도민이 기부했다.</p>
+  <figure>
+    <img src="photos/mokgwana.jpg" width="1920" height="1238" loading="lazy" alt="위에서 내려다본 제주목 관아의 기와 건물들과 주변 도심, 멀리 바다">
+    <figcaption>위에서 본 제주목 관아. 도심 한가운데 낮은 기와집들이 되살아났고 멀리 바다가 보인다.
+      <span class="credit">사진: 한국학중앙연구원 · 공공누리 제1유형</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>돌하르방</h4>
+    <p>관덕정 둘레의 돌하르방은 제주읍성 성문 앞을 지키던 석상이 옮겨 온 것으로, 옛 이름 가운데 ‘옹중석’이 있다. 1754년 목사 김몽규 때 만들었다는 설은 20세기에 쓴 『탐라기년』에 근거해 이견이 있다 <span class="tag">확인</span>. 남아 있는 원래 돌하르방 수도 45~48기로 자료마다 다르다 <span class="tag">확인</span>. 돌 문화 이야기는 3편으로 넘긴다.</p>
+  </div>
+
+  <h3 id="s3-3">주제 3. 용두암과 용연</h3>
+  <p class="col">용두암은 용암이 흐르던 길의 벽이 파도에 깎여 나가며 용머리 모양으로 남은 바위로, 높이 약 10m다. 한라산 산신령의 옥구슬을 훔친 용이 화살을 맞고 바닷가에 떨어져 머리를 든 채 돌이 되었다는 이야기가 전한다. 동쪽으로 약 200m 떨어진 용연은 한천 하구의 깊은 못으로, 달밤 뱃놀이 ‘용연야범(龍淵夜泛)’이 영주십이경의 하나다. 조선 후기부터 이곳에서 뱃놀이와 시회가 열렸다. 두 곳은 함께 제주도 기념물(2001년)이다. 용암 지형 설명은 1편으로 넘긴다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/yongduam.jpg" width="1920" height="1280" loading="lazy" alt="바닷가에 용이 머리를 든 모양의 검은 바위">
+      <figcaption>용두암. 위쪽 전망 자리에서 보면 용머리 모양이 잘 드러난다.
+        <span class="credit">사진: 안범진 · CC BY-SA 4.0 · 2015</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/yongyeon.jpg" width="1920" height="1377" loading="lazy" alt="바위 절벽 사이의 짙푸른 못과 언덕 위 정자">
+      <figcaption>용연. 절벽 사이 못과 정자.
+        <span class="credit">사진: Jeju Olle Foundation · CC BY-SA 4.0 · 2021</span></figcaption>
+    </figure>
+  </div>
+
+  <h3 id="s3-4">주제 4. 제주성과 오현단: 유배가 남긴 배움</h3>
+  <p class="col">제주읍성은 1926년부터의 산지항 축항 공사에 성돌이 바다 매립용으로 쓰이는 등 크게 헐렸다. 원형에 가깝게 남은 곳은 오현단 남쪽 약 170m 구간이고, 그 밖에는 일부를 복원해 놓았다. 근대에 평지 성벽을 헌 점은 부산 동래읍성과 견줄 만하다.</p>
+  <figure>
+    <img src="photos/seongji.jpg" width="1920" height="1440" loading="lazy" alt="도로 옆에 높게 쌓인 검은 현무암 성벽">
+    <figcaption>제주성지. 검은 현무암으로 쌓은 성벽이 찻길 옆에 서 있다.
+      <span class="credit">사진: Abasaa · 퍼블릭 도메인 · 2014</span></figcaption>
+  </figure>
+  <p class="col">오현단은 다섯 어진 이를 기리는 제단이다. 1578년 김정의 사당에서 출발한 귤림서원이 1871년 서원 철폐령으로 헐리자, 1892년 제주 유림의 건의로 그 터에 제단을 마련했다. 위패 대신 작은 돌(조두석)이 놓여 있다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">인물</th><th scope="col">제주와의 인연</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">충암 김정</th><td>중종 때 제주에 유배되었다가 사약을 받음(유배 연도는 1520·1521년으로 갈림)</td></tr>
+        <tr><th scope="row">규암 송인수</th><td>제주목사를 지냄</td></tr>
+        <tr><th scope="row">청음 김상헌</th><td>1601년 역모 사건 때 안무어사로 파견</td></tr>
+        <tr><th scope="row">동계 정온</th><td>대정현에 유배</td></tr>
+        <tr><th scope="row">우암 송시열</th><td>1689년 제주에 유배, 서울로 압송되던 길에 정읍에서 사약을 받음</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">다섯 사람이 모두 유배객은 아니다. “유배 오거나 관리로 와서 제주에 학문의 자취를 남긴 다섯 사람”이라고 말해야 정확하다. 바위에 새긴 ‘증주벽립(曾朱壁立)’ 네 글자는 송시열의 글씨를 1856년에 새긴 것이다.</p>
+  <figure>
+    <img src="photos/ohyeondan.jpg" width="1024" height="768" loading="lazy" alt="검은 바위에 한자 네 글자가 새겨진 모습">
+    <figcaption>오현단의 ‘증주벽립’ 마애명. 오른쪽부터 읽는다.
+      <span class="credit">사진: Thddbwnd · CC BY-SA 3.0 · 2013</span></figcaption>
+  </figure>
+
+  <h3 id="s3-5">주제 5. 추사 김정희의 유배지</h3>
+  <p class="col">김정희(1786~1856)는 금석학을 일으키고 추사체를 완성한 학자이자 서화가다. 1840년 윤상도 옥사에 연루되어 대정현에 위리안치(집 둘레에 가시 울타리를 쳐 가두는 형벌)되었고 1848년에 풀려났다. 추사체는 이 유배기를 거치며 완성된 것으로 설명된다. 지금 보는 초가는 4·3 때 불탄 집터에 1984년 복원한 것이며, 2007년 사적이 되었다. 입구의 제주추사관은 건축가 승효상이 설계해 2010년 새로 지었다.</p>
+  <figure>
+    <img src="photos/chusa-house.jpg" width="1920" height="1280" loading="lazy" alt="현무암 돌담과 나무 대문 너머의 초가 여러 채">
+    <figcaption>복원한 추사 유배지의 초가.
+      <span class="credit">사진: Trainholic · CC BY-SA 4.0 · 2022</span></figcaption>
+  </figure>
+  <p class="col"><strong>〈세한도〉(1844).</strong> 유배 중인 스승에게 책을 구해 보내 준 제자, 역관 이상적에게 고마움의 뜻으로 그려 준 그림이다. 집 한 채와 소나무·잣나무만 남긴 과감한 생략이 특징이고, 추운 계절이 되어서야 변치 않는 나무를 알게 된다는 『논어』의 뜻을 담았다. 원본은 손창근 선생이 2020년 국립중앙박물관에 기증했다. 아래는 그림 부분과 글을 담은 평면 복제 사진이다.</p>
+  <figure>
+    <img src="photos/sehando.jpg" width="2400" height="643" loading="lazy" alt="긴 화면에 초가 한 채와 소나무, 잣나무를 그린 세한도와 발문">
+    <figcaption>김정희, 〈세한도〉, 1844.
+      <span class="credit">그림: 김정희 · 퍼블릭 도메인 (Wikimedia Commons)</span></figcaption>
+  </figure>
+
+  <h3 id="s3-6">주제 6. 항파두리 항몽 유적</h3>
+  <p class="col">삼별초는 1270년 고려 조정이 몽골과 화친하고 개경으로 돌아가는 데 반대해 일어났고, 진도를 거쳐 1271년 제주로 옮겨 항파두리에 성을 쌓았다. 1273년 4월 약 1만 3천 명의 여몽연합군이 총공격해 성이 함락되고 지휘자 김통정이 죽으면서 40년 항몽 전쟁이 끝났다. 성은 흙을 다져 쌓은 토성으로, 전체 둘레는 약 6km로 소개된다(외성 3.8km, 내성 750m로 나눠 말하는 자료도 있다 <span class="tag">확인</span>).</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/hangpaduri-monument.jpg" width="1920" height="1440" loading="lazy" alt="‘항몽순의비’ 한자가 새겨진 넓은 비석과 향로">
+      <figcaption>1978년 세운 항몽순의비.
+        <span class="credit">사진: Chipmunkdavis · CC BY-SA 4.0 · 2024</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/hangpaduri-wall.jpg" width="1920" height="1440" loading="lazy" alt="소나무 사이로 이어지는 풀 덮인 흙 성벽">
+      <figcaption>풀이 덮인 외성의 토성.
+        <span class="credit">사진: Chipmunkdavis · CC BY-SA 4.0 · 2024</span></figcaption>
+    </figure>
+  </div>
+  <div class="note col">
+    <h4>눈앞의 돌담은 고려 성이 아니다</h4>
+    <p>1978년 정비 때 내성을 돌성으로 재현했지만, 발굴 결과 원래 내성은 흙으로 쌓았고 재현한 것보다 컸다. 또 순의비에는 1970년대 정비 당시의 시선이 담겨 있으므로, “몽골에 끝까지 맞선 항쟁”과 “섬사람에게는 전쟁터가 된 일”을 함께 말하면 균형이 잡힌다(해설 제안).</p>
+  </div>
+
+  <h3 id="s3-7">주제 7. 하멜의 표착</h3>
+  <p class="col">1653년 8월 네덜란드 동인도회사의 배 스페르베르호가 풍랑에 난파해, 64명 가운데 28명이 숨지고 36명이 제주에 올랐다. 이들은 서울과 전라도에서 13년 넘게 억류되었고, 1666년 9월 8명이 일본 나가사키로 탈출해 1668년 네덜란드에 돌아갔다. 서기였던 하멜의 기록은 1668년 암스테르담에서 출간되어, 조선을 직접 겪고 쓴 서양인의 첫 책으로 알려졌다.</p>
+  <figure>
+    <img src="photos/hamel.jpg" width="1920" height="1280" loading="lazy" alt="‘하멜기념비’라 새긴 흰 석조 기념비">
+    <figcaption>산방산 해안의 하멜기념비(1980).
+      <span class="credit">사진: Sadopaul · CC BY 4.0 · 2025</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>“여기가 상륙한 곳”이라고 말하지 않는다</h4>
+    <p>기록의 상륙지는 ‘대정현 차귀진 아래 대야수 연변’이다. 기념비가 선 사계리 해안은 추정지이고, 대정읍 신도리 해안으로 보는 견해도 있다 <span class="tag">확인</span>. “하멜 표착을 기념하는 곳”이라고 소개한다.</p>
+  </div>
+
+  <h3 id="s3-8">주제 8. 동문시장</h3>
+  <p class="col">광복 직후인 1945년 무렵 생긴 제주의 대표적인 상설시장이다. 1954년 3월 화재 뒤 지금 자리에서 다시 일어섰다고 한다 <span class="tag">확인</span>. 관아와 성안의 옛 이야기를 들은 손님이 지금의 제주 사람이 먹고 파는 것을 보는 자리다. 옥돔·갈치 같은 해산물, 감귤, 오메기떡을 볼 수 있고, 저녁에는 야시장이 선다.</p>
+  <figure>
+    <img src="photos/dongmun.jpg" width="1920" height="1440" loading="lazy" alt="지붕 덮인 시장 골목에 늘어선 가게와 오가는 사람들">
+    <figcaption>동문시장 골목.
+      <span class="credit">사진: Grapesurgeon · CC BY-SA 4.0 · 2026</span></figcaption>
+  </figure>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">원도심은 남쪽의 삼성혈에서 시작해 바닷가의 용두암에서 끝내는 순서로 가정했다. 지점 사이 거리와 걷는 시간, 버스 이동 여부는 출장 전에 지도로 확인한다 <span class="tag">확인 필요</span>. ⑥·⑦은 시간이 있을 때 붙이는 서쪽 코스다.</p>
+
+  <h3 id="s4-1">① 삼성혈</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 나무숲 안 잔디밭의 돌기둥 둘레와 오목한 구멍 자리.</li>
+    <li><strong>이어지는 이야기:</strong> 세 신인과 세 공주, 탐라의 시작(3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “신화의 섬 탐라는 뒤에 중앙에서 관리가 오는 고을이 됩니다. 그 관리와 유배객의 흔적을 보러 성벽 쪽으로 가겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 오현단과 제주성지</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 줄지어 놓인 작은 조두석, ‘증주벽립’ 글자, 남쪽의 검은 성벽.</li>
+    <li><strong>이어지는 이야기:</strong> 다섯 인물과 귤림서원, 헐린 읍성(3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “이 성벽은 아주 일부만 남았습니다. 성안 사람들의 장터였던 곳 대신, 지금 사람들의 장터를 지나가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 동문시장</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 번호가 붙은 출입구와 지붕 덮인 골목, 감귤·해산물 가게.</li>
+    <li><strong>이어지는 이야기:</strong> 광복 뒤 생긴 시장(3절 주제 8). 해녀 이야기는 3편.</li>
+    <li><strong>다음 자리로:</strong> “시장에서 서쪽으로 가면 조선 시대 제주의 중심, 목사가 일하던 관아가 나옵니다.” 번호 출입구를 재집결 장소로 정한다.</li>
+  </ul>
+
+  <h3 id="s4-4">④ 관덕정과 제주목 관아</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 사방이 트인 관덕정, 돌하르방, 복원한 관아와 2층 망경루.</li>
+    <li><strong>이어지는 이야기:</strong> 활쏘기와 ‘관덕’, 원래 건물과 복원 건물의 차이, 기와 헌납(3절 주제 2). 여는 질문에 답하는 자리다.</li>
+    <li><strong>다음 자리로:</strong> “섬의 중심에서 바다 쪽으로 가면 용의 전설이 있는 해안이 나옵니다.”</li>
+  </ul>
+  <p class="col">관덕정 앞 광장은 1947년 3·1절 발포 사건이 일어난 곳이기도 하다. 이 이야기는 2편(4·3)에서 준비해 한두 문장만 건넨다.</p>
+
+  <h3 id="s4-5">⑤ 용연과 용두암</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 절벽 사이의 못과 구름다리, 바다를 향해 머리를 든 바위.</li>
+    <li><strong>이어지는 이야기:</strong> 용연야범과 용 전설(3절 주제 3).</li>
+    <li><strong>마무리:</strong> “땅에서 사람이 솟고, 용이 바위가 된 섬입니다. 그 사이에 관리와 유배객과 장터의 시간이 쌓였습니다.”</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 항파두리 항몽 유적(선택, 애월)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 항몽순의비, 풀 덮인 토성, 전시관.</li>
+    <li><strong>이어지는 이야기:</strong> 삼별초와 원 간섭기, 목마장(2절, 3절 주제 6).</li>
+    <li><strong>다음 자리로:</strong> “고려의 마지막 항전지를 보았으니, 이제 조선의 유배지가 있는 남서쪽으로 갑니다.”</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 추사 유배지와 하멜기념비(선택, 대정·안덕)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 돌담 안의 초가와 추사관, 산방산 아래 기념비.</li>
+    <li><strong>이어지는 이야기:</strong> 위리안치와 〈세한도〉, 하멜의 13년(3절 주제 5·7). 산방산·용머리해안 지형은 1편.</li>
+    <li><strong>마무리:</strong> “한 사람은 갇혀서 글씨와 그림을 남겼고, 한 사람은 갇혀 지낸 기록을 남겼습니다.”</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “땅에서 솟은 세 사람의 섬은 어떻게 ‘제주’가 되었을까?”에 1분 동안 소리 내어 답한 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>고·양·부 세 시조 신화를 가진 탐라는 독자적인 나라였다가 662년 신라에 복속했고, 1105년 고려의 탐라군이 되었다. 1273년 삼별초 진압 뒤 원이 직접 다스리다가 1294년 돌려주자 고려가 이름을 ‘제주’로 고치고 목사를 보냈다. 조선 시대에는 관덕정과 목 관아가 섬의 중심이었다. (근거: 2절, 3절 주제 1·2·6)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“제주는 원래 ‘탐라’라는 이름의 나라였습니다. 이곳 사람들은 세 시조가 바다를 건너온 것이 아니라 땅에서 솟았다고 이야기합니다. 오늘은 그 구멍에서 출발해, 섬이 고려의 고을이 되고 조선의 관아와 유배지가 되기까지를 걸어서 따라가 보겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설(관덕정 앞)</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“지금 보시는 벽 없는 건물이 관덕정입니다. 1448년에 병사들의 훈련을 위해 세웠고, ‘관덕’은 활쏘기를 보면 그 사람의 덕을 알 수 있다는 옛 글에서 온 말입니다. <span class="tag">줄일 때 생략</span> 안쪽 위를 보시면 벽화가 남아 있습니다.</p>
+    <p>제주는 처음부터 육지의 한 고을은 아니었습니다. 탐라라는 나라였다가 1105년 고려의 군이 되었고, 원나라 간섭기를 거쳐 ‘제주’라는 이름의 고을이 되었습니다. <span class="tag">줄일 때 생략</span> 그 사이에는 삼별초가 서쪽 항파두리에서 몽골에 맞서 싸운 일도 있었습니다.</p>
+    <p>조선 시대에는 임금이 보낸 목사가 바로 이 옆 관아에서 섬을 다스렸습니다. 일제강점기에 관아 건물은 거의 다 사라지고 관덕정만 남았습니다. 지금 보이는 관아는 터를 발굴한 뒤 되살린 것인데, 기와 5만여 장을 제주 도민들이 한 장씩 보탰습니다.</p>
+    <p><span class="tag">줄일 때 생략</span> 바다 건너 먼 섬이라 이곳은 유배지이기도 했습니다. 추사 김정희는 남서쪽 대정에서 8년 남짓 갇혀 지내며 〈세한도〉를 그렸습니다.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>세 구멍에서 정말 사람이 나왔나요?</td><td>고·양·부 씨의 시조 신화입니다. 후손과 도민이 지금도 제사를 지냅니다.</td><td>세 공주는 어디서 왔나? → 벽랑국이라 하며, 일본국으로 적은 기록도 있다(3절 주제 1).</td></tr>
+        <tr><td>관덕정이 원래 건물인가요?</td><td>1448년에 세워 여러 번 고친 건물로, 제주에서 가장 오래된 건축물로 소개됩니다. 뒤의 관아는 복원입니다.</td><td>왜 벽이 없나? → 활쏘기와 훈련을 위한 건물이다.</td></tr>
+        <tr><td>돌하르방은 언제, 왜 만들었나요?</td><td>읍성 문 앞의 수호 석상이었습니다.</td><td>연대는? → 1754년설이 있으나 근거가 20세기 문헌이라 이견이 있다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>왜 제주로 유배를 보냈나요?</td><td>바다 건너 가장 먼 곳이라 중앙 정치와 떼어 놓기에 알맞았습니다(일반적 설명).</td><td>누가 왔나? → 김정, 정온, 송시열, 김정희.</td></tr>
+        <tr><td>〈세한도〉 원본을 여기서 볼 수 있나요?</td><td>원본은 국립중앙박물관 소장품입니다. 전시 여부는 박물관에 확인합니다.</td><td>누구에게 준 그림? → 제자인 역관 이상적.</td></tr>
+        <tr><td>하멜이 처음 도착한 곳이 어디예요?</td><td>대정 일대 해안입니다. 정확한 지점은 설이 갈립니다.</td><td>몇 명이 살았나? → 64명 중 36명.</td></tr>
+        <tr><td>용두암 용은 어쩌다 돌이 됐나요?</td><td>산신령의 옥구슬을 훔치다 화살을 맞았다는 전설이 있습니다.</td><td>실제로는? → 용암 지형이 파도에 깎인 것이다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-5">부산과 견주기</h3>
+  <p class="col">부산 손님이나 부산을 거쳐 온 손님에게는 “동래읍성처럼 제주읍성도 근대에 헐려 일부만 남았다”는 비교가 쉽다. 동래 이야기는 동래 편을 본다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">원도심 ①~⑤를 3시간으로 잡은 것은 가정이다. 실제 걷는 시간과 주차 위치에 따라 달라진다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 3시간(가정)</th><th scope="col">20분 단축</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>① 40분 → ② 20분 → ③ 40분 → ④ 50분 → ⑤ 30분</td><td>② 오현단을 차창 설명으로 바꾸거나 건너뛴다. 시장 시간은 줄이되 ④는 지킨다</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>④ 관덕정 앞</td><td>④에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>오현 다섯 사람 각각, 벽화, 삼성혈 연혁, 용연야범</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">고를 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>짧은 시간·공항 대기</td><td>④ 관덕정, ⑤ 용두암, ③ 시장</td><td>섬의 중심과 전설 하나, 먹거리</td></tr>
+        <tr><td>신화·고대사</td><td>① 삼성혈, 국립제주박물관</td><td>탐라</td></tr>
+        <tr><td>서예·미술·인문(일본·중화권 한자 문화권 손님 포함)</td><td>⑦ 추사 유배지, ② 오현단</td><td>〈세한도〉, 마애명</td></tr>
+        <tr><td>전쟁사·몽골</td><td>⑥ 항파두리</td><td>삼별초, 목마장</td></tr>
+        <tr><td>서양 손님·네덜란드</td><td>⑦ 하멜기념비</td><td>하멜의 표착과 기록</td></tr>
+        <tr><td>음식·쇼핑</td><td>③ 동문시장</td><td>감귤, 해산물, 야시장</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">이동</h3>
+  <ul class="col">
+    <li>부산에서 제주까지는 김해공항 항공편이 기본이다. 부산에서 오는 길은 1편 자연유산(jeju-nature) 6절을 본다.</li>
+    <li>원도심과 용두암은 제주공항에서 가까워 도착일이나 출발일 일정에 넣기 좋다. 차량 소요시간은 교통 상황에 따라 달라 지도에서 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>⑥ 항파두리는 공항 서쪽 애월, ⑦ 추사 유배지·하멜기념비는 섬 남서쪽이다. 두 곳은 원도심과 같은 반나절에 넣지 않고 서부 일정에 붙인다.</li>
+  </ul>
+
+  <h3 id="s6-4">하차·재집결·우천</h3>
+  <ul class="col">
+    <li>원도심은 도로가 좁고 대형버스 정차 자리가 제한적이다(가정). 하차·승차 지점을 기사와 미리 정한다 <span class="tag">확인 필요</span>.</li>
+    <li>동문시장은 출입구가 여러 곳이다. 들어간 출입구 번호를 사진으로 찍게 하고 같은 번호에서 모인다.</li>
+    <li>비 오는 날은 삼성혈·용두암 시간을 줄이고 지붕 있는 동문시장과 국립제주박물관(화~일 09:00~18:00, 월 휴관으로 안내)을 대안으로 둔다.</li>
+    <li>화장실은 제주목 관아 안에 있다. 식사는 동문시장 일대에서 해결하기 쉽다. 단체 식당과 다른 지점의 화장실은 확인 필요 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-5">운영 정보</h3>
+  <p class="col">확인일은 모두 2026년 12월 10일이다. 관광정보 모음 사이트로만 확인한 항목은 방문 전에 시설에 직접 확인한다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">삼성혈</th><td>09:00~18:00(매표 17:30 마감, 1월 1일·설·추석은 10:00부터), 연중무휴. 어른 4,000원·청소년 2,500원·어린이 1,500원(10인 이상 3,000·2,000·1,000원). 삼성로 22, 064-722-3315. 확인처: ktriptips(한국관광공사 정보 전재) <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">제주목 관아</th><td>09:00~18:00, 연중무휴. 어른 1,500원·청소년 800원·어린이 400원. 5~10월 야간 개장(18:00~21:00, 무료, 요일은 수~일 안내) <span class="tag">확인</span>. 관덕로 25, 064-710-6717. 확인처: 한국관광공사 영문·ktriptips</td></tr>
+        <tr><th scope="row">용두암·용연</th><td>야외, 무료. 개방시간(24시간 안내와 05:30~24:00 안내가 엇갈림)과 주차요금 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">동문시장</th><td>야시장 18:00~24:00 안내가 많고, 하절기 19:00부터라는 안내도 있다. 점포마다 다름 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">오현단·성지</th><td>관람시간·요금 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">항파두리</th><td>09:00~18:00(10:00~17:00 안내도 있음), 무료로 안내 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">추사 유배지·추사관</th><td>09:00~18:00(입장 17:30), 월요일 휴관, 무료. 대정읍 추사로 44. 확인처: 여행 블로그 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">하멜기념비</th><td>산방산 해안(안덕면 사계리). 주차·접근 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <p class="col">시설 이름은 한국관광공사 영문 안내에서 흔히 쓰는 표기를 따랐다. 설명어는 해설용으로 풀어 쓴 것이다.</p>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>탐라(국)</td><td>Tamna (Tamna Kingdom)</td></tr>
+        <tr><td>삼성혈</td><td>Samseonghyeol Shrine (“three clan holes”)</td></tr>
+        <tr><td>시조 신화</td><td>Founding myth of the three clans</td></tr>
+        <tr><td>제주목 관아</td><td>Jeju-mok Government Office</td></tr>
+        <tr><td>관덕정</td><td>Gwandeokjeong Pavilion</td></tr>
+        <tr><td>돌하르방</td><td>Dolhareubang (stone grandfather)</td></tr>
+        <tr><td>용두암 · 용연</td><td>Yongduam Rock · Yongyeon Pond</td></tr>
+        <tr><td>오현단</td><td>Ohyeondan Altar (altar to five worthies)</td></tr>
+        <tr><td>제주읍성</td><td>Jeju walled town</td></tr>
+        <tr><td>유배 · 위리안치</td><td>Exile · Confinement behind a thorn hedge</td></tr>
+        <tr><td>〈세한도〉</td><td>Sehando (Winter Scene)</td></tr>
+        <tr><td>삼별초</td><td>Sambyeolcho (Three Elite Patrols)</td></tr>
+        <tr><td>항파두리 항몽 유적</td><td>Historic Site of Anti-Mongolian Struggle in Hangpadu-ri</td></tr>
+        <tr><td>하멜 표류기</td><td>Hamel’s Journal</td></tr>
+        <tr><td>동문시장</td><td>Dongmun Traditional Market</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 삼성혈 신화의 줄거리는?</summary>
+    <p>고을나·양을나·부을나가 땅의 구멍에서 솟아 사냥하며 살다가, 곡식 씨앗과 송아지·망아지를 가져온 세 공주와 혼인해 농경을 시작했다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>2. 관덕정은 언제, 무엇을 위해 세웠고 이름의 뜻은?</summary>
+    <p>1448년 군사 훈련을 위해 세웠다. 활쏘기로 훌륭한 덕을 본다는 글에서 이름을 따왔다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>3. 오현은 누구이고, 모두 유배객인가?</summary>
+    <p>김정·송인수·김상헌·정온·송시열. 모두 유배객은 아니다. 송인수는 목사, 김상헌은 안무어사로 왔다. (근거: 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>4. 삼별초가 제주에 온 해와 끝난 해, 그 뒤 섬에는 무슨 일이?</summary>
+    <p>1271년에 와서 1273년에 패했다. 이후 원이 직접 다스리며 목마장을 두었고, 1294년 고려에 돌려주었으며, 1374년 최영이 목호의 난을 진압했다. (근거: 2절, 3절 주제 6)</p>
+  </details>
+  <details class="col">
+    <summary>5. 〈세한도〉는 언제, 누구에게, 왜 그려 주었나?</summary>
+    <p>1844년 유배지에서, 변함없이 책을 구해 보내 준 제자 이상적에게 고마움을 담아 그려 주었다. (근거: 3절 주제 5)</p>
+  </details>
+  <details class="col">
+    <summary>6. 하멜 표착지를 소개할 때 조심할 점은?</summary>
+    <p>산방산 해안의 기념비 자리는 추정지다. 기록은 대정현 차귀진 아래라고 하며 신도리설도 있어, 상륙 지점으로 단정하지 않는다. (근거: 3절 주제 7)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 확인했다. 주장별 상세 목록은 같은 폴더의 research-notes.md에 있다. 국가유산포털 원문은 이번에 직접 열람하지 못했고, 지정 사항은 아래 백과사전·보도로 확인했다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>삼성혈 신화·연혁·제사·사적 지정</td><td><a href="https://encykorea.aks.ac.kr/Article/E0026674">한국민족문화대백과사전 ‘삼성혈’</a></td></tr>
+        <tr><td>탐라 연혁(662, 1105, 1153, 1445)</td><td><a href="https://encykorea.aks.ac.kr/Article/E0058815">대백과 ‘탐라국’</a></td></tr>
+        <tr><td>원 간섭기, ‘제주’ 개칭, 목마장, 목호의 난</td><td><a href="https://encykorea.aks.ac.kr/Article/E0070577">대백과 ‘탐라만호부’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0018751">‘목호의 난’</a></td></tr>
+        <tr><td>관덕정 건립·구조·벽화·이름·보물 지정</td><td><a href="https://encykorea.aks.ac.kr/Article/E0004770">대백과 ‘제주 관덕정’</a></td></tr>
+        <tr><td>제주목 관아 화재·훼철·발굴·복원·기와 헌납</td><td><a href="https://www.jjan.kr/article/20240513580253">전북일보 ‘제주목 관아와 관덕정’(2024)</a></td></tr>
+        <tr><td>돌하르방</td><td><a href="https://m.seoul.co.kr/news/2025/06/20/20250620020001">서울신문(2025. 6. 20.)</a> · <a href="https://www.jibs.co.kr/news/articles/articlesDetail/27432">JIBS 보도</a></td></tr>
+        <tr><td>용연·용두암</td><td><a href="https://encykorea.aks.ac.kr/Article/E0074975">대백과 ‘용연·용두암’</a></td></tr>
+        <tr><td>제주읍성 훼손과 남은 성벽</td><td><a href="https://encykorea.aks.ac.kr/Article/E0051446">대백과 ‘제주성지’</a></td></tr>
+        <tr><td>오현단·귤림서원·오현</td><td><a href="https://encykorea.aks.ac.kr/Article/E0038611">대백과 ‘오현단’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0030898">‘송시열’</a></td></tr>
+        <tr><td>김정희 유배·추사체·세한도</td><td><a href="https://encykorea.aks.ac.kr/Article/E0010428">대백과 ‘김정희’</a></td></tr>
+        <tr><td>유배지 사적·복원·추사관</td><td><a href="https://dh.aks.ac.kr/Edu/wiki/index.php/%EC%A0%9C%EC%A3%BC_%EC%B6%94%EC%82%AC%EA%B4%80">한국학 위키 ‘제주 추사관’</a></td></tr>
+        <tr><td>세한도 기증</td><td><a href="https://v.daum.net/v/20240617050036535">언론 보도(손창근 별세, 2024)</a></td></tr>
+        <tr><td>삼별초·항파두리</td><td><a href="https://encykorea.aks.ac.kr/Article/E0026606">대백과 ‘삼별초’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0051473">‘제주 항파두리 항몽유적지’</a></td></tr>
+        <tr><td>하멜 표착·억류·기념비</td><td><a href="https://encykorea.aks.ac.kr/Article/E0060599">대백과 ‘하멜표류기’</a> · <a href="https://www.jnuri.net/mobile/article.html?no=67885">제주의소리 계열 연재(신도리)</a></td></tr>
+        <tr><td>동문시장</td><td><a href="https://www.ytn.co.kr/_ln/0126_201607111158550700">YTN(2016)</a> · <a href="https://en.wikipedia.org/wiki/Jeju_Dongmun_Traditional_Market">영어 위키백과</a>(1954년 화재)</td></tr>
+        <tr><td>영문 명칭·관아 운영</td><td><a href="https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=91122">VisitKorea ‘Jeju-mok Government Office’</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">모두 Wikimedia Commons에서 받아 크기만 줄였다(자르지 않음). 원본 크기와 내려받은 주소는 photo-sources.json에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>관덕정</td><td>Abasaa</td><td><a href="https://commons.wikimedia.org/wiki/File:Gwandeokjeong_01.JPG">퍼블릭 도메인</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Gwandeokjeong_01.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>옛 관덕정과 마당</td><td>Paris Foreign Missions Society</td><td><a href="https://commons.wikimedia.org/wiki/File:Grand%27place_de_Quelpaert,_Maison_Commune_de_la_ville_de_Tjyeitjyou.jpg">퍼블릭 도메인</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Grand%27place_de_Quelpaert,_Maison_Commune_de_la_ville_de_Tjyeitjyou.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>제주목 관아 전경</td><td>한국학중앙연구원</td><td><a href="http://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EC%A0%9C%EC%A3%BC%EB%AA%A9_%EA%B4%80%EC%95%84_%EC%A0%84%EA%B2%BD.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>삼성혈</td><td>Grapesurgeon</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Samseonghyeol_2026_03.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>용두암</td><td>안범진</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EC%9A%A9%EB%91%90%EC%95%94.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>용연</td><td>Jeju Olle Foundation</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Jejuolle-route-17(4).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>제주성지</td><td>Abasaa</td><td><a href="https://commons.wikimedia.org/wiki/File:Jeju_Fortress_Site_11.JPG">퍼블릭 도메인</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Jeju_Fortress_Site_11.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>증주벽립 마애명</td><td>Thddbwnd</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:The_Letters_engraved_on_stone_in_Ohyeondan_Altar.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>추사 유배지 초가</td><td>Trainholic</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Kim_Jeong-hui%27s_Home_in_Exile.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>세한도</td><td>Kim Jeong-hui</td><td><a href="https://commons.wikimedia.org/wiki/File:Sehando.jpg">퍼블릭 도메인</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Sehando.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>항몽순의비</td><td>Chipmunkdavis</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Historic_Site_of_Anti-Mongolian_Struggle_monument.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>항파두리 토성</td><td>Chipmunkdavis</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Historic_Site_of_Anti-Mongolian_Struggle_outer_wall_with_tree.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>하멜기념비</td><td>Sadopaul</td><td><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Hamel_monument_(2025-01).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>동문시장</td><td>Grapesurgeon</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Jeju_Dongmun_Traditional_Market_05.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 제주 원도심·역사</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

@@ -1,7 +1,7 @@
 // 한 번 연 페이지·사진을 휴대폰에 저장해 두고, 인터넷이 끊기면 저장본을 보여 준다.
 // 페이지는 인터넷을 먼저(새 내용 우선), 사진·글꼴은 저장본을 먼저 쓴다.
 // '이 코스 미리 저장'으로 담은 것은 guide-saved에 따로 있고, 새 판이 올라와도 지우지 않는다.
-const CACHE = 'guide-mxhd6mgj';
+const CACHE = 'guide-mxhdkt7e';
 const SAVED = 'guide-saved';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil((async () => {
