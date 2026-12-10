@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="changwon-jinhae">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgx6ckh">
+<script src="../app/data.js?v=mxgx6ckh" defer></script>
+<script src="../app/app.js?v=mxgx6ckh" defer></script>
+<title>창원 진해(군항과 벚꽃) 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 진해 자료는 오륙도·DDP 자료와 같은 틀. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">창원 진해(군항과 벚꽃)</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="changwon-jinhae">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q">일제가 계획한 군항도시는 어떻게 벚꽃 축제의 도시가 되었을까?</h1>
+  <p class="g-lede">머리 사진에서 길 양쪽 벚나무 가지가 맞닿아 만든 터널이다. 이 길의 나무가 어디서 왔는지, 누가 언제 심었는지를 따라가면 진해의 두 얼굴, 곧 군항도시와 벚꽃 도시가 한 이야기로 이어진다. 진해는 이 나무들이 있기 전에 먼저 군함이 드나들 항구를 위해 계획된 도시였다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>1910~1912년: 일본이 군항 기지와 함께 로터리 중심의 계획 시가지를 만들었다.</span></summary><p>중원·북원·남원 세 로터리가 뼈대다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1946년: 1월 17일 진해에 해군병학교가 문을 열었다.</span></summary><p>1949년 1월 해군사관학교로 이름을 바꿨다. 해방 뒤 진해는 해군 도시가 되었다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1952년 4월 13일: 북원로터리에 이순신 장군 동상을 세우고 추모제를 열었다.</span></summary><p>이 추모제가 1963년 진해군항제의 시작이다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>벚나무: 일제 때 심은 벚나무를 해방 뒤 많이 베었고, 1960년대에 다시 심었다.</span></summary><p>2023년 전수조사에서 진해 벚나무의 96%가 일본 재배종 소메이요시노였다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 진해는 일제가 군항으로 계획한 도시를 해군이 이어받고, 이순신 추모제와 벚꽃이 겹쳐 오늘의 군항제 도시가 된 곳이다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 부산 근교 · 창원</p>
+  <h1>창원 진해(昌原 鎭海)<small>군항으로 계획된 도시, 벚꽃으로 알려진 봄</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1920" height="1280" alt="양쪽에서 가지를 뻗은 벚나무가 길 위를 덮은 진해의 벚꽃길">
+    <figcaption>벚나무가 길을 덮은 진해의 벚꽃길(2016년 4월 2일). 원본 설명에 정확한 위치는 없다.
+      <span class="credit">사진: Alexey Komarov · CC BY-SA 4.0 · 2016</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 설명이 달라 현장에서 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 계획도시의 구조, 해방 뒤 해군 도시로의 이어짐, 1952년 이순신 장군 추모제에서 군항제로 이어진 경위, 진해 벚나무의 내력과 왕벚나무 원산지 논쟁으로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">진해는 경상남도 창원시 진해구, 진해만 안쪽에 있는 도시다. 러일전쟁 때 일본이 진해만을 점령하고 군항 기지를 만들기 시작했고, 1910년대 초에 로터리를 중심으로 도로가 퍼지는 계획 시가지를 조성했다. 해방 뒤에는 대한민국 해군의 중심 기지가 되었고, 해군사관학교와 해군기지가 지금도 있다. 봄이 되면 군항제가 열려 해마다 200만 명 넘게 찾는다고 소개되는 벚꽃 명소가 된다. 이 자료는 군항제 기간뿐 아니라 평소 방문에도 쓸 수 있게 정리했다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>경상남도 창원시 진해구. 부산에서 자가용으로 평소 약 30분이라는 안내가 있다(교통은 6절)</td></tr>
+        <tr><th scope="row">도시의 성격</th><td>1910~1912년 일본이 군사 전진기지로 만든 한국 최초의 계획도시(언론 보도). 시가지 평면이 지금까지 남아 2021년 국가등록문화유산이 됨</td></tr>
+        <tr><th scope="row">지금의 얼굴</th><td>해군사관학교와 해군진해기지사령부가 있는 해군 도시, 봄 군항제와 벚꽃 명소</td></tr>
+        <tr><th scope="row">군항제 2026</th><td>2026년 3월 27일~4월 5일(한국관광공사 영문 안내). 제64회라는 블로그 정리가 있다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">함께 볼 곳</th><td>중원로터리와 북원로터리, 여좌천 로망스다리, 경화역 공원, 제황산공원·진해탑, 해군사관학교(개방 때)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">군항도시의 형성</th></tr>
+        <tr><td class="year">1904. 2.</td><td>러일전쟁. 일본이 진해만을 점령하고 군항 기지 건설을 시작(서울신문이 정리한 다케쿠니 도모야스 연구)</td></tr>
+        <tr><td class="year">1910~1912</td><td>군항 시설 공사와 계획 시가지 조성. 중원·북원·남원 로터리 중심의 방사형 구조</td></tr>
+        <tr><td class="year">1912. 1. 1.</td><td>진해면 설치</td></tr>
+        <tr><td class="year">1912. 10.</td><td>진해우체국 준공(10월 25일. 1월 25일로 적은 자료도 있음 <span class="tag">확인</span>). 러시아풍 단층 목조</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">해방 뒤: 해군 도시</th></tr>
+        <tr><td class="year">1945. 11. 11.</td><td>해방병단 창설(손원일)</td></tr>
+        <tr><td class="year">1946. 1. 17.</td><td>진해에 해군병학교 설립. 1949년 1월 해군사관학교로 개칭, 1953년부터 4년제</td></tr>
+        <tr><td class="year">1950</td><td>6·25전쟁 때 국군·UN군 해군기지로 쓰이며 해군의 중심 기지가 됨</td></tr>
+        <tr><td class="year">1952. 4. 13.</td><td>북원로터리에 이순신 장군 동상을 세우고 추모제를 지냄. 이후 1962년까지 해마다 4월 추모제전</td></tr>
+        <tr><td class="year">1955. 9. 1.</td><td>진해읍이 진해시로 승격</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">군항제와 벚꽃 도시</th></tr>
+        <tr><td class="year">1963</td><td>축제 형식의 제1회 진해군항제</td></tr>
+        <tr><td class="year">1960년대</td><td>벚나무를 다시 심음. 재일동포가 1966년 11월 묘목 1만 그루를 보냈다는 연구가 있음 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2010</td><td>창원·마산·진해가 통합창원시로 합쳐져 진해구가 됨 <span class="tag">확인 필요</span></td></tr>
+        <tr><td class="year">2018</td><td>국립수목원, 제주 자생 왕벚나무의 유전체를 해독하고 소메이요시노와 별개의 식물이라 발표(언론 보도)</td></tr>
+        <tr><td class="year">2020~2022</td><td>코로나19로 군항제 개최 중단(한국어 위키백과) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2021. 11. 4.</td><td>‘진해 근대역사문화공간’ 국가등록문화재 최종 등록</td></tr>
+        <tr><td class="year">2023</td><td>진해 벚꽃길 벚나무 전수조사 보도. 96%가 소메이요시노</td></tr>
+        <tr><td class="year">2026. 3. 27.~4. 5.</td><td>군항제(한국관광공사 안내)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">1904~1912 군항을 위한 계획도시</h3>
+  <p class="col"><strong>무엇이:</strong> 일본이 진해만을 점령하고 군항 시설과 함께 계획 시가지를 만들었다. <strong>왜:</strong> 러일전쟁 뒤 군사 전진기지가 필요해서다. <strong>지금 남은 것:</strong> 중원·북원·남원 로터리를 잇는 도로의 짜임, 진해우체국과 해군 시설 같은 근대 건물. 해군기지가 들어서 군사보호구역으로 묶인 덕에 개발이 제한되어 옛 모습이 남았다고 보도는 설명한다. <strong>해설의 줄기:</strong> 벚꽃 길을 걷는 이 도시는 처음부터 군항으로 설계되었다. 3절 주제 1.</p>
+
+  <h3 id="s2-2">1946~1952 해군 도시와 이순신 추모</h3>
+  <p class="col"><strong>무엇이:</strong> 해방 뒤 해군이 이 도시를 이어받아 해군병학교(훗날 해군사관학교)를 열고, 1952년 북원로터리에 이순신 장군 동상을 세웠다. <strong>왜:</strong> 6·25전쟁 중 국난 극복의 뜻을 모아 세운 전국 최초의 충무공 동상이라고 소개된다. <strong>지금 남은 것:</strong> 북원로터리의 동상(창원시 근대건조물 제1호), 해군사관학교와 해군기지. 3절 주제 1·2.</p>
+
+  <h3 id="s2-3">1963 군항제의 시작</h3>
+  <p class="col"><strong>무엇이:</strong> 1952년부터 해군진해통제부가 해마다 4월에 추모제전을 지냈고, 1963년부터 축제 형식의 군항제가 되었다. <strong>왜:</strong> 이순신 추모와 호국정신 선양이 먼저였고, 벚꽃 구경이 축제의 얼굴이 된 것은 그 뒤다. <strong>지금 남은 것:</strong> 이충무공 추모대제와 군악의장 행사가 벚꽃 행사 곁에 있다. 3절 주제 2.</p>
+
+  <h3 id="s2-4">해방 뒤~1960년대 벚나무를 베고 다시 심다</h3>
+  <p class="col"><strong>무엇이:</strong> 일제 때 심은 벚나무를 해방 직후 많이 베었고, 1960년대에 제주산 왕벚나무로 다시 심겠다는 계획 아래 묘목을 들여왔다. <strong>왜:</strong> 벚꽃을 일본의 상징으로 보는 시선과, 제주에 한국 자생 왕벚나무가 있다는 인식이 맞섰기 때문이다. <strong>지금 남은 것:</strong> 길가의 벚나무 대부분은 소메이요시노라는 조사 결과. 3절 주제 3·4.</p>
+
+  <h3 id="s2-5">2021~2026 문화유산과 변화</h3>
+  <p class="col"><strong>무엇이:</strong> 2021년 진해 근대역사문화공간이 국가등록문화재가 되었고, 2026년 7월에는 국방부가 육·해·공군 사관학교를 합쳐 대전에 국군사관학교를 신설한다는 방안이 보도되어 해군사관학교의 진해 존속이 논란이 되었다. <strong>지금 남은 것:</strong> 근대 건물과 도시 구조는 보존 대상이고, 해군사관학교 이전은 확정 여부를 확인해야 한다 <span class="tag">확인 필요</span>. 3절 주제 1·2.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 군항도시의 설계: 로터리와 근대 건물</h3>
+  <p class="col">진해는 일본이 군항과 도로, 시가지를 계획적으로 조성한 한국 최초의 근대 계획도시로 소개된다. 중원로터리, 북원로터리, 남원로터리 세 로터리를 큰 중심으로 도로가 방사형으로 퍼진다. 로터리마다 갈라지는 도로 수는 자료에 따라 다르게 적혀 있어(8개로 적은 기사 등) 숫자를 단정하지 않는다 <span class="tag">확인</span>.</p>
+  <figure>
+    <img src="photos/cherry-street.jpg" width="1920" height="1280" loading="lazy" alt="한쪽에 흰 울타리가 있고 벚나무가 길을 덮은 진해의 길">
+    <figcaption>벚나무가 길 위를 덮은 진해의 한 구간(2016). 도로가 로터리에서 퍼지는 도시 구조와 가로수가 이 도시의 풍경을 만든다.
+      <span class="credit">사진: Alexey Komarov · CC BY-SA 4.0 · 2016</span></figcaption>
+  </figure>
+  <p class="col">남은 근대 건물을 국가유산청 자료(2026-12-10 확인)로 정리하면 아래와 같다. 2021년 이후 문화유산 지정번호를 쓰지 않는 체계로 바뀌었으나, 등록문화유산은 관리번호로 구분되어 번호를 함께 적는다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">대상</th><th scope="col">종목</th><th scope="col">알아 둘 점</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">창원 진해우체국</th><td>사적(옛 지정번호 제291호)</td><td>1912년 준공, 러시아풍 단층 목조. 우체국 기능은 2000년까지라고 보도됨. 지금 우체국 업무를 보는 건물과 다른 옛 건물이다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">진해 근대역사문화공간</th><td>국가등록문화유산(제820호)</td><td>대천동·화천동 일원 약 7만 1,531㎡. 2021년 11월 4일 최종 등록. 구 태백여인숙, 흑백다방, 육각집, 일광세탁 등 개별 건물이 하위 번호로 묶임</td></tr>
+        <tr><th scope="row">진해역</th><td>국가등록문화유산(제192호)</td><td>여좌천 벚꽃길 출발점 쪽</td></tr>
+        <tr><th scope="row">구 진해해군통제부 병원장 사택</th><td>국가등록문화유산(제193호)</td><td>1938년 병원장 사택으로 지은 건물, 지금은 음식점으로 쓰인다고 보도됨 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">구 진해요항부 사령부·병원, 구 진해방비대 사령부와 별관</th><td>국가등록문화유산(제194·195·196·197호)</td><td>일제강점기 해군 시설. 해군 구역 안이어서 평소 출입이 제한될 수 있다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">이순신 장군 동상(북원로터리)</th><td>창원시 근대건조물 제1호</td><td>1952년 4월 13일 건립, 조각가 윤효중 작품으로 기록됨. 지정 연도는 확인하지 못함</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>근대 건축 등록 현황을 말할 때</h4>
+    <p>번호와 종목은 국가유산청 국가유산 Open API 목록으로 확인했다. 목록 날짜 필드는 지정일이 아닌 데이터 등록일이어서 지정·등록일은 쓰지 않았다. 문화유산 이름이 바뀌어 ‘국가등록문화재’와 ‘국가등록문화유산’이 섞여 쓰이니 손님에게는 “국가가 등록한 근대 문화유산”이라 풀어 말한다. 해설 전에 국가유산포털(heritage.go.kr)에서 개별 건물의 공개 여부를 한 번 더 본다 <span class="tag">확인 필요</span>.</p>
+  </div>
+
+  <h3 id="s3-2">주제 2. 군항제: 이순신 추모제에서 벚꽃 축제로</h3>
+  <p class="col">군항제의 출발은 벚꽃이 아니라 1952년 4월 13일의 이순신 장군 동상 제막과 추모제다. 6·25전쟁 중 국민이 모은 성금으로 만든 전국 최초의 충무공 동상이라고 소개된다. 1952년부터 1962년까지 해군진해통제부가 해마다 4월에 추모제전을 열었고, 1963년부터 축제로 이어졌다. 1983년부터는 이충무공호국정신선양회가 주관한다. 해군 부대 안 일부 구간은 평소 열리지 않는다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/festival-1952.jpg" width="1920" height="1272" loading="lazy" alt="벚나무 아래 노점과 사람들이 오가는 1952년의 흙길">
+      <figcaption>1952년 진해 군항제 사진으로 올라온 컬러 사진. 벚나무 아래 가게와 사람이 보인다.
+        <span class="credit">사진: 한국저작권위원회 · CC BY 4.0 · 원본 파일명 기준 1952</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/yi-ceremony.jpg" width="1920" height="1280" loading="lazy" alt="이순신 장군 동상 앞에서 기수단과 해군 장병이 선 기념행사">
+      <figcaption>이순신 장군 탄신 기념행사(2025년 4월 28일). 원본 설명은 진해에서 열렸다고만 밝힌다.
+        <span class="credit">사진: 미 해군(Petty Officer 3rd Class Esmeralda Becerra) · 퍼블릭 도메인 · 2025</span></figcaption>
+    </figure>
+  </div>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">연도</th><th scope="col">군항제 관련</th><th scope="col">출처 메모</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1952</th><td>동상 제막과 추모제(4월 13일)</td><td>한국관광공사 영문, 한국어 위키백과, 한국민족문화대백과</td></tr>
+        <tr><th scope="row">1963</th><td>축제 형식의 제1회</td><td>한국관광공사 영문</td></tr>
+        <tr><th scope="row">1983</th><td>이충무공호국정신선양회 주관</td><td>한국어 위키백과 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">2010</th><td>천안함 침몰로 주요 행사 취소·축소</td><td>한국어 위키백과 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">2020~2022</th><td>코로나19로 중단</td><td>한국어 위키백과 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">2026</th><td>3월 27일~4월 5일. 개막식, 군악의장페스티벌, 이충무공 추모대제, 블랙이글스 에어쇼, 체리블라썸뮤직페스티벌 등</td><td>한국관광공사 영문. 무료이나 뮤직페스티벌은 유료</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/festival-2016.jpg" width="1920" height="1440" loading="lazy" alt="벚나무 아래 천막 노점과 사람들이 오가는 진해 군항제 거리">
+    <figcaption>군항제 때 벚나무 아래에 노점이 서는 거리(2016).
+      <span class="credit">사진: Hyolee2 · CC BY-SA 4.0 · 2016</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/band-2015.jpg" width="1920" height="1280" loading="lazy" alt="무대 조명 아래에서 트럼펫을 부는 군악대원들">
+    <figcaption>군항제에는 군악의장페스티벌이 함께 열린다. 사진은 2015년 4월 2일 미 해군 군악대 공연.
+      <span class="credit">사진: Wendy Wyman(미 해군) · 퍼블릭 도메인 · 2015</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>일정을 말할 때</h4>
+    <p>군항제 기간은 해마다 달라지고, 벚꽃 개화에 따라 어긋나기도 한다. 2026년은 한국관광공사가 3월 27일~4월 5일로 안내한다. 여행 블로그 하나는 3월 29일~4월 6일로 적어 서로 다르다 <span class="tag">확인</span>. 한국어 위키백과는 2011년부터 4월 1~10일로 고정되었다고 적지만 2026년 날짜와는 다르다. 방문 전에 공식 홈페이지(jgfestival.or.kr)나 문의 055-546-4310으로 확인한다.</p>
+  </div>
+
+  <h3 id="s3-3">주제 3. 진해의 벚나무: 심고, 베고, 다시 심다</h3>
+  <p class="col">진해의 벚나무는 일제강점기 군항도시를 조성하면서 심은 것이다. 1911년 자료에 일본이 해군의 휘장을 상징하려 벚꽃을 심었다는 내용이 있다고 한다(다케쿠니 도모야스의 연구). 해방 직후에는 벚꽃을 일본의 상징으로 보아 시민들이 많이 베어 내 “거의 다 잘렸다”는 설명이 있다.</p>
+  <p class="col">1960년대에 진해시가 제주산 왕벚나무로 벚꽃 명소를 다시 만들겠다는 계획을 냈고, 재일동포가 1966년 11월 묘목 1만 그루를 보내는 등 모두 5만 9,300그루가 심겼다고 다케쿠니는 정리한다. 반면 군항제 안내 책자에는 1976년 4월 박정희 대통령의 지시 뒤 민·관·군이 벚나무 심기 운동을 벌였다는 설명이 있다. 다케쿠니는 1966년의 대규모 식재를 근거로 이 설명을 반박한다. 어느 쪽이든 오늘 길가의 큰 나무들은 1960년대 이후 다시 심은 세대로 보는 것이 맞다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">시기</th><th scope="col">내용</th><th scope="col">근거와 한계</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1904~1911</th><td>군항 조성과 함께 벚나무 식재</td><td>서울신문 2019(다케쿠니 연구). 1차 문헌은 확인하지 못함</td></tr>
+        <tr><th scope="row">해방 직후</th><td>일제 잔재로 여겨 벌채</td><td>같은 기사. 벌채 규모는 확인하지 못함 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">1960년대</th><td>제주산 왕벚나무 재식 계획, 1966년 11월 재일동포 묘목 1만 그루 포함 5만 9,300그루</td><td>같은 기사. 숫자는 한 연구자의 집계 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">1976</th><td>안내 책자는 박정희 대통령 지시 뒤 심기 운동이라 설명</td><td>다케쿠니가 반박. 설명이 둘로 갈린다 <span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-4">주제 4. 왕벚나무 원산지 논쟁: 무엇이 정리되었고 무엇이 남았나</h3>
+  <p class="col">진해 벚꽃을 이야기하면 “이게 일본 나무냐, 제주 나무냐”는 질문이 나온다. 이름이 비슷해 헷갈리므로 구분해서 말한다. 제주에 자생하는 왕벚나무(제주왕벚나무)와 일본에서 가로수로 널리 심은 재배종 소메이요시노가 같은 나무인지가 논쟁의 핵심이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">구분</th><th scope="col">정리된 것</th><th scope="col">남은 논쟁</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">같은 종인가</th><td>2018년 국립수목원이 명지대·가천대 연구팀과 제주 자생 왕벚나무의 유전체를 해독했다. 제주 왕벚나무와 소메이요시노는 뚜렷이 구분되는 별개의 식물이라는 결과다(언론 보도).</td><td>원 논문을 직접 확인하지 못했다. 한국어 위키백과도 두 대상을 구분해 적는다(제주벚나무 <em>Prunus × nudiflora</em> 대 일본 재배종 <em>Prunus × yedoensis</em>) <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">부모 나무</th><td>제주 왕벚나무는 올벚나무를 어미로, 벚나무 또는 산벚나무를 아비로 한 1세대 자연 잡종. 소메이요시노는 올벚나무와 오오시마벚나무의 잡종(같은 보도)</td><td>소메이요시노의 기원은 지금도 결론이 없다는 서술이 있다(서울신문 2019)</td></tr>
+        <tr><th scope="row">제주 자생인가</th><td>제주 자생설이 널리 알려져 군항제 벚나무 재식 때 제주산 묘목이 쓰였다</td><td>2019년 서울신문 기사는 제주 왕벚나무가 야마자쿠라와 미야마자쿠라의 교배종이라는 설이 한국에서 거의 정설이라 전하며 제주 ‘토종’ 표현에 의문을 단다. 제주 전문가들은 국립수목원이 ‘일본 왕벚나무’라는 종을 인정해 생물주권을 포기했다고 반박한다(2023년 기사)</td></tr>
+        <tr><th scope="row">공식 분류</th><td>국가표준식물목록은 ‘왕벚나무’와 ‘제주왕벚나무’를 구분하고, 왕벚나무를 자생식물이 아닌 재배식물로 둔다(2023년 기사)</td><td>2023년 원산지 연구 예산이 잡혔다는 보도가 있으나 이후 결과는 확인하지 못함 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">진해에는 무슨 나무가</th><td>2023년 전수조사 보도: 진해 96%, 여좌천 99.7%, 중원서로 100%가 소메이요시노. 올벚나무·잔털벚나무 7그루가 있었고 제주 왕벚나무는 한 그루도 없었다(YTN)</td><td>조사 주체가 기사에 적히지 않았다 <span class="tag">확인 필요</span>. 현장에서 “이 나무는 제주 왕벚”이라고 말하지 않는다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>결론을 어떻게 말할까</h4>
+    <p>“왕벚나무와 소메이요시노는 다른 식물이라는 유전체 연구(2018)가 나왔습니다. 다만 진해 길가의 나무는 대부분 소메이요시노라는 조사가 있고, 제주 왕벚나무의 정확한 기원과 이름을 둘러싼 논쟁은 아직 이어지고 있습니다.” 정리된 부분(두 나무는 구별된다)과 남은 부분(제주 왕벚의 기원, 분류 이름, 소메이요시노의 기원)을 나누어 말하면 안전하다.</p>
+  </div>
+
+  <h3 id="s3-5">주제 5. 벚꽃 명소 몇 곳</h3>
+  <p class="col"><strong>여좌천 로망스다리.</strong> 진해역부터 평지교까지 약 1.5km 하천 일대에 벚꽃 터널이 이어진다. 로망스다리는 2002년 MBC 드라마 〈로망스〉 촬영 뒤 얻은 애칭이다. 여좌천 철교를 그렇게 부른다는 설명이 있고, 다리 이름과 여좌천 12교 이름의 유래는 자료마다 설명이 달라 단정하지 않는다 <span class="tag">확인</span>. 24시간 개방, 무료이며 주차장이 있다고 한국관광공사 영문 페이지는 안내한다.</p>
+  <figure>
+    <img src="photos/yeojwacheon.jpg" width="550" height="367" loading="lazy" alt="돌로 쌓은 둑과 나무 난간 사이로 흐르는 개울 위에 벚꽃이 핀 모습">
+    <figcaption>여좌천 일대의 벚꽃(2016년 4월 9일). 원본 파일명은 ‘로망스다리1’이다. 원본 크기가 작은 사진이다.
+      <span class="credit">사진: Ycw1994 · CC BY-SA 4.0 · 2016</span></figcaption>
+  </figure>
+  <p class="col"><strong>경화역 공원.</strong> 철길 양옆에 벚나무가 약 800m 이어진다. 경화역은 1926년 경전남부선의 간이역으로 시작했고, 2006년 해군 통근 열차가 없어지며 기능을 잃었다는 설명이 있다. 여객 업무 중단 시점은 2006년, 2015년 등 자료마다 다르다 <span class="tag">확인</span>. 지금은 열차가 다니지 않고 철길 둘레를 공원으로 쓴다. 철길 위를 걸어도 되는지는 현장 규정을 확인한다 <span class="tag">확인 필요</span>.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/gyeonghwa-sign.jpg" width="1800" height="2400" loading="lazy" alt="‘경화’라고 적힌 푸른 역명판과 그 옆에 선 사람들">
+      <figcaption>경화역 역명판.
+        <span class="credit">사진: hyolee2 · CC BY-SA 4.0</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/gyeonghwa-shelter.jpg" width="1920" height="1440" loading="lazy" alt="벚나무 앞 지붕 아래 벤치에 앉은 사람들">
+      <figcaption>경화역 옆 쉼터와 벚나무.
+        <span class="credit">사진: hyolee2 · CC BY-SA 4.0</span></figcaption>
+    </figure>
+  </div>
+  <p class="col"><strong>제황산공원과 진해탑.</strong> 산 정상에 진해탑이 있고, 1·2층은 창원시립 진해박물관, 3층부터 전망대라는 안내가 있다. 정상까지는 365계단이나 모노레일로 오른다. 진해탑이 1967년 러일전쟁 승전기념탑 자리에 군함 마스트를 본떠 세워졌다는 설명이 있는데, 이 연도와 유래는 공식 자료로 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+  <figure>
+    <img src="photos/jinhae-tower.jpg" width="1920" height="1440" loading="lazy" alt="색을 입힌 365계단 위에서 사진을 찍는 사람들, 계단 끝에 진해탑 쪽 건물">
+    <figcaption>제황산공원 진해탑 오르는 365계단(2025년 1월).
+      <span class="credit">사진: 미 해군(Petty Officer 3rd Class Esmeralda Becerra) · 퍼블릭 도메인 · 2025</span></figcaption>
+  </figure>
+  <p class="col"><strong>해군 관련 시설은 짧게.</strong> 해군사관학교박물관은 1976년 1월 17일 개교 30주년에 창설되었다. 진해해양공원(창원해양공원) 쪽에는 퇴역 군함을 활용한 전시와 해전사체험관이 있다고 소개되는데, 운영 정보는 6절에 확인처만 적는다.</p>
+
+  <h3 id="s3-6">주제 6. 해군 도시의 현재: 해군사관학교와 해군기지</h3>
+  <p class="col">해군사관학교의 시작은 1946년 1월 17일 진해에 세운 해군병학교다. 초대 교장이 손원일이고, 1949년 1월 해군사관학교가 되었다. 한국관광공사 영문 페이지는 해군사관학교와 해군기지사령부가 평소 일반에 열려 있지 않고 군항제 기간에 열린다고 안내한다. 군항제 때 전시관(박물관), 거북선, 함정 견학, 해군 복장 체험 등이 소개되지만 날짜·시간·신분 확인 방식은 페이지에 없다. 열리는 날과 조건은 공식 홈페이지나 055-546-4310에 확인한다.</p>
+  <figure>
+    <img src="photos/naval-academy.jpg" width="1920" height="1371" loading="lazy" alt="해군 장교들이 해군사관학교 안 실내에 세운 사진 패널을 보는 장면">
+    <figcaption>진해의 해군사관학교 실내(원본 기록의 촬영일이 2012년 2월과 2013년 2월로 엇갈린다). 외부 행사 사진이어서 일반 개방 공간과 같은지는 알 수 없다.
+      <span class="credit">사진: 미 해군 · 퍼블릭 도메인</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>2026년 7월 보도: 해군사관학교 이전 논란</h4>
+    <p>2026년 7월 20일 전후 보도에 따르면 국방부가 육·해·공군 사관학교를 하나로 합쳐 대전 자운대에 ‘국군사관학교’를 신설하고 기존 3군 사관학교를 폐교하는 방안을 내놓았고, 해군사관학교 총동창회와 진해 시민단체가 중단을 요구했다. 시행 일정은 기사에 없고 결정 여부도 확인하지 못했다. 손님에게는 “이전 논의가 보도되었다”까지만 말하고 사실로 단정하지 않는다 <span class="tag">확인 필요</span>.</p>
+  </div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">북원로터리의 이순신 동상에서 시작해 중원로터리 일대의 근대 건물을 지나고, 여좌천과 경화역으로 벚꽃 구간을 보는 순서를 기본으로 가정했다. 정차 순서와 걷는 시간은 출장 전에 지도로 확인한다 <span class="tag">확인 필요</span>. 군항제 기간에는 도로 통제로 순서가 바뀔 수 있다.</p>
+
+  <h3 id="s4-1">① 북원로터리 이순신 장군 동상</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 로터리 가운데 선 충무공 동상. 동상 주변에서 방사형 도로가 갈라진다.</li>
+    <li><strong>이어지는 이야기:</strong> 1952년 4월 13일 동상 제막과 추모제, 1963년 군항제로 이어진 경위(3절 주제 2), 로터리 중심의 계획도시(3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “이 동상 앞 추모제가 군항제의 시작입니다. 이제 이 도시를 설계한 중심, 중원로터리 쪽으로 가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 중원로터리와 근대 건물 일대</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 로터리에서 방사형으로 뻗은 도로, 근대 상가주택과 옛 건물. 옛 진해우체국(사적)은 러시아풍 단층 목조다.</li>
+    <li><strong>이어지는 이야기:</strong> 1910~1912년 군항 계획도시(2절), 근대역사문화공간 등록(3절 주제 1), 군항제 행사장이 이 로터리 일대라는 점(한국관광공사 영문의 행사장 주소가 중원로터리).</li>
+    <li><strong>다음 자리로:</strong> “이 도시는 군함을 위해 계획되었는데 지금은 벚꽃으로 더 유명하죠. 벚꽃길로 가면서 이 나무들이 어디서 왔는지 이야기하겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 여좌천 로망스다리와 진해역</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 하천을 따라 이어진 벚꽃 터널, 철교 모양의 로망스다리. 출발점 쪽에 진해역(국가등록문화유산)이 있다.</li>
+    <li><strong>이어지는 이야기:</strong> 벚나무를 심고, 베고, 다시 심은 이야기(3절 주제 3), 2023년 전수조사(3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “여기 나무의 99.7%가 소메이요시노라는 조사가 있습니다. 철길 옆 벚꽃도 마저 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 경화역 공원</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 철길 양쪽에 약 800m 이어진 벚나무와 역명판.</li>
+    <li><strong>이어지는 이야기:</strong> 해군 통근 열차가 다니던 철길(3절 주제 5), 군항도시의 교통.</li>
+    <li><strong>다음 자리로:</strong> “여기까지가 벚꽃길입니다. 시간이 있으면 높은 곳에서 도시 전체를 내려다보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 제황산공원·진해탑(선택)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 진해탑 전망대에서 보이는 방사형 시가지와 진해만, 해군기지.</li>
+    <li><strong>이어지는 이야기:</strong> 계획도시의 평면을 위에서 확인(3절 주제 1), 진해박물관.</li>
+    <li><strong>마무리:</strong> “군함을 위해 짠 도시, 이순신 추모제로 시작한 축제, 그리고 여러 번 심고 벤 벚나무가 진해의 봄을 이루고 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 해군사관학교(군항제 개방 때만, 선택)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 사관학교 구내와 전시관(개방될 때).</li>
+    <li><strong>이어지는 이야기:</strong> 1946년 해군병학교, 해군 도시(3절 주제 6).</li>
+    <li><strong>조건:</strong> 개방 날짜·시간·출입 절차는 공식 안내로 확인한다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “일제가 계획한 군항도시는 어떻게 벚꽃 축제의 도시가 되었을까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>진해는 1910~1912년 일본이 군항과 함께 로터리 중심으로 계획한 도시이고, 해방 뒤 해군이 이어받아 1946년 해군병학교를 열었다. 1952년 4월 13일 북원로터리의 이순신 장군 동상과 추모제가 1963년 군항제가 되었고, 일제 때 심은 벚나무는 해방 뒤 많이 베였다가 1960년대에 다시 심어졌다. 지금 길가 벚나무는 대부분 소메이요시노라는 조사가 있고, 제주 왕벚나무는 별개의 식물이라는 2018년 연구와 남은 논쟁이 함께 전해진다. (근거: 2절, 3절 주제 1~4)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여기 진해는 벚꽃으로 유명하지만, 처음부터 벚꽃 도시는 아니었습니다. 100여 년 전 일본이 군함이 드나드는 항구를 위해 로터리를 중심으로 계획한 도시였고, 해방 뒤에는 대한민국 해군이 이어받았습니다. 지금 보시는 벚나무에도 심고, 베고, 다시 심은 이야기가 있습니다. 그 이야기를 걸으면서 풀어 보겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“진해는 1910년대 초 일본이 군항과 함께 계획한 도시입니다. 중원, 북원, 남원 로터리에서 도로가 갈라지는 방사형 구조가 지금도 남아 2021년 국가등록문화유산이 되었습니다. <span class="tag">줄일 때 생략</span> 우체국과 병원장 사택 같은 근대 건물도 그 일부입니다.</p>
+    <p>해방 뒤에는 해군이 이 도시를 이어받았습니다. 1946년 1월 진해에 해군병학교가 문을 열었고 1949년 해군사관학교가 되었습니다. 1952년 4월 13일에는 북원로터리에 이순신 장군 동상을 세우고 추모제를 열었습니다. 이 추모제가 1963년 군항제가 되었습니다.</p>
+    <p>그럼 벚꽃은요. 일제 때 심은 벚나무를 해방 뒤 많이 베어 냈고, 1960년대에 제주산 왕벚나무로 다시 심겠다는 계획이 나왔습니다. <span class="tag">줄일 때 생략</span> 한 연구는 1966년 재일동포가 묘목 1만 그루를 보낸 것을 포함해 5만 9천여 그루가 심겼다고 정리합니다.</p>
+    <p>그런데 2023년 조사에서 진해 벚나무의 96%가 일본 재배종 소메이요시노라고 나왔습니다. 2018년 국립수목원은 제주 왕벚나무가 소메이요시노와 별개의 식물이라는 유전체 연구 결과를 내놓았습니다. 두 나무는 다르다는 쪽으로 정리되었지만, 제주 왕벚나무의 기원과 이름을 두고는 지금도 논쟁이 있습니다.”</p>
+  </div>
+
+  <h3 id="s5-4">현장에서 한마디</h3>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디</strong></p>
+    <p>“군항제는 벚꽃 축제 같지만 시작은 1952년 이순신 장군 추모제입니다. 벚꽃이 축제의 얼굴이 된 건 그 뒤입니다.”</p>
+  </div>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디</strong></p>
+    <p>“이 길의 벚나무는 대부분 소메이요시노라는 조사가 있습니다. 제주 왕벚나무와는 다른 나무라는 연구가 있고요. 그래서 ‘진해 벚꽃은 제주 왕벚’이라고 말하기는 조심스럽습니다.”</p>
+  </div>
+
+  <h3 id="s5-5">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>벚꽃이 일본 건데 왜 한국 대표 축제가 됐나요?</td><td>진해의 벚나무는 일제가 군항을 만들며 심은 것이고, 해방 뒤 많이 벌채되었다가 1960년대에 다시 심었습니다. 축제 자체는 1952년 이순신 추모제에서 시작했습니다.</td><td>누가 다시 심었나? → 진해시의 재식 계획과 재일동포 묘목 기증이 있었다는 연구가 있지만 한 연구자의 정리여서 단정하지 않는다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>제주 왕벚나무가 원조라는 게 사실인가요?</td><td>2018년 유전체 연구는 제주 왕벚나무와 소메이요시노를 별개의 식물로 봅니다. 기원과 분류 이름은 논쟁이 남아 있습니다.</td><td>진해에도 제주 왕벚이 있나? → 2023년 전수조사 보도에서 제주 왕벚나무는 없었고 소메이요시노가 96%였다(조사 주체는 기사에 없음) <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>군항제는 언제부터인가요?</td><td>1952년 4월 13일 이순신 동상 제막과 추모제가 출발이고, 축제 형식의 첫 행사는 1963년입니다.</td><td>벚꽃 개화와 일정은? → 해마다 다르다. 2026년은 3월 27일~4월 5일(한국관광공사)이고 블로그는 다르게 적는다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>해군사관학교에 들어갈 수 있나요?</td><td>평소는 열려 있지 않고 군항제 기간에 열린다고 안내됩니다.</td><td>날짜와 신분증은? → 한국관광공사 영문 페이지에는 없다. 공식 홈페이지·055-546-4310 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>중원로터리는 왜 이렇게 생겼나요?</td><td>1910~1912년 일본이 군항 도시로 계획하며 로터리를 중심으로 도로를 방사형으로 냈습니다.</td><td>도로가 몇 갈래인가? → 자료마다 다르다(8갈래라는 기사 등) <span class="tag">확인</span>.</td></tr>
+        <tr><td>해군사관학교가 이전한다던데요?</td><td>2026년 7월 국방부가 3군 사관학교를 통합해 대전에 신설하는 방안이 보도되었고 진해에서 반발이 있었습니다.</td><td>확정인가? → 시행 일정과 결정 여부는 확인하지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-6">부산과 견주기</h3>
+  <p class="col">부산도 일제강점기에 항만도시로 바뀌었지만(부산 편 참고), 진해는 해군 군항을 위해 도시 전체를 처음부터 계획했다는 점이 다르다. 부산 손님에게 “부산 근대 항만도시와 진해 군항도시는 같은 시기 다른 목적의 도시”라고 짧게 덧붙일 수 있다. 부산 쪽 구체적 연도는 이 자료에서 확인하지 않았다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">기본 동선(① 동상 → ② 중원로터리 → ③ 여좌천 → ④ 경화역)을 3시간으로 가정하고, 20분 줄여 2시간 40분인 경우를 함께 준비한다. 지점별 시간은 가정이며 군항제 기간에는 이동에 훨씬 더 걸린다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 3시간(가정)</th><th scope="col">20분 단축, 2시간 40분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①(15분)→②(30분)→③(50분)→④(30분)→⑤ 선택</td><td>①→②를 합쳐 35분으로 줄이고 ③·④는 그대로. ⑤·⑥은 하지 않는다</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>③ 여좌천 벚꽃길에서</td><td>② 중원로터리에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>1966년 묘목 수치, 근대 건물 등록 번호, 왕벚 논쟁의 학술 세부, 해군사관학교 이전 보도</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>벚꽃·사진</td><td>③ 여좌천, ④ 경화역</td><td>벚나무가 어디서 왔는지(3절 주제 3), 로망스다리 드라마 이야기</td></tr>
+        <tr><td>역사·근대건축</td><td>② 중원로터리 일대</td><td>1910년대 계획도시, 방사형 도로, 근대 건물 등록(3절 주제 1)</td></tr>
+        <tr><td>이순신·해군</td><td>① 북원로터리, ⑥ 해군사관학교(개방 때)</td><td>1952년 동상과 추모제, 군항제의 시작, 해군병학교</td></tr>
+        <tr><td>식물·과학</td><td>③ 여좌천</td><td>왕벚나무와 소메이요시노, 2018 유전체 연구와 남은 논쟁(3절 주제 4)</td></tr>
+        <tr><td>걷기 힘든 손님</td><td>② 중원로터리, ③ 여좌천 일부</td><td>제황산공원은 계단 365개 또는 모노레일이므로 무리하지 않는다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천·혼잡</h3>
+  <ul class="col">
+    <li>군항제 기간(2026년 3월 27일~4월 5일)에는 중원로터리 일대가 크게 붐빈다. 창원시는 2025년 축제 때 임시주차장과 무료 셔틀을 운행했다. 2026년 운영 여부와 대형버스 승하차 위치는 창원시 공지로 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>재집결 장소와 시간을 하차 직후 정한다(가정). 로터리와 하천길은 가는 길이 여러 갈래여서 길을 잃기 쉽다.</li>
+    <li>우천에는 벚꽃길 걷기를 줄이고 진해탑 전망대나 박물관으로 옮기는 대안을 준비한다(가정). 우천 때 각 시설의 운영 기준은 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+    <li>개화 시기가 해마다 달라, 군항제 기간에도 꽃이 덜 피었거나 졌을 수 있다. 개화 예보를 출장 직전에 본다.</li>
+    <li>화장실 위치와 식사 시설은 이번 조사에서 확인하지 못했다. 진해탑 안에 화장실이 있다는 안내만 있다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-4">부산 출발 이동</h3>
+  <ul class="col">
+    <li>자가용·전세버스: 평소 약 30분이라는 검색 사이트 안내가 있으나 군항제 때는 통제로 훨씬 오래 걸린다 <span class="tag">확인 필요</span>.</li>
+    <li>시외버스: 부산 사상(서부)터미널에서 진해행 버스가 출발한다는 블로그 설명이 있고 배차는 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+    <li>카카오T 셔틀: 2026년 3월 27일~4월 5일 부산 범내골역 1번 출구에서 탄다는 블로그 정리(요금 3만~3만 3천원)가 있다. 단체 일정에는 쓰기 어렵고 변경될 수 있다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-5">운영 정보</h3>
+  <p class="col">확인일은 모두 2026년 12월 10일이다. 확인처는 각 줄에 적었다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">진해군항제</th><td>2026-03-27~04-05, 중원로터리 일대, 무료(체리블라썸뮤직페스티벌만 유료). 확인처: 한국관광공사 영문, 문의 055-546-4310, jgfestival.or.kr. 최종 일정은 공식 홈페이지 확인 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">해군사관학교·해군기지사령부</th><td>평소 비개방, 군항제 기간 개방(한국관광공사 영문). 날짜·시간·신분증은 확인하지 못했다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">여좌천</th><td>24시간 개방, 무료, 주차 가능. 확인처: 한국관광공사 영문. 문의 창원시 관광과 055-225-3691. 주소 진해구 여좌동 217</td></tr>
+        <tr><th scope="row">경화역 공원</th><td>무료, 시간 제한이 없다는 관광 정보 사이트 설명. 철길 출입 규정은 확인하지 못했다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">제황산공원·진해탑</th><td>주소 진해구 중원동로 52, 문의 055-712-0442. 운영시간·요금은 한국관광공사 영문에 없다. 모노레일 길이(147m·174m)와 운영시간, 요금도 출처마다 다르다. 확인처 www.cwsisul.or.kr <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">진해해양공원</th><td>창원 솔라타워는 월요일 실내 휴관·야외 개방이라는 안내, 문의 055-712-0425. 요금(성인 3,500원 등)은 관광 정보 사이트 기준이어서 방문 전 확인 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>진해군항제</td><td>Jinhae Gunhangje Festival (Jinhae Naval Port Festival)</td></tr>
+        <tr><td>군항(도시)</td><td>Naval port (city)</td></tr>
+        <tr><td>로터리</td><td>Roundabout (Jungwon Roundabout)</td></tr>
+        <tr><td>방사형 도로</td><td>Radial roads</td></tr>
+        <tr><td>해군사관학교</td><td>Republic of Korea Naval Academy</td></tr>
+        <tr><td>해군진해기지사령부</td><td>Jinhae Naval Base Command</td></tr>
+        <tr><td>이충무공(이순신 장군)</td><td>Admiral Yi Sun-sin</td></tr>
+        <tr><td>벚꽃</td><td>Cherry blossoms</td></tr>
+        <tr><td>소메이요시노(왕벚나무, 일본 재배종)</td><td>Yoshino cherry (Somei-yoshino), Prunus × yedoensis</td></tr>
+        <tr><td>제주왕벚나무</td><td>Jeju flowering cherry, Prunus × nudiflora</td></tr>
+        <tr><td>유전체</td><td>Genome</td></tr>
+        <tr><td>여좌천 · 로망스다리</td><td>Yeojwacheon Stream · Romance Bridge</td></tr>
+        <tr><td>경화역</td><td>Gyeonghwa Station</td></tr>
+        <tr><td>제황산공원 · 진해탑</td><td>Jehwangsan Park · Jinhae Tower</td></tr>
+        <tr><td>사적</td><td>Historic Site</td></tr>
+        <tr><td>국가등록문화유산</td><td>Registered Cultural Heritage (구: 등록문화재)</td></tr>
+        <tr><td>근대 계획도시</td><td>Modern planned city</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 진해 군항도시는 언제, 누가, 어떤 구조로 만들었나?</summary>
+    <p>1904년 러일전쟁 때 진해만을 점령한 일본이 1910~1912년 군항 시설과 함께 중원·북원·남원 로터리 중심의 방사형 계획 시가지를 조성했다. 로터리별 도로 수는 자료마다 다르다. (근거: 2절, 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>2. 군항제는 어떻게 시작되었나? 연도를 말해 보자.</summary>
+    <p>1952년 4월 13일 북원로터리에 이순신 장군 동상을 세우고 추모제를 지냈다. 1962년까지 해마다 추모제전을 했고 1963년 축제 형식의 군항제가 되었다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>3. 진해 벚나무는 어떤 길을 거쳤나?</summary>
+    <p>일제 때 군항과 함께 심었고, 해방 직후 일제 잔재로 여겨 많이 베었으며, 1960년대 제주산 왕벚나무로 다시 심는 계획이 나와 1966년 재일동포 묘목 등 5만 9천여 그루가 심겼다는 연구가 있다. 1976년 박정희 지시 설명은 다케쿠니가 반박한다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>4. 왕벚나무 논쟁에서 정리된 것과 남은 것은?</summary>
+    <p>정리된 것: 2018년 국립수목원 연구에서 제주 왕벚나무와 소메이요시노는 별개의 식물이다. 남은 것: 제주 왕벚의 기원(야마자쿠라×미야마자쿠라 교배설 등), ‘왕벚나무’의 분류 이름, 소메이요시노의 기원. 2023년 보도로 진해 벚나무의 96%는 소메이요시노. (근거: 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>5. 진해의 근대 건물 중 사적과 국가등록문화유산을 하나씩 말해 보자.</summary>
+    <p>사적: 창원 진해우체국(1912, 러시아풍 단층 목조). 국가등록문화유산: 진해 근대역사문화공간(제820호, 2021년 11월 4일 등록), 진해역(제192호) 등. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>6. 해군사관학교는 언제 시작했고, 일반인은 언제 들어갈 수 있나?</summary>
+    <p>1946년 1월 17일 진해에 해군병학교로 시작해 1949년 1월 해군사관학교로 개칭했다. 평소 비개방이고 군항제 기간에 개방된다고 안내되며 날짜·조건은 공식 확인. 2026년 7월에는 이전 논의가 보도되었다. (근거: 3절 주제 6)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문의 노란 상자·표에 적었다. 6절 운영 정보의 확인처는 그 표의 줄마다 적었다. 일부는 언론 보도·블로그여서 해설 전에 공식 자료로 다시 확인한다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>군항제 2026 일정, 1952 추모제와 1963 축제화, 행사 구성, 해군사관학교·기지 개방, 행사장 주소, 문의</td><td><a href="https://english.visitkorea.or.kr/enu/ATR/SI_EN_3_2_1.jsp?cid=523079">한국관광공사 영문 ‘Jinhae Gunhangje Festival’</a></td></tr>
+        <tr><td>이순신 장군 동상(1952, 윤효중, 창원시 근대건조물 제1호), 1952~1962 추모제전</td><td><a href="https://encykorea.aks.ac.kr/Article/E0074142">한국민족문화대백과사전 ‘충무공 이순신 장군 동상’</a>, 경남신문·경향신문 보도</td></tr>
+        <tr><td>군항제 연혁(1983 주관 단체, 2010, 2020~2022), 진해 연혁(1912 진해면, 1933 진해읍, 1955 진해시)</td><td>한국어 위키백과 ‘진해군항제’ · ‘진해구’(2차 자료)</td></tr>
+        <tr><td>진해 벚나무 식재·벌채·재식, 1966년 묘목, 1976년 설명 반박, 소메이요시노 기원</td><td><a href="https://m.seoul.co.kr/news/2019/04/05/20190405036004">서울신문 ‘日 학원 강사가 20년간 추적한 진해 벚꽃 탄생의 재구성’(2019. 4. 5.)</a> (다케쿠니 도모야스 『진해의 벚꽃』 소개)</td></tr>
+        <tr><td>2023 전수조사(96%, 여좌천 99.7%, 중원서로 100%)</td><td><a href="https://www.ytn.co.kr/_ln/0103_202303271433010520">YTN ‘벚꽃명소 벚나무 일본산’(2023. 3. 27.)</a></td></tr>
+        <tr><td>2018 국립수목원 유전체 해독, 제주 왕벚 대 소메이요시노, 제주 반발, 국가표준식물목록 분류</td><td><a href="https://www.koreajoongangdaily.com/bilingual-news/a-different-cherry-blossom-ending-kor/11808793">중앙일보 ‘A different cherry blossom ending’</a> · <a href="https://magazine.hankyung.com/business/article/202404024252b">한경매거진 ‘제주왕벚나무’(2024)</a> · <a href="https://v.daum.net/v/20230312085903837">제주Zoom(2023. 3. 12.)</a> · <a href="https://koreascience.kr/article/JAKO201621650896804.page">KoreaScience 2016 논문(제주 야생·재배 왕벚 엽록체 DNA)</a>. 원 논문과 국립수목원 공식 자료는 확인하지 못함</td></tr>
+        <tr><td>계획도시 구조, 중원·북원·남원 로터리, 문화유산</td><td><a href="https://www.twig24.com/news/local_gs/kynam_gs/2021/11/04/20211104500024">‘진해 근대역사문화공간’ 국가등록문화재로 최종 등록(2021. 11. 4.)</a> · <a href="https://mobile.newsis.com/view/NISX20210802_0001534067">뉴시스(2021. 8. 2.)</a> · <a href="https://www.twig24.com/news/local_gs/kynam_gs/2023/03/15/20230315015001">경남 근대문화유산 보도(2023)</a></td></tr>
+        <tr><td>문화유산 종목·번호(사적 진해우체국, 등록문화유산 제192~197호, 제820호와 하위)</td><td>국가유산청 국가유산 Open API 목록(www.khs.go.kr/cha/SearchKindOpenapiList.do, 2026-12-10 조회). 포털 상세 화면은 열지 못했다</td></tr>
+        <tr><td>해군병학교 1946, 해군사관학교 1949·1953, 박물관 1976, 해방병단 1945</td><td><a href="https://encykorea.aks.ac.kr/Article/E0069511">한국민족문화대백과사전 ‘해군사관학교 박물관’</a> · <a href="https://theme.archives.go.kr/next/koreaOfRecord/millitaryAcademy.do">국가기록원 군사 교육기관 자료</a> · <a href="https://mobile.newsis.com/view/NISX20191108_0000824502">뉴시스 ‘해방병단 창설’(2019)</a></td></tr>
+        <tr><td>2026년 7월 3군 사관학교 통합·해군사관학교 이전 논란</td><td><a href="https://www.newdaily.co.kr/site/data/html/2026/07/20/2026072000303.amp.html">뉴데일리(2026. 7. 20.)</a>. 확정 여부 확인하지 못함</td></tr>
+        <tr><td>여좌천·로망스다리</td><td><a href="https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=93625">한국관광공사 영문 ‘Yeojwacheon Stream’</a></td></tr>
+        <tr><td>경화역 연혁과 공원</td><td>관광 정보 사이트·위키 계열 자료(공식 자료 확인하지 못함)</td></tr>
+        <tr><td>제황산공원·진해탑</td><td><a href="https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=83199">한국관광공사 영문 ‘Jehwangsan Park’</a></td></tr>
+        <tr><td>진해해양공원, 이동 정보</td><td>관광 정보 사이트·언론(통합 공식 자료 확인하지 못함)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>벚꽃길(머리 사진)</td><td>Alexey Komarov</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Cherry_Blossom_in_Jinhae-2016-04-02-3.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>벚나무가 덮은 길</td><td>Alexey Komarov</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Cherry_Blossom_in_Jinhae-2016-04-02-1.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>1952년 군항제</td><td>한국저작권위원회</td><td><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:1952%EB%85%84_%EC%A7%84%ED%95%B4_%EA%B5%B0%ED%95%AD%EC%A0%9C.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>이순신 탄신 기념행사</td><td>U.S. Navy photo by Petty Officer 3rd Class Esmeralda Becerra</td><td>퍼블릭 도메인</td><td><a href="https://commons.wikimedia.org/wiki/File:Detail_Chinhae_-_Admiral_Yi_Sun-sin_480th_Birthday_(9102221).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>군항제 거리</td><td>Hyolee2</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:2016_Jinhae_Naval_Port_Festival_045.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>군악대 공연</td><td>Wendy Wyman(미 해군)</td><td>퍼블릭 도메인</td><td><a href="https://commons.wikimedia.org/wiki/File:53rd_annual_Jinhae_Cherry_Blossom_Festival_150402-N-JN652-503.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>여좌천 벚꽃</td><td>Ycw1994</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%A1%9C%EB%A7%9D%EC%8A%A4%EB%8B%A4%EB%A6%AC1.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>경화역 역명판</td><td>hyolee2</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Gyeonghwa_Station_2.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>경화역 쉼터</td><td>hyolee2</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Gyeonghwa_Station.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>진해탑 365계단</td><td>U.S. Navy photo by Petty Officer 3rd Class Esmeralda Becerra</td><td>퍼블릭 도메인</td><td><a href="https://commons.wikimedia.org/wiki/File:Jinhae_Tower_-_365_Steps_(8839215).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>해군사관학교 실내</td><td>Official U.S. Navy Page</td><td>퍼블릭 도메인</td><td><a href="https://commons.wikimedia.org/wiki/File:SECNAV_tours_the_Korean_Naval_Academy._(8497235153).jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 창원 진해</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="dadaepo">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgx6ckh">
+<script src="../app/data.js?v=mxgx6ckh" defer></script>
+<script src="../app/app.js?v=mxgx6ckh" defer></script>
+<title>다대포 — 관광가이드 교육자료 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 범어사 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">다대포</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="dadaepo">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">낙동강이 바다와 만나는 이 모래 해변에 어떻게 조선 수군의 진, 세계 최대로 소개되는 분수, 갈대 사이로 난 데크 길이 한곳에 모이게 되었을까?</h1>
+  <p class="g-lede">머리 사진에서 물 위로 길게 뻗은 붉은 햇빛 길과 그 아래 젖은 모래를 본다. 바다와 해가 만나는 하늘만 보지 말고, 빛이 번지는 발밑의 넓고 평평한 젖은 모래를 함께 본다. 이 모래는 낙동강이 실어 온 것이고, 다대포를 이야기하는 출발점이다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>다대포: 낙동강 하구 최남단 사하구 다대동의 초승달형 모래 해변이다.</span></summary><p>백사장은 길이 900m, 폭 100m다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1592년 4월: 임진왜란 첫 며칠 다대진이 공격당했고 첨사 윤흥신이 전사했다.</span></summary><p>왜군은 4월 13일 부산에 상륙해 14일 부산진성을 함락한 뒤 다대진을 쳤다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1987년: 낙동강 하굿둑이 완공되어 하구의 흐름이 막혔다.</span></summary><p>모래가 단단해지고 갯벌화가 진행되어 해수욕장 기능 상실이 우려되었고, 동측은 침식 뒤 2025년 7월 1일에야 재개장했다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>2009년 6월 13일: 꿈의 낙조분수 준공식과 첫 공연.</span></summary><p>부산시는 2010년 기네스북에 올랐다고 안내하고, 2026년 운영은 4월 24일~9월 30일뿐이다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 다대포는 낙동강이 만든 모래 해변 위에 수군 진의 기억, 하굿둑 이후의 변화, 분수와 생태길이 겹쳐 쌓인 부산 서남쪽의 일몰 명소다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 부산</p>
+  <h1>다대포<small>낙동강 하구의 모래 해변, 수군 진, 그리고 노을</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1920" height="1280" alt="짙은 구름 아래로 해가 지는 바다와 물 위에 길게 드리운 붉은 햇빛, 젖은 모래사장 멀리 선 사람들">
+    <figcaption>해 질 무렵의 다대포 해변. 구름 아래로 해가 지고, 바다 위에 붉은 햇빛 길이 이어진다.
+      <span class="credit">사진: Y.c.jang · CC BY-SA 3.0 · 2017</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 날짜가 달라 단정하지 말아야 하거나 검색 요약·보조 자료로만 본 내용, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 강·전쟁·개발·복원이라는 네 가지 줄기로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">다대포는 부산 사하구 다대동, 낙동강 하구 최남단에 있는 해수욕장과 그 둘레를 가리킨다. 한국민족문화대백과사전은 부산 시내 서남쪽 약 8km에 있다고 쓴다. 해변은 초승달 모양이고 경사가 완만하다. 같은 백과는 300m를 나가도 수심이 1.5m쯤이라고 적는다(작성 시점이 적혀 있지 않아 최신 수치와 다를 수 있다). 해변 뒤쪽으로 낙조분수와 고우니생태길이 이어지고, 동쪽 끝에는 숲이 우거진 몰운대가 바다 쪽으로 뻗어 있다. 이 장소를 설명할 때는 자연(모래와 갯벌), 역사(다대진과 임진왜란), 현대(분수와 해변 복원) 세 층을 겹쳐 말하면 된다.</p>
+  <figure>
+    <img src="photos/beach-mountains.jpg" width="1920" height="1440" loading="lazy" alt="반짝이는 얕은 바다와 모래사장, 건너편에 보이는 푸른 산줄기">
+    <figcaption>얕은 바다가 반짝이고, 건너편에 푸른 산줄기가 보이는 모래 해변(2005년 사진). 산 이름은 출처에 없어 단정하지 않는다.
+      <span class="credit">사진: Ken Eckert · CC BY-SA 4.0 · 2005</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>부산광역시 사하구 다대동. 낙동강 하구 최남단, 부산 시내 서남쪽 약 8km</td></tr>
+        <tr><th scope="row">해변 규모</th><td>백사장 면적 53,000㎡, 길이 900m, 폭 100m(한국민족문화대백과사전)</td></tr>
+        <tr><th scope="row">구역</th><td>서측(West) 해변과 동측(East) 해변. 동측은 침식으로 쓰이지 않다가 2025년 7월 1일 재개장</td></tr>
+        <tr><th scope="row">주변 명소</th><td>꿈의 낙조분수, 고우니생태길, 몰운대, 다대진 동헌, 정운공 순의비, 윤공단</td></tr>
+        <tr><th scope="row">교통</th><td>도시철도 1호선 다대포해수욕장역. 출구 번호는 자료마다 다르다(6절)</td></tr>
+        <tr><th scope="row">입장</th><td>해수욕장 입장 무료(부산시 영문 안내)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">수군 진의 시대</th></tr>
+        <tr><td class="year">조선 세종~성종</td><td>세종 때 수군만호영 설치(수군 123인·병선 9척), 성종 때 다대포진 축성. 성 높이 4m, 둘레 560m(한국민족문화대백과사전)</td></tr>
+        <tr><td class="year">1592. 4.</td><td>왜군이 4월 13일 부산에 상륙, 14일 부산진성 함락 뒤 다대진 공격. 다대첨사 윤흥신이 동생 윤흥제와 군관민을 이끌고 싸우다 전사</td></tr>
+        <tr><td class="year">1592. 9.</td><td>부산포해전에서 녹도만호 정운 전사. 몰운대 일화가 따로 전해진다(3절)</td></tr>
+        <tr><td class="year">1765</td><td>다대첨사 이해문이 다대객관 동쪽에 윤공단을 세움(1761년 경상감사 조엄이 윤흥신 사적을 올려 포상을 청한 일이 계기)</td></tr>
+        <tr><td class="year">1798</td><td>정운의 8대손 정혁이 다대포첨사로 와서 정운공 순의비를 세움</td></tr>
+        <tr><td class="year">1825 · 1895 · 1904</td><td>동헌 건물의 가장 이른 중수 기록(1825), 군제 개혁 뒤 방치(1895), 다대포사립실용학교로 쓰임(1904)</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">근현대의 정리와 개발</th></tr>
+        <tr><td class="year">1970 · 1972</td><td>윤공단이 현 위치로 이전(1970. 12.), 다대초 운동장 공사 때 동헌이 현 위치로 이전·복원(1970). 1972년 6월 26일 윤공단·정운공 순의비(시 기념물), 몰운대, 동헌(시 유형문화재 제3호) 지정</td></tr>
+        <tr><td class="year">1987</td><td>낙동강 하굿둑 완공. 흐름 차단, 모래 경질화·수질 악화·갯벌화</td></tr>
+        <tr><td class="year">1991~2002</td><td>다대포항 목재부두 계획(1991) → 철회(1996) → 재추진(2000) → 환경단체 시민운동 끝에 2002년 6월 백지화</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">관광지로의 변신</th></tr>
+        <tr><td class="year">2009. 6. 13.</td><td>꿈의 낙조분수(당시 ‘음악분수대’) 준공식·첫 공연</td></tr>
+        <tr><td class="year">2010. 3. 27.</td><td>부산시 안내에 따르면 기네스 등재</td></tr>
+        <tr><td class="year">2017. 4. 20.</td><td>도시철도 1호선 다대구간(신평~다대포해수욕장, 7.98km, 6개 역) 개통으로 보도됨 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2020. 7. 29.</td><td>문화유산위원회 심의로 ‘다대포 객사’가 ‘다대진 동헌’으로 명칭 변경</td></tr>
+        <tr><td class="year">2025. 7. 1.</td><td>침식으로 쓰지 못하던 동측 해변 재개장</td></tr>
+        <tr><td class="year">2026. 4. 24.~9. 30.</td><td>시설 공사 일정 때문에 낙조분수는 이 기간만 운영. 9월 30일로 종료</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">바다를 지키는 진: 조선의 다대포진</h3>
+  <p class="col">다대포는 처음부터 해수욕장이 아니라 수군이 바다를 지키던 곳이었다. 세종 때 수군만호영이 놓이고 성종 때 진성이 쌓였다. 지금 성벽은 남아 있지 않고, 진의 행정 건물 하나가 다대진 동헌으로 이어진다. <strong>해설의 줄기:</strong> 이곳은 부산에서 임진왜란의 첫 며칠을 겪은 곳이다. <strong>지금 남은 것:</strong> 동헌 건물, 윤공단, 정운공 순의비.</p>
+
+  <h3 id="s2-2">1592년 4월: 다대진이 공격받다</h3>
+  <p class="col">왜군은 4월 13일 부산에 상륙하고 14일 부산진성을 함락한 뒤 다대진을 공격했다. 다대첨사 윤흥신은 동생 윤흥제와 군관민을 이끌고 싸우다 전사했다. 서울신문 칼럼은 첫날 다대포 수군이 왜군을 일단 물러서게 해 ‘임진왜란 최초의 승리’로 평가하는 시각도 있다고 소개한다. 이는 일부 시각이므로 “그렇게 평가하는 이도 있습니다”로만 말한다 <span class="tag">확인</span>. <strong>지금 남은 것:</strong> 1765년에 세운 윤공단이 이를 기린다.</p>
+
+  <h3 id="s2-3">1987년 하굿둑: 하구가 막히다</h3>
+  <p class="col">낙동강 하굿둑이 1987년 완공되자 강물과 바닷물의 흐름이 끊겼다. 한국민족문화대백과사전은 이 일로 모래가 단단해지고 수질이 나빠지며 갯벌화가 진행되어 해수욕장 기능을 잃을 수 있다는 우려가 나왔다고 쓴다. 동측 해변은 연안 침식으로 백사장이 사라져 1994년(또는 1995년)부터 쓰이지 않았다. <strong>지금 남은 것:</strong> 서측은 모래 해변으로 유지되고, 동측은 복원 공사를 거쳐 2025년에 다시 열렸다.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 동측 해변 폐쇄 연도</h4>
+    <p>부산시 영문 보도는 1994년부터 쓰이지 않았다고 쓰고, 사하구를 인용한 보도는 1995년부터 쓰이지 않았다고 쓴다. 한 해 차이이므로 손님에게는 “1990년대 중반부터”라고 말한다.</p>
+  </div>
+
+  <h3 id="s2-4">2002년 목재부두 백지화: 해변이 지켜지다</h3>
+  <p class="col">1990년대에 다대포항에 목재부두를 만드는 계획이 나왔다가 철회되고 다시 추진되었으나, 환경단체 시민운동 끝에 2002년 6월 백지화되었다. Korea Times는 이 일이 해변을 매립 위협에서 구한 계기였다는 취지로 쓴다. <strong>지금 남은 것:</strong> 서핑·일몰 명소가 된 해변(3절).</p>
+
+  <h3 id="s2-5">2009년 이후: 분수와 복원</h3>
+  <p class="col">2009년 6월 낙조분수가 준공되고, 2017년 도시철도 다대구간이 열려 접근이 쉬워졌다. 2015년 무렵부터 동측 해수욕장 복원이 추진되어 2025년 7월 1일 재개장했다. 복원 비용은 KNN이 285억 원으로 보도했다 <span class="tag">확인</span>. <strong>지금 남은 것:</strong> 서·동측 두 해변, 낙조분수, 고우니생태길.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 강과 바다가 만든 모래와 갯벌</h3>
+  <p class="col">부산국가지질공원 영문 안내는 다대포가 낙동강 삼각주 동쪽 끝에 낙동강 퇴적물로 생긴 넓은 모래 해변이라고 설명한다. 해안 사구와 사구식물, 연흔, 갯벌, 달랑게를 관찰할 수 있다고 한다. 동쪽 끝에는 다대포층(역암·사암·실트암·이암), 안산암·석영안산암, 정단층·암맥이 드러난다고 적는다. 낙동강 하구 사주 발달 연구(2003)는 다대포 앞 사주의 발달과 이동을 전망했다고 검색 요약에 나오지만, 지질공원 안내에는 ‘사주’라는 말이 없다 <span class="tag">확인</span>.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/tidal-flat.jpg" width="1920" height="1080" loading="lazy" alt="노을빛이 비치는 넓은 모래톱에 흩어져 있는 사람들과 멀리 보이는 산">
+      <figcaption>노을빛이 번진 넓은 모래톱 위에 사람들이 흩어져 있다. 멀리 산이 보인다(2017년).
+        <span class="credit">사진: Y.c.jang · CC BY-SA 3.0 · 2017</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/silhouettes.jpg" width="1280" height="1945" loading="lazy" alt="노을 속 물가에 선 어른과 아이들의 실루엣과 젖은 모래에 비친 빛">
+      <figcaption>물가에 선 어른과 아이들의 실루엣. 젖은 모래가 빛을 되비춘다(2017년).
+        <span class="credit">사진: Y.c.jang · CC BY-SA 3.0 · 2017</span></figcaption>
+    </figure>
+  </div>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">자료</th><th scope="col">모래·갯벌 서술</th><th scope="col">해설에서 쓰는 법</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">KNN</th><td>하굿둑 이후 동측은 모래가 줄어 갯벌화</td><td>“동측은 한때 갯벌처럼 변했다고 합니다”</td></tr>
+        <tr><th scope="row">Korea Times</th><td>썰물에도 물이 다 빠지지 않고 넓은 모래가 드러난다. 진흙 갯벌은 아니다</td><td>“지금 보이는 서측은 진흙이 아니라 넓은 모래입니다”</td></tr>
+        <tr><th scope="row">부산국가지질공원</th><td>사구, 연흔, 갯벌, 달랑게가 관찰된다</td><td>“관찰 포인트는 모래 위 물결 무늬와 작은 게”</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">서술이 엇갈려 보이는 까닭은 구역이 다르기 때문이다. 서측은 모래 해변, 동측은 침식과 갯벌화를 겪고 복원된 곳이라고 나누어 말하면 충돌하지 않는다.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 해변 면적과 지질명소 수</h4>
+    <p>부산국가지질공원 영문 페이지는 면적을 “53,000㎢”로 적었지만 ㎡의 오기로 보이며, 길이 900m·폭 100m는 백과와 같다. 지질명소 수도 영문 안내의 20곳 목록과 12곳만 적은 자료가 있다. 공식 영문 안내는 부산을 “Korea’s only urban geopark”라 소개하고, 20곳 목록에 낙동강 하구·몰운대·다대포가 모두 들어 있다. 지정 연도는 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+  </div>
+
+  <h3 id="s3-2">주제 2. 낙조분수와 해변의 변화</h3>
+  <p class="col">꿈의 낙조분수는 2009년 6월 13일 준공식과 첫 공연을 열었다. 세계일보는 최대 물높이 55m, 원형 지름 60m, 담수 2,040t이라고 보도했다. 부산시는 한국기록원 인증으로 한국·세계 최대 분수라고 안내하고 2010년 3월 27일 기네스북 등재를 알린다. 기네스 쪽 원문은 확인하지 못했으므로 “부산시 안내에 따르면”을 붙여 말한다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">규모</th><td>최대 물높이 55m, 원형 지름 60m, 담수 2,040t(세계일보 2009)</td></tr>
+        <tr><th scope="row">면적</th><td>바닥 면적 2,538㎡와 2,519㎡로 자료마다 다르다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">기록</th><td>한국기록원 인증, 2010. 3. 27. 기네스 등재(부산시 안내)</td></tr>
+        <tr><th scope="row">2026 운영</th><td>4월 24일(금)~9월 30일(수). 시설 공사 일정으로 9월까지만. 공사 내용과 재개 시기는 확인하지 못했다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">공연</th><td>야간 음악분수, 주간 바닥분수, 야간 체험분수(6절). 월요일은 공연이 없다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 분수 면적과 운영 기간</h4>
+    <p>면적은 ktriptips가 2,538㎡, Visit Korea·NOL이 2,519㎡로 적는다. 운영 기간은 2009년 준공 당시 계획이 3~11월이었고, 이전 관행은 4~10월이라는 검색 요약이 있으며, 2026년은 4월 24일~9월 30일이다. 연도마다 다르니 방문 연도의 공지를 따른다.</p>
+  </div>
+  <p class="col">분수만큼 큰 변화는 해변의 구역 정리다. 동측이 침식으로 오래 닫혀 있다가 2025년 7월 1일 다시 열리면서 기존 구역은 서측, 복원 구역은 동측으로 불리게 되었다. 해변의 모습이 달라지는 일은 지금도 진행 중이다.</p>
+
+  <h3 id="s3-3">주제 3. 다대진과 임진왜란</h3>
+  <p class="col">윤흥신의 전사와 윤공단은 2절에서 다뤘다. 여기서는 눈으로 볼 건물인 다대진 동헌을 중심에 둔다. 동헌의 건립 시기는 알 수 없고 1825년 중수가 가장 이른 기록이다. 정면 5칸, 측면 2칸이며, 1895년 군제 개혁 뒤 방치되었다가 1904년 다대포사립실용학교로 쓰였고, 1970년 다대초 운동장 공사 때 지금 자리로 옮겨 복원되었다. 즉 이 건물은 제자리에 남은 것이 아니라 이전·복원된 것이다.</p>
+  <figure>
+    <img src="photos/dongheon.jpg" width="640" height="480" loading="lazy" alt="소나무 아래 붉은 기둥과 단청이 있는 팔작지붕 건물과 앞의 돌난간 울타리">
+    <figcaption>소나무 아래 붉은 기둥과 단청의 팔작지붕 건물. Commons 사진 제목은 ‘다대포 객사’이고 문화재청 2007년 사진이다. 지금 공식 이름은 다대진 동헌이다.
+      <span class="credit">사진: 문화재청 (공공누리 제1유형) · 공공누리 제1유형 · 2007</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">구분</th><th scope="col">내용</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">옛 이름</th><td>다대포 객사. 1972년 6월 26일 부산시 유형문화재 제3호로 지정</td><td>한국학중앙연구원 향토문화 자료</td></tr>
+        <tr><th scope="row">지금 이름</th><td>다대진 동헌. 2020년 7월 29일 문화유산위원회 심의로 명칭 변경</td><td>같은 자료</td></tr>
+        <tr><th scope="row">오인 견해</th><td>객사는 이미 철거되어 없고, 남은 동헌을 객사로 오인해 붙인 이름이라는 학술 견해</td><td>학술 논문(검색 요약) <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">백과 표기</th><td>한국민족문화대백과사전은 아직 ‘다대포객사’로 소개</td><td>한국민족문화대백과사전</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">손님이 옛 안내서에서 “다대포 객사”를 보았다고 하면 “지금은 다대진 동헌으로 부릅니다”라고 바로잡아 준다. 객사는 지방 관아에서 임금을 상징하는 위패를 모신 건물이고, 동헌은 수령이 정사를 보던 건물이다.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 정운의 순국 장소와 몰운대</h4>
+    <p>한국민족문화대백과사전 ‘몰운대’ 항목은 정운이 이 앞바다에서 500여 척 왜선과 싸우다 순국했다고 서술한다. 반면 《충장공실기》와 《충무공전서》는 부산포해전에서 순절했다고만 적는다. 정운이 ‘몰운(沒雲)’의 ‘운’이 자기 이름 ‘운(運)’과 음이 같다 하여 이곳에서 죽을 각오로 싸웠다는 이야기는 정운공 순의비 비문의 기록이다. 따라서 이 일화는 전승으로 말하고, 사료상의 사실로 단정하지 않는다.</p>
+  </div>
+
+  <h3 id="s3-4">주제 4. 몰운대의 이야기: 전승과 사료 구분</h3>
+  <figure>
+    <img src="photos/molundae-1972.jpg" width="750" height="517" loading="lazy" alt="높은 곳에서 내려다본 1972년 몰운대 일대, 숲이 덮인 낮은 섬 같은 땅과 앞쪽의 넓은 모래밭과 건물들">
+    <figcaption>1972년 높은 곳에서 본 몰운대 일대. 숲이 덮인 낮은 섬 같은 땅이 보이고, 앞쪽에 넓은 모래밭과 건물들이 있다.
+      <span class="credit">사진: Korea Heritage Service · CC BY-SA 4.0 · 1972</span></figcaption>
+  </figure>
+  <p class="col">백과는 몰운대를 16세기까지 섬(몰운도)이었다가 낙동강 토사로 육지와 이어진 곳으로 설명한다. 넓이는 14만 평, 도심 서남쪽 약 16km이고, 1972년 6월 26일 시도기념물로 지정되었다고 한다. Korea Times는 해변 동쪽 끝에서 바다 쪽으로 약 1.5km 뻗는다고 쓰고, 부산 안내는 해발 78m의 작은 산이라고 한다 <span class="tag">확인</span>. 사진의 1972년 모습은 그 이야기와 맞게 숲이 덮인 낮은 땅이 모래밭 끝에 놓인 모양으로 보인다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">이름 설명</th><th scope="col">내용</th><th scope="col">성격</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">안개·구름설</th><td>지형상 안개와 구름이 자주 껴 시야에서 가려져 몰운(沒雲)이라 했다</td><td>백과의 설명. 비 온 뒤 하구 일대에 안개가 많다는 서술과 맞는다</td></tr>
+        <tr><th scope="row">정운 일화</th><td>정운이 지명의 ‘운’과 자기 이름의 음이 같다 하여 죽을 각오로 싸웠다</td><td>순의비 비문의 기록. 전승으로 구분</td></tr>
+        <tr><th scope="row">표기</th><td>몰운(沒雲)과 몰운도(沒蕓島)가 모두 보인다</td><td>한자 표기 혼재</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 몰운대 지정 명칭</h4>
+    <p>백과는 1972년 6월 26일 시도기념물로 지정되었고 미디어 설명에 ‘부산광역시 기념물 제27호’가 보인다고 쓴다. 다른 자료는 ‘명승’으로 소개한다. 공식 지정 명칭은 확인하지 못했으므로 “지정 문화유산”이라고만 말한다 <span class="tag">확인 필요</span>. 화손대라는 전망 지점이 있다는 단서도 있으나 뜻과 위치는 확인하지 못했고, 군사시설 관련 출입통제는 공식 확인을 못 했다.</p>
+  </div>
+  <figure>
+    <img src="photos/molundae-island.jpg" width="1400" height="934" loading="lazy" alt="푸른 바다 위에 숲이 덮인 작은 바위섬과 그 위의 흰 등대">
+    <figcaption>푸른 바다 위 숲이 덮인 작은 바위섬과 그 위 흰 등대. 부산관광아카이브 제목은 ‘몰운대(해안절경)’이며, 섬의 이름은 출처에 없다.
+      <span class="credit">사진: 제작 (주)써머트리; 발행 부산광역시, 부산관광공사 · 공공누리 제1유형 · 2020</span></figcaption>
+  </figure>
+
+  <h3 id="s3-5">주제 5. 고우니생태길과 갯벌 생물</h3>
+  <p class="col">고우니생태길(다대포생태탐방로)은 언론 보도에 따르면 데크 길이 653m, 폭 20m이고 낙조분수에서 노을정휴게소까지 0.8km, 걸어서 약 1시간이 걸린다. 연중무휴 무료이며 2006년부터 300억 원의 연안정비사업으로 조성되었다고 한다. 공식 데크 길이는 확인하지 못했고 다른 안내는 약 600m라고 해 근사치가 다르다 <span class="tag">확인</span>. 갯벌에서는 재첩, 띠조개, 빛조개, 엽낭게, 달랑게, 풀게가, 새로는 괭이갈매기와 쇠백로가 보인다고 한다. 해당화·갯메꽃·숨비기나무·통보리사초 등 식물 20여 종도 언급된다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/gouni-2.jpg" width="1400" height="933" loading="lazy" alt="누런 갈대밭 사이를 굽이쳐 지나는 조명 달린 나무 데크 길, 해질녘">
+      <figcaption>누런 갈대밭 사이를 굽이치는 조명 달린 데크 길(2025년).
+        <span class="credit">사진: 제작 써머트리, 임성환; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2025</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/gouni-3.jpg" width="1400" height="933" loading="lazy" alt="어스름 속 갈대밭과 불이 켜진 흰 전망 구조물">
+      <figcaption>어스름 속 갈대밭과 불 켜진 흰 전망 구조물(2025년).
+        <span class="credit">사진: 제작 써머트리, 임성환; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2025</span></figcaption>
+    </figure>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 철새도래지 지정일</h4>
+    <p>낙동강 하류 철새도래지는 천연기념물 제179호이며 지정일을 1966년 7월 13일로 쓰는 자료와 7월 23일로 쓰는 자료가 있다. 다대포는 이 구역의 가장자리라서 “도래지에 포함된다”고 단정하지 않는다. 하굿둑 이후 하구의 철새가 줄었다는 검색 요약도 있다 <span class="tag">확인</span>. 을숙도는 따로 정리한 자료가 있다. 낙동강 하구 지질명소 코스가 을숙도 탐방체험장·에코센터·아미산 전망대·다대포해수욕장으로 이어진다는 소개가 있으니 같은 생태권이라는 한두 줄로만 연결한다.</p>
+  </div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">지하철역에서 나와 낙조분수, 해변·모래톱, 고우니생태길, 다대진 동헌, 몰운대 순으로 걷는 순서를 가정했다. 노트에서 확인한 곳만 넣었고, 걷는 시간과 순서는 가정이다. 실제 동선과 시간은 출장 전에 지도로 확인한다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 다대포해수욕장역</h3>
+  <figure>
+    <img src="photos/station.jpg" width="960" height="1707" loading="lazy" alt="상가 건물 사이로 내려가는 지하철 출입구 계단과 다대포해수욕장역 3번 출입구 표지">
+    <figcaption>상가 건물 사이로 내려가는 지하철 출입구 계단. 표지에 ‘다대포해수욕장’ 역 3번 출입구라고 적혀 있다(2018년).
+      <span class="credit">사진: LERK · CC BY-SA 4.0 · 2018</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 상가 건물 사이로 내려가는 출입구 계단과 역 이름 표지.</li>
+    <li><strong>이어지는 이야기:</strong> 2017년 도시철도 다대구간 개통과 접근성(2절).</li>
+    <li><strong>다음 자리로:</strong> “오늘 이야기는 이 지하철이 열리기 훨씬 전, 바다를 지키던 군인들에게서 시작합니다. 먼저 물 쪽으로 가 보겠습니다.”</li>
+  </ul>
+  <div class="note col">
+    <h4>자료마다 다름: 역 출구</h4>
+    <p>부산시 영문 비치 페이지와 news-wa 보도는 2번 출구에서 도보 약 4분이라고 하고, 다른 안내는 4번 출구라고 한다. 이 장의 사진 표지는 3번 출입구다. 해수욕장 쪽으로 가는 출구는 현장에서 확인한다 <span class="tag">확인 필요</span>.</p>
+  </div>
+
+  <h3 id="s4-2">② 꿈의 낙조분수</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 지름 60m의 원형 분수 자리와 그 뒤로 열린 해변.</li>
+    <li><strong>이어지는 이야기:</strong> 2009년 준공, 기네스 등재 안내, 2026년 4~9월만 운영(2절, 3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “분수 앞 넓은 모래가 이 해변의 진짜 주인공입니다. 모래밭으로 내려가 볼까요.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 해변·모래톱</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 물이 빠진 넓은 모래 위의 젖은 반사광, 물가의 사람들.</li>
+    <li><strong>이어지는 이야기:</strong> 낙동강이 실어 온 모래, 하굿둑과 동측 복원, 일몰이 화려해지는 까닭(2절, 3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “이 모래밭 끝에서 갈대와 갯벌 사이로 길이 나 있습니다. 이번엔 걸어서 갯벌을 지나갑니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 고우니생태길</h3>
+  <figure>
+    <img src="photos/gouni-1.jpg" width="1400" height="947" loading="lazy" alt="노을 지는 갯벌 위로 이어진 나무 데크 길과 전망 시설, 뒤로 산">
+    <figcaption>노을 지는 갯벌 위로 이어진 나무 데크 길과 전망 시설, 그 뒤의 산. 부산관광아카이브 제목은 ‘다대포 고우니생태길 전경1’(2025년).
+      <span class="credit">사진: 제작 써머트리, 임성환; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2025</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 갯벌 위를 건너는 나무 데크 길과 전망 시설.</li>
+    <li><strong>이어지는 이야기:</strong> 갯벌 생물과 철새, 을숙도와 같은 낙동강 하구 생태권(3절 주제 5).</li>
+    <li><strong>다음 자리로:</strong> “바다와 갯벌 이야기는 여기까지고, 이제 이 땅을 지키던 사람들의 흔적을 찾아갑니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 다대진 동헌</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 붉은 기둥과 단청, 팔작지붕의 정면 5칸 건물.</li>
+    <li><strong>이어지는 이야기:</strong> 다대진, 임진왜란 첫 며칠, 동헌과 객사의 이름 변경(2절, 3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “이 진의 남쪽 끝, 숲이 바다로 뻗은 곳이 몰운대입니다.”</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 몰운대</h3>
+  <div class="pair">
+    <figure>
+      <img src="photos/molundae-path.jpg" width="1400" height="934" loading="lazy" alt="굽은 소나무 숲 사이 흙길을 걷는 등산복 차림의 사람">
+      <figcaption>굽은 소나무 숲 사이 흙길을 걷는 등산복 차림의 사람. 제목은 ‘몰운대 산책로’(2020년).
+        <span class="credit">사진: 제작 (주)써머트리; 발행 부산광역시, 부산관광공사 · 공공누리 제1유형 · 2020</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/molundae-view.jpg" width="1400" height="934" loading="lazy" alt="소나무 사이 벤치에 앉아 바다와 건너편 숲 섬을 바라보는 두 사람">
+      <figcaption>소나무 사이 벤치에 앉아 바다와 건너편 숲 섬을 바라보는 두 사람. 제목은 ‘몰운대 전망대’(2020년).
+        <span class="credit">사진: 제작 (주)써머트리; 발행 부산광역시, 부산관광공사 · 공공누리 제1유형 · 2020</span></figcaption>
+    </figure>
+  </div>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 소나무 숲 사이 산책로, 벤치에서 보이는 바다와 건너편 숲 섬.</li>
+    <li><strong>이어지는 이야기:</strong> 안개설과 정운 일화(전승), 섬이 육지가 된 과정(3절 주제 4).</li>
+    <li><strong>마무리:</strong> “강이 모래를 쌓아 섬이 땅이 되고, 그 위에서 수군이 싸우고, 지금은 노을을 보러 사람이 모입니다. 다대포는 낙동강 하구가 만든 시간의 층입니다.”</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “낙동강이 바다와 만나는 이 모래 해변에 어떻게 조선 수군의 진, 세계 최대로 소개되는 분수, 갈대 사이로 난 데크 길이 한곳에 모이게 되었을까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>낙동강이 실어 온 모래가 하구에 해변과 갯벌을 만들었고, 이 바다 길목에 조선의 수군 진이 놓였다. 1592년 4월 다대진은 임진왜란 초 공격을 받았고, 이를 기리는 윤공단과 정운 관련 유적이 남았다. 1987년 하굿둑으로 하구가 막히며 동측이 침식·갯벌화되었으나, 2002년 목재부두가 백지화되고 2009년 낙조분수가 생기고 2025년 동측이 복원되면서 지금의 해변이 되었다. 고우니생태길은 그 갯벌을 걷는 길이다. (근거: 2절, 3절 주제 1~5)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여기는 부산 서남쪽 끝, 낙동강이 바다와 만나는 다대포입니다. 지금은 일몰 명소로 유명하지만, 500년 전에는 수군이 바다를 지키던 진이었고, 임진왜란이 터지자 첫 며칠 안에 공격을 받았던 곳입니다. 오늘은 이 넓은 모래가 어떻게 생겼는지, 그리고 그 옆에 수군 진의 흔적이 왜 남았는지를 따라가 보겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“지금 보시는 이 넓은 모래는 낙동강이 실어 온 것입니다. 낙동강 삼각주의 동쪽 끝에 퇴적물이 쌓여 길이 900m, 폭 100m쯤 되는 초승달 모양 해변이 생겼습니다. <span class="tag">줄일 때 생략</span> 부산국가지질공원 안내에는 해안 사구, 모래에 새겨진 물결 무늬인 연흔, 갯벌, 달랑게가 관찰 대상으로 나옵니다.</p>
+    <p>이 바다 길목에 조선 시대 수군 진이 있었습니다. 세종 때 수군만호영이 놓이고, 성종 때 진성을 쌓았습니다. 1592년 4월 13일 왜군이 부산에 상륙하고 14일 부산진성을 무너뜨린 뒤 이 다대진을 공격했습니다. 다대첨사 윤흥신은 동생 윤흥제와 군관민을 이끌고 싸우다 전사했습니다. <span class="tag">줄일 때 생략</span> 진의 건물이던 다대진 동헌이 지금도 남아 있는데, 1970년 지금 자리로 옮겨 복원한 건물입니다.</p>
+    <p>1987년 낙동강 하굿둑이 완공되면서 하구의 흐름이 끊겼고, 동쪽 해변은 침식되어 1990년대 중반부터 오랫동안 쓰이지 못했습니다. 2025년 7월 1일에야 다시 열렸습니다. 한편 2009년 6월에는 이곳에 꿈의 낙조분수가 생겼습니다. 부산시는 한국기록원이 최대 분수로 인증했고 2010년 기네스북에 올랐다고 안내합니다. <span class="tag">줄일 때 생략</span> 올해 분수는 시설 공사 때문에 4월 24일부터 9월 30일까지만 운영했습니다.</p>
+    <p>동쪽 끝의 숲이 우거진 땅이 몰운대입니다. 16세기까지는 섬이었다가 낙동강 토사로 육지와 이어졌다고 합니다. 안개와 구름에 가려 몰운이라 했다는 설명이 있고, 임진왜란 때 순국한 정운 장군이 ‘몰운’의 ‘운’이 자기 이름과 같다고 말했다는 이야기가 비석에 전해 옵니다. 다만 그 이야기는 비문의 기록이어서, 사료와는 구분해서 전해 드립니다.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>분수는 언제 볼 수 있나요?</td><td>2026년은 4월 24일부터 9월 30일까지 운영했고 지금은 종료되었습니다.</td><td>내년엔? → 시설 공사 뒤 재개 여부와 시기는 확인하지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>세계에서 제일 큰 분수가 맞나요?</td><td>부산시는 한국기록원 인증과 2010년 기네스 등재로 안내합니다.</td><td>기네스 원문은? → 확인하지 못했으므로 “부산시 안내에 따르면”으로 말한다.</td></tr>
+        <tr><td>모래인가요, 갯벌인가요?</td><td>서측은 넓은 모래, 동측은 침식 뒤 복원된 구역입니다.</td><td>왜 구역이 나뉘었나? → 동측이 침식으로 오랫동안 쓰이지 못하다 2025년 7월 1일 재개장했다.</td></tr>
+        <tr><td>몰운대는 왜 그런 이름인가요?</td><td>안개와 구름이 자주 껴서 가려진다는 설명이 있고, 정운 장군 일화도 전해집니다.</td><td>정운이 여기서 죽었나요? → 백과는 이 앞바다에서 순국했다고 쓰지만 《충장공실기》는 부산포해전에서 순절했다고만 적는다. 일화는 비문의 전승이다.</td></tr>
+        <tr><td>객사를 보고 싶어요.</td><td>지금은 다대진 동헌이라고 부릅니다. 옛 이름이 ‘다대포 객사’였습니다.</td><td>왜 이름이 바뀌었나? → 객사는 철거되고 동헌을 객사로 오인했다는 학술 견해가 있다. 2020년 7월 29일 변경.</td></tr>
+        <tr><td>서핑도 할 수 있나요?</td><td>수심이 얕고 파도가 약하다고 소개되어 초보자에게 맞는다고 합니다.</td><td>어디서 배우나? → 업체와 요금은 확인하지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>을숙도와 가깝나요?</td><td>같은 낙동강 하구 생태권으로 이어집니다.</td><td>따로 가야 하나? → 을숙도는 별도 자료에서 다룬다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">부산 안의 비교가 어울리는 경우에만 쓴다. 예를 들어 광안리나 해운대와 비교하는 질문을 받으면 “다대포는 일몰과 넓은 모래, 갯벌이 특징”이라고만 말하고, 수치 비교는 공식 자료가 없다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">식사를 뺀 예정 90분 코스를 가정하고, 70분만 남은 경우를 함께 준비한다. 지점별 시간은 모두 가정이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 90분(가정)</th><th scope="col">20분 단축, 70분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤→⑥</td><td>①→②→③→⑤. 고우니생태길(④)과 몰운대(⑥)는 생략하거나 차창·사진으로 대체</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>③ 해변·모래톱에서 일몰이나 바다를 보며</td><td>② 낙조분수 앞에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>지질공원 용어, 동헌 이전 경위, 몰운대 전승, 철새도래지, 을숙도 연결</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>일몰·사진</td><td>③ 해변·모래톱, ④ 고우니생태길</td><td>젖은 모래에 비치는 노을, 낙동강 하구와 바다가 만나는 지형</td></tr>
+        <tr><td>역사</td><td>⑤ 다대진 동헌, 윤공단과 정운공 순의비 권역</td><td>1592년 4월 다대진, 객사와 동헌 이름 변경, 정운 일화(전승)</td></tr>
+        <tr><td>걷기·자연</td><td>④ 고우니생태길, ⑥ 몰운대 산책로</td><td>갯벌 생물, 갈대와 철새, 섬이 육지가 된 몰운대</td></tr>
+        <tr><td>가족</td><td>③ 해변(서측), ② 분수(운영 기간)</td><td>얕은 수심, 분수 공연, 모래놀이. 아이는 물가에서 눈을 떼지 않는다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천·물때</h3>
+  <ul class="col">
+    <li><strong>하차·대기:</strong> 대형 차량의 승하차 위치와 주차는 확인하지 못했다 <span class="tag">확인 필요</span>. 도시철도를 쓰면 ① 역에서 모인다.</li>
+    <li><strong>재집결:</strong> 해변은 넓고 열려 있어 사람이 흩어지기 쉽다. 재집결 장소는 가정으로 낙조분수 앞(②)을 쓰되, 현장에서 지정한다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>우천:</strong> 비 온 뒤에는 하구 일대에 안개가 많다는 서술이 있어 몰운대의 안개 이야기를 꺼내기 좋다. 데크 길 바닥은 젖으면 미끄러울 수 있으므로 신발을 안내한다.</li>
+    <li><strong>물때와 노을:</strong> 썰물 때 해가 지면 가장 화려하다는 기사가 있다. 일몰 시각은 시기별로 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>혼잡:</strong> 해수욕장 개장기(2026년은 7월 1일~8월 31일)에는 해변이 붐빈다. 개장기를 피한 이른 시간이나 분수 공연 직전 시간대로 옮긴다.</li>
+    <li><strong>분수 가동:</strong> 2026년 4월 24일~9월 30일만 가동했다. 가동하지 않는 시기에는 분수 이야기를 ‘2009년 준공’과 기록 소개로만 한다.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><td>입장·시설</td><td>해수욕장 입장 무료. 화장실·샤워·탈의실·발 씻는 곳·농구장·비치사커장</td><td>부산시 영문 해변 안내</td><td>2026-12-10</td></tr>
+        <tr><td>2026 해수욕</td><td>서·동측 모두 7월 1일~8월 31일. 2025년은 09:00~18:00. 2026년 시간은 기사에 없음 <span class="tag">확인 필요</span></td><td>부산시 영문 보도자료</td><td>2026-12-10</td></tr>
+        <tr><td>분수 시간(2026)</td><td>야간 음악분수 4~8월 평일(화~금) 20:00(20분), 주말·공휴일 20:00·21:00. 9월 평일 19:30, 주말 19:30·20:30. 주간 바닥분수 5~9월 14·15·16·17시 각 20분. 월요일은 공연 없음. 현재 종료</td><td>부산시 영문 공지</td><td>2026-12-10</td></tr>
+        <tr><td>교통</td><td>도시철도 1호선 다대포해수욕장역 2번 출구 도보 약 4분(4번 출구라는 안내도 있음). 버스 노선은 확인하지 못함 <span class="tag">확인 필요</span></td><td>부산시 영문 해변 안내, news-wa</td><td>2026-12-10</td></tr>
+        <tr><td>주차</td><td>낙조분수대 공영주차장 275면, 10분 200원, 1일 4,700원(언론 보도). 시 공식 요금 <span class="tag">확인 필요</span></td><td>news-wa(2026. 11. 25.)</td><td>2026-12-10</td></tr>
+        <tr><td>고우니생태길</td><td>연중 개방 안내, 무료. 공사 여부 <span class="tag">확인 필요</span></td><td>news-wa(2026. 11. 25.)</td><td>2026-12-10</td></tr>
+        <tr><td>문의</td><td>해수욕장 051-220-4161, 분수 운영사무소 051-220-5897</td><td>부산시 영문 안내·공지</td><td>2026-12-10</td></tr>
+        <tr><td>몰운대 탐방·휴게</td><td>탐방 가능 구역과 출입 제한, 둘레길 길이와 시간 <span class="tag">확인 필요</span></td><td>확인처 없음</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">확인일은 조사일이다. 해변 시설 수(주차장 3곳 771면 등)는 구역 범위가 분명하지 않아 쓰지 않았다. 분수는 시설 공사로 2026년 9월 30일 가동을 마쳤고 재개일을 확인하지 못했다.</p>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>다대포해수욕장</td><td>Dadaepo Beach</td></tr>
+        <tr><td>서측 해변 · 동측 해변</td><td>Dadaepo West Beach · Dadaepo East Beach</td></tr>
+        <tr><td>다대포해변공원</td><td>Dadaepo Beach Park</td></tr>
+        <tr><td>꿈의 낙조분수</td><td>Dadaepo Sunset Fountain of Dream</td></tr>
+        <tr><td>야간 음악분수 · 바닥분수</td><td>Night musical show · In-ground fountain</td></tr>
+        <tr><td>고우니생태길</td><td>Dadaepo Ecological Trail</td></tr>
+        <tr><td>몰운대</td><td>Morundae (부산시 지질공원 표기. Molundae 등 혼재)</td></tr>
+        <tr><td>낙동강 하구</td><td>Nakdonggang Estuary</td></tr>
+        <tr><td>낙동강 하굿둑</td><td>Nakdonggang Estuary Barrage</td></tr>
+        <tr><td>다대포층</td><td>Dadaepo Formation</td></tr>
+        <tr><td>사하구</td><td>Saha-gu</td></tr>
+        <tr><td>국가지질공원 · 지질명소</td><td>National geopark · Geosite</td></tr>
+        <tr><td>해안 사구 · 연흔</td><td>Coastal sand dune · Ripple mark</td></tr>
+        <tr><td>갯벌 · 모래톱(사주)</td><td>Tidal flat · Sandbar</td></tr>
+        <tr><td>일몰 · 노을</td><td>Sunset · Afterglow</td></tr>
+        <tr><td>수군 진 · 첨사</td><td>Naval garrison · Commander of a garrison</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">다대진 동헌과 정운공 순의비의 공식 영문명은 확인하지 못했다 <span class="tag">확인 필요</span>. 하굿둑 영문과 일부 용어는 일반 번역이다.</p>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 다대포의 모래는 어디서 왔고, 해변은 어떤 모양·크기인가?</summary>
+    <p>낙동강이 실어 온 퇴적물이 삼각주 동쪽 끝에 쌓여 생긴 초승달 모양 모래 해변이다. 백사장은 길이 900m, 폭 100m다. (근거: 1절, 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>2. 1592년 4월 다대진에서는 무슨 일이 있었나?</summary>
+    <p>왜군이 4월 13일 부산에 상륙해 14일 부산진성을 함락한 뒤 다대진을 공격했고, 다대첨사 윤흥신이 동생 윤흥제와 군관민을 이끌고 싸우다 전사했다. 이후 1765년 윤공단이 세워졌다. (근거: 2절)</p>
+  </details>
+  <details class="col">
+    <summary>3. 1987년 이후 해변에는 어떤 변화가 있었나?</summary>
+    <p>낙동강 하굿둑이 완공되어 흐름이 막히자 모래가 단단해지고 수질이 나빠지며 갯벌화가 우려되었다. 동측은 침식으로 1994년(또는 1995년)부터 쓰이지 않다가 2025년 7월 1일 재개장했다. (근거: 2절)</p>
+  </details>
+  <details class="col">
+    <summary>4. 꿈의 낙조분수에 대해 확실히 말할 수 있는 것은?</summary>
+    <p>2009년 6월 13일 준공식과 첫 공연, 최대 물높이 55m·지름 60m, 담수 2,040t(세계일보)이다. 세계 최대 인증과 기네스 등재는 부산시 안내에 따른 것이고, 2026년은 4월 24일~9월 30일만 운영했다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>5. ‘다대포 객사’와 ‘다대진 동헌’의 관계를 설명해 보자.</summary>
+    <p>같은 건물이다. 1972년에 ‘다대포 객사’로 시 유형문화재 제3호에 지정되었고 2020년 7월 29일 ‘다대진 동헌’으로 명칭이 바뀌었다. 객사는 철거되고 동헌을 객사로 오인했다는 견해가 있다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>6. 정운과 몰운대 일화는 어떻게 구분해 말해야 하나?</summary>
+    <p>‘몰운’의 ‘운’이 자기 이름과 음이 같아 죽을 각오로 싸웠다는 이야기는 정운공 순의비 비문의 기록이다. 《충장공실기》와 《충무공전서》는 부산포해전에서 순절했다고만 적는다. 그래서 전승으로 말한다. (근거: 3절 주제 3·4)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문에 <span class="tag">확인</span>으로 표시했다. 검색 요약으로만 본 자료는 조사 노트에서 그렇게 구분했다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>해변 규모·위치·하굿둑 영향·주변 명소</td><td><a href="https://encykorea.aks.ac.kr/Article/E0013417">한국민족문화대백과사전 ‘다대포해수욕장’</a></td></tr>
+        <tr><td>다대포진 설치·성곽 규모</td><td><a href="https://encykorea.aks.ac.kr/Article/E0013414">한국민족문화대백과사전 E0013414</a></td></tr>
+        <tr><td>윤흥신과 다대진 전투, 윤공단 연혁</td><td><a href="https://encykorea.aks.ac.kr/Article/E0042213">한국민족문화대백과사전 ‘윤공단’</a> · <a href="https://en.wikipedia.org/wiki/Yun_H%C5%ADngsin">Wikipedia ‘Yun Hŭngsin’(보조)</a></td></tr>
+        <tr><td>다대진을 첫날 막아 낸 ‘최초의 승리’ 평가</td><td><a href="https://m.seoul.co.kr/news/2022/01/17/20220117027007">서울신문(2022. 1. 17.)</a></td></tr>
+        <tr><td>정운공 순의비와 비문 일화</td><td><a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/정운공_순의비">한국학중앙연구원 향토문화 ‘정운공 순의비’</a></td></tr>
+        <tr><td>다대진 동헌 연혁·명칭 변경</td><td><a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/%EB%8B%A4%EB%8C%80%EC%A7%84_%EB%8F%99%ED%97%8C">한국학중앙연구원 향토문화 ‘다대진 동헌’</a></td></tr>
+        <tr><td>객사 오인 견해</td><td><a href="https://koreascience.kr/article/JAKO202013965595088.pdf">KoreaScience 논문(검색 요약)</a></td></tr>
+        <tr><td>몰운대 이름·섬 이야기·지정</td><td><a href="https://encykorea.aks.ac.kr/Article/E0018763">한국민족문화대백과사전 ‘몰운대’</a> · <a href="https://www.busannavi.net/en/?p=11634">Busan Navi(검색 요약)</a></td></tr>
+        <tr><td>지질·사구·갯벌 관찰, 지질명소</td><td><a href="https://www.busan.go.kr/geopark_en/dadaepo">부산국가지질공원 Dadaepo</a> · <a href="https://www.busan.go.kr/geopark_en/busan-national-geopark">Busan National Geopark</a></td></tr>
+        <tr><td>해변 안내, 입장·시설·교통</td><td><a href="https://www.busan.go.kr/eng/beaches/1326147">부산시 영문 비치 안내</a></td></tr>
+        <tr><td>동측 재개장, 폐쇄 연도</td><td><a href="https://www.busan.go.kr/eng/bsnews01/1688357">부산시 영문 보도(1688357)</a> · <a href="https://news.knn.co.kr/news/article/157341">KNN(검색 요약)</a></td></tr>
+        <tr><td>2026 해수욕장 운영</td><td><a href="https://www.busan.go.kr/eng/bsnews01/1739607">부산시 영문 보도(1739607)</a></td></tr>
+        <tr><td>낙조분수 준공·규모</td><td><a href="https://www.segye.com/newsView/20090614002034">세계일보(2009. 6. 14.)</a></td></tr>
+        <tr><td>기네스 등재 안내, 2026 운영 기간·시간</td><td><a href="https://www.busan.go.kr/eng/bsnews01/1728761">부산시 영문 보도(1728761)</a> · <a href="https://www.busan.go.kr/eng/bsnews01/1745286">부산시 영문 공지(1745286)</a></td></tr>
+        <tr><td>분수 면적 2,538㎡</td><td><a href="https://www.ktriptips.com/kor/tourspot/769761">ktriptips(검색 요약)</a></td></tr>
+        <tr><td>목재부두 백지화, 서핑, 일몰·안개 서술</td><td><a href="https://www.koreatimes.co.kr/lifestyle/travel-food/20240731/saved-from-landfill-threat-busans-dadaepo-beach-becomes-surfing-sunset-hotspot">Korea Times(2024. 7. 31.)</a></td></tr>
+        <tr><td>고우니생태길, 주차, 갯벌 생물</td><td><a href="https://www.news-wa.com/amp/travel/tour-korea/2026/11/25/20261125500049">news-wa(2026. 11. 25.)</a></td></tr>
+        <tr><td>도시철도 다대구간 개통</td><td><a href="https://m.go.seoul.co.kr/news/2017/04/20/20170420500120">서울신문(2017. 4. 20., 검색 요약)</a></td></tr>
+        <tr><td>철새도래지</td><td><a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/%EB%82%99%EB%8F%99%EA%B0%95_%ED%95%98%EB%A5%98_%EC%B2%A0%EC%83%88_%EB%8F%84%EB%9E%98%EC%A7%80">한국학중앙연구원 향토문화 ‘낙동강 하류 철새 도래지’</a></td></tr>
+        <tr><td>을숙도 연결</td><td><a href="https://www.ktriptips.com/kor/tourspot/2614714">ktriptips(검색 요약)</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 각각 Wikimedia Commons, 문화재청, 국가유산청, 부산관광아카이브 등에서 받았고, 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>해질녘 다대포 해변</td><td>Y.c.jang</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD_%EB%B6%80%EC%82%B0_%EB%8B%A4%EB%8C%80%ED%8F%AC_%ED%95%B4%EB%B3%80_Dadaepo_beach.Busan.South_korea_3.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>다대포 해변과 건너편 산</td><td>Ken Eckert</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Dadaepo_Beach,_Busan,_Korea.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>썰물 모래톱의 사람들</td><td>Y.c.jang</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD_%EB%B6%80%EC%82%B0_%EB%8B%A4%EB%8C%80%ED%8F%AC_%ED%95%B4%EB%B3%80_Dadaepo_beach.Busan.South_korea_2.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>노을 속 물가의 가족</td><td>Y.c.jang</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD_%EB%B6%80%EC%82%B0_%EB%8B%A4%EB%8C%80%ED%8F%AC_%ED%95%B4%EB%B3%80_Dadaepo_beach.Busan.South_korea_4.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>다대진 동헌(옛 다대포객사)</td><td>문화재청 (공공누리 제1유형)</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%8B%A4%EB%8C%80%ED%8F%AC_%EA%B0%9D%EC%82%AC.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>1972년 몰운대 일대</td><td>Korea Heritage Service</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%AA%B0%EC%9A%B4%EB%8C%80.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>몰운대 앞바다의 등대 섬</td><td>제작 (주)써머트리; 발행 부산광역시, 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA004188&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>갈대 사이 고우니생태길</td><td>제작 써머트리, 임성환; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA007666&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>고우니생태길 전망 시설 야경</td><td>제작 써머트리, 임성환; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA007667&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>다대포해수욕장역 3번 출입구</td><td>LERK</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Busan-subway-095-Dadaepo-beach-station-entrance-3-20180401-140724.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>고우니생태길 데크와 갯벌</td><td>제작 써머트리, 임성환; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA007665&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>몰운대 소나무 숲길</td><td>제작 (주)써머트리; 발행 부산광역시, 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA004120&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>몰운대 전망 자리</td><td>제작 (주)써머트리; 발행 부산광역시, 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA004119&amp;menuCd=36">부산관광아카이브</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 부산 다대포</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

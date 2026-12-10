@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="eulsukdo">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgx6ckh">
+<script src="../app/data.js?v=mxgx6ckh" defer></script>
+<script src="../app/app.js?v=mxgx6ckh" defer></script>
+<title>을숙도 — 관광가이드 교육자료 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 범어사 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">을숙도</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="eulsukdo">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">도시로 둘러싸인 낙동강 하구의 이 모래섬은 어떻게 철새의 쉼터가 되었다가, 쓰레기매립장을 거쳐 생태공원과 미술관을 품은 곳이 되었을까?</h1>
+  <p class="g-lede">머리 사진 한가운데, 물가의 갈대섬과 그 앞에 줄지어 떠 있는 고니들을 본다. 뒤로 산줄기가 보일 만큼 사방이 트인 물이다. 강과 바다가 만나는 자리에서 새들이 쉬고 있다는 것, 이것이 을숙도 이야기의 출발점이다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>하중도: 을숙도는 낙동강 하구에 토사가 쌓여 생긴 모래섬이다.</span></summary><p>이름은 ‘새가 많고 물이 맑은 섬’이라는 풀이가 알려져 있다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1966년: 낙동강 하류 철새도래지가 천연기념물 제179호로 지정되었다.</span></summary><p>지정일은 7월 23일과 13일로 자료가 갈린다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>하구둑: 1980년대에 만든 낙동강 하구둑(1983 착공, 준공 연도는 자료마다 다름)이 염수 침입을 막고 용수를 얻게 했지만, 담수와 해수가 나뉘어 하구 생태가 달라졌다.</span></summary></details></li><li><details><summary><span class="g-num soft">4</span><span>매립장에서 공원으로: 1990년대 쓰레기매립장 등으로 쓰이던 섬에 1996~1997년부터 인공생태계를 만들었고, 2007년 에코센터, 2018년 부산현대미술관이 문을 열었다.</span></summary></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 을숙도는 낙동강 하구의 철새도래지가 하구둑과 매립을 겪은 뒤 생태공원·에코센터·미술관으로 다시 쓰이는 도시 속 모래섬이다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 부산</p>
+  <h1>을숙도<small>낙동강 하구의 모래섬, 철새도래지에서 생태공원과 미술관까지</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1400" height="934" alt="해질녘 넓은 물 위로 해가 지고 물가 갈대섬 앞에 고니들이 줄지어 떠 있는 풍경">
+    <figcaption>해질녘의 을숙도. 물가의 갈대섬과 그 앞에 줄지어 떠 있는 고니들, 뒤로 산줄기가 보인다.
+      <span class="credit">사진: 제작 (주)써머트리, 이음미디어(주); 발행 부산광역시, 부산관광공사 · 공공누리 제1유형 · 2019</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 날짜가 달라 단정하지 말아야 할 내용이거나 검색 요약·보조 자료로만 본 내용, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <figure>
+    <img src="photos/mountain-view.jpg" width="1920" height="1080" loading="lazy" alt="산 위 바위에 선 등산객들 너머로 내려다보이는 강 하구와 넓은 섬, 시가지와 아파트 단지">
+    <figcaption>산 위에서 내려다본 을숙도 일대. 강 하구에 넓은 섬이 놓여 있고 그 둘레로 시가지와 아파트 단지가 이어진다. 사진을 찍은 산은 출처에 밝혀져 있지 않다.
+      <span class="credit">사진: FriedC · CC BY-SA 3.0 · 2013</span></figcaption>
+  </figure>
+  <p class="col">이 장을 다 읽으면 하구둑과 복원 사업을 중심으로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">을숙도는 부산 사하구 하단동, 낙동강 하구에 있는 하중도(河中島)다. 강물이 실어 온 토사가 쌓여 생긴 모래섬으로, 이름은 ‘새가 많이 살고 물이 맑은 섬’이라는 뜻으로 풀이된다(한국민족문화대백과). 낙동강 하류 일대는 1966년 천연기념물 제179호 ‘낙동강 하류 철새도래지’로 지정되었다. 1987년 하구둑이 완성되며 섬은 사실상 육지와 이어졌고, 한동안 쓰레기매립장 등으로 쓰이다가 1990년대 중반부터 생태계를 되살리는 사업이 이어졌다. 지금은 하단부의 을숙도철새공원, 상단부의 을숙도생태공원, 낙동강하구에코센터, 부산현대미술관이 한 섬 안에 있다. 낙동강 하구 하류의 다대포는 별도 자료에서 다루므로, 여기서는 “같은 하구의 바다 쪽 끝”이라는 연결만 한다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>부산광역시 사하구 하단동, 낙동강 하구의 하중도</td></tr>
+        <tr><th scope="row">이름 뜻</th><td>‘새가 많이 살고 물이 맑은 섬’(한국민족문화대백과). 부산시 영문 안내는 유래가 불확실하다며 ‘묘하다(妙)’는 뜻의 한자어일 가능성도 함께 적는다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">보호</th><td>낙동강 하류 철새도래지, 천연기념물 제179호(1966)</td></tr>
+        <tr><th scope="row">구성</th><td>하단부 을숙도철새공원, 상단부(옛 일웅도) 을숙도생태공원</td></tr>
+        <tr><th scope="row">주요 시설</th><td>낙동강하구에코센터, 아미산전망대, 부산현대미술관, 을숙도문화회관</td></tr>
+        <tr><th scope="row">섬 면적</th><td>확인 필요(아래 ‘자료마다 다름’)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 섬 면적</h4>
+    <p>한국민족문화대백과는 약 0.08㎢라고 적는데 시설 규모와 맞지 않아 단위 오류가 의심된다. 부산시 낙동강관리본부 안내에는 철새공원 1,907㎡, 상단부 생태공원 375,000㎡, 관리면적 “3.2k㎡, 길이 4.50km” 같은 값이 있으나 역시 단위가 이상하다. 섬 전체의 믿을 만한 면적은 확인하지 못했으므로 이 자료는 면적을 단정해 쓰지 않는다 <span class="tag">확인 필요</span>.</p>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">철새도래지와 하구둑</th></tr>
+        <tr><td class="year">1916년경</td><td>지도에 을숙도가 등장(한국민족문화대백과)</td></tr>
+        <tr><td class="year">1966</td><td>낙동강 하류 철새도래지, 천연기념물 제179호 지정. 지정일 7월 23일 또는 13일 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1978. 2. · 1983. 12.</td><td>김해군에서 부산으로 편입(1978), 사하구 하단동에 편입(1983. 12. 15.)</td></tr>
+        <tr><td class="year">1983</td><td>하구둑 건설을 이유로 을숙도 주변이 문화재보호구역에서 해제되었다는 보도 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1983~1987</td><td>낙동강 하구둑 공사. 착공·준공 연월은 자료마다 다름 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1987</td><td>하구둑 완성 뒤 주민이 이주하고 섬이 육지처럼 이어짐. 북쪽 일웅도와 병합되었다고 소개된다 <span class="tag">확인</span></td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">매립과 복원</th></tr>
+        <tr><td class="year">1993~1995</td><td>쓰레기매립장 조성. 1990년대 중반 매립장 사이에 나무다리를 놓았고 지금은 교각만 남았다</td></tr>
+        <tr><td class="year">1996~1997</td><td>최하단부 인공생태계 조성 시작. 복원 시기는 자료마다 다름 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2004~2005</td><td>하단부에 인공습지 6곳 조성(철새공원)</td></tr>
+        <tr><td class="year">2007</td><td>낙동강하구에코센터 준공</td></tr>
+        <tr><td class="year">2009~2012</td><td>4대강 살리기 사업으로 상단부 을숙도생태공원 조성(준설토 적치장 활용)</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">미술관과 하구둑 개방</th></tr>
+        <tr><td class="year">2013. 11. ~ 2018. 6.</td><td>부산현대미술관 착공(2013. 11.), 준공(2017. 2.), 개관(2018. 6. 15.)</td></tr>
+        <tr><td class="year">2019. 6.</td><td>하구둑 수문 개방 실증 시작(2019. 6. 6. 1차). 시작 시점은 자료마다 다름 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2020. 6.</td><td>3차 실증(6. 4.~), 결과 8월 4일 발표</td></tr>
+        <tr><td class="year">2026</td><td>7월 부산시의원이 세계자연유산 등재 추진을 촉구(공식 절차는 아님). 개방 일수와 대저수문 일정은 자료마다 다름 <span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">철새도래지로 지정되다: 1966</h3>
+  <p class="col"><strong>무엇이:</strong> 낙동강 하류 일대가 천연기념물 제179호 철새도래지가 되었다. 문화재 자료에 따르면 등록 면적은 약 87.3㎢다. <strong>왜:</strong> 강물이 쌓은 모래톱과 갈대밭, 갯벌이 겨울철새의 먹이터이자 쉼터였기 때문이다. <strong>지금 남은 것:</strong> 지정은 유지되지만 범위는 줄었다. 하구둑 건설을 이유로 을숙도 주변이 보호구역에서 빠졌고 이후 공단 조성 등으로 추가 해제가 있었다고 한다 <span class="tag">확인</span>.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 천연기념물 지정일과 면적</h4>
+    <p>지정일은 1966년 7월 23일(문화재 위키 자료)과 7월 13일(검색 요약)로 갈린다. 면적도 87,279,741㎡(약 87.3㎢)와 “해면 237.5㎢ + 육역 505.7㎢”로 다르며 어느 시점의 범위인지 확인하지 못했다 <span class="tag">확인 필요</span>. 연도 1966년과 제179호는 모두 일치한다.</p>
+  </div>
+
+  <h3 id="s2-2">하구둑이 막은 것: 1983~1987</h3>
+  <p class="col"><strong>무엇이:</strong> 낙동강 하구를 가로질러 둑이 놓이면서 담수와 해수가 나뉘었다. <strong>왜:</strong> 염수 침입을 막고 농·공업용수를 확보하려는 목적이었다. <strong>지금 남은 것:</strong> 하구둑은 홍수 조절과 용수를 겸하는 시설로 남았고, 기수역이 끊긴 영향이 철새 도래 감소의 요인으로 거론된다. 해설의 줄기가 될 대목이다. 얻은 것과 잃은 것은 3절에서 다룬다.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 하구둑 착공·준공</h4>
+    <p>착공은 1983년 9월(부산시), 1983년 3월 또는 4월 23일(다른 자료)로 갈린다. 준공은 1987년 11월(부산시·서울신문)과 1987년 4월(대백과의 ‘완공’)로 다르다. 위키백과는 1983 착공, 1987 준공, 총연장 2,230m(토언제 1,720m + 수문부 510m)로 소개한다 <span class="tag">확인</span>. 손님에게는 “1980년대에 만들어 1987년경 완성”이라고 말하는 편이 안전하다.</p>
+  </div>
+
+  <h3 id="s2-3">쓰레기매립장이 된 섬: 1990년대</h3>
+  <p class="col"><strong>무엇이:</strong> 하구둑 완성 뒤 육지처럼 이어진 섬에 쓰레기매립장이 들어섰다. 부산시 지오파크 영문 안내는 매립장, 하수처리장, 양파 재배를 함께 적고, 다른 요약에는 분뇨처리장·경작지·준설토 적치장이 나온다 <span class="tag">확인</span>. 분뇨처리장 가동 연도와 파(양파)밭 시기는 확인하지 못했다 <span class="tag">확인 필요</span>. <strong>지금 남은 것:</strong> 매립장 사이를 잇던 나무다리의 교각이 그 흔적이다.</p>
+
+  <h3 id="s2-4">생태계를 되살리다: 1996~2012</h3>
+  <p class="col"><strong>무엇이:</strong> 최하단부부터 인공생태계를 만들고(1996~1997), 하단부에 인공습지 6곳을 조성했으며(2004~2005), 상단부는 4대강 사업으로 생태공원이 되었다(2009~2012). 2007년에는 에코센터가 준공되었다. <strong>지금 남은 것:</strong> 하단부는 철새공원, 상단부는 생태공원, 중앙에는 에코센터가 있다. 하나의 사업이 아니라 여러 단계가 겹친 결과다.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 복원 시기</h4>
+    <p>부산시 안내는 1996~1997년 최하단부 조성 시작, 2004~2005년 인공습지로 적는다. 검색 요약에는 “1999년 기본계획, 3단계 복원 2005년 완료, 2009년 기능 개선”과 “1996년부터 사업, 2012년 현재의 공원”이 함께 있다. 대백과는 “2005년 생태공원 조성”이라고 쓴다. 연도를 말할 때는 “1990년대 후반부터 단계적으로”라고 한다 <span class="tag">확인</span>.</p>
+  </div>
+
+  <h3 id="s2-5">미술관과 하구둑 개방: 2013~</h3>
+  <p class="col"><strong>무엇이:</strong> 2013년 11월 착공한 부산현대미술관이 2017년 2월 준공, 2018년 6월 15일 개관했다. 같은 시기 하구둑은 수문을 열어 바닷물을 들이는 실증을 시작했다. <strong>지금 남은 것:</strong> 미술관은 상설전을 열고, 수문 개방은 개방 일수 확대 여부를 두고 논쟁이 이어진다(3절).</p>
+  <div class="note col">
+    <h4>자료마다 다름: 하구둑 개방 시작</h4>
+    <p>일본 아이치현 자료는 2019년 6월 6일 1차 개방 실증을 적고, 정부 발표는 2020년 6월 4일부터의 3차 실증과 8월 4일 결과 발표를 전한다. 부산시 자료는 “2017년부터 시범개방, 2022년 상시개방 확대 단계”로 쓴다 <span class="tag">확인</span>. 2026년 개방 일수는 전년 190일에서 200일로 늘릴 계획이라는 요약이 있고 대저수문 완공 시점은 2026년과 2027년으로 갈린다 <span class="tag">확인 필요</span>.</p>
+  </div>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 모래톱 섬이 생기는 원리와 섬의 구성</h3>
+  <p class="col">큰 강이 바다에 닿으면 물살이 느려지고, 실려 온 모래와 흙이 입구에 쌓인다. 그렇게 길쭉한 모래톱과 하중도가 생긴다. 한국민족문화대백과는 을숙도를 이런 토사 퇴적으로 생긴 모래섬이라고 설명한다. 아래 위성 영상에는 짙은 물 사이에 길쭉한 모래톱 섬들이 놓인 하구가 보이고, 위쪽으로 공업지대와 시가지가 이어진다. 영상에 어느 섬이 을숙도인지 표시되어 있지는 않다.</p>
+  <figure>
+    <img src="photos/satellite.jpg" width="1920" height="1920" loading="lazy" alt="위에서 본 하구, 짙은 물 사이에 길쭉한 모래톱 섬들이 놓이고 위쪽에 공업지대와 시가지가 보인다">
+    <figcaption>위성에서 본 낙동강 하구. 모래톱 섬들이 물 사이에 길게 놓여 있고 위쪽은 공업지대와 시가지다(아리랑 2호 영상).
+      <span class="credit">사진: Korea Aerospace Research Institute · 공공누리 제1유형 · 2015</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">구분</th><th scope="col">하단부</th><th scope="col">상단부</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">이름</th><td>을숙도철새공원</td><td>을숙도생태공원(옛 일웅도)</td></tr>
+        <tr><th scope="row">조성</th><td>1996~1997년 최하단 인공생태계, 2004~2005년 인공습지 6곳</td><td>2009~2012년 4대강 살리기 사업, 준설토 적치장 활용</td></tr>
+        <tr><th scope="row">보이는 것</th><td>피크닉광장, 초화원, 탐방로, 남단 탐조대, 기수·담수 습지</td><td>생태공원, 에코센터 일대</td></tr>
+        <tr><th scope="row">면적</th><td>철새공원 1,907㎡로 표기된 자료가 있음 <span class="tag">확인 필요</span></td><td>375,000㎡로 표기된 자료가 있음 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-2">주제 2. 철새도래지 지정과 보호구역</h3>
+  <p class="col">에코센터 공식 철새 표에 따르면 겨울철새는 대체로 10월 하순부터 3월 상순까지 온다. 고니(천연기념물 제201-1호)는 10~2월, 큰고니(제201-2호)는 11~2월, 큰기러기는 10~3월, 개리(제325-1호)는 10~3월, 노랑부리저어새(제205-2호)는 11~2월이 도래 시기로 적혀 있다. 이 표는 큰고니·개리·노랑부리저어새의 주요 관찰지로 을숙도를 명시한다. 저어새와 재두루미가 간혹 관찰되고 도요·물떼새는 봄·가을에 지나간다고 한다. 표의 학명과 일부 도래 시기는 원문에 오류가 있어 인용하지 않는다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/swans-1.jpg" width="1400" height="933" loading="lazy" alt="얕은 물에 떠 있는 흰 고니 무리와 뒤쪽 갈대 덮인 섬">
+      <figcaption>얕은 물에 떠 있는 고니 무리. 뒤로 갈대로 덮인 섬이 보인다.
+        <span class="credit">사진: 발행 부산광역시 (제작자 미표기) · 공공누리 제1유형</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/swans-2.jpg" width="1400" height="933" loading="lazy" alt="얼음이 낀 물가와 모래톱에 모인 고니 무리, 뒤로 갈대와 나무">
+      <figcaption>얼음 낀 물가와 모래톱에 모인 고니들. 뒤로 갈대와 나무가 보인다.
+        <span class="credit">사진: 발행 부산광역시 (제작자 미표기) · 공공누리 제1유형</span></figcaption>
+    </figure>
+  </div>
+  <p class="col">큰고니 개체수는 감소했다는 시민단체 인용 보도가 있다. 2011년 약 4,200마리, 2018년 약 1,500마리, 2019년 약 1,200마리다 <span class="tag">확인</span>. 문화재 자료는 감소 요인으로 하구둑, 매립, 수질오염, 농지 개간을 든다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">구분</th><th scope="col">내용</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">이용교육구역</th><td>피크닉광장, 초화원, 탐방로, 남단 탐조대, 화장실, 음수전. 일반 탐방</td><td>부산시 낙동강관리본부</td></tr>
+        <tr><th scope="row">완충교육구역</th><td>기수·담수 습지와 탐방로</td><td>부산시 낙동강관리본부</td></tr>
+        <tr><th scope="row">핵심보전구역</th><td>연구·관리 목적만 출입, 일반인 비개방</td><td>부산시 영문 안내</td></tr>
+        <tr><th scope="row">남단</th><td>일반인 출입 제한</td><td>한국민족문화대백과</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 철새 종수와 개체수</h4>
+    <p>대백과는 을숙도에서 138종·약 10만 마리를 적고(조사 연도 불명), 부산 지오파크 안내는 낙동강 하구 전체에서 167종·약 13만 마리를 적는다. 범위가 서로 다르고 조사 연도도 확인하지 못했다 <span class="tag">확인 필요</span>. 에코센터 행사 자료의 숫자는 확인하지 못했다. 손님에게는 숫자를 하나로 단정하지 말고 “자료마다 다르다”고 말한다.</p>
+  </div>
+  <div class="note col">
+    <h4>국제 지정에 대하여</h4>
+    <p>낙동강 하구가 동아시아-대양주 철새 이동경로 파트너십(EAAFP)의 네트워크 사이트 ‘EAAF097’로 소개된다는 전시 안내문 인용이 있으나 검색 요약 수준이므로 <span class="tag">확인</span> 후 쓴다. 람사르 습지 등록 여부는 자료에서 확인하지 못했으므로 이 자료는 ‘람사르’라고 쓰지 않는다. 습지보호지역 지정 연도와 범위도 확인하지 못했고(문화재보호구역과 별개), 부산 지오파크 안내는 천연기념물 지정만 언급한다 <span class="tag">확인 필요</span>.</p>
+  </div>
+
+  <h3 id="s3-3">주제 3. 하구둑: 얻은 것과 잃은 것, 수문 개방 실험</h3>
+  <figure>
+    <img src="photos/barrage.jpg" width="740" height="555" loading="lazy" alt="강을 가로지르는 긴 수문 구조물">
+    <figcaption>강을 가로지르는 낙동강 하구둑.
+      <span class="credit">사진: K-water · CC BY-SA 4.0 · 2021</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col"></th><th scope="col">얻은 것</th><th scope="col">잃은 것·바뀐 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">물</th><td>염수 침입 방지, 농·공업용수 확보, 홍수 조절</td><td>담수와 해수가 나뉘어 수질과 생태 구조가 달라짐</td></tr>
+        <tr><th scope="row">하구</th><td>상류 쪽 안정된 담수</td><td>기수역 단절, 철새 도래 감소의 한 요인으로 거론</td></tr>
+        <tr><th scope="row">섬</th><td>육지와 이어져 접근이 쉬워짐</td><td>하중도의 성격이 흐려지고 이주·매립이 이어짐</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">그래서 수문을 열어 바닷물을 들이는 실증이 시작되었다. 정부 발표에 따르면 2020년 6월 4일부터 약 한 달간의 3차 실증에서 1차(6월 4~8일)는 수문 1기를 하루 한 번 30~50분 열어 약 258만㎥의 해수를 들였고, 2차(6월 19~25일)는 7회에 걸쳐 약 614만㎥를 들였다. 염분은 상류 최장 12.1km 지점(1.68PSU)까지 올라갔고, 어류의 종수와 개체수가 상류에서 늘었다(고등어·농어·전갱이 등, 장어와 청멸치 확인). 관측 지하수는 52곳에서 287곳으로 늘렸으나 의미 있는 염분 변화는 없었다고 한다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">1차(6. 4~8)</th><td>수문 1기, 하루 1회 30~50분, 해수 약 258만㎥</td></tr>
+        <tr><th scope="row">2차(6. 19~25)</th><td>총 7회, 약 614만㎥</td></tr>
+        <tr><th scope="row">염분</th><td>상류 최장 12.1km, 1.68PSU 도달</td></tr>
+        <tr><th scope="row">지하수</th><td>관측 52곳에서 287곳으로 확대, 의미 있는 염분 변화 없음</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">논쟁은 계속된다. 2025년 부산시 연구는 개방 뒤 수온·염분·용존산소가 늘고 BOD는 줄었으며 총인(T-P)은 늘었다고 하나, 인과를 따지려면 추가 연구가 필요하다는 요약이다 <span class="tag">확인</span>. 환경부와 K-water는 신중한 입장이고 농업 염해 우려가 있는 반면, 시민단체와 부산시는 확대를 요구한다는 보도가 있다 <span class="tag">확인</span>. 장기 영향은 단정하지 말고 “논쟁 중”이라고 말한다.</p>
+
+  <h3 id="s3-4">주제 4. 매립지·파밭에서 생태공원으로</h3>
+  <p class="col">지금 갈대밭과 물길이 이어지는 풍경은 원래 그대로의 자연이 아니라 사람이 다시 만든 것이라는 점이 해설의 핵심이다. 2절의 흐름대로 매립장과 경작지, 준설토 적치장이 있던 자리에 인공습지와 탐방로가 놓였다. 사진처럼 노란 해가 지는 하늘 아래 갈대밭과 물길, 멀리 다리와 아파트가 한 화면에 들어오는 것이 이 섬의 모습이다. 손님이 “자연 그대로냐”고 물으면 “새들이 돌아오게 사람이 다시 만든 자연”이라고 답한다.</p>
+  <figure>
+    <img src="photos/reed-sunset.jpg" width="1400" height="933" loading="lazy" alt="노란 해가 지는 하늘 아래 갈대밭과 물길, 멀리 다리와 아파트">
+    <figcaption>해지는 을숙도의 갈대밭과 물길. 멀리 다리와 아파트가 보인다.
+      <span class="credit">사진: 제작 하이픈그룹; 발행 부산관광공사 글로벌마케팅팀 · 공공누리 제1유형 · 2024</span></figcaption>
+  </figure>
+
+  <h3 id="s3-5">주제 5. 부산현대미술관과 수직정원</h3>
+  <figure>
+    <img src="photos/moca.jpg" width="1920" height="1280" loading="lazy" alt="외벽 한 면이 식물로 덮인 넓은 미술관 건물과 입구, 앞 잔디밭과 비엔날레 현수막">
+    <figcaption>외벽 한 면이 식물로 덮인 부산현대미술관. 앞 잔디밭에 비엔날레 현수막이 걸려 있다(2018).
+      <span class="credit">사진: Jiihyun0313 · CC BY-SA 4.0 · 2018</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">개관</th><td>2018년 6월 15일(2018년 5월 1종 미술관 등록)</td></tr>
+        <tr><th scope="row">규모</th><td>부지 29,900㎡, 건축면적 15,312㎡, 전시 면적 5,910㎡(자료 표기 그대로)</td></tr>
+        <tr><th scope="row">외벽</th><td>패트릭 블랑의 수직정원. 국내 자생 식물 약 175종</td></tr>
+        <tr><th scope="row">이웃 시설</th><td>어린이미술도서관(이기철 설계, 을숙도 갈대밭 모티브)</td></tr>
+        <tr><th scope="row">확인하지 못한 것</th><td>본관 설계자, 구 건물 재활용 여부 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">보도에 따르면 외벽 수직정원은 천연기념물 제179호 입지와 이어지는 작업으로 소개된다. 건축공모가 없었다는 비판도 있다 <span class="tag">확인</span>. 미술관 이야기는 “새들의 섬에 세운 미술관이 벽을 식물로 덮은 까닭”이라는 질문으로 풀면 2절의 흐름과 이어진다.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">보행육교로 섬에 들어와 에코센터, 철새공원, 미술관 순서로 보는 흐름을 가정했다. 정차 지점의 순서와 걷는 시간은 가정이며, 지점 사이 이동 방법과 거리는 출장 전에 지도로 확인한다 <span class="tag">확인 필요</span>. 교통은 도시철도 1호선 하단역 3번 출구에서 시내버스를 타고 ‘을숙도’ 정류장에 내려 보행육교를 건너 도보 약 5분이라는 안내가 있다.</p>
+
+  <h3 id="s4-1">① 을숙도 정류장 → 보행육교</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 도시 쪽에서 섬으로 건너가는 길. 하구가 도시에 둘러싸여 있음을 먼저 확인한다.</li>
+    <li><strong>이어지는 이야기:</strong> 하구둑과 육지화, 섬이 도시 속에 놓인 까닭(2절, 3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “이 섬의 새와 물 이야기를 한자리에서 듣는 곳이 먼저 나옵니다. 에코센터로 가겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 낙동강하구에코센터</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 2층 상설전시실, 체험존, 탐조대와 3층 영상실, 아미산전망대(3층 카페).</li>
+    <li><strong>이어지는 이야기:</strong> 철새 도래 시기와 보호(3절 주제 2), 2007년 준공(2절).</li>
+    <li><strong>다음 자리로:</strong> “실제 새가 앉는 습지는 바로 옆 탐방로에서 볼 수 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 철새공원 이용교육구역 탐방로</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 갈대밭과 습지, 남단 탐조대. 겨울이면 고니 무리가 물 위를 날거나 떠 있다.</li>
+    <li><strong>이어지는 이야기:</strong> 매립장에서 생태공원으로(3절 주제 4), 보호구역 3구역(3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “새를 보았다면, 이 섬에 가장 최근에 들어선 이야기를 보러 가겠습니다. 벽이 식물로 덮인 미술관입니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/swans-flying.jpg" width="1400" height="933" loading="lazy" alt="파란 하늘을 줄지어 나는 고니들">
+    <figcaption>파란 하늘을 줄지어 나는 고니들.
+      <span class="credit">사진: 발행 부산광역시 (제작자 미표기) · 공공누리 제1유형</span></figcaption>
+  </figure>
+
+  <h3 id="s4-4">④ 부산현대미술관</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 한 면이 식물로 덮인 외벽과 입구, 앞 잔디밭.</li>
+    <li><strong>이어지는 이야기:</strong> 2018년 개관, 블랑의 수직정원, 새들의 섬 입지(2절, 3절 주제 5).</li>
+    <li><strong>다음 자리로:</strong> “미술관까지 보셨다면 마지막으로 강 위에서 이 섬을 보는 방법이 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ (선택) 낙동강생태탐방선</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 넓은 강 위를 가르며 가는 흰 유람선, 멀리 산과 다리.</li>
+    <li><strong>이어지는 이야기:</strong> 하구가 얼마나 넓은 물인지, 하구둑과 수문 개방 논쟁(3절 주제 3).</li>
+    <li><strong>마무리:</strong> “모래가 쌓여 섬이 되고, 둑이 놓이고, 쓰레기를 묻었다가 다시 새를 불렀습니다. 을숙도는 도시와 새가 같은 자리를 나눠 쓰는 법을 찾는 중입니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/eco-boat.jpg" width="1400" height="1048" loading="lazy" alt="넓은 강 위를 물살을 가르며 가는 흰 유람선과 멀리 산과 다리">
+    <figcaption>넓은 강 위를 가르며 가는 낙동강생태탐방선. 멀리 산과 다리가 보인다(2024).
+      <span class="credit">사진: 제작 하이픈그룹; 발행 부산관광공사 글로벌마케팅팀 · 공공누리 제1유형 · 2024</span></figcaption>
+  </figure>
+  <p class="col">탐방선의 승선 위치와 운행 여부는 확인하지 못했다 <span class="tag">확인 필요</span>(6절). 다대포 이야기는 별도 자료와 이어서 한두 줄로 연결한다. “같은 낙동강 하구의 하류, 바다 쪽 끝에 다대포가 있습니다.”</p>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “도시로 둘러싸인 낙동강 하구의 이 모래섬은 어떻게 철새의 쉼터가 되었다가, 쓰레기매립장을 거쳐 생태공원과 미술관을 품은 곳이 되었을까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>낙동강이 쌓은 모래톱이 철새의 쉼터가 되어 1966년 천연기념물 철새도래지로 지정되었다. 1980년대 하구둑이 담수와 해수를 갈라 하구 생태가 달라졌고, 육지처럼 이어진 섬에 쓰레기매립장 등이 들어섰다. 1990년대 후반부터 인공습지와 생태공원을 만들었고, 2007년 에코센터, 2018년 부산현대미술관이 생겼다. 하구둑 수문 개방 실험은 아직 논쟁 중이다. (근거: 2절, 3절 주제 2~5)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여기가 낙동강 하구의 을숙도입니다. 강이 모래를 쌓아 만든 섬이고, 이름은 ‘새가 많고 물이 맑은 섬’이라는 뜻이라고 합니다. 그런데 한때는 쓰레기매립장이었습니다. 오늘은 새의 섬이 어떻게 상처를 입고, 어떻게 다시 새를 부르게 되었는지 걸어 보겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“을숙도는 낙동강이 바다로 나가는 입구에 흙과 모래가 쌓여 생긴 섬입니다. 이름은 ‘새가 많이 살고 물이 맑은 섬’이라는 뜻으로 풀이됩니다. <span class="tag">줄일 때 생략</span> 이름의 뜻은 자료마다 해석이 조금 달라서, 정설은 아니라고 합니다.</p>
+    <p>이곳은 1966년 천연기념물 제179호 철새도래지가 되었습니다. 겨울이면 고니와 기러기 같은 새들이 이 갈대밭과 물가를 찾아옵니다. 그런데 1980년대에 낙동강 하구둑이 놓였습니다. 바닷물이 강으로 들어오는 것을 막고 물을 쓰기 위한 둑입니다. 하지만 강과 바다가 만나던 자리가 끊기면서 하구의 생태가 바뀌었고, 새들이 줄어드는 원인으로 거론됩니다. <span class="tag">줄일 때 생략</span> 큰고니는 2011년 약 4,200마리에서 2019년 약 1,200마리로 줄었다는 보도도 있습니다.</p>
+    <p>그 사이 섬은 육지처럼 이어졌고, 1990년대에는 쓰레기매립장이 들어섰습니다. 지금 보시는 갈대밭과 습지는 원래 그대로가 아니라, 1990년대 후반부터 사람이 단계적으로 다시 만든 것입니다. 2007년에는 낙동강하구에코센터가 문을 열었고, 2018년에는 벽 한 면을 식물로 덮은 부산현대미술관이 개관했습니다.</p>
+    <p><span class="tag">줄일 때 생략</span> 하구둑은 지금도 실험 중입니다. 2020년 수문을 잠깐 열어 바닷물을 들였더니 상류에서 물고기가 늘었고, 지하수에 큰 염분 변화는 없었다고 합니다. 하지만 장기 영향은 아직 논쟁 중입니다.</p>
+    <p>새와 도시가 같은 자리를 나눠 쓰는 법을 찾고 있는 곳, 그것이 오늘의 을숙도입니다.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>언제 가면 새를 많이 보나요?</td><td>겨울철새는 대체로 10월 하순부터 3월 상순까지 옵니다. 큰고니와 개리는 11~2월이 도래 시기로 적혀 있습니다.</td><td>지금도 많은가요? → 큰고니는 2011년 대비 감소 추세라는 보도가 있다. 숫자는 단정하지 않는다.</td></tr>
+        <tr><td>왜 섬 같지 않죠?</td><td>1987년경 하구둑이 완성되면서 섬이 육지처럼 이어졌고, 북쪽 일웅도와도 병합되었다고 소개됩니다.</td><td>하구둑은 정확히 언제 지었나요? → 1983년 착공, 준공은 1987년 4월과 11월로 자료가 갈린다.</td></tr>
+        <tr><td>정말 쓰레기장이었나요?</td><td>1993~1995년 쓰레기매립장이 조성되었다고 부산시 안내에 나옵니다.</td><td>지금은 냄새가 나나요? → 확인하지 못했다. “지금은 습지와 탐방로”라고만 말한다.</td></tr>
+        <tr><td>둑을 열면 짠물 피해가 없나요?</td><td>2020년 3차 실증에서 관측 지하수에 의미 있는 염분 변화는 없었다고 발표되었습니다.</td><td>그럼 계속 여나요? → 농업 염해 우려와 확대 요구가 맞서는 중이고 2026년 개방 일수 계획도 자료마다 다르다.</td></tr>
+        <tr><td>미술관 벽의 식물은 뭔가요?</td><td>패트릭 블랑의 수직정원으로, 국내 자생 식물 약 175종이라고 보도되었습니다.</td><td>람사르 습지인가요? → 근거를 찾지 못했다. 천연기념물 제179호 철새도래지라고만 말한다.</td></tr>
+        <tr><td>들어가서 아무 데나 걸어도 되나요?</td><td>철새공원 핵심보전구역은 연구·관리 목적만 출입하고, 남단은 일반인 출입이 제한됩니다.</td><td>새에게 먹이를 줘도 되나요? → 공식 규정은 확인하지 못했다. 거리를 두고 조용히 본다는 일반 수칙으로 안내한다 <span class="tag">확인 필요</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">식사를 뺀 예정 90분 코스를 가정하고, 70분만 남은 경우를 함께 준비한다. 지점별 시간은 가정이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 90분(가정)</th><th scope="col">20분 단축, 70분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④. ⑤는 선택</td><td>①→②→③. 미술관(④)은 입구 사진만, 탐방선(⑤) 생략</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>③ 탐방로에서 습지를 보며</td><td>② 에코센터 앞에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>이름 해석의 차이, 개체수 감소 숫자, 수문 개방 실증의 세부 수치</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>탐조</td><td>③ 철새공원 탐방로와 남단 탐조대, ② 에코센터 탐조대</td><td>도래 시기, 고니·큰고니·개리, 보호구역 구분</td></tr>
+        <tr><td>가족·아이</td><td>② 에코센터 체험존, 유모차 대여</td><td>새는 왜 하구로 오는가, 갈대밭에서 보는 새</td></tr>
+        <tr><td>미술</td><td>④ 부산현대미술관</td><td>수직정원, 새들의 섬에 세운 미술관</td></tr>
+        <tr><td>짧은 일정</td><td>② 에코센터 → ③ 탐방로 앞부분</td><td>매립장에서 생태공원으로 한 줄, 하구둑 한 줄</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천·철새 철</h3>
+  <ul class="col">
+    <li>대형버스 하차·주차 위치는 확인하지 못했다 <span class="tag">확인 필요</span>. 철새공원 이용교육구역 주차장은 소형 148면·대형 5면, 을숙도문화회관 주차장은 606면(사하구 관리)이라는 안내가 있다.</li>
+    <li>재집결 장소는 근거가 없다. 가정으로 ‘에코센터 정문 앞’을 두되 출장 전에 현장에서 정한다 <span class="tag">확인 필요</span>.</li>
+    <li>비 오는 날은 에코센터 실내와 미술관 위주로, 야외 탐방로 시간은 줄인다. 전망대와 영상실도 실내다.</li>
+    <li>철새가 많은 겨울(10월 하순~3월 상순)에는 바람이 센 강가라 방한 준비를 안내한다. 새벽·해질녘이 보기 좋다는 것은 일반적인 경험 수준의 판단이다.</li>
+    <li>탐조 예절은 가이드 판단 수준에서 안내한다. 새와 거리를 두고, 큰 소리를 내지 않고, 탐방로 밖으로 나가지 않는다.</li>
+    <li>화장실은 철새공원 이용교육구역과 에코센터에 있다는 안내가 있으나 위치와 수는 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">에코센터</th><td>09:00~18:00, 월요일(공휴일이면 다음 날)·1월 1일 휴관, 무료. 안내 051-209-2000. 한 자료의 “일요일 휴관, 마지막 입장 17:00”은 신뢰가 낮다 <span class="tag">확인 필요</span></td><td>ktriptips, 부산시 지오파크 영문</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">철새공원 이용교육구역</th><td>08:00~20:00 도보 개방, 문의 051-209-2031</td><td>부산시 영문 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">부산현대미술관</th><td>화~일 10:00~18:00(입장 17:30), 월요일(공휴일이면 다음 날)·1월 1일 휴관. 상설 무료, 일부 특별전 유료. 051-220-7400(영문 안내) 또는 051-220-7355(공지). 2026년 7월 20일~8월 28일 비엔날레 준비 임시휴관, 추석 연휴와 10월 6일 임시휴관 공지가 있었다. 12월 현재 휴관·공사 공지는 확인하지 못했다 <span class="tag">확인 필요</span></td><td>부산현대미술관 영문 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">에코센터 해설·시설</th><td>오디오가이드 성인 2,000원·청소년 이하 1,000원(2시간, 30대, 영·일·중·한). 단체 해설(한국어) 20~40명, 하루 4회(10·11·14·15시) 약 30분, 홈페이지 예약. 문의 051-209-2010</td><td>ktriptips(수정일 2026-03)</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">전동카트</th><td>월별 공지(첨부 파일)로 운행 일정 안내</td><td>부산시 낙동강하구에코센터 공지</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">탐방선(유람선)</th><td>주말 11·13·15시, 성인 11,000원이라는 안내. 운영 최신성은 확인하지 못했다 <span class="tag">확인 필요</span></td><td>부산시 지오파크 영문</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">교통</th><td>도시철도 1호선 하단역 3번 출구 → 시내버스 58·58-1·58-2 또는 강서구 마을버스 → ‘을숙도’ 정류장 하차 → 보행육교, 도보 약 5분. 노선 최신성 <span class="tag">확인 필요</span></td><td>부산시 영문 오시는 길</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">행사</th><td>2026-11-21~22 겨울철새맞이 행사(지난 일정). 에코센터의 2026 공사·휴관 공지는 찾지 못했다 <span class="tag">확인 필요</span></td><td>부산시 보도자료</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 에코센터 휴관일</h4>
+    <p>월요일 휴관(공휴일이면 다음 날, 1월 1일)은 부산시 영문 안내와 ktriptips가 일치한다. 한 예약 사이트 요약은 일요일 휴관, 마지막 입장 17:00으로 달라서 믿지 않았다. 방문 전에 전화로 확인한다 <span class="tag">확인 필요</span>. ‘2년 리모델링 후 재개관’은 부산시립미술관(2026-09-17 재개관) 이야기이며 부산현대미술관과 헷갈리지 않는다.</p>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>을숙도</td><td>Eulsukdo Island</td></tr>
+        <tr><td>낙동강 하구</td><td>Nakdong River Estuary</td></tr>
+        <tr><td>낙동강하구에코센터</td><td>Nakdong River Estuary Eco Center</td></tr>
+        <tr><td>을숙도철새공원</td><td>Eulsukdo Migratory Bird Park</td></tr>
+        <tr><td>아미산전망대</td><td>Amisan Observatory</td></tr>
+        <tr><td>부산현대미술관</td><td>Busan Museum of Contemporary Art</td></tr>
+        <tr><td>천연기념물 제179호</td><td>Natural Monument No. 179</td></tr>
+        <tr><td>이용교육구역 · 완충교육구역 · 핵심보전구역</td><td>Education Use Zone · Buffer Zone · Core Preservation Zone</td></tr>
+        <tr><td>철새도래지</td><td>Migratory bird sanctuary</td></tr>
+        <tr><td>기수역</td><td>Brackish water zone</td></tr>
+        <tr><td>하구둑</td><td>Estuary barrage(공식 표기는 확인 필요)</td></tr>
+        <tr><td>수직정원</td><td>Vertical garden</td></tr>
+        <tr><td>겨울철새 · 탐조</td><td>Winter migratory bird · Birdwatching</td></tr>
+        <tr><td>큰고니 · 개리 · 노랑부리저어새</td><td>Whooper swan · Swan goose · Eurasian spoonbill</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 을숙도는 어떻게 생긴 섬이고, 이름은 무슨 뜻인가?</summary>
+    <p>낙동강이 하구에 쌓은 토사로 생긴 모래섬(하중도)이다. 이름은 ‘새가 많이 살고 물이 맑은 섬’이라는 뜻으로 풀이되지만 부산시 영문 안내는 유래가 불확실하다고 적는다. (근거: 1절, 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>2. 1966년에 무엇이 지정되었고 자료가 갈리는 점은?</summary>
+    <p>낙동강 하류 철새도래지가 천연기념물 제179호로 지정되었다. 지정일은 7월 23일과 13일로 갈리고, 면적 값도 자료마다 다르다. (근거: 2절)</p>
+  </details>
+  <details class="col">
+    <summary>3. 하구둑이 가져온 이득과 손실을 각각 둘씩 말해 보자.</summary>
+    <p>이득은 염수 침입 방지와 용수 확보(홍수 조절 겸함), 손실은 기수역 단절과 철새 도래 감소 요인이다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>4. 갈대밭과 습지는 원래 그대로의 자연인가? 연도와 함께 설명해 보자.</summary>
+    <p>아니다. 1993~1995년 쓰레기매립장이 있었고, 1996~1997년 최하단 인공생태계, 2004~2005년 인공습지 6곳, 2009~2012년 상단부 생태공원으로 단계적으로 다시 만들었다. 복원 시기는 자료마다 다르다. (근거: 2절)</p>
+  </details>
+  <details class="col">
+    <summary>5. 2020년 하구둑 3차 실증에서 확인된 것은?</summary>
+    <p>수문 개방으로 염분이 상류 최장 12.1km까지 올라갔고, 상류에서 어류가 늘었으며, 관측 지하수에 의미 있는 염분 변화는 없었다. 장기 영향은 논쟁 중이다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>6. 이 섬에서 ‘람사르’라고 말하면 안 되는 이유는?</summary>
+    <p>람사르 습지 등록 여부를 자료에서 확인하지 못했다. 확인된 지정은 천연기념물 제179호이고, EAAFP 네트워크 사이트는 검색 요약 수준이다. (근거: 3절 주제 2)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문에 <span class="tag">확인</span>으로 표시했다. 검색 요약만 본 내용은 원문을 따로 열어 보지 못했다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>개요, 이름 뜻, 행정 연혁, 토사 퇴적</td><td><a href="https://encykorea.aks.ac.kr/Article/E0042960">한국민족문화대백과사전 ‘을숙도’</a></td></tr>
+        <tr><td>철새공원·생태공원 구분, 조성 연혁, 보호구역, 주차</td><td><a href="https://www.busan.go.kr/nakdong/eulsukdo01">부산시 을숙도 생태공원 안내</a></td></tr>
+        <tr><td>겨울철새 도래 시기, 천연기념물 번호</td><td><a href="https://www.busan.go.kr/wetland/ndebirds">부산시 낙동강하구에코센터 철새 안내</a></td></tr>
+        <tr><td>이용교육·완충·핵심보전구역, 개방 시간</td><td><a href="https://www.busan.go.kr/wetland_eng/eulsukdo">부산시 영문 Eulsukdo</a> · <a href="https://www.busan.go.kr/wetland_eng/directions">오시는 길(영문)</a></td></tr>
+        <tr><td>이름의 불확실한 유래, 종수·개체수, 탐방선</td><td><a href="https://www.busan.go.kr/geopark_en/nakdonggang-estuary">부산 지오파크 영문 Nakdonggang Estuary</a></td></tr>
+        <tr><td>천연기념물 제179호 지정일·면적, 감소 요인</td><td><a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/낙동강_하류_철새_도래지">문화재 위키 ‘낙동강 하류 철새 도래지’</a></td></tr>
+        <tr><td>하구둑 개요(보조)</td><td><a href="https://ko.wikipedia.org/wiki/낙동강하굿둑">위키백과 ‘낙동강하굿둑’</a></td></tr>
+        <tr><td>하구둑 3차 실증 결과</td><td><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148875434">정책브리핑(2020)</a></td></tr>
+        <tr><td>하구둑 개방 논쟁</td><td><a href="https://www.dailian.co.kr/news/view/1045615/">데일리안(2021)</a></td></tr>
+        <tr><td>에코센터 이용 정보, 아미산전망대</td><td><a href="https://www.ktriptips.com/kor/tourspot/630874">ktriptips 낙동강하구에코센터</a></td></tr>
+        <tr><td>부산현대미술관 규모·운영</td><td><a href="https://www.busan.go.kr/moca_en/about01">부산현대미술관 영문 About</a> · <a href="https://www.busan.go.kr/moca_en/visit03">Visit</a></td></tr>
+        <tr><td>수직정원, 어린이미술도서관</td><td><a href="https://www.newsis.com/view/NISX20180527_0000319295">뉴시스(2018. 5. 27.)</a></td></tr>
+        <tr><td>겨울철새맞이 행사 공지</td><td><a href="https://www.busan.go.kr/nbtnewsBU/1762913">부산시 보도자료</a></td></tr>
+        <tr><td>세계자연유산 등재 촉구</td><td><a href="https://seoul.co.kr/news/society/2026/07/21/20260721500132">서울신문(2026. 7. 21.)</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진마다 촬영·제공자와 이용 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>해질녘 을숙도 앞 물과 고니</td><td>제작 (주)써머트리, 이음미디어(주); 발행 부산광역시, 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA004302&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>산에서 내려다본 낙동강 하구</td><td>FriedC</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Saha-gu_eulsuk-do.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>위성으로 본 낙동강 하구 모래톱</td><td>Korea Aerospace Research Institute</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%B6%80%EC%82%B0_%EB%82%99%EB%8F%99%EA%B0%95_%ED%95%98%EA%B5%AC(%EC%95%84%EB%A6%AC%EB%9E%91_2%ED%98%B8)_(577).jpeg">Wikimedia Commons</a></td></tr>
+        <tr><td>을숙도의 고니 무리 1</td><td>발행 부산광역시 (제작자 미표기)</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA017686&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>을숙도의 고니 무리 2</td><td>발행 부산광역시 (제작자 미표기)</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA017685&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>낙동강하구둑</td><td>K-water</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Nakdong-gang_River_Estuary_Barrage_(Courtesy_of_K-water).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>갈대밭 너머 노을</td><td>제작 하이픈그룹; 발행 부산관광공사 글로벌마케팅팀</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA010275&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>부산현대미술관</td><td>Jiihyun0313</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Museum_of_Contemporary_Art_Busan_at_Busan_Biennale_2018.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>하늘을 나는 고니</td><td>발행 부산광역시 (제작자 미표기)</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA017688&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>낙동강생태탐방선</td><td>제작 하이픈그룹; 발행 부산관광공사 글로벌마케팅팀</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA016006&amp;menuCd=36">부산관광아카이브</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 부산 을숙도</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

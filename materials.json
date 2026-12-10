@@ -315,6 +315,20 @@
       "source": "../교육자료/songdo/songdo-guide.html"
     },
     {
+      "slug": "dadaepo",
+      "area": "부산",
+      "title": "다대포",
+      "summary": "사하구 낙동강 하구의 해변과 일몰. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
+      "source": "../교육자료/dadaepo/dadaepo-guide.html"
+    },
+    {
+      "slug": "eulsukdo",
+      "area": "부산",
+      "title": "을숙도",
+      "summary": "낙동강 하구의 섬과 철새. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
+      "source": "../교육자료/eulsukdo/eulsukdo-guide.html"
+    },
+    {
       "slug": "dongnae",
       "area": "부산",
       "title": "동래",
@@ -341,6 +355,13 @@
       "title": "김해 가야 유적",
       "summary": "신화와 발굴은 같은 말을 하나. 수로왕·허왕후 설화와 학설, 대성동고분군과 2023 가야고분군 세계유산, 철의 가야, 수로왕릉·봉황동·구지봉 걷는 순서, 복천동 비교, 영어 용어.",
       "source": "../교육자료/gimhae-gaya/gimhae-gaya-guide.html"
+    },
+    {
+      "slug": "changwon-jinhae",
+      "area": "부산 근교",
+      "title": "창원 진해(군항과 벚꽃)",
+      "summary": "일제가 계획한 군항도시가 벚꽃 축제의 도시가 되기까지. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
+      "source": "../교육자료/changwon-jinhae/changwon-jinhae-guide.html"
     },
     {
       "slug": "ulsan-bangucheon",
