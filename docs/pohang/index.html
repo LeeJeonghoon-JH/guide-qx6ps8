@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="pohang">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxh9835x">
+<script src="../app/data.js?v=mxh9835x" defer></script>
+<script src="../app/app.js?v=mxh9835x" defer></script>
+<title>포항 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 포항 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">포항</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="pohang">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q">포항은 왜 ‘해를 맞는 곳’이 되었을까?</h1>
+  <p class="g-lede">머리 사진에서 바다 위로 솟은 청동 손이다. 손목 아래는 물에 잠겨 있고, 다섯 손가락이 하늘을 향한다. 이 손이 왜 여기 서 있는지 생각하며 수평선까지 시선을 옮겨 본다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>157년: 『삼국유사』는 이해(신라 아달라왕 4년)에 연오와 세오가 일본으로 건너갔다고 적는다.</span></summary><p>해와 달의 빛을 되찾은 제사 터가 영일현이다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1908년: 호미곶등대가 섰다.</span></summary><p>2022년 올해의 세계등대유산이 되었다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>구룡포: 일본인 어민이 모여 산 이주 어촌이다.</span></summary><p>1932년 일본인이 287가구 1,161명이었다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>1973년 6월 9일: 포항제철소 첫 쇳물이 나왔다.</span></summary><p>회사는 1968년 4월 1일 창립했다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>1999년 12월: 상생의 손이 완공되었다.</span></summary><p>바다에 오른손, 광장에 왼손이 마주 본다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 부산 근교</p>
+  <h1>포항(浦項)<small>해를 맞는 땅끝, 바다를 건넌 사람들, 쇳물의 도시</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1920" height="1280" alt="호미곶 앞바다에서 손바닥을 하늘로 편 청동 손 조형물">
+    <figcaption>호미곶 앞바다의 ‘상생의 손’. 광장의 다른 손과 마주 보고 있다.
+      <span class="credit">사진: Mobius6 · CC BY 4.0 · 2024</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 설명이 달라 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 읽으면 옛 설화의 영일(迎日), 새천년의 상생의 손, 영일만에 선 제철소로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">포항은 경상북도 동해안의 항구 도시다. 둥글게 파고든 영일만을 사이에 두고 서쪽에 시가지와 제철소, 동쪽에 호랑이 꼬리처럼 뻗은 호미곶 반도가 있다. 관광 일정은 대개 호미곶의 일출 광장, 구룡포의 일본인가옥거리, 영일만의 설화와 산업 풍경을 묶는다. 부산에서 당일 일정이 가능하다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>경상북도 포항시. 호미곶·구룡포는 남구</td></tr>
+        <tr><th scope="row">핵심 장소</th><td>호미곶 해맞이광장(상생의 손), 호미곶등대·국립등대박물관, 구룡포 일본인가옥거리, 영일대·영일만</td></tr>
+        <tr><th scope="row">핵심 주제</th><td>해맞이, 등대, 근대 어업 이민(식민지기), 연오랑세오녀, 산업화</td></tr>
+        <tr><th scope="row">계절 음식</th><td>구룡포 과메기(겨울), 대게</td></tr>
+        <tr><th scope="row">이웃 편</th><td>경주(신라 왕경·감포 바다)와 울산(간절곶 해맞이·산업도시)은 각 편에서 다룬다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="portrait">
+    <img src="photos/pohang-iss.jpg" width="960" height="1440" loading="lazy" alt="우주에서 내려다본 포항 시가지와 형산강, 영일만과 제철소 부두">
+    <figcaption>국제우주정거장에서 본 포항(2009). 푸른 영일만을 감싼 해안에 시가지와 강, 제철소 부두가 보인다.
+      <span class="credit">사진: NASA Johnson Space Center · Public domain · 2009</span></figcaption>
+  </figure>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">설화와 지명</th></tr>
+        <tr><td class="year">157</td><td>연오랑세오녀 설화의 배경 연도(『삼국유사』)</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">개항·대한제국·일제강점기</th></tr>
+        <tr><td class="year">1883</td><td>조일통상장정으로 일본 어민의 조선 해안 어업 길이 열림</td></tr>
+        <tr><td class="year">1906</td><td>가가와현 어업단의 배 80여 척이 구룡포에 옴. 이주가 빨라짐</td></tr>
+        <tr><td class="year">1908</td><td>호미곶등대 점등. 같은 해 한일어업협정</td></tr>
+        <tr><td class="year">1926~1935</td><td>구룡포 방파제 축조(182m)와 연장(70m)</td></tr>
+        <tr><td class="year">1944</td><td>구룡포 언덕의 신사로 오르는 돌계단을 놓음</td></tr>
+        <tr><td class="year">1945</td><td>광복. 일본인 귀국</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">산업화와 관광</th></tr>
+        <tr><td class="year">1968. 4. 1.</td><td>포항종합제철 창립</td></tr>
+        <tr><td class="year">1970. 4. 1.</td><td>포항 1기 종합 착공</td></tr>
+        <tr><td class="year">1973</td><td>6월 9일 첫 쇳물, 7월 3일 1기 준공(조강 연산 103만 t)</td></tr>
+        <tr><td class="year">1981. 2.</td><td>4기 준공(조강 연산 850만 t), 포항제철소 완공</td></tr>
+        <tr><td class="year">1985. 2.</td><td>호미곶에 등대박물관 개관(지금의 국립등대박물관)</td></tr>
+        <tr><td class="year">1999. 12.</td><td>상생의 손 완공, 새천년 해맞이 행사</td></tr>
+        <tr><td class="year">2010. 1. 1.</td><td>대보면이 호미곶면으로 이름을 바꿈</td></tr>
+        <tr><td class="year">2013~2016</td><td>구룡포 거리를 정비해 개장(2013), ‘일본인가옥거리’로 개칭(2016)</td></tr>
+        <tr><td class="year">2021. 11.</td><td>환호공원 ‘스페이스워크’ 개방</td></tr>
+        <tr><td class="year">2022</td><td>호미곶등대, 올해의 세계등대유산 선정</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">해를 맞는 땅</h3>
+  <p class="col"><strong>무엇이:</strong> 해와 달의 빛을 되찾았다는 설화가 ‘영일(迎日)’이라는 이름과 이어졌다. <strong>왜:</strong> 동해에서 뜨는 해를 가장 앞에서 보는 땅이라는 감각이 설화와 지명에 담겼다고 읽는다. <strong>지금 남은 것:</strong> 영일만, 일월지 전설, 연오랑세오녀테마공원, 호미곶 해맞이. <strong>해설의 줄기.</strong></p>
+
+  <h3 id="s2-2">개항에서 광복까지: 구룡포</h3>
+  <p class="col"><strong>무엇이:</strong> 작은 어촌에 일본인 어민이 들어와 방파제를 갖춘 어업 기지와 일본식 거리가 생겼다. <strong>왜:</strong> 일본에 유리한 어업 조약과 식민 지배가 배경이다. <strong>지금 남은 것:</strong> 일본식 목조가옥, 돌계단과 지워진 돌기둥, 구룡포항. <strong>해설의 줄기.</strong></p>
+
+  <h3 id="s2-3">1968~1981: 모래벌판에서 제철소로</h3>
+  <p class="col"><strong>무엇이:</strong> 영일만 해안에 일관제철소(철광석에서 철강 제품까지 한곳에서 만드는 제철소)가 섰다. <strong>왜:</strong> 산업화에 필요한 철을 국내에서 만들려는 국가 사업이었다. <strong>지금 남은 것:</strong> 영일만 건너로 보이는 제철소, Park1538 전시관. <strong>해설의 줄기.</strong></p>
+
+  <h3 id="s2-4">1999 이후: 일출 관광</h3>
+  <p class="col"><strong>무엇이:</strong> 새천년을 계기로 호미곶이 대표 해맞이 장소가 되었다. <strong>왜:</strong> 2000년 첫 해를 맞는 행사를 위해 광장과 조형물을 마련했다. <strong>지금 남은 것:</strong> 상생의 손, 광장, 해마다 여는 해맞이 축전.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 호미곶: 호랑이 꼬리와 첫 해</h3>
+  <p class="col">호미(虎尾)는 호랑이 꼬리다. 한반도를 호랑이로 보면 이곳이 꼬리에 해당한다. 대백과는 조선 명종 때의 남사고가 그렇게 비유했다고 소개한다. 옛 이름은 장기곶(長鬐串)·동외곶(冬外串)이고, 면 이름도 2010년 1월 1일 대보면에서 호미곶면으로 바뀌었다.</p>
+  <div class="note col">
+    <h4>“여기가 해가 가장 먼저 뜨나요?”</h4>
+    <p>단정하지 않는다. 2026년 1월 1일 예보에서 가장 먼저 해가 뜨는 곳은 독도(07:26)이고, 육지에서는 울산 간절곶(07:31)이 앞선다. 호미곶은 1~2분 안팎 뒤다 <span class="tag">확인</span>. “우리 땅에서 해를 아주 일찍 맞는 대표 해맞이 명소”라고 말한다. 간절곶 이야기는 울산 편에서 다룬다.</p>
+  </div>
+
+  <h3 id="s3-2">주제 2. 상생의 손</h3>
+  <p class="col">1999년 12월 완공한 청동 조형물이다. 바다에 오른손(높이 8.5m), 광장에 왼손(높이 5.5m)이 마주 본다. 새천년을 맞아 서로 돕고 살자는 뜻을 담았다. 광장에는 변산반도의 마지막 햇빛과 호미곶의 새천년 첫 햇빛을 합쳤다는 ‘영원의 불’도 마련되었다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col"></th><th scope="col">바다의 손</th><th scope="col">광장의 손</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">손</th><td>오른손</td><td>왼손</td></tr>
+        <tr><th scope="row">높이</th><td>8.5m</td><td>5.5m</td></tr>
+        <tr><th scope="row">보는 법</th><td>해가 뜨는 방향의 실루엣</td><td>가까이에서 손의 질감, 바다의 손과 마주 선 구도</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/hand-land.jpg" width="1920" height="1280" loading="lazy" alt="호미곶 광장 위의 청동 왼손과 그 너머 바다">
+    <figcaption>광장의 왼손. 너머 바다 쪽에 오른손이 있다.
+      <span class="credit">사진: Mobius6 · CC BY 4.0 · 2024</span></figcaption>
+  </figure>
+
+  <h3 id="s3-3">주제 3. 호미곶등대와 국립등대박물관</h3>
+  <p class="col">1907년 일본 배가 앞바다 암초에서 침몰한 사고를 계기로 1908년에 세운 등대다. 높이 26.4m의 8각 벽돌 탑으로, 아래로 갈수록 넓어진다. 철근 없이 벽돌로 쌓았다고 소개된다. 출입문과 창 위의 삼각 박공 장식은 서양 고전 양식이고, 안쪽 각 층 천장에는 대한제국 황실을 상징하는 오얏꽃(자두꽃) 무늬가 있다. 1982년 8월 4일 경상북도 기념물로 지정되었고, 2022년 국제항로표지협회(IALA)의 ‘올해의 세계등대유산’에 아시아에서 처음 뽑혔다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/lighthouse.jpg" width="900" height="1357" loading="lazy" alt="아래가 넓게 퍼진 흰색 8각 벽돌 등대">
+      <figcaption>호미곶등대. 창마다 삼각 박공이 얹혀 있다.
+        <span class="credit">사진: Paul Bailey · CC BY-SA 2.0 · 2010</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/museum.jpg" width="1344" height="900" loading="lazy" alt="파란 기와 지붕을 얹은 팔각 전시관과 앞의 표지석">
+      <figcaption>국립등대박물관의 해양관(2010년 모습). 지금 외관·전시 구성은 다를 수 있다.
+        <span class="credit">사진: Paul Bailey · CC BY-SA 2.0 · 2010</span></figcaption>
+    </figure>
+  </div>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>대백과 안에도 ‘1908년 준공’과 ‘1903년 12월 준공’이 함께 있다. 해설에는 널리 쓰는 1908년을 말한다. 설계·시공은 “프랑스인 설계, 중국인 기술자 시공”이라는 보도가 있지만 대백과는 일본인에게 공사를 맡긴 기록을 적어, 설계자는 단정하지 않는다 <span class="tag">확인</span>.</p>
+  </div>
+
+  <h3 id="s3-4">주제 4. 구룡포 일본인가옥거리: 누구의 번영이었나</h3>
+  <p class="col">1883년 조일통상장정 뒤 일본 어민이 조선 바다에서 고기를 잡을 길이 열렸다. 가가와현 어민이 먼저 이 해역에 나타났고, 1906년에는 어업단의 배 80여 척이 구룡포에 왔다. 1908년 한일어업협정 뒤 정착지가 자리 잡았다. 1926년 182m 방파제를 쌓고 1935년 70m를 늘리면서 동해안의 큰 어업 기지가 되었고, 선박업·운반업·통조림 공장과 여관·요릿집이 늘어선 번화가가 생겼다.</p>
+  <p class="col">이 번영은 식민 지배 구조 위에 있었다. 항구가 커지며 생긴 이익은 대부분 일본인에게 갔고, 일본인은 바닷가에, 조선인은 언덕에 나뉘어 살았다고 전한다. 반면 이웃끼리 큰 충돌 없이 지냈다는 지역 기록도 있다. 두 이야기는 층이 다르다. 개인끼리의 관계가 어땠든 바다와 항구의 주도권은 일본 쪽에 있었다.</p>
+  <figure>
+    <img src="photos/guryongpo-house.jpg" width="1920" height="1280" loading="lazy" alt="목재 틀과 흰 벽의 2층 일본식 상가 주택">
+    <figcaption>거리에 남은 일본식 2층 목조 건물. 지금도 사람이 쓰는 건물이 섞여 있다.
+      <span class="credit">사진: Mobius6 · CC BY 4.0 · 2024</span></figcaption>
+  </figure>
+  <h3 id="s3-5">근대역사관(옛 하시모토 젠기치 집)</h3>
+  <p class="col">가가와현 출신 하시모토 젠기치가 1920년대에 지은 2층 일본식 목조 살림집이다. 자재를 일본에서 들여왔다. 포항시가 보수해 근대역사관으로 열었고, 이주 어민의 생활상을 전시한다. 하시모토는 가가와 출신 세력을 이끌었고, 오카야마 출신 도가와 야사부로는 항만 공사에 돈을 댄 인물로 함께 꼽힌다.</p>
+  <figure>
+    <img src="photos/history-museum.jpg" width="1920" height="1080" loading="lazy" alt="마당이 있는 2층 일본식 목조 가옥인 구룡포 근대역사관">
+    <figcaption>구룡포 근대역사관.
+      <span class="credit">사진: Altostratus · CC BY-SA 4.0 · 2017</span></figcaption>
+  </figure>
+  <h3 id="s3-6">돌계단: 지워진 이름</h3>
+  <p class="col">거리에서 구룡포공원으로 오르는 계단은 1944년 언덕의 신사로 가는 길로 놓였다. 양옆 돌기둥에는 일본인들의 이름이 새겨져 있었는데, 광복 뒤 이름을 지우고 돌려 세웠다. 신사는 철거되고 그 자리에 전몰 군경을 기리는 충혼탑과 충혼각이 섰다. 항만 공사에 공이 있다는 도가와를 기린 송덕비는 비문을 시멘트로 덮었다. 지금 입구 돌에는 ‘九龍浦忠魂閣入口(구룡포 충혼각 입구)’라고 새겨져 있다.</p>
+  <figure class="portrait">
+    <img src="photos/stairs.jpg" width="1080" height="1920" loading="lazy" alt="양옆에 돌기둥이 줄지어 선 긴 돌계단과 한자를 새긴 입구 돌">
+    <figcaption>구룡포공원 돌계단. 일본 신사의 길이 한국 전몰 군경을 기리는 길이 되었다.
+      <span class="credit">사진: Altostratus · CC BY-SA 4.0 · 2017</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>역사 해설에서 주의할 것</h4>
+    <ul>
+      <li>“일본 마을 같아 예쁘다”로 끝내지 않는다. 식민지기의 이주 어촌을 <em>기억하려고</em> 남긴 곳이라고 먼저 말한다.</li>
+      <li>일본인 손님에게도 사실만 담담히 말한다. 지금의 개인을 탓하는 말투를 쓰지 않는다.</li>
+      <li>“모든 조선인이 이렇게 당했다”처럼 근거 없는 일반화나 수치를 덧붙이지 않는다.</li>
+      <li>가옥 수는 40여 채·47채·80여 채 등으로 다르고, 근대역사관 개관 연도도 2010년과 2012년으로 갈린다. “일본식 건물 수십 채”라고 말한다 <span class="tag">확인</span>.</li>
+    </ul>
+  </div>
+  <p class="col">부산과 비교하면, 부산에는 조선 후기 왜관에서 개항장으로 이어진 도시형 일본인 거주지가 있었고 구룡포는 고기를 따라온 어민의 어촌형 정착지다. 부산 이야기는 근대역사·초량 쪽 자료로 넘긴다. 구룡포 거리는 드라마 『동백꽃 필 무렵』(2019) 촬영지로도 알려져, 한류 손님이 먼저 묻는 경우가 있다.</p>
+
+  <h3 id="s3-7">주제 5. 연오랑세오녀와 영일만</h3>
+  <p class="col">『삼국유사』에 실린 이야기다(원래 『수이전』에 있었다고 한다). 신라 아달라왕 4년(157), 동해 바닷가에 연오와 세오 부부가 살았다. 해초를 따던 연오를 바위가 싣고 일본으로 갔고, 그곳 사람들이 그를 왕으로 삼았다. 남편을 찾던 세오도 바위를 타고 건너가 왕비가 되었다. 그러자 신라의 해와 달이 빛을 잃었다. 연오는 돌아가는 대신 세오가 짠 고운 비단을 보냈고, 그 비단으로 하늘에 제사를 지내자 빛이 돌아왔다. 비단을 둔 창고가 <strong>귀비고(貴妃庫)</strong>, 제사 지낸 곳이 <strong>영일현(迎日縣)</strong> 또는 <strong>도기야(都祈野)</strong>다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">읽는 법</th><th scope="col">내용</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">해와 달의 신화</th><td>대백과는 고대 태양신화의 한 원형으로 본다. 연오·세오라는 이름을 태양의 까마귀 전설과 잇는 해석이 있다</td></tr>
+        <tr><th scope="row">바다를 건넌 이주</th><td>한반도 동남해안에서 일본으로 사람과 기술(비단)이 건너간 일을 담았다는 해석</td></tr>
+        <tr><th scope="row">지명 설명</th><td>‘해를 맞는다’는 영일이라는 이름의 유래담</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/samgukyusa.jpg" width="1920" height="1280" loading="lazy" alt="한문이 인쇄된 옛 책 삼국유사 규장각본">
+    <figcaption>『삼국유사』 규장각 소장본. 연오랑세오녀 대목을 펼친 장면은 아니고, 책 모습을 보여 주는 사진이다.
+      <span class="credit">사진: 문화재청(현 국가유산청) · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>말할 때</h4>
+    <p>“일본 왕은 신라 사람이었다”처럼 역사 사실로 단정하지 않는다. 설화이고, 해석은 갈린다. 경주의 신라 왕경 이야기는 경주 편으로 넘긴다.</p>
+  </div>
+
+  <h3 id="s3-8">주제 6. 영일만의 제철소</h3>
+  <p class="col">1967년 7월 제철소 터로 포항이 정해지고, 1968년 4월 1일 포항종합제철이 창립했다(초대 사장 박태준). 처음 기대한 국제 차관단(KISA)의 돈이 막히자, 1969년 8월 한일 두 나라가 대일청구권 자금을 돌려 쓰고 일본이 차관과 기술을 대는 방식에 합의했다. 1970년 4월 1일 착공해 1973년 6월 9일 제1고로에서 첫 쇳물이 나왔다. 6월 9일은 뒤에 ‘철의 날’이 되었다. 1981년 4기까지 마쳤고, 2000년 민영화한 뒤 2002년 회사 이름을 포스코(POSCO)로 바꾸었다.</p>
+  <p class="col">현장에서 자주 인용되는 말이 ‘우향우 정신’이다. 선조의 피값인 청구권 자금으로 짓는 제철소가 실패하면 모두 오른쪽으로 돌아 영일만에 빠져야 한다는 각오였다고 전한다. 청구권 자금은 식민 지배와 한일협정의 문제를 함께 안고 있으므로, 성공담만이 아니라 돈의 출처도 함께 말한다.</p>
+  <figure>
+    <img src="photos/posco.jpg" width="1920" height="1440" loading="lazy" alt="모래 해변 너머로 보이는 포항제철소의 고로와 굴뚝">
+    <figcaption>송도해수욕장에서 본 제철소.
+      <span class="credit">사진: Narnars0 · CC BY-SA 3.0 · 2014</span></figcaption>
+  </figure>
+
+  <h3 id="s3-9">덧붙임. 영일만의 새 풍경과 과메기</h3>
+  <div class="pair">
+    <figure>
+      <img src="photos/yeongildae.jpg" width="1920" height="1080" loading="lazy" alt="바다 위에 세운 2층 누각 영일대">
+      <figcaption>영일대해수욕장의 해상누각 영일대. 현판이 ‘迎日臺’다.
+        <span class="credit">사진: Choi2451 · CC BY-SA 3.0 · 2016</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/spacewalk.jpg" width="1920" height="1280" loading="lazy" alt="롤러코스터처럼 구부러진 철제 계단 조형물">
+      <figcaption>환호공원 스페이스워크. 걸어서 오르는 대형 철제 조형물이다(2021년 11월 개방).
+        <span class="credit">사진: Fixateur · CC BY-SA 4.0 · 2021</span></figcaption>
+    </figure>
+  </div>
+  <p class="col">과메기는 겨울 바닷바람에 얼었다 녹기를 되풀이하며 반쯤 말린 생선이다. 원래 청어로 만들었으나 1960년대 이후 청어가 줄며 꽁치가 주재료가 되었다. 눈을 꿰어 말린 ‘관목(貫目)’에서 이름이 왔다는 설이 가장 많이 인용된다. 비린 맛에 익숙하지 않은 외국인에게는 김·미역·마늘·풋고추에 싸 먹는 법을 먼저 알려 준다.</p>
+  <figure>
+    <img src="photos/gwamegi.jpg" width="1843" height="1200" loading="lazy" alt="노란 끈에 엮어 줄줄이 걸어 말리는 과메기">
+    <figcaption>엮어 걸어 말리는 과메기.
+      <span class="credit">사진: david&amp;alina · CC BY-SA 2.0 · 2007</span></figcaption>
+  </figure>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">부산에서 내려와 구룡포 → 호미곶 → 영일만(시내) 순서로 올라가는 동선을 가정했다. 반대로 돌아도 된다. 지점 사이 이동 시간은 지도로 확인한다 <span class="tag">확인 필요</span>. 일출을 보는 일정이면 호미곶을 맨 앞에 둔다.</p>
+
+  <h3 id="s4-1">① 구룡포 일본인가옥거리 입구</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 거리 이름을 건 목조 문과 안내판.</li>
+    <li><strong>이어지는 이야기:</strong> 이곳이 어떤 거리이며 왜 남겼는지(3절 주제 4의 주의 상자).</li>
+    <li><strong>다음 자리로:</strong> “고기를 따라온 일본 어민의 마을입니다. 그 가운데 가장 살림이 컸던 집 하나를 들어가 보겠습니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/guryongpo-gate.jpg" width="1920" height="1280" loading="lazy" alt="일본인가옥거리 입구의 목조 문과 안내판, 뒤의 돌계단">
+    <figcaption>거리 입구. 문 뒤로 언덕의 계단이 보인다.
+      <span class="credit">사진: Mobius6 · CC BY 4.0 · 2024</span></figcaption>
+  </figure>
+
+  <h3 id="s4-2">② 구룡포 근대역사관</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 마당과 2층 목조 가옥, 일본에서 들여온 자재로 지은 실내.</li>
+    <li><strong>이어지는 이야기:</strong> 하시모토 젠기치, 1906년 이주, 방파제(3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “이 집 주인들이 언덕에 신사를 세웠습니다. 그 계단을 올라 항구를 내려다보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 돌계단과 구룡포공원</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 돌려 세운 돌기둥, 입구의 충혼각 표지, 언덕 위에서 본 항구와 지붕들.</li>
+    <li><strong>이어지는 이야기:</strong> 1944년의 계단, 광복 뒤 지운 이름, 충혼탑.</li>
+    <li><strong>다음 자리로:</strong> “돌에서 이름은 지워졌지만 항구는 남아 오늘도 배가 드나듭니다. 이제 땅의 끝, 해가 뜨는 곳으로 갑니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 호미곶 광장의 왼손</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 넓은 광장, 청동 왼손, 너머 바다의 오른손.</li>
+    <li><strong>이어지는 이야기:</strong> 호랑이 꼬리 지명, 새천년 조형물(3절 주제 1·2). 광장의 연오랑세오녀상 앞에서는 설화(주제 5).</li>
+    <li><strong>다음 자리로:</strong> “두 손이 마주 보는 선을 따라 바다 앞까지 가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 바다의 오른손 앞</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 파도 속의 청동 손, 수평선.</li>
+    <li><strong>이어지는 이야기:</strong> “첫 해” 질문에 대한 정확한 답(3절 주제 1), 영일이라는 이름.</li>
+    <li><strong>다음 자리로:</strong> “해가 뜨기 전 이 바다에서 배를 지켜 준 것이 있습니다. 뒤의 흰 탑을 보세요.”</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 호미곶등대와 국립등대박물관</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 8각 흰 벽돌 탑과 창 위의 박공, 박물관 전시관.</li>
+    <li><strong>이어지는 이야기:</strong> 1907년 침몰 사고, 1908년 등대, 오얏꽃, 2022년 세계등대유산(3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “등대가 지키던 바다 건너편, 영일만 안쪽에는 쇳물의 도시가 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 영일만 안쪽: 영일대·제철소 조망(선택)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 영일대 누각, 만 건너의 고로와 굴뚝(밤에는 불빛).</li>
+    <li><strong>이어지는 이야기:</strong> 1968년 창립, 1973년 첫 쇳물(3절 주제 6).</li>
+    <li><strong>마무리:</strong> “설화에서는 빛을 되찾은 만이었고, 지금은 용광로의 불이 꺼지지 않는 만입니다.”</li>
+  </ul>
+  <p class="col">시간이 더 있으면 동해면의 연오랑세오녀테마공원(전시관 ‘귀비고’, 2019년 4월 개관)이나 죽도시장, 예약한 Park1538을 넣는다. 테마공원과 일월지는 쓸 수 있는 사진을 구하지 못했다. 일월지는 해병대 부대 안에 있다고 하여 일반 관람 일정에 넣지 않는다 <span class="tag">확인 필요</span>.</p>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “포항은 왜 ‘해를 맞는 곳’이 되었을까?”에 1분 동안 소리 내어 답한 뒤 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>동해로 뻗은 호미곶과 영일만의 지리 위에, 해와 달의 빛을 되찾았다는 연오랑세오녀 설화가 ‘영일’이라는 이름으로 남았다. 1999년 새천년 해맞이를 위해 상생의 손과 광장이 생기며 전국의 해맞이 명소가 되었다. 육지에서 해가 가장 먼저 뜨는 곳이라고 단정하지는 않는다. (근거: 3절 주제 1·2·5)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“바다에 손 하나가 서 있죠? ‘상생의 손’입니다. 이곳은 한반도를 호랑이로 보면 꼬리 끝, 호미곶입니다. 이 만의 이름은 영일, ‘해를 맞는다’는 뜻이에요. 오늘은 해를 맞던 설화, 바다를 건너온 사람들, 그리고 쇳물의 도시를 차례로 만나겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“『삼국유사』에 이런 이야기가 있습니다. 동해 바닷가의 연오와 세오 부부가 바위를 타고 일본으로 건너가자 신라의 해와 달이 빛을 잃었고, 세오가 보낸 비단으로 제사를 지내니 빛이 돌아왔습니다. 제사 지낸 곳이 영일, 해맞이 땅입니다. <span class="tag">줄일 때 생략</span> 비단을 둔 창고를 귀비고라 했고, 지금 테마공원 전시관이 그 이름을 씁니다.</p>
+    <p>눈앞의 손은 1999년 12월, 새천년을 앞두고 세웠습니다. 바다에는 오른손, 광장에는 왼손이 마주 보며 서로 돕고 살자는 뜻을 담았습니다. <span class="tag">줄일 때 생략</span> 바다의 손은 8.5m, 광장의 손은 5.5m입니다.</p>
+    <p>뒤의 흰 등대는 1908년에 세운 26.4m 벽돌 등대입니다. 2022년에는 아시아에서 처음으로 ‘올해의 세계등대유산’이 되었습니다. <span class="tag">줄일 때 생략</span> 안쪽 천장에는 대한제국의 상징인 오얏꽃이 새겨져 있습니다.</p>
+    <p><span class="tag">줄일 때 생략</span> 근처 구룡포에는 식민지 시기 일본 어민이 모여 산 거리가 남아 있습니다. 항구는 커졌지만 그 이익이 누구에게 갔는지도 함께 기억하는 곳입니다.</p>
+    <p>마지막으로 영일만 건너를 보시면 제철소가 있습니다. 1968년에 회사를 세우고 1973년 6월 9일 첫 쇳물을 뽑았습니다. 설화에서 빛을 되찾은 바다가, 현대에는 용광로의 바다가 된 셈입니다.”</p>
+  </div>
+
+  <h3 id="s5-4">현장에서 한마디</h3>
+  <div class="terms-box col">
+    <p><strong>호미곶에서</strong></p>
+    <p>“왜 손이 바다에 있을까요? 광장 쪽 손과 한 쌍입니다. 두 손 사이에 서 보세요.”</p>
+  </div>
+  <div class="terms-box col">
+    <p><strong>구룡포 계단에서</strong></p>
+    <p>“돌기둥을 잘 보세요. 원래 이름이 새겨져 있던 돌입니다. 해방 뒤에 지우고 돌려 세웠습니다.”</p>
+  </div>
+
+  <h3 id="s5-5">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답(근거)</th></tr></thead>
+      <tbody>
+        <tr><td>한국에서 해가 제일 먼저 뜨는 곳인가요?</td><td>아닙니다. 새해 첫날 기준으로는 독도가 먼저이고, 육지에서는 울산 간절곶이 조금 앞섭니다.</td><td>그럼 왜 호미곶이 유명한가? → 동쪽으로 뻗은 지형, 영일이라는 이름, 새천년 해맞이 조형물과 축전(3절 주제 1·2).</td></tr>
+        <tr><td>손은 몇 개인가요?</td><td>두 개입니다. 바다에 오른손, 광장에 왼손입니다.</td><td>언제 만들었나? → 1999년 12월 완공(3절 주제 2).</td></tr>
+        <tr><td>왜 한국에 일본식 거리가 있나요?</td><td>개항 뒤와 식민지 시기에 일본 어민이 이주해 살던 곳이고, 남은 건물을 포항시가 정비했습니다.</td><td>왜 허물지 않았나? → 식민지기의 생활과 불평등을 보여 주는 현장으로 남겨 해설한다. 보존을 두고 의견이 갈릴 수 있다고 솔직히 말한다(3절 주제 4).</td></tr>
+        <tr><td>조선 사람은 어떻게 살았나요?</td><td>항구의 이익은 주로 일본인에게 갔고, 조선인은 언덕 쪽에 살며 선원·노동자로 일한 경우가 많았다고 전합니다.</td><td>충돌이 있었나? → 큰 갈등 없이 지냈다는 지역 기록도 있다. 개별 증언을 전체로 넓히지 않는다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>제철소 안을 볼 수 있나요?</td><td>Park1538 전시관과 견학 프로그램이 있고 사전 예약이 필요합니다.</td><td>영어 해설은? → 예약할 때 가능 여부를 확인한다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>과메기는 무슨 생선인가요?</td><td>지금은 주로 꽁치이고, 원래는 청어였습니다.</td><td>언제 먹나? → 겨울 음식이다(3절 덧붙임).</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">부산에서 가는 길</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">전세버스·차</th><td>동선은 부산 → 구룡포 → 호미곶 → 영일만 → 부산. 편도 소요 시간은 출발지·정체에 따라 지도로 확인한다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">열차</th><td>동해선 부전역 → 포항역. 시간표 안내 사이트 기준 KTX-이음 약 1시간 30분, ITX 약 2시간. 코레일에서 시각·요금 확인(확인일 2026-12-10) <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">시외버스</th><td>부산 노포(동부) → 포항터미널 약 1시간 30분. 요금은 예매처에서 확인 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">포항 시내 → 구룡포·호미곶</th><td>시내버스 9000번이 포항역에서 구룡포 일본인가옥거리와 해맞이광장 쪽으로 간다는 안내(2024년 기사). 배차가 길고 노선이 바뀔 수 있다 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">예정 시간과 20분 단축</h3>
+  <p class="col">구룡포 1시간 20분, 호미곶 1시간 20분을 가정했다(이동·식사 제외, 지점별 시간은 가정).</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정(가정)</th><th scope="col">20분 단축</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">구룡포</th><td>①→②→③ 80분</td><td>①→③ 70분. 역사관은 겉모습만 보고 지나간다</td></tr>
+        <tr><th scope="row">호미곶</th><td>④→⑤→⑥(박물관 관람) 80분</td><td>④→⑤→등대 외관 70분. 박물관 실내 생략</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>하시모토·도가와 인물, 등대 설계 이야기, 과메기 이름 풀이</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>사진·일출</td><td>④⑤ 호미곶</td><td>상생의 손, 지명, 해 뜨는 시각</td></tr>
+        <tr><td>역사</td><td>①~③ 구룡포</td><td>어업 이주와 식민 지배, 지워진 이름</td></tr>
+        <tr><td>한류·드라마</td><td>구룡포 거리</td><td>『동백꽃 필 무렵』 촬영지 소개 뒤 거리의 역사로 연결</td></tr>
+        <tr><td>산업·경제</td><td>Park1538(예약), ⑦</td><td>1968~1981년의 제철소 건설, 청구권 자금</td></tr>
+        <tr><td>가족·아이</td><td>⑥ 등대박물관, 테마공원</td><td>등대의 불빛, 연오랑세오녀 이야기</td></tr>
+        <tr><td>음식</td><td>구룡포·죽도시장</td><td>겨울 과메기, 대게</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-4">하차·대기·재집결·우천·편의</h3>
+  <ul class="col">
+    <li>대형버스 승하차·주차 위치는 구룡포와 호미곶 모두 사전에 확인한다. 구룡포는 항구 도로가 좁고 붐빌 수 있다 <span class="tag">확인 필요</span>.</li>
+    <li>재집결 장소는 구룡포 거리 입구 문, 호미곶 광장의 왼손 앞처럼 눈에 띄는 곳으로 정한다.</li>
+    <li>호미곶은 바람이 세다. 겨울에는 방한을 안내하고, 바람·비가 심하면 등대박물관 실내를 먼저 본다.</li>
+    <li>돌계단은 길고 가파르다. 걷기 힘든 손님은 아래에서 사진과 함께 설명한다.</li>
+    <li>12월 31일~1월 1일 해맞이 때는 도로와 주차장이 크게 막힌다. 행사 개최 여부와 교통 통제를 포항시 공지로 확인한다.</li>
+    <li>화장실·단체 식당 위치는 확인하지 못했다. 답사나 지도로 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>구룡포 거리에는 주민의 가게와 집이 섞여 있으니 사유 공간 촬영을 주의시킨다.</li>
+  </ul>
+
+  <h3 id="s6-5">운영 정보</h3>
+  <p class="col">확인일은 모두 2026년 12월 10일이다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">해맞이광장</th><td>상시 개방·무료, 주차 무료(여행 정보 기사). 공식 확인 못 함 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">국립등대박물관</th><td>09:00~18:00(17:30 입장 마감). 월요일 휴관(공휴일이면 다음 첫 평일), 설날·추석 당일 휴관. 확인처: 박물관 누리집, 054-284-4857. 관람료는 무료로 안내됨 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">구룡포 근대역사관</th><td>10:00~17:30, 월요일 휴관, 무료. 입장 마감 시각은 안내마다 다름. 확인처: 대한민국 구석구석(월요일 휴관)·관광정보 사이트, 054-276-9605 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">귀비고</th><td>월요일 휴관·무료로 안내됨, 054-289-7955. 관람 시간은 확인 못 함 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">Park1538</th><td>사전 예약. 평일 09:00~17:30, 토 10:00~17:00, 일·공휴일 휴무로 안내됨. 공식 누리집(park1538.posco.com)에 접속하지 못해 재확인 필요 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">스페이스워크</th><td>하절기(4~10월) 평일 10~20시·주말 10~21시, 동절기 평일 10~17시·주말 10~18시로 안내됨. 비·강풍에는 통제. 휴무·최신 시간은 포항시 확인 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <p class="col">공식 영문 표기를 모두 확인하지는 못했다. 방문 전 한국관광공사 영문 사이트와 대조한다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>포항 · 영일만</td><td>Pohang · Yeongilman Bay</td></tr>
+        <tr><td>호미곶 해맞이광장</td><td>Homigot Sunrise Square</td></tr>
+        <tr><td>상생의 손</td><td>Hands of Harmony (Sangsaeng Hands)</td></tr>
+        <tr><td>해맞이</td><td>Sunrise viewing (New Year’s sunrise)</td></tr>
+        <tr><td>호미곶등대</td><td>Homigot Lighthouse</td></tr>
+        <tr><td>국립등대박물관</td><td>National Lighthouse Museum</td></tr>
+        <tr><td>세계등대유산</td><td>Heritage Lighthouse of the Year (IALA)</td></tr>
+        <tr><td>구룡포 일본인가옥거리</td><td>Guryongpo Japanese House Street</td></tr>
+        <tr><td>일제강점기 · 광복</td><td>Japanese colonial period · Liberation (1945)</td></tr>
+        <tr><td>어업 이주민</td><td>Migrant fishermen / fishing settlers</td></tr>
+        <tr><td>연오랑과 세오녀</td><td>Yeonorang and Seonyeo (a legend in the Samguk Yusa)</td></tr>
+        <tr><td>삼국유사</td><td>Samguk Yusa (Memorabilia of the Three Kingdoms)</td></tr>
+        <tr><td>일관제철소 · 고로 · 첫 쇳물</td><td>Integrated steelworks · Blast furnace · First tapping of molten iron</td></tr>
+        <tr><td>대일청구권 자금</td><td>Property claims funds from Japan (1965 settlement)</td></tr>
+        <tr><td>과메기</td><td>Gwamegi (half-dried saury or herring)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. ‘영일’이라는 이름을 설명하는 설화를 세 문장으로 말하면?</summary>
+    <p>연오와 세오가 일본으로 건너가자 신라의 해와 달이 빛을 잃었다. 세오가 짠 비단으로 제사를 지내자 빛이 돌아왔다. 제사 지낸 곳을 영일현 또는 도기야라 했다. (근거: 3절 주제 5)</p>
+  </details>
+  <details class="col">
+    <summary>2. 상생의 손은 언제, 어떻게 서 있나?</summary>
+    <p>1999년 12월 완공. 바다에 오른손(8.5m), 광장에 왼손(5.5m)이 마주 본다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>3. 호미곶등대의 특징 세 가지는?</summary>
+    <p>1908년에 세운 26.4m 8각 벽돌 등대, 천장의 오얏꽃 무늬, 2022년 올해의 세계등대유산. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>4. 구룡포의 번영을 해설할 때 꼭 함께 말할 것은?</summary>
+    <p>일본에 유리한 어업 조약과 식민 지배가 배경이며, 이익은 주로 일본인에게 갔다. 근거 없는 일반화는 하지 않는다. (근거: 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>5. 제철소의 창립·착공·첫 쇳물 날짜는?</summary>
+    <p>1968년 4월 1일 창립, 1970년 4월 1일 착공, 1973년 6월 9일 첫 쇳물. (근거: 3절 주제 6)</p>
+  </details>
+  <details class="col">
+    <summary>6. “호미곶이 해가 가장 먼저 뜨나요?”에 어떻게 답하나?</summary>
+    <p>새해 첫날 기준 독도가 먼저이고 육지에서는 간절곶이 조금 앞선다. 호미곶은 대표 해맞이 명소라고 말한다. (근거: 3절 주제 1)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 확인했다. 일부는 검색 결과 요약으로 확인했고, 주장별 근거와 한계는 같은 폴더의 research-notes.md에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>호미곶 지명, 면 이름 변경</td><td><a href="https://encykorea.aks.ac.kr/Article/E0048326">한국민족문화대백과사전 ‘호미곶’</a></td></tr>
+        <tr><td>등대 높이·준공·박물관 개관</td><td><a href="https://encykorea.aks.ac.kr/Article/E0048327">대백과 ‘호미곶 등대’</a> · <a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?pageNo=1_1_1_0&amp;ccbaKdcd=23&amp;ccbaAsno=00390000&amp;ccbaCtcd=37&amp;ccbaCpno=2333700390000">국가유산포털(지정일)</a></td></tr>
+        <tr><td>침몰 사고, 8각 벽돌, 오얏꽃, 세계등대유산</td><td><a href="https://edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03152086632390256">이데일리</a> · <a href="https://www.khan.co.kr/article/202203242146005">경향신문(2022)</a></td></tr>
+        <tr><td>상생의 손 완공·크기</td><td><a href="https://kbmaeil.com/article/201607080166190">경북매일(2016)</a> · <a href="https://en.wikipedia.org/wiki/Homigot">영어 위키백과 ‘Homigot’</a></td></tr>
+        <tr><td>해 뜨는 시각</td><td><a href="https://mobile.newsis.com/view/NISX20251231_0003461677">뉴시스(2025. 12. 31., 천문연 자료 보도)</a></td></tr>
+        <tr><td>구룡포 이주·방파제·인물·인구</td><td><a href="https://www.yeongnam.com/web/view.php?key=20130801.010110735030001">영남일보(2013)</a> · <a href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=8fb85e41-307d-49b1-b7e9-a9d7b309ba60">대한민국 구석구석</a></td></tr>
+        <tr><td>돌계단·송덕비·충혼탑·생활상</td><td><a href="https://www.imaeil.com/page/view/2025110818051231295">매일신문(2025)</a> · <a href="https://kbmaeil.com/article/202401170382192">경북매일(2024)</a></td></tr>
+        <tr><td>거리 조성·개칭</td><td><a href="https://kbmaeil.com/article/202310300375355">경북매일(2023)</a></td></tr>
+        <tr><td>연오랑세오녀</td><td><a href="https://encykorea.aks.ac.kr/Article/E0036876">대백과 ‘연오랑 세오녀 설화’</a></td></tr>
+        <tr><td>제철소 연혁·자금</td><td><a href="https://theme.archives.go.kr/next/koreaOfRecord/pohangJecheol.do">국가기록원 ‘포항제철’</a> · <a href="https://newsroom.posco.com/kr/?p=96386">포스코 뉴스룸</a></td></tr>
+        <tr><td>과메기</td><td><a href="https://m.seoul.co.kr/news/2004/12/23/20041223025001">서울신문(2004)</a> · <a href="https://www.segye.com/newsView/20211122514488">세계일보(2021)</a></td></tr>
+        <tr><td>등대박물관 운영</td><td><a href="https://lighthouse-museum.or.kr/">국립등대박물관</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">모두 Wikimedia Commons에서 받아 크기만 줄였다(자르지 않음). 원본 주소는 photo-sources.json에 있다.</p>
+  <div class="table-wrap sources">
+<table>
+<thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+<tbody>
+<tr><td>바다의 상생의 손</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Homigot_20240113_007.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>광장의 왼손</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Homigot_20240113_003.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>호미곶등대</td><td>Paul Bailey</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Homigot_Lighthouse.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>등대박물관 해양관</td><td>Paul Bailey</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Marine_Museum_Homigot.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>일본인가옥거리 입구</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Guryongpo_Japanese_House_Street_20240113_001.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>일본식 목조 건물</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Guryongpo_Japanese_House_Street_20240113_003.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>구룡포 근대역사관</td><td>Altostratus</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Guryongpo_modern_museum.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>구룡포공원 돌계단</td><td>Altostratus</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Guryongpo_japanese_street_stairs.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>과메기 건조</td><td>david&amp;alina</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Korean_cuisine-Gwamegi-03.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>삼국유사 규장각본</td><td>문화재청(Korean Cultural Heritage Administration)</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Photo_of_Samguk_Yusa_Kyujanggak_Collection.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>우주에서 본 포항</td><td>NASA Johnson Space Center, Earth Sciences and Image Analysis Laboratory</td><td><a href="https://commons.wikimedia.org/wiki/File:Pohang_Korea_ISS020-E-09011_lrg.jpg">Public domain</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Pohang_Korea_ISS020-E-09011_lrg.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>송도에서 본 제철소</td><td>Narnars0</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:POSCO.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>영일대</td><td>Choi2451</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Yeongildae_Pavilion_on_September_19th,_2016.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>스페이스워크</td><td>Fixateur</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:SpaceWalk_(walkable_sculpture,_Pohang_2021)_Mutter_Genth_01.jpg">Wikimedia Commons</a></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<footer>관광가이드 교육자료 · 포항</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
