@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="jeju-43">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxhd3tkw">
+<script src="../app/data.js?v=mxhd3tkw" defer></script>
+<script src="../app/app.js?v=mxhd3tkw" defer></script>
+<title>제주 4·3 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* DDP·오륙도 자료와 같은 틀. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">제주 4·3</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="jeju-43">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q">왜 4·3평화기념관의 비석에는 아무 글자도 새기지 못했을까?</h1>
+  <p class="g-lede">머리 사진의 검은 돌에 줄지어 새겨진 이름들이다. 이름 옆에는 성별과 당시 나이가 함께 적힌다. 이 많은 이름이 있는 공원의 기념관에는, 반대로 아무 글자도 새기지 않은 비석 하나가 누워 있다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>1947년: 3월 1일 3·1절 대회 뒤 경찰이 군중에게 발포해 6명이 숨진 일이 4·3의 기점이다.</span></summary><p>이어 민·관 총파업과 대량 검거가 벌어졌다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1948년: 4월 3일 새벽 남로당 제주도당 무장대가 경찰지서 12곳을 공격해 무장봉기가 시작되었다.</span></summary><p>5·10 총선거에서 제주 3개 선거구 중 2곳이 무효가 되었다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1948년 11월: 계엄령 뒤 약 4개월 동안 토벌대의 초토화작전으로 중산간마을 대부분이 불탔다.</span></summary><p>보고서는 중산간마을의 95% 이상이 불타 없어졌다고 적었다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>2만 5천~3만 명: 정부 보고서가 추정한 4·3의 인명 피해 규모다.</span></summary><p>신고된 희생자 가운데 토벌대에 의한 희생이 78.1%, 무장대에 의한 희생이 12.6%였다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>2003년: 정부 진상조사보고서가 확정되고 10월 31일 노무현 대통령이 국가를 대표해 사과했다.</span></summary><p>2025년에는 4·3 기록물이 유네스코 세계기록유산이 되었다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 제주 2편</p>
+  <h1>제주 4·3<small>평화공원·너븐숭이·섯알오름에서 읽는 1947~1954년과 그 뒤</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1920" height="1080" alt="제주4·3평화공원에 늘어선, 희생자 이름이 빼곡히 새겨진 검은 각명비">
+    <figcaption>제주4·3평화공원의 각명비. 마을별로 희생자의 이름과 성별, 당시 나이 등을 새겼다.
+      <span class="credit">사진: GtDX8NNO3Efn2oF6q0s3 · CC BY-SA 4.0 · 2018</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span>은 자료마다 숫자나 설명이 달라 단정하지 말아야 할 내용, <span class="tag">논쟁</span>은 평가가 갈리는 내용, <span class="tag">미규명</span>은 아직 밝혀지지 않은 내용, <span class="tag">확인 필요</span>는 방문 전에 다시 볼 운영 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 읽으면 4·3의 전개, 확인된 피해와 책임, 아직 갈리는 평가로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">제주4·3사건은 <strong>1947년 3월 1일</strong> 경찰 발포를 기점으로, <strong>1948년 4월 3일</strong> 일어난 소요사태와 <strong>1954년 9월 21일</strong>까지 제주도에서 벌어진 무력충돌, 그 진압 과정에서 주민들이 희생된 사건이다(4·3특별법의 정의). 남로당 제주도당의 무장대와 군경 토벌대가 충돌했고, 희생의 대부분은 주민이었다. 2003년 정부 진상조사보고서는 인명 피해를 <strong>2만 5천~3만 명</strong>으로 추정했다. 당시 제주 인구의 약 10분의 1이다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">기간</th><td>1947년 3월 1일 ~ 1954년 9월 21일(약 7년 7개월)</td></tr>
+        <tr><th scope="row">정부 보고서</th><td>『제주4·3사건진상조사보고서』, 2003년 10월 15일 확정</td></tr>
+        <tr><th scope="row">인명 피해</th><td>추정 2만 5천~3만 명(보고서). 정부가 심사해 인정한 희생자는 2026년 8월까지 15,286명</td></tr>
+        <tr><th scope="row">추모일</th><td>매년 4월 3일, 4·3희생자 추념일(2014년 국가기념일 지정)</td></tr>
+        <tr><th scope="row">세계의 기록</th><td>‘진실을 밝히다: 제주4·3아카이브’ 유네스코 세계기록유산(2025년 4월)</td></tr>
+        <tr><th scope="row">함께 볼 곳</th><td>제주4·3평화공원(봉개동), 너븐숭이4·3기념관(북촌), 섯알오름·알뜨르(대정)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">제주의 화산 지형은 1편(자연유산), 해녀·돌문화는 3편, 원도심과 그 밖의 역사는 4편에서 다룬다.</p>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">★ 표시가 해설의 줄기다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">발단과 봉기</th></tr>
+        <tr><td class="year">★ 1947. 3. 1.</td><td>3·1절 기념대회 뒤 경찰 발포, 민간인 6명 사망. 3월 10일부터 민·관 총파업</td></tr>
+        <tr><td class="year">★ 1948. 4. 3.</td><td>남로당 제주도당 무장대 약 350명이 경찰지서 12곳과 우익 인사 집 등을 공격</td></tr>
+        <tr><td class="year">1948. 4.~5.</td><td>4월 28일 9연대장과 무장대 측의 평화협상 합의, 5월 1일 오라리 방화사건 뒤 결렬</td></tr>
+        <tr><td class="year">1948. 5. 10.</td><td>총선거에서 제주 2개 선거구가 투표수 과반 미달로 무효</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">초토화와 학살</th></tr>
+        <tr><td class="year">1948. 10. 17.</td><td>해안선에서 5km 이상 들어간 중산간지대 통행자는 폭도로 보고 총살하겠다는 9연대장 포고</td></tr>
+        <tr><td class="year">★ 1948. 11. 17.</td><td>제주도에 계엄령(12월 31일 해제). 11월 중순부터 약 4개월 초토화작전</td></tr>
+        <tr><td class="year">★ 1949. 1. 17.</td><td>조천면 북촌리 주민 집단총살(재단 사건일지: 약 400명), 마을 전소</td></tr>
+        <tr><td class="year">1949. 3.~6.</td><td>하산하면 살려 준다는 선무공작으로 약 1만 명이 내려옴. 그중 1,600여 명이 총살되거나 형무소로 감. 6월 무장대 총사령 이덕구 사살, 무장대 사실상 궤멸</td></tr>
+        <tr><td class="year">1949. 10. 2.</td><td>제주비행장(지금의 제주공항) 인근에서 군법회의 사형 선고자 249명 총살</td></tr>
+        <tr><td class="year">★ 1950. 여름</td><td>한국전쟁 직후 예비검속. 검속자와 육지 형무소의 제주 수감자들이 희생. 섯알오름 총살</td></tr>
+        <tr><td class="year">1954. 9. 21.</td><td>한라산 금족(출입 금지) 구역 전면 개방</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">침묵에서 기록으로</th></tr>
+        <tr><td class="year">1978</td><td>현기영 소설 「순이삼촌」이 금기였던 북촌의 일을 알림</td></tr>
+        <tr><td class="year">1992</td><td>다랑쉬굴 유해 공개. 강요배의 4·3 연작 「동백꽃 지다」</td></tr>
+        <tr><td class="year">★ 2000. 1. 12.</td><td>4·3특별법 제정·공포</td></tr>
+        <tr><td class="year">★ 2003. 10.</td><td>15일 정부 진상조사보고서 확정, 31일 대통령 공식 사과</td></tr>
+        <tr><td class="year">2008</td><td>4·3평화기념관 개관(공원 조성은 2001~2017년 단계 사업)</td></tr>
+        <tr><td class="year">2014</td><td>4월 3일이 국가기념일(4·3희생자 추념일)이 됨</td></tr>
+        <tr><td class="year">2019. 1. 17.</td><td>군법회의 생존 수형인들의 재심에서 제주지법이 공소기각 판결(사실상 명예회복)</td></tr>
+        <tr><td class="year">★ 2021</td><td>3월 특별법 전부개정(추가 진상조사·재심·보상의 길), 11월 직권재심 합동수행단 출범, 12월 보상 기준 개정</td></tr>
+        <tr><td class="year">★ 2025. 4.</td><td>4·3 기록물 14,673건 유네스코 세계기록유산 등재</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">1947~1948 발포에서 봉기까지</h3>
+  <p class="col"><strong>무엇이:</strong> 3·1절 발포 뒤 총파업이 일어났고, 1948년 4월 3일 무장봉기로 이어졌다. <strong>왜:</strong> 미군정은 제주를 경계 대상으로 보았고, 육지에서 온 응원경찰과 서북청년회 등 우익단체의 검거·테러가 민심을 자극했다. 1948년 3월에는 경찰지서에서 고문치사 사건이 잇따랐다. 남로당 제주도당은 이런 긴장을 남한만의 단독선거(5·10) 반대 투쟁과 묶어 봉기했다. <strong>지금 남은 것:</strong> 제주시 원도심의 관덕정 광장. 발포가 일어난 곳 일대다.</p>
+  <figure>
+    <img src="photos/gwandeokjeong.jpg" width="1920" height="1440" loading="lazy" alt="제주 원도심의 조선시대 누정 관덕정과 그 앞 광장">
+    <figcaption>관덕정. 1947년 3월 1일 이 앞 광장 일대에서 발포가 있었다. 건물 자체의 역사는 4편에서 다룬다.
+      <span class="credit">사진: Abasaa · 퍼블릭 도메인 · 2014</span></figcaption>
+  </figure>
+
+  <h3 id="s2-2">1948~1949 초토화</h3>
+  <p class="col"><strong>무엇이:</strong> 토벌대가 중산간마을에 불을 지르고 주민을 집단 총살했다. <strong>왜:</strong> 중산간마을이 무장대의 근거지·협력처라는 전제에서 해안 이외 지역을 통째로 적대 지역으로 삼았다. 보고서는 1948년 10월부터 1949년 3월까지 6개월 동안 전체 희생의 80% 이상이 났다고 보았다. <strong>지금 남은 것:</strong> 돌담과 팽나무만 남은 ‘잃어버린 마을’, 마을마다 선 위령비.</p>
+
+  <h3 id="s2-3">1950~1954 예비검속과 마지막 시기</h3>
+  <p class="col"><strong>무엇이:</strong> 전쟁이 나자 요시찰자와 입산자 가족 등을 미리 가두고(예비검속) 상당수를 재판 없이 죽였다. <strong>왜:</strong> 적에게 협력할 수 있다는 이유였다. <strong>지금 남은 것:</strong> 섯알오름 학살터와 백조일손 묘역, 시신을 찾지 못한 이들의 행방불명인 표석.</p>
+
+  <h3 id="s2-4">1954 이후 침묵과 회복</h3>
+  <p class="col"><strong>무엇이:</strong> 오랫동안 말하기 어려웠고, 희생자 가족은 연좌제로 감시와 제약을 받았다. 문학·예술·언론·시민 운동이 이어지고 2000년 특별법으로 국가 조사가 시작되었다. <strong>지금 남은 것:</strong> 평화공원, 보고서와 증언 기록, 지금도 계속되는 희생자 신고·재심·유해 발굴.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 정부 보고서가 말한 것: 피해와 책임</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">보고서(2003)의 내용</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">인명 피해</th><td>당시 위원회 신고 희생자 14,028명. 여러 자료와 인구 통계를 감안해 2만 5천~3만 명으로 <strong>잠정 추정</strong></td></tr>
+        <tr><th scope="row">가해 주체<br>(신고분)</th><td>토벌대 78.1%(10,955명), 무장대 12.6%(1,764명), 가해 표시 없음 약 9%</td></tr>
+        <tr><th scope="row">약자 피해<br>(신고분)</th><td>10세 이하 814명(5.8%), 61세 이상 860명(6.1%), 여성 2,985명(21.3%)</td></tr>
+        <tr><th scope="row">마을 피해</th><td>중산간마을의 95% 이상이 불타 없어짐. 가옥 39,285동 소각</td></tr>
+        <tr><th scope="row">책임</th><td>9연대장·2연대장에게 1차 책임, 최종 책임은 이승만 대통령. 미군정과, 한국군 작전통제권을 쥐었던 미군의 책임도 지적</td></tr>
+        <tr><th scope="row">무장대</th><td>선거관리요원·경찰 가족 등 민간인을 살해한 것은 분명한 과오</td></tr>
+        <tr><th scope="row">봉기의 성격</th><td>남로당 중앙당이 직접 지시했다는 자료는 발견되지 않았다고 봄</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">두 숫자를 섞지 않는다. <strong>2만 5천~3만 명</strong>은 추정이고, <strong>15,286명</strong>(2026년 8월 기준, 유족 128,295명)은 신고와 심사를 거쳐 결정된 수다. 결정 인원은 회의 때마다 바뀐다. 추가 신고는 2027년 2월 1일~7월 31일에 다시 받는다고 보도되었다.</p>
+  <figure class="portrait">
+    <img src="photos/exhibit-scorched.jpg" width="1280" height="2276" loading="lazy" alt="초토화작전 명령을 설명하는 4·3평화기념관의 전시 패널">
+    <figcaption>평화기념관의 ‘초토화작전 명령’ 전시. 1948년 10월 17일 포고를 영문과 함께 설명한다(2018년 촬영, 전시는 바뀔 수 있다).
+      <span class="credit">사진: GtDX8NNO3Efn2oF6q0s3 · CC BY-SA 4.0 · 2018</span></figcaption>
+  </figure>
+
+  <h3 id="s3-2">주제 2. 논쟁과 미규명: 어디까지 단정할 수 있나</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">쟁점</th><th scope="col">지금 말할 수 있는 것</th></tr></thead>
+      <tbody>
+        <tr><td><strong>이름</strong> <span class="tag">논쟁</span></td><td>봉기·항쟁·폭동·사태·사건 등으로 불려 왔다. 법률과 정부 보고서의 이름은 ‘제주4·3사건’, 흔히 ‘4·3’이라 줄여 부른다. 백비는 이 때문에 비어 있다.</td></tr>
+        <tr><td><strong>4월 3일 봉기의 평가</strong> <span class="tag">논쟁</span></td><td>단독선거 반대와 탄압에 대한 저항을 강조하는 쪽과, 남로당의 무장폭동을 강조하는 쪽이 있다. 보고서의 사실(발포·탄압, 남로당 제주도당의 무장봉기, 양쪽의 민간인 살해)을 함께 말한다.</td></tr>
+        <tr><td><strong>희생자 범위</strong> <span class="tag">논쟁</span></td><td>헌법재판소는 2001년, 살인·방화 등에 주도적·적극적으로 가담해 자유민주적 기본질서를 훼손한 사람은 희생자로 결정해서는 안 된다는 취지의 판단을 했다. 그래서 무장대 지도부 등은 희생자에서 빠진다.</td></tr>
+        <tr><td><strong>미국의 역할</strong> <span class="tag">미규명</span></td><td>보고서는 미군정 아래서 시작되었고 정부 수립 뒤에도 미군이 작전지휘권을 가졌다는 점을 지적했다. 구체적 역할과 책임은 추가 진상조사 대상이다.</td></tr>
+        <tr><td><strong>행방불명·유해</strong> <span class="tag">미규명</span></td><td>평화공원의 행방불명인 표석은 4,138기(재단 안내). 제주공항 등에서 유해 발굴이 이어졌지만 신원이 확인되지 않은 유해가 많다.</td></tr>
+        <tr><td><strong>추가 진상조사 보고서</strong> <span class="tag">확인 필요</span></td><td>2021년 개정법에 따른 추가 조사 보고서는 초안이 부실하다는 비판을 받아 다시 쓰는 중이라고 2026년 보도되었다. 확정 여부를 방문 전에 확인한다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-3">주제 3. 제주4·3평화공원과 백비</h3>
+  <p class="col">제주시 봉개동의 약 39만 5천㎡ 공원이다. 위령제단·위령광장, 위패봉안실, 행방불명인 표석, 유해를 모신 봉안관, 각명비, 모녀상 ‘비설’, 평화기념관이 있다. 위패는 마을별로 모셔져 유족이 찾을 수 있게 했다. 재단 시설 안내의 숫자는 희생자 15,218명, 위패 15,126위, 행방불명인 표석 4,138기다. 앞의 15,286명과 다른 것은 기준 시점이 달라서로 보인다 <span class="tag">확인</span>.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/memorial-tower.jpg" width="1920" height="1080" loading="lazy" alt="오름을 배경으로 원형 못 가운데 선 위령탑">
+      <figcaption>위령탑과 주변. 뒤로 오름이 보인다.
+        <span class="credit">사진: GtDX8NNO3Efn2oF6q0s3 · CC BY-SA 4.0 · 2018</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/museum.jpg" width="1920" height="1080" loading="lazy" alt="그릇 모양의 청록색 지붕을 가진 제주4·3평화기념관">
+      <figcaption>평화기념관. 4·3의 역사를 담는 그릇 형태를 본떴다.
+        <span class="credit">사진: GtDX8NNO3Efn2oF6q0s3 · CC BY-SA 4.0 · 2018</span></figcaption>
+    </figure>
+  </div>
+  <p class="col">기념관 상설전시는 정부 보고서를 바탕으로 원인·전개·결과·진상규명 순서로 짜였다. 들머리의 동굴 같은 통로를 지나면 아무것도 새기지 않은 흰 비석이 누워 있다. 곁의 설명판은 ‘4·3백비, 이름 짓지 못한 역사’라는 제목에 “언젠가 이 비에 제주4·3의 이름을 새기고 일으켜 세우리라”라고 적었다(2018년 촬영 사진 기준).</p>
+  <figure class="portrait">
+    <img src="photos/baekbi.jpg" width="1280" height="2276" loading="lazy" alt="둥근 콘크리트 공간 가운데 누워 있는 글자 없는 흰 비석과 설명판">
+    <figcaption>백비(白碑). 영문 설명은 4·3에 아직 역사적 정의가 없어 비문이 없다고 적었다.
+      <span class="credit">사진: GtDX8NNO3Efn2oF6q0s3 · CC BY-SA 4.0 · 2018</span></figcaption>
+  </figure>
+  <p class="col">모녀상 ‘비설(飛雪)’은 1949년 1월 눈 속에서 두 살 딸을 안고 숨진 25세 여성의 실화를 바탕으로 한 조각이다. 이름 표기가 자료마다 달라 해설에서는 ‘젊은 어머니와 아기’로 말하는 편이 안전하다 <span class="tag">확인</span>.</p>
+
+  <h3 id="s3-4">주제 4. 너븐숭이와 북촌: 한 마을의 하루</h3>
+  <p class="col">1949년 1월 17일, 북촌 근처에서 무장대의 기습으로 군인 2명이 숨졌다. 그 뒤 군은 주민을 북촌국민학교 운동장에 모으고 집에 불을 지른 다음, 학교 주변 밭에서 총살했다. 희생자는 재단 사건일지가 약 400명, 300여 명이라고 하는 자료도 있다 <span class="tag">확인</span>. ‘너븐숭이’는 넓은 돌밭이라는 뜻의 지명으로 알려져 있고 <span class="tag">확인</span>, 이곳에 너븐숭이4·3기념관, 작은 돌무덤인 <strong>애기무덤</strong> 20여 기, 「순이삼촌」 문학비가 있다.</p>
+  <p class="col">「순이삼촌」(현기영, 1978)은 그날 살아남았으나 평생 그 기억에 시달리는 ‘순이 삼촌’의 이야기다. 제주에서 ‘삼촌’은 남녀를 가리지 않고 가까운 윗사람을 부르는 말이어서, 영어로 Uncle Suni라고만 옮기면 남자로 오해한다. 영문판 제목은 Aunt Suni로 알려져 있다 <span class="tag">확인</span>.</p>
+  <p class="col">이용할 수 있는 공개 사진을 찾지 못해 이 절에는 북촌 사진이 없다. 비슷하게 마을마다 선 위령비의 한 예를 싣는다.</p>
+  <figure>
+    <img src="photos/jungmun-cenotaph.jpg" width="1920" height="1440" loading="lazy" alt="돌계단 위에 선 중문면 4·3 희생자 위령비">
+    <figcaption>서귀포 중문의 ‘제주4·3 중문면 희생자 위령비’. 북촌이 아니라 중문이다.
+      <span class="credit">사진: Abasaa · 퍼블릭 도메인 · 2014</span></figcaption>
+  </figure>
+
+  <h3 id="s3-5">주제 5. 섯알오름과 알뜨르: 두 겹의 다크투어</h3>
+  <p class="col">제주 서남쪽 대정읍의 <strong>알뜨르</strong>(아래 벌판) 일대에는 시대가 다른 두 상처가 겹쳐 있다. 일제는 1930년대에 주민을 동원해 군용 비행장을 만들었고, 태평양전쟁 말기까지 격납고·지하벙커·고사포진지·동굴진지를 더했다. 해방 뒤 1950년에는 일본군 탄약고 터였던 <strong>섯알오름</strong> 구덩이가 예비검속자의 총살 장소가 되었다. 격납고는 4·3 유적이 아니라 일제 전쟁 유적이다. 두 이야기를 시대를 나눠 말한다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/hangar.jpg" width="1920" height="1280" loading="lazy" alt="밭 가운데 풀로 덮인 콘크리트 격납고와 멀리 산방산">
+      <figcaption>알뜨르의 비행기 격납고와 멀리 산방산.
+        <span class="credit">사진: Jjw · CC BY-SA 4.0 · 2018</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/hangar-front.jpg" width="1920" height="1280" loading="lazy" alt="입구가 넓게 열린 아치형 격납고 정면">
+      <figcaption>격납고 정면. 흙과 풀을 덮은 아치형 콘크리트다.
+        <span class="credit">사진: Jjw · CC BY-SA 4.0 · 2018</span></figcaption>
+    </figure>
+  </div>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">격납고</th><td>20기 중 19기가 원형 보존(비짓제주). 2002년 10기가 국가등록문화유산이 되었고, 2026년 10월 8기 추가 등록이 예고되었다. 최종 결과는 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">지하벙커·<br>고사포진지</th><td>2006년 12월 4일 국가등록문화유산 등록</td></tr>
+        <tr><th scope="row">섯알오름 희생</th><td>재단 사건일지: 1950년 8월 20일 모슬포 관내 예비검속자 252명. 7월과 8월 두 차례 합계로 적거나 210~250명으로 추정하는 자료도 있다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">백조일손지지</th><td>1956년 5월에야 유해를 수습했고, 가려낼 수 없는 132구를 함께 묻었다. ‘조상은 백이 넘되 자손은 하나’, 한날한시에 죽어 뼈가 엉켰으니 한 자손처럼 모신다는 뜻이다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/aa-gun-base.jpg" width="1920" height="1280" loading="lazy" alt="셋알오름에 남은 원형 콘크리트 고사포진지">
+      <figcaption>셋알오름의 일본군 고사포진지. 학살터가 있는 섯알오름과 이름이 비슷하니 구별한다.
+        <span class="credit">사진: Jjw · CC BY-SA 4.0 · 2018</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/songaksan-bunker.jpg" width="1920" height="1280" loading="lazy" alt="송악산 해안 절벽 아래 줄지어 뚫린 일본군 동굴진지">
+      <figcaption>송악산 해안의 일본군 동굴진지.
+        <span class="credit">사진: Jjw · CC BY-SA 4.0 · 2018</span></figcaption>
+    </figure>
+  </div>
+  <p class="col">섯알오름 학살터 자체와 백조일손 묘역의 공개 사진은 찾지 못했다.</p>
+
+  <h3 id="s3-6">주제 6. 기록이 세계의 유산이 되다</h3>
+  <p class="col">2025년 4월 10일(파리 현지 시각) 유네스코 집행이사회가 <strong>‘진실을 밝히다: 제주4·3아카이브’</strong>(Revealing Truth: Jeju 4·3 Archives)의 세계기록유산 등재를 결정했다. ‘4·3이 세계문화유산이 되었다’가 아니라 <strong>기록물</strong>이 세계<strong>기록</strong>유산이 된 것이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">묶음(총 14,673건)</th><th scope="col">건수</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">군법회의 수형인 명부와 옥중 엽서</th><td>27</td></tr>
+        <tr><th scope="row">희생자와 유족의 증언</th><td>14,601</td></tr>
+        <tr><th scope="row">시민사회의 진상규명 운동 기록</th><td>42</td></tr>
+        <tr><th scope="row">정부 진상조사보고서</th><td>3</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-7">덧붙임: 굴과 잃어버린 마을</h3>
+  <p class="col">초토화작전 때 주민들은 용암동굴에 숨었다. 구좌의 <strong>다랑쉬굴</strong>에서는 1948년 12월 18일 하도·종달리 주민 11명이 숨졌고, 1991년 발견되어 1992년 4월 공개되었다. 유해는 곧 화장해 바다에 뿌렸다. 2026년 8월 국가유산청이 국가등록문화유산 등록을 예고했다. 다랑쉬오름 가까이의 옛 다랑쉬마을은 불탄 뒤 다시 세워지지 않은 ‘잃어버린 마을’이다. 1편 성산일출봉에 가는 길이라면 들머리의 <strong>터진목</strong>도 성산·구좌 주민이 희생된 곳이다(위령비가 있다).</p>
+  <figure>
+    <img src="photos/darangshi-village.jpg" width="1920" height="1440" loading="lazy" alt="눈이 조금 쌓인 풀밭에 선 잃어버린 마을 표석과 고목">
+    <figcaption>옛 다랑쉬마을의 사연을 알리는 표석과 팽나무 고목.
+      <span class="credit">사진: Commekiss · CC BY 4.0 · 2016</span></figcaption>
+  </figure>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">평화공원(①~③)이 중심이다. 동쪽 일정이면 ④~⑤, 서남쪽 일정이면 ⑥~⑦을 붙인다. 두 방향을 하루에 다 넣지 않는다. 순서와 이동 시간은 지도로 확인한다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 평화공원 위령광장·각명비</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 위령탑과 마을별 이름이 새겨진 각명비.</li>
+    <li><strong>이어지는 이야기:</strong> 4·3의 정의와 기간, 2만 5천~3만 명(1절, 3절 주제 1). 비석에서 어린 나이를 하나 찾아 초토화작전을 말한다.</li>
+    <li><strong>다음 자리로:</strong> “이름을 한 분 한 분 모신 방으로 가겠습니다. 들어가기 전에 목소리를 낮춰 주세요.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 위패봉안실</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 마을별로 모신 위패.</li>
+    <li><strong>이어지는 이야기:</strong> 마을 단위로 희생된 이유(2절 초토화), 오랜 침묵과 연좌제(2절).</li>
+    <li><strong>다음 자리로:</strong> “왜 이런 일이 생겼는지는 기념관에서 시간 순서로 보겠습니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/tablet-room.jpg" width="1920" height="1280" loading="lazy" alt="위패봉안실에서 국화 화환 앞에 고개 숙여 참배하는 사람들">
+    <figcaption>위패봉안실 참배(2025년 1월 신년 참배). 이 공간의 분위기를 손님에게 미리 알려 준다.
+      <span class="credit">사진: 제주특별자치도청 총무과 · 공공누리 제1유형 · 2025</span></figcaption>
+  </figure>
+
+  <h3 id="s4-3">③ 평화기념관</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 백비, 3·1 발포부터 초토화·진상규명까지의 전시.</li>
+    <li><strong>이어지는 이야기:</strong> 여는 질문의 답. 백비 앞에서는 이름 논쟁을(3절 주제 2), 초토화 전시 앞에서는 책임에 대한 보고서의 결론을 말한다(3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “전시에서 본 일이 실제 한 마을에서 어떻게 일어났는지, 북촌으로 가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ (선택·동쪽) 다랑쉬 잃어버린 마을</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 표석, 팽나무, 다랑쉬오름.</li>
+    <li><strong>이어지는 이야기:</strong> 사라진 마을과 다랑쉬굴(3절 덧붙임).</li>
+    <li><strong>다음 자리로:</strong> “집터만 남은 마을을 보셨습니다. 북촌은 사람들이 다시 돌아와 사는 마을입니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 너븐숭이4·3기념관과 애기무덤</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 길가의 작은 돌무덤들, 문학비, 기념관의 희생자 명단.</li>
+    <li><strong>이어지는 이야기:</strong> 1949년 1월 17일과 「순이삼촌」(3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “이 마을 이야기는 오랫동안 말할 수 없었습니다. 소설 한 편이 그 침묵을 깼고, 지금은 그 증언들이 세계의 기록이 되었습니다.”</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ (선택·서남) 알뜨르 격납고</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 감자밭 사이의 콘크리트 격납고, 산방산.</li>
+    <li><strong>이어지는 이야기:</strong> 일제 말기의 군사기지화와 주민 동원(3절 주제 5).</li>
+    <li><strong>다음 자리로:</strong> “여기까지는 해방 전 이야기입니다. 5년 뒤 이 옆 탄약고 터에서 벌어진 일을 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 섯알오름 학살터</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 구덩이 터와 추모비.</li>
+    <li><strong>이어지는 이야기:</strong> 예비검속과 백조일손(3절 주제 5).</li>
+    <li><strong>마무리:</strong> “재판도 없이 가족이 사라졌고, 유해를 가려낼 수 없어 함께 모셨습니다. 잠시 묵념하고 돌아가겠습니다.”</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">“왜 4·3평화기념관의 비석에는 아무 글자도 새기지 못했을까?”에 1분 동안 소리 내어 답해 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>4·3을 무엇이라 부를지 아직 합의가 없기 때문이다. 1947년 3·1 발포와 탄압, 1948년 남로당 제주도당의 무장봉기, 토벌대의 초토화와 대량 희생이 한 사건 안에 있어 항쟁·폭동·사건 등 평가가 갈린다. 다만 국가 조사로 확인된 것은 있다. 주민 2만 5천~3만 명(추정)이 희생되었고, 토벌대에 의한 희생이 대부분이며, 정부는 2003년 책임을 인정하고 사과했다. 백비는 ‘언젠가 이름을 새기겠다’는 숙제로 누워 있다. (근거: 3절 주제 1~3)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여기는 제주4·3평화공원입니다. 1947년부터 1954년 사이, 이 섬에서 많은 주민이 목숨을 잃었습니다. 정부 조사는 2만 5천에서 3만 명, 당시 도민 열 명 중 한 명꼴로 추정합니다. 오랫동안 가족조차 말하지 못했던 이야기입니다. 추모하는 곳이니 조용히 걸으며 시작하겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“1945년 해방 뒤 한반도 남쪽은 미군정이 다스렸습니다. 1947년 3월 1일, 제주의 3·1절 대회 뒤 경찰이 군중에게 총을 쏘아 여섯 명이 숨졌습니다. 항의 총파업이 일어났고 검거가 이어졌습니다. <span class="tag">줄일 때 생략</span> 육지에서 온 경찰과 우익 청년단체의 폭력도 민심을 자극했습니다.</p>
+    <p>1948년 4월 3일, 남로당 제주도당의 무장대가 경찰지서들을 공격했습니다. 남한만의 단독선거에 반대한다는 이유를 내걸었습니다. <span class="tag">줄일 때 생략</span> 협상 시도가 있었지만 깨졌고, 5월 선거에서 제주 두 곳은 무효가 되었습니다.</p>
+    <p>그해 11월부터 상황은 가장 참혹해졌습니다. 해안에서 떨어진 중산간마을이 대부분 불탔고, 어린이와 노인, 여성까지 희생되었습니다. 희생의 대부분은 토벌대에 의한 것이었고, 무장대도 민간인을 살해했습니다. <span class="tag">줄일 때 생략</span> 1950년 한국전쟁이 나자 미리 가둔다는 예비검속으로 또 많은 사람이 죽었습니다.</p>
+    <p>그 뒤 수십 년 동안 이 일은 말하기 어려웠습니다. 2000년에 특별법이 생겼고, 2003년 정부는 조사 보고서를 확정하고 대통령이 사과했습니다. 2025년에는 증언과 재판 기록들이 유네스코 세계기록유산이 되었습니다.</p>
+    <p><span class="tag">줄일 때 생략</span> 기념관의 백비에는 글자가 없습니다. 이 일을 무엇이라 부를지 아직 숙제이기 때문입니다.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>공산주의자 반란이었나요?</td><td>1948년 4월 봉기는 남로당 제주도당이 주도했습니다. 그러나 희생자의 상당수는 무장대와 관계없는 주민이었고, 어린이와 노인도 많았습니다.</td><td>북한이나 남로당 중앙이 시켰나? → 정부 보고서는 남로당 중앙당의 직접 지시를 보여 주는 자료를 찾지 못했다고 했다.</td></tr>
+        <tr><td>누가 죽였나요?</td><td>신고된 희생의 78.1%는 토벌대(군·경·우익단체 등), 12.6%는 무장대에 의한 것이었습니다.</td><td>나머지는? → 약 9%는 신고서에 가해 표시가 비어 있다. 이를 빼고 계산하면 토벌대 86.1%, 무장대 13.9%다.</td></tr>
+        <tr><td>미국도 책임이 있나요?</td><td>정부 보고서는 사건이 미군정 때 시작되었고 이후에도 미군이 작전지휘권을 가졌다며 책임을 지적했습니다.</td><td>미국이 사과했나? → 공식 사과를 확인하지 못했다. 구체적 역할은 추가 조사 대상이다 <span class="tag">미규명</span>.</td></tr>
+        <tr><td>한국 정부는 사과했나요?</td><td>2003년 10월 31일 노무현 대통령이 국가권력의 잘못을 공식 사과했습니다.</td><td>보상은? → 2021년 특별법 개정으로 희생자 보상과 재심의 길이 열렸다.</td></tr>
+        <tr><td>여기에 희생자가 묻혀 있나요?</td><td>공원은 주로 위패와 이름을 모신 곳입니다. 봉안관에는 발굴 유해 일부가 모셔져 있고, 행방불명인 표석은 시신을 찾지 못한 분들의 것입니다.</td><td>발굴은 어디서? → 제주공항 활주로 주변 등.</td></tr>
+        <tr><td>왜 동백꽃인가요?</td><td>1992년 강요배 화가의 4·3 연작 「동백꽃 지다」를 계기로 희생자를 상징하는 꽃이 되었습니다. 봉오리째 떨어지는 붉은 꽃입니다.</td><td>배지는? → 2018년 70주년 때 동백 배지 달기가 널리 퍼졌다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-5">외국인에게 설명할 때 표현 주의</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">피할 말</th><th scope="col">이렇게</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">“Communist riot”, “People’s uprising”을 사건 전체 이름으로</th><td>“Jeju 4·3”이라 부르고, 무장봉기(armed uprising)와 주민 대량 희생(mass killing of civilians)을 나눠 설명한다</td></tr>
+        <tr><th scope="row">“4월 3일 하루에 3만 명”</th><td>“약 7년 7개월에 걸쳐, 추정 2만 5천~3만 명”(an estimated 25,000 to 30,000)</td></tr>
+        <tr><th scope="row">“Civil war”</th><td>내전이라 부르지 않는다. 무장충돌과 진압 과정의 민간인 희생으로 설명한다</td></tr>
+        <tr><th scope="row">“미국이 학살했다” 또는 “미국과 무관하다”</th><td>보고서의 표현 범위에서 “책임이 지적되었고 조사가 이어진다”고 말한다</td></tr>
+        <tr><th scope="row">“희생자는 모두 반란과 무관했다”</th><td>희생자 대다수가 주민이었다고 말하되, 범위 논쟁이 있음을 안다</td></tr>
+        <tr><th scope="row">손님 나라와의 섣부른 비교</th><td>다른 나라의 사건에 빗대지 않는다. 손님이 먼저 꺼내면 듣고, 평가는 덧붙이지 않는다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">가족이 4·3을 겪은 도민이 지금도 있다. 정치적 견해를 묻는 질문에는 “확인된 사실은 이것이고, 평가는 지금도 나뉩니다”라고 답한다.</p>
+
+  <h3 id="s5-6">부산과 잇는 한마디</h3>
+  <p class="col">부산에서 온 손님이라면 “한국전쟁 때 부산이 임시수도였던 바로 그해 여름, 제주에서는 예비검속자들이 희생되었다”고 시간대를 맞춰 줄 수 있다. 부산의 일과 제주의 일을 인과로 잇지는 않는다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">제주공항에서 가는 길</h3>
+  <p class="col">부산에서 제주로 가는 항공·배편은 1편(<code>jeju-nature</code>) 6절을 본다. 착륙할 때 한마디를 준비할 수 있다. 지금의 제주공항은 일제가 만든 정뜨르비행장 자리이고, 4·3 때 집단 총살과 암매장이 있었던 곳이다. 도착하자마자 꺼낼지는 손님과 일정의 성격을 보고 정한다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">평화공원</th><td>제주시 명림로 430. 공항에서 43-1·43-2번 버스 약 60분, 택시·차 약 40분(택시 요금 약 2만 원). 4주차장에 대형버스를 세운다(재단 안내)</td></tr>
+        <tr><th scope="row">너븐숭이</th><td>조천읍 북촌3길 3. 공항에서 차로 가는 시간과 대형버스 주차는 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">섯알오름·알뜨르</th><td>대정읍 상모리 1618(섯알오름), 상모리 1670(알뜨르). 섬 반대쪽 서남 끝이라 반나절 이상 잡는다. 시간·주차 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">예정 시간과 20분 단축</h3>
+  <p class="col">평화공원 2시간을 가정한다. 지점별 시간은 가정이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 120분(가정)</th><th scope="col">20분 단축, 100분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>① 25분 → ② 15분 → ③ 70분 → 집합 10분</td><td>① 15분 → ② 15분 → ③ 60분(백비·초토화·진상규명 중심) → 집합 10분</td></tr>
+        <tr><th scope="row">긴 해설 위치</th><td>① 광장(전시실 안에서는 짧게)</td><td>버스 안에서 3분 해설을 먼저 하고 현장은 짧게</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>평화협상·선거, 다랑쉬, 동백, 비설. 위패봉안실의 예절 안내와 묵념은 줄이지 않는다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">고를 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>현대사·인권</td><td>①~③</td><td>보고서, 사과, 재심·보상, 세계기록유산</td></tr>
+        <tr><td>문학</td><td>⑤ 너븐숭이</td><td>「순이삼촌」. 한강 『작별하지 않는다』도 4·3을 다룬다</td></tr>
+        <tr><td>태평양전쟁·군사유적</td><td>⑥~⑦</td><td>알뜨르 비행장과 1950년의 일을 시대를 나눠</td></tr>
+        <tr><td>일본 손님(재일 제주인)</td><td>③</td><td>4·3 때 일본으로 건너간 사람들이 있었고, 재일 제주인 피해는 추가 조사 대상</td></tr>
+        <tr><td>어린이 동반</td><td>① 광장, 어린이체험관(6~11세, 평일·사전예약)</td><td>평화와 기억. 학살 장면 묘사는 하지 않는다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-4">관람 예절</h3>
+  <ul class="col">
+    <li><strong>기념관 규정:</strong> 금연, 음식물·음료 반입 금지, 반려동물 금지(안내견 제외), 전시실에서 조용히 하고 뛰지 않기, 바퀴 달린 신발 금지, 전시물 손대지 않기.</li>
+    <li><strong>가이드가 미리 부탁할 것(일반적인 추모 예절):</strong> 위령제단·위패봉안실에서는 모자를 벗고 목소리를 낮춘다. 웃는 단체사진·손가락 포즈를 하지 않는다. 참배 중인 유족은 찍지 않는다. 애기무덤과 묘역의 돌을 만지거나 올라서지 않고, 놓인 물건을 옮기지 않는다. 알뜨르의 밭은 경작지이니 길로만 다닌다.</li>
+    <li><strong>4월 3일 전후:</strong> 추념식과 참배객으로 붐비고 통제가 있을 수 있다. 일반 단체 일정은 방문 가능 여부를 먼저 확인한다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-5">하차·대기·재집결·우천</h3>
+  <ul class="col">
+    <li>평화공원은 넓다. 재집결 장소를 기념관 정문 한 곳으로 정한다(가정).</li>
+    <li>비·강풍에는 기념관 관람을 늘리고 야외(광장·표석·섯알오름)를 줄인다. 제주시내 대안은 <strong>주정공장수용소 4·3역사관</strong>(건입동, 4·3 때 수용소 터, 2023년 개관)이다.</li>
+    <li>마음이 힘든 손님은 전시실 밖에서 쉬게 하고 억지로 끝까지 보게 하지 않는다.</li>
+    <li>화장실은 기념관에서 이용한다(가정). 공원·유적 주변의 식당과 야외 화장실은 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-6">운영 정보</h3>
+  <p class="col">확인일은 2026년 12월 10일이다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">4·3평화기념관</th><td>09:00~18:00(17:00 입장 마감), 첫째·셋째 월요일 휴관(공휴일이면 다음 첫 평일), 무료. 해설은 재단 홈페이지에서 예약. 064-723-4344. 확인처: 제주4·3평화재단 관람안내</td></tr>
+        <tr><th scope="row">너븐숭이4·3기념관</th><td>17:00 입장 마감, 둘째·넷째 월요일·1월 1일·설·추석 연휴 휴관. 해설 10:00~17:00, 전화 예약. 064-783-4303. 요금은 무료로 안내되나 공식 페이지에 표기가 없다 <span class="tag">확인 필요</span>. 확인처: 비짓제주</td></tr>
+        <tr><th scope="row">주정공장수용소<br>4·3역사관</th><td>09:00~18:00, 둘째·넷째 월요일 휴관, 무료(2023년 3월 개관 보도 기준) <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">섯알오름·알뜨르</th><td>야외 유적. 개방 시간·요금 표기를 확인하지 못했다. 사유지·경작지 출입과 시설 통제 여부 <span class="tag">확인 필요</span>(비짓제주 064-710-6708은 알뜨르 안내 번호)</td></tr>
+        <tr><th scope="row">영어 해설</th><td>상설전시 해설 영상은 한·영·중·일·수어를 제공한다. 영어 대면 해설 가능 여부는 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <p class="col">유네스코 등재명과 평화공원·기념관 이름은 공식 표기를 따랐고, 나머지는 설명용 번역이다.</p>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>제주 4·3(사건)</td><td>Jeju 4·3 (the Jeju April 3 Incident)</td></tr>
+        <tr><td>제주4·3평화공원</td><td>Jeju 4·3 Peace Park</td></tr>
+        <tr><td>제주4·3평화기념관</td><td>Jeju 4·3 Peace Memorial Hall</td></tr>
+        <tr><td>너븐숭이4·3기념관</td><td>Neobeunsungi 4·3 Memorial Hall</td></tr>
+        <tr><td>진실을 밝히다: 제주4·3아카이브</td><td>Revealing Truth: Jeju 4·3 Archives</td></tr>
+        <tr><td>유네스코 세계기록유산</td><td>UNESCO Memory of the World</td></tr>
+        <tr><td>진상조사보고서</td><td>Investigation report (on the truth of the Jeju 4·3 Incident)</td></tr>
+        <tr><td>미군정</td><td>U.S. Army Military Government in Korea (USAMGIK)</td></tr>
+        <tr><td>무장대 · 토벌대</td><td>Armed insurgents · Government punitive forces</td></tr>
+        <tr><td>초토화작전</td><td>Scorched-earth operation</td></tr>
+        <tr><td>계엄령</td><td>Martial law</td></tr>
+        <tr><td>예비검속</td><td>Preventive detention</td></tr>
+        <tr><td>중산간마을 · 잃어버린 마을</td><td>Mid-mountain villages · Lost villages</td></tr>
+        <tr><td>위패 · 각명비</td><td>Memorial tablet · Name-inscribed monument</td></tr>
+        <tr><td>백비</td><td>Unnamed (blank) monument</td></tr>
+        <tr><td>비행기 격납고</td><td>Aircraft hangar</td></tr>
+        <tr><td>재심 · 명예회복</td><td>Retrial · Restoration of honor</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 특별법이 정한 4·3의 시작과 끝은 언제이고, 각각 무슨 날인가?</summary>
+    <p>1947년 3월 1일(3·1절 발포)을 기점으로 1954년 9월 21일(한라산 금족구역 전면 개방)까지다. 1948년 4월 3일은 무장봉기일이다. (근거: 1절, 2절)</p>
+  </details>
+  <details class="col">
+    <summary>2. ‘2만 5천~3만 명’과 ‘15,286명’은 어떻게 다른가?</summary>
+    <p>앞은 2003년 보고서의 인명 피해 추정, 뒤는 2026년 8월까지 신고·심사로 결정된 희생자 수다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>3. 보고서는 책임과 무장대의 행위를 어떻게 보았나?</summary>
+    <p>9연대장·2연대장에게 1차 책임, 최종 책임은 이승만 대통령이라 했고 미군정·미군의 책임도 지적했다. 무장대의 민간인 살해는 분명한 과오라고 했다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>4. 알뜨르 격납고와 섯알오름 학살터는 어떻게 구별해 말하나?</summary>
+    <p>격납고는 일제강점기 군용 비행장의 유적이고, 섯알오름 학살터는 일본군 탄약고 터에서 1950년 예비검속자가 총살된 곳이다. 고사포진지가 있는 셋알오름과도 구별한다. (근거: 3절 주제 5)</p>
+  </details>
+  <details class="col">
+    <summary>5. 유네스코에 오른 것은 무엇이고 몇 건인가?</summary>
+    <p>장소가 아니라 기록물이다. 수형인 명부·엽서, 증언, 시민사회 기록, 정부 보고서 등 14,673건, 2025년 4월 세계기록유산 등재. (근거: 3절 주제 6)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 2003년 보고서 원문은 직접 열람하지 못했고, 아래 재단·백과·보도가 옮긴 내용을 썼다. 해설 전에 원문을 한 번 확인하면 좋다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>개요, 3·1 발포, 봉기, 포고·초토화, 선무공작, 피해 추정</td><td><a href="https://jeju43peace.or.kr/kor/sub01_01_01.do">제주4·3평화재단 ‘4·3의 개요’</a></td></tr>
+        <tr><td>날짜별 사건(북촌 1949. 1. 17., 비행장 총살, 섯알오름)</td><td><a href="https://jeju43peace.or.kr/kor/sub01_01_04.do">제주4·3평화재단 ‘사건일지’</a></td></tr>
+        <tr><td>정의, 선거구 무효, 중산간 95%, 가옥 39,285동</td><td><a href="https://encykorea.aks.ac.kr/Article/E0051439">한국민족문화대백과사전 ‘제주4·3사건’</a></td></tr>
+        <tr><td>보고서 결론: 가해 주체·연령 통계, 책임, 무장대 과오, 중앙당 지시</td><td><a href="http://www.jejunews.com/news/articleView.html?idxno=22937">제주일보 ‘진상보고서 조사 결론 요약’</a> · <a href="http://www.jejusori.net/news/articleView.html?idxno=129">제주의소리 ‘보고서 확정’</a></td></tr>
+        <tr><td>2000년 이후 특별법·보고서·사과·재심·보상</td><td><a href="https://peace43.jeju.go.kr/page/history">제주특별자치도 4·3 주요경과</a> · <a href="https://jeju43peace.or.kr/kor/sub01_02_01.do">재단 ‘진상규명운동사’</a></td></tr>
+        <tr><td>결정 희생자·유족 수, 추가신고 기간</td><td><a href="https://www.khan.co.kr/article/202608311200021/">경향신문(2026. 8. 31.)</a></td></tr>
+        <tr><td>추가 진상조사 보고서 진행</td><td><a href="https://news.nate.com/view/20260619n24646">보도(2026. 6. 19.)</a></td></tr>
+        <tr><td>희생자 범위에 관한 헌재 결정(2001, 2000헌마238)</td><td><a href="https://casenote.kr/%ED%97%8C%EB%B2%95%EC%9E%AC%ED%8C%90%EC%86%8C/2000%ED%97%8C%EB%A7%88238">CaseNote</a></td></tr>
+        <tr><td>평화공원 시설·숫자, 기념관 구성</td><td><a href="https://jeju43peace.or.kr/kor/sub04_02_01.do">재단 ‘시설현황’</a> · <a href="https://jeju43peace.or.kr/kor/sub05_01.do">‘평화기념관’</a> · <a href="https://pasthistory.go.kr/cms/CmsPageLink.do?link=/jeju43/sub/catalog6.do">행정안전부 과거사지원단</a></td></tr>
+        <tr><td>비설 모녀상</td><td><a href="https://www.seoul.co.kr/news/society/accident/2024/09/09/20240909500189">서울신문(2024. 9. 9.)</a></td></tr>
+        <tr><td>백비 설명판 문구</td><td>아래 사진 출처의 ‘백비’ 사진(설명판 직접 판독)</td></tr>
+        <tr><td>북촌 경위, 애기무덤, 「순이삼촌」</td><td><a href="https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0002459999">오마이뉴스 답사 기사</a> · <a href="https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500260">비짓제주 ‘너븐숭이’</a></td></tr>
+        <tr><td>알뜨르 격납고·벙커 등록, 추가 예고</td><td><a href="https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500417">비짓제주 ‘알뜨르비행장’</a> · <a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=4413903120000&amp;pageNo=1_1_1_1">국가유산포털 ‘지하벙커’</a> · <a href="https://www.jejumaeil.net/news/articleView.html?idxno=405457">제주매일(2026. 10. 12.)</a></td></tr>
+        <tr><td>섯알오름, 백조일손지지</td><td><a href="http://www.jemin.com/news/articleView.html?idxno=128925">제민일보 유적지 순례</a> · <a href="https://www.jejudarktours.org/ko/historical-sites/%EB%B0%B1%EC%A1%B0%EC%9D%BC%EC%86%90%EC%A7%80%EC%A7%80/">제주다크투어 ‘백조일손지지’</a></td></tr>
+        <tr><td>유네스코 등재일·구성</td><td><a href="https://www.newsis.com/view/NISX20250411_0003135395">뉴시스(2025. 4. 11., 국가유산청 발표)</a> · <a href="https://www.koreaherald.com/article/10463272">Korea Herald</a></td></tr>
+        <tr><td>다랑쉬굴, 터진목, 정뜨르비행장</td><td><a href="https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000022842">비짓제주 ‘다랑쉬굴’</a> · <a href="https://m.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000022863">‘터진목’</a> · <a href="https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000022849">‘제주국제공항(정뜨르)’</a></td></tr>
+        <tr><td>동백 상징</td><td><a href="https://www.seoul.co.kr/news/2018/04/04/20180404030002">서울신문(2018. 4. 4.)</a></td></tr>
+        <tr><td>주정공장수용소 4·3역사관</td><td><a href="https://www.khan.co.kr/article/202303131520001">경향신문(2023. 3. 13.)</a></td></tr>
+        <tr><td>관람시간·휴관·예절·교통</td><td><a href="https://jeju43peace.or.kr/kor/sub05_04_01.do">재단 ‘관람안내’</a> · <a href="https://jeju43peace.or.kr/kor/sub04_05.do">‘찾아오시는 길’</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">모두 Wikimedia Commons에서 받아 크기만 줄였다. 원본 크기와 내려받은 주소는 photo-sources.json에 있다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>각명비</td><td>GtDX8NNO3Efn2oF6q0s3</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Jeju_4.3_Peace_Park_-_Memorial_Wall.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>평화기념관</td><td>GtDX8NNO3Efn2oF6q0s3</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Jeju_4.3_Peace_Park_Museum.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>백비</td><td>GtDX8NNO3Efn2oF6q0s3</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Jeju_4.3_Peace_Park_-_Unnamed_Monument.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>초토화작전 전시</td><td>GtDX8NNO3Efn2oF6q0s3</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Jeju_4.3_Peace_Park_-_Scorched_Earth_2.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>위령탑</td><td>GtDX8NNO3Efn2oF6q0s3</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Jeju_4.3_Peace_Park_-_Memorial_Monument.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>위패봉안실 참배</td><td>제주특별자치도청 총무과</td><td><a href="http://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:New_Year_2025_in_Jeju_South_Korea_-_Jeju_4.3_Peace_Park_(02).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>관덕정</td><td>Abasaa</td><td><a href="https://commons.wikimedia.org/wiki/File:Gwandeokjeong_01.JPG">퍼블릭 도메인</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Gwandeokjeong_01.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>다랑쉬 잃어버린 마을</td><td>Commekiss</td><td><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EC%9D%BD%EC%96%B4%EB%B2%84%EB%A6%B0%EB%A7%88%EC%9D%84_%EB%8B%A4%EB%9E%91%EC%89%AC.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>중문면 위령비</td><td>Abasaa</td><td><a href="https://commons.wikimedia.org/wiki/File:Cenotaph_for_the_Jeju_Uprising_Victims_at_Jungmun.JPG">퍼블릭 도메인</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Cenotaph_for_the_Jeju_Uprising_Victims_at_Jungmun.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>알뜨르 격납고</td><td>Jjw</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Aldreu_Japanese_underground_hangar_at_WWII.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>격납고 정면</td><td>Jjw</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Aldreu_Japanese_underground_hangar_at_WWII_002.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>고사포진지</td><td>Jjw</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Japanese_antiaircraft_gun_base_of_WWII_at_set-al_oreum.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>송악산 동굴진지</td><td>Jjw</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Songaksan_Japanese_Costral_Bunker_at_WWII.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 제주 4·3</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
