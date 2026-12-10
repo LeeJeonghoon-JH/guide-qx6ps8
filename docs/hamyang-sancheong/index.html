@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="hamyang-sancheong">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxha0cj0">
+<script src="../app/data.js?v=mxha0cj0" defer></script>
+<script src="../app/app.js?v=mxha0cj0" defer></script>
+<title>함양·산청 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 함양·산청 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">함양·산청</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="hamyang-sancheong">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q">남계서원 맨 뒤 가장 높은 자리에는 누가, 왜 모셔져 있을까?</h1>
+  <p class="g-lede">머리 사진에서 붉은 홍살문 너머의 누각과, 그 뒤로 점점 높아지는 땅이다. 남계서원은 공부하는 공간을 앞에 두고 제사 지내는 사당을 뒤쪽 높은 곳에 두었다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>1450~1504년: 함양의 선비 정여창은 사화에 휘말려 유배지에서 죽고 죽은 뒤에도 화를 입었다.</span></summary><p>1610년 문묘에 모셔졌다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1552년: 함양 선비들이 정여창을 기려 남계서원을 세웠다.</span></summary><p>1566년 나라의 편액을 받았고 2019년 ‘한국의 서원’으로 세계유산이 되었다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1561년: 남명 조식이 지리산 아래 산청 덕산에 산천재를 짓고 제자를 길렀다.</span></summary><p>그의 가르침은 안의 ‘경(敬)’과 밖의 ‘의(義)’다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>함양 상림: 상림은 신라 최치원이 홍수를 막으려고 만들었다고 전하는 숲이다.</span></summary><p>1962년 천연기념물이 되었다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>1613년: 허준의 의학서 『동의보감』이 처음 간행되었다.</span></summary><p>2009년 유네스코 세계기록유산이 되었고, 산청은 이 책을 이름으로 동의보감촌을 만들었다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 경남 함양·산청</p>
+  <h1>함양·산청<small>지리산 북동쪽, 선비의 서원과 숲, 그리고 약초의 고을</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="2400" height="1600" alt="홍살문 너머로 남계서원의 누각 풍영루와 뒤편 소나무 언덕이 보이는 모습">
+    <figcaption>함양 남계서원. 홍살문, 누각 풍영루, 그 뒤로 높아지는 언덕이 한 줄로 놓여 있다.
+      <span class="credit">사진: 국가유산청 · 공공누리 제1유형 · 2015</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 설명이 달라 현장에서 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 읽으면 정여창의 삶과 서원의 배치로 답할 수 있고, 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">함양과 산청은 지리산 북쪽과 동쪽에 맞붙은 경남의 두 고을이다. 함양에는 세계유산 ‘한국의 서원’에 든 남계서원, 일두 정여창의 고향 개평마을, 신라 최치원의 이야기가 담긴 숲 상림이 있다. 산청에는 퇴계와 같은 해에 태어난 선비 남명 조식의 유적, 『동의보감』을 주제로 한 동의보감촌, 문익점의 목화 시배지가 있다. 한 줄로 묶으면 ‘선비가 배우고 실천한 땅, 산이 약초를 길러 낸 땅’이다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>경상남도 함양군·산청군. 두 군 모두 지리산국립공원에 걸쳐 있다</td></tr>
+        <tr><th scope="row">함양에서</th><td>남계서원(사적, 세계유산), 개평마을 일두고택(국가민속문화유산), 상림(천연기념물)</td></tr>
+        <tr><th scope="row">산청에서</th><td>조식 유적 산천재·덕천서원(사적), 동의보감촌, 목면시배 유지(사적), 전 구형왕릉(사적)</td></tr>
+        <tr><th scope="row">겹치는 편</th><td>서원 제도의 시작과 퇴계는 영주·안동 편, 지리산 남쪽의 차와 사찰은 하동 편</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">신라·고려: 숲과 목화</th></tr>
+        <tr><td class="year">9세기 말</td><td>최치원이 천령군(지금의 함양) 태수를 지냄. 이때 상림을 만들었다고 전함</td></tr>
+        <tr><td class="year">1363</td><td>문익점이 원에서 가져온 목화씨를 장인 정천익과 함께 지금의 산청 단성에서 가꿈</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">조선: 선비와 서원, 의학</th></tr>
+        <tr><td class="year">1450~1504</td><td>정여창의 생애. 1498년 무오사화로 함경도 종성에 유배, 1504년 사망 뒤 갑자사화로 부관참시</td></tr>
+        <tr><td class="year">1552</td><td>개암 강익 등 함양 선비들이 남계서원 창건</td></tr>
+        <tr><td class="year">1555</td><td>남명 조식이 단성현감을 사양하는 상소(을묘사직소)를 올림</td></tr>
+        <tr><td class="year">1561</td><td>조식이 덕산에 산천재를 지음</td></tr>
+        <tr><td class="year">1566</td><td>남계서원 사액</td></tr>
+        <tr><td class="year">1576</td><td>조식을 기리는 덕천서원 창건(1609년 사액)</td></tr>
+        <tr><td class="year">1597~1612</td><td>남계서원이 정유재란으로 불탐. 1603년 옮겨 세웠다가 1612년 옛터에 다시 지음</td></tr>
+        <tr><td class="year">1610·1613</td><td>정여창 문묘 종사, 『동의보감』 완성(1610)과 간행(1613)</td></tr>
+        <tr><td class="year">19세기 후반</td><td>흥선대원군의 서원 철폐. 남계서원은 남고 덕천서원은 헐림 <span class="tag">확인</span></td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">현대: 유산과 관광지</th></tr>
+        <tr><td class="year">1920년대</td><td>지방 유림이 덕천서원을 다시 세움</td></tr>
+        <tr><td class="year">1962</td><td>함양 상림 천연기념물 지정</td></tr>
+        <tr><td class="year">1967</td><td>지리산이 우리나라 첫 국립공원이 됨</td></tr>
+        <tr><td class="year">1984</td><td>함양 일두고택(국가민속문화유산), 산청 조식 유적(사적) 지정</td></tr>
+        <tr><td class="year">2009</td><td>남계서원 사적 지정, 『동의보감』 세계기록유산 등재</td></tr>
+        <tr><td class="year">2013</td><td>산청 세계전통의약엑스포. 동의보감촌이 행사장</td></tr>
+        <tr><td class="year">2019. 7.</td><td>남계서원을 포함한 ‘한국의 서원’ 9곳 세계유산 등재</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">신라: 물길을 돌리고 숲을 심다</h3>
+  <p class="col"><strong>무엇이:</strong> 함양읍을 지나며 넘치던 위천 가에 둑을 쌓고 숲을 가꾸었다고 전한다. <strong>왜:</strong> 홍수를 막기 위해서다. <strong>지금 남은 것:</strong> 위천을 따라 길게 남은 상림. 3절 주제 3.</p>
+
+  <h3 id="s2-2">16세기: 지리산 자락의 두 선비 <span class="tag">해설의 줄기</span></h3>
+  <p class="col"><strong>무엇이:</strong> 사화로 죄인이 되었던 정여창이 서원의 주인으로 모셔졌고, 벼슬을 마다한 조식이 덕산에서 제자를 길렀다. <strong>왜:</strong> 사화를 겪은 선비들이 지방에서 학문의 본보기를 세우려 했고, 서원이 그 그릇이 되었다. <strong>지금 남은 것:</strong> 남계서원, 개평마을, 산천재, 덕천서원. 3절 주제 1·2·4.</p>
+
+  <h3 id="s2-3">17세기 이후: 불타고 헐리고 다시 서다</h3>
+  <p class="col"><strong>무엇이:</strong> 전쟁에 불탄 남계서원이 다시 섰고, 19세기에는 대부분의 서원이 헐렸다. <strong>왜:</strong> 정유재란과 서원철폐령 때문이다. <strong>지금 남은 것:</strong> 헐리지 않은 47곳 가운데 하나인 남계서원, 20세기에 다시 지은 덕천서원.</p>
+
+  <h3 id="s2-4">현대: 산과 약초의 고장</h3>
+  <p class="col"><strong>무엇이:</strong> 지리산이 국립공원이 되고, 산청은 한의학과 약초를 지역의 얼굴로 삼았다. <strong>왜:</strong> 지리산의 약초와 『동의보감』을 엮어 관광 자원으로 만들었다. <strong>지금 남은 것:</strong> 동의보감촌과 산청한방약초축제. 3절 주제 5.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 남계서원: 앞에서 배우고 뒤에서 기린다</h3>
+  <p class="col">남계서원은 1552년 개암 강익을 비롯한 함양 선비들이 정여창을 기려 세웠다. 이름은 서원 앞을 흐르는 시내에서 왔고, 1566년 임금이 ‘남계’라는 편액을 내렸다. 한국민족문화대백과사전은 소수서원에 이어 두 번째로 세운 서원이라고 설명한다 <span class="tag">확인</span>. 세계유산 서원 통합관리센터는 <strong>강학 공간을 앞에, 사당을 뒤 높은 곳에 두는 배치(전학후묘)</strong>가 남계서원에서 처음 나타나 뒤의 서원들이 따랐다고 소개한다.</p>
+  <figure>
+    <img src="photos/namgye-pungyeongnu.jpg" width="1920" height="1280" loading="lazy" alt="남계서원 정문인 이층 누각 풍영루">
+    <figcaption>정문 풍영루. 이름은 『논어』에서 증점이 “바람 쐬고 노래하며 돌아오겠다”고 한 대목에서 따왔다.
+      <span class="credit">사진: 국가유산청 · 공공누리 제1유형 · 2015</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/namgye-myeongseongdang.jpg" width="1920" height="997" loading="lazy" alt="좌우 기숙사 두 채 사이로 보이는 남계서원 강당 명성당">
+    <figcaption>가운데가 강당 명성당, 좌우가 유생이 머물던 양정재와 보인재. 두 기숙사에는 연못을 내려다보는 누마루 애련헌(연꽃)과 영매헌(매화)이 붙어 있다.
+      <span class="credit">사진: 국가유산청 · 공공누리 제1유형 · 2015</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/namgye-view.jpg" width="1920" height="1280" loading="lazy" alt="남계서원 뒤쪽 높은 곳에서 건물 지붕 너머로 내려다본 들판">
+    <figcaption>뒤쪽 높은 곳에서 내려다본 서원과 앞 들판.
+      <span class="credit">사진: 국가유산청 · 공공누리 제1유형 · 2015</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">제향</th><td>정여창을 가운데 모시고 좌우에 정온·강익. 해마다 음력 2월과 8월에 향사</td></tr>
+        <tr><th scope="row">강당</th><td>명성당. 양쪽 방이 거경재(居敬齋)와 집의재(集義齋)</td></tr>
+        <tr><th scope="row">지정</th><td>1974년 경상남도 유형문화재, 2009년 사적</td></tr>
+        <tr><th scope="row">세계유산</th><td>2019년 ‘한국의 서원’ 9곳(소수·남계·옥산·도산·필암·도동·병산·무성·돈암). 성리학이 한국 여건에 맞게 뿌리내린 과정을 보여 준다는 평가(등재기준 iii)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">서원이라는 제도 자체와 첫 사액서원 소수서원은 영주 편, 퇴계와 도산서원은 안동 편에서 다룬다. 바로 곁의 청계서원은 함께 눈에 들어오지만 별개의 서원(경남 문화유산자료)이다.</p>
+
+  <h3 id="s3-2">주제 2. 일두 정여창과 개평마을</h3>
+  <p class="col">정여창(1450~1504)의 호는 일두(一蠹)다. 예문관검열, 세자를 가르치는 시강원설서, 안음현감을 지냈다. 1498년 무오사화에 연루되어 함경도 종성에 유배되었고, 1504년 세상을 떠난 뒤 갑자사화 때 다시 부관참시(관을 열어 시신을 베는 형벌)를 당했다. 중종 때 우의정에 추증되었고 1610년 문묘에 모셔졌다. 죄인이던 이름이 나라의 스승 반열에 오른 것이 이 고장 해설의 뼈대다.</p>
+  <p class="col">지곡면 개평마을은 두 개울이 만나는 사이에 자리 잡은 한옥마을로 하동 정씨와 풍천 노씨 등이 대를 이어 살았다. 중심의 <strong>일두고택</strong>은 정여창의 집터에 후손들이 지은 집이다. 지금 건물은 대부분 조선 후기에 중건한 것이라 “정여창이 살던 그 집”이라고 말하지 않는다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/ildu-gate.jpg" width="1920" height="1280" loading="lazy" alt="돌담 사이의 일두고택 솟을대문">
+      <figcaption>솟을대문. 안쪽에 나라에서 내린 효자·충신 정려 편액이 걸려 있다 <span class="tag">확인</span>.
+        <span class="credit">사진: 국가유산청 · 공공누리 제1유형 · 2015</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/ildu-sarang.jpg" width="1920" height="1280" loading="lazy" alt="높은 기단 위의 일두고택 사랑채와 옆의 소나무">
+      <figcaption>ㄱ자 모양의 사랑채. 한쪽에 누마루가 튀어나왔고, 앞마당에는 돌로 쌓은 작은 산(석가산)과 소나무가 있다.
+        <span class="credit">사진: 국가유산청 · 공공누리 제1유형 · 2015</span></figcaption>
+    </figure>
+  </div>
+  <div class="note col">
+    <h4>숫자를 말할 때</h4>
+    <p>정려 편액 수는 5개(한국관광공사)와 4개(한국민족문화대백과)로 다르게 적힌다. 건물은 원래 17동 가운데 12동이 남았다고 함양군이 안내한다. 사람이 실제로 사는 집이 있으므로 마을에서는 문 안을 함부로 들여다보지 않도록 안내한다.</p>
+  </div>
+
+  <h3 id="s3-3">주제 3. 상림: 최치원의 이름이 붙은 숲</h3>
+  <p class="col">상림은 함양읍 서쪽 위천을 따라 이어지는 숲이다. 신라의 문장가 최치원이 천령군 태수로 있을 때 홍수를 막으려고 둑을 쌓고 나무를 심었다고 <strong>전한다</strong>. 처음에는 대관림(大館林)이라 불렸는데, 뒤에 큰물로 가운데가 끊겨 상림과 하림으로 나뉘었고 지금은 상림만 남았다. 나무 120여 종이 자라는 낙엽활엽수 숲이고, 졸참나무와 개서어나무 무리가 가장 넓다. 사람이 목적을 가지고 만든 숲이 천 년 넘게 마을 숲으로 이어졌다고 전하는 점이 천연기념물의 이야깃거리다.</p>
+  <figure>
+    <img src="photos/sangnim-air.jpg" width="1920" height="1280" loading="lazy" alt="하늘에서 본 위천과 나란히 길게 뻗은 상림 숲">
+    <figcaption>하늘에서 본 상림. 왼쪽 위천을 따라 숲이 띠처럼 뻗어 둑과 방풍림의 모양을 알 수 있다.
+      <span class="credit">사진: 국가유산청 · 공공누리 제1유형 · 2024</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/sangnim-path.jpg" width="1920" height="1280" loading="lazy" alt="낮은 울타리를 따라 이어지는 상림의 흙길">
+    <figcaption>숲속 흙길.
+      <span class="credit">사진: 국가유산청 · 공공누리 제1유형 · 2015</span></figcaption>
+  </figure>
+  <p class="col">숲 안에는 최치원을 기려 1906년에 세운 정자 사운정, 옛 함양읍성 남문 누각을 옮겨 온 함화루, 이은리에서 옮긴 석불 등이 있다. 숲 곁에는 연꽃 단지가 있어 여름 풍경이 다르다. 최치원은 6두품 출신으로 당에서 이름을 떨치고 돌아와 894년 진성여왕에게 개혁안(시무십여조)을 올린 인물이다. 그의 다른 발자취는 하동 편(쌍계사)과 합천 해인사 편에서 다룬다.</p>
+  <div class="note col">
+    <h4>면적은 하나로 말하지 않기</h4>
+    <p>국가유산포털은 182,665㎡, 한국민족문화대백과는 205,842㎡, 함양군 안내는 약 21ha(길이 약 1.6km)로 적는다. “약 20만㎡”라고 말한다. “우리나라에서 가장 오래된 인공 숲”은 “가장 오래된 인공림 가운데 하나로 꼽힌다”로 말한다.</p>
+  </div>
+
+  <h3 id="s3-4">주제 4. 남명 조식: 칼 찬 선비의 ‘경’과 ‘의’</h3>
+  <p class="col">조식(1501~1572)은 지금의 합천 삼가에서 태어났다. 서른 무렵에는 처가가 있는 김해에 산해정을 짓고 공부했고, 예순한 살인 1561년 지리산 아래 덕산(지금의 산청 시천면)에 <strong>산천재</strong>를 짓고 들어왔다. 평생 벼슬에 나아가려 하지 않았다. 마음을 늘 깨어 있게 하는 것이 ‘경(敬)’, 옳은 일을 결단해 행하는 것이 ‘의(義)’라고 하여, 몸에는 방울(성성자)과 칼(경의검)을 지녔다고 전한다.</p>
+  <p class="col">1555년 단성현감에 임명되자 올린 <strong>을묘사직소</strong>에서, 대비(문정왕후)는 “깊숙한 궁중의 한 과부(寡婦)”에 지나지 않고 임금은 선왕의 외로운 후사일 뿐이라고 썼다(『명종실록』). 정치에 힘을 쓰던 대비를 겨눈 말이어서 명종이 크게 불쾌해했지만, 조정의 변호로 벌은 면했다. 제자 가운데 정인홍·곽재우 등은 임진왜란 때 의병을 일으켰다. 곽재우의 이야기는 “배운 의를 행동으로 옮긴” 예로 덧붙이기 좋다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col"></th><th scope="col">남명 조식</th><th scope="col">퇴계 이황(안동 편)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">태어난 해</th><td>1501</td><td>1501</td></tr>
+        <tr><th scope="row">힘준 곳</th><td>일상에서 의리를 실천함</td><td>마음과 이치를 깊이 따짐</td></tr>
+        <tr><th scope="row">벼슬</th><td>거듭 사양</td><td>벼슬에 나갔다가 물러나기를 반복</td></tr>
+        <tr><th scope="row">기리는 서원</th><td>덕천서원</td><td>도산서원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col"><strong>덕천서원</strong>은 1576년 제자들이 세웠고 1609년 사액되었다. 전쟁에 불타 다시 지었고, 서원철폐령으로 헐렸다가 1920년대에 다시 세웠다. 사당 숭덕사, 강당 경의당이 있고 입구의 은행나무와 길 건너 강가의 세심정(洗心亭)이 함께 볼거리다. 산천재 뜰의 매화(남명매)는 조식이 직접 심었다고 전한다. 길 맞은편 남명기념관에는 성성자·경의검 관련 유물이 전시되어 있다.</p>
+  <figure>
+    <img src="photos/deokcheon.jpg" width="1920" height="1440" loading="lazy" alt="모래 마당 너머의 덕천서원 강당과 뒤의 산">
+    <figcaption>덕천서원 안마당과 강당.
+      <span class="credit">사진: Ope8411 · CC BY-SA 4.0 · 2023</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>연도가 엇갈리는 곳</h4>
+    <p>덕천서원이 헐린 해는 1870년, 1871년, 1865년으로, 다시 지은 해는 1601년·1602년으로 자료마다 다르다. “흥선대원군 때 헐렸다가 1920년대에 다시 세웠다”까지만 말한다.</p>
+  </div>
+
+  <h3 id="s3-5">주제 5. 『동의보감』과 산청 동의보감촌</h3>
+  <p class="col">『동의보감』은 1596년 선조의 명으로 편찬을 시작했다가 정유재란으로 중단된 뒤, 허준이 이어 맡아 1610년에 완성하고 1613년에 간행한 25권 25책의 의학서다. 몸속(내경)·겉(외형)·여러 병(잡병)·약(탕액)·침뜸(침구)의 다섯 편으로 짜였고, 병을 고치는 것만큼 미리 몸을 기르는 양생을 앞세웠다. 2009년 유네스코 세계기록유산에 올랐다.</p>
+  <figure>
+    <img src="photos/donguibogam-book.jpg" width="1920" height="1280" loading="lazy" alt="누런 표지에 의감이라고 쓴 옛 책 두 권">
+    <figcaption>『동의보감』 옛 판본. 산청에 있는 책이 아니라 국가지정 유산 판본의 기록 사진이다.
+      <span class="credit">사진: 문화재청(현 국가유산청) · 공공누리 제1유형</span></figcaption>
+  </figure>
+  <p class="col"><strong>동의보감촌</strong>은 산청군 금서면의 한방 테마 단지다. 2013년 산청 세계전통의약엑스포의 행사장이었고, 엑스포주제관·한의학박물관·한방테마공원·약초 관련 시설이 모여 있다. 해마다 열리는 산청한방약초축제의 무대이기도 하다.</p>
+  <figure>
+    <img src="photos/donguibogam-village.jpg" width="1920" height="1045" loading="lazy" alt="산자락의 동의보감촌 광장과 커다란 거북 조형물">
+    <figcaption>동의보감촌 전경. 산자락 광장에 거북 조형물이 있다.
+      <span class="credit">사진: Korea.net(전한) · CC BY-SA 2.0 · 2015</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>드라마와 기록을 나누기</h4>
+    <p>손님이 아는 “산청에서 스승 유의태에게 배운 허준”은 소설과 드라마의 이야기다. 허준이 유의태에게 의술을 배웠다는 옛 문헌은 확인되지 않으며, 한국민족문화대백과 ‘허준’ 항목에도 산청 이야기는 없다. 산청 한의학박물관이 소개하는 산청의 명의 유이태는 허준보다 뒤(숙종 때) 사람으로 알려져 있다. “허준의 고향” 또는 “허준이 배운 곳”이라고 단정하지 않는다. 허준의 태어난 해도 1539년과 1546년이 함께 적혀 있다 <span class="tag">확인</span>.</p>
+  </div>
+
+  <h3 id="s3-6">주제 6. 산청의 다른 층: 목화, 돌무덤, 지리산</h3>
+  <p class="col"><strong>목면시배 유지.</strong> 1363년 문익점이 원나라에서 가져온 목화씨를 장인 정천익과 함께 처음 가꾼 단성면의 터다. 솜옷과 무명이 백성의 생활을 바꾼 이야기로 이어진다. 1963년 사적으로 지정되었고 지금도 해마다 목화를 가꾼다.</p>
+  <figure>
+    <img src="photos/cotton-site.jpg" width="1920" height="1105" loading="lazy" alt="기와를 얹은 목면시배 유지의 문">
+    <figcaption>목면시배 유지의 문. 안에 전시관과 비가 있다.
+      <span class="credit">사진: 국가유산청 · 공공누리 제1유형 · 2015</span></figcaption>
+  </figure>
+  <p class="col"><strong>전 구형왕릉.</strong> 금서면의 층층이 쌓은 돌무덤으로 금관가야 마지막 임금 구형왕의 무덤이라 전한다(1971년 사적). 석탑이라는 견해도 있어 이름 앞에 ‘전(傳)’이 붙는다. 가야 이야기는 김해 편과 이어진다.</p>
+  <figure>
+    <img src="photos/guhyeong-tomb.jpg" width="1920" height="1440" loading="lazy" alt="안개 낀 산자락의 홍살문과 돌 축대, 전 구형왕릉 입구">
+    <figcaption>전 구형왕릉 입구의 홍살문.
+      <span class="credit">사진: Ope8411 · CC BY-SA 4.0 · 2023</span></figcaption>
+  </figure>
+  <p class="col"><strong>지리산.</strong> 1967년 우리나라 첫 국립공원이 되었고 최고봉 천왕봉은 해발 1,915m다. 조식이 바라보며 살던 산이다. 남쪽 자락의 이야기는 하동 편에 있다.</p>
+  <figure>
+    <img src="photos/jirisan-peak.jpg" width="1920" height="1280" loading="lazy" alt="구름바다 위 새벽의 지리산 천왕봉 정상석">
+    <figcaption>천왕봉 정상석. “한국인의 기상 여기서 발원되다”라고 새겨져 있다. 관광 일정에서 오르는 곳은 아니다.
+      <span class="credit">사진: Rhkgkr42 · CC BY-SA 3.0 · 2016</span></figcaption>
+  </figure>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">부산에서 차로 가는 하루를 가정해 산청에서 시작해 함양에서 끝내는 순서로 놓았다. 지점 사이는 모두 차로 옮긴다. 이동 시간은 출장 전에 지도로 확인한다 <span class="tag">확인 필요</span>. 하루에 다섯 곳은 빠듯하므로 6절에서 덜어 낸다.</p>
+
+  <h3 id="s4-1">① 산청 시천면: 산천재·남명기념관·덕천서원</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 산천재 뜰의 매화나무, 덕천서원의 은행나무와 강당 경의당.</li>
+    <li><strong>이어지는 이야기:</strong> 경과 의, 방울과 칼, 을묘사직소(3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “선비가 마음을 다스리던 산자락을 떠나, 이번에는 몸을 다스리는 책의 마을로 갑니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 산청 동의보감촌</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 광장의 거북 조형물과 한의학박물관의 『동의보감』 전시.</li>
+    <li><strong>이어지는 이야기:</strong> 책이 만들어진 과정과 다섯 편, 드라마와 기록의 구분(3절 주제 5).</li>
+    <li><strong>다음 자리로:</strong> “이제 산청에서 함양으로 넘어갑니다. 함양에는 죄인에서 스승으로 이름이 바뀐 선비가 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 함양 남계서원</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 홍살문, 풍영루, 명성당, 그 뒤 계단 위의 사당.</li>
+    <li><strong>이어지는 이야기:</strong> 앞에서 배우고 뒤 높은 곳에서 기리는 배치, 세계유산(3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “사당에 모신 분이 어떤 집에서 살았는지, 그분의 마을로 가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 함양 개평마을·일두고택</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 솟을대문의 정려 편액, 사랑채 누마루와 석가산.</li>
+    <li><strong>이어지는 이야기:</strong> 정여창의 삶, 후손이 이어 지은 집(3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “선비의 집을 보았으니, 마지막은 천 년 전 태수의 이름이 남은 숲에서 걷겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 함양 상림</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 위천을 따라 길게 뻗은 숲길과 사운정.</li>
+    <li><strong>이어지는 이야기:</strong> 최치원과 홍수, 대관림(3절 주제 3).</li>
+    <li><strong>마무리:</strong> “홍수를 막은 숲, 몸을 살리는 책, 마음을 세우는 서원. 함양과 산청은 사람을 지키는 방법을 남긴 고을입니다.”</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “남계서원 맨 뒤 가장 높은 자리에는 누가, 왜 모셔져 있을까?”에 1분 동안 소리 내어 답한 뒤 펼쳐 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>일두 정여창이다(좌우에 정온·강익). 그는 사화로 유배지에서 죽고 부관참시까지 당했지만, 뒤에 복권되어 1552년 고향 선비들이 서원을 세워 기렸고 1610년에는 문묘에 모셔졌다. 서원은 앞에 공부하는 공간, 뒤 높은 곳에 사당을 두어 배우는 이가 본받을 스승을 올려다보게 놓였다. (근거: 3절 주제 1·2. ‘올려다보게’는 배치를 풀어 말한 해설이다)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여기는 지리산 자락의 함양입니다. 지금 보시는 곳은 470년이 넘은 서원, 남계서원이에요. 조선의 학교이자 사당입니다. 앞쪽에서는 학생들이 공부했고, 뒤쪽 가장 높은 곳에는 한 선비를 모셨습니다. 그런데 이분은 한때 죄인으로 몰려 돌아가신 뒤에도 벌을 받았습니다. 어떻게 죄인이 스승이 되었을까요?”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“서원은 조선의 사립학교입니다. 공부만 한 것이 아니라 본받을 옛 선비에게 제사를 지냈습니다. 남계서원은 1552년 함양의 선비들이 세웠고, 1566년에는 임금이 이름 현판을 내려 주었습니다.</p>
+    <p>모신 분은 일두 정여창입니다. 세자를 가르치기도 한 학자였는데, 1498년 선비들이 화를 당한 무오사화에 휘말려 멀리 함경도로 유배되었고 거기서 돌아가셨습니다. 돌아가신 뒤 또 한 번의 사화에서 무덤이 파헤쳐지는 벌까지 받았습니다. 하지만 세상이 바뀌자 이름이 회복되었고, 1610년에는 공자를 모시는 사당인 문묘에 함께 모셔졌습니다.</p>
+    <p>이제 건물 순서를 보세요. 문과 누각을 지나면 강당과 기숙사, 그 뒤 계단 위가 사당입니다. 앞에서 배우고 뒤에서 기리는 이 배치는 남계서원에서 처음 나타나 다른 서원의 본보기가 되었다고 합니다. <span class="tag">줄일 때 생략</span> 정문 이름 풍영루는 『논어』에서 바람을 쐬고 노래하며 돌아오겠다고 한 대목에서 왔습니다.</p>
+    <p><span class="tag">줄일 때 생략</span> 19세기에 나라가 서원을 대부분 없앴을 때도 남계서원은 남은 47곳에 들었습니다. 2019년에는 다른 여덟 서원과 함께 유네스코 세계유산이 되었습니다.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>서원은 향교와 무엇이 다른가요?</td><td>향교는 나라가 고을에 둔 학교이고, 서원은 지방 선비들이 세운 사립 교육·제사 기관입니다.</td><td>왜 서원이 세계유산인가? → 성리학이 한국의 여건에 맞게 뿌리내린 과정을 보여 주기 때문이다(3절 주제 1).</td></tr>
+        <tr><td>부관참시가 뭔가요?</td><td>이미 죽은 사람의 관을 열어 시신을 베는 형벌입니다.</td><td>그 뒤 어떻게 되었나? → 중종 때 우의정을 추증받고 1610년 문묘에 모셔졌다.</td></tr>
+        <tr><td>이 집이 정여창이 살던 집인가요?</td><td>정여창의 집터에 후손이 이어 지은 고택입니다. 지금 건물은 대부분 조선 후기의 것입니다.</td><td>지정은? → 국가민속문화유산 ‘함양 일두고택’(1984년).</td></tr>
+        <tr><td>상림은 정말 최치원이 만들었나요?</td><td>그렇게 전해 옵니다. 그가 천령군(함양) 태수를 지낸 일은 알려져 있습니다.</td><td>최초의 인공림인가? → “가장 오래된 인공림 가운데 하나로 꼽힌다”고 답한다.</td></tr>
+        <tr><td>조식은 임금을 욕하고도 무사했나요?</td><td>명종은 노여워했지만, 벼슬하지 않은 선비의 말이라 벌하지 않고 넘어갔습니다.</td><td>왜 ‘과부’라는 말이 문제인가? → 정치에 힘을 쓰던 대비를 정면으로 겨눈 말이었다.</td></tr>
+        <tr><td>허준이 산청 사람인가요?</td><td>기록으로 확인되지 않습니다. 산청의 스승 이야기는 소설·드라마로 널리 퍼진 것입니다.</td><td>그럼 왜 동의보감촌이 산청에? → 지리산 약초와 한의학을 지역의 자원으로 내세워 조성한 단지이기 때문이다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-5">부산 손님·부산 일정과 잇기</h3>
+  <p class="col">조식이 서른 무렵부터 머문 산해정은 부산 바로 옆 김해에 있었고, 전 구형왕릉의 주인공은 김해에서 일어난 금관가야의 마지막 임금으로 전한다. 부산·김해를 본 손님에게는 이 두 줄로 연결한다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">부산 당일 일정에서는 현지에 머무는 시간이 제한되므로 <strong>함양 세 곳(③④⑤)</strong>을 기본으로 하고, 산청 두 곳은 다른 날이나 1박 일정에 넣는 것을 권한다. 아래 지점별 시간은 가정이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col"></th><th scope="col">함양 약 3시간(가정)</th><th scope="col">20분 단축, 2시간 40분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>남계서원 50분 → 개평마을 60분 → 상림 50분 + 이동</td><td>남계서원 45분, 개평은 일두고택만 45분, 상림 입구 숲길 40분</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>남계서원 풍영루 앞 또는 강당 마당</td><td>같은 자리, ‘줄일 때 생략’ 문장 제외</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>풍영루 이름, 청계서원, 정려 편액 수, 함화루·석불</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">산청 반나절(①②)을 따로 짤 때 20분이 줄면 남명기념관을 짧게 보고 덕천서원과 산천재의 이야기를 한 곳에서 몰아 한다.</p>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">고를 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>세계유산·유교</td><td>남계서원, 덕천서원</td><td>전학후묘, 정여창과 조식</td></tr>
+        <tr><td>한옥·생활</td><td>개평마을, 남사예담촌</td><td>사랑채와 안채, 옛 담장(남사마을 옛 담장은 국가등록문화유산)</td></tr>
+        <tr><td>자연·걷기</td><td>상림, 지리산 자락</td><td>사람이 만든 숲, 첫 국립공원</td></tr>
+        <tr><td>건강·약초</td><td>동의보감촌</td><td>『동의보감』의 양생, 약초 축제</td></tr>
+        <tr><td>한국전쟁·현대사</td><td>산청 방곡리 산청·함양 사건 추모공원</td><td>전쟁 중 민간인 희생. 해설 전에 따로 공부한다 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천</h3>
+  <ul class="col">
+    <li>남계서원은 입구 안내소와 화장실 건물 앞 공터에 주차한다고 소개되어 있다. 대형버스 가능 여부는 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+    <li>개평마을은 좁은 골목의 주거지다. 버스는 마을 입구에 두고 걸어 들어가는 것으로 짜고, 조용히 관람하도록 미리 안내한다 <span class="tag">확인 필요</span>.</li>
+    <li>재집결은 남계서원 홍살문, 일두고택 솟을대문, 상림 주차장처럼 눈에 띄는 곳으로 정한다(가정).</li>
+    <li>비가 오면 서원·고택은 마루 밑에 설 수 있는 인원이 적고 흙길이 질다. 동의보감촌의 실내 전시관을 대안으로 둔다(월요일 휴관 주의).</li>
+    <li>식사는 함양읍 또는 산청 쪽에서 잡는다. 단체 가능 식당과 각 지점 화장실 위치는 예약 전에 확인한다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-4">부산에서 가는 길</h3>
+  <ul class="col">
+    <li><strong>차:</strong> 남해고속도로로 진주 방면, 이어 통영대전고속도로로 산청·함양에 들어간다. 편도 2시간 이상을 잡는다(가정). 실제 시간은 지도로 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>대중교통:</strong> 부산서부(사상)터미널에서 시외버스로 산청 원지 약 2시간, 함양 약 2~3시간(비공식 시간표 모음 기준). 지점 사이 군내버스는 드물 수 있어 단체·가족 일정은 차량을 전제한다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-5">운영 정보</h3>
+  <p class="col">확인일은 모두 2026년 12월 10일이다. 오래된 안내가 섞여 있으니 방문 전에 전화로 다시 확인한다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">남계서원</th><td>해설사 10:00~17:00 입구 안내소 상주(한국관광공사 기사, 2019년 갱신), 055-962-9785. 개방시간·요금 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">일두고택·개평</th><td>일두홍보관 해설은 사전 예약 055-960-5555(한국관광공사 기사, 2014년 갱신). 관람시간·요금·휴관은 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">상림</th><td>상시 개방·무료(함양군). 주차 120대(함양군 안내), 관리 055-960-5756</td></tr>
+        <tr><th scope="row">남명기념관</th><td>월요일 휴관. 시간은 10:00~18:00(한국관광공사 기사, 2014년)과 09:00~18:00이 함께 안내됨, 055-973-9781 <span class="tag">확인 필요</span>. 산천재·덕천서원의 개방시간·요금 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">동의보감촌</th><td>단지는 연중 개방. 주제관·한의학박물관 09:00~18:00(매표 17:00까지), 월요일·1월 1일·설·추석 휴관. 어른 2,000원, 청소년·군인 1,500원, 어린이 1,000원, 20명 이상 단체 1,000·700·500원, 65세 이상 등 무료. 055-970-7216(동의보감촌 누리집)</td></tr>
+        <tr><th scope="row">목면시배 유지·전 구형왕릉</th><td>관람시간·요금 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">축제</th><td>산청한방약초축제, 함양 산삼축제의 올해 일정 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>한국의 서원(세계유산)</td><td>Seowon, Korean Neo-Confucian Academies</td></tr>
+        <tr><td>남계서원</td><td>Namgyeseowon Confucian Academy</td></tr>
+        <tr><td>성리학</td><td>Neo-Confucianism</td></tr>
+        <tr><td>강학 공간 · 사당</td><td>Lecture area · Shrine</td></tr>
+        <tr><td>사액서원</td><td>Royally chartered academy</td></tr>
+        <tr><td>사화</td><td>Literati purge</td></tr>
+        <tr><td>한옥마을 · 사랑채 · 안채</td><td>Hanok village · Men’s quarters · Women’s quarters</td></tr>
+        <tr><td>상림</td><td>Sangnim Forest, Hamyang</td></tr>
+        <tr><td>천연기념물</td><td>Natural Monument</td></tr>
+        <tr><td>동의보감촌 · 『동의보감』</td><td>Donguibogam Village · Donguibogam</td></tr>
+        <tr><td>세계기록유산</td><td>Memory of the World</td></tr>
+        <tr><td>목면시배 유지</td><td>The First Cotton Farm Site, Sancheong</td></tr>
+        <tr><td>전 구형왕릉</td><td>Tomb of King Guhyeong, Sancheong (Presumed)</td></tr>
+        <tr><td>지리산 국립공원 · 천왕봉</td><td>Jirisan National Park · Cheonwangbong Peak</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 남계서원의 건물 배치는 어떤 점에서 중요한가?</summary>
+    <p>강학 공간을 앞에, 사당을 뒤 높은 곳에 둔 전학후묘 배치가 여기서 처음 나타나 뒤의 서원이 따랐다고 소개된다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>2. 정여창이 겪은 두 사건과 그 뒤의 평가는?</summary>
+    <p>1498년 무오사화로 종성에 유배, 죽은 뒤 갑자사화 때 부관참시. 중종 때 우의정 추증, 1610년 문묘 종사. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>3. 조식의 ‘경’과 ‘의’, 그리고 을묘사직소를 설명해 보자.</summary>
+    <p>경은 마음을 깨어 있게 하는 것, 의는 옳은 일을 결단해 행하는 것. 1555년 단성현감을 사양하며 대비를 “궁중의 한 과부”라 하는 등 정치를 강하게 비판했다. (근거: 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>4. 상림은 왜, 누가 만들었다고 전하나?</summary>
+    <p>천령군 태수 최치원이 위천의 홍수를 막으려고 둑을 쌓고 나무를 심었다고 전한다. 처음 이름은 대관림이다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>5. 허준과 산청의 관계는 어디까지 말할 수 있나?</summary>
+    <p>『동의보감』은 1610년 완성, 1613년 간행, 2009년 세계기록유산. 산청에서 스승에게 배웠다는 이야기는 문헌으로 확인되지 않으므로 드라마의 이야기로 구분해 말한다. (근거: 3절 주제 5)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 주장별 상세 메모는 같은 폴더의 research-notes.md에 있다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>남계서원 창건·사액·중건·제향·지정</td><td><a href="https://encykorea.aks.ac.kr/Article/E0062183">한국민족문화대백과 ‘함양 남계서원’</a>, <a href="https://encykorea.aks.ac.kr/Article/E0001354">‘강익’</a></td></tr>
+        <tr><td>전학후묘, 건물, 풍영루</td><td><a href="https://www.k-seowon.or.kr/?act=info.page&amp;pcode=sub3_2">세계유산 한국의 서원 통합관리센터 ‘남계서원’</a>, <a href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=df54c748-98e1-4d5d-9c80-79e9372c7984">대한민국 구석구석 남계서원 기사</a></td></tr>
+        <tr><td>세계유산 등재·등재기준</td><td><a href="https://k-seowon.or.kr/?act=info.page&amp;pcode=sub1_2">통합관리센터</a>, 국가유산청 ‘한국의 서원 유네스코 세계유산 등재’ 보도</td></tr>
+        <tr><td>정여창</td><td><a href="https://encykorea.aks.ac.kr/Article/E0050583">한국민족문화대백과 ‘정여창’</a></td></tr>
+        <tr><td>일두고택, 개평마을</td><td><a href="https://encykorea.aks.ac.kr/Article/E0062205">대백과 ‘함양 일두고택’</a>, <a href="https://www.hygn.go.kr/01240/01247/01350.web">함양군 ‘일두고택’</a>, <a href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=86a8f4c1-3e3b-4e53-a5c5-aba4bc92fb32">대한민국 구석구석 개평마을 기사</a></td></tr>
+        <tr><td>상림</td><td><a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1363801540000">국가유산포털</a>, <a href="https://encykorea.aks.ac.kr/Article/E0062194">대백과 ‘함양 상림’</a>, <a href="https://www.khs.go.kr/cop/bbs/selectBoardArticle.do?nttId=91063&amp;bbsId=BBSMSTR_1008&amp;mn=NS_01_09_01">국가유산청 월간 기사</a>, <a href="https://www.hygn.go.kr/01240/01241/01276.web">함양군 시설이용안내</a></td></tr>
+        <tr><td>최치원</td><td><a href="https://contents.history.go.kr/mobile/eh/view.do?levelId=eh_n0210_0010&amp;code=eh_age_10">우리역사넷 ‘최치원’</a></td></tr>
+        <tr><td>조식, 조식 유적, 덕천서원</td><td>대백과 <a href="https://encykorea.aks.ac.kr/Article/E0052336">‘조식’</a>·<a href="https://encykorea.aks.ac.kr/Article/E0052338">‘산청 조식 유적’</a>·<a href="https://encykorea.aks.ac.kr/Article/E0015434">‘덕천서원’</a>, <a href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=e0718aa4-d158-4358-b561-62f96242c0df">대한민국 구석구석 남명 유적 기사</a></td></tr>
+        <tr><td>을묘사직소</td><td><a href="https://sillok.history.go.kr/id/kma_11011019_001">『명종실록』 10년 11월 19일</a></td></tr>
+        <tr><td>허준, 『동의보감』</td><td>대백과 <a href="https://encykorea.aks.ac.kr/Article/E0063152">‘허준’</a>·<a href="https://encykorea.aks.ac.kr/Article/E0016731">‘동의보감’</a></td></tr>
+        <tr><td>동의보감촌 운영·전시·엑스포</td><td><a href="https://donguibogam-village.sancheong.go.kr/html/sub/02_01.jsp">동의보감촌 이용정보</a>, <a href="https://donguibogam-village.sancheong.go.kr/html/sub/01_02_02.jsp">한의학박물관</a>, <a href="https://www.sancheong.go.kr/www/contents.do?key=6158">산청군</a></td></tr>
+        <tr><td>유의태 이야기의 근거 문제</td><td><a href="https://www.khan.co.kr/article/201309022204135">경향신문(2013)</a>, <a href="https://pressian.com/pages/articles/96162">프레시안 기고</a>(언론 자료)</td></tr>
+        <tr><td>목면시배 유지, 전 구형왕릉</td><td>대백과 <a href="https://encykorea.aks.ac.kr/Article/E0019628">‘산청 목면시배 유지’</a>·<a href="https://encykorea.aks.ac.kr/Article/E0049260">‘전 구형왕릉’</a></td></tr>
+        <tr><td>지리산, 추모공원</td><td>대백과 <a href="https://encykorea.aks.ac.kr/Article/E0054158">‘지리산 국립공원’</a>·<a href="https://encykorea.aks.ac.kr/Article/E0026351">‘산청군’</a></td></tr>
+        <tr><td>시외버스(비공식)</td><td><a href="https://transportation.asamaru.net/">전국 고속/시외버스 운행정보</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 국가유산청 국가유산포털(공공누리 제1유형)과 Wikimedia Commons에서 받았다. 긴 변만 줄였고 자르지 않았다. 원본 크기와 받은 주소는 photo-sources.json에 있다. 산천재 사진은 이용할 수 있는 조건의 것을 찾지 못해 싣지 않았다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>남계서원 홍살문과 풍영루</td><td>국가유산청</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccbaKdcd=13&amp;ccbaAsno=0004990000000&amp;ccbaCtcd=38&amp;ccimId=6465899">국가유산포털</a></td></tr>
+        <tr><td>풍영루</td><td>국가유산청</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccbaKdcd=13&amp;ccbaAsno=0004990000000&amp;ccbaCtcd=38&amp;ccimId=6465901">국가유산포털</a></td></tr>
+        <tr><td>명성당과 동·서재</td><td>국가유산청</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccbaKdcd=13&amp;ccbaAsno=0004990000000&amp;ccbaCtcd=38&amp;ccimId=6465898">국가유산포털</a></td></tr>
+        <tr><td>남계서원 뒤에서</td><td>국가유산청</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccbaKdcd=13&amp;ccbaAsno=0004990000000&amp;ccbaCtcd=38&amp;ccimId=6465902">국가유산포털</a></td></tr>
+        <tr><td>일두고택 솟을대문</td><td>국가유산청</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccbaKdcd=18&amp;ccbaAsno=0001860000000&amp;ccbaCtcd=38&amp;ccimId=6276027">국가유산포털</a></td></tr>
+        <tr><td>일두고택 사랑채</td><td>국가유산청</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccbaKdcd=18&amp;ccbaAsno=0001860000000&amp;ccbaCtcd=38&amp;ccimId=6276035">국가유산포털</a></td></tr>
+        <tr><td>하늘에서 본 상림</td><td>국가유산청</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccbaKdcd=16&amp;ccbaAsno=0001540000000&amp;ccbaCtcd=38&amp;ccimId=10001456">국가유산포털</a></td></tr>
+        <tr><td>상림 숲길</td><td>국가유산청</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccbaKdcd=16&amp;ccbaAsno=0001540000000&amp;ccbaCtcd=38&amp;ccimId=6276139">국가유산포털</a></td></tr>
+        <tr><td>덕천서원</td><td>Ope8411</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:20230717_%EB%8D%95%EC%B2%9C%EC%84%9C%EC%9B%90.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>『동의보감』 판본</td><td>문화재청</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90(319-1).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>동의보감촌</td><td>Korea.net / Korean Culture and Information Service (촬영 전한)</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Sancheong_Gun_56_(16505951899).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>목면시배 유지</td><td>국가유산청</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://www.heritage.go.kr/heri/cul/imgHeritage.do?ccbaKdcd=13&amp;ccbaAsno=0001080000000&amp;ccbaCtcd=38&amp;ccimId=6270884">국가유산포털</a></td></tr>
+        <tr><td>전 구형왕릉</td><td>Ope8411</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:20230113_%EC%82%B0%EC%B2%AD_%EC%A0%84_%EA%B5%AC%ED%98%95%EC%99%95%EB%A6%89-01.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>천왕봉 정상석</td><td>Rhkgkr42</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Daybreak_at_Mount_Jirisan.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 경남 함양·산청</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
