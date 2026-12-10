@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="suncheon">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxh6vl8n">
+<script src="../app/data.js?v=mxh6vl8n" defer></script>
+<script src="../app/app.js?v=mxh6vl8n" defer></script>
+<title>순천 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 순천 자료는 오륙도 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 순천 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">순천</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="suncheon">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q">갯벌과 산사가 둘 다 세계유산이 된 도시, 순천은 무엇을 지켜 왔을까?</h1>
+  <p class="g-lede">머리 사진 한가운데, 갯벌을 가르며 휘어 나가는 S자 수로다. 물길 둘레의 둥근 섬들은 갈대밭이다. 수로를 따라 시선을 안쪽으로 옮기면 이 갈대밭이 어디서 시작해 어디까지 이어지는지 보인다. 이 갯벌이 순천 이야기의 첫 장이다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>순천만: 2006년 연안습지로는 전국 최초로 람사르 등록, 2021년 「한국의 갯벌」로 세계자연유산이 되었다.</span></summary><p>갈대 군락은 약 5.4㎢다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>흑두루미: 10월 중순부터 이듬해 3월까지 순천만에서 겨울을 난다.</span></summary><p>2025년 11월에 8,180마리로 역대 최대라는 보도가 있었다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>순천만국가정원: 2013년 박람회(440만 명) 뒤 2015년 9월 5일 제1호 국가정원이 되었고, 2023년 두 번째 박람회를 열었다.</span></summary></details></li><li><details><summary><span class="g-num soft">4</span><span>낙안읍성: 사적(1983년 지정).</span></summary><p>둘레 외벽 1,468m의 석성 안에 지금도 주민이 사는 읍성 마을이다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>두 산사: 선암사는 태고종·2018년 세계유산, 송광사는 조계종·승보사찰·16국사(세계유산 아님)다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 전라남도 순천</p>
+  <h1>순천(順天)<small>갯벌과 갈대, 초가 읍성, 조계산의 두 산사를 한 도시에서 만나는 하루</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="2400" height="1554" alt="해가 지는 순천만 갯벌 위로 S자 모양의 수로가 빛나고 그 곁에 갈대 섬들이 놓인 모습">
+    <figcaption>해 질 무렵의 순천만. 갯벌 사이로 휘어 흐르는 S자 수로가 보인다.
+      <span class="credit">사진: 문화재청 · 공공누리 제1유형 · 2016</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 설명이 달라 현장에서 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보나 이번 조사에서 직접 읽지 못한 내용이다. 어느 출처가 무엇이라고 하는지는 각 절의 노란 상자와 9절 ‘참고 자료’에 있다. 2026년 12월 10일 기준으로 썼다. 여수는 다른 편(여수)에서 다룬다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 순천만의 갯벌과 철새, 국가정원, 사람이 사는 읍성, 그리고 조계산의 두 절이 한 줄로 이어지는 까닭을 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">순천은 전라남도 동남부, 여수와 이웃한 도시다. 남쪽에는 순천만 갯벌과 갈대밭, 그 곁에 국가정원이 있고, 서쪽 들판에는 성벽 안에 지금도 사람이 사는 낙안읍성이 있으며, 동쪽 조계산 자락에는 선암사와 송광사가 마주 보고 있다. 이 편은 하루 코스를 가정해 다섯 곳(순천만습지, 순천만국가정원, 낙안읍성, 선암사, 송광사)을 다룬다. 순천은 2021년에 갯벌이 세계자연유산이 되고, 그 전인 2018년에 선암사가 세계문화유산이 되어, 자연유산과 문화유산을 함께 가진 도시로 보도되었다(아시아경제 2021. 7. 27.).</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">순천만습지</th><td>2006년 람사르협약 등록(연안습지로는 전국 최초). 2021년 세계유산 「한국의 갯벌」의 보성-순천갯벌에 포함</td></tr>
+        <tr><th scope="row">순천만국가정원</th><td>2013년 박람회장에서 2015년 9월 5일 대한민국 제1호 국가정원으로 지정 선포. 2023년 두 번째 박람회</td></tr>
+        <tr><th scope="row">낙안읍성</th><td>사적(1983년 지정). 성벽 안에 관아와 초가 민가가 있고 주민이 산다</td></tr>
+        <tr><th scope="row">선암사</th><td>태고종 사찰. 2018년 세계유산 「산사, 한국의 산지승원」 7곳 가운데 하나. 승선교(보물)</td></tr>
+        <tr><th scope="row">송광사</th><td>조계종 제21교구 본사. 삼보사찰 가운데 승보사찰. 16국사. 2018년 세계유산 7곳에는 들지 않는다</td></tr>
+        <tr><th scope="row">부산에서</th><td>자가용으로 약 2시간(도로 약 178km), 고속버스로 약 2시간 15분~2시간 55분. 6절 참고 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/bay-panorama.jpg" width="2400" height="759" loading="lazy" alt="산으로 둘러싸인 순천만 갯벌과 굽이쳐 흐르는 물길, 갈대로 덮인 갯벌 섬들">
+    <figcaption>전망대에서 내려다본 순천만. 갯벌과 물길, 갈대밭이 산자락에 안겨 있다.
+      <span class="credit">사진: Jjw · CC BY-SA 4.0 · 2018</span></figcaption>
+  </figure>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">산사의 시간: 신라 말~조선</th></tr>
+        <tr><td class="year">875</td><td>도선이 선암사를 창건했다는 설(『대백과』는 이 설을 더 믿을 만하다고 봄. 542년 아도 창건 전승은 믿기 어렵다고 함)</td></tr>
+        <tr><td class="year">1088</td><td>의천이 선암사를 중창</td></tr>
+        <tr><td class="year">1200</td><td>지눌이 정혜결사를 재조직하며 길상사(뒷날 송광사)를 중창</td></tr>
+        <tr><td class="year">1204</td><td>조정이 결사 이름을 수선사로 바꾸게 함. 산 이름은 조계산으로</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">읍성과 전란: 조선</th></tr>
+        <tr><td class="year">1424</td><td>『세종실록』: 낙안군 토성을 돌을 섞어 넓혀 쌓음. 지금의 석축은 15세기 중엽으로 봄</td></tr>
+        <tr><td class="year">1597</td><td>정유재란. 선암사는 대부분 소실</td></tr>
+        <tr><td class="year">1609</td><td>부휴 선수가 제자들과 송광사를 재건하기 시작</td></tr>
+        <tr><td class="year">1660</td><td>선암사 중건</td></tr>
+        <tr><td class="year">1707 · 1713</td><td>승선교 처음 건립(1707)과 보수(1713). 자료에 따라 1713 완공으로도 적힘 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1819 · 1823</td><td>선암사 화재와 중건·중수</td></tr>
+        <tr><td class="year">1828</td><td>홍석주의 기록에 “송광사는 승보 사찰”이라는 인식이 나타남</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">근현대: 전쟁, 분규, 보전</th></tr>
+        <tr><td class="year">1950~1951</td><td>6·25 전쟁. 송광사는 1951년 5월 대웅전 등 중심부가 소실, 선암사도 많은 건물을 잃음</td></tr>
+        <tr><td class="year">1969</td><td>송광사 조계총림 지정(1983~1990 대규모 중수)</td></tr>
+        <tr><td class="year">1970</td><td>태고종 창종. 이후 선암사 소유를 둘러싼 분쟁이 이어짐</td></tr>
+        <tr><td class="year">1983. 6. 14.</td><td>낙안읍성 사적 지정</td></tr>
+        <tr><td class="year">1991</td><td>이사천 상사댐 축조. 순천만 유량이 줄어 퇴적이 뚜렷해짐</td></tr>
+        <tr><td class="year">2003 · 2006 · 2008</td><td>순천만 습지보호지역(2003), 람사르 등록(2006. 1. 20.), 명승(2008)</td></tr>
+        <tr><td class="year">2013. 4. 20.~10. 20.</td><td>순천만국제정원박람회(440만 명)</td></tr>
+        <tr><td class="year">2015. 9. 5.</td><td>순천만정원, 제1호 국가정원 지정 선포</td></tr>
+        <tr><td class="year">2018</td><td>선암사 등 「산사, 한국의 산지승원」 7곳 세계유산 등재</td></tr>
+        <tr><td class="year">2021. 7. 26.</td><td>「한국의 갯벌」 세계자연유산 등재(보성-순천갯벌 포함)</td></tr>
+        <tr><td class="year">2022. 11. 17.</td><td>대법원, 선암사가 태고종 소유라는 판결 확정(상고 기각)</td></tr>
+        <tr><td class="year">2023</td><td>순천만국제정원박람회(관람객 981만 명이라는 보도)</td></tr>
+        <tr><td class="year">2026. 7.</td><td>선암사 원통전, 송광사 응진당 보물 지정 보도</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">1991~2021 갈대밭이 지켜야 할 땅이 되다</h3>
+  <p class="col"><strong>무엇이:</strong> 강물이 실어 온 흙이 쌓여 갯벌이 되고, 거기에 염생식물과 갈대가 자라 철새가 찾는 습지가 되었다. 1991년 이사천 상사댐이 생겨 유량이 줄며 퇴적이 뚜렷해졌고, 주변 농민의 준설 요구와 갈대·철새 보호 사이에 갈등이 있었다. 2003년 습지보호지역, 2006년 람사르 등록, 2021년 세계유산으로 이어졌다. <strong>왜:</strong> 갈대밭이 철새의 먹이터와 쉼터가 되어 보전의 가치가 인정되었다. <strong>지금 남은 것:</strong> 약 5.4㎢의 갈대 군락과 S자 수로, 겨울 흑두루미. <strong>해설의 줄기:</strong> 보전은 개발과의 갈등 끝에 선택한 결과다. 3절 주제 1·2.</p>
+
+  <h3 id="s2-2">2013~2023 박람회에서 국가정원으로</h3>
+  <p class="col"><strong>무엇이:</strong> 2013년 4월 20일부터 10월 20일까지 순천만국제정원박람회가 열려 111만 2천㎡ 행사장에 23개국 83개 정원이 들어서고 440만 명이 다녀갔다. 박람회가 끝난 뒤 정원은 문을 닫지 않고 ‘순천만정원’으로 이어졌고, 2015년 9월 5일 제1호 국가정원이 되었다. 2023년에 두 번째 박람회를 열었다. <strong>왜:</strong> 순천만 보전을 이어 가면서 사람이 머무는 생태 관광지를 마련하려는 선택이었다. <strong>지금 남은 것:</strong> 상설 정원과 습지를 잇는 코스. <strong>해설의 줄기:</strong> 갈대밭을 지키는 도시가 정원도시가 되었다. 3절 주제 2.</p>
+
+  <h3 id="s2-3">15세기 낙안읍성 토성에서 석성으로</h3>
+  <p class="col"><strong>무엇이:</strong> 『세종실록』에 1424년 낙안군의 낮고 작은 토성에 돌을 섞어 넓혀 쌓았다는 기록이 있고, 현재의 석축 성은 15세기 중엽에 쌓은 것으로 본다. 1397년 김빈길이 흙으로 처음 쌓았다는 설도 있다 <span class="tag">확인</span>. <strong>왜:</strong> 바다 가까운 평지의 읍을 왜구 침입에서 지키기 위해서였다. <strong>지금 남은 것:</strong> 외벽 1,468m의 협축 석성과 복원된 관아, 주민이 사는 초가 민가. <strong>해설의 줄기:</strong> 성벽이 마을을 지켰고, 마을이 성을 살려 왔다. 3절 주제 3.</p>
+
+  <h3 id="s2-4">1200~1609 송광사: 수선사에서 승보사찰로</h3>
+  <p class="col"><strong>무엇이:</strong> 지눌이 1200년 정혜결사를 이곳에서 재조직하고 길상사를 중창했고, 1204년 결사 이름이 수선사로 바뀌었다. 수선사는 이어서 국사를 배출했으며 정유재란 뒤 1609년 부휴 선수가 재건했다. <strong>왜:</strong> 불교 쇄신 결사의 중심지가 되면서 스님들이 이어 가는 도량이라는 상징이 쌓였다. <strong>지금 남은 것:</strong> 국사전과 16국사의 영정, ‘승보사찰’이라는 칭호(1828년 기록에서 확인). <strong>해설의 줄기:</strong> 송광사는 부처나 경전이 아니라 사람, 곧 승가로 이름난 절이다. 3절 주제 4·5.</p>
+
+  <h3 id="s2-5">875~2022 선암사: 중창과 화재, 그리고 분쟁</h3>
+  <p class="col"><strong>무엇이:</strong> 875년 도선 창건설, 1088년 의천 중창, 정유재란(1597)·화재(1819·1823)·6·25로 건물을 거듭 잃고 다시 세웠다. 6·25 이전 65동이던 건물이 지금은 20여 동이다. 승선교는 1963년 보물이 되었고, 2018년 세계유산이 되었다. 소유권은 70여 년 조계종과 태고종 사이에서 분쟁이 이어지다 2022년 11월 17일 대법원이 태고종 손을 들었다. <strong>왜:</strong> 광복 뒤 비구승·대처승 분규와 1970년 태고종 창종이 겹쳤다. <strong>지금 남은 것:</strong> 승선교, 삼층석탑, 매화와 뒤간 같은 절집 풍경. <strong>해설의 줄기:</strong> 같은 산의 두 절이 서로 다른 종단에 속한다. 3절 주제 4.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 갯벌·습지 생태와 흑두루미</h3>
+  <p class="col">순천만은 동천과 이사천이 바다로 나가는 하구에 고운 흙이 쌓여 생긴 갯벌이다. 대백과는 갯벌 전체 면적을 22.6㎢, 갈대 군락을 동천·이사천 합류 지점에서 갯벌 앞까지 약 5.4㎢로 적는다. 갯벌에 칠면초·나문재 같은 염생식물이 먼저 자리 잡고 그 위로 갈대가 퍼져, 갯벌이 서서히 육지가 되는 과정이 빨라진 것이 오늘의 모습이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">시기</th><th scope="col">보호 단계</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">2003</th><td>습지보호지역 지정</td><td>한국민족문화대백과사전 ‘순천만’</td></tr>
+        <tr><th scope="row">2006. 1. 20.</th><td>람사르협약 등록. 연안습지로는 전국 최초</td><td>순천만습지 누리집</td></tr>
+        <tr><th scope="row">2008</th><td>명승 지정</td><td>대백과 ‘순천만’</td></tr>
+        <tr><th scope="row">2021. 7. 26.</th><td>세계자연유산 「한국의 갯벌」(Getbol, Korean Tidal Flats). 서천·고창·신안·보성-순천 네 곳이며, 보성-순천갯벌은 5,985ha. 등재 기준은 자연유산 (x), 곧 생물다양성과 멸종위기 철새의 기착지</td><td>korea.net, 뉴시스</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/reeds-winter.jpg" width="2400" height="1800" loading="lazy" alt="누런 겨울 갈대밭과 구름 사이로 햇살이 내리는 순천만의 하늘">
+    <figcaption>겨울 순천만. 갈색으로 마른 갈대밭이 흑두루미가 머무는 겨울 풍경이다.
+      <span class="credit">사진: Moonhayun · CC BY-SA 4.0 · 2021</span></figcaption>
+  </figure>
+  <p class="col"><strong>흑두루미.</strong> 순천만은 우리나라에서 흑두루미가 겨울을 나는 대표적인 곳이다. 순천만습지는 2004년 동북아 두루미 보호 국제네트워크에 가입했다. 한 번에 몇 마리가 오는지는 해마다 다르다. 2024년 1월 31일 7,238마리, 2025년 11월 20일 8,180마리(역대 최대라는 보도)라는 언론 보도가 있고, 순천시는 2025년을 8,600마리로 소개한다는 자료도 있다 <span class="tag">확인</span>. 흑두루미는 천연기념물이고 멸종위기 야생생물 II급이다. 월동은 10월 중순부터 이듬해 3월까지다.</p>
+  <figure>
+    <img src="photos/crane.jpg" width="2048" height="1365" loading="lazy" alt="마른 풀밭에 서 있는 흑두루미 세 마리">
+    <figcaption>흑두루미. 일본 규슈에서 찍은 사진으로, 순천만에서 찍은 것이 아니다.
+      <span class="credit">사진: Alastair Rae · CC BY-SA 2.0 · 2011</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>숫자가 엇갈리는 곳</h4>
+    <p>대백과 ‘순천만’은 갯벌 전체를 22.6㎢, 썰물 때 드러나는 갯벌을 12㎢로 적는다. 흑두루미는 해마다 달라지므로 개체 수를 외우지 말고 “해마다 7천~8천 마리 안팎(2024~2025 보도)” 정도로 말한다. 람사르 등록 면적(3,550ha)은 검색 요약으로만 확인했고 Ramsar 정보 사이트는 직접 읽지 못했다 <span class="tag">확인 필요</span>.</p>
+  </div>
+  <div class="note col">
+    <h4>2026년 보도: 갯벌 확장</h4>
+    <p>2026년 7월 보도에 따르면 세계유산위원회가 「한국의 갯벌」에 여수·고흥·무안·서산갯벌을 추가하는 경계변경을 승인했다. 순천만 자체는 2021년 등재 범위에 그대로 있다. 이 내용은 기사 요약으로만 확인했다 <span class="tag">확인 필요</span>. 여수 갯벌은 여수 편에서 다룬다.</p>
+  </div>
+
+  <h3 id="s3-2">주제 2. 순천만 보전과 정원도시</h3>
+  <p class="col">순천은 갈대밭을 개발하지 않고 지키는 대신, 그 곁에 정원을 만들었다. 2013년 박람회는 순천만 곁 111만 2천㎡ 부지에 23개국 83개 정원을 꾸며 열렸고, 6개월간 440만 명이 찾았다. 박람회가 끝난 정원을 허물지 않고 이어 쓴 것이 ‘순천만정원’이고, 2015년 9월 5일 제1호 국가정원 선포식이 열렸다. 2023년 두 번째 박람회에서는 33개국이 정원 조성에 참여했다고 YTN이 전했고 관람객은 981만 명이라는 보도가 있었다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">2013 박람회</th><th scope="col">2023 박람회</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">기간</th><td>2013. 4. 20.~10. 20.</td><td>2023년 4월~10월(정확한 날짜 <span class="tag">확인 필요</span>)</td></tr>
+        <tr><th scope="row">규모</th><td>행사장 111만 2천㎡, 23개국 83개 정원</td><td>33개국 정원 조성 참여(YTN 보도)</td></tr>
+        <tr><th scope="row">관람객</th><td>440만 명(유료 386만 명)</td><td>981만 명(언론 보도) <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">이후</th><td>2014 ‘순천만정원’으로 상설 개장, 2015. 9. 5. 제1호 국가정원</td><td>2024. 4. 1. 재개장</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/garden.jpg" width="1920" height="1280" loading="lazy" alt="꽃과 나무로 꾸민 순천만국가정원의 화단">
+    <figcaption>순천만국가정원. 박람회장이 상설 정원으로 이어졌다.
+      <span class="credit">사진: 한국문화관광연구원 · 공공누리 제1유형 · 2015</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>국가정원 면적은 정책브리핑이 92㏊로 적고, 한 여행 안내는 193㏊(34만 평)로 적어 엇갈린다. 박람회 행사장은 111만 2천㎡(약 111㏊)여서 이 두 숫자와도 맞지 않으니 면적은 말하지 않는다 <span class="tag">확인</span>. 다른 국가정원의 수와 현황도 이번에 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+  </div>
+
+  <h3 id="s3-3">주제 3. 낙안읍성 생활사</h3>
+  <p class="col">낙안읍성은 금전산·오봉산·제석산 등 산줄기가 둘러싼 낙안들 한가운데의 평지에 쌓은 연해읍성이다. 외벽 길이 1,468m, 내벽 1,351m, 높이 3~5m이고 안팎으로 돌을 쌓는 협축식이다. 동·서·남문이 있었고(북문은 호환이 잦아 가장 먼저 막았다는 구전), 동문 낙풍루와 남문 쌍청루는 2층 누문이며 사각형 옹성이 문을 감싼다. 동서대로를 기준으로 한쪽에 동헌·내아·객사·옥사 같은 관아 건물이, 반대쪽에 민가가 있다.</p>
+  <figure>
+    <img src="photos/nagan-village.jpg" width="1920" height="1267" loading="lazy" alt="초가지붕을 얹은 집들이 모여 있는 낙안읍성 마을">
+    <figcaption>낙안읍성 안 초가 마을.
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+  </figure>
+  <div class="pair">
+    <figure>
+      <img src="photos/nagan-office.jpg" width="1920" height="1280" loading="lazy" alt="낙안읍성 안의 기와지붕 관아 건물">
+      <figcaption>읍성 안의 관아 건물.
+        <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/nagan-thatch.jpg" width="1920" height="1440" loading="lazy" alt="초가지붕 집들과 뒤로 이어진 산줄기">
+      <figcaption>초가와 산줄기가 어우러진 낙안읍성 마을.
+        <span class="credit">사진: Donghwan Seong · CC BY-SA 3.0 · 2013</span></figcaption>
+    </figure>
+  </div>
+  <p class="col">성 한가운데에는 낙안군수를 지낸 임경업(1594~1646)의 선정비가 있고, 해마다 정월 보름에 그를 기리는 제사를 지낸다. 성 안 민가 가운데 이방댁·ㄱ자집·서문성벽집은 1979년에 국가민속문화유산(옛 중요민속자료)으로 지정되었다. 지금도 성 안에는 100여 가구가 산다는 2026년 보도가 있다 <span class="tag">확인 필요</span>. 관아는 복원한 건물이고, 민가는 실제로 사람이 살아 온 집이라는 점이 해설의 핵심 구분이다.</p>
+  <div class="note col">
+    <h4>축성 시기가 엇갈린다</h4>
+    <p>대백과는 『세종실록』 1424년(세종 6) 9월의 “토성이 낮고 작아 돌을 섞어 넓혀 쌓았다”는 기록과, 15세기 중엽(1435~1444년경 연해읍성 대부분을 석성으로 쌓던 때)에 지금의 석축 성이 쌓였다는 판단을 싣는다. 다른 자료는 1397년 김빈길이 흙으로 처음 쌓았다고 하며, 축성자 이름도 김빈길·김윤길로 갈린다. 해설에서는 “조선 초기, 15세기에 돌로 쌓았다”고만 말한다 <span class="tag">확인</span>. 1626년 임경업 부임 때 석성으로 중수했다는 안내도 있으나 근거를 확인하지 못했다.</p>
+  </div>
+
+  <h3 id="s3-4">주제 4. 선암사와 송광사: 한 산의 두 절</h3>
+  <p class="col">조계산 서쪽의 송광사와 동쪽의 선암사는 한 산의 능선을 사이에 둔 절이다. 2009년 두 절을 아우른 ‘조계산 송광사·선암사 일원’이 명승이 되었다. 그러나 소속 종단, 세계유산 여부, 이름난 이유가 서로 다르다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">선암사</th><th scope="col">송광사</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">종단</th><td>한국불교태고종. 2022. 11. 17. 대법원이 소유권을 태고종으로 확정</td><td>대한불교조계종 제21교구 본사</td></tr>
+        <tr><th scope="row">세계유산</th><td>2018년 「산사, 한국의 산지승원」 7곳 중 하나</td><td>7곳에 들지 않음</td></tr>
+        <tr><th scope="row">이름난 이유</th><td>승선교, 삼층석탑, 매화, 뒤간(해우소) 같은 절집 풍경</td><td>삼보사찰 중 승보사찰. 16국사, 국사전</td></tr>
+        <tr><th scope="row">연혁</th><td>875 도선 창건설, 1088 의천 중창, 1597·1819·1823·6·25로 소실과 중건</td><td>1200 지눌 정혜결사 재조직, 1204 수선사, 1609 부휴 선수 재건, 1951 대웅전 등 소실</td></tr>
+        <tr><th scope="row">국가유산</th><td>보물: 승선교·동서삼층석탑(1963), 대웅전(2001), 북 승탑(1993), 33조사도(2008), 원통전(2026 보도). 사적(2009)</td><td>국보 4점(삼존불감, 혜심고신제서, 국사전, 화엄경변상도), 보물 28점, 천연기념물 천자암 쌍향수, 응진당(2026 보도)</td></tr>
+        <tr><th scope="row">관람</th><td>무료, 08:00~17:00, 주차 무료(6절)</td><td>무료, 하절기 08:00~18:00·동절기 09:00~17:00(6절)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/seonam-bridge.jpg" width="1280" height="895" loading="lazy" alt="계곡 위에 무지개 모양으로 놓인 선암사 승선교">
+    <figcaption>선암사 승선교. 홍예를 이룬 돌다리다.
+      <span class="credit">사진: Steve46814 · CC BY-SA 3.0 · 2011</span></figcaption>
+  </figure>
+  <p class="col"><strong>승선교.</strong> 선암사 입구에서 계곡을 건너는 돌다리로, 이름은 ‘선계로 가는 다리’라는 뜻을 담았다. 1963년 9월 2일 보물이 되었다. 아래쪽 돌이 크고 위로 갈수록 작아지는 무지개 모양 홍예를 약 140개의 돌로 쌓았고, 다리 가운데 용머리 조각을 뽑으면 무너진다는 전승이 있다. 한국학중앙연구원 자료는 1707년(숙종 33)에 처음 만들고 1713년 수해 뒤 보수했다고 하고, 언론에는 1713년 완공으로 소개한 곳도 있다 <span class="tag">확인</span>. 옛 지정번호(제400호)는 한 검색 요약에만 나와 쓰지 않는다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/seonam-pagoda.jpg" width="1280" height="890" loading="lazy" alt="연등이 걸린 선암사 삼층석탑">
+      <figcaption>연등으로 장식한 선암사 삼층석탑.
+        <span class="credit">사진: Steve46814 · CC BY-SA 3.0 · 2011</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/seonam-toilet.jpg" width="1280" height="856" loading="lazy" alt="선암사 경내의 뒷간, 해우소 건물">
+      <figcaption>선암사 뒤간(해우소).
+        <span class="credit">사진: Steve46814 · CC BY-SA 3.0 · 2011</span></figcaption>
+    </figure>
+  </div>
+  <div class="note col">
+    <h4>선암사를 설명할 때 조심할 것</h4>
+    <p>선암사를 ‘태고종 총본산’이라 적는 안내가 있으나, 이번 조사에서는 태고종 ‘소속’과 2022년 소유권 확정만 확인했다. ‘총본산’이라는 표현은 쓰지 않는다 <span class="tag">확인</span>. 선암매(천연기념물)의 지정번호도 자료마다 달라 숫자 없이 ‘선암매’라고만 말한다. 뒤간이 ‘문화재로 지정된 유일한 뒷간’이라는 소개가 있으나 지정 종류를 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+  </div>
+
+  <h3 id="s3-5">주제 5. 승보사찰 송광사와 16국사</h3>
+  <p class="col">불교에서 귀하게 여기는 부처(불)·가르침(법)·승가(승), 곧 삼보를 대표하는 절이 삼보사찰이다. 통도사는 불보, 해인사는 법보, 송광사는 승보로 불린다(삼보사찰 비교는 통도사 편에 있다). 송광사가 승보사찰인 근거는 16국사다. 대백과는 이 칭호가 1828년 홍석주의 기록에서 확인되고, 근거는 보조(지눌) 이후 16국사를 배출한 데 있다고 설명한다.</p>
+  <p class="col">‘16국사’는 고려 때 수선사의 사주로서 국사 칭호를 받은 15인에 조선 초 송광사를 중창한 고봉을 더한 것이라는 설명이 있다. 그 영정을 모신 국사전은 국보다. 반면 대백과 ‘송광사’ 항목은 “고려 말까지 16국사를 배출했다”고 적어 표현이 다르고, 1678년 「송광사사적비」는 16인 가운데 8세 자각국사를 빼고 6세와 7세 순서도 영정과 다르다고 한다 <span class="tag">확인</span>. 현장에서는 “16국사의 영정을 모신 국사전”까지만 말하고 인물 순서는 단정하지 않는다.</p>
+  <figure>
+    <img src="photos/songgwang-view.jpg" width="1920" height="1277" loading="lazy" alt="조계산 숲에 둘러싸인 송광사 경내 전경">
+    <figcaption>조계산 자락의 송광사 전경.
+      <span class="credit">사진: 한국학중앙연구원·김성철 · 공공누리 제1유형 · 2010</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/songgwang-2.jpg" width="1920" height="1280" loading="lazy" alt="송광사 경내 마당과 전각">
+    <figcaption>송광사 경내 마당과 전각.
+      <span class="credit">사진: Oadde · CC BY-SA 4.0 · 2018</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>같은 날 두 절을 걸을 때</h4>
+    <p>선암사와 송광사 사이는 조계산 8부 능선을 넘는 굴목재 길(선암사 쪽 선암굴목이재, 송광사 쪽 송광굴목이재)로 약 6.5km다. 걷는 시간과 코스는 언론·블로그 안내뿐이어서 단체 일정에는 넣지 않고 한 줄로만 소개한다 <span class="tag">확인 필요</span>.</p>
+  </div>
+
+  <h3 id="s3-6">곁들일 한 줄 이야기</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">드라마촬영장</th><td>1960년대 순천 읍내, 1970년대 서울 봉천동 달동네, 1980년대 서울 변두리 거리를 재현한 촬영장. 한국관광공사는 80여 편이 촬영되었다고 소개한다.</td></tr>
+        <tr><th scope="row">순천 음식</th><td>꼬막정식과 짱뚱어탕이 대표로 꼽힌다. 식당·지역 매체 소개에 근거했고 공식 자료는 찾지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><th scope="row">여수</th><td>순천과 이웃한 여수는 다른 편(여수)에서 다룬다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">순천만습지 → 순천만국가정원 → 낙안읍성 → 선암사 → 송광사의 순서를 기본으로 가정했다. 순서는 갯벌(자연)에서 사람이 사는 마을, 그리고 산사로 옮겨 가는 이야기의 흐름을 따른 것이다. 지점 사이 이동 시간과 하루에 몇 곳을 넣을 수 있는지는 6절에서 나누어 고르며, 이동 시간은 출장 전에 지도로 확인한다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 순천만습지(용산전망대)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 갈대밭, 갯벌, 그리고 S자로 휘는 수로. 용산전망대까지는 무진교와 갈대데크를 지나 계단을 약 20분 올라간다(한국관광공사). 사진은 3절 주제 1.</li>
+    <li><strong>이어지는 이야기:</strong> 2006년 람사르 등록과 2021년 세계유산, 흑두루미의 겨울(3절 주제 1), 1991년 상사댐과 개발 갈등(2절).</li>
+    <li><strong>다음 자리로:</strong> “갈대밭을 지키기로 한 도시가 바로 옆에 정원을 만들었습니다. 이제 그 정원으로 가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 순천만국가정원</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 세계 여러 나라의 정원과 테마 정원, 관람차와 스카이큐브. 사진은 3절 주제 2.</li>
+    <li><strong>이어지는 이야기:</strong> 2013년 박람회 440만 명, 2015년 9월 5일 제1호 국가정원, 2023년 두 번째 박람회(3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “정원이 새로 만든 풍경이라면, 다음에 가는 낙안읍성은 수백 년 된 성 안에 지금도 사람이 사는 마을입니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 낙안읍성</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 석성 성벽과 성문, 초가 민가, 복원된 관아(동헌·객사). 사진은 3절 주제 3.</li>
+    <li><strong>이어지는 이야기:</strong> 15세기 석성, 임경업 군수 선정비와 정월 보름 제사, 주민이 사는 사적(3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “읍성이 사람의 삶을 지켰다면, 조계산의 두 절은 마음의 수행을 지켰습니다. 같은 산에 있지만 소속이 다른 두 절입니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 선암사</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 입구 계곡의 승선교, 삼층석탑, 뒤간. 사진은 3절 주제 4.</li>
+    <li><strong>이어지는 이야기:</strong> 2018년 세계유산, 태고종과 2022년 대법원 판결, 소실과 중건의 반복(2절, 3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “선암사는 세계유산이지만, 산 건너편의 송광사는 아닙니다. 대신 송광사에는 ‘승보’라는 이름이 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 송광사</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 숲으로 둘러싸인 경내와 전각, 국사전(16국사 영정). 사진은 3절 주제 5.</li>
+    <li><strong>이어지는 이야기:</strong> 지눌의 정혜결사와 수선사, 16국사, 승보사찰(2절, 3절 주제 4·5).</li>
+    <li><strong>마무리:</strong> “갯벌의 철새와 갈대, 정원, 사람이 사는 읍성, 그리고 세계유산이 된 산사까지. 순천은 지켜 낸 것들로 이루어진 도시입니다.”</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “갯벌과 산사가 둘 다 세계유산이 된 도시, 순천은 무엇을 지켜 왔을까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>순천은 갈대밭과 갯벌을 개발하지 않고 지켜 2006년 람사르에 등록하고 2021년 「한국의 갯벌」로 세계자연유산이 되었다. 그 곁에 박람회장을 이어 쓴 제1호 국가정원(2015)을 만들었다. 낙안읍성은 15세기 석성과 관아·초가 마을을 지금도 사람이 사는 사적으로 이어 왔고, 조계산의 선암사는 2018년 세계유산이 되었으며 송광사는 16국사로 승보사찰이 되었다. (근거: 2절, 3절 주제 1~5)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“이곳은 순천입니다. 바다에서 갯벌과 갈대밭이 시작되고, 산에는 오래된 절이 있는 도시입니다. 갯벌은 2021년에 세계자연유산이 되었고, 산사 중 선암사는 2018년에 세계문화유산이 되었습니다. 오늘은 갈대밭과 정원, 사람이 사는 옛 성, 그리고 한 산에 마주한 두 절을 보면서, 순천이 무엇을 지켜 왔는지 함께 찾아보겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“순천만은 동천과 이사천이 바다로 나가는 곳에 흙이 쌓여 만들어진 갯벌입니다. 그 위에 갈대가 약 5.4㎢나 자라서, 겨울이면 흑두루미가 찾아옵니다. 2006년 연안습지로는 전국에서 처음 람사르협약에 등록되었고, 2021년에는 ‘한국의 갯벌’로 세계자연유산이 되었습니다. <span class="tag">줄일 때 생략</span> 흑두루미는 10월 중순부터 이듬해 3월까지 머무는데, 2025년 11월에는 8천 마리가 넘었다는 보도가 있었습니다.</p>
+    <p>이 갈대밭 옆이 순천만국가정원입니다. 2013년 박람회에 440만 명이 다녀갔고, 박람회가 끝난 정원을 허물지 않고 이어서 2015년 9월 5일 대한민국 제1호 국가정원이 되었습니다. <span class="tag">줄일 때 생략</span> 2023년에 두 번째 박람회를 열었습니다.</p>
+    <p>낙안읍성은 15세기에 돌로 쌓은 성으로, 외벽이 1,468m입니다. 성 안에는 관아와 초가집이 있고 지금도 사람이 삽니다. <span class="tag">줄일 때 생략</span> 성 가운데에는 임경업 군수의 선정비가 있고 해마다 정월 보름에 제사를 지냅니다.</p>
+    <p>산에는 두 절이 있습니다. 선암사는 승선교로 유명하고 2018년 세계유산이 되었습니다. 태고종 소속이고, 70년 넘게 이어진 소유권 분쟁이 2022년에 대법원 판결로 정리되었습니다. 송광사는 조계종 사찰로, 1200년 지눌이 정혜결사를 이끌며 시작된 수선사에서 16명의 국사가 나와 ‘승보사찰’이라 불립니다. <span class="tag">줄일 때 생략</span> 송광사는 세계유산 7곳에는 들지 않았습니다.”</p>
+  </div>
+
+  <h3 id="s5-4">현장에서 한마디</h3>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디(용산전망대에서)</strong></p>
+    <p>“저 S자로 휘는 물길을 보세요. 강이 실어 온 흙이 쌓여 갯벌이 되고, 거기서 갈대가 자랐습니다. 이 갈대밭 덕분에 겨울에 흑두루미가 옵니다. 순천은 이것을 개발하지 않고 지키기로 했습니다.”</p>
+  </div>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디(선암사 승선교에서)</strong></p>
+    <p>“이 무지개 모양 돌다리가 승선교, ‘선계로 가는 다리’라는 뜻입니다. 1963년에 보물이 되었고, 아래쪽 큰 돌에서 위로 갈수록 작은 돌을 쌓았습니다. 이 다리를 건너면 세계유산 선암사입니다.”</p>
+  </div>
+
+  <h3 id="s5-5">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>순천만은 왜 세계유산인가요?</td><td>2021년 「한국의 갯벌」에 보성-순천갯벌로 포함되었습니다. 갯벌의 생물다양성과 멸종위기 철새가 쉬어 가는 곳이라는 점이 인정되었습니다(자연유산 기준 x).</td><td>언제 등재되었나? → 2021년 7월 26일(제44차 세계유산위원회). 서천·고창·신안과 함께 네 곳이다.</td></tr>
+        <tr><td>흑두루미는 언제 몇 마리 오나요?</td><td>10월 중순부터 이듬해 3월까지 머뭅니다. 2025년 11월 8,180마리로 역대 최대라는 보도가 있었습니다.</td><td>정확히 몇 마리인가? → 해마다 다르고 출처별로도 다르다(순천시는 2025년 8,600마리로 소개). “7천~8천 마리 안팎”으로 말한다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>국가정원은 일반 정원과 뭐가 다른가요?</td><td>2013년 박람회장을 상설 정원으로 이어 쓰다가 2015년 9월 5일 대한민국 제1호 국가정원으로 지정 선포되었습니다.</td><td>지금 국가정원은 몇 곳인가? → 이번에 확인하지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>낙안읍성은 복원한 건가요?</td><td>사적으로, 15세기 중엽의 석성이 남아 있습니다. 동헌·객사 같은 관아는 복원했고, 민가는 지금도 주민이 사는 집입니다.</td><td>언제 쌓았나? → 『세종실록』의 1424년 기록과 15세기 중엽 석축 판단. 1397년 토성 설도 있다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>선암사도 조계종인가요?</td><td>아닙니다. 태고종 소속입니다. 2022년 11월 17일 대법원 판결로 태고종 소유로 확정되었습니다.</td><td>왜 분쟁이 있었나? → 광복 뒤 비구·대처 분규와 1970년 태고종 창종이 겹쳐, 등기는 조계종, 실제 점유는 태고종으로 갈렸다.</td></tr>
+        <tr><td>송광사도 세계유산인가요?</td><td>아닙니다. 2018년 세계유산 7곳에는 선암사가 들고 송광사는 들지 않습니다.</td><td>두 절은 어떤 관계인가? → 같은 조계산에 있고, 2009년 ‘조계산 송광사·선암사 일원’이 명승이 되었다.</td></tr>
+        <tr><td>16국사는 누구인가요?</td><td>고려 때 수선사의 사주로 국사 칭호를 받은 15인에 조선 초 고봉을 더한다는 설명이 있고, 영정은 국사전(국보)에 모셨습니다.</td><td>첫 국사는? → 지눌(보조국사)이 정혜결사를 재조직했다. 인물 순서는 1678년 사적비와 영정이 달라 확인이 필요하다 <span class="tag">확인 필요</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-6">부산과 견주어 말할 때</h3>
+  <p class="col">삼보사찰은 부산 가까이의 양산 통도사(불보)와 송광사(승보)를 함께 말하면 손님이 기억하기 쉽다(통도사 편 참조). 부산의 낙동강 하구 철새도래지와 순천만을 견주는 이야기도 어울리지만, 이번 조사에서 낙동강 하구의 수치는 확인하지 않았으므로 숫자 없이 “부산에도 철새가 오는 하구가 있다” 정도로만 말한다 <span class="tag">확인 필요</span>.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">하루에 몇 곳을 넣을까</h3>
+  <p class="col">부산에서 순천까지 자가용으로 약 2시간(약 178km)이라 왕복만 4시간 안팎이다. 다섯 곳을 하루에 모두 보면 이동 시간 때문에 해설할 시간이 남지 않으므로, 아래처럼 둘 중 하나를 고르거나 1박 일정으로 나누는 것을 가정한다. 지점별 시간은 모두 가정이고 지점 사이 이동 시간은 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 시간(가정)</th><th scope="col">20분 단축</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">코스 A 생태·정원 중심</th><td>순천만습지 2시간(용산전망대 포함) → 국가정원 1시간 30분 → 낙안읍성 1시간 30분. 합계 5시간</td><td>용산전망대 왕복을 빼고 전망데크에서 보기(−10분), 국가정원은 세계정원 일부만(−10분). 낙안읍성은 그대로</td></tr>
+        <tr><th scope="row">코스 B 산사 중심</th><td>선암사 1시간 30분 → 송광사 1시간 30분 → 낙안읍성 1시간. 합계 4시간</td><td>송광사는 일주문~경내 중심 정리(−10분), 낙안읍성은 동헌·초가 구역만(−10분)</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>A: 용산전망대(또는 전망 데크)에서 앞부분, 낙안읍성 성벽 위에서 뒷부분. B: 승선교 앞에서 선암사 부분, 송광사 국사전 앞에서 16국사 부분</td><td>‘줄일 때 생략’ 문장을 빼고 한 곳에서 이어서 한다</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>흑두루미 개체 수, 2023 박람회, 축성 시기 논쟁, 선암사 소유권 분쟁 경위, 16국사 순서</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>자연·철새·사진</td><td>① 순천만습지(용산전망대), 겨울이면 흑두루미 관찰</td><td>람사르와 세계유산, 갈대밭과 철새, 개발이 아닌 보전을 선택한 도시</td></tr>
+        <tr><td>정원·가족</td><td>② 국가정원, ③ 낙안읍성</td><td>2013·2023 박람회, 제1호 국가정원, 초가 민가와 체험</td></tr>
+        <tr><td>역사·민속</td><td>③ 낙안읍성</td><td>15세기 석성, 관아와 민가, 임경업 군수 선정비와 정월 보름 제사</td></tr>
+        <tr><td>불교·세계유산</td><td>④ 선암사, ⑤ 송광사</td><td>2018 산사 세계유산, 승선교, 태고종과 조계종, 승보사찰과 16국사</td></tr>
+        <tr><td>걷기 좋아하는 손님</td><td>선암사~송광사 굴목재 길(약 6.5km, 선택)</td><td>조계산 8부 능선을 넘어 두 절을 잇는 길. 시간·난이도는 확인 필요</td></tr>
+        <tr><td>어르신·거동이 불편한 손님</td><td>② 국가정원 관람차·스카이큐브, ③ 낙안읍성 일부</td><td>용산전망대 계단(약 20분)과 선암사 계곡 길은 부담이 될 수 있다 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천·식사</h3>
+  <ul class="col">
+    <li>순천만국가정원 입장권으로 순천만습지를 볼 수 있고, 습지 입장권으로 정원에 들어갈 때는 입장권을 보여 준다(순천만습지 누리집 ‘이용요금’). 정원과 습지를 잇는 스카이큐브는 18시에 끝난다는 보도가 있다(뉴스와이어 2026. 11. 17.). 승하차 위치와 대형버스 주차는 사전 확인 <span class="tag">확인 필요</span>.</li>
+    <li>겨울(11~2월) 순천만습지는 17:00까지 매표하고 가로등이 매표 마감 때 꺼지므로, 일몰 후 이동은 위험하다는 안내가 있다. 12월 일정은 해가 지기 전에 습지에서 나오도록 짠다.</li>
+    <li>선암사는 08:00~17:00, 송광사는 동절기 09:00~17:00이라 겨울 오후 일정은 늦어도 15시 30분에는 입구에 도착하도록 짠다(가정).</li>
+    <li>선암사 승선교 주변과 경내는 계곡 옆 돌길이라 우천에 미끄럽다(가정). 비 오는 날은 걷는 구간이 긴 용산전망대와 낙안읍성 성벽 위 해설을 줄이고 정원 관람차 같은 시설 위주로 바꾼다(가정). 정원 안 실내 시설과 우천 운영은 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+    <li>화장실: 송광사는 이용 가능(한국관광공사 데이터). 선암사 뒤간은 구경거리이지 일반 화장실로 안내하지 않고, 별도 화장실 위치는 확인 필요 <span class="tag">확인 필요</span>.</li>
+    <li>식사: 순천은 꼬막정식과 짱뚱어탕이 대표로 소개된다. 식당 정보는 지역 매체·맛집 소개에 근거하고 공식 자료가 아니다. 단체 예약은 방문 전 직접 확인한다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-4">이동: 부산에서 순천까지</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">자가용·전세버스</th><td>도로 약 178km, 약 2시간(Rome2Rio). 남해고속도로 경유 구간은 확인하지 못했다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">고속버스</th><td>부산종합버스터미널 → 순천종합버스터미널. 약 2시간 15분(아사마루 시간표)~2시간 55분(Rome2Rio), 하루 4회 안팎 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">기차</th><td>직통이 없고 환승으로 약 4시간 19분이라는 안내(Rome2Rio). KTX·무궁화 시간표는 확인하지 못했다 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-5">운영 정보</h3>
+  <p class="col">확인일은 모두 2026년 12월 10일이다. 확인처는 각 줄에 적었다. 한국관광공사 데이터 줄(낙안읍성·선암사·송광사)은 공식 누리집이 아니므로 방문 전 다시 확인한다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">순천만습지</th><td>매표 11~2월 08:00~17:00, 3~4월·9~10월 08:00~18:00, 5~8월 08:00~19:00. 성인 10,000원·청소년/군인 7,000원·어린이 5,000원(20인 이상 단체 성인 6,000원). 순천시 통합입장권(습지·정원 등 6개소, 1박 2일)은 성인 12,000원 <span class="tag">확인</span>. 확인처: 순천만습지 누리집 ‘이용시간’·‘이용요금’, 확인일 2026년 12월 10일. 휴무일은 페이지에 없다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">순천만국가정원</th><td>성인 10,000원·청소년 7,000원·어린이 5,000원, 매표 마감 19:00(10월~이듬해 6월 운영 09:00~20:00라는 보도), 주차 무료(보도). 확인처: 순천만국가정원 누리집(scbay.suncheon.go.kr/garden), 확인일 2026년 12월 10일. 같은 누리집에 2026년 11월 30일 정기휴무 공지가 있어 휴무일은 방문 전 확인 <span class="tag">확인 필요</span>. 일부 여행 사이트는 15,000원 통합권 등 다른 금액을 적는다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">낙안읍성</th><td>09:00~17:30(1·11·12월), 09:00~18:00(2~4·10월), 08:30~18:30(5~9월), 연중무휴. 성인 4,000원·청소년/군인 2,500원·어린이 1,500원, 만 65세 이상 등 무료. 061-749-8831. 확인처: 한국관광공사 데이터(정보 기준일 2026년 12월 10일) <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">선암사</th><td>08:00~17:00, 연중무휴, 무료, 주차 무료. 순천시 승주읍 선암사길 450. 061-754-5247. 확인처: 한국관광공사 데이터(정보 기준일 2026년 12월 10일) <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">송광사</th><td>하절기(4~10월) 08:00~18:00, 동절기(11~3월) 09:00~17:00, 연중무휴, 무료, 주차 가능(요금 미확인). 순천시 송광면 송광사안길 100. 061-755-0107. 공식 누리집 songgwangsa.org. 확인처: 한국관광공사 데이터(정보 기준일 2026년 12월 10일) <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">주소 표기</th><td>2026년 한국관광공사 데이터는 주소를 ‘전남광주통합특별시 순천시’로 적는다. 안내 자료의 행정구역 명칭이 바뀌었는지 방문 전에 확인한다 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <p class="col">영문 표기는 UNESCO·람사르·한국관광공사 영문 자료에 쓰인 이름을 우선했다. 공식 표기를 직접 확인하지 못한 항목은 일반적으로 쓰이는 표기이므로 표지판과 맞추어 쓴다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>순천만습지</td><td>Suncheon Bay Wetland Reserve (Ramsar site)</td></tr>
+        <tr><td>한국의 갯벌</td><td>Getbol, Korean Tidal Flats (UNESCO World Heritage)</td></tr>
+        <tr><td>갯벌 · 갈대밭</td><td>Tidal flat · Reed bed</td></tr>
+        <tr><td>람사르 습지</td><td>Ramsar Site (Wetland of International Importance)</td></tr>
+        <tr><td>흑두루미</td><td>Hooded crane (<i>Grus monacha</i>)</td></tr>
+        <tr><td>용산전망대</td><td>Yongsan Observatory</td></tr>
+        <tr><td>순천만국가정원</td><td>Suncheon Bay National Garden</td></tr>
+        <tr><td>낙안읍성</td><td>Naganeupseong (Nagan Folk Village)</td></tr>
+        <tr><td>읍성 · 사적</td><td>Fortified town (eupseong) · Historic Site</td></tr>
+        <tr><td>선암사</td><td>Seonamsa Temple</td></tr>
+        <tr><td>승선교</td><td>Seungseongyo Bridge</td></tr>
+        <tr><td>송광사</td><td>Songgwangsa Temple</td></tr>
+        <tr><td>산사, 한국의 산지승원</td><td>Sansa, Buddhist Mountain Monasteries in Korea (UNESCO)</td></tr>
+        <tr><td>삼보사찰 · 승보사찰</td><td>Three Jewel Temples · Sangha Jewel Temple</td></tr>
+        <tr><td>국사</td><td>National Master (guksa)</td></tr>
+        <tr><td>조계종 · 태고종</td><td>Jogye Order · Taego Order</td></tr>
+        <tr><td>정혜결사 · 수선사</td><td>Samadhi and Prajna Society · Suseonsa (Meditation Society)</td></tr>
+        <tr><td>굴목재 길</td><td>Gulmokjae trail (Mt. Jogyesan ridge path)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 순천만습지의 보호 단계를 연도 순서로 말해 보자.</summary>
+    <p>2003년 습지보호지역, 2006년 1월 20일 람사르협약 등록(연안습지로는 전국 최초), 2008년 명승, 2021년 7월 26일 「한국의 갯벌」 세계자연유산. (근거: 2절, 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>2. 흑두루미는 언제 오고, 숫자를 어떻게 말해야 하나?</summary>
+    <p>10월 중순부터 이듬해 3월까지 머문다. 2025년 11월 8,180마리로 역대 최대라는 보도가 있지만 해마다·출처마다 달라 “7천~8천 마리 안팎”으로 말한다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>3. 순천만국가정원이 제1호 국가정원이 되기까지 연도를 말해 보자.</summary>
+    <p>2013년 4월 20일~10월 20일 박람회(440만 명) → 박람회장을 이어 ‘순천만정원’ → 2015년 9월 5일 제1호 국가정원 지정 선포 → 2023년 두 번째 박람회. (근거: 2절, 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>4. 낙안읍성의 지정과 규모, 축성 시기는?</summary>
+    <p>사적(1983년 6월 14일 지정). 외벽 1,468m, 내벽 1,351m, 높이 3~5m의 협축 석성. 『세종실록』 1424년 기록과 15세기 중엽 석축 판단이 있고, 1397년 토성 설도 있어 “15세기에 돌로 쌓았다”고만 말한다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>5. 선암사와 송광사의 소속 종단과 세계유산 여부는?</summary>
+    <p>선암사는 태고종(2022년 11월 17일 대법원 판결로 소유 확정)이고 2018년 세계유산 7곳 중 하나다. 송광사는 조계종 제21교구 본사이고 7곳에 들지 않는다. (근거: 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>6. 송광사가 승보사찰이라 불리는 까닭은?</summary>
+    <p>지눌이 1200년 정혜결사를 이곳에서 재조직하고 1204년 수선사가 된 뒤 16국사를 배출했기 때문이다. 이 칭호는 1828년 홍석주의 기록에서 확인되고, 영정은 국사전(국보)에 모셨다. (근거: 2절, 3절 주제 5)</p>
+  </details>
+  <details class="col">
+    <summary>7. 승선교는 어떤 다리인가?</summary>
+    <p>선암사 입구 계곡의 돌다리로 1963년 9월 2일 보물이 되었다. 약 140개 돌의 무지개 홍예이고, 1707년 건립·1713년 보수(1713 완공으로 적기도 함)로 자료가 엇갈린다. (근거: 3절 주제 4)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문의 노란 상자에 적었다. 6절 운영 정보의 확인처는 그 표의 줄마다 적었다. 주장별 출처 URL의 전체 목록은 같은 폴더의 research-notes.md에 있다. 일부 자료(Ramsar 정보 사이트, UNESCO 공식 페이지, 한국관광공사 여행 기사)는 직접 읽지 못해 검색 요약과 보도로 갈음했고 해당 항목에 ‘확인 필요’를 달았다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>순천만 갯벌·갈대 면적, 보호 연혁, 상사댐</td><td><a href="https://encykorea.aks.ac.kr/Article/E0031976">한국민족문화대백과사전 ‘순천만’</a></td></tr>
+        <tr><td>람사르 등록일, 동북아 두루미 네트워크, 이용시간·요금</td><td><a href="https://scbay.suncheon.go.kr/wetland/Introduce/0001/">순천만습지 누리집 소개</a> · <a href="https://scbay.suncheon.go.kr/wetland/information/0001">이용시간</a> · <a href="https://scbay.suncheon.go.kr/wetland/information/0002">이용요금</a></td></tr>
+        <tr><td>「한국의 갯벌」 등재, 보성-순천갯벌 면적</td><td><a href="https://www.korea.net/NewsFocus/Culture/view?articleId=201563">korea.net</a> · <a href="https://mobile.newsis.com/view/NISX20210727_0001527769">뉴시스(2021. 7. 27.)</a> · <a href="https://view.asiae.co.kr/article/2021072715004834786">아시아경제(2021. 7. 27.)</a></td></tr>
+        <tr><td>2026년 갯벌 확장 보도</td><td><a href="https://www.khan.co.kr/article/202607251229001/amp">경향신문(2026. 7.)</a></td></tr>
+        <tr><td>흑두루미 개체 수, 월동 시기</td><td><a href="https://www.wikitree.co.kr/articles/1022893">위키트리</a> · <a href="https://m.go.seoul.co.kr/news/publicnews/2025/11/06/20251106500228">서울신문(2025. 11. 6.)</a></td></tr>
+        <tr><td>국가정원 지정, 2013 박람회 수치</td><td><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148800729">정책브리핑</a> · <a href="https://m.go.seoul.co.kr/news/2015/09/04/20150904013011">서울신문(2015. 9. 4.)</a></td></tr>
+        <tr><td>국가정원 요금·시간·휴무 공지</td><td><a href="https://scbay.suncheon.go.kr/garden/">순천만국가정원 누리집</a> · <a href="https://www.news-wa.com/amp/travel/tour-korea/2026/11/17/20261117500019">뉴스와이어 보도(2026. 11. 17.)</a></td></tr>
+        <tr><td>낙안읍성 지정·규모·연혁·성문·임경업·민가</td><td><a href="https://encykorea.aks.ac.kr/Article/E0011626">한국민족문화대백과사전 ‘순천 낙안읍성’</a></td></tr>
+        <tr><td>낙안읍성 운영 정보</td><td><a href="https://info.koreacharts.com/tour/127931/contents.html">한국관광공사 데이터(낙안읍성)</a></td></tr>
+        <tr><td>선암사 연혁·문화유산·세계유산</td><td><a href="https://encykorea.aks.ac.kr/Article/E0028783">한국민족문화대백과사전 ‘선암사’</a></td></tr>
+        <tr><td>승선교 지정·건립</td><td><a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/%EC%88%9C%EC%B2%9C_%EC%84%A0%EC%95%94%EC%82%AC_%EC%8A%B9%EC%84%A0%EA%B5%90">한국학중앙연구원 ‘순천 선암사 승선교’</a></td></tr>
+        <tr><td>선암사 소유권 대법원 판결</td><td><a href="https://news.tf.co.kr/read/ogmeta/1980260.htm">뉴스토마토(2022. 11.)</a></td></tr>
+        <tr><td>선암사 원통전·송광사 응진당 보물 지정</td><td><a href="https://m.go.seoul.co.kr/news/2026/07/09/20260709500193">서울신문(2026. 7. 9.)</a></td></tr>
+        <tr><td>송광사 연혁·국보·승보사찰·16국사</td><td><a href="https://encykorea.aks.ac.kr/Article/E0030662">한국민족문화대백과사전 ‘순천 송광사’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0030684">‘십육조사진영’</a></td></tr>
+        <tr><td>선암사·송광사 운영 정보</td><td><a href="https://info.koreacharts.com/tour/126369/contents.html">한국관광공사 데이터(선암사)</a> · <a href="https://info.koreacharts.com/tour/126371/contents.html">(송광사)</a></td></tr>
+        <tr><td>굴목재 길(약 6.5km)</td><td><a href="https://sports.khan.co.kr/article/201203010305283">경향신문(2012)</a> 등 언론·블로그 안내</td></tr>
+        <tr><td>순천드라마촬영장</td><td><a href="https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=15102">한국관광공사 영문 ‘Suncheon Drama Filming Site’</a></td></tr>
+        <tr><td>세계유산 7곳(통도사 등)</td><td>이 자료집의 통도사 편</td></tr>
+        <tr><td>부산→순천 이동</td><td><a href="https://www.rome2rio.com/s/Busan-Central-Bus-Terminal/Suncheon">Rome2Rio</a> · <a href="https://transportation.asamaru.net/고속버스/시간표/부산종합버스터미널/출발/순천종합버스터미널/도착/">아사마루 시간표</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 Wikimedia Commons에서 받았고(Openverse 검색으로 찾은 것 포함), 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다. 순천만에서 찍은 흑두루미 사진과 송광사 국사전 사진은 사용할 수 있는 이용 조건으로 찾지 못했다. 흑두루미는 일본 규슈에서 찍은 사진으로 대신했고 캡션에 밝혔다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>해 질 무렵의 순천만</td><td>문화재청</td><td><a href="http://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EC%88%9C%EC%B2%9C%EB%A7%8C_2016%EB%85%84_%EC%B4%AC%EC%98%81(%EC%B6%9C%EC%B2%98_%EB%AC%B8%ED%99%94%EC%9E%AC%EC%B2%AD_%EB%8C%80%EB%B3%80%EC%9D%B8%EC%8B%A4).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>전망대에서 본 순천만</td><td>Jjw</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:20181231_Suncheon_Bay_003.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>겨울 순천만 갈대밭</td><td>Moonhayun</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EC%88%9C%EC%B2%9C%EB%A7%8C%EC%8A%B5%EC%A7%80.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>흑두루미(일본 규슈)</td><td>Alastair Rae</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Grus_monacha_-Kyushu,_Japan_-three-8.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>순천만국가정원 화단</td><td>한국문화관광연구원</td><td><a href="http://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Suncheon_Bay_National_Garden_in_South_Jeolla,_South_Korea_01.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>낙안읍성 초가 마을</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Naganeupseong_Village_01.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>낙안읍성 관아 건물</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Magistrate%27s_Office_in_Naganeupseong.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>낙안읍성 초가와 산줄기</td><td>Donghwan Seong</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Nagan_castle.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>선암사 승선교</td><td>Steve46814</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Seonamsa_Seungseongyo_11-06757.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>선암사 삼층석탑</td><td>Steve46814</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Seonamsa_3_Story_Stone_Pagodas_11-06795.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>선암사 뒤간</td><td>Steve46814</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Seonamsa_Lavitory_Cottage_11-06966.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>송광사 전경</td><td>한국학중앙연구원·김성철</td><td><a href="http://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:(%ED%95%9C%EA%B5%AD%EB%AF%BC%EC%A1%B1%EB%AC%B8%ED%99%94%EB%8C%80%EB%B0%B1%EA%B3%BC%EC%82%AC%EC%A0%84)%EC%88%9C%EC%B2%9C_%EC%86%A1%EA%B4%91%EC%82%AC_%EC%A0%84%EA%B2%BD.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>송광사 경내 마당</td><td>Oadde</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%E6%9D%BE%E5%BB%A3%E5%AF%BA_Korean_Temple_Songgwangsa_by_Oadde_01.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 전라남도 순천</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
