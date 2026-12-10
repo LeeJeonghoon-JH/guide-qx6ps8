@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="yeongju">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxh9byv0">
+<script src="../app/data.js?v=mxh9byv0" defer></script>
+<script src="../app/app.js?v=mxh9byv0" defer></script>
+<title>영주 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.q { font-family: var(--font-head); font-weight: 800; font-size: 1.375rem; line-height: 1.5; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 연표 시대 색 */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">영주</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="yeongju">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q">무량수전의 부처님은 왜 정면이 아니라 옆을 보고 앉았을까?</h1>
+  <p class="g-lede">머리 사진 무량수전의 열린 문이다. 저 문 안의 부처님은 문 쪽(정면)을 보고 있지 않다. 건물 서쪽에 앉아 동쪽, 곧 건물의 긴 쪽을 바라본다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>676년 부석사.</span></summary><p>의상이 왕명으로 창건한 화엄종의 중심 사찰이다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1376년 무량수전.</span></summary><p>1358년 왜구 침입으로 불탄 뒤 다시 지은 고려 건물이고, 불상은 서쪽에 앉아 동쪽을 본다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1550년 소수서원.</span></summary><p>주세붕의 백운동서원이 이황의 요청으로 임금의 현판을 받은 첫 사액서원이다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>안향.</span></summary><p>원나라에서 주자의 책을 들여온 고려 학자로, 소수서원이 모시는 인물이다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>1666년 무섬마을.</span></summary><p>박수가 들어와 터를 잡았고, 반남 박씨와 선성(예안) 김씨가 함께 사는 마을이 되었다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 경북 영주</p>
+  <h1>영주(榮州)<small>부석사 · 소수서원 · 무섬마을, 부처와 선비와 물길</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="2400" height="1589" alt="높은 돌 기단 위에 팔작지붕을 얹은 부석사 무량수전과 그 앞의 관람객">
+    <figcaption>부석사 무량수전. 가운데가 살짝 불룩한 기둥이 넓은 지붕을 받친다.
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 설명이 다르거나 2차 자료에만 있어 현장에서 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="q col">무량수전의 부처님은 왜 정면이 아니라 옆을 보고 앉았을까?</p>
+  <p class="col">이 장을 읽으면 극락이 있다는 방향, 부석사라는 이름의 설화, 그리고 같은 영주에서 이어지는 선비들의 서원과 물돌이 마을까지 이어 답할 수 있다.</p>
+  <figure>
+    <img src="photos/buddha.jpg" width="1920" height="1280" loading="lazy" alt="무량수전 안 서쪽에서 옆모습을 보이며 앉아 있는 금빛 불상">
+    <figcaption>무량수전의 소조여래좌상. 정면 문에서 보면 부처의 옆모습이 보인다.
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+  </figure>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">영주는 경상북도 북쪽, 소백산 아래의 고장이다. 해설의 축은 세 곳이다. 부석면의 <strong>부석사</strong>(신라 화엄 사찰), 순흥면의 <strong>소수서원</strong>(첫 사액서원), 문수면의 <strong>무섬마을</strong>(내성천이 감싸는 전통마을). 앞의 두 곳은 각각 세계유산의 한 구성 유산이다. 산사와 서원 세계유산의 일반 설명은 통도사 편·안동 도산서원 편에 맡기고, 여기서는 영주의 두 곳이 가진 이야기만 다룬다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">부석사</th><td>영주시 부석면 부석사로 345. 676년 의상 창건. 2018년 세계유산 ‘산사, 한국의 산지승원’</td></tr>
+        <tr><th scope="row">소수서원</th><td>영주시 순흥면. 1540년대 백운동서원으로 시작, 1550년 사액. 사적. 2019년 세계유산 ‘한국의 서원’</td></tr>
+        <tr><th scope="row">무섬마을</th><td>영주시 문수면 수도리. 2013년 국가민속문화유산. 외나무다리</td></tr>
+        <tr><th scope="row">지정 표기</th><td>2021년부터 지정번호를 붙여 부르지 않는다. ‘국보 제18호’ 대신 ‘국보 영주 부석사 무량수전’이라고 한다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">신라·고려: 화엄의 절</th></tr>
+        <tr><td class="year">676</td><td>의상이 왕명으로 부석사 창건 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">고려 전기</td><td>원융국사 결응이 절을 크게 중창(1053년 입적, 1054년 비 건립)</td></tr>
+        <tr><td class="year">1358</td><td>왜구 침입으로 무량수전이 불탐</td></tr>
+        <tr><td class="year">1376~1377</td><td>무량수전(1376)과 조사당(1377)을 다시 지음 <span class="tag">줄기</span></td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">조선: 서원과 마을</th></tr>
+        <tr><td class="year">1542~1543</td><td>풍기군수 주세붕이 안향 사당을 세우고 백운동서원을 엶 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1550</td><td>‘소수서원’ 사액 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1666</td><td>박수가 무섬마을에 들어와 만죽재를 지음</td></tr>
+        <tr><td class="year">1868~</td><td>흥선대원군의 서원 철폐 때 남은 47곳에 소수서원이 포함</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">근현대: 지키고 알리기</th></tr>
+        <tr><td class="year">1916~1919</td><td>무량수전·조사당 해체 수리</td></tr>
+        <tr><td class="year">1962·1963</td><td>무량수전 등 국보 지정(1962), 소수서원 사적 지정(1963)</td></tr>
+        <tr><td class="year">1983·2005</td><td>무섬에 콘크리트 다리가 놓이며 사라진 외나무다리를 2005년 되살림 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2013</td><td>무섬마을 국가민속문화유산 지정(8월 23일)</td></tr>
+        <tr><td class="year">2018·2019</td><td>부석사(2018 산사)와 소수서원(2019 서원)이 각각 세계유산에 등재</td></tr>
+        <tr><td class="year">2024. 12.</td><td>무섬마을 만죽재·해우당 고택이 따로 국가민속문화유산 지정</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">676 의상이 산에 화엄의 절을 열다</h3>
+  <p class="col"><strong>무엇이:</strong> 당에서 화엄학을 배우고 돌아온 의상이 봉황산에 부석사를 세웠다. <strong>왜:</strong> 『화엄경』의 가르침을 펴는 중심 도량으로 삼기 위해서였다. <strong>지금 남은 것:</strong> 석축으로 층층이 올린 터, 무량수전 뒤의 부석, 조사당의 의상 이야기. 3절 주제 1·3.</p>
+
+  <h3 id="s2-2">1358~1377 불탄 절을 다시 짓다</h3>
+  <p class="col"><strong>무엇이:</strong> 왜구 침입으로 탄 무량수전을 1376년에, 조사당을 이듬해 원응국사가 다시 세웠다. <strong>왜:</strong> 고려 말 왜구의 피해를 복구하기 위해서였다. <strong>지금 남은 것:</strong> 우리가 보는 무량수전과 조사당이 이때의 고려 목조건축이다. 3절 주제 2.</p>
+
+  <h3 id="s2-3">1542~1550 사당에서 사액서원으로</h3>
+  <p class="col"><strong>무엇이:</strong> 안향을 모시는 사당에 공부하는 기능을 더한 백운동서원이 임금이 이름을 내린 ‘소수서원’이 되었다. <strong>왜:</strong> 풍기군수 이황이 1548년 나라의 공인과 지원을 청했다. <strong>지금 남은 것:</strong> 명종이 내린 현판, 서원 배치, 이후 이어진 서원 문화. 3절 주제 4.</p>
+
+  <h3 id="s2-4">1666~지금 물길 안의 마을</h3>
+  <p class="col"><strong>무엇이:</strong> 강 건너 원암마을에 살던 박수가 들어와 터를 잡고, 뒤에 선성 김씨가 합류했다. 1934년 큰 홍수로 마을의 절반가량이 사라졌고 1960~70년대에는 사람이 많이 떠났다 <span class="tag">확인</span>. <strong>왜:</strong> 내성천이 세 면을 감싼 지형이라 보금자리이면서 홍수에 약한 곳이었다. <strong>지금 남은 것:</strong> 고택들과 해마다 놓는 외나무다리. 3절 주제 5.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 부석(浮石): 뜬 돌과 선묘 이야기</h3>
+  <p class="col">『삼국유사』 계통의 설화는 이렇다. 당에 건너간 의상을 선묘라는 여인이 사모했다. 의상은 그를 불법의 길로 이끌었고, 귀국하는 배를 놓친 선묘는 바다에 몸을 던져 용이 되어 배를 지켰다. 의상이 봉황산에 절을 세우려 할 때 도적 무리가 차지하고 있었는데, 선묘룡이 큰 바위가 되어 공중에 떠서 이들을 몰아냈다. 그래서 절 이름이 ‘뜬 돌의 절’ 부석사다. 무량수전 뒤의 부석이 그 바위라고 전한다. 일제강점기 수리 때 무량수전 아래에서 돌로 만든 용의 일부가 발견되었다는 기록도 있다.</p>
+  <div class="note col">
+    <h4>말할 때 구분</h4>
+    <p>창건 연도와 창건자(676년 의상)는 기록이고, 선묘와 뜬 돌은 설화다. “전해지는 이야기로는”을 붙인다.</p>
+  </div>
+
+  <h3 id="s3-2">주제 2. 무량수전: 고려 목조건축 읽기</h3>
+  <p class="col">‘무량수(無量壽)’는 한없는 수명, 곧 아미타불을 가리킨다. 앞면 5칸·옆면 3칸의 단층 팔작지붕 건물이다. 정면 현판 글씨는 고려 공민왕이 홍건적을 피해 안동에 갔다가 돌아가는 길에 썼다는 기록이 전한다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">볼 것</th><th scope="col">무엇인가</th><th scope="col">손님에게 한마디</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">배흘림기둥</th><td>기둥 가운데를 불룩하게 다듬음</td><td>“곧게 깎으면 가운데가 홀쭉해 보이는 착시를 덜어 안정감을 줍니다”</td></tr>
+        <tr><th scope="row">주심포 공포</th><td>지붕을 받치는 나무 짜임(공포)을 기둥 위에만 올림</td><td>“기둥 사이가 비어 있어 단정해 보입니다”</td></tr>
+        <tr><th scope="row">연등천장</th><td>천장을 막지 않고 보와 서까래를 드러냄</td><td>“안에서는 지붕의 뼈대가 그대로 보입니다”</td></tr>
+        <tr><th scope="row">서쪽의 불단</th><td>불상이 서쪽에 앉아 동쪽을 봄</td><td>“극락은 서쪽에 있다고 하지요. 우리는 동쪽에서 서쪽의 부처를 향해 나아갑니다”</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/eaves.jpg" width="1920" height="1440" loading="lazy" alt="무량수전 모서리의 처마와 기둥 위에만 짜인 공포">
+    <figcaption>처마 모서리. 공포가 기둥 위에만 놓여 있다.
+      <span class="credit">사진: Cho Park · CC BY-SA 4.0 · 2017</span></figcaption>
+  </figure>
+  <p class="col"><strong>소조여래좌상.</strong> 흙으로 빚고 금을 입힌 고려 불상으로 높이 2.78m다(국보). 아미타불로 모시지만 손 모양은 석가모니에게 흔한 항마촉지인(오른손을 땅으로 내린 모습)이어서 어느 부처인지 학계 논의가 있다. 바닥에는 본래 녹색 유약을 바른 벽돌(녹유전)을 깔았는데, 유리 땅으로 묘사되는 극락세계를 나타낸 것으로 풀이한다.</p>
+  <div class="note col">
+    <h4>‘가장 오래된 목조건물’이라고 하지 않기</h4>
+    <p>1376년은 다시 지었다는 기록의 연도이고, 건물 양식은 그보다 앞선 것으로 보는 설명도 있다. “현재 남아 있는 가장 오래된 목조건물 가운데 하나”라고만 말한다. 순위(몇 번째)는 붙이지 않는다 <span class="tag">확인</span>.</p>
+  </div>
+
+  <h3 id="s3-3">주제 3. 석축을 올라가는 절, 그리고 조사당</h3>
+  <p class="col">부석사는 비탈을 석축으로 나눠 층층이 올라간다. 일주문, 당간지주, 천왕문, 범종루, 안양루를 지나 맨 위의 무량수전에 닿는다. ‘안양(安養)’은 극락의 다른 이름이어서 안양루를 지나면 극락에 들어서는 셈이다. 석축 단을 극락의 아홉 등급(구품)으로 읽는 해설이 널리 쓰이지만 한국민족문화대백과사전은 근거가 분명하지 않다고 적는다. 세계유산 자료는 범종루와 안양루를 거쳐 본전으로 오르는 경험을 화엄 사상의 실천을 상징하는 것으로 설명한다.</p>
+  <figure>
+    <img src="photos/anyangnu.jpg" width="1920" height="1280" loading="lazy" alt="돌계단 위에 선 이층 누각 안양루">
+    <figcaption>안양루. 누각이면서 무량수전으로 드는 문이다.
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+  </figure>
+  <p class="col"><strong>조사당.</strong> 의상을 모신 정면 3칸·측면 1칸의 작은 맞배지붕 건물이다(국보). 1377년에 다시 세웠다. 안벽에 있던 사천왕·제석천·범천 벽화 6폭은 남은 사찰 벽화 가운데 가장 오래된 것으로 평가되며(국보), 지금은 떼어 내 따로 보관·전시한다. 조사당 처마 밑 철망 안의 골담초(선비화)는 의상의 지팡이가 살아난 것이라는 이야기가 전한다.</p>
+  <figure>
+    <img src="photos/josadang.jpg" width="1920" height="1256" loading="lazy" alt="산비탈의 작은 맞배지붕 조사당과 처마 밑 철망">
+    <figcaption>조사당. 처마 밑 철망 안이 선비화다.
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+  </figure>
+
+  <h3 id="s3-4">주제 4. 소수서원과 선비: 사람, 글자, 제도</h3>
+  <p class="col"><strong>안향(1243~1306).</strong> 순흥 안씨인 고려 문신이다. 1289년 원나라에 다녀오며 주자의 책을 베껴 오고 공자와 주자의 초상을 그려 왔다. 그래서 우리나라 첫 주자학자로 평가된다. 서원은 그를 기리는 사당에서 시작했다.</p>
+  <figure class="portrait">
+    <img src="photos/anhyang.jpg" width="1154" height="1920" loading="lazy" alt="글씨가 적힌 화면 아래쪽에 그린 안향의 반신 초상">
+    <figcaption>안향 초상(국보). 지금 전하는 것은 1559년 무렵 화원 이불해가 옮겨 그린 것으로 본다.
+      <span class="credit">그림: 전 이불해 · 퍼블릭 도메인(Wikimedia Commons)</span></figcaption>
+  </figure>
+  <p class="col"><strong>주세붕과 이황.</strong> 1541년 풍기군수로 온 주세붕이 사당을 세우고 학사를 갖춰 백운동서원을 열었다(주자의 백록동서원을 본뜬 이름). 뒤에 군수가 된 이황은 조정에 사액과 지원을 청했고, 1550년 명종이 ‘소수서원(紹修書院)’ 현판과 책을 내렸다. 사액은 서원이 개인의 모임에서 나라가 인정한 학교가 되었다는 뜻이다.</p>
+  <figure>
+    <img src="photos/sosu-plaque.jpg" width="1920" height="1280" loading="lazy" alt="강당 정면 처마 아래의 백운동 현판과 안쪽의 소수서원 현판">
+    <figcaption>강당. 바깥에 ‘白雲洞(백운동)’, 안쪽에 ‘紹修書院(소수서원)’ 현판이 보인다. 두 이름이 서원의 역사다.
+      <span class="credit">사진: 최옥석 · CC BY-SA 4.0 · 2016</span></figcaption>
+  </figure>
+  <p class="col"><strong>경(敬)자 바위.</strong> 서원 앞 죽계천의 바위에 흰 글씨 ‘白雲洞’과 붉은 글씨 ‘敬’이 있다. 한국민족문화대백과사전은 주세붕이 서원을 세운 뒤 새긴 것이라고 설명한다. ‘경’은 마음을 한곳에 모아 삼가는 선비의 공부 태도다. 누가 새겼는지는 이황이라고 적은 자료도 있어 “서원 초기에 새긴 글자”라고 말해도 된다 <span class="tag">확인</span>.</p>
+  <figure>
+    <img src="photos/gyeong-rock.jpg" width="1920" height="1440" loading="lazy" alt="물가 바위에 새긴 흰 글씨 백운동과 붉은 글씨 경">
+    <figcaption>죽계천 바위의 ‘白雲洞’과 ‘敬’.
+      <span class="credit">사진: Kyle · CC BY 2.0 · 2016</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">비교</th><th scope="col">부석사</th><th scope="col">소수서원</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">배움의 뿌리</th><td>불교 화엄학</td><td>유교 성리학</td></tr>
+        <tr><th scope="row">모시는 이</th><td>아미타불, 조사 의상</td><td>안향 등 선현</td></tr>
+        <tr><th scope="row">공간</th><td>비탈의 석축을 따라 위로 오름</td><td>평지 물가, 강당은 동향·사당은 남향이고 나머지는 자유로운 배치</td></tr>
+        <tr><th scope="row">세계유산</th><td>2018, 산사 7곳 중 하나</td><td>2019, 서원 9곳 중 하나</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">소수서원 자리에는 원래 <strong>숙수사</strong>라는 절이 있었고, 통일신라의 당간지주(보물)가 지금도 서 있다. 절터 위에 서원이 선 모습은 불교에서 유교로 중심이 옮겨 간 시대 변화를 보여 주는 이야기 자료다. 곁의 선비촌은 선비의 생활을 보여 주려고 조성한 전통가옥 체험 마을이다. 도산서원과 서원의 일반 구조는 안동 도산서원 편을 본다.</p>
+  <figure>
+    <img src="photos/sosu-hall.jpg" width="1920" height="1080" loading="lazy" alt="높은 기단 위에 선 소수서원 강당과 뒤의 부속 건물">
+    <figcaption>강당(명륜당). 정면 4칸·측면 3칸의 팔작지붕 건물이다.
+      <span class="credit">사진: Dr. Thomas Liptak · CC BY-SA 4.0</span></figcaption>
+  </figure>
+
+  <h3 id="s3-5">주제 5. 무섬마을: 물 위의 섬과 외나무다리</h3>
+  <p class="col">‘무섬’은 ‘물섬’, 한자로 수도리(水島里)다. 내성천이 마을의 세 면을 감싸 돌아 육지 속의 섬처럼 보이는 ‘물돌이 마을’이다. 만죽재 고택은 1666년 박수가 입향하며 지었고, 해우당 고택은 1800년대 초 김영각이 짓고 1877~1879년 김낙풍이 고쳤다고 전한다. 두 집은 2024년 12월 각각 ‘고택 및 유물 일괄’로 국가민속문화유산이 되었다. 일제강점기에 마을 청년들이 세운 아도서숙은 민족교육과 항일운동의 거점으로 소개된다 <span class="tag">확인</span>.</p>
+  <figure>
+    <img src="photos/museom-village.jpg" width="1920" height="1282" loading="lazy" alt="뒷산 아래 기와집과 초가가 모인 무섬마을과 흙길">
+    <figcaption>무섬마을. 기와집과 초가가 섞여 있다.
+      <span class="credit">사진: 국가유산청 · 공공누리 제1유형 · 2015</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/manjukjae.jpg" width="1920" height="1282" loading="lazy" alt="난간 있는 마루를 갖춘 만죽재 고택의 사랑채">
+    <figcaption>만죽재 고택.
+      <span class="credit">사진: 국가유산청 · 공공누리 제1유형 · 2015</span></figcaption>
+  </figure>
+  <p class="col"><strong>외나무다리.</strong> 콘크리트 다리가 생기기 전까지 마을과 바깥을 잇는 길이었다. 길이 약 150m, 폭 약 30cm로 소개된다 <span class="tag">확인</span>. 폭이 좁아 마주 오면 비켜서야 했고, 장마에 떠내려가면 다시 놓았다. 꽃가마를 타고 들어와 상여로 나간 다리라는 이야기가 전한다 <span class="tag">확인</span>. 하회마을의 물돌이와 비교하는 설명은 안동 하회마을 편을 본다.</p>
+  <figure>
+    <img src="photos/museom-bridge.jpg" width="1920" height="1281" loading="lazy" alt="넓은 모래밭 너머 내성천에 가늘게 이어진 외나무다리">
+    <figcaption>모래밭 너머 내성천을 건너는 외나무다리.
+      <span class="credit">사진: 국가유산청 · 공공누리 제1유형 · 2015</span></figcaption>
+  </figure>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">부석사 → 소수서원 → 무섬마을 순서를 가정했다. 차로 옮기는 하루 코스다. 걷는 시간과 이동 시간은 출장 전에 지도로 확인한다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 부석사 일주문 → 당간지주</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 일주문의 ‘太白山浮石寺’ 현판, 오르막길, 높고 날씬한 돌기둥 한 쌍(당간지주, 보물).</li>
+    <li><strong>이어지는 이야기:</strong> 676년 의상의 창건, 절에 행사가 있을 때 깃발 장대를 세우던 돌기둥.</li>
+    <li><strong>다음 자리로:</strong> “여기서부터는 계단을 하나씩 올라 부처님의 세계로 갑니다. 위의 누각 두 채를 눈여겨보세요.”</li>
+  </ul>
+  <figure class="portrait">
+    <img src="photos/dangganjiju.jpg" width="1278" height="1920" loading="lazy" alt="나무 사이에 나란히 선 부석사 당간지주">
+    <figcaption>부석사 당간지주.
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+  </figure>
+
+  <h3 id="s4-2">② 범종루 → 안양루</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 층층의 석축, 누각 밑으로 난 계단. 올라서면 소백산 줄기가 펼쳐진다.</li>
+    <li><strong>이어지는 이야기:</strong> 안양은 극락, 석축을 오르는 경험(3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “누각 아래를 지나 고개를 들면 석등과 무량수전이 나타납니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 석등 → 무량수전</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 무량수전 앞 석등(국보, 통일신라), 배흘림기둥, 서쪽에 앉은 불상.</li>
+    <li><strong>이어지는 이야기:</strong> 1376년 중창, 극락의 방향(3절 주제 2). 법당 안 사진 촬영은 금지로 안내된다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>다음 자리로:</strong> “절 이름이 왜 ‘뜬 돌’인지, 건물 뒤에서 그 돌을 보겠습니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/lantern.jpg" width="1920" height="1440" loading="lazy" alt="무량수전 앞마당의 석등과 멀리 보이는 삼층석탑, 많은 방문객">
+    <figcaption>석등 너머 동쪽 언덕의 삼층석탑. 단풍철에는 이렇게 붐빈다.
+      <span class="credit">사진: adam from Bundang · CC BY 2.0 · 2010</span></figcaption>
+  </figure>
+
+  <h3 id="s4-4">④ 부석 → 삼층석탑 → 조사당(시간이 있을 때)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 무량수전 뒤의 넓은 바위, 동쪽 언덕의 삼층석탑(보물), 산길 위의 조사당.</li>
+    <li><strong>이어지는 이야기:</strong> 선묘 설화(3절 주제 1), 의상의 지팡이와 벽화(3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “지금까지 부처의 공부를 봤다면, 차로 순흥에 가서 선비의 공부를 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 소수서원: 당간지주 → 죽계천 경자바위</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 들머리 솔숲, 절터의 당간지주, 물 건너 ‘敬’ 바위와 정자(경렴정은 이쪽, 취한대는 건너편).</li>
+    <li><strong>이어지는 이야기:</strong> 숙수사 터, ‘경’의 공부(3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “바위의 흰 글씨 ‘백운동’은 이 서원의 첫 이름입니다. 안에서 그 이름과 나라가 내린 이름을 함께 찾아보세요.”</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 강당 → 문성공묘</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> ‘白雲洞’·‘紹修書院’ 현판, 한 채로 이어진 일신재·직방재, 담장 안의 사당 문성공묘.</li>
+    <li><strong>이어지는 이야기:</strong> 안향·주세붕·이황과 사액(3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “공부한 선비들이 살던 마을은 어떤 모습이었을까요. 물길이 감싼 무섬으로 갑니다.”</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 무섬마을: 외나무다리 → 고택</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 모래밭과 내성천, 외나무다리(놓여 있는 철과 수위를 확인), 만죽재·해우당.</li>
+    <li><strong>이어지는 이야기:</strong> 1666년 입향, 두 성씨, 다리의 생활사(3절 주제 5).</li>
+    <li><strong>마무리:</strong> “산 위의 절, 물가의 서원, 물 안의 마을. 영주에서는 부처의 길과 선비의 공부, 그 뒤의 살림을 하루에 이어 볼 수 있습니다.”</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">“무량수전의 부처님은 왜 정면이 아니라 옆을 보고 앉았을까?”에 1분 동안 소리 내어 답해 본 뒤 펼친다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>무량수전은 아미타불의 집이고 아미타의 극락은 서쪽에 있다. 불단을 서쪽에 두어 부처가 동쪽을 보게 하면, 예배하는 사람은 건물 깊은 쪽을 따라 서쪽의 극락을 향하게 된다. 이는 불경 내용을 반영한 것으로 해석된다. (근거: 3절 주제 2)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“부석사는 ‘뜬 돌의 절’이라는 뜻입니다. 676년 의상대사가 세웠고, 맨 위의 무량수전은 고려 때 다시 지은 나무 건물입니다. 들어가시면 부처님이 정면이 아니라 옆을 보고 계신 것을 발견하실 거예요. 왜 그런지, 올라가면서 알아보겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설(무량수전 앞)</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“지금 올라오신 계단이 이 절의 설계입니다. 누각 이름 ‘안양’은 극락이라는 뜻이니, 방금 극락에 들어오신 겁니다.</p>
+    <p>눈앞의 건물이 무량수전, ‘한없는 수명’의 부처인 아미타불을 모신 곳입니다. 1358년 왜구 침입으로 불탄 뒤 1376년에 다시 지었습니다. 기둥을 보세요. 가운데가 살짝 불룩하지요. 배흘림이라고 합니다. 곧은 기둥이 홀쭉해 보이는 착시를 덜어 줍니다. <span class="tag">줄일 때 생략</span> 지붕을 받치는 나무 짜임은 기둥 위에만 올렸습니다. 그래서 장식이 많지 않고 단정합니다.</p>
+    <p>안에 계신 부처님은 서쪽에 앉아 동쪽을 봅니다. 극락이 서쪽에 있다고 하기 때문입니다. <span class="tag">줄일 때 생략</span> 흙으로 빚어 금을 입힌 2.78m의 고려 불상입니다.</p>
+    <p><span class="tag">줄일 때 생략</span> 건물 뒤에는 큰 바위가 있습니다. 의상을 사모한 선묘라는 여인이 용이 되고, 다시 뜬 바위가 되어 절터를 지켰다는 이야기가 전합니다. 그래서 부석사입니다.</p>
+    <p>부석사는 2018년 한국의 산사 일곱 곳과 함께 유네스코 세계유산이 되었습니다.”</p>
+  </div>
+
+  <h3 id="s5-4">현장에서 한마디</h3>
+  <div class="terms-box col">
+    <p><strong>소수서원 강당 앞</strong></p>
+    <p>“현판이 둘이지요. ‘백운동’은 군수 주세붕이 붙인 이름이고, ‘소수서원’은 임금이 내린 이름입니다. 오늘로 치면 지역에서 연 학교가 나라의 인가와 지원을 받은 셈입니다.”</p>
+  </div>
+  <div class="terms-box col">
+    <p><strong>무섬 외나무다리 앞</strong></p>
+    <p>“이 좁은 다리가 한때 마을의 대문이었습니다. 마주 오는 사람이 있으면 어떻게 했을까요? 서로 비켜서는 법을 다리에서 배웠겠지요.”</p>
+  </div>
+
+  <h3 id="s5-5">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>정말 돌이 떠 있나요?</td><td>뜬 돌은 설화입니다. 무량수전 뒤의 바위를 그 돌이라고 부릅니다.</td><td>선묘는 실존 인물인가? → 설화 속 인물로 소개한다. 절에는 선묘를 기리는 선묘각이 있다(3절 주제 1).</td></tr>
+        <tr><td>가장 오래된 나무 건물인가요?</td><td>남아 있는 가장 오래된 목조건물 가운데 하나입니다.</td><td>얼마나 됐나? → 다시 지은 기록이 1376년(3절 주제 2).</td></tr>
+        <tr><td>아미타불인데 손 모양이 석가모니 같아요.</td><td>항마촉지인이어서 학계에서도 논의가 있습니다. 이 절에서는 무량수전의 주불인 아미타불로 설명합니다.</td><td>왜 아미타로 보나? → 전각 이름(무량수)과 서쪽 불단(3절 주제 2).</td></tr>
+        <tr><td>서원은 학교인가요, 사당인가요?</td><td>둘 다입니다. 선현을 제사하고 유생을 가르쳤습니다.</td><td>왜 최초라고 하나? → 사액을 받은 첫 서원이다. “첫 서원”보다 “첫 사액서원”이라고 말한다(3절 주제 4).</td></tr>
+        <tr><td>선비가 뭔가요?</td><td>유교 공부로 자신을 닦고 의리를 지키려 한 학자를 말합니다. 벼슬을 해야만 선비인 것은 아닙니다.</td><td>이곳에서 보여 주는 단서는? → 바위의 ‘敬’ 한 글자.</td></tr>
+        <tr><td>다리는 늘 있나요?</td><td>해마다 놓는 나무다리라 계절과 수위에 따라 철거·통제될 수 있습니다.</td><td>언제 놓나? → 10월에 놓고 이듬해 5월에 걷는다는 보도가 있다. 방문 전 영주시에 확인한다 <span class="tag">확인 필요</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col"><strong>부산과 비교(손님이 부산을 거쳐 왔을 때).</strong> 범어사는 678년 의상이 세웠다고 전하는 화엄십찰의 하나다(범어사 편). “부석사를 세우고 두 해 뒤의 이야기가 부산 범어사입니다”라고 이을 수 있다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">현지 약 5시간(이동 포함)을 가정했다. 지점별 시간은 모두 가정이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정(가정)</th><th scope="col">20분 단축</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">부석사</th><td>90분. ①~④ 전부</td><td>75분. ④의 조사당 생략, 부석만</td></tr>
+        <tr><th scope="row">소수서원</th><td>60분. ⑤⑥</td><td>55분. 문성공묘 설명 짧게</td></tr>
+        <tr><th scope="row">무섬마을</th><td>60분. ⑦ 다리 건너기와 고택</td><td>60분 유지(다리 건너는 시간은 줄이기 어렵다)</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>벽화, 녹유전, 공포 설명, 아도서숙</td></tr>
+        <tr><th scope="row">이동</th><td>부석사↔소수서원 약 20~30분, 소수서원↔무섬 약 40분(추정) <span class="tag">확인 필요</span></td><td>같음</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">무섬까지 넣기 어려우면 부석사와 소수서원 두 곳으로 묶는다.</p>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>건축</td><td>③ 무량수전, ④ 조사당</td><td>배흘림, 주심포, 연등천장, 석축</td></tr>
+        <tr><td>불교</td><td>③④</td><td>화엄, 아미타와 극락, 의상</td></tr>
+        <tr><td>유교·교육</td><td>⑤⑥ 소수서원</td><td>사액, 경(敬), 안향</td></tr>
+        <tr><td>사진·풍경</td><td>② 안양루 일대, ⑦ 외나무다리</td><td>소백산 조망, 물돌이</td></tr>
+        <tr><td>생활문화</td><td>⑦ 무섬, 선비촌</td><td>고택, 집성촌, 다리의 생활사</td></tr>
+        <tr><td>걷기가 힘든 손님</td><td>⑤⑥, 마을 입구</td><td>부석사는 오르막과 계단이 많다. 아래에서 기다릴 자리를 미리 정한다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">부산에서 가기</h3>
+  <ul class="col">
+    <li><strong>기차:</strong> 부전역 → 영주역 KTX-이음 약 2시간 5~15분, 운임 32,100원. 열차 시간표 모음 사이트(bustrain.kr, 2026년 12월 8일 갱신) 기준이므로 코레일에서 다시 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>시외버스:</strong> 부산종합버스터미널(노포) → 영주 하루 4회, 약 3시간으로 안내(민간 시간표 모음 사이트) <span class="tag">확인 필요</span>.</li>
+    <li><strong>차·전세버스:</strong> 중앙고속도로를 타고 풍기IC로 나가는 길이 부석사 안내에 나온다. 부산에서 약 3시간 안팎(추정) <span class="tag">확인 필요</span>.</li>
+    <li><strong>영주 시내버스 → 부석사:</strong> 27번(풍기·순흥 경유) 영주 출발 06:50, 07:50, 10:00, 11:30, 12:20, 14:10 등 / 부석사 출발 11:20, 12:50, 13:30, 15:30, 17:50 등. 55번도 부석사에 간다(영주시청 노선안내, 확인일 2026년 12월 10일). 운행일과 소수서원 앞 정차는 영주여객에 확인(054-633-0011) <span class="tag">확인 필요</span>.</li>
+    <li><strong>영주 시내버스 → 무섬:</strong> 20번(와현·무섬 방면) 하루 7회, 영주 출발 08:10, 11:30, 13:30, 15:00 등(영주시청 노선안내) <span class="tag">확인 필요</span>.</li>
+    <li>당일치기는 기차 + 현지 택시·차량 대절이 현실적이다(가정). 시내버스로 세 곳을 잇기는 배차가 빠듯하다.</li>
+  </ul>
+
+  <h3 id="s6-4">하차·대기·재집결·우천·식사</h3>
+  <ul class="col">
+    <li>부석사는 주차장에서 일주문, 다시 무량수전까지 오르막이다. 재집결은 주차장으로 정하고 내려오는 시간을 따로 잡는다. 대형버스 승하차 위치는 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>비·눈이 오면 석축 계단과 흙길이 미끄럽다. 조사당 산길은 생략한다. 홍수기에는 외나무다리를 건널 수 없으니 마을 안 고택 해설로 바꾼다.</li>
+    <li>단풍철 부석사는 붐빈다. 무량수전 설명은 안양루에 오르기 전이나 마당 가장자리에서 한다.</li>
+    <li>식사는 순흥 묵밥, 풍기 인삼 음식, 영주 한우가 지역 음식으로 꼽힌다. 식당·단체 수용·화장실 위치는 이번에 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-5">운영 정보(확인일 2026년 12월 10일)</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">부석사 관람</th><td>무료. 한국관광공사 영문 안내는 24시간·연중 개방, 일부 기사는 09:00~18:00으로 적는다 <span class="tag">확인 필요</span>. 문의 054-633-3464</td></tr>
+        <tr><th scope="row">부석사 주차</th><td>승용차 3,000원·버스 6,000원으로 안내한 자료와 무료라는 최근 기사가 엇갈린다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">소수서원</th><td>어른 3,000원, 청소년·군인 2,000원, 어린이 1,000원(30명 이상 2,500·1,500·800원). 선비촌·소수박물관 통합. 주차 무료. 매표소 054-634-3310(영주시 문화관광). 관람시간·휴무는 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">선비세상(선택)</th><td>선비촌과 다른 시설. 어른 5,000원, 11~2월 10:00~18:00(영주시 문화관광)</td></tr>
+        <tr><th scope="row">무섬마을</th><td>입장·주차 무료로 보도. 외나무다리 설치 기간·통행 여부는 영주시 관광 담당(054-639-6606)에 확인 <span class="tag">확인 필요</span>. 주민이 사는 마을이라 마당에 함부로 들어가지 않게 안내</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <p class="col">전각 이름은 국가유산청·한국관광공사·유네스코 자료의 표기를 우선했고, 풀이말은 해설용이다.</p>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>산사, 한국의 산지승원</td><td>Sansa, Buddhist Mountain Monasteries in Korea</td></tr>
+        <tr><td>한국의 서원</td><td>Seowon, Korean Neo-Confucian Academies</td></tr>
+        <tr><td>부석사</td><td>Buseoksa Temple (“Floating Rock Temple”)</td></tr>
+        <tr><td>무량수전</td><td>Muryangsujeon Hall (Hall of Infinite Life)</td></tr>
+        <tr><td>아미타불 · 극락</td><td>Amitabha Buddha · Western Paradise (Pure Land)</td></tr>
+        <tr><td>소조여래좌상</td><td>Clay seated Buddha</td></tr>
+        <tr><td>안양루 · 범종루</td><td>Anyangnu Pavilion (Pavilion of Paradise) · Bell Pavilion</td></tr>
+        <tr><td>조사당</td><td>Josadang Hall (hall of the founding master)</td></tr>
+        <tr><td>배흘림기둥</td><td>Entasis column</td></tr>
+        <tr><td>공포</td><td>Bracket set</td></tr>
+        <tr><td>당간지주</td><td>Flagpole supports</td></tr>
+        <tr><td>소수서원</td><td>Sosuseowon Confucian Academy</td></tr>
+        <tr><td>사액서원</td><td>Royally chartered academy</td></tr>
+        <tr><td>선비</td><td>Seonbi (Confucian scholar)</td></tr>
+        <tr><td>성리학</td><td>Neo-Confucianism</td></tr>
+        <tr><td>무섬마을</td><td>Museom Village</td></tr>
+        <tr><td>외나무다리</td><td>Single-log bridge</td></tr>
+        <tr><td>고택 · 집성촌</td><td>Historic house · Single-clan village</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 부석사라는 이름은 어디서 왔나?</summary>
+    <p>의상을 지키려 용이 된 선묘가 큰 바위로 변해 떠올라 도적을 몰아냈다는 설화에서 ‘뜬 돌’ 부석사라 했다. 기록상 사실은 676년 의상의 창건이다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>2. 무량수전에서 손님에게 보여 줄 것 세 가지는?</summary>
+    <p>배흘림기둥, 기둥 위에만 짠 공포(주심포), 서쪽에 앉아 동쪽을 보는 불상. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>3. 백운동서원이 소수서원이 된 과정은?</summary>
+    <p>주세붕이 안향 사당과 백운동서원을 세웠고(1542~1543), 이황이 1548년 사액과 지원을 청해 1550년 명종이 ‘소수서원’ 현판을 내렸다. (근거: 2절, 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>4. 무섬마을의 지형과 두 성씨는?</summary>
+    <p>내성천이 세 면을 감싼 물돌이 마을. 1666년 박수가 들어온 반남 박씨와 뒤에 합류한 선성(예안) 김씨. (근거: 3절 주제 5)</p>
+  </details>
+  <details class="col">
+    <summary>5. 영주의 두 세계유산은 각각 어느 묶음에 속하나?</summary>
+    <p>부석사는 2018년 ‘산사, 한국의 산지승원’(7곳), 소수서원은 2019년 ‘한국의 서원’(9곳). (근거: 2절)</p>
+  </details>
+</section>
+
+<section id="s9" class="sources">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 운영 정보의 확인일도 같다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>부석사 창건, 선묘 설화, 고려 중창, 석축 해석, 녹유전, 선비화, 국보·보물 지정, 세계유산</td><td><a href="https://encykorea.aks.ac.kr/Article/E0024295">한국민족문화대백과사전 ‘영주 부석사’</a></td></tr>
+        <tr><td>무량수전 연대·구조·현판·불상 방향·항마촉지인</td><td><a href="https://encykorea.aks.ac.kr/Article/E0024299">대백과 ‘영주 부석사 무량수전’</a></td></tr>
+        <tr><td>조사당 연대·구조·벽화·골담초</td><td><a href="https://encykorea.aks.ac.kr/Article/E0024308">대백과 ‘영주 부석사 조사당’</a></td></tr>
+        <tr><td>산사 세계유산, 범종루·안양루의 의미</td><td><a href="https://whc.unesco.org/en/list/1562/">UNESCO ‘Sansa’(2018)</a> · <a href="https://www.mofa.go.kr/eng/brd/m_5674/view.do?seq=319711">외교부 영문 보도자료</a></td></tr>
+        <tr><td>부석사 영문 명칭, 개방·요금, 주소</td><td><a href="https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=111132">한국관광공사 영문 ‘Buseoksa Temple’</a></td></tr>
+        <tr><td>소수서원 연혁·배치·현판·경석·세계유산</td><td><a href="https://encykorea.aks.ac.kr/Article/E0030146">대백과 ‘영주 소수서원’</a></td></tr>
+        <tr><td>안향 생애와 주자서 도입</td><td><a href="https://encykorea.aks.ac.kr/Article/E0035093">대백과 ‘안향’</a></td></tr>
+        <tr><td>안향 초상 제작·모사</td><td><a href="https://encykorea.aks.ac.kr/Article/E0065592">대백과 ‘회헌 개모영정’</a></td></tr>
+        <tr><td>숙수사 당간지주</td><td><a href="https://encykorea.aks.ac.kr/Article/E0031812">대백과 ‘영주 숙수사지 당간지주’</a></td></tr>
+        <tr><td>무섬마을 지형·입향·홍수·아도서숙·외나무다리</td><td><a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/%EC%98%81%EC%A3%BC_%EB%AC%B4%EC%84%AC%EB%A7%88%EC%9D%84">한국학중앙연구원 문화유산 위키 ‘영주 무섬마을’</a></td></tr>
+        <tr><td>만죽재·해우당 국가민속문화유산 지정</td><td><a href="https://m.korea.kr/news/policyNewsView.do?newsId=148937005">정책브리핑(국가유산청, 2024. 12. 3.)</a></td></tr>
+        <tr><td>소수서원·선비촌·선비세상 요금</td><td><a href="https://www.yeongju.go.kr/open_content/tour/page.do?mnu_uid=1385">영주시 문화관광 이용요금 안내</a>(2026. 2. 19. 갱신)</td></tr>
+        <tr><td>시내버스 20·27·55번</td><td><a href="https://www.yeongju.go.kr/open_content/main/page.do?mnu_uid=4098">영주시청 시내버스 노선안내</a></td></tr>
+        <tr><td>부석사 교통(풍기IC)</td><td><a href="http://www.pusoksa.org/intro/location">부석사 ‘교통 및 여행안내’</a></td></tr>
+        <tr><td>부전–영주 열차</td><td><a href="https://bustrain.kr/train/4927">bustrain.kr 시간표</a>(민간)</td></tr>
+        <tr><td>부산–영주 시외버스</td><td>transportation.asamaru.net 시간표 모음(민간)</td></tr>
+        <tr><td>외나무다리 설치 기간, 무섬 무료 개방</td><td><a href="https://www.gukjenews.com/news/articleView.html?idxno=3767177">국제뉴스 보도</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">긴 변만 줄였고 자르지 않았다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>무량수전</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Muryangsujeon_at_Buseoksa_02.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>소조여래좌상</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Muryangsujeon_at_Buseoksa_03.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>무량수전 처마</td><td>Cho Park</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%B6%80%EC%84%9D%EC%82%AC_%EB%AC%B4%EB%9F%89%EC%88%98%EC%A0%84_%EC%B2%98%EB%A7%88%EB%B0%91.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>안양루</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Anyangnu_at_Buseoksa_01.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>조사당</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Josadang_at_Buseoksa.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>안향 초상</td><td>Yi Bul-hae</td><td>퍼블릭 도메인</td><td><a href="https://commons.wikimedia.org/wiki/File:AnHyang.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>소수서원 현판</td><td>최옥석</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EC%86%8C%EC%88%98%EC%84%9C%EC%9B%90(16).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>경자바위</td><td>Kyle</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Sosu_Seowon_(2).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>소수서원 강당</td><td>Dr. Thomas Liptak</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Yeongju,_Sosu_Seowon.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>무섬마을</td><td>국가유산청</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1483702780000">국가유산포털</a></td></tr>
+        <tr><td>만죽재 고택</td><td>국가유산청</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1483702780000">국가유산포털</a></td></tr>
+        <tr><td>외나무다리</td><td>국가유산청</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1483702780000">국가유산포털</a></td></tr>
+        <tr><td>부석사 당간지주</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Dangganjiju_at_Buseoksa.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>석등과 삼층석탑</td><td>adam from Bundang, Korea</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Adamsribs7.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 경북 영주</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
