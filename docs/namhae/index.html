@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="namhae">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxh2hcoe">
+<script src="../app/data.js?v=mxh2hcoe" defer></script>
+<script src="../app/app.js?v=mxh2hcoe" defer></script>
+<title>남해 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 남해 자료는 통영·오륙도 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">남해</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="namhae">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q">남해의 좁은 물길 노량은 왜 이순신이 마지막으로 싸운 바다가 되었을까?</h1>
+  <p class="g-lede">머리 사진 한가운데 걸린 붉은 남해대교와 그 아래 좁게 흐르는 물길이다. 이 물길의 이름이 노량이다. 1598년 겨울, 7년 전쟁의 마지막 바다 싸움이 이 좁은 길목과 그 안쪽 관음포에서 벌어졌고 이순신이 이곳에서 순국했다. 다리의 폭과 건너편 육지(하동)까지의 거리를 눈으로 가늠한 뒤, 이 좁은 길목이 왜 마지막 싸움터가 되었는지 생각하며 읽는다. 한산대첩(1592)과 삼도수군통제영 이야기는 통영 편이 깊게 다루므로 여기서는 한 줄만 말하고 넘긴다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>1598년: 음력 11월 18~19일 노량해전.</span></summary><p>정유재란의 마지막 해전이며 이순신이 이 싸움에서 순국했다(음력 11월 19일은 양력 12월 16일로 환산한 자료가 있다 [확인] ).</p></details></li><li><details><summary><span class="g-num soft">2</span><span>두 곳의 자취: 관음포 이충무공 전몰유허(이락사)와 남해 충렬사 모두 1973년 6월 사적으로 지정되었다.</span></summary><p>유해는 충렬사 자리에 처음 안치되었다가 1599년 2월 아산으로 옮겨져 지금은 가묘만 남았다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>죽방렴: 지족해협의 참나무 말뚝과 대나무 발 어살이다.</span></summary><p>명승 제71호(2010), 국가중요어업유산 제3호(2015), 어살이 국가무형유산(2019), FAO 세계중요농업유산(2025)이 겹쳐 있다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>파독과 독일마을: 광부는 1963년 12월, 간호사는 1966년부터 서독으로 갔다.</span></summary><p>독일마을은 귀국 교포가 정착하도록 만든 독일풍 마을이고 파독전시관은 2014년 6월 28일 문을 열었다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 남해는 마지막 해전의 바다 위에 죽방렴 같은 전통 어업, 다랭이논 같은 비탈 생활, 파독의 기억, 이성계 기도 전설의 금산이 겹쳐 쌓인 섬이다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 경남 남해</p>
+  <h1>남해(南海)<small>노량의 바다에서 죽방렴, 파독의 마을, 금산까지 이어지는 섬 하루 코스</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="2400" height="1350" alt="붉은 주탑의 남해대교가 좁은 바닷길 위에 걸려 있고 뒤로 산이 보인다">
+    <figcaption>남해대교. 육지(하동)와 남해섬 사이 좁은 물길 노량 위에 걸려 있다. 1973년 개통한 현수교다.
+      <span class="credit">사진: Glabb · CC BY-SA 3.0 · 2022</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 설명이 달라 현장에서 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보나 공식 원문으로 확정하지 못한 항목이다. 2026년 12월 10일 기준으로 썼다. 문화유산의 옛 지정번호(사적 제○호 등)는 2021년 이후 공식 명칭에서 쓰지 않는 번호이며, 이 자료에서는 이해를 돕기 위해 ‘옛 번호’로만 덧붙였다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 노량해전과 순국의 자취, 그리고 섬이 이후 품게 된 어업·파독·유배·기도처 이야기까지 이어서 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">남해군은 경상남도 남쪽 바다의 큰 섬 남해도와 창선도 등으로 이루어진 군이다. 남해도는 남해대교로 하동과, 창선·삼천포대교로 사천과 이어진다. 이 편은 하루 코스로 남해대교·노량, 이락사(관음포 이충무공 전몰유허)와 남해 충렬사, 지족해협 죽방렴, 독일마을과 파독전시관, 가천 다랭이마을, 금산 보리암을 다룬다. 상주은모래비치는 한 줄로 곁들이고, 유배문학(김만중과 노도)은 3절에서 짧게 읽는다. 이순신 이야기는 <strong>통영 편</strong>의 한산대첩·통제영에서 이어져, 이 편에서는 마지막 해전인 노량해전과 순국으로 마무리한다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>경상남도 남해군. 부산에서 승용차로 약 2시간(경로 앱 기준 약 140km), 시외버스는 직행 시간표를 방문 전에 확인 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">핵심 유산</th><td>관음포 이충무공 전몰유허(사적), 남해 충렬사(사적), 남해 지족해협 죽방렴(명승), 가천 다랑이논(명승), 남해 금산(명승)</td></tr>
+        <tr><th scope="row">이 편의 정차</th><td>남해대교·노량 → 남해 충렬사 → 이락사(관음포) → 지족해협 죽방렴 → 독일마을·파독전시관 → 다랭이마을 → 금산 보리암(순서는 가정, 4절)</td></tr>
+        <tr><th scope="row">통영 편과 겹치는 것</th><td>한산대첩(1592)과 삼도수군통제영은 통영 편이 본격적으로 다룬다. 여기서는 “한산도에서 시작한 이야기가 노량에서 끝납니다” 한 줄로 이어 준다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/aerial.jpg" width="2400" height="1350" loading="lazy" alt="바다 위로 두 개의 다리가 나란히 놓인 노량 일대를 높은 곳에서 내려다본 모습">
+    <figcaption>남해대교와 노량대교를 내려다본 모습. 좁은 물길 양쪽으로 하동과 남해의 마을이 마주 본다.
+      <span class="credit">사진: Glabb · CC BY-SA 3.0 · 2022</span></figcaption>
+  </figure>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">조선 전기: 전쟁의 마지막 바다</th></tr>
+        <tr><td class="year">1496</td><td>『경상도속찬지리지』 남해현 조에 죽방렴으로 보이는 ‘방전’ 기록 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1598. 11. 18~19.(음력)</td><td>노량해전. 조·명 연합수군 200여 척이 철수하려는 일본 수군과 싸워 200여 척을 깨뜨렸고, 이순신이 관음포로 달아나는 적을 쫓다 탄환에 맞아 순국</td></tr>
+        <tr><td class="year">1599. 2. 11.</td><td>안치되었던 유해를 충남 아산으로 옮김. 남해에는 가묘만 남음(대백과 ‘남해 충렬사’)</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">조선 후기: 추모와 유배</th></tr>
+        <tr><td class="year">1633 / 1658 / 1663</td><td>선비들이 초사를 지어 제향(1633) → 사당 건립(1658) → ‘충렬사’ 사액(1663). 연도는 자료마다 조금 달라 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1689. 3.~1692. 4.</td><td>김만중이 노도에 유배되어 이곳에서 세상을 떠남(경남신문 보도) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1832</td><td>이순신의 8대손 통제사 이항권이 관음포에 유허비와 이락사를 세움</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">현대: 다리, 파독, 유산 지정</th></tr>
+        <tr><td class="year">1963. 12. / 1966</td><td>서독으로 광부 파견 시작 / 간호사 파견 시작</td></tr>
+        <tr><td class="year">1973</td><td>남해대교 개통(6월 20일 또는 22일로 자료가 갈림 <span class="tag">확인</span>). 6월 11일 남해 충렬사·관음포 이충무공 전몰유허 사적 지정</td></tr>
+        <tr><td class="year">1998. 12.</td><td>순국 400주년을 맞아 이락사 앞뜰에 유언비 건립(경남신문 보도) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2001</td><td>독일마을 조성(10만㎡, 신문 보도) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2005. 1. 3. / 2008. 5. 2. / 2010. 8. 18.</td><td>가천 다랑이논 명승(제15호) / 남해 금산 명승(제39호) / 지족해협 죽방렴 명승(제71호)</td></tr>
+        <tr><td class="year">2014. 6. 28.</td><td>독일마을 파독전시관 개관</td></tr>
+        <tr><td class="year">2015. 12. 21. / 2019. 4. / 2025. 7.</td><td>죽방렴 국가중요어업유산 제3호 / 어살 국가무형유산 지정 / FAO 세계중요농업유산 등재(언론 보도) <span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">1598 노량: 7년 전쟁의 마지막 해전</h3>
+  <p class="col"><strong>무엇이:</strong> 도요토미 히데요시의 죽음 뒤 철수하려는 일본군과 이를 막으려는 조·명 연합수군이 노량 수로에서 맞붙었다. <strong>왜:</strong> 일본 수군이 퇴로를 열려고 노량 일대로 모여들었고, 이순신은 그 퇴로를 끊으려 했기 때문이다(3절 주제 1). <strong>지금 남은 것:</strong> 이락사와 유허비, 충렬사의 가묘, 바다 위의 남해대교. 해설의 줄기가 되는 사건이다.</p>
+
+  <h3 id="s2-2">조선 후기 추모의 땅, 유배의 섬</h3>
+  <p class="col"><strong>무엇이:</strong> 순국 뒤 이순신을 추모하는 사당과 비가 서고, 같은 섬 노도에는 1689년 김만중이 유배되었다. <strong>왜:</strong> 순국지라는 의미가 추모로 이어졌고, 육지에서 떨어진 섬은 유배지로 쓰였다. <strong>지금 남은 것:</strong> 충렬사와 유허비, 노도의 유허지(3절 주제 5).</p>
+
+  <h3 id="s2-3">20세기 후반~현재 파독의 마을과 겹겹의 지정</h3>
+  <p class="col"><strong>무엇이:</strong> 1960년대 서독으로 갔던 광부·간호사의 이야기가 독일마을로 이어지고, 죽방렴·다랭이논·금산이 명승과 유산으로 지정되었다. <strong>왜:</strong> 사람이 떠나고 돌아오는 현대사, 그리고 오래된 어업·농사·기도 문화가 풍경으로 평가받았기 때문이다. <strong>지금 남은 것:</strong> 독일마을과 파독전시관, 죽방렴 23개소 안팎, 100여 층 다랑이논, 금산 보리암(3절 주제 2~4, 4절).</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 노량해전과 이순신의 죽음</h3>
+  <p class="col">한국민족문화대백과사전에 따르면 노량해전은 정유재란 중 1598년(선조 31) 11월 18일부터 19일 사이에 벌어졌다. 18일 밤 노량 수로와 왜교 일대에 일본 배 500여 척이 모여들자 이순신은 200여 척의 조·명 연합수군을 거느리고 맞섰다. 19일 새벽까지 이어진 싸움에서 일본 배 200여 척이 불에 타거나 부서지고 100여 척이 나포되었으며, 남은 배는 관음포 쪽으로 달아났다. 이순신은 19일 오전 관음포로 도주하는 마지막 일본군을 쫓다 총탄을 맞고 쓰러졌고, “싸움이 급하니 내가 죽었다는 말을 하지 말라(戰方急愼勿言我死)”는 유언을 남겼다고 전한다. 명나라 장수 등자룡, 가리포첨사 이영남, 낙안군수 방덕룡 등도 전사했다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">보는 점</th><th scope="col">내용</th><th scope="col">말할 때</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">장소</th><td>노량 수로(남해대교 일대의 좁은 물길)와 안쪽의 관음포</td><td>“다리 아래의 이 좁은 물길이 노량입니다.”</td></tr>
+        <tr><th scope="row">성격</th><td>정유재란의 마지막 해전. 임진왜란 7년 전쟁 가운데 바다에서의 마지막 싸움</td><td>“한산도에서 시작한 이야기가 여기서 끝납니다.”</td></tr>
+        <tr><th scope="row">규모·전과</th><td>일본 배 500여 척(대백과) / 조·명 200여 척. 일본 배 200여 척 격파·100여 척 나포</td><td>“숫자는 자료마다 조금 다릅니다.”</td></tr>
+        <tr><th scope="row">순국</th><td>관음포로 달아나는 마지막 적을 쫓다 탄환에 맞음. “싸움이 급하니 내 죽음을 알리지 마라”</td><td>이락사 앞에서 유언비와 함께 말한다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/gwaneumpo.jpg" width="2400" height="1904" loading="lazy" alt="바다로 돌출한 작은 곶에 소나무가 우거진 관음포 이충무공 유적의 전경">
+    <figcaption>관음포 이충무공 유적(이락사 일대) 전경. 바다로 뻗은 작은 곶 위에 유허비와 이락사가 있다.
+      <span class="credit">사진: 한국학중앙연구원(Academy of Korean Studies)/Namhae Yu · 공공누리 제1유형 · 2014</span></figcaption>
+  </figure>
+  <p class="col"><strong>이락사와 관음포 이충무공 전몰유허.</strong> 한국민족문화대백과에 따르면 이순신이 순국한 곳이라 하여 후대 사람들이 이곳을 ‘이락파(李落波)’라 불렀고, 돌출한 작은 곶을 이락산이라 하여 추모의 자리가 되었다. 1832년(순조 32) 이순신의 8대손 통제사 이항권이 유허비(높이 1.9m, 너비 0.73m)와 이락사(李落祠)를 세웠다. 비각에는 ‘큰 별이 바다에 졌다’는 뜻의 ‘대성운해(大星隕海)’ 현판이 걸려 있다. 1973년 6월 11일 사적으로 지정되었다(옛 제232호). 경남신문 보도에는 1998년 순국 400주년에 이락사 앞뜰에 한문 유언비를 세웠다는 내용이 있다 <span class="tag">확인</span>.</p>
+  <p class="col"><strong>남해 충렬사와 가묘.</strong> 대백과에 따르면 이순신이 관음포 앞바다에서 순국한 뒤 유구를 처음 이곳에 안치한 것으로 전해지고, 1599년 2월 11일 충남 아산으로 옮겨 이곳에는 가분묘만 남았다. 1633년 선비들이 초사를 짓고 제향을 시작했고, 1658년 사당을 세웠으며 1663년 ‘충렬사’ 사액을 받았다. 1973년 6월 11일 사적으로 지정되었다(옛 제233호). 유해가 아산으로 가는 길에 고금도를 거쳤다는 설명도 관광 자료에 있으나 대백과 항목에는 없다 <span class="tag">확인</span>.</p>
+  <figure>
+    <img src="photos/chungnyeolsa.jpg" width="2400" height="1533" loading="lazy" alt="남해 충렬사 외삼문. 기와지붕 문 위에 사당 현판이 걸리고 뒤로 큰 나무가 보인다">
+    <figcaption>남해 충렬사 입구. 유해가 처음 안치되었다고 전하는 자리에 세운 사당이다.
+      <span class="credit">사진: 한국학중앙연구원(Academy of Korean Studies)/Namhae Yu · 공공누리 제1유형 · 2014</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>날짜는 음력이다. 11월 19일을 양력 1598년 12월 16일로 환산한 자료가 있다. 일본 배의 수는 이덕형 보고 300여 척, 대백과 500여 척으로 갈린다. 관음포 유적의 사적 지정 시기를 4월로 적은 자료도 있다(대백과는 6월 11일). 유언은 번역에 따라 표현이 다르다.</p>
+  </div>
+
+  <h3 id="s3-2">주제 2. 파독 광부·간호사와 독일마을</h3>
+  <p class="col">1960년대 초 한국은 외화가 부족했고 노동력 수출이 외화를 얻는 수단이었다. 1963년 12월 광부 파견이 시작되었고 1966년부터 간호사가 갔다. 한국학중앙연구원 자료와 신문 보도는 광부 약 7,900여 명, 간호요원 약 1만 1천여 명으로 합계 약 1만 9천여 명으로 집계한다. 송금은 1965~1975년 약 1억 달러대로 총수출액의 1.6~1.9%에 해당한다는 정리가 있다. 숫자는 자료마다 조금씩 달라 출처를 밝혀 말한다 <span class="tag">확인</span>.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">비고</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">시기</th><td>광부 1963년 12월~, 간호사 1966년~</td><td>1960년대 초 1인당 GNP 70~80달러대로 보도</td></tr>
+        <tr><th scope="row">규모</th><td>광부 7,936명(7,938·7,968명 자료도 있음), 간호요원 1만 1,057명</td><td>합계 약 1만 8,993명 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">송금</th><td>1965~1975년 1억 153만 달러(1억 164만 달러로 적은 자료도 있음)</td><td>당시 GNP의 약 0.1%라는 정리가 있다</td></tr>
+        <tr><th scope="row">독일마을</th><td>귀국한 파독 교포의 정착을 위해 남해군이 만든 독일풍 주택단지. 2001년 10만㎡에 조성되었다고 보도</td><td>삼동면 일대 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">파독전시관</th><td>2014년 6월 28일 개관. 독일에서 구입해 기증받은 광부 작업도구 22종 등 전시</td><td>2024년 가을 이후 전시 콘텐츠 리뉴얼 추진 보도 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/german-gate.jpg" width="2400" height="1800" loading="lazy" alt="독일마을 광장. 독일풍 아치문과 시계탑이 있는 건물, 뒤로 산이 보인다">
+    <figcaption>독일마을 광장의 아치문과 시계탑 건물. 마을은 독일풍 주택으로 꾸며져 있다.
+      <span class="credit">사진: Choi2451 · CC0 · 2019</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/german-village.jpg" width="2400" height="1381" loading="lazy" alt="바다와 맞닿은 언덕 비탈에 주황색 지붕의 독일풍 주택이 모여 있는 독일마을">
+    <figcaption>언덕에서 내려다본 독일마을. 주황색 지붕의 집들이 바다를 향해 모여 있다.
+      <span class="credit">사진: 대한민국(Korea.net, 문화체육관광부) · CC BY-SA 2.0 · 2015</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>사진 안내</h4>
+    <p>파독전시관 내부와 파독 광부·간호사의 당시 사진은 이용 가능한 자유 이용 사진을 구하지 못했다. 전시관 안의 유물은 현장에서 직접 설명한다.</p>
+  </div>
+
+  <h3 id="s3-3">주제 3. 죽방렴 어업</h3>
+  <p class="col">죽방렴은 갯벌에 참나무 말뚝(말목) 300여 개를 박고 그 사이에 대나무 발을 V자로 벌려 세운 고정식 어로 시설이다. 밀물에 물고기가 V자 안쪽으로 들어가 임통에 갇히고 썰물 때 빠져나가지 못한다. 대표 어종은 멸치이고 ‘죽방멸치’가 남해의 특산품이다. 한국학중앙연구원 자료는 1496년 『경상도속찬지리지』 남해현 조에 죽방렴으로 보이는 ‘방전’ 기록이 있다고 설명한다. 지족해협에는 현재 23개소 안팎이 설치되어 있다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">지정</th><th scope="col">내용</th><th scope="col">기관</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">명승 제71호</th><td>남해 지족해협 죽방렴. 2010년 8월 18일 지정. 창선면 지족해협 일원</td><td>국가유산청(옛 문화재청)</td></tr>
+        <tr><th scope="row">국가중요어업유산 제3호</th><td>2015년 12월 21일 지정(보도). 같은 해 제주 해녀어업·보성 뻘배어업과 함께 처음 지정된 3곳 중 하나</td><td>해양수산부 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">국가무형유산</th><td>‘전통어로방식-어살’ 2019년 4월 지정(제138-1호로 보도)</td><td>국가유산청 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">세계중요농업유산</th><td>2025년 7월 FAO 등재 보도</td><td>유엔식량농업기구(FAO) <span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/jukbangryeom.jpg" width="2400" height="1606" loading="lazy" alt="물 위에 V자 모양으로 길게 뻗은 대나무 발 울타리와 끝의 둥근 임통">
+    <figcaption>지족해협의 죽방렴. V자로 벌린 대나무 발 끝에 물고기가 모이는 둥근 임통이 있다.
+      <span class="credit">사진: 국가유산청(Korea Heritage Service) · CC BY-SA 4.0 · 2010</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/jijok-strait.jpg" width="2400" height="1408" loading="lazy" alt="잔잔한 해협 위에 죽방렴이 놓이고 건너편에 마을과 산이 보인다">
+    <figcaption>지족해협 건너편 마을 앞에 놓인 죽방렴들.
+      <span class="credit">사진: 대한민국(Korea.net, 문화체육관광부) · CC BY-SA 2.0 · 2015</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>잡히는 어종을 대백과는 멸치로, 한국학중앙연구원 자료의 국문 해설은 석수어·홍어·문어(1496년 기록)로, 영문 해설은 멸치·갈치·학꽁치·도다리·숭어로 적어 서로 다르다. 국가중요어업유산 번호와 세계중요농업유산 등재는 언론 보도 기준이며 해양수산부·FAO 원문은 열지 못했다. 삼천포 쪽 ‘삼천포죽방렴어업’(2024년 지정 보도)은 별개의 유산이다.</p>
+  </div>
+
+  <h3 id="s3-4">주제 4. 다랭이논(계단식 논)과 가천마을의 생활사</h3>
+  <p class="col">가천 다랑이논(‘다랭이’는 지역 표기)은 남해군 남면 홍현리 바닷가, 설흘산과 응봉산 아래 바다를 향한 급경사에 곡선으로 100여 층 쌓은 계단식 논이다. 2005년 1월 3일 명승(제15호)으로 지정되었다. 논배미가 작아 삿갓을 덮으면 보이지 않는다 하여 ‘삿갓배미’라고도 부른다. 마을의 형성 시기는 알려지지 않았으나 미륵과 육조문 전설, 임진왜란 때 쓰인 것으로 추정되는 설흘산 봉수대로 보아 오래전부터 사람이 살았다고 추정한다(대백과). 마을에는 선돌 모양의 가천 암수바위(숫바위 높이 5.8m, 암바위 높이 3.9m)가 있다.</p>
+  <figure>
+    <img src="photos/gacheon-terraces.jpg" width="2400" height="1601" loading="lazy" alt="푸른 바다를 향한 비탈에 곡선의 계단식 논이 층층이 이어진 모습">
+    <figcaption>바다를 향한 가천의 계단식 논. 비탈을 따라 곡선으로 층층이 쌓았다.
+      <span class="credit">사진: 국가유산청(Korea Heritage Service) · CC BY-SA 4.0 · 2019</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/gacheon-village.jpg" width="2400" height="1800" loading="lazy" alt="산 아래 비탈에 마을 집과 계단식 논이 모여 있고 오른쪽으로 바다가 보인다">
+    <figcaption>산비탈에 집과 논이 함께 붙어 있는 가천마을.
+      <span class="credit">사진: Choi2451 · CC0 · 2019</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>논의 층수·개수는 100여 층(대백과), 108층·680여 개(언론)로 갈린다. 암수바위의 지정은 경남민속자료 제13호라는 보도가 있으나 국가유산청 원문은 열지 못했다. 마을 안 지정 범위는 방문 전 확인한다 <span class="tag">확인 필요</span>.</p>
+  </div>
+
+  <h3 id="s3-5">주제 5. 유배의 섬 남해와 김만중</h3>
+  <p class="col">경남신문 보도에 따르면 서포 김만중은 1689년 3월 남해의 작은 섬 노도로 유배되어 1692년 4월 그곳에서 세상을 떠났다. 『사씨남정기』와 평론집 『서포만필』을 이곳에서 썼다고 소개한다. 『구운몽』은 남해에서 썼다는 설이 우세하나 일본에서 발견된 서포연보를 근거로 앞서 유배된 평안도 선천에서 썼다는 주장도 있다. 집필지는 단정하지 않는다 <span class="tag">확인</span>. 노도에는 김만중이 직접 팠다고 전하는 우물과 허묘, 초옥 터가 남아 있고, 남해군이 2013년부터 노도를 문학의 섬으로 꾸미는 사업을 추진했다. 일정에 맞춰 이 이야기는 한두 문장으로 곁들인다(노도 배편·개방 상황은 확인 필요).</p>
+  <div class="note col">
+    <h4>사진 안내</h4>
+    <p>노도·남해유배문학관은 이용 가능한 자유 이용 사진을 구하지 못했다. 이 주제는 사진 없이 말로 풀어 설명한다.</p>
+  </div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">부산에서 아침에 출발해 남해 북쪽(노량)에서 시작해 섬 동쪽·남쪽을 돌고 금산에서 마무리하는 순서를 가정했다. 정차 간 이동 시간은 이번에 확인하지 못했으므로 지도 앱으로 확인한다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 남해대교·노량</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 붉은 주탑의 현수교와 그 아래 좁은 물길, 건너편 하동의 마을. 옆에 노량대교도 보인다.</li>
+    <li><strong>이어지는 이야기:</strong> 노량해전의 무대(3절 주제 1). 남해대교는 1973년 6월 개통한 국내 최초의 현수교라고 소개한다(국가기록원). 길이 660m·중앙 경간 404m는 위키백과 계열 자료 기준이라 현장에서는 ‘약 600m대’로만 말한다 <span class="tag">확인</span>.</li>
+    <li><strong>다음 자리로:</strong> “이 물길에서 이순신이 마지막 싸움을 했습니다. 그 몸이 처음 머문 곳으로 가 봅니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 남해 충렬사</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 사당 건물, 이순신의 가묘와 비.</li>
+    <li><strong>이어지는 이야기:</strong> 유해를 처음 안치했다는 전승과 1599년 아산 이장, 사당의 연혁(3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “이제 순국했다고 전하는 바다로 갑니다. 그 곶이 이락사입니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 이락사(관음포 이충무공 전몰유허)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 바다로 나온 작은 곶의 유허비와 ‘대성운해’ 현판 비각, 이락사, 첨망대에서 보는 관음포 만.</li>
+    <li><strong>이어지는 이야기:</strong> 마지막 적을 쫓다 관음포에서 쓰러진 순국 장면과 유언(3절 주제 1). 한산대첩은 “통영 편에서 들으셨습니다” 한 줄로.</li>
+    <li><strong>다음 자리로:</strong> “바다의 전쟁터를 떠나 이 바다에서 대대로 이어 온 고기잡이로 가 봅니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 지족해협 죽방렴</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 해협 위에 V자로 벌린 대나무 발과 참나무 말뚝들, 끝의 둥근 임통.</li>
+    <li><strong>이어지는 이야기:</strong> 밀물·썰물로 물고기를 가두는 원리와 겹친 지정(3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “바다에서 물고기를 가두던 사람들과는 다른 이유로 바다를 건넌 사람들이 있습니다. 독일마을로 갑니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 독일마을과 파독전시관</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 주황색 지붕의 독일풍 주택, 광장, 파독전시관의 광부 작업도구.</li>
+    <li><strong>이어지는 이야기:</strong> 파독의 배경과 숫자, 마을이 생긴 경위(3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “이번에는 땅이 모자라 바다를 향한 비탈까지 논으로 만든 마을로 갑니다.”</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 가천 다랭이마을</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 바다를 향해 층층이 쌓은 논과 비탈의 집, 암수바위.</li>
+    <li><strong>이어지는 이야기:</strong> 삿갓배미와 명승 지정, 비탈 생활사(3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “마지막으로 이성계가 기도했다는 산, 금산으로 올라갑니다.”</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 금산 보리암</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 암봉 사이의 보리암, 삼층석탑, 발아래 한려해상국립공원의 다도해.</li>
+    <li><strong>이어지는 이야기:</strong> 원래 이름 ‘보광산’과 이성계 기도 전설, 3대 관음 기도처(아래 상자).</li>
+    <li><strong>마무리:</strong> “노량의 마지막 바다에서 시작해 어업과 파독, 비탈의 삶을 거쳐, 기도하는 산에서 그 바다를 한눈에 내려다봅니다.” (상주은모래비치는 시간이 남을 때 차창 한 줄: ‘보리암 아랫마을 쪽 해변’)</li>
+  </ul>
+  <figure>
+    <img src="photos/boriam-terrace.jpg" width="2400" height="1800" loading="lazy" alt="금산 산장 테라스의 파라솔 아래 방문객들이 앉아 있고 아래로 다도해가 펼쳐진다">
+    <figcaption>금산 보리암 쪽 산장 테라스에서 내려다본 다도해.
+      <span class="credit">사진: Choi2451 · CC0 · 2019</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/geumsan-view.jpg" width="2400" height="1800" loading="lazy" alt="금산의 바위 봉우리 너머로 남해 시가지와 바다가 내려다보인다">
+    <figcaption>금산의 바위 봉우리와 멀리 보이는 남해의 바다.
+      <span class="credit">사진: RYU Cheol (Ryuch) · CC BY-SA 3.0 · 2008</span></figcaption>
+  </figure>
+  <figure class="portrait">
+    <img src="photos/boriam-pagoda.jpg" width="750" height="567" loading="lazy" alt="바위 위에 선 보리암 삼층석탑과 푸른 하늘">
+    <figcaption>보리암 삼층석탑.
+      <span class="credit">사진: 국가유산청 · 공공누리 제1유형 · 1974</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>금산과 보리암: 지정과 이름</h4>
+    <p>금산 일대는 2008년 5월 2일 명승(제39호)으로 지정되었고, 해발 681m, 한려해상국립공원 안의 유일한 산악공원이다(한국학중앙연구원 자료). 보리암은 강화 보문사·양양 낙산사 홍련암과 함께 3대 관음 기도처로 꼽힌다. 대백과는 이성계가 보광산 아래에서 하늘에 제사를 지냈고, 왕이 된 뒤 산이 비단에 싸인 듯하다 하여 ‘금산(錦山)’으로 고쳤다고 하며 <남해금산영응기적비>를 근거로 든다. 원효가 683년(신문왕 3)에 초당을 짓고 수도했다는 창건 전설은 대백과가 신빙성이 거의 없다고 밝히므로 사실처럼 말하지 않는다 <span class="tag">확인</span>.</p>
+  </div>
+  <figure>
+    <img src="photos/sangju-beach.jpg" width="2400" height="1800" loading="lazy" alt="고운 모래의 해변이 완만한 곡선을 그리며 산 쪽으로 이어진다">
+    <figcaption>상주은모래비치. 금산 아래의 모래 해변이다.
+      <span class="credit">사진: Choi2451 · CC0 · 2019</span></figcaption>
+  </figure>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “남해의 좁은 물길 노량은 왜 이순신이 마지막으로 싸운 바다가 되었을까?”에 1분 동안 소리 내어 답한 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>1598년 도요토미 히데요시가 죽은 뒤 일본군이 철수하려 했고, 일본 수군은 퇴로를 열려고 좁은 노량 수로 일대로 모여들었다. 이순신은 조·명 연합수군 200여 척으로 이들을 막아 싸웠고, 달아나는 적을 관음포까지 쫓다 탄환에 맞아 순국했다. 그 자리에 이락사와 유허비가 서고 충렬사가 세워졌다. (근거: 2절, 3절 주제 1)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“지금 건너는 이 다리 아래 좁은 물길이 노량입니다. 임진왜란 7년 전쟁의 마지막 바다 싸움이 여기서 벌어졌고, 이순신 장군이 이 바다에서 순국했습니다. 오늘은 그 자취에서 시작해서, 이 섬 사람들이 바다에서 살아온 방식과 독일로 간 광부·간호사의 이야기, 그리고 금산의 전설까지 한 바퀴 돌아보겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“1592년 한산도 앞바다의 승리는 통영에서 들으셨죠. 그 전쟁이 끝나가던 1598년 11월, 일본군은 철수하려 했고 이순신은 그 퇴로를 막으려 했습니다. 18일 밤부터 19일 새벽까지 노량의 좁은 물길에서 조선과 명의 수군 200여 척이 일본 배 수백 척과 싸워, 일본 배 200여 척이 불타거나 부서졌습니다. <span class="tag">줄일 때 생략</span> 일본 배 숫자는 자료마다 300여 척, 500여 척으로 다릅니다.</p>
+    <p>남은 일본 배가 관음포로 달아나자 이순신은 그 뒤를 쫓다 탄환에 맞았습니다. 그는 ‘싸움이 급하니 내가 죽었다는 말을 하지 말라’는 유언을 남겼다고 전합니다. 그가 쓰러진 곳이 이락사 앞 관음포이고, 처음 유해를 안치했다고 전하는 곳이 남해 충렬사입니다. 이듬해 2월 유해는 아산으로 옮겨져 지금 남해에는 가묘만 남았습니다. <span class="tag">줄일 때 생략</span> 두 곳 모두 1973년에 사적으로 지정되었습니다.</p>
+    <p>전쟁이 끝난 뒤의 남해는 어떻게 이어졌을까요. 이 해협의 대나무 어살 죽방렴은 500년쯤 된 어업 방식으로, 명승이자 국가중요어업유산입니다. 1960년대에는 독일로 간 광부·간호사가 돌아와 독일마을을 이루었고, <span class="tag">줄일 때 생략</span> 가천 다랭이마을은 비탈에 논을 쌓아 살아온 사람들의 이야기를 보여 줍니다. 마지막으로 금산에서는 이성계가 기도했다는 전설과 함께 이 바다를 한눈에 내려다봅니다.”</p>
+  </div>
+
+  <h3 id="s5-4">현장에서 한마디</h3>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디</strong></p>
+    <p>“이 곶에서 바다를 보세요. 마지막 싸움에서 이순신은 적을 쫓아 이 만으로 들어왔습니다. ‘내 죽음을 알리지 마라’는 말은 싸움을 이어 가게 하려는 마음으로 전해집니다.”</p>
+  </div>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디</strong></p>
+    <p>“대나무 발이 V자로 벌어져 있죠? 밀물에 들어온 멸치가 안쪽 둥근 통에 갇히고, 썰물에도 못 나갑니다. 사람이 바다의 힘을 빌려 고기를 잡는 방식입니다.”</p>
+  </div>
+
+  <h3 id="s5-5">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>노량해전은 언제, 어떤 전투였나요?</td><td>1598년 음력 11월 18~19일, 정유재란의 마지막 해전입니다.</td><td>양력으로는? → 11월 19일을 양력 12월 16일로 환산한 자료가 있다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>이순신은 어떻게 죽었나요?</td><td>관음포로 달아나는 적을 쫓다 탄환에 맞아 순국했습니다. 싸움이 급하니 죽음을 알리지 말라는 유언이 전합니다.</td><td>유해는? → 충렬사 자리에 처음 안치, 1599년 2월 아산으로 이장되어 남해에는 가묘만 남음(대백과).</td></tr>
+        <tr><td>일본 배는 몇 척이었나요?</td><td>500여 척(대백과)이라는 설명이 많습니다.</td><td>다른 설은? → 이덕형의 보고는 300여 척이다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>죽방렴은 무엇이 대단한가요?</td><td>갯벌에 참나무 말뚝을 박고 대나무 발을 V자로 세워 조류로 고기를 가두는 전통 어업이고, 지정이 여러 겹입니다.</td><td>얼마나 오래됐나? → 1496년 기록에 죽방렴으로 보이는 ‘방전’이 있다(한국학중앙연구원).</td></tr>
+        <tr><td>독일마을은 왜 생겼나요?</td><td>독일에서 일하다 돌아온 교포가 정착하도록 남해군이 독일풍 마을을 만들었습니다.</td><td>몇 명이 갔나? → 광부 약 7,900여 명, 간호요원 약 1만 1천여 명(자료마다 다름) <span class="tag">확인</span>.</td></tr>
+        <tr><td>다랭이마을은 왜 논이 그렇게 작은가요?</td><td>가파른 바닷가 비탈을 층층이 쌓아 논을 만들어서 논배미가 작아 ‘삿갓배미’라고도 합니다.</td><td>몇 층? → 100여 층(대백과), 108층(언론) <span class="tag">확인</span>.</td></tr>
+        <tr><td>금산은 왜 금산인가요?</td><td>원래 보광산이었는데 이성계가 기도해 왕이 된 뒤 비단 금(錦)자를 붙였다는 전설이 있습니다.</td><td>사실인가? → 대백과는 <남해금산영응기적비>에 근거한 전승으로 소개한다. 사실처럼 단정하지 않는다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-6">부산과 견주기</h3>
+  <p class="col">어울리는 부산 비교를 이번에 근거로 확인하지 못해 억지로 넣지 않는다. 노량해전은 이순신의 마지막 해전이므로 부산포해전(1592)과의 이어 말하기는 통영 편의 한산대첩과 같은 방식으로 한 줄만 쓴다 <span class="tag">확인 필요</span>.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">부산 출발 하루 일정(약 11시간, 이동 왕복 약 4시간 이상)을 가정한다. 하루에 일곱 곳을 모두 도는 것은 빠듯하므로 손님에 따라 한두 곳을 빼는 선택이 필요하다. 지점별 시간은 가정이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정(가정)</th><th scope="col">20분 단축</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①남해대교(20분) → ②충렬사(30분) → ③이락사(40분) → ④죽방렴(20분) → ⑤독일마을·파독전시관(60분) → ⑥다랭이마을(50분) → ⑦보리암(60분, 점심은 1시간 별도)</td><td>충렬사를 15분으로, 다랭이마을을 위에서 보는 20분으로 줄이고 파독전시관 내부 관람을 30분으로. 상주은모래비치는 생략</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>① 남해대교 전망 자리, 또는 ③ 이락사 앞</td><td>③ 이락사 앞에서 ‘줄일 때 생략’ 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>일본 배 숫자 논쟁, 다랭이논 층수 논쟁, 금산 이름 전설의 이설, 김만중 유배 이야기</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>역사·이순신</td><td>③ 이락사, ② 충렬사, ① 남해대교</td><td>노량해전, 순국, 유언, 가묘, 통영 편의 한산대첩과 잇기</td></tr>
+        <tr><td>근현대사·사람 이야기</td><td>⑤ 독일마을·파독전시관</td><td>1963년 광부·1966년 간호사, 송금, 귀국 교포 정착</td></tr>
+        <tr><td>풍경·사진</td><td>⑦ 보리암, ⑥ 다랭이마을, ④ 죽방렴</td><td>한려해상국립공원, 삿갓배미, 죽방렴 원리</td></tr>
+        <tr><td>전통 생업·먹거리</td><td>④ 죽방렴</td><td>죽방멸치(특산)·어살의 지정</td></tr>
+        <tr><td>걷기 힘든 손님</td><td>① 남해대교, ③ 이락사 입구, ⑤ 독일마을</td><td>다랭이마을 비탈은 위에서 내려다보기, 보리암은 셔틀로 올라가 입구에서</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천</h3>
+  <ul class="col">
+    <li>대형버스 주차·하차 위치는 곳마다 사전 확인 <span class="tag">확인 필요</span>. 보리암은 복곡 주차장에 차를 두고 마을버스로 올라가는 방식이 일반적이라는 안내가 있다(왕복 2,500원, 시간표는 확인 필요).</li>
+    <li>보리암 일대 탐방로는 산불 방지 기간에 통제될 수 있다. 한 자료는 봄 3월 2일~4월 30일, 가을 11월 1일~12월 15일로 안내한다. <strong>이 기간에 가면</strong> 방문 전 국립공원공단·남해군에 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>재집결은 주차장과 매점 같은 눈에 띄는 곳에서 정하고, 정차마다 화장실 위치를 먼저 말한다(가정).</li>
+    <li>바람이 강하거나 비가 오면 다랭이마을 비탈길과 보리암 오르막은 미끄럽다. 대체로 독일마을 실내(파독전시관)·충렬사·남해대교 위주로 줄인다(가정).</li>
+    <li>부산에서의 이동: 승용차 약 2시간(경로 앱 기준 약 140km, 블로그는 1시간 반 안팎이라 적어 차이가 큼). 시외버스는 부산 서부터미널 남해행 시간표를 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>식사: 남해읍·독일마을·가천 일대 식당에서 점심. 단체 식당은 사전 예약 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <p class="col">확인일은 모두 2026년 12월 10일이다. 대부분 공식 사이트가 아닌 관광 안내 자료와 보도 요약이라 방문 전에 공식 번호로 다시 확인한다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">파독전시관</th><td>09:00~18:00(입장 마감 17:30), 화요일 휴관(공휴일이면 다음 날), 성인 1,000원. 문의 055-860-3540. 확인처: 관광 안내 사이트, 확인일 2026-12-10. 2014년 개관 때 보도와 무료 대상이 달라 최신 기준 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">금산 보리암</th><td>입장료 성인 1,000원(만 70세 이상·미성년자 등 무료 안내), 승용차 주차 4,000~5,000원(자료마다 다름), 운영시간은 자료마다 달라(04:00~17:00 등) 확인 필요. 문의 보리암 055-862-6115, 한려해상국립공원 사무소 055-860-5800. 확인일 2026-12-10 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">이락사·관음포</th><td>운영시간·요금·주차 확인하지 못함. 문의: 남해군청 문화체육과 055-860-8634(검색 결과 기준) <span class="tag">확인 필요</span>. 주소 남해군 고현면 남해대로 3829</td></tr>
+        <tr><th scope="row">남해 충렬사</th><td>운영시간·요금 확인하지 못함 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">죽방렴·다랭이마을</th><td>전망 지점·입장료·주차 확인하지 못함. 다랭이마을은 마을 전체가 보존구역이라는 보도가 있다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">노도·남해유배문학관</th><td>노도는 벽련마을에서 배로 건너가며 정기 배편 확인하지 못함(문의 055-860-8623, 남해군 문화 담당). 남해유배문학관은 남해읍에 있다 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>남해대교</td><td>Namhae Bridge</td></tr>
+        <tr><td>노량해전</td><td>Battle of Noryang</td></tr>
+        <tr><td>관음포 이충무공 유적(이락사)</td><td>Namhae Gwaneumpo Lee Chungmugong Relic (historic site) / Yirakssa Shrine <span class="tag">확인 필요</span></td></tr>
+        <tr><td>충렬사(남해)</td><td>Namhae Chungnyeolsa Shrine</td></tr>
+        <tr><td>사적</td><td>Historic Site</td></tr>
+        <tr><td>명승</td><td>Scenic Site</td></tr>
+        <tr><td>죽방렴</td><td>Jukbangnyeom (bamboo fish weir) — Jukbangnyeom Fishing Facility at Jijok Strait, Namhae</td></tr>
+        <tr><td>지족해협</td><td>Jijok Strait</td></tr>
+        <tr><td>국가중요어업유산</td><td>National Important Fisheries Heritage</td></tr>
+        <tr><td>세계중요농업유산</td><td>Globally Important Agricultural Heritage Systems (GIAHS)</td></tr>
+        <tr><td>독일마을</td><td>German Village</td></tr>
+        <tr><td>파독 광부·간호사</td><td>Korean miners and nurses dispatched to West Germany</td></tr>
+        <tr><td>다랭이마을(가천)</td><td>Gacheon Darangyi Village / Terraced Paddy Fields of Gacheon Village</td></tr>
+        <tr><td>금산</td><td>Geumsan Mountain</td></tr>
+        <tr><td>보리암</td><td>Boriam Hermitage</td></tr>
+        <tr><td>한려해상국립공원</td><td>Hallyeo Haesang National Park</td></tr>
+        <tr><td>상주은모래비치</td><td>Sangju Silver Sand Beach</td></tr>
+        <tr><td>유배</td><td>exile (banishment)</td></tr>
+        <tr><td>김만중</td><td>Kim Manjung</td></tr>
+        <tr><td>구운몽</td><td>The Cloud Dream of the Nine</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">‘Namhae Gwaneumpo Lee Chungmugong Relic’, ‘Jukbangnyeom Fishing Facility at Jijok Strait, Namhae’, ‘Terraced Paddy Fields of Gacheon Village’는 국가유산청·한국학중앙연구원 영문 설명에서 확인했다. 나머지는 공식 영문 표기(국가유산청·한국관광공사 영문 사이트)로 모두 확인하지 못해 해설 설명용이다 <span class="tag">확인 필요</span>.</p>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 노량해전은 언제, 어떤 전투였고 이순신은 어떻게 순국했나?</summary>
+    <p>1598년 음력 11월 18~19일 정유재란의 마지막 해전이다. 조·명 연합수군 200여 척이 철수하려는 일본 수군을 노량에서 막아 200여 척을 깨뜨렸고, 이순신은 관음포로 달아나는 적을 쫓다 탄환에 맞았다. 유언은 “싸움이 급하니 내 죽음을 알리지 마라”로 전한다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>2. 이락사와 남해 충렬사는 각각 무엇이고 어떤 관계인가?</summary>
+    <p>이락사는 순국지 관음포에 1832년 이항권이 세운 사당·유허비 자리이고, 충렬사는 유해를 처음 안치했다고 전하는 자리에 세운 사당이다. 유해는 1599년 2월 아산으로 옮겨져 충렬사에는 가묘만 남았다. 둘 다 1973년 6월 사적으로 지정되었다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>3. 죽방렴의 원리와 겹친 지정 네 가지는?</summary>
+    <p>참나무 말뚝과 대나무 발을 V자로 세워 밀물에 든 고기를 임통에 가둔다. 명승 제71호(2010), 국가중요어업유산 제3호(2015), 어살의 국가무형유산(2019), 세계중요농업유산(2025, 보도). (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>4. 파독은 언제 시작되었고 독일마을은 왜 생겼나?</summary>
+    <p>광부는 1963년 12월, 간호사는 1966년부터 서독으로 갔다. 독일마을은 귀국한 교포가 정착하도록 남해군이 만든 독일풍 마을이고, 파독전시관은 2014년 6월 28일 개관했다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>5. 가천 다랑이논은 무엇이 특별한가?</summary>
+    <p>가파른 바닷가 비탈에 곡선으로 100여 층 쌓은 계단식 논이며 2005년 명승(제15호)으로 지정되었다. 논배미가 작아 삿갓배미라고도 한다. 층수는 자료마다 다르다. (근거: 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>6. 금산의 옛 이름과 이름이 바뀐 전설은? 김만중은 언제 노도에 유배되었나?</summary>
+    <p>옛 이름은 보광산이다. 이성계가 기도하고 왕이 된 뒤 산이 비단에 싸인 듯하다 하여 금산으로 고쳤다는 전승이 있다. 김만중은 1689년 3월 노도로 유배되어 1692년 4월 그곳에서 세상을 떠났다고 보도되었다. (근거: 4절 금산 상자, 3절 주제 5)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문에 ‘확인’으로 적었다. 국가유산포털(heritage.go.kr)은 이번에 직접 열어 지정 내용을 확정하지 못했고, 한국민족문화대백과(encykorea)와 한국학중앙연구원 향토문화 자료를 기준으로 삼았다. 6절 운영 정보의 확인처는 그 표의 줄마다 적었다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>노량해전의 날짜·규모·전과·순국·유언</td><td><a href="https://encykorea.aks.ac.kr/Article/E0012716">한국민족문화대백과사전 ‘노량해전’</a> · <a href="https://dh.aks.ac.kr/sillokwiki/index.php/%EB%85%B8%EB%9F%89%EC%A7%80%EC%A0%84(%E9%9C%B2%E6%A2%81%E4%B9%8B%E6%88%B0)">조선왕조실록 위키 ‘노량지전’</a>(300여 척 보고)</td></tr>
+        <tr><td>관음포 이충무공 전몰유허: 지정일·이락파·유허비·이락사</td><td><a href="https://encykorea.aks.ac.kr/Article/E0004987">대백과 ‘남해 관음포 이충무공 유적’</a> · <a href="https://knnews.co.kr/news/articleView.php?idxno=1457896">경남신문(유언비 1998, 현판)</a></td></tr>
+        <tr><td>남해 충렬사: 유구 안치·1599년 이장·사당 연혁·사적 지정</td><td><a href="https://encykorea.aks.ac.kr/Article/E0012300">대백과 ‘남해 충렬사’</a></td></tr>
+        <tr><td>죽방렴: 지정·구조·1496년 기록·개소</td><td><a href="https://encykorea.aks.ac.kr/Article/E0069843">대백과 ‘남해 지족해협 죽방렴’</a> · <a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/%EB%82%A8%ED%95%B4_%EC%A7%80%EC%A1%B1%ED%95%B4%ED%98%91_%EC%A3%BD%EB%B0%A9%EB%A0%B4">한국학중앙연구원 향토문화</a></td></tr>
+        <tr><td>죽방렴 국가중요어업유산 제3호·세계중요농업유산</td><td><a href="https://m.go.seoul.co.kr/news/2025/07/09/20250709500271">서울신문(2025.7.9)</a> · <a href="https://www.etoday.co.kr/news/view/2486288">이투데이</a>(공식 원문 확인 필요)</td></tr>
+        <tr><td>가천 다랑이논: 지정·규모·역사·암수바위</td><td><a href="https://encykorea.aks.ac.kr/Article/E0069813">대백과 ‘남해 가천마을 다랑이논’</a></td></tr>
+        <tr><td>금산: 명승 제39호·해발·이름 유래·보리암</td><td><a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/남해_금산">한국학중앙연구원 향토문화 ‘남해 금산’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0023299">대백과 ‘보리암’</a></td></tr>
+        <tr><td>남해대교 개통·구조</td><td><a href="https://encykorea.aks.ac.kr/Article/E0012279">대백과(남해대교)</a> · <a href="https://theme.archives.go.kr/next/daily/viewMain.do?selectDay=20120622">국가기록원 오늘의 기록</a></td></tr>
+        <tr><td>파독 규모·송금·배경</td><td><a href="https://dh.aks.ac.kr/Korea100/wiki/index.php/%EB%82%98%EB%9D%BC_%EC%82%B4%EB%A6%AC%EA%B8%B0:_%ED%8C%8C%EB%8F%85_%EA%B4%91%EB%B6%80%EC%99%80_%EA%B0%84%ED%98%B8%EC%9B%90">한국학중앙연구원 Korea100 ‘파독 광부와 간호원’</a></td></tr>
+        <tr><td>독일마을·파독전시관</td><td><a href="https://m.go.seoul.co.kr/news/2014/01/24/20140124012011">서울신문(2014.1)</a> · <a href="https://knnews.co.kr/news/articleView.php?idxno=1443592">경남신문(2024 맥주축제·전시관 리뉴얼)</a> · <a href="https://weekly.khan.co.kr/article/201904151852381">주간경향(2019)</a></td></tr>
+        <tr><td>김만중과 노도</td><td><a href="https://knnews.co.kr/news/articleView.php?idxno=379944">경남신문 ‘서포 김만중과 남해 노도’</a> · <a href="https://m.go.seoul.co.kr/news/2013/12/28/20131228010005">서울신문(2013.12)</a> · <a href="https://encykorea.aks.ac.kr/Article/E0009082">대백과 ‘김만중’</a>(열람 못 함)</td></tr>
+        <tr><td>보리암·파독전시관 운영 정보</td><td>관광 안내 사이트 요약(출처 불일치, 6절에 확인처 표시)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. CC BY-SA 사진은 같은 조건으로 공유한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다. 파독전시관·노도·이락사 비각은 쓸 수 있는 사진을 찾지 못했다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>남해대교</td><td>Glabb</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Namhae_Bridge1.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>남해대교·노량대교 전경</td><td>Glabb</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Noryang_Bridge_and_Namhae_Bridge_aerial.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>관음포 이충무공 유적 전경</td><td>한국학중앙연구원(Academy of Korean Studies)/Namhae Yu</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Encykorea-%EB%82%A8%ED%95%B4_%EA%B4%80%EC%9D%8C%ED%8F%AC_%EC%9D%B4%EC%B6%A9%EB%AC%B4%EA%B3%B5_%EC%9C%A0%EC%A0%81_%EC%A0%84%EA%B2%BD.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>남해 충렬사 입구</td><td>한국학중앙연구원(Academy of Korean Studies)/Namhae Yu</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Encykorea-%EB%82%A8%ED%95%B4_%EC%B6%A9%EB%A0%AC%EC%82%AC_(1).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>지족해협 죽방렴</td><td>국가유산청(Korea Heritage Service)</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%82%A8%ED%95%B4_%EC%A7%80%EC%A1%B1%ED%95%B4%ED%98%91_%EC%A3%BD%EB%B0%A9%EB%A0%B4.gif">Wikimedia Commons</a></td></tr>
+        <tr><td>지족해협 죽방렴 원경</td><td>대한민국(Korea.net, 문화체육관광부)</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Namhae_Gun_County_03_(16078956974).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>독일마을 광장</td><td>Choi2451</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:German_Village_in_Namhae,_South_Korea_on_August_31st,_2019.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>독일마을 전경</td><td>대한민국(Korea.net, 문화체육관광부)</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Namhae_Gun_County_26_(16078953944).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>가천 다랑이논</td><td>국가유산청(Korea Heritage Service)</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%82%A8%ED%95%B4_%EA%B0%80%EC%B2%9C%EB%A7%88%EC%9D%84_%EB%8B%A4%EB%9E%91%EC%9D%B4_%EB%85%BC.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>가천마을</td><td>Choi2451</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Gacheon_Daraengi_Village,_Namhae_on_September_1st,_2019.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>금산 전경</td><td>RYU Cheol (Ryuch)</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Geumsan_of_Namhae,_Korea.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>보리암 쪽 산장에서 본 다도해</td><td>Choi2451</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Geumsan_Sanjang_in_Namhae,_Gyeongsangnam-do_on_September_1st,_2019.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>보리암 삼층석탑</td><td>국가유산청</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%B3%B4%EB%A6%AC%EC%95%94%EC%A0%84%EC%82%BC%EC%B8%B5%EC%84%9D%ED%83%91.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>상주은모래비치</td><td>Choi2451</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Sangju_Eunmorae_Beach.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 경남 남해</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
