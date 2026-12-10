@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="modern-history">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgv995c">
+<script src="../app/data.js?v=mxgv995c" defer></script>
+<script src="../app/app.js?v=mxgv995c" defer></script>
+<title>부산근현대역사관 — 관광가이드 교육자료 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 범어사 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">부산근현대역사관</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="modern-history">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">식민지 수탈 기관으로 지어진 건물과 한국은행 금고가 있던 건물이 왜 지금은 같은 이름의 ‘역사관’이 되었을까?</h1>
+  <p class="g-lede">머리 사진에서 건물의 모서리를 보자. 직각으로 꺾이지 않고 둥글게 돌아가는 이 모서리가 옛 동양척식주식회사 부산지점 건물, 지금의 별관을 알아보는 가장 쉬운 표지다. 가까이에는 옛 한국은행 부산본부, 지금의 본관이 있다. 이 사진에는 본관이 나오지 않는다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>별관: 1929년 동양척식주식회사 부산지점으로 지은 건물.</span></summary><p>1949년 미국공보원이 들어서고 1999년 부산시로 넘어왔다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>본관: 1963년 12월 완공한 옛 한국은행 부산 신청사.</span></summary><p>2013년 한국은행이 문현동으로 옮기고 2015년 부산시가 사들였다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1982년 3월 18일: 부산미국문화원 방화 사건이 일어난 날.</span></summary><p>당시 건물은 지금의 별관이다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>2023~2024: 별관이 2023년 3월 1일, 본관이 2024년 1월 5일 개관해 두 건물이 하나의 역사관이 되었다.</span></summary></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 부산근현대역사관은 식민지 수탈 기관과 중앙은행 건물이 부산의 근대·현대 도시사를 보여 주는 전시 공간으로 다시 쓰인 곳이다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 부산</p>
+  <h1>부산근현대역사관<small>은행 금고와 식민지 회사 건물이 부산의 근현대를 보여 주는 박물관이 되기까지</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1920" height="1590" alt="모서리가 둥글게 꺾인 밝은 회색 석조풍 2~3층 근대 건물과 아치형 창, 앞 화단">
+    <figcaption>모서리가 둥글게 꺾인 근대 건물. 옛 동양척식주식회사 부산지점 건물로, 지금은 부산근현대역사관 별관이다.
+      <span class="credit">사진: Boubloub · CC0 · 2024</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 내용이 다르거나 한 곳에서만 확인된 내용이라 단정하지 말아야 할 것, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 한 구역 안에서 두 건물이 걸어온 길로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">부산근현대역사관은 부산 중구 대청동에 있는, 부산광역시 직영 사업소가 운영하는 역사관이다. 두 건물로 이루어진다. <strong>본관</strong>은 옛 한국은행 부산본부 건물이고, <strong>별관</strong>은 옛 동양척식주식회사 부산지점이며 뒤에는 부산미국문화원으로 쓰인 건물이다. 본관은 3층 ‘근대도시 부산’, 4층 ‘현대도시 부산’ 두 상설전시실과 지하 금고미술관을 갖췄고, 별관은 도서관·아카이브·전시를 함께 두는 복합 문화공간이다. 이름이 비슷한 옛 ‘부산근대역사관’(2003~2021)은 지금의 별관 건물이었다. 손님이 두 이름을 섞어 부르는 일이 많으니 가이드가 먼저 정리해 준다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>부산 중구 대청동. 본관 대청로 112, 별관 대청로 104 <span class="tag">확인</span> 도시철도 1호선 중앙역 5번 출구에서 도보 약 7분</td></tr>
+        <tr><th scope="row">본관</th><td>옛 한국은행 부산본부(1963년 신청사). 부산시 문화재자료 제70호. 2024년 1월 5일 전면 개관</td></tr>
+        <tr><th scope="row">별관</th><td>옛 동양척식주식회사 부산지점(1929)·부산미국문화원. 부산광역시 기념물 제49호. 2023년 3월 1일 개관</td></tr>
+        <tr><th scope="row">운영 주체</th><td>부산광역시 부산근현대역사관 사업소(2022년 8월 신설)</td></tr>
+        <tr><th scope="row">관람</th><td>본관·별관 모두 무료, 09:00~18:00, 월요일 휴관</td></tr>
+        <tr><th scope="row">이름 정리</th><td>부산근대역사관(옛, 별관 건물) → 부산근현대역사관(현, 본관+별관). 2021년 5월 명칭 제정</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 주소와 개관 연도</h4>
+    <p>공식 길찾기는 본관 대청로 112, 별관 대청로 104로 나누어 적는다. 공식 홈페이지 방문 안내와 영문 소개는 대표 주소를 104(대청동2가)로 적는다. 개관 연도도 엇갈려 보인다. 본관은 2023년 12월 22일 1층·지하가, 12월 27일 2층 특별전시실이 먼저 열린 뒤 2024년 1월 5일 전면 개관했고, 별관은 2023년 3월 1일에 개관했다. ‘2023년 개관’이라는 말은 별관 또는 본관 부분 개방을 가리킨다. 본관의 전면 개관은 2024년으로 말한다.</p>
+  </div>
+
+  
+  <p class="col">용두산공원과 국제시장은 따로 자료가 있다. 역사관에서 대청로를 따라 중앙역 쪽으로 걸으면 도보권이므로 한 줄로만 이어 말한다.</p>
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">두 건물의 역사를 한 표에 함께 놓았다. 연도 앞의 ‘별’은 별관, ‘본’은 본관이다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">식민지기: 은행과 수탈 기관</th></tr>
+        <tr><td class="year">1909~1912 (본)</td><td>1909년 한국은행(대한제국) 설립, 부산 지점 예정. 1910년 4월 부산출장소 개설, 1912년 조선은행 부산지점 설립. 이때 르네상스식 건물이 세워졌다고 추정된다</td></tr>
+        <tr><td class="year">1929. 8. (별)</td><td>동양척식주식회사 부산지점 신관 건립·이전</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">광복과 전쟁, 미국문화원</th></tr>
+        <tr><td class="year">1945. 9. (별)</td><td>미군이 진주해 건물을 숙소로 사용 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1946~1948 (별)</td><td>1946년 2월 신한공사 부산지점 설치. 1948년 9월 소유권이 대한민국으로 넘어가고 미국이 무상 사용 시작</td></tr>
+        <tr><td class="year">1949. 5. (별)</td><td>부산미국공보원(USIS) 신관 개원. 공식 연혁은 전국 최초의 지역 복합문화공간으로 소개</td></tr>
+        <tr><td class="year">1950~1953</td><td>한국전쟁. (별) 공보원과 주한미대사관 시설로 사용. (본) 1950년 6월 한국은행 신설, 1953년 8월 중앙사무 종결·서울 환도</td></tr>
+        <tr><td class="year">1957. 11. (별)</td><td>부산미국문화원으로 개칭</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">새 청사와 방화 사건</th></tr>
+        <tr><td class="year">1963. 12. (본)</td><td>신청사 완공(12월 28일), 30일 업무 개시</td></tr>
+        <tr><td class="year">1971·1978 (본)</td><td>1971년 증축, 1978년 개수</td></tr>
+        <tr><td class="year">1982. 3. 18. (별)</td><td>부산미국문화원 방화 사건</td></tr>
+        <tr><td class="year">1984~1998 (별)</td><td>1984년 2층에 부산미국영사관, 아메리칸센터로 개칭. 1996년 10월 아메리칸센터 철수, 1998년 7월 영사관 폐쇄</td></tr>
+        <tr class="era silla"><th colspan="2" scope="colgroup">환수와 역사관</th></tr>
+        <tr><td class="year">1999 (별)</td><td>4월 미국에서 기획재정부로 반환, 6월 부산시로 소유권 이관</td></tr>
+        <tr><td class="year">2001. 5. (별)</td><td>부산광역시 지정기념물 제49호</td></tr>
+        <tr><td class="year">2003. 7. (별)</td><td>부산근대역사관 개관(2002년 5월부터 개보수)</td></tr>
+        <tr><td class="year">2002~2013 (본)</td><td>2002년 한국은행 부산본부로 명칭 변경. 2013년 7월 문현동 신청사로 이전. 2013년 9월 부산시 문화재자료 제70호</td></tr>
+        <tr><td class="year">2015~2022 (본)</td><td>2015년 11월 부산시 매입 계약. 2018년 기본계획, 2022년 12월 1단계 준공</td></tr>
+        <tr><td class="year">2021~2023 (별)</td><td>2021년 부산근대역사관 휴관·명칭 제정(5월), 내부 리모델링 2020년 3월~2022년 12월. 2023년 3월 1일 별관 개관</td></tr>
+        <tr><td class="year">2023~2024 (본)</td><td>2023년 12월 22일 부분 개방, 2024년 1월 5일 전면 개관</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 미군 부대, 개관 지연 사유</h4>
+    <p>1945년 9월 건물을 쓴 미군을 한국민족문화대백과사전은 24사단으로, 부산시 공식 연혁은 제24군단 6사단으로 적는다. 부대 이름은 말하지 않고 ‘미군’으로만 말하는 편이 안전하다. 본관의 개관이 늦어진 이유로는 기둥과 보의 균열 보수가 언론 보도에 언급된다 <span class="tag">확인</span>.</p>
+  </div>
+
+  <h3 id="s2-1">식민지기의 두 건물: 은행과 동척</h3>
+  <p class="col"><strong>무엇이:</strong> 개항 이후 부산 대청동 일대에 금융·식민 행정 기관이 모여들었다. 1912년 조선은행 부산지점이 서고, 1929년 동양척식주식회사 부산지점이 새 건물로 옮겼다. <strong>왜:</strong> 자료에 이유가 따로 적혀 있지는 않다. 은행과 토지·이민 사업 기관이 부산항 가까운 대청동에 함께 자리 잡았다는 사실만 말한다. 동척의 부산지점 구체 실적은 이번 조사에서 확인하지 못했다. <strong>지금 남은 것:</strong> 별관 건물 자체와 2023년 복원한 1층 귀빈 응접실의 천장 몰딩·등기구, 2층에서 천장을 열어 드러낸 1929년 철골이다.</p>
+
+  <h3 id="s2-2">광복과 전쟁: 별관이 미국의 공간이 되다</h3>
+  <p class="col"><strong>무엇이:</strong> 광복 직후 미군이 동척 건물을 숙소로 썼고, 1948년 소유권이 대한민국으로 넘어온 뒤에도 미국이 무상으로 사용했다. 1949년에는 미국공보원이 되어 도서관·강연·영화를 갖춘 복합문화공간으로 개원했다. <strong>왜:</strong> 미국의 부산 공보·문화 활동 거점이 된 것으로, 상세한 사정은 자료에서 확인하지 못했다 <span class="tag">확인 필요</span>. <strong>지금 남은 것:</strong> 건축은 미국문화원 시기에 2층에서 3층으로 증축된 구조이고, 2층 ‘대청마루’ 전시가 이 건물의 변천을 소개한다.</p>
+
+  <h3 id="s2-3">1963년 신청사: 본관이 서다</h3>
+  <p class="col"><strong>무엇이:</strong> 한국은행 부산지점은 1963년 12월 신청사를 완공해 업무를 시작했다. 한국전쟁 중 부산이 피란수도였던 시기에는 한국은행 중앙사무가 부산에 있었다. <strong>왜:</strong> 신청사를 지은 구체적 사유는 자료에서 확인하지 못했다 <span class="tag">확인 필요</span>. <strong>지금 남은 것:</strong> 지하 금고, 한국은행 아카이브실, 그리고 건물 자체다. 신청사의 건축가는 자료마다 표기가 다르다(3절 note).</p>
+
+  <h3 id="s2-4">1999~2024: 환수에서 역사관으로</h3>
+  <p class="col"><strong>무엇이:</strong> 1999년 별관이 부산시로 돌아왔고, 2003년 부산근대역사관으로 문을 열었다. 2013년 한국은행이 이전하자 시는 본관 건물을 사들여 역사관에 합치기로 했다. <strong>왜:</strong> 별관은 이미 역사관이었고, 본관은 문화재자료로 지정된 건물이라 허물지 않고 합치는 방식을 택했다. 사업비는 271억 원(국비 70억, 시비 201억)으로 소개된다. <strong>지금 남은 것:</strong> 두 건물이 하나의 이름 아래 상설전시실·서가·금고미술관을 나눠 맡는 구조다. 본관 용도 변경은 문화재위원회 심의가 필요했다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 동양척식주식회사는 무엇을 했나</h3>
+  <p class="col">별관의 첫 주인이다. 손님이 건물 앞에서 가장 먼저 묻는 질문이기도 하다. 한국민족문화대백과사전은 이 회사를 한일 공동 출자의 반관반민 국책회사로 설명한다. 아래 표는 그 백과의 내용이다. 부산지점의 활동은 백과 항목에 없고, 별관 공식 소개가 ‘부산의 토지·수탈 거점’이라고만 적는다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">설립</th><td>1908년 8월 법 공포, 12월 도쿄 창립총회, 1909년 1월 경성 본점 업무 개시</td></tr>
+        <tr><th scope="row">자본</th><td>1,000만 원(20만 주). 한국 정부가 토지로 6만 주를 현물 출자</td></tr>
+        <tr><th scope="row">사업</th><td>설립 때는 농업 경영, 토지 매매·임차, 이주민 모집, 척식자금. 1917년 법 개정 뒤 금융 중심. 전시에는 투자 지주회사 성격</td></tr>
+        <tr><th scope="row">토지</th><td>1913년 말 합계 64,859.1정보(출자지 17,712.9, 매수지 47,146.2)</td></tr>
+        <tr><th scope="row">일본인 이민</th><td>1911~1927년 17차례 계획, 실제로는 약 4,000호·약 1만 명으로 목표에 못 미쳤다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">정리하면 동척은 토지를 모으고 이민을 보내고 돈을 빌려주는 일을 함께 했다. 해설에서는 숫자를 줄이고 “한국 정부가 땅으로 낸 출자금으로 만든 회사가 토지 사업을 벌였다”는 구조를 한 문장으로 말하면 충분하다. 1926년 나석주의 경성 지점 투탄은 2차 요약 자료에만 나오고 원문을 읽지 못해 쓰지 않는다 <span class="tag">확인 필요</span>.</p>
+  <div class="note col">
+    <h4>같은 건물, 다른 이야기: 동척 건물과 한국은행 건물</h4>
+    <p>손님이 “동척 건물이 어느 쪽이냐”고 물으면 별관(대청로 104)이라고 답한다. 본관(대청로 112)은 한국은행이다. 한국민족문화대백과의 ‘부산근대역사관’ 항목이 별관을 설명하고, 그 항목의 층별 전시 설명은 옛 근대역사관 시절 구성이라 지금과 다르다.</p>
+  </div>
+
+  <h3 id="s3-2">주제 2. 미국문화원과 1982년 방화 사건</h3>
+  <p class="col">평가는 붙이지 않고 사실 관계만 정리한다. 건물의 역사에서 가장 민감한 대목이므로 손님이 물으면 아래 항목 안에서만 답한다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">날짜</th><td>1982년 3월 18일. 오후 2시경으로 보도되었다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">장소</th><td>당시 부산미국문화원, 지금의 별관 건물</td></tr>
+        <tr><th scope="row">동기로 설명되는 것</th><td>1980년 광주민주화운동 때 미국이 신군부의 군 동원을 용인했다는 인식, 1981년 2월 전두환 방미 뒤 미국이 군사정권을 비호한다는 비판(한국민족문화대백과)</td></tr>
+        <tr><th scope="row">주도</th><td>부산 지역 대학생들. 배후로 지목된 인사가 따로 검거되었다</td></tr>
+        <tr><th scope="row">피해</th><td>도서관에서 공부하던 동아대 학생 1명 사망. 부상 3명은 경향신문 보도에만 나온다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">재판</th><td>1982년 8월 선고. 형량은 최하 집행유예부터 최고 사형까지였고, 1983년 국민화합조치로 사형이 감형되었다(한국민족문화대백과)</td></tr>
+        <tr><th scope="row">여파</th><td>수사 과정에서 원주교구 인사가 구속되어 천주교 탄압 논란이 일었고, 김수환 추기경이 항의했다</td></tr>
+        <tr><th scope="row">그 뒤 건물</th><td>1984년 영사관 입주, 1996년 아메리칸센터 철수, 1999년 반환</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 사건 시기와 형량</h4>
+    <p>한국민족문화대백과사전과 부산시 공식 연혁은 1982년 3월 18일로 쓴다. 한 보도는 ‘1982년 2월’이라고 적었는데 오기로 보인다. 재판 결과도 매체마다 다르다. 경향신문은 주도자 가운데 사형 2명, 무기 2명으로 요약하고 1988년 20년 감형까지 적지만 단일 매체이고, 백과는 형량 범위와 1983년 감형을 적는다. 해설에서는 날짜와 사망자 1명, 건물 위치만 말하고 형량은 생략한다.</p>
+  </div>
+  <p class="col">백과는 이 사건을 두 갈래로 서술한다. 미국에 대한 항거라는 평가와, 폭력으로 무고한 사람이 희생되었다는 비판이 모두 있다. 가이드가 어느 한쪽을 대신 정하지 않고 “평가가 갈리는 사건”이라고 전한 뒤 사실만 말한다. 현재 별관의 사건 관련 전시 범위는 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s3-3">주제 3. 은행 건물이 역사관이 되기까지</h3>
+  <p class="col">본관은 1963년에 한국은행이 새로 올린 청사다. 한국은행 부산본부는 2013년 7월 22일 문현동으로 옮겼고, 건물은 같은 해 9월 문화재자료 제70호가 되었다. 2015년 11월 부산시가 매입 계약을 맺었고 2018년 3월 기본계획, 2022년 12월 1단계 준공을 거쳤다. 2023년 12월 22일 1층 열린문화공간과 지하 금고미술관이, 27일 2층 특별전시실이 먼저 열렸고, 2024년 1월 3일 개관식, 5일 전면 개관으로 마무리되었다. 지하 1층·지상 6층, 부지 5,146㎡로 소개된다.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 건축가 표기, 본관 연면적, 3층 설명</h4>
+    <p><strong>건축가</strong>는 공식 영문 연혁이 이천승·홍순오로 적는데, 다른 기사는 홍순호로 쓴다(오/호 표기 충돌). 이름을 말해야 한다면 이천승만 말한다. <strong>본관 연면적</strong>은 부산시 영문 보도자료가 977㎡로 적었지만 층수에 비해 너무 작아 오기로 보이고, 다른 기사는 6,322㎡·9,077㎡로 쓴다. 연면적은 쓰지 않는다. <strong>3층 전시</strong>도 공식 국문은 ‘개항 이후 도시 형성·생활상’, 영문 보도자료는 ‘식민지기와 독립운동’으로 설명한다. 소주제는 국문 공식 전시 안내를 따른다.</p>
+  </div>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col"></th><th scope="col">본관</th><th scope="col">별관</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">옛 용도</th><td>한국은행 부산본부(조선은행 부산지점 이어짐)</td><td>동양척식주식회사 부산지점, 부산미국문화원</td></tr>
+        <tr><th scope="row">지금 건물</th><td>1963년 신청사</td><td>1929년 신관, 미국문화원 때 3층으로 증축 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">주소</th><td>대청로 112</td><td>대청로 104</td></tr>
+        <tr><th scope="row">지정</th><td>부산시 문화재자료 제70호(2013)</td><td>부산시 기념물 제49호(2001)</td></tr>
+        <tr><th scope="row">개관</th><td>2024년 1월 5일</td><td>2023년 3월 1일</td></tr>
+        <tr><th scope="row">지금 볼 것</th><td>3·4층 상설전시, 금고미술관, 아카이브실, 카페, 기념품샵</td><td>주제 서가, 2층 ‘대청마루’ 건물사 전시, 복원 응접실 천장</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-4">주제 4. 층별 상설 전시 구성</h3>
+  <p class="col">전시 구성은 공식 안내(2024년 3월 갱신) 기준이다. 대표 유물 목록은 공식 페이지에 없어 건물 자체와 층별 소주제를 중심으로 안내한다.</p>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">위치</th><th scope="col">구성</th><th scope="col">해설에 붙일 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>본관 지하 1층</td><td>금고미술관(옛 금고를 쓴 현대미술). 전시 일정에 따라 바뀐다</td><td>은행 건물이었다는 증거(2절 1963년 신청사)</td></tr>
+        <tr><td>본관 1층</td><td>열린문화공간(안내·카페테리아·기념품샵·물품보관함), 한국은행 아카이브실</td><td>한국은행 부산본부와 화폐사</td></tr>
+        <tr><td>본관 중2층</td><td>어린이체험실 ‘들락날락’(회차 예약)</td><td>가족 손님에게만 안내</td></tr>
+        <tr><td>본관 2층</td><td>기획전시실</td><td>2026년 11월 27일부터 2027년 3월 1일까지 〈객주, 장사의 시대〉</td></tr>
+        <tr><td>본관 3층</td><td>제1상설 ‘근대도시 부산’: 관문을 열다, 달라진 부산, 근대의 시공간, 부산항의 변천, 근대를 향한 발걸음</td><td>개항과 부산항(2절 식민지기)</td></tr>
+        <tr><td>본관 4층</td><td>제2상설 ‘현대도시 부산’: 생존과 희망의 도시, 약진하는 부산과 사람들, 부산 민주화 불꽃 속으로</td><td>피란수도, 경공업, 4·19와 부마항쟁</td></tr>
+        <tr><td>본관 5층·옥상</td><td>수장고(비공개), 옥상 정원</td><td>안내하지 않음</td></tr>
+        <tr><td>별관 1층</td><td>특별서가·부산서가 등 주제별 서가, 정보검색대</td><td>1929년 응접실 천장 복원</td></tr>
+        <tr><td>별관 2층</td><td>종합·문학 서가, ‘대청마루’ 건물 변천 전시</td><td>동척→미국문화원→역사관(2절)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">아래 사진 세 장은 부산관광아카이브가 역사관 소개 사진으로 올린 2024년 실내 사진이다. 본관인지 별관인지는 출처에 적혀 있지 않아 건물은 정하지 않고, 사진이 보여 주는 장면만 설명한다.</p>
+  <figure>
+    <img src="photos/gallery-1963.jpg" width="1400" height="934" loading="lazy" alt="파란 벽과 노란 연표 패널에 1963이 크게 적힌 전시실, 유리 진열장과 바닥의 자루 더미">
+    <figcaption>파란 벽과 노란 연표 패널에 ‘1963’이 크게 적힌 전시실. 유리 진열장과 바닥에 쌓은 자루 더미가 보인다. 이 사진이 어느 건물인지는 출처에 없다.
+      <span class="credit">사진: 제작 (주)써머트리; 발행 부산광역시, 부산관광공사 · 공공누리 제1유형 · 2024</span></figcaption>
+  </figure>
+  <div class="pair">
+    <figure>
+      <img src="photos/war-gallery.jpg" width="1400" height="934" loading="lazy" alt="어두운 전시 공간, 벽에 전쟁의 포화 속에서라는 글자가 보이는 영상 벽과 세로 안내판">
+      <figcaption>어두운 전시 공간. 벽의 영상에 ‘전쟁의 포화 속에서’라는 글자가 보인다. 한국전쟁 시기를 다루는 대목으로 읽힌다.
+        <span class="credit">사진: 제작 (주)써머트리; 발행 부산광역시, 부산관광공사 · 공공누리 제1유형 · 2024</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/goods-display.jpg" width="1400" height="933" loading="lazy" alt="집 모양 진열대에 신발과 생활용품, 벽에 옛 광고 그림과 호랑이 그림 둥근 간판">
+      <figcaption>집 모양 진열대에 신발과 생활용품을 놓은 전시. 벽에는 옛 광고 그림과 호랑이 그림 둥근 간판이 보인다.
+        <span class="credit">사진: 제작 (주)써머트리; 발행 부산광역시, 부산관광공사 · 공공누리 제1유형 · 2024</span></figcaption>
+    </figure>
+  </div>
+  <figure>
+    <img src="photos/media-room.jpg" width="1400" height="933" loading="lazy" alt="어두운 방 정면에 초록 잎이 크게 비치는 영상 화면과 그 앞 벤치에 선 사람">
+    <figcaption>어두운 방 정면의 큰 영상 화면에 초록 잎이 비친다. 앞 벤치에서 관람객이 영상을 본다.
+      <span class="credit">사진: 제작 (주)써머트리; 발행 부산광역시, 부산관광공사 · 공공누리 제1유형 · 2024</span></figcaption>
+  </figure>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">별관에서 본관으로 가는 순서를 <strong>가정</strong>했다. 두 건물의 관람 순서를 정한 공식 동선은 찾지 못했다 <span class="tag">확인 필요</span>. 별관을 먼저 두는 까닭은 건물의 이야기가 별관(1929)에서 본관(1963)으로 연대순이고, 시간이 모자라면 별관을 짧게 줄이기 쉽기 때문이다. 층별 소요 시간은 블로그형 90분 동선 예시를 참고한 것이다(3층 35분, 4층 30분, 금고 15분, 아카이브 5분 <span class="tag">확인</span>).</p>
+
+  <h3 id="s4-1">① 별관 앞 길가</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 머리 사진 속 둥글게 꺾인 모서리와 아치형 창.</li>
+    <li><strong>이어지는 이야기:</strong> 1929년 동척 부산지점 건물, 두 이름 정리(1절, 2절).</li>
+    <li><strong>다음 자리로:</strong> “이 건물은 처음엔 땅과 돈을 다루는 회사였는데, 안으로 들어가면 지금은 책이 가득한 공간입니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 별관 1층 서가와 응접실 천장</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 주제별 서가, 옛 귀빈 응접실에 복원한 천장 몰딩과 등기구.</li>
+    <li><strong>이어지는 이야기:</strong> 1929년 건물 복원, 미국공보원이 연 도서관(2절, 3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “위층에서는 이 건물이 어떻게 바뀌어 왔는지 그 자체를 전시합니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 별관 2층 ‘대청마루’와 노출 철골</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 천장을 열어 드러낸 1929년 철골, 건물 변천 소전시.</li>
+    <li><strong>이어지는 이야기:</strong> 동척→미국공보원→미국문화원→영사관→역사관(2절). 1982년 방화 사건은 손님이 물을 때만 3절 주제 2의 사실 관계 안에서 답한다.</li>
+    <li><strong>다음 자리로:</strong> “이제 가까이에 있는 옛 한국은행 건물로 갑니다. 쉬어 갈 카페도 그 건물 1층에 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 본관 1층 열린문화공간</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 안내 데스크, 카페테리아, 기념품샵, 한국은행 아카이브실.</li>
+    <li><strong>이어지는 이야기:</strong> 한국은행 부산지점, 1963년 신청사, 2013년 이전과 2015년 매입(2절).</li>
+    <li><strong>다음 자리로:</strong> “위로 올라가면 부산이 항구가 된 이야기가 3층에서, 피란수도가 된 이야기가 4층에서 이어집니다.”</li>
+  </ul>
+  <div class="pair">
+    <figure>
+      <img src="photos/cafe.jpg" width="1400" height="784" loading="lazy" alt="높은 천장과 노출 배관 아래 긴 바와 테이블이 놓인 카페 공간과 화분">
+      <figcaption>높은 천장과 노출 배관 아래 긴 바와 테이블을 둔 카페 공간. 본관 1층 카페테리아와 같은 곳인지는 출처에 적혀 있지 않다.
+        <span class="credit">사진: 제작 (주)써머트리; 발행 부산광역시, 부산관광공사 · 공공누리 제1유형 · 2024</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/museum-shop.jpg" width="1400" height="933" loading="lazy" alt="BUSANO SHOP 간판 아래 모자와 컵, 옷을 진열한 나무 선반">
+      <figcaption>‘BUSANO SHOP’ 간판 아래 모자·컵·옷을 진열한 나무 선반. 공식 안내에는 본관 1층에 기념품샵이 있다고 나온다.
+        <span class="credit">사진: 제작 (주)써머트리; 발행 부산광역시, 부산관광공사 · 공공누리 제1유형 · 2024</span></figcaption>
+    </figure>
+  </div>
+
+  <h3 id="s4-5">⑤ 본관 3층 ‘근대도시 부산’</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 개항과 부산항, 달라진 도시의 모습을 다룬 전시. 소주제는 ‘관문을 열다’부터 ‘근대를 향한 발걸음’까지.</li>
+    <li><strong>이어지는 이야기:</strong> 식민지기의 두 건물, 동척이 모은 토지와 이민(2절, 3절 주제 1). 3층 설명은 자료마다 달라 국문 공식 소주제를 따른다(3절 note).</li>
+    <li><strong>다음 자리로:</strong> “근대가 끝나고 전쟁이 시작되면 부산은 임시 수도가 됩니다. 한 층 더 올라가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 본관 4층 ‘현대도시 부산’</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 피란수도, 다방 문화, 1960~70년대 경공업, 4·19와 부마항쟁을 다루는 전시(영문 보도자료 설명). 소주제는 ‘생존과 희망의 도시’ 등 세 가지.</li>
+    <li><strong>이어지는 이야기:</strong> 한국전쟁 중 한국은행 중앙사무가 부산에 있었던 일(2절), 1982년 미국문화원 사건이 놓인 시대(3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “마지막으로 이 건물이 은행이었다는 가장 분명한 증거, 지하 금고로 내려갑니다.”</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 본관 지하 금고미술관</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 옛 은행 금고 공간을 쓴 현대미술 전시. 전시 일정에 따라 바뀐다.</li>
+    <li><strong>이어지는 이야기:</strong> 은행 건물이 역사관이 되기까지, 용도 변경 심의(3절 주제 3).</li>
+    <li><strong>마무리:</strong> “식민지 시기 수탈 기관과 한국은행이 부산 중구 한 구역에 있었고, 그 두 건물이 이제는 부산 시민이 자기 도시의 근현대를 읽는 공간이 되었습니다.” 이어서 대청로를 따라 용두산공원과 국제시장으로 걸어가는 일정이면 “이 길이 중앙역 쪽으로 이어집니다”라고 한 줄만 연결한다(별도 자료).</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “식민지 수탈 기관으로 지어진 건물과 한국은행 금고가 있던 건물이 왜 지금은 같은 이름의 ‘역사관’이 되었을까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>별관은 1929년 동양척식주식회사 부산지점으로 지어졌고 광복 뒤 미국공보원·미국문화원으로 쓰이다 1999년 부산시로 돌아와 2003년 부산근대역사관이 되었다. 본관은 1963년 한국은행 신청사였다가 2013년 한국은행이 이전하자 2015년 부산시가 사들였다. 시는 두 건물을 하나의 근현대 역사관으로 합쳐 2023년 별관, 2024년 본관을 열었다. (근거: 2절, 3절 주제 3)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여기가 부산근현대역사관입니다. 눈앞의 둥근 모서리 건물과 가까이의 큰 건물, 두 건물이 한 역사관입니다. 한쪽은 일제강점기에 땅과 돈을 다루던 동양척식주식회사 부산지점이고, 다른 쪽은 한국은행 부산본부였습니다. 이름도 이야기도 전혀 다른 두 건물이 어떻게 한 박물관이 되었는지 오늘 걸으면서 보겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“지금 보시는 이 모서리가 둥근 건물이 별관입니다. 1929년에 동양척식주식회사 부산지점으로 지은 건물입니다. 동척은 한국 정부가 땅으로 출자한 돈으로 만든 한일 합작 국책회사였고, 토지 사업과 일본인 이주를 맡았습니다. <span class="tag">줄일 때 생략</span> 일본인 이민은 목표에 못 미쳐 실제로는 약 1만 명 정도였다고 합니다.</p>
+    <p>광복이 되자 미군이 이 건물을 숙소로 썼고, 1949년에는 미국공보원이 되어 도서관과 문화 행사를 하는 곳으로 바뀌었습니다. 이름은 나중에 부산미국문화원이 되었습니다. 1982년 3월에는 이곳에서 방화 사건이 일어났고 학생 한 명이 숨졌습니다. 이 사건은 평가가 엇갈리는 만큼 사실만 말씀드리겠습니다. <span class="tag">줄일 때 생략</span> 1999년 건물이 부산시로 돌아왔고, 2003년 부산근대역사관으로 열었습니다.</p>
+    <p>옆의 큰 건물은 본관입니다. 한국은행 부산본부 건물로 1963년 12월에 새로 지었습니다. 한국전쟁 때는 부산이 임시 수도라서 한국은행 중앙사무가 부산에 있었다고 합니다. 2013년 한국은행이 문현동으로 옮기자 부산시가 건물을 사들였고, 2024년 1월 정식으로 문을 열었습니다.</p>
+    <p><span class="tag">줄일 때 생략</span> 본관 3층은 개항 이후 근대 도시 부산, 4층은 피란수도에서 민주화까지의 현대 도시 부산을 다룹니다. 지하에는 옛 은행 금고를 미술관으로 쓰고 있습니다.</p>
+    <p>정리하면, 수탈의 거점이었던 건물과 한국의 중앙은행 건물이 나란히 시민의 역사 공간이 된 곳입니다. 입장은 무료입니다.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>동척 건물은 어느 쪽인가요?</td><td>별관(대청로 104)입니다. 본관은 옛 한국은행입니다.</td><td>다른 용도로도 쓰였나요? → 1949년부터 미국공보원, 1957년부터 미국문화원, 1984년부터 영사관이 함께 들어섰다.</td></tr>
+        <tr><td>방화 사건 현장인가요?</td><td>당시 부산미국문화원이던 지금의 별관 건물입니다. 1982년 3월 18일 일어났고 학생 한 명이 숨졌습니다.</td><td>사건의 흔적이 전시되나요? → 별관 2층 건물사 소전시의 범위는 확인하지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>무료인가요?</td><td>본관·별관 모두 무료입니다.</td><td>특별전도요? → 무료 안내가 많지만 전시별로 공지가 다르다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>얼마나 걸리나요?</td><td>공식 권장 시간은 없다.</td><td>대략은요? → 블로그형 예시는 약 90분이다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>한국은행 금고를 볼 수 있나요?</td><td>지하 금고미술관에서 현대미술 전시를 볼 수 있습니다.</td><td>돈이 보관된 금고인가요? → 지금은 미술 전시 공간이다. 전시 일정에 따라 바뀐다.</td></tr>
+        <tr><td>식사나 카페는요?</td><td>본관 1층에 카페테리아가 있습니다.</td><td>도시락은요? → 관내 음식물 반입은 금지다.</td></tr>
+        <tr><td>용두산공원·국제시장과 가깝나요?</td><td>같은 대청로 쪽 도보권이지만 별도 자료로 안내한다.</td><td>백제병원은요? → 옛 백제병원(국가등록문화재 제647호)은 중구가 아니라 동구 초량동에 있다 <span class="tag">확인</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">부산과 비교할 만한 이야기는 이 장소 안에서 이미 충분하다. 다른 도시와의 비교는 근거 자료가 없어 하지 않는다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">예정 시간은 블로그형 90분 동선 예시를 바탕으로 한 <strong>가정</strong>이다. 손님이 두 건물을 모두 보는 90분을 기본으로 하고, 20분을 줄인 70분(별관 짧게)을 함께 준비한다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 90분(가정)</th><th scope="col">20분 단축, 70분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤→⑥→⑦</td><td>①→③→⑤→⑥. 서가(②)·1층(④)·금고(⑦)는 지나가며 보고 생략</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>① 별관 앞에서 한 번, ⑤ 본관 3층에서 이어서</td><td>① 앞에서 ‘줄일 때 생략’을 뺀 해설을 한 번에</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>일본인 이민 숫자, 1999년 반환, 층별 소주제 이름, 1982년 방화 사건(손님이 물으면 사실만)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <p class="col">식민지 수탈과 방화 사건은 손님의 국적과 반응에 따라 말의 무게를 달리한다. 일본인 손님에게는 동척을 질책하듯 말하지 않고 구조(출자·토지·이민)와 현재 건물의 쓰임을 사실로 말한다. 미국 손님에게는 방화 사건을 먼저 꺼내지 않고, 물으면 날짜·장소·피해 같은 사실 범위에서 답한다. 이것은 가이드 판단 수준의 안내이며 공식 지침은 아니다.</p>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>일본 손님</td><td>별관 ①②③</td><td>1929년 건물과 복원 응접실, 광복 뒤 쓰임 변화. 동척은 사실 위주로 짧게</td></tr>
+        <tr><td>미국 손님</td><td>별관 ③, 본관 ⑥</td><td>1949년 미국공보원, 한국전쟁기 부산. 방화 사건은 물을 때만 사실로</td></tr>
+        <tr><td>역사에 관심</td><td>⑤ 본관 3층, ⑥ 4층</td><td>개항, 피란수도, 4·19와 부마항쟁</td></tr>
+        <tr><td>가족·아이</td><td>④ 본관 1층, 중2층 ‘들락날락’</td><td>건물이 은행이었던 이야기, 체험실 회차 예약</td></tr>
+        <tr><td>짧은 일정</td><td>① 별관 앞과 ⑤ 본관 3층</td><td>두 건물이 한 역사관이 된 이야기 한 줄</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천</h3>
+  <ul class="col">
+    <li>전용 주차장이 없다. 인근 용두산공원 공영주차장을 이용하라고 안내된다. 대형 차량의 하차 위치는 사전에 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>재집결 장소는 공식 근거가 없다. <strong>가정:</strong> 본관 1층 열린문화공간(안내 데스크 앞). 방문 전에 현장에서 다시 정한다 <span class="tag">확인 필요</span>.</li>
+    <li>우천 시 두 건물이 모두 실내라 일정 변경이 적다. 두 건물 사이를 오가는 짧은 길만 우산을 준비한다.</li>
+    <li>혼잡 시간대와 단체 대기 방식은 공식 자료를 찾지 못했다 <span class="tag">확인 필요</span>. 단체 해설 신청은 전시팀 번호로 문의한다.</li>
+    <li>화장실 위치는 공식 페이지에 없다 <span class="tag">확인 필요</span>. 별관 1층에는 엘리베이터가 있다.</li>
+    <li>전관 금연, 음식물 반입 금지. 플래시·삼각대·셀카봉·상업 촬영은 금지된다. 안내견 외 반려동물은 입장할 수 없다.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">관람 시간</th><td>09:00~18:00, 입장 마감 17:00</td><td>부산근현대역사관 홈페이지·관람 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">휴관</th><td>매주 월요일, 1월 1일. 월요일이 공휴일이면 다음 날. 명절 연휴·수능일 등은 별도 공지</td><td>관람 안내, 공지 게시판</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">입장료</th><td>본관·별관 무료. 특별전은 전시별 공지 <span class="tag">확인 필요</span></td><td>관람 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">교통</th><td>1호선 중앙역 5번 출구 도보 약 7분, 남포역 1번 출구 약 12분. 버스 정류장 ‘국제시장·부산근대역사관’</td><td>길찾기 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">주차</th><td>전용 주차장 없음. 용두산공원 공영주차장</td><td>길찾기 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">도슨트·예약</th><td>상설전시 사전예약. 2026년 10월 기준 10:30, 14:00. 단체 기준 인원은 명시 없음 <span class="tag">확인 필요</span></td><td>공지 게시판, 예약 사이트</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">어린이체험</th><td>‘들락날락’ 사전예약, 7회차(09:30~17:50), 시작 20분 뒤 입장 불가</td><td>관람 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">문의</th><td>대표 051-607-8000, 본관 8002, 별관 8001, 전시팀 8041(본관 해설)</td><td>각 안내 페이지</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">현재 제한</th><td>별관 1층 로비·부산서가 일부는 2026년 11월 26일~12월 6일 행사로 제한되었다. 해제 여부는 확인 못 함 <span class="tag">확인 필요</span></td><td>공지 게시판</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">특별전</th><td>〈객주, 장사의 시대〉 2026년 11월 27일~2027년 3월 1일, 본관 2층</td><td>공지 게시판</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">공사나 휴관 공지는 2026년 9월 21일부터 12월 1일 사이 공지 첫 쪽에서 찾지 못했다. 방문 직전에 공지를 다시 본다.</p>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>부산근현대역사관</td><td>Busan Modern &amp; Contemporary History Museum (BMCHM)</td></tr>
+        <tr><td>본관 · 별관</td><td>Main Building · Annex Building</td></tr>
+        <tr><td>동양척식주식회사</td><td>Oriental Development Company</td></tr>
+        <tr><td>한국은행 부산본부</td><td>Bank of Korea Busan Headquarters</td></tr>
+        <tr><td>부산미국문화원</td><td>American Cultural Center · USIS (United States Information Service)</td></tr>
+        <tr><td>부산광역시 지정기념물 제49호</td><td>Busan Metropolitan City Monument No.49</td></tr>
+        <tr><td>부산시 문화재자료 제70호</td><td>Cultural Heritage Resources No.70</td></tr>
+        <tr><td>상설전시실 1·2</td><td>Permanent Exhibition Hall 1 · 2</td></tr>
+        <tr><td>특별(기획)전시실</td><td>Special Exhibition Hall</td></tr>
+        <tr><td>금고미술관</td><td>Vault Art Museum</td></tr>
+        <tr><td>어린이체험실</td><td>Interactive Kids’ Zone</td></tr>
+        <tr><td>피란수도</td><td>Wartime provisional capital</td></tr>
+        <tr><td>식민지기 · 일제강점기</td><td>Japanese colonial period</td></tr>
+        <tr><td>방화 사건</td><td>Arson attack on the U.S. cultural center</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 미국문화원 영문 호칭</h4>
+    <p>공식 영문 연혁은 ‘Busan American Council/Center’처럼 적고, 영문 위키는 사건 이름을 ‘Busan American Cultural Service’로 쓴다. 외국인 손님에게는 USIS와 American Cultural Center를 함께 말하는 편이 이해가 빠르다.</p>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 본관과 별관은 각각 옛 무엇이었나?</summary>
+    <p>본관은 옛 한국은행 부산본부(1963년 신청사)이고, 별관은 옛 동양척식주식회사 부산지점이자 미국문화원(1929년 건물)이다. 옛 부산근대역사관은 별관 건물이었다. (근거: 1절, 2절)</p>
+  </details>
+  <details class="col">
+    <summary>2. 별관 건물의 쓰임 변화를 연도로 말해 보자.</summary>
+    <p>1929 동척 부산지점 → 1949 미국공보원 → 1957 미국문화원 → 1984 영사관 입주 → 1999 부산시 이관 → 2003 부산근대역사관 → 2023 별관 개관. (근거: 2절 연표)</p>
+  </details>
+  <details class="col">
+    <summary>3. 본관은 어떻게 역사관이 되었나?</summary>
+    <p>2013년 한국은행이 문현동으로 옮겼고, 2015년 11월 부산시가 매입 계약을 맺었다. 2022년 12월 1단계 준공, 2023년 12월 부분 개방을 거쳐 2024년 1월 5일 전면 개관했다. (근거: 2절, 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>4. 1982년 부산미국문화원 방화 사건에서 확실한 사실은?</summary>
+    <p>1982년 3월 18일, 당시 미국문화원이던 지금의 별관 건물에서 일어났고 도서관에서 공부하던 대학생 1명이 숨졌다. 동기는 광주민주화운동과 미국의 역할에 대한 인식으로 설명되며, 평가는 갈린다. 부상자 수와 형량은 자료마다 달라 단정하지 않는다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>5. 본관 3층과 4층 상설전시의 이름과 주제는?</summary>
+    <p>3층 제1상설 ‘근대도시 부산’(개항 이후 도시 형성과 생활상), 4층 제2상설 ‘현대도시 부산’(피란수도, 경공업, 4·19와 부마항쟁 등). 지하는 금고미술관이다. (근거: 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>6. 손님이 “2023년에 개관했다던데?”라고 하면 어떻게 정리하나?</summary>
+    <p>별관은 2023년 3월 1일 개관했고, 본관은 2023년 12월 22일 부분 개방 뒤 2024년 1월 5일 전면 개관했다. 전체 역사관으로는 2024년 1월에 두 건물이 모두 열렸다. (근거: 1절 note)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문에 note 또는 <span class="tag">확인</span>으로 표시했다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">주장</th><th scope="col">출처 링크</th></tr></thead>
+      <tbody>
+        <tr><td>두 건물 연혁, 지정 번호, 명칭 변천, 운영 주체</td><td><a href="https://www.busan.go.kr/mmch/mdhistory000">부산근현대역사관 연혁(국문)</a> · <a href="https://www.busan.go.kr/mmch_eng/museum-history">연혁(영문)</a></td></tr>
+        <tr><td>별관 소개, 1929년 동척 건물, 철골·응접실 복원, 건축 특징</td><td><a href="https://www.busan.go.kr/mmch_eng/about-the-annex-building">별관 소개(영문)</a> · <a href="https://www.busan.go.kr/mmch_eng/timeline-of-the-annex-building">별관 연혁(영문)</a> · <a href="https://www.busan.go.kr/mmch_eng/annex-building-architecture-features-and-changes">건축 특징과 변화(영문)</a></td></tr>
+        <tr><td>본관 층 구성, 별관 서가, 상설전시 소주제</td><td><a href="https://www.busan.go.kr/mmch/mdexhib01">본관 전시</a> · <a href="https://www.busan.go.kr/mmch/mdexhib02">별관 전시</a> · <a href="https://www.busan.go.kr/mmch/mdfacility001">시설 안내</a></td></tr>
+        <tr><td>본관 개관 일정, 층별 설명, 사업비, 용도 변경 심의</td><td><a href="https://www.busan.go.kr/eng/bsnews01/1605980">부산시 영문 보도자료</a></td></tr>
+        <tr><td>별관 개관일(2023. 3. 1.), 개관 지연 사유, 소장 자료</td><td><a href="https://www.asiae.co.kr/en/article/2023021810111962809">Asiae</a></td></tr>
+        <tr><td>동양척식주식회사 설립·자본·사업·이민</td><td><a href="https://encykorea.aks.ac.kr/Article/E0016671">한국민족문화대백과사전 ‘동양척식주식회사’</a></td></tr>
+        <tr><td>별관 건물의 옛 쓰임(동척, 공보원, 문화원)</td><td><a href="https://encykorea.aks.ac.kr/Article/E0071883">한국민족문화대백과사전 ‘부산근대역사관’</a></td></tr>
+        <tr><td>1982년 방화 사건의 날짜·동기·피해·여파</td><td><a href="https://encykorea.aks.ac.kr/Article/E0073750">한국민족문화대백과사전 ‘부산 미문화원 방화사건’</a> · <a href="https://www.khan.co.kr/article/200403071833161">경향신문(2004. 3. 7.)</a></td></tr>
+        <tr><td>관람 시간·휴관·무료·관람 유의·어린이체험</td><td><a href="https://www.busan.go.kr/mmch/mdview">관람 안내</a></td></tr>
+        <tr><td>교통·주소·주차</td><td><a href="https://www.busan.go.kr/mmch/mdmap">길찾기</a> · <a href="https://www.busan.go.kr/mmch">부산근현대역사관 홈</a></td></tr>
+        <tr><td>도슨트·특별전·별관 제한 공지</td><td><a href="https://www.busan.go.kr/mmch/mdboard/1753125">도슨트 안내</a> · <a href="https://www.busan.go.kr/mmch/mdboard/1764979">특별기획전</a> · <a href="https://www.busan.go.kr/mmch/mdboard/1765045">별관 제한 공지</a></td></tr>
+        <tr><td>영문 표기, 전시실 영문명</td><td><a href="https://www.busan.go.kr/mmch_eng/key-activities">Key activities(영문)</a></td></tr>
+        <tr><td>90분 동선 예시(블로그, 참고용)</td><td><a href="https://travelmapjourney.com/busan-modern-history-museum-hours-route/">travelmapjourney</a></td></tr>
+        <tr><td>옛 백제병원 위치</td><td><a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/부산_구_백제병원">한국학중앙연구원 헤리티지 위키</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">머리 사진은 Wikimedia Commons에서 받았고, 실내 사진 6장은 부산관광아카이브가 역사관 소개 사진으로 올린 2024년 사진이다. 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>옛 동양척식주식회사 부산지점 건물</td><td>Boubloub</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Busan_OrientalCompany.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>1963 연표 전시</td><td>제작 (주)써머트리; 발행 부산광역시, 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA000623&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>'전쟁의 포화 속에서' 전시 공간</td><td>제작 (주)써머트리; 발행 부산광역시, 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA000624&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>생활용품 진열 전시</td><td>제작 (주)써머트리; 발행 부산광역시, 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA000625&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>영상 전시 공간</td><td>제작 (주)써머트리; 발행 부산광역시, 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA000649&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>역사관 안 카페</td><td>제작 (주)써머트리; 발행 부산광역시, 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA000636&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>BUSANO SHOP</td><td>제작 (주)써머트리; 발행 부산광역시, 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA000642&amp;menuCd=36">부산관광아카이브</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 부산 부산근현대역사관</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

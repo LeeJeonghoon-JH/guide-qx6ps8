@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="citizen-park">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgv995c">
+<script src="../app/data.js?v=mxgv995c" defer></script>
+<script src="../app/app.js?v=mxgv995c" defer></script>
+<title>부산시민공원 — 관광가이드 교육자료 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 범어사 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">부산시민공원</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="citizen-park">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">부산 도심 한가운데에 이렇게 큰 빈 땅이 어떻게 남아 있었고, 왜 지금은 시민의 공원이 되었을까?</h1>
+  <p class="g-lede">머리 사진 한가운데의 둥글고 넓은 잔디밭을 보자. 그 바깥을 고층 아파트와 시가지가 빙 둘러싸고 있다. 부산 한복판에 이만큼 비어 있는 땅이 있다는 것 자체가 이 장소의 이야기다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>1930년: 서면 경마장이 이 자리에 완공됐다.</span></summary><p>1937년 중일전쟁 뒤 경마가 줄고 일본군 기지로 바뀌었다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1945년: 광복 직후 미군이 진주해 캠프 하야리아가 되었다.</span></summary><p>한국전쟁 뒤에도 군수·보급 거점으로 남았다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1995년: 시민단체가 반환 운동을 조직적으로 시작했다.</span></summary><p>시기는 자료마다 다르다(2절 상자).</p></details></li><li><details><summary><span class="g-num soft">4</span><span>2010년 1월 27일: 부산시가 땅을 공식 인수했고, 2014년 5월 1일 시민공원으로 개장했다.</span></summary></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 부산시민공원은 경마장에서 일본군·미군기지로 닫혀 있던 도심 땅을 시민의 힘으로 되찾아, 기억을 남기며 연 공원이다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 부산</p>
+  <h1>부산시민공원<small>경마장과 미군기지였던 땅이 시민의 공원이 되기까지</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1400" height="890" alt="높은 곳에서 내려다본 공원 전경. 가운데 둥근 잔디밭과 숲, 둘레의 고층 아파트와 시가지, 뒤로 산줄기">
+    <figcaption>높은 곳에서 내려다본 부산시민공원. 도심 한가운데에 넓은 잔디밭과 숲이 자리 잡고 있다.
+      <span class="credit">사진: 제작 (주)써머트리, 이음미디어(주); 발행 부산광역시, 부산관광공사 · 공공누리 제1유형 · 2019</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 날짜가 달라 단정하지 말아야 하거나, 검색 요약·백과 소개에만 있어 원문 대조가 덜 된 내용, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 경마장, 일본군, 미군 캠프, 시민 반환 운동으로 이어지는 백 년 가까운 이야기로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">부산시민공원은 부산진구 범전동·연지동 일대에 있는 도심 평지 공원이다. 서면에서 약 1km 떨어져 있고, 한가운데에 축구장 약 6개 규모의 중앙 잔디광장(하야리아 잔디광장)이 있다. 이 땅은 1930년 서면 경마장으로 쓰이기 시작했고, 1937년부터 일본군 기지로, 광복 뒤에는 미군 캠프 하야리아(Camp Hialeah)로 쓰였다. 2006년 부대가 문을 닫고 2010년 부산시가 땅을 넘겨받았으며, 2014년 5월 1일 공원으로 문을 열었다. 서면 상권은 공원에서 걸어갈 만한 이웃으로 한 줄만 이어 두면 충분하다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>부산 부산진구 범전동·연지동 일원. 공식 주소(역사관 겸 공원) 부산진구 시민공원로 73</td></tr>
+        <tr><th scope="row">개장</th><td>2014년 5월 1일</td></tr>
+        <tr><th scope="row">면적</th><td>약 47만㎡로 말하되 출처마다 다르다 <span class="tag">확인</span> (아래 상자)</td></tr>
+        <tr><th scope="row">설계</th><td>2006년 설계 공모에서 제임스 코너(James Corner)의 ‘Alluvium(충적)’ 안이 당선</td></tr>
+        <tr><th scope="row">구성</th><td>공원역사관, 방문자센터(4D 극장·어린이 놀이공간), 부전천·전포천 물길, 분수 4곳, 광장 6곳, 놀이터 9곳, 나무 100만 그루 이상(97종)</td></tr>
+        <tr><th scope="row">테마</th><td>기억·문화·즐거움·자연·참여 다섯 가지라고 소개된다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">입장</th><td>공원·역사관 모두 무료로 안내된다. 최신 운영은 6절 확인 필요</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 면적</h4>
+    <p>473,911㎡(위키백과), 471,518㎡ 약 47ha(2024년 지역 언론 보도), 부산시설공단 관리시설 목록의 “473천㎡”, 2010년 계획 단계의 528,278㎡(서울신문), 영문 위키의 133에이커(약 54만㎡)로 자료마다 다르다. 공식 단일 수치는 확인하지 못했다. 말할 때는 “약 47만 제곱미터, 축구장 수십 개 규모” 정도로 한다.</p>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">농지에서 경마장·군 기지로</th></tr>
+        <tr><td class="year">조선 후기</td><td>비옥한 농경지였다는 보도가 있다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1910</td><td>일제가 토지조사사업을 구실로 범전리 일대의 농지와 민가를 수용</td></tr>
+        <tr><td class="year">1930</td><td>부산 서면 경마장 완공</td></tr>
+        <tr><td class="year">1937</td><td>중일전쟁으로 경마가 크게 줄고 군 기지로 전환, 일본군 부대 창설</td></tr>
+        <tr><td class="year">1941~1942</td><td>태평양전쟁 뒤 병참부대 창설과 연합군 포로 감시병 훈련소 설치, 이후 군수품 창고로 사용</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">미군 캠프 하야리아</th></tr>
+        <tr><td class="year">1945</td><td>광복. 미군 진주. 9월 17일 미군이 캠프 지휘권을 인수했다고 소개된다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1949 가을</td><td>한국마사회가 연지 제2경마장에서 추계 경마를 열었고, 옛 하야리아 터의 새 건물이 마권 발매소로 임시 쓰였다는 설명</td></tr>
+        <tr><td class="year">1950~1953</td><td>한국전쟁으로 미군 재진주. 이 시기 하야리아가 주요 집결지로 쓰였다고 소개된다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1953 이후</td><td>휴전 뒤 부산항 시설 대부분은 한국에 이양, 하야리아는 군수·보급 거점으로 존속</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">반환과 공원 조성</th></tr>
+        <tr><td class="year">1990년대 초~1995</td><td>반환 운동 시작. 1995년 시민단체 결성, 약 50만 명 서명 캠페인 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2002~2004</td><td>한미 연합토지관리계획(LPP)에 이전 포함(2002.3), 개정(2004.10)</td></tr>
+        <tr><td class="year">2006. 8.</td><td>부대 폐쇄. 기능은 대구·왜관·진해로 이전. 설계 공모에서 제임스 코너 안 당선</td></tr>
+        <tr><td class="year">2010. 1. 13. / 1. 27.</td><td>한미 정부가 관리권 이전에 합의(13일), 부산시가 공식 인수(27일)</td></tr>
+        <tr><td class="year">2011</td><td>명칭 ‘부산시민공원’ 확정, 8월 착공 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2014. 5. 1.</td><td>개장. 토양 오염 3곳 정화로 개장이 늦어졌다고 소개된다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2024</td><td>개장 10주년. 그늘 부족, 송상현광장과 연결되지 않은 문제를 두고 ‘명품화’ 기본계획 용역 착수</td></tr>
+        <tr><td class="year">2025. 12. ~ 2026. 5.</td><td>공원역사관 특별전 ‘경계와 기억의 땅, 하야리아’(광복 80주년)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">경마장에서 군 기지로: 1930~1945</h3>
+  <p class="col">이 땅의 첫 큰 전환은 1910년 일제의 토지 수용에서 시작해 1930년 서면 경마장 완공으로 이어진다. 1937년 중일전쟁 뒤 경마가 줄자 경마장은 군 기지가 되었고, 태평양전쟁이 일어난 뒤에는 포로 감시병 훈련과 군수품 창고로 쓰였다. 땅이 시민의 일상에서 닫히기 시작한 때다. <strong>지금 남은 것:</strong> 2011년 계획 보도에는 경마트랙 보존이 열거되나 현재 모습은 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+  <figure>
+    <img src="photos/camp-hialeah.jpg" width="1280" height="1969" loading="lazy" alt="군복과 헬멧 차림의 군인 둘이 낙하산 장비를 점검하고 뒤에 관제탑 같은 탑 건물이 서 있는 모습">
+    <figcaption>2000년 미 육군 사진. 사진 제목은 ‘JMPI at Camp Hialeah, 4th Quartermaster (Airborne), 2000’이다. 군인 둘이 낙하산 장비를 점검하고, 뒤로 관제탑 같은 탑 건물이 보인다. JMPI는 점프마스터 사전 점검을 뜻한다.
+      <span class="credit">사진: SPC JAMES P.JOHNSON · Public domain · 2000</span></figcaption>
+  </figure>
+
+  <h3 id="s2-2">미군 캠프 하야리아: 1945~2006</h3>
+  <p class="col">광복 뒤 미군이 들어와 이 땅은 캠프 하야리아가 되었다. 한국전쟁 때는 미군이 다시 주둔하며 집결지로 쓰였고, 휴전 뒤 부산항 시설 대부분이 한국으로 넘어간 뒤에도 하야리아는 군수·보급 거점으로 남았다. ‘하야리아’라는 이름은 미국 플로리다의 하이얼리어(Hialeah) 경마장 이름에서 땄다는 설이 있지만 확정된 것은 아니다 <span class="tag">확인</span>. <strong>해설의 줄기:</strong> 부산 한가운데에 일반인이 들어갈 수 없는 군 기지가 반세기 넘게 있었다는 사실이 이 공원 이야기의 출발점이다.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 주둔 시작과 기간</h4>
+    <p>미군 주둔 시작을 영문 위키는 1945년 9월 17일 지휘권 인수로 적는 반면, 한국전쟁 뒤 ‘1950년 설치’처럼 읽히는 설명도 있어 단정하지 않는다. 기간도 부산시 공원역사관 영문관은 “약 67년”이라 쓰지만 같은 관의 연표(1945~2006)는 약 61년이다. 언론은 “일반 접근 불가 약 100년”(2024), “60년 이상”(2025)처럼 다르게 쓴다. 손님에게는 “광복 직후부터 2006년까지, 60년이 넘는 기간”이라고 말하는 것이 안전하다.</p>
+  </div>
+
+  <h3 id="s2-3">되찾기: 반환 운동에서 개장까지</h3>
+  <p class="col">1990년대 초부터 반환 이야기가 나왔고, 1995년에는 시민단체가 결성되어 서명 운동을 벌였다. 2002년 한미 연합토지관리계획에 이전이 포함되면서 길이 열렸고, 2006년 부대가 문을 닫았다. 같은 해 설계 공모에서 제임스 코너의 ‘충적(Alluvium)’ 안이 뽑혔다. 2010년 1월 부산시가 땅을 인수했고, 2011년 착공, 2014년 5월 개장했다. <strong>지금 남은 것:</strong> 역사관 전시와, 설계가 이어 둔 물길·숲·몇몇 옛 건물이다(3절).</p>
+  <div class="note col">
+    <h4>자료마다 다름: 반환 시점과 반환 운동의 시작</h4>
+    <p>부대 폐쇄는 2006년 8월(부산시 공원역사관 영문관), 영문 위키는 “2006년 8월 10일 부산시에 반환”로 적는다. 반면 부산시가 관리권을 공식 인수한 날은 2010년 1월 27일이다. 반환 운동의 시작도 “1990년대 초반”(2024년 지역 언론), “1995년 시민단체 결성”(공원역사관 영문관)으로 다르며, 협상 타결(2010)까지 17년이라는 설명은 1995년 기준과 맞는다. 말할 때는 “2006년 부대가 닫히고, 2010년에 시민의 땅이 되었다”로 구분한다.</p>
+  </div>
+
+  <h3 id="s2-4">공원이 된 뒤: 2014년 이후</h3>
+  <p class="col">개장 뒤에도 공원은 계속 바뀌고 있다. 2024년 개장 10주년에 맞춰 그늘 부족 등을 손보는 기본계획 용역이 시작되었고, 같은 해 공원 안에 부산콘서트홀이 개관했다고 보도되었다(정확한 개관일은 확인하지 못했다 <span class="tag">확인 필요</span>). 2025년 12월부터 2026년 5월까지 역사관에서 하야리아 특별전이 열렸고, 2026년 2월에는 옛 미군 막사 자리라는 설명이 붙은 공공형 키즈카페가 문을 열었다(3절).</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 경마장에서 미군기지로 — 백 년 가까이 닫혀 있던 땅</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">시기</th><th scope="col">이 땅의 쓰임</th><th scope="col">일반 시민에게는</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">조선 후기~1910</th><td>농경지와 마을</td><td>생활터</td></tr>
+        <tr><th scope="row">1930~1937</th><td>서면 경마장</td><td>입장 가능한 경마장</td></tr>
+        <tr><th scope="row">1937~1945</th><td>일본군 기지·병참·포로 감시병 훈련소</td><td>출입 불가</td></tr>
+        <tr><th scope="row">1945~2006</th><td>미군 캠프 하야리아</td><td>출입 불가(1949년 경마 때 한시적 이용은 예외로 설명됨)</td></tr>
+        <tr><th scope="row">2010~</th><td>시민 개방, 2014년 공원 개장</td><td>누구나 출입</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">언론이 “약 100년 접근 불가”라고 쓰는 것은 일제강점기 군 기지 시절부터 미군기지 시절까지를 이어 센 표현이다(2절 상자). 공원 역사관 자료는 ‘하야리아 주변 주민의 삶’도 한 전시 주제로 다룬다. 이 지역 사람들에게 이 땅은 도시 한가운데의 큰 벽이었다는 점을 짚어 주면 공원의 의미가 달라진다.</p>
+
+  <h3 id="s3-2">주제 2. 시민 반환 운동</h3>
+  <p class="col">부산시 공원역사관 영문관은 1995년 시민단체가 결성되고 약 50만 명이 서명한 하야리아 공원화 캠페인이 있었다고 소개한다 <span class="tag">확인</span>. 서면이 집회 장소로 쓰였다는 칼럼도 있고, 반환을 이끈 주체가 시민사회였다는 설명도 있다. 다만 단체 이름과 서명 숫자, 집회 횟수는 원문 대조를 하지 못했으므로 단정하지 않는다 <span class="tag">확인 필요</span>. 해설에서는 “정부 결정만이 아니라 시민이 십수 년 동안 요구해 얻은 땅”이라는 줄기를 쓴다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">단계</th><th scope="col">내용</th><th scope="col">시기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">요구</th><td>시민단체 결성, 서명 운동</td><td>1990년대 초~1995</td></tr>
+        <tr><th scope="row">제도 반영</th><td>한미 연합토지관리계획에 이전 포함</td><td>2002.3, 2004.10 개정</td></tr>
+        <tr><th scope="row">폐쇄</th><td>부대 폐쇄, 기능 이전</td><td>2006.8</td></tr>
+        <tr><th scope="row">인수</th><td>한미 합의(1.13), 부산시 공식 인수(1.27)</td><td>2010</td></tr>
+        <tr><th scope="row">조성·개장</th><td>착공(8월 무렵), 개장</td><td>2011, 2014.5.1</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-3">주제 3. 기억을 남기는 설계 — 남겨 둔 건물·역사관·기둥</h3>
+  <p class="col">이 공원은 모든 흔적을 지우고 새 공원을 만들지 않았다. 설계 취지는 기억을 남기는 것이었고, 공원의 다섯 테마에도 ‘기억’이 맨 앞에 있다고 소개된다 <span class="tag">확인</span>. 세 가지를 기억해 두자.</p>
+  <ul class="col">
+    <li><strong>공원역사관:</strong> 옛 장교클럽 건물을 고쳐 쓴 것으로 소개된다 <span class="tag">확인</span>. 일제강점기, 미군 주둔기, 하야리아 주변 주민의 삶, 반환과 공원 조성기를 4개 전시실로 다룬다고 안내된다.</li>
+    <li><strong>기억의 기둥:</strong> 캠프 하야리아의 목조 전신주를 조명으로 다시 쓴 조형물이라고 소개된다 <span class="tag">확인</span>.</li>
+    <li><strong>기억의 숲:</strong> 부전천 인근에 일제와 미군 시기의 건물과 자료로 조성했다고 소개된다 <span class="tag">확인</span>.</li>
+  </ul>
+  <figure>
+    <img src="photos/columns.jpg" width="1280" height="1707" loading="lazy" alt="누런 잔디밭에 높이가 다른 검은 나무 기둥 여러 개가 줄지어 선 조형물">
+    <figcaption>누런 잔디밭에 높이가 다른 검은 기둥이 줄지어 서 있다. Commons 제목은 ‘Sculpture column’(2025)이다. 사진만으로 이것이 ‘기억의 기둥’인지는 확인할 수 없어 단정하지 않는다.
+      <span class="credit">사진: Vichycombo · CC BY-SA 4.0 · 2025</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>자료마다 다름: 남긴 건물 수와 용도</h4>
+    <p>2011년 계획 보도는 “22개 동 재활용”, 다른 기사 소제목은 “24개 건물”로 적어 수가 다르다. 공식 수치는 확인하지 못했다. 한국어 위키백과는 시설별 옛 용도를 이렇게 소개하는데, 원문 대조를 하지 못했다 <span class="tag">확인</span>. 현재 운영 여부도 다르다.</p>
+  </div>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">시설</th><th scope="col">옛 용도(위키 소개)</th><th scope="col">지금</th></tr></thead>
+      <tbody>
+        <tr><td>공원역사관</td><td>장교클럽</td><td>역사 전시. 월요일 휴관 안내</td></tr>
+        <tr><td>문화예술촌</td><td>하사관 숙소</td><td><span class="tag">확인 필요</span></td></tr>
+        <tr><td>뽀로로도서관</td><td>퀀셋 막사</td><td>2026.2 키즈카페 전환 보도가 있어 <span class="tag">확인 필요</span></td></tr>
+        <tr><td>흔적광장</td><td>영화관</td><td><span class="tag">확인 필요</span></td></tr>
+        <tr><td>시민사랑채</td><td>학교</td><td><span class="tag">확인 필요</span></td></tr>
+        <tr><td>다솜관</td><td>장교 관사</td><td><span class="tag">확인 필요</span></td></tr>
+        <tr><td>숲속북카페</td><td>사령관 관사</td><td><span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/tile-roof-house.jpg" width="1400" height="933" loading="lazy" alt="소나무 숲 앞에 선 붉은 기와지붕의 단층 건물과 파라솔이 놓인 자리">
+    <figcaption>소나무 숲 앞의 붉은 기와지붕 단층 건물과 파라솔 자리(2022). 사진만으로는 이 건물의 옛 용도나 지금의 이름을 알 수 없으므로, 옛 미군 건물이라고 단정하지 않는다.
+      <span class="credit">사진: 제작 (주)써머트리; 발행 부산광역시, 부산관광공사 · 공공누리 제1유형 · 2022</span></figcaption>
+  </figure>
+  <p class="col">‘헌정의 벽(Wall of Dedication)’도 공식 영문 안내에 시설로 올라 있다. 기억의 벽과 같은 시설인지는 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s3-4">주제 4. 공원 볼거리</h3>
+  <p class="col">중앙의 하야리아 잔디광장이 중심이고, 부전천·전포천에서 물을 끌어온 물길과 분수 4곳, 광장 6곳, 놀이터 9곳이 곁들여 있다. 방문자센터에는 4D 극장과 어린이 놀이공간이 있다. 잔디광장 이름에 옛 이름 ‘하야리아’가 남아 있다는 점도 해설거리다. 2024년에는 부산콘서트홀이 공원 안에 개관했고, 2025년 6월 개관 기념 야외 클래식 공연이 잔디광장에서 열렸다고 소개된다 <span class="tag">확인</span>.</p>
+  <figure>
+    <img src="photos/mirror-pond.jpg" width="1280" height="1707" loading="lazy" alt="넓은 연못 위로 곧게 뻗은 나무 데크 길과 가로등, 뒤로 고층 건물">
+    <figcaption>연못 위로 곧게 뻗은 나무 데크 길. Commons 제목은 ‘mirror pond’(2024)이다. 연못 건너 뒤로 고층 건물이 보인다.
+      <span class="credit">사진: Vichycombo · CC BY-SA 4.0 · 2024</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/tower.jpg" width="1280" height="1707" loading="lazy" alt="연못가에 선 격자 철골 탑 구조물과 뒤로 보이는 고층 건물">
+    <figcaption>연못가에 선 격자 철골 탑 구조물(2023). Commons 제목은 ‘a sky-colored waterfall’이다. 사진만으로는 이 구조물의 이름이나 쓰임을 확인할 수 없다.
+      <span class="credit">사진: Vichycombo · CC BY-SA 4.0 · 2023</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>설계자 표기</h4>
+    <p>공식 영문관은 “제임스 코너 안 당선”까지만 쓴다. ‘필드 오퍼레이션스(James Corner Field Operations)’라는 회사명은 부산시 영문관에 없고 연결도 확인하지 못했으므로, 해설에서는 “제임스 코너가 낸 안이 당선되었다”까지만 말한다.</p>
+  </div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">공식 영문 안내의 교통 정보(부전역 7번 출구 도보 약 18분)를 바탕으로, 부전역 쪽에서 들어와 역사관, 기억의 장소, 잔디광장, 물길, 연못 데크 순서로 걷는 길을 <strong>가정</strong>했다. 지점의 실제 위치와 걷는 시간은 출장 전에 공원 안내도로 확인한다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 부전역 7번 출구에서 공원 입구까지</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 도심 한가운데 갑자기 나타나는 큰 숲과 산책길. 아래 사진은 키 큰 나무가 줄지어 선 돌 포장 산책길과 옆 잔디밭이다.</li>
+    <li><strong>이어지는 이야기:</strong> 서면에서 약 1km, 땅이 백 년 가까이 닫혀 있었다는 점(2절, 3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “이 땅은 오래 문이 닫혀 있었습니다. 그 이야기를 정리해 놓은 건물부터 보겠습니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/tree-path.jpg" width="1400" height="934" loading="lazy" alt="키 큰 나무가 줄지어 선 돌 포장 산책길과 옆의 잔디밭">
+    <figcaption>키 큰 나무가 줄지어 선 돌 포장 산책길과 옆 잔디밭(2019). 공원 안의 어느 지점인지는 사진만으로는 알 수 없다.
+      <span class="credit">사진: 제작 (주)써머트리, 이음미디어(주); 발행 부산광역시, 부산관광공사 · 공공누리 제1유형 · 2019</span></figcaption>
+  </figure>
+
+  <h3 id="s4-2">② 공원역사관</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 옛 장교클럽을 고쳐 쓴 것으로 소개되는 건물과 4개 전시실.</li>
+    <li><strong>이어지는 이야기:</strong> 경마장에서 미군기지로, 반환 운동(2절, 3절 주제 1·2).</li>
+    <li><strong>다음 자리로:</strong> “안에서 본 이야기가 공원 곳곳에 어떻게 남았는지 걸어 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 기억의 기둥과 기억의 숲 부근 (위치는 가정)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 높이가 다른 기둥이 줄지어 선 조형물과 숲. 기억의 기둥이 캠프 시절 목조 전신주를 쓴 조명이라고 소개된다.</li>
+    <li><strong>이어지는 이야기:</strong> 기억을 남기는 설계(3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “이제 이 공원에서 가장 넓은 자리로 가 보겠습니다. 머리 사진 가운데 둥근 잔디밭입니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 하야리아 잔디광장</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 축구장 약 6개 규모의 잔디광장과 그 너머의 고층 아파트.</li>
+    <li><strong>이어지는 이야기:</strong> ‘하야리아’ 이름의 유래설(2절), 여름 물놀이 시설과 야외 행사(3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “물이 흐르는 쪽으로 가 보면 공원 설계의 핵심 아이디어가 보입니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 부전천·전포천 물길과 습지 (위치는 가정)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 수풀 사이 물길을 건너는 하얀 징검돌, 물가에 서 있는 왜가리.</li>
+    <li><strong>이어지는 이야기:</strong> 설계안 이름 ‘충적(Alluvium)’은 하천이 흙을 쌓아 만든 땅이라는 뜻의 이름이다(3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “연못 쪽 데크로 나가서 공원 전체를 한 번 바라보겠습니다.”</li>
+  </ul>
+  <div class="pair">
+    <figure>
+      <img src="photos/stepping-stones.jpg" width="1400" height="934" loading="lazy" alt="습지 물길을 건너는 하얀 징검돌과 그 위를 걷는 사람, 둘레의 수풀">
+      <figcaption>습지 물길을 가로지르는 하얀 징검돌과 걷는 사람(연도 표기 없음).
+        <span class="credit">사진: 제작 (주)써머트리; 발행 부산광역시, 부산관광공사 · 공공누리 제1유형</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/heron-stream.jpg" width="1920" height="1280" loading="lazy" alt="풀과 나무 사이 물길에 서 있는 왜가리와 뒤로 보이는 고층 아파트">
+      <figcaption>물길에 선 왜가리(2024). 뒤로 고층 아파트가 보인다.
+        <span class="credit">사진: Basile Morin · CC BY-SA 4.0 · 2024</span></figcaption>
+    </figure>
+  </div>
+
+  <h3 id="s4-6">⑥ 연못 데크</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 분홍 꽃 화분이 놓인 난간, 건너편의 정자 같은 지붕.</li>
+    <li><strong>이어지는 이야기:</strong> 도심 속 휴식 공간으로서의 공원(1절), 개장 뒤 계속 바뀌는 모습(2절).</li>
+    <li><strong>마무리:</strong> “백 년 가까이 닫혀 있던 땅에서 지금은 누구나 산책합니다. 서면은 걸어서 갈 만한 거리라 이어서 둘러보시기 좋습니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/pond-deck.jpg" width="1400" height="934" loading="lazy" alt="분홍 꽃 화분이 놓인 연못 데크 난간 앞에 서 있는 사람과 건너편의 정자 같은 지붕">
+    <figcaption>분홍 꽃 화분이 놓인 연못 데크 난간 앞에 선 사람(2020). 건너편에 정자 같은 지붕이 보인다.
+      <span class="credit">사진: 제작 (주)써머트리; 발행 부산광역시, 부산관광공사 · 공공누리 제1유형 · 2020</span></figcaption>
+  </figure>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “부산 도심 한가운데에 이렇게 큰 빈 땅이 어떻게 남아 있었고, 왜 지금은 시민의 공원이 되었을까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>이 땅은 1930년 서면 경마장이었고, 1937년부터 일본군 기지, 광복 뒤에는 미군 캠프 하야리아로 쓰여 60년 넘게 시민이 들어갈 수 없었다. 1990년대부터 시민이 반환을 요구했고, 2006년 부대가 닫힌 뒤 2010년 부산시가 땅을 인수해 2014년 5월 공원으로 열었다. 공원은 역사관과 옛 흔적을 남겨 기억을 이어 간다. (근거: 2절, 3절 주제 1~3)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여기는 부산시민공원입니다. 보시는 이 넓은 잔디밭이 얼마 전까지는 일반인이 들어올 수 없는 미군기지였습니다. 그 전에는 경마장이었고, 일본군 기지이기도 했습니다. 시민들이 오랫동안 돌려 달라고 해서 2014년에 공원이 되었습니다. 오늘 이 땅이 어떻게 시민의 곁으로 돌아왔는지 걸으면서 말씀드리겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“이 땅은 원래 조선 후기부터 농사짓던 곳이었다고 합니다. 일제강점기에 땅을 수용해 1930년 서면 경마장이 들어섰고, 1937년 전쟁이 커지면서 경마장은 일본군 기지로 바뀌었습니다. <span class="tag">줄일 때 생략</span> 이때부터 시민이 마음대로 드나들 수 없는 땅이 되었죠.</p>
+    <p>광복 뒤에는 미군이 들어왔습니다. 이곳이 ‘캠프 하야리아’입니다. 이름은 미국 플로리다의 경마장 이름에서 땄다는 설이 있습니다. 한국전쟁을 거치며 군수와 보급의 거점으로 남았고, 2006년에 부대가 문을 닫을 때까지 부산 한복판의 벽처럼 있었습니다. <span class="tag">줄일 때 생략</span> 기간을 두고 자료마다 60년이 넘는다, 약 67년이라고 다르게 말하니 ‘60년이 넘는다’고만 기억해 주세요.</p>
+    <p>이 땅을 돌려받기까지 시민들이 오래 움직였습니다. 1990년대부터 반환 운동이 있었고, 1995년에는 시민단체가 결성되어 서명 운동을 했다고 합니다. 2006년 부대가 닫히고, 2010년 1월에 부산시가 공식으로 땅을 넘겨받았습니다. 설계 공모에서는 제임스 코너 안이 뽑혔고, 2014년 5월 1일 개장했습니다.</p>
+    <p>이 공원은 흔적을 지우지 않았습니다. 옛 장교클럽을 고쳐 만든 공원역사관이 있고, 캠프 시절 전신주를 다시 쓴 기억의 기둥이 있습니다. <span class="tag">줄일 때 생략</span> 지금 눈앞의 넓은 잔디광장은 축구장 여섯 개쯤 되는 크기입니다. 닫혀 있던 땅이 열리고, 사라지기 쉬운 기억은 남겨 둔 곳이 이 공원입니다.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>왜 이름이 하야리아인가요?</td><td>미국 플로리다의 하이얼리어 경마장 이름에서 땄다는 설이 있습니다.</td><td>정말 확실한가요? → 영문 위키가 ‘~라고 알려진’ 정도로만 적은 설이라 확정은 아니라고 말한다.</td></tr>
+        <tr><td>원래는 무엇이었나요?</td><td>농지에서 서면 경마장(1930), 일본군 기지(1937), 미군 캠프로 이어졌습니다.</td><td>경마장은 언제까지? → 1937년 경마가 크게 줄어 군 기지로 전환됐다고 안내된다. 정확히 언제 끝났는지는 확인하지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>언제 돌려받았나요?</td><td>2006년 8월 부대 폐쇄, 2010년 1월 27일 부산시가 인수, 2014년 5월 1일 개장입니다.</td><td>영문 위키는 2006년에 반환이라고 하던데요? → 폐쇄와 반환의 의미가 달라 자료가 엇갈린다. 시가 공식 인수한 날은 2010년이다.</td></tr>
+        <tr><td>입장료가 있나요?</td><td>공원도 역사관도 무료로 안내됩니다.</td><td>공원 전체가 무료라고 공식 문서에 있나요? → 영문 안내에 요금 언급이 없고 무료 개방 소개만 있어 방문 전에 확인한다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>가장 가까운 역은요?</td><td>공식 영문 안내는 1호선 부전역 7번 출구 도보 약 18분, 서면역 13번 출구 도보 약 20분입니다.</td><td>시민공원역이 있다던데요? → 한 정보 사이트에 그렇게 나오나 공식 자료에서 확인하지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>미군 건물이 남아 있나요?</td><td>장교클럽을 고친 역사관 등이 소개됩니다.</td><td>몇 동이나요? → 22동·24동으로 보도가 엇갈려 정확한 수는 확인하지 못했다.</td></tr>
+        <tr><td>누가 설계했나요?</td><td>2006년 설계 공모에서 제임스 코너의 안이 당선됐습니다.</td><td>어떤 회사인가요? → 공식 영문관에는 회사명이 없어 확인하지 못했다.</td></tr>
+        <tr><td>뽀로로도서관은 열려 있나요?</td><td>2026년 2월 같은 자리에 키즈카페가 열렸다는 보도가 있습니다.</td><td>도서관은 없어졌나요? → 확인하지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">식사를 뺀 예정 60분 코스를 가정하고, 40분만 남은 경우를 함께 준비한다. 지점별 시간은 가정이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 60분(가정)</th><th scope="col">20분 단축, 40분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤→⑥</td><td>②→④→⑤. 입구(①)와 연못 데크(⑥), 기억의 기둥(③)은 생략하거나 지나가며 설명</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>④ 하야리아 잔디광장에서</td><td>② 역사관 앞에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>이름 유래설, 주둔 기간 차이, 설계자 상세, 건물 용도 표</td></tr>
+        <tr><th scope="row">역사관 안</th><td>전시실 안을 10분 안팎으로 둘러봄(가정)</td><td>입구에서 전시 구성만 말하고 들어가지 않음</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>가족·아이</td><td>④ 잔디광장, 방문자센터(4D 극장·어린이 놀이공간), 놀이터</td><td>도시 한가운데 큰 공원이 있다는 점, 여름 물놀이 시설(확인 필요). 키즈카페는 예약제 소개가 있다</td></tr>
+        <tr><td>역사·미군기지</td><td>② 공원역사관, ③ 기억의 기둥·숲</td><td>경마장에서 기지로, 반환 운동, 남겨 둔 건물</td></tr>
+        <tr><td>산책·사진</td><td>④ 잔디광장, ⑤ 물길, ⑥ 연못 데크</td><td>도심 속 물길과 새, 부전천·전포천의 의미</td></tr>
+        <tr><td>짧은 일정</td><td>④ 잔디광장 한 곳과 ② 역사관 입구</td><td>30초 도입과 ‘60년 넘게 닫혀 있던 땅’ 한 가지만</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천</h3>
+  <ul class="col">
+    <li>하차·승차 지점은 대형 차량이 설 수 있는 곳을 사전에 확인한다. 공원 주차장은 있으나 요금표와 면수는 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+    <li>재집결 장소는 <strong>가정</strong>으로, 공원역사관 앞이나 잔디광장 가장자리처럼 눈에 띄는 한 곳을 정해 두고 시간을 약속한다. 실제 가능 여부는 현장에서 확인한다.</li>
+    <li>화장실·카페·편의점은 공원 안에 있다고 안내된다. 위치는 안내도로 확인한다.</li>
+    <li>비 오는 날은 실내인 역사관과 방문자센터 위주로 옮기고, 잔디광장과 물길은 짧게 본다. 역사관은 월요일 휴관 안내가 있다.</li>
+    <li>그늘이 부족하다는 지적이 2024년 보도에 있으므로, 한여름 낮에는 걷는 구간을 줄이고 물을 챙기게 안내한다.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><td>개방 시간</td><td>5:00~24:00(영문 안내). 한국어 공식 안내는 확인하지 못함 <span class="tag">확인 필요</span></td><td>부산시 영문관 ‘Parks’</td><td>2026-12-10</td></tr>
+        <tr><td>입장료</td><td>공원·역사관 무료로 안내됨 <span class="tag">확인 필요</span></td><td>부산시 영문관, 역사관 안내 사이트</td><td>2026-12-10</td></tr>
+        <tr><td>역사관</td><td>09:00~18:00, 월요일 휴관(공휴일이면 개관하고 다음 평일 휴관), 1월 1일 휴관, 문의 051-850-6061 <span class="tag">확인 필요</span></td><td>부산시 영문관, 정보 사이트(2024-10 기준)</td><td>2026-12-10</td></tr>
+        <tr><td>교통(지하철)</td><td>1호선 부전역 7번 출구 도보 약 18분, 서면역(1·2호선) 13번 출구 도보 약 20분</td><td>부산시 영문관 Directions</td><td>2026-12-10</td></tr>
+        <tr><td>교통(버스)</td><td>부산국악원 정류장 33·44·63·83-1·103, 시민공원 정류장 33·44·63·163·179, 구청·남문1 정류장 54·63·81·83-1·88·103·133·167·506. 노선은 바뀔 수 있음 <span class="tag">확인 필요</span></td><td>부산시 영문관 Directions</td><td>2026-12-10</td></tr>
+        <tr><td>주차</td><td>주차장 있음. 요금표·면수 <span class="tag">확인 필요</span></td><td>부산시 영문관</td><td>2026-12-10</td></tr>
+        <tr><td>뽀로로도서관·키즈카페</td><td>2026.2 키즈카페(0~5세, 무료, 화~일, 하루 4회차, 예약제) 개소 보도. 도서관 운영은 <span class="tag">확인 필요</span></td><td>경향신문(2026-02-24)</td><td>2026-12-10</td></tr>
+        <tr><td>문의</td><td>051-850-6000</td><td>부산시 영문관 ‘Parks’</td><td>2026-12-10</td></tr>
+        <tr><td>현재 행사·공사</td><td>2024년 ‘명품화’ 기본계획 이후 구체 공사와 현재 행사는 <span class="tag">확인 필요</span></td><td>부산시, 부산시설공단</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">확인일: 2026년 12월 10일. 공원과 역사관의 최신 운영 상황은 방문 직전에 한 번 더 확인한다.</p>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>부산시민공원</td><td>Busan Citizens Park</td></tr>
+        <tr><td>공원역사관</td><td>Busan Citizens Park History Museum</td></tr>
+        <tr><td>캠프 하야리아</td><td>Camp Hialeah</td></tr>
+        <tr><td>서면 경마장</td><td>Seomyeon Horse Racetrack</td></tr>
+        <tr><td>방문자센터</td><td>Visitor Center</td></tr>
+        <tr><td>헌정의 벽</td><td>Wall of Dedication</td></tr>
+        <tr><td>미군기지</td><td>U.S. military base</td></tr>
+        <tr><td>반환 · 인수</td><td>Return · Takeover (handover)</td></tr>
+        <tr><td>한미 연합토지관리계획</td><td>Land Partnership Plan (LPP)</td></tr>
+        <tr><td>설계 공모</td><td>Design competition</td></tr>
+        <tr><td>충적(설계안 이름)</td><td>Alluvium</td></tr>
+        <tr><td>퀀셋 막사</td><td>Quonset hut</td></tr>
+        <tr><td>잔디광장</td><td>Lawn plaza (Hialeah Lawn Plaza)</td></tr>
+        <tr><td>5개 테마(기억·문화·즐거움·자연·참여)</td><td>Memory · Culture · Pleasure · Nature · Participation</td></tr>
+        <tr><td>시민공원로</td><td>Simingongwon-ro</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 이 땅은 시대에 따라 무엇으로 쓰였나?</summary>
+    <p>조선 후기 농지, 1930년 서면 경마장, 1937년 일본군 기지, 광복 뒤 미군 캠프 하야리아, 2014년 시민공원이다. (근거: 2절 연표)</p>
+  </details>
+  <details class="col">
+    <summary>2. ‘하야리아’ 이름의 유래는 무엇이라고 소개되나?</summary>
+    <p>미국 플로리다의 하이얼리어 경마장 이름에서 땄다는 설이다. 방문한 미군 수병이 지었다는 설명이 있으나 확정은 아니다. (근거: 2절 미군 캠프 하야리아)</p>
+  </details>
+  <details class="col">
+    <summary>3. 2006년과 2010년의 차이를 말해 보자.</summary>
+    <p>2006년 8월은 부대가 폐쇄된 때이고, 2010년 1월 27일은 부산시가 관리권을 공식 인수한 때다. 영문 위키는 2006년을 반환으로 적어 자료가 엇갈린다. (근거: 2절 상자)</p>
+  </details>
+  <details class="col">
+    <summary>4. 시민의 반환 운동은 어떻게 이어졌나?</summary>
+    <p>1990년대 초부터 이야기가 나왔고, 1995년 시민단체가 결성되어 약 50만 명 서명 캠페인을 벌였다고 소개된다. 2002년 한미 합의 계획에 이전이 포함되고 2006년 폐쇄, 2010년 인수로 이어졌다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>5. 공원이 옛 기억을 남긴 방식 두 가지를 말해 보자.</summary>
+    <p>옛 장교클럽을 고쳐 쓴 공원역사관과, 목조 전신주를 조명으로 다시 쓴 기억의 기둥이 소개된다. 남긴 건물의 수는 자료마다 다르다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>6. 가장 가까운 지하철역과 걷는 시간은?</summary>
+    <p>공식 영문 안내는 부전역 7번 출구에서 도보 약 18분, 서면역 13번 출구에서 약 20분이다. 시민공원역은 공식 자료에서 확인하지 못했다. (근거: 6절 운영 정보)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문에 <span class="tag">확인</span> 또는 ‘자료마다 다름’ 상자로 표시했다. 한국어 공식 운영시간·주차요금·시설별 휴관일과 부산역사문화대전의 시민공원·하야리아 항목은 이번 조사에서 확인하지 못했다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>1910~1942년 일제강점기, 경마장과 군 기지</td><td><a href="https://www.busan.go.kr/citizenpark_eng/japanese-colonial-period">부산시 공원역사관 영문관 ‘Japanese colonial period’</a></td></tr>
+        <tr><td>미군 주둔기, 1937 군 기지 전환, 2011 착공</td><td><a href="https://www.busan.go.kr/citizenpark_eng/us-military-presence-period">부산시 공원역사관 영문관 ‘US military presence period’</a></td></tr>
+        <tr><td>반환 운동, 2002~2010 협상, 설계 공모, 개장</td><td><a href="https://www.busan.go.kr/citizenpark_eng/site-reclamation-period">부산시 공원역사관 영문관 ‘Site reclamation period’</a></td></tr>
+        <tr><td>1949 경마, 하야리아 주민의 삶</td><td><a href="https://www.busan.go.kr/citizenpark_eng/the-lives-of-residents-in-the-hialeah-area">부산시 공원역사관 영문관 ‘The lives of residents in the Hialeah area’</a></td></tr>
+        <tr><td>주소·교통·버스</td><td><a href="https://www.busan.go.kr/citizenpark_eng/directions">부산시 공원역사관 영문관 ‘Directions’</a></td></tr>
+        <tr><td>개장일, 시설, 개방 시간, 문의</td><td><a href="https://www.busan.go.kr/eng/parks">부산시 영문 ‘Parks’</a></td></tr>
+        <tr><td>역사관 특별전, 휴관</td><td><a href="https://www.busan.go.kr/eng/bsevents/1716072">부산시 영문 행사 안내</a></td></tr>
+        <tr><td>면적, 잔디광장, 반환 운동, 기본계획, 부산콘서트홀</td><td><a href="https://www.twig24.com/news/local_bs/2024/04/12/20240412500170">트윅24(2024. 4. 12.)</a></td></tr>
+        <tr><td>조선 후기 농경지, 접근 불가 기간</td><td><a href="https://news.knn.co.kr/news/article/181363">KNN(2025. 12. 16.)</a></td></tr>
+        <tr><td>키즈카페 개소</td><td><a href="https://www.khan.co.kr/article/202602241624001">경향신문(2026. 2. 24.)</a></td></tr>
+        <tr><td>면적(관리시설 목록)</td><td><a href="https://www.busan.go.kr/depart/abcorporation01/view?cnstrcNo=579">부산시설공단 관리시설 목록</a></td></tr>
+        <tr><td>2010 계획 면적</td><td><a href="https://m.go.seoul.co.kr/news/2010/02/18/20100218025010">서울신문(2010. 2. 18.)</a></td></tr>
+        <tr><td>이름 유래설, 1945 주둔, 건물 용도(보조)</td><td><a href="https://en.wikipedia.org/wiki/Camp_Hialeah">영문 위키 ‘Camp Hialeah’</a> · <a href="https://en.wikipedia.org/wiki/Busan_Citizens_Park">‘Busan Citizens Park’</a> · <a href="https://ko.wikipedia.org/wiki/부산시민공원">한국어 위키 ‘부산시민공원’</a></td></tr>
+        <tr><td>역사관 운영(2024-10 기준)</td><td><a href="https://www.yugacrew.com/busan/busanjin/museum/143_1">유가크루 부산진구 박물관 안내</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons 또는 공공 자료에서 받았고, 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>공원 전경(항공)</td><td>제작 (주)써머트리, 이음미디어(주); 발행 부산광역시, 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA004330&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>2000년 캠프 하야리아의 군인들</td><td>SPC JAMES P.JOHNSON</td><td><a href="https://commons.wikimedia.org/wiki/File:JMPI_at_Camp_Hialeah,_4th_Quartermaster_(Airborne)_in_2000.jpg">Public domain</a></td><td><a href="https://commons.wikimedia.org/wiki/File:JMPI_at_Camp_Hialeah,_4th_Quartermaster_(Airborne)_in_2000.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>잔디밭에 줄지어 선 기둥 조형물</td><td>Vichycombo</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Busan_Citizens_Park_Sculpture_column.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>기와지붕 건물</td><td>제작 (주)써머트리; 발행 부산광역시, 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA002785&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>연못 위 나무 데크</td><td>Vichycombo</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Busan_Citizens_Park_%22mirror_pond%22.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>연못가 탑 구조물</td><td>Vichycombo</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Busan_Citizens_Park_%22a_sky-colored_waterfall%22.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>나무 사이 산책길</td><td>제작 (주)써머트리, 이음미디어(주); 발행 부산광역시, 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA004374&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>물길의 징검돌</td><td>제작 (주)써머트리; 발행 부산광역시, 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA003725&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>물길과 왜가리</td><td>Basile Morin</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Grey_heron_eating_fish_near_a_pond_of_Busan_Citizens_Park_in_South_Korea.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>꽃 난간 연못 데크</td><td>제작 (주)써머트리; 발행 부산광역시, 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA003790&amp;menuCd=36">부산관광아카이브</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 부산 부산시민공원</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

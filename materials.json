@@ -280,6 +280,13 @@
       "source": "../교육자료/gukje/gukje-guide.html"
     },
     {
+      "slug": "modern-history",
+      "area": "부산",
+      "title": "부산근현대역사관",
+      "summary": "중구 대청동, 옛 동양척식 부산지점 건물을 별관으로 둔 근현대역사관. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
+      "source": "../교육자료/modern-history/modern-history-guide.html"
+    },
+    {
       "slug": "unmc",
       "area": "부산",
       "title": "재한유엔기념공원",
@@ -306,6 +313,13 @@
       "title": "동래",
       "summary": "부산의 옛 중심 동래부. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/dongnae/dongnae-guide.html"
+    },
+    {
+      "slug": "citizen-park",
+      "area": "부산",
+      "title": "부산시민공원",
+      "summary": "서면(부산진구)의 부산시민공원. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
+      "source": "../교육자료/citizen-park/citizen-park-guide.html"
     },
     {
       "slug": "gijang",
