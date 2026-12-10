@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="andong-dosan">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxh567vz">
+<script src="../app/data.js?v=mxh567vz" defer></script>
+<script src="../app/app.js?v=mxh567vz" defer></script>
+<title>안동 도산서원·봉정사 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 안동 자료는 DDP·오륙도 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">안동 도산서원·봉정사</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="andong-dosan">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q">안동은 왜 퇴계의 서원과 고려 목조건물을 함께 품게 되었을까?</h1>
+  <p class="g-lede">머리 사진 한가운데, 물 위로 솟은 둔덕 위의 작은 건물이다. 시사단이다. 원래는 도산서원 앞의 솔숲과 모래밭이었는데, 안동댐으로 물이 차면서 이 둔덕만 섬처럼 남았다. 이 풍경 안에 퇴계의 서원과 댐이 바꾼 안동이 함께 들어 있다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>퇴계 이황: 1501~1570, 영남학파의 큰 스승이다.</span></summary><p>1560년 도산서당을 짓고 제자를 가르쳤다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>도산서원: 이황이 세상을 떠난 뒤 1574년 짓기 시작해 1575년 ‘도산’ 사액을 받았다.</span></summary><p>2019년 7월 6일 세계유산이 되었다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>봉정사 극락전: 1363년 지붕을 중수한 기록이 나와 그보다 앞선 건물로 본다.</span></summary><p>현존 최고 목조건물로 논의되는 국보다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>임청각: 1515년 지은 고택.</span></summary><p>이상룡 등 독립운동가 11명을 낸 집이며, 일제가 1940년대 초 앞마당에 철로를 놓았다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 안동은 유교 서원과 고려 목조건물, 독립운동가의 집이 낙동강 상류에 모인 한국 정신문화의 중심지다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 경북 안동</p>
+  <h1>안동 도산서원·봉정사·시내(安東)<small>퇴계의 서원, 고려의 목조건물, 낙동강가의 독립운동가 집</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1920" height="1275" alt="물이 찬 들 한가운데 석축 둔덕 위에 선 시사단과 둘러싼 산">
+    <figcaption>도산서원 앞 천연대에서 본 시사단. 1796년 정조가 영남 선비를 시험한 일을 기려 세웠고, 안동댐 물이 찬 뒤 석축 위에 섬처럼 남았다.
+      <span class="credit">사진: 문화재청(국가유산청) · 공공누리 제1유형 · 2015</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 설명이 달라 현장에서 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 정보다. 2026년 12월 10일 기준으로 썼다. 안동 하회마을·병산서원·하회탈은 다른 편(안동 하회편)에서 다룬다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 퇴계와 영남학파, 봉정사 극락전의 연대 논의, 임청각과 독립운동, 물이 바꾼 안동 풍경으로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">안동은 경상북도 북부 낙동강 상류의 도시다. 이 자료는 안동의 하루 코스를 두 편으로 나눈 것 가운데 서쪽·북쪽 편으로, 유교의 서원(도산서원), 불교 사찰(봉정사), 시내의 독립운동 유적(임청각), 안동댐이 만든 풍경(월영교)을 한 줄로 잇는다. 하회마을·병산서원·하회탈은 하회편에서 다룬다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">도산서원</th><td>안동시 도산면. 퇴계 이황을 모신 서원. 2019년 세계유산 「한국의 서원」 9곳 가운데 하나</td></tr>
+        <tr><th scope="row">봉정사</th><td>안동시 서후면. 극락전·대웅전이 국보. 2018년 세계유산 「산사, 한국의 산지승원」 7곳 가운데 하나</td></tr>
+        <tr><th scope="row">임청각</th><td>안동 시내, 낙동강가. 석주 이상룡의 생가이자 보물 고택. 일제가 앞마당에 철로를 놓았고 복원 사업이 진행 중</td></tr>
+        <tr><th scope="row">월영교·안동댐</th><td>안동댐(1976년 준공) 아래 387m 목책 인도교(2003년 개통). 댐이 만든 물과 이전된 민속 유산</td></tr>
+        <tr><th scope="row">유교책판</th><td>한국국학진흥원 소장 64,226장, 2015년 세계기록유산. 3절에서 짧게 다룬다</td></tr>
+        <tr><th scope="row">이동(부산 출발)</th><td>승용차 약 190km·2시간 20분 안팎, 대중교통은 6절</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/dosan-model.jpg" width="1280" height="960" loading="lazy" alt="도산서원 전체 배치를 보여 주는 모형">
+    <figcaption>도산서원 모형. 도산서당과 농운정사 쪽의 작은 집들, 위쪽 전교당·상덕사 영역이 한눈에 들어온다.
+      <span class="credit">사진: Steve46814 · CC BY-SA 3.0</span></figcaption>
+  </figure>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">고려: 산사의 건물</th></tr>
+        <tr><td class="year">672</td><td>능인이 봉정사를 창건했다는 전승(의상의 제자)</td></tr>
+        <tr><td class="year">13세기 초 추정</td><td>봉정사 극락전 건립 추정. 정확한 건축 연도 기록은 없다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1363</td><td>극락전 지붕 중수(공민왕 12). 1625년 상량문에 적혀 있고 1972년 수리 때 확인</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">조선: 퇴계와 서원</th></tr>
+        <tr><td class="year">1501~1570</td><td>퇴계 이황의 생애. 예안현 온계리(지금의 안동)에서 태어남</td></tr>
+        <tr><td class="year">1515</td><td>이명이 임청각을 지음</td></tr>
+        <tr><td class="year">1559~1566</td><td>이황과 기대승이 사단칠정을 두고 편지로 논쟁(약 8년, 120여 통)</td></tr>
+        <tr><td class="year">1560</td><td>이황이 도산서당을 지음(자료에 따라 1560~1561)</td></tr>
+        <tr><td class="year">1574·1575</td><td>이황 사후 도산서원 건립 착수(1574). 이듬해 선조가 ‘도산’ 편액을 내림(사액)</td></tr>
+        <tr><td class="year">1796</td><td>정조가 영남 선비를 시험한 일을 기려 시사단 건립</td></tr>
+        <tr class="era colonial"><th colspan="2" scope="colgroup">일제강점기</th></tr>
+        <tr><td class="year">1940년대 초</td><td>일제가 중앙선 철로를 놓으며 임청각 앞마당과 건물 일부를 허물었다(1941~1942, 자료마다 다름) <span class="tag">확인</span></td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">현대: 댐, 문화재, 세계유산</th></tr>
+        <tr><td class="year">1962. 12. 20.</td><td>봉정사 극락전, 부석사 무량수전이 국보로 지정</td></tr>
+        <tr><td class="year">1972</td><td>극락전 수리 중 상량문 발견, 1363년 중수 기록 확인</td></tr>
+        <tr><td class="year">1976. 10.</td><td>안동댐 준공. 54개 마을이 물에 잠기고 시사단은 물 가운데 섬처럼 남음</td></tr>
+        <tr><td class="year">1999. 4. 21.</td><td>영국 엘리자베스 2세 여왕이 안동을 방문해 하회마을과 봉정사를 찾음</td></tr>
+        <tr><td class="year">2003</td><td>월영교 개통</td></tr>
+        <tr><td class="year">2007. 1. 22.</td><td>새 1000원권 발행, 뒷면에 정선의 「계상정거도」</td></tr>
+        <tr><td class="year">2015. 10.</td><td>유교책판 유네스코 세계기록유산</td></tr>
+        <tr><td class="year">2018</td><td>「산사, 한국의 산지승원」 세계유산(봉정사 포함)</td></tr>
+        <tr><td class="year">2019. 7. 6.</td><td>「한국의 서원」 세계유산(도산서원 포함)</td></tr>
+        <tr><td class="year">2020. 12.~2021</td><td>임청각 앞 철로·방음벽 철거 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2026</td><td>임청각 역사문화공유관 임시 개방(8월), 옛 중앙선 폐선부지의 월영가람길 개장 예정 보도(9월)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">672~1363 산사와 목조건물</h3>
+  <p class="col"><strong>무엇이:</strong> 봉정사는 신라 승려 능인이 창건했다고 전하고, 극락전은 1363년 중수 기록이 나와 그보다 앞서 지은 건물로 본다. <strong>왜:</strong> 1972년 수리 때 1625년 상량문이 나와 지붕을 1363년에 크게 고쳤다는 기록이 확인되었기 때문이다. <strong>지금 남은 것:</strong> 극락전과 대웅전(국보), 화엄강당·고금당(보물), 2018년 세계유산 지위. <strong>해설의 줄기:</strong> 정확한 건축 연도 없이도 ‘건물이 스스로 연대를 말해 준다’는 이야기. 3절 주제 2.</p>
+
+  <h3 id="s2-2">1501~1575 퇴계와 도산서원</h3>
+  <p class="col"><strong>무엇이:</strong> 이황이 고향 토계에 도산서당을 지어 학문과 제자 교육에 힘썼고, 그가 세상을 떠난 뒤 제자들이 서당 옆에 서원을 세웠다. <strong>왜:</strong> 이황의 학문(성리학)을 이어 가려는 영남 선비들의 뜻이 모였기 때문이다. <strong>지금 남은 것:</strong> 서당 영역과 서원 영역이 함께 있는 배치, 2019년 세계유산. 3절 주제 1.</p>
+
+  <h3 id="s2-3">1796~1976 시사단과 안동댐</h3>
+  <p class="col"><strong>무엇이:</strong> 정조가 도산서원 앞 솔숲에서 영남 선비를 시험한 일을 기려 1796년 단과 비를 세웠다. 1970년대 안동댐으로 솔숲이 물에 잠기고 시사단은 석축 위에 섬처럼 남았다. <strong>지금 남은 것:</strong> 물 가운데의 시사단과 그 앞으로 놓인 다리(2009년). 3절 주제 1·5.</p>
+
+  <h3 id="s2-4">1515~2026 임청각의 훼손과 복원</h3>
+  <p class="col"><strong>무엇이:</strong> 1515년 지은 고택의 앞마당과 건물 일부를 일제가 철로를 놓으며 허물었고, 2020~2021년 철로가 철거되어 복원이 진행 중이다. <strong>왜:</strong> 독립운동가 집안의 집이어서 상징적으로 훼손했다고 보는 시각이 있으나, 이 이유를 확정하는 근거는 이번에 확인하지 못했다 <span class="tag">확인 필요</span>. <strong>지금 남은 것:</strong> 약 70칸 규모의 고택, 복원 사업(사업비 280억 원, 2027년까지). 3절 주제 3.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 퇴계 이황과 영남학파, 도산서당에서 도산서원으로</h3>
+  <p class="col">이황(1501~1570)은 호가 퇴계(退溪), 시호는 문순(文純)이다. 안동 예안현 온계리에서 태어나 벼슬을 하다가 거듭 고향으로 돌아왔고, 1560년 토계 마을에 도산서당을 지어 7년간 독서와 저술, 제자 교육에 힘썼다. 성균관 문묘에는 1610년 종사되었다.</p>
+  <p class="col"><strong>학문의 핵심.</strong> 이황은 기대승과 1559년부터 약 8년간 120여 통의 편지로 ‘사단칠정’ 논쟁을 벌였다. 사단은 리(理)가 드러난 것, 칠정은 기(氣)가 드러난 것이라는 ‘사칠호발론’을 세웠고, 기대승의 비판을 받아 명제를 다듬었다. 이 논쟁은 한국 성리학이 독자적인 경지를 얻은 계기로 평가된다. 이황의 학문은 이언적을 이어 영남학파의 중심이 되었다. <span class="tag">확인</span> 논쟁 시작을 1558년으로 적는 자료도 있다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">영역</th><th scope="col">건물과 성격</th><th scope="col">이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">서당 영역</th><td>도산서당, 기숙사였던 농운정사</td><td>이황이 직접 거처하며 가르치던 작은 집. 서원보다 먼저, 이황 생전에 지었다</td></tr>
+        <tr><th scope="row">서원 영역</th><td>강당인 전교당, 사당인 상덕사</td><td>이황 사후 제자들이 지은 서원. 전교당은 1574년 건립, 보물</td></tr>
+        <tr><th scope="row">시사단</th><td>서원 앞 물 가운데의 석축 위 단</td><td>1796년 정조가 영남 선비를 시험한 일을 기려 세움(단과 비)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/dosan-seodang.jpg" width="1920" height="1440" loading="lazy" alt="도산서당의 마루와 방">
+      <figcaption>도산서당. 이황이 직접 지어 가르친 작은 집이다.
+        <span class="credit">사진: Xlargebee · CC BY-SA 4.0 · 2016</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/nongunjeongsa.jpg" width="1920" height="1440" loading="lazy" alt="농운정사의 방과 마루">
+      <figcaption>농운정사. 제자들이 지내던 기숙사 건물이다.
+        <span class="credit">사진: Julie · CC BY-SA 2.0 · 2008</span></figcaption>
+    </figure>
+  </div>
+  <figure>
+    <img src="photos/jeongyodang.jpg" width="2400" height="1800" loading="lazy" alt="돌계단 위의 전교당 대청과 방문객들">
+    <figcaption>전교당. 서원의 강당으로, 1574년에 지었다.
+      <span class="credit">사진: Julie · CC BY-SA 2.0</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/sisadan.jpg" width="1250" height="802" loading="lazy" alt="물가 석축 위에 선 시사단">
+    <figcaption>시사단을 가까이서 본 모습. 물이 찬 들 한가운데에 석축으로 쌓은 둔덕이 솟아 있다.
+      <span class="credit">사진: Steve46814 · CC BY-SA 3.0</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>안내할 때 조심할 것: 도산서원 날짜와 천원권</h4>
+    <p>도산서원의 ‘1574년’은 건립 착수(위패 봉안 결정은 1572년), 완공은 1576년으로 적는 자료도 있다. 세계유산 등재일은 유네스코 결정문의 2019년 7월 6일을 쓴다(위키백과는 7월 10일로 적는다). 천원권 뒷면은 1975~2007년 구권에 도산서원이 그려졌고, 2007년 신권 뒷면은 정선의 「계상정거도」다. 이 그림이 계상서당인지 도산서당인지는 한국은행이 처음 도산서당이라 했다가 계상서당을 그린 것이라고 바꿨고 도산서원 측은 도산서당이라고 주장한다. 그래서 “천원권 그림이 바로 이곳”이라고 단정하지 말고 “논쟁이 있다”고 말한다 <span class="tag">확인</span>.</p>
+  </div>
+
+  <h3 id="s3-2">주제 2. 한국의 오래된 목조건물: 봉정사 극락전과 대웅전</h3>
+  <p class="col">봉정사 극락전(국보)은 정면 3칸, 측면 4칸의 맞배지붕 주심포 건물이다. 옛 이름은 대장전이었다. 건립 연도를 직접 적은 기록은 없고, 1972년 수리 때 1625년에 쓴 상량문이 나와 1363년(공민왕 12) 지붕을 크게 중수했다는 사실이 밝혀졌다. 첫 중수가 그 해이므로 건립은 그보다 앞서고, 보통 13세기 초로 추정한다. 한때는 부석사 무량수전이 가장 오래된 건물로 불렸으나 이 발견으로 극락전이 앞선다고 본다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">건물</th><th scope="col">연대 근거</th><th scope="col">특징</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">봉정사 극락전(안동)</th><td>건립은 1363년 중수 이전, 13세기 초 추정. 기록상 건립 연도는 없음</td><td>맞배지붕, 주심포. 1962년 국보 지정</td></tr>
+        <tr><th scope="row">부석사 무량수전(영주)</th><td>1376년(우왕 2) 중창 기록</td><td>팔작지붕, 주심포. 1962년 국보 지정</td></tr>
+        <tr><th scope="row">수덕사 대웅전(예산)</th><td>수리 중 먹글씨로 1308년 건립이 확인됨</td><td>연대가 확실한 현존 최고(最古) 목조건물로 알려짐. 국보 번호는 확인 못 함 <span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">그래서 “가장 오래된 목조건물”이라고 말할 때는 두 갈래가 있다. 건물이 가장 앞섰을 가능성이 있는 것은 극락전이지만 연대는 추정이고, 연대가 기록으로 확인된 것으로는 수덕사 대웅전을 든다. 손님에게는 ‘현존 최고 논의가 있는 국보’라고 정직하게 말하는 편이 안전하다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/geungnakjeon.jpg" width="1280" height="842" loading="lazy" alt="봉정사 극락전 정면과 앞의 돌탑">
+      <figcaption>극락전. 단순한 맞배지붕과 굵은 기둥이 고려 건물의 느낌을 준다.
+        <span class="credit">사진: Steve46814 · CC BY-SA 3.0</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/daeungjeon.jpg" width="1246" height="786" loading="lazy" alt="돌축대 위의 봉정사 대웅전">
+      <figcaption>대웅전. 조선 초기 건물로 추정하는 국보다.
+        <span class="credit">사진: Steve46814 · CC BY-SA 3.0</span></figcaption>
+    </figure>
+  </div>
+  <p class="col"><strong>대웅전과 그 밖의 건물.</strong> 대웅전은 2009년 보물에서 국보로 승격되었고, 1962년 수리 때 나온 기록으로 조선 초 건물로 본다. 정확한 건립 연도는 확인하지 못했다 <span class="tag">확인 필요</span>. 화엄강당과 고금당은 보물이고, 영산암은 절 안의 부속 암자다. 1999년 4월 21일 엘리자베스 2세 여왕이 73번째 생일에 안동을 찾아 하회마을 다음으로 봉정사를 둘러보았고, 주지가 ‘一念萬年去’ 족자를 선물했다.</p>
+  <div class="note col">
+    <h4>2018 세계유산 설명은 짧게</h4>
+    <p>봉정사는 통도사·부석사·법주사·마곡사·선암사·대흥사와 함께 2018년 「산사, 한국의 산지승원」 7곳에 든다. 이 공통 설명은 통도사 편에서 길게 했으므로 여기서는 한두 문장으로 줄이고, 시간을 극락전·대웅전 건축에 쓴다.</p>
+  </div>
+
+  <h3 id="s3-3">주제 3. 안동의 독립운동과 임청각</h3>
+  <p class="col">임청각은 1515년(중종 10) 형조좌랑을 지낸 이명이 지은 집이다. 이름은 도연명의 「귀거래사」에서 따왔고, 별당인 군자정이 있다. 보물(1963년 지정, 2002년 ‘안동 임청각’으로 명칭 변경)이며, 임시정부 초대 국무령을 지낸 석주 이상룡의 생가다. 이상룡을 포함해 아들과 손자 등 11명의 독립운동가를 낸 집으로 알려져 있다.</p>
+  <figure>
+    <img src="photos/imcheonggak.jpg" width="1920" height="1280" loading="lazy" alt="낙동강가 언덕의 임청각 고택">
+    <figcaption>임청각. 낙동강을 바라보는 고택이다.
+      <span class="credit">사진: 문화재청(국가유산청) · 공공누리 제1유형 · 2009</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">때</th><th scope="col">일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1940년대 초</th><td>일제가 중앙선 철로를 놓으며 앞마당과 건물 일부를 철거. 규모가 약 70칸으로 줄고 낙동강 풍경과도 끊김. 철로 부설 연도는 1941·1942로 자료마다 다름 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">2017~</th><td>‘임청각 보수 및 복원사업’ 추진. 총사업비 280억 원(안동시)</td></tr>
+        <tr><th scope="row">2020. 12.~2021</th><td>앞 철로와 방음벽 철거(2020년 12월 17일 철거로 보도한 기사와 2021년으로 쓴 기사가 있어 확인 필요)</td></tr>
+        <tr><th scope="row">2026</th><td>8월 ‘역사문화공유관’(지하 2층·지상 1층) 임시 개방. 좌우 재현가옥 2동 복원은 2027년까지. 옛 중앙선 폐선부지를 쓴 ‘월영가람길’은 9월 개장 예정으로 보도</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>안내할 때</h4>
+    <p>복원 사업이 진행 중이어서 공사 구역과 개방 범위가 달라질 수 있다. 내부 관람 여부, 역사문화공유관 정식 운영 시간(하절기 10:00~17:00, 동절기 10:00~16:30 예정으로 보도)은 방문 전에 안동시에 확인한다 <span class="tag">확인 필요</span>.</p>
+  </div>
+
+  <h3 id="s3-4">주제 4. 한국국학진흥원 유교책판</h3>
+  <p class="col">한국국학진흥원(안동)은 305개 문중과 서원이 기탁한 목판 718종 64,226장을 보관한다. 유교 서적을 찍던 책판으로, 2015년 10월 유네스코 세계기록유산에 올랐다. 제작 시기는 15세기 중반부터 20세기까지로 폭넓다. 책 속의 글이 아니라 책을 만들던 판 자체가 유산이라는 점이 해설의 핵심이다. 이황의 제자들이 책을 찍어 퍼뜨린 서원 출판 문화와 이어 설명하면 도산서원 이야기가 확장된다. 사진은 구하지 못했다(9절).</p>
+
+  <h3 id="s3-5">주제 5. 물이 바꾼 풍경: 안동댐과 월영교</h3>
+  <p class="col">안동댐은 1971년 4월 착공해 1976년 10월 준공한 낙동강 최대급 다목적 댐이다. 54개 자연부락이 물에 잠기고 2만 명이 넘는 수몰민이 생겼으며, 가옥과 문화재 일부는 월영교 옆 민속촌 자리로 옮겨졌다. 도산서원 앞 시사단이 섬처럼 남은 것도 같은 일의 결과다. 월영교는 2003년 개통한 길이 387m, 폭 3.6m의 목책 인도교로, ‘국내 최장’이라는 표현은 자료마다 달라 쓰지 않는다. 이름은 수몰된 월영대에서 땄고, 이응태 부부의 사랑 이야기를 기린다고 소개된다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/woryeonggyo.jpg" width="2400" height="1800" loading="lazy" alt="호수 위로 길게 이어진 나무 다리">
+      <figcaption>월영교. 안동댐 아래 호수를 가로지른다.
+        <span class="credit">사진: Choi2451 · CC BY-SA 4.0</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/andong-dam.jpg" width="1024" height="768" loading="lazy" alt="안동댐 제방">
+      <figcaption>안동댐.
+        <span class="credit">사진: eekim · CC BY 2.0</span></figcaption>
+    </figure>
+  </div>
+
+  <h3 id="s3-6">주제 6. 양반 음식 문화</h3>
+  <p class="col">안동은 제사와 손님 접대가 중요한 종가 문화의 고장이어서 음식에도 그 흔적이 남았다. 다음은 배경 소개용이며 기원은 단정하지 않는다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">음식</th><th scope="col">내용</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">헛제사밥</th><td>제사를 지낸 뒤 제사음식으로 비빔밥을 해 먹던 풍습에서 나왔다고 한다. 음식점 상품화는 안동댐 건설로 문화재와 가옥이 민속촌으로 옮겨진 1970년대 이후라는 설명이 있다</td></tr>
+        <tr><th scope="row">간고등어</th><td>영덕 바다의 고등어를 내륙 안동까지 상하지 않게 나르려고 소금에 절이던 데서 비롯했다고 한다. 종가 제사상에도 오른다</td></tr>
+        <tr><th scope="row">안동찜닭</th><td>1970년대 안동구시장의 닭 튀김 장사에서 나왔다는 설이 가장 유력하며, 당면을 넣는 것이 특징</td></tr>
+        <tr><th scope="row">안동소주</th><td>안동의 전통주로 소개되지만 기원을 설명하는 근거는 이번에 찾지 못했다 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/heotjesabap.jpg" width="1024" height="768" loading="lazy" alt="여러 나물과 전이 놓인 헛제사밥 한 상">
+    <figcaption>헛제사밥. 나물과 전, 산적 등을 곁들여 비벼 먹는다.
+      <span class="credit">사진: ebifry · CC BY 2.0 · 2005</span></figcaption>
+  </figure>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">부산에서 출발하는 하루 일정을 가정해 봉정사 → 도산서원 → 월영교·안동댐 → 임청각 순으로 그렸다. 봉정사는 시내에서 서쪽, 도산서원은 북쪽에 있어 방향이 다르다. 순서와 이동 시간은 출장 전에 지도로 확인한다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 봉정사 극락전·대웅전</h3>
+  <figure>
+    <img src="photos/bongjeongsa-view.jpg" width="918" height="918" loading="lazy" alt="숲속 산자락에 모여 있는 봉정사 전경">
+    <figcaption>산자락에 모인 봉정사 전경.
+      <span class="credit">사진: 저작자 불명 · 퍼블릭 도메인(Commons 표기) · 2009</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 극락전 앞의 단순한 맞배지붕과 돌탑, 만세루 뒤쪽 높은 자리의 대웅전, 화엄강당과 고금당, 위쪽 영산암.</li>
+    <li><strong>이어지는 이야기:</strong> 극락전 지붕 중수 1363년과 건립 추정 13세기 초, 부석사·수덕사와의 비교(3절 주제 2), 1999년 여왕의 방문.</li>
+    <li><strong>다음 자리로:</strong> “고려의 건물을 보았으니 이제 그 뒤를 이은 조선 선비의 서원으로 갑니다. 같은 안동인데 이번에는 부처가 아니라 퇴계라는 스승을 만납니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 도산서당과 농운정사</h3>
+  <figure>
+    <img src="photos/dosan-gate.jpg" width="1920" height="1078" loading="lazy" alt="돌담 사이 기와를 얹은 서원의 문">
+    <figcaption>도산서원 경내의 문과 돌담.
+      <span class="credit">사진: Jocelyndurrey · CC BY-SA 4.0 · 2015</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 이황이 가르치던 작은 도산서당, 제자들이 지내던 농운정사. 서원 전체가 낮고 소박하다는 점.</li>
+    <li><strong>이어지는 이야기:</strong> 1560년 서당 건립, 이황의 사단칠정 논쟁(3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “서당은 이황이 살아 계실 때의 집이고, 이제 올라가서 돌아가신 뒤 제자들이 지은 서원의 중심을 봅니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 전교당과 상덕사</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 전교당 마루와 돌계단, 그 뒤편 사당 영역.</li>
+    <li><strong>이어지는 이야기:</strong> 1574년 건립, 1575년 사액, 서원이 하던 일(교육과 제사), 2019년 세계유산(3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “서원 앞 물 가운데의 작은 섬 같은 곳이 시사단입니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 시사단(전망)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 물 한가운데 석축 위에 선 단과 비, 둘러싼 산과 안동호.</li>
+    <li><strong>이어지는 이야기:</strong> 1796년 정조의 영남 선비 시험, 안동댐으로 솔숲이 물에 잠김(3절 주제 1·5).</li>
+    <li><strong>다음 자리로:</strong> “이 물을 만든 댐 아래로 내려가 시내로 돌아갑니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 월영교와 안동댐</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 호수를 가로지른 387m 나무다리, 멀리 안동댐 제방.</li>
+    <li><strong>이어지는 이야기:</strong> 안동댐 1976년 준공, 54개 마을 수몰, 민속촌 이전(3절 주제 5), 점심으로 헛제사밥·찜닭(3절 주제 6).</li>
+    <li><strong>다음 자리로:</strong> “물에 잠긴 것이 건물만은 아니었습니다. 시내에는 철길로 마당을 잃은 집이 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 임청각</h3>
+  <figure>
+    <img src="photos/imcheonggak.jpg" width="1920" height="1280" loading="lazy" alt="담장을 따라 늘어선 임청각의 기와지붕">
+    <figcaption>임청각의 긴 담장과 지붕.
+      <span class="credit">사진: 문화재청(국가유산청) · 공공누리 제1유형 · 2009</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 긴 담장과 고택의 지붕, 앞 공간(철로가 있던 자리), 복원 공사 구역.</li>
+    <li><strong>이어지는 이야기:</strong> 1515년 건립, 이상룡과 독립운동가 11명, 1940년대 초 철로, 철거와 복원(3절 주제 3).</li>
+    <li><strong>마무리:</strong> “안동에서는 정신이 건물에 남습니다. 고려의 목조건물, 퇴계의 서원, 독립운동가의 집이 모두 같은 물길 곁에 있습니다.”</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “안동은 왜 퇴계의 서원과 고려 목조건물을 함께 품게 되었을까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>안동은 낙동강 상류의 오래된 고을로, 신라 때 창건된 봉정사에는 1363년 중수 기록이 있는 고려 목조건물(극락전)이 남았다. 조선에서는 퇴계 이황이 이곳에서 학문을 닦고 제자를 길러 영남학파가 생겼고, 그의 서당 곁에 도산서원이 섰다. 그 뒤로도 안동은 임청각의 독립운동가들처럼 선비 정신의 고장이었고, 2018·2019년 두 건의 세계유산(산사·서원)으로 인정받았다. (근거: 2절, 3절 주제 1~3)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여기는 안동입니다. 한국에서 선비의 고장이라고 부르는 곳이죠. 오늘은 두 가지를 봅니다. 하나는 퇴계 이황이 제자를 가르치던 도산서원이고, 또 하나는 고려 시대에 지은 목조건물이 남아 있는 봉정사입니다. 두 곳 모두 유네스코 세계유산입니다. 시내에서는 독립운동가의 집 임청각도 만나 보겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다. 도산서원 앞에서 한다고 가정했다.</p>
+  <div class="terms-box col">
+    <p>“이곳은 퇴계 이황 선생을 모신 서원입니다. 이황은 1501년에 지금의 안동 땅에서 태어난 학자로, 벼슬에서 물러날 때마다 이 고향으로 돌아왔습니다. 1560년에는 이곳에 작은 서당을 지어 제자들을 가르쳤습니다. 지금 보시는 작은 집이 바로 그 도산서당입니다. <span class="tag">줄일 때 생략</span> 이황은 젊은 학자 기대승과 8년 동안 120통이 넘는 편지로 토론했습니다. 사람의 마음에서 선한 마음과 감정이 어디서 오는지를 따진 유명한 논쟁입니다.</p>
+    <p>이황이 세상을 떠난 뒤 제자들이 서당 옆에 서원을 세웠고, 1575년에 왕이 ‘도산’이라는 이름을 내렸습니다. 강당인 전교당은 1574년에 지은 건물입니다. 서원은 공부하는 곳이면서 스승을 모시는 곳이었습니다.</p>
+    <p>서원 앞 물 가운데에 작은 섬 같은 것이 보이시죠? 시사단입니다. 1796년에 정조가 영남 선비들을 이곳 솔숲에서 시험한 일을 기려 세웠습니다. <span class="tag">줄일 때 생략</span> 원래는 솔숲과 모래밭이었는데 1970년대에 안동댐이 생기며 물에 잠겨 지금처럼 섬이 되었습니다.</p>
+    <p>이 서원은 2019년 7월에 한국의 다른 여덟 서원과 함께 유네스코 세계유산이 되었습니다. <span class="tag">줄일 때 생략</span> 한국에서 가장 오래된 목조건물 이야기는 오전에 본 봉정사 극락전에서 했던 것처럼, 연도가 기록으로 확인된 것과 추정인 것을 나눠서 말씀드립니다.”</p>
+  </div>
+
+  <h3 id="s5-4">현장에서 한마디</h3>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디</strong></p>
+    <p>“봉정사 극락전은 지붕을 1363년에 고쳤다는 기록이 나왔습니다. 고쳤다는 건 그보다 먼저 지었다는 뜻이니, 아무도 정확한 건립 연도는 모르지만 800년 안팎의 건물로 보는 것입니다.”</p>
+  </div>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디</strong></p>
+    <p>“임청각 앞에는 원래 철로가 지나갔습니다. 일제가 1940년대에 집 앞마당을 가로질러 놓았고, 2020년 전후에야 철거되어 지금 복원하는 중입니다.”</p>
+  </div>
+
+  <h3 id="s5-5">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>서원이 뭔가요? 절과 어떻게 다른가요?</td><td>조선 시대 유학자들이 공부하고 스승께 제사를 지내던 사립 교육기관입니다. 불교 사찰과는 모시는 대상과 건물 배치가 다릅니다.</td><td>왜 세계유산인가? → 유네스코는 2019년 「한국의 서원」 9곳을 성리학 교육과 제사 문화를 보여 주는 증거로 평가했다(기준 iii).</td></tr>
+        <tr><td>한국에서 가장 오래된 목조건물이 봉정사인가요?</td><td>극락전이 가장 앞선다고 보지만 건립 연도를 직접 적은 기록은 없고 1363년 중수 기록과 양식으로 13세기 초로 추정합니다.</td><td>그럼 연대가 확실한 건 어디? → 수덕사 대웅전(1308)이 수리 때 나온 먹글씨로 확인된 최고(最古) 건물로 알려져 있다. 국보 번호는 확인 못 함 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>천원권 뒷면이 이 서원인가요?</td><td>예전 구권 뒷면은 도산서원이었고, 2007년 신권은 정선의 「계상정거도」입니다.</td><td>신권 그림은 어디인가? → 한국은행은 계상서당이라 하고, 도산서원 측은 도산서당이라 주장해 논쟁이 있다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>시사단은 왜 물 가운데 있나요?</td><td>1796년 정조의 선비 시험을 기려 솔숲에 세웠는데, 안동댐이 생기면서 숲이 물에 잠겨 석축 위에 섬처럼 남았습니다.</td><td>언제 올라가 볼 수 있나? → 접근 가능 여부와 개방 시기는 확인하지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>영국 여왕이 정말 왔나요?</td><td>1999년 4월 21일 73번째 생일에 안동을 방문해 하회마을과 봉정사를 둘러보았습니다.</td><td>봉정사에서 한 일은? → 주지가 ‘一念萬年去’ 족자를 선물했고 여왕은 방명록을 남겼다(매일신문 보도).</td></tr>
+        <tr><td>임청각은 왜 유명한가요?</td><td>1515년 지은 고택이고, 이상룡을 비롯해 독립운동가 11명을 낸 집입니다.</td><td>철로는? → 일제가 1940년대 초 앞마당에 중앙선을 놓았고 2020년 말~2021년에 철거되어 복원 중이다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>유교책판은 무엇인가요?</td><td>한국국학진흥원이 보관하는 목판 64,226장으로, 2015년 세계기록유산이 되었습니다.</td><td>누가 맡겼나? → 305개 문중과 서원이 기탁했다.</td></tr>
+        <tr><td>헛제사밥은 무엇인가요?</td><td>제사 뒤 제사음식으로 비벼 먹던 풍습에서 나온 안동의 음식입니다.</td><td>기원은? → 확정된 근거가 없고, 상품화는 1970년대 이후라는 설명이 있다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-6">부산과 비교하고 싶을 때</h3>
+  <p class="col">부산 범어사도 산지승원의 전통을 잇는 절이다. 다만 범어사 건물 대부분이 임진왜란 이후 다시 지어진 것이어서, 고려 건물이 그대로 남은 봉정사와 대조된다. 이 비교는 범어사 편의 근거를 따른다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">부산에서 승용차로 약 190km, 2시간 20분 안팎이다. 하루 코스를 가정해 보았고 지점별 시간은 모두 가정이다. 부산 출발 07:30 → 안동 도착 약 10:00.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 하루(가정)</th><th scope="col">20분 단축</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>① 봉정사 10:00~11:30 → 시내 점심(헛제사밥·찜닭) → ②③④ 도산서원 13:30~15:30 → ⑤ 월영교 16:00 → ⑥ 임청각 16:40~17:10</td><td>① 봉정사에서 영산암 생략, ⑥ 임청각은 밖에서 10분만</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>② 도산서당 앞(퇴계)과 ① 극락전 앞(연대 논의) 각각 한 번</td><td>② 도산서당 앞에서만 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>사단칠정 논쟁 세부, 천원권 논쟁, 유교책판, 음식 기원, 수덕사·무량수전 비교표</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>건축·사찰</td><td>① 봉정사</td><td>극락전의 연대 논의, 주심포 구조, 대웅전, 부석사·수덕사 비교</td></tr>
+        <tr><td>유교·역사</td><td>② ③ 도산서원, 한국국학진흥원(선택)</td><td>퇴계와 사단칠정, 서원의 기능, 유교책판</td></tr>
+        <tr><td>독립운동·근현대</td><td>⑥ 임청각</td><td>이상룡과 11명, 철로와 복원</td></tr>
+        <tr><td>사진·풍경</td><td>④ 시사단, ⑤ 월영교(저녁 조명은 확인 필요)</td><td>댐이 만든 풍경, 나무다리</td></tr>
+        <tr><td>먹거리</td><td>시내 식당</td><td>헛제사밥, 간고등어, 찜닭, 안동소주</td></tr>
+        <tr><td>어르신·걷기 힘든 손님</td><td>② ③ 도산서원 주 건물, ⑤ 월영교 입구</td><td>봉정사는 오르막이 있어 주차장 위치를 확인 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천</h3>
+  <ul class="col">
+    <li>봉정사는 안동 시내 서쪽, 도산서원은 북쪽이어서 한 방향으로 이어 가기 어렵다. 지점별 이동 시간은 사전 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>봉정사는 주차장에서 절까지 걸어 오르는 구간이 있다. 대형버스 진입과 승하차 위치는 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+    <li>도산서원 주차장은 2023년부터 무료로 알려져 있으나 버스 주차 위치는 확인 필요. 시사단 전망은 서원 입구에서 가까운 자리를 재집결 장소로 정한다(가정).</li>
+    <li>화장실·식사: 도산서원과 봉정사의 화장실 위치는 확인하지 못했다. 점심은 시내(월영교·민속촌 주변, 안동구시장)에서 먹는 코스를 가정했다 <span class="tag">확인 필요</span>.</li>
+    <li>우천: 두 곳 모두 대부분 야외이므로 우산이 필요하다. 서원 마루·전교당 처마 아래 설명 자리를 미리 봐 둔다(가정).</li>
+    <li>혼잡: 야간개장 같은 행사(2026년 3월 도산서원 야간개장)는 별도 일정이므로, 행사 기간이면 입장 방식이 달라질 수 있다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-4">이동(부산 출발)</h3>
+  <ul class="col">
+    <li>승용차: 부산 서부터미널 기점 약 191km, 2시간 17분(경로 안내). 종합버스터미널 기점은 약 195km.</li>
+    <li>버스: 부산종합버스터미널 → 안동터미널 직행 하루 4회(첫차 07:25, 막차 17:30), 약 2시간 10분, 우등 21,000원 <span class="tag">확인 필요</span>. 서부터미널 직행은 없다.</li>
+    <li>안동터미널에서 도산서원·봉정사·임청각으로 가는 시내버스 번호와 배차는 확인하지 못했다 <span class="tag">확인 필요</span>. 단체는 전세버스를 가정했다.</li>
+  </ul>
+
+  <h3 id="s6-5">운영 정보</h3>
+  <p class="col">확인일은 모두 2026년 12월 10일이다. 확인처는 각 줄에 적었다. 공식 사이트가 아닌 블로그·언론 정리는 모두 ‘확인 필요’로 둔다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">도산서원</th><td>2~10월 09:00~18:00, 11~1월 09:00~17:00(마감 30분 전 입장 마감), 성인 2,000원, 휴무 없음, 주차 무료. 확인처: 여행 후기 사이트·언론 보도(trvlogue, 2023년 7월 요금 조정 기사), 확인일 2026년 12월 10일 <span class="tag">확인 필요</span> 안동시 도산서원관리사무소 공지로 재확인</td></tr>
+        <tr><th scope="row">봉정사</th><td>입장료 무료(후기). 관람 시간은 확인하지 못했다. 전화 054-853-4181, 사찰 홈페이지 bongjeongsa.org. 확인일 2026년 12월 10일 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">임청각</th><td>복원 공사 중. 역사문화공유관 정식 운영 시간은 하절기 10:00~17:00, 동절기 10:00~16:30으로 보도(뉴시스 2026. 8. 4.). 내부 관람 여부 확인 못 함. 확인일 2026년 12월 10일 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">월영교·월영가람길</th><td>월영가람길(임청각~와룡빛터널 2.6km)은 2026년 9월 9일 정식 개장 예정으로 보도(매일신문 2026. 9. 3.). 월영열차 요금·운영 확인 못 함. 확인일 2026년 12월 10일 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">한국국학진흥원</th><td>관람 시간·예약 확인 못 함 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <p class="col">‘세계유산’ 항목은 유네스코 공식 표기다. 나머지는 한국관광공사 영문 안내를 따르는 관행 표기이며, 방문 전 공식 영문 사이트에서 다시 확인한다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>한국의 서원(세계유산)</td><td>Seowon, Korean Neo-Confucian Academies (UNESCO)</td></tr>
+        <tr><td>산사, 한국의 산지승원(세계유산)</td><td>Sansa, Buddhist Mountain Monasteries in Korea (UNESCO)</td></tr>
+        <tr><td>도산서원</td><td>Dosanseowon Confucian Academy</td></tr>
+        <tr><td>도산서당 · 농운정사</td><td>Dosanseodang · Nongunjeongsa</td></tr>
+        <tr><td>전교당 · 상덕사</td><td>Jeongyodang Hall (lecture hall) · Sangdeoksa Shrine</td></tr>
+        <tr><td>시사단</td><td>Sisadan Altar</td></tr>
+        <tr><td>퇴계 이황</td><td>Toegye Yi Hwang</td></tr>
+        <tr><td>사단칠정</td><td>Four Beginnings and Seven Emotions debate</td></tr>
+        <tr><td>성리학</td><td>Neo-Confucianism</td></tr>
+        <tr><td>사액</td><td>Royal-chartered (granted a royal tablet)</td></tr>
+        <tr><td>봉정사</td><td>Bongjeongsa Temple</td></tr>
+        <tr><td>극락전 · 대웅전</td><td>Geungnakjeon Hall · Daeungjeon Hall</td></tr>
+        <tr><td>주심포 · 맞배지붕</td><td>Jusimpo bracket style · Gable roof</td></tr>
+        <tr><td>임청각</td><td>Imcheonggak (Lee Sang-ryong’s ancestral house)</td></tr>
+        <tr><td>월영교 · 안동댐</td><td>Woryeonggyo Bridge · Andong Dam</td></tr>
+        <tr><td>유교책판</td><td>Confucian Printing Woodblocks in Korea (UNESCO Memory of the World)</td></tr>
+        <tr><td>헛제사밥 · 안동찜닭</td><td>Heotjesabap (mock-ritual bibimbap) · Andong jjimdak (braised chicken)</td></tr>
+        <tr><td>간고등어 · 안동소주</td><td>Salted mackerel (ganggodeung-eo) · Andong soju</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 도산서당과 도산서원은 무엇이 다르고, 각각 언제 생겼나?</summary>
+    <p>도산서당은 이황이 살아 있을 때 1560년경 직접 지어 가르친 작은 집이고, 도산서원은 그가 세상을 떠난 뒤 제자들이 1574년에 짓기 시작해 1575년 ‘도산’ 사액을 받은 서원이다. (근거: 2절, 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>2. 이황과 기대승의 사단칠정 논쟁은 무엇이고 얼마나 이어졌나?</summary>
+    <p>사단(선한 마음)과 칠정(감정)이 리와 기 가운데 어디서 드러나느냐를 편지로 따진 논쟁이다. 약 8년(1559~1566) 120여 통을 주고받았다. 이황은 ‘리발·기발’을 말했고 기대승의 비판을 받아 다듬었다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>3. 도산서원의 세계유산 등재일과 시사단이 물 가운데 있는 이유는?</summary>
+    <p>2019년 7월 6일 「한국의 서원」 9곳 중 하나로 등재되었다. 시사단은 1796년 정조의 선비 시험을 기려 솔숲에 세웠는데 안동댐으로 숲이 물에 잠겨 석축 위에 섬처럼 남았다. (근거: 2절, 3절 주제 1·5)</p>
+  </details>
+  <details class="col">
+    <summary>4. 봉정사 극락전의 연대는 어떻게 알려졌고 왜 ‘논의’라고 하나?</summary>
+    <p>1972년 수리 때 나온 1625년 상량문에 1363년 지붕 중수가 기록되어 있어, 건립은 그보다 앞선 13세기 초로 추정한다. 건립 연도를 직접 적은 기록이 없어서 추정이다. 연대가 기록으로 확인된 최고 건물은 수덕사 대웅전(1308)이다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>5. 임청각과 이상룡, 철로 이야기를 연도와 함께 말해 보자.</summary>
+    <p>1515년 이명이 지은 고택이고, 이상룡 등 독립운동가 11명을 낸 집이다. 일제가 1940년대 초 중앙선 철로를 놓아 앞마당과 건물 일부를 허물었고, 2020년 말~2021년 철로가 철거되어 복원 사업(2017~, 280억 원)이 진행 중이다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>6. 안동댐이 안동 풍경에 남긴 것은?</summary>
+    <p>1976년 준공, 54개 마을이 물에 잠기고 문화재가 민속촌으로 옮겨졌다. 시사단이 섬처럼 남고, 월영교(2003, 387m)가 그 물 위에 놓였다. (근거: 3절 주제 5)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문의 노란 상자와 <span class="tag">확인</span> 표시에 적었다. 자세한 주장별 근거는 같은 폴더 research-notes.md에 있다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>도산서원 연혁, 전교당·상덕사, 시사단, 천원권 도안</td><td><a href="https://ko.wikipedia.org/wiki/도산서원">위키백과 ‘도산서원’</a> · <a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/안동_도산서원">‘안동 도산서원’</a></td></tr>
+        <tr><td>이황 생애, 도산서당, 사단칠정 논쟁</td><td><a href="https://ko.wikipedia.org/wiki/이황">위키백과 ‘이황’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0026054">한국민족문화대백과 사단칠정 항목</a></td></tr>
+        <tr><td>한국의 서원 세계유산(2019. 7. 6.)</td><td><a href="https://whc.unesco.org/en/decisions/7381">UNESCO 결정문</a> · <a href="https://whc.unesco.org/en/list/1498">UNESCO ‘Seowon’</a> · <a href="https://www.mofa.go.kr/eng/brd/m_22723/view.do?seq=4254">외교부</a></td></tr>
+        <tr><td>천원권 뒷면, 계상정거도 논쟁</td><td><a href="https://ko.wikipedia.org/wiki/1000원권">위키백과 ‘1000원권’</a> · <a href="https://www.khan.co.kr/article/201701222358001/amp">경향신문</a> · <a href="https://brunch.co.kr/@jkhde/47">브런치 ‘계상정거’</a></td></tr>
+        <tr><td>봉정사 연혁, 극락전·대웅전·화엄강당·고금당</td><td><a href="https://ko.wikipedia.org/wiki/봉정사">위키백과 ‘봉정사’</a> · <a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/안동_봉정사_극락전">‘안동 봉정사 극락전’</a></td></tr>
+        <tr><td>극락전·무량수전·수덕사 대웅전 연대 비교</td><td><a href="https://www.seoul.co.kr/news/newsView.php?id=20201228022001">서울신문 2020. 12. 28.</a> · <a href="https://koreascience.or.kr/article/JAKO201216238702409.page">KoreaScience 논문</a> · <a href="https://ko.wikipedia.org/wiki/부석사_무량수전">위키백과 ‘부석사 무량수전’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0031276">한국민족문화대백과 ‘예산 수덕사 대웅전’</a></td></tr>
+        <tr><td>산사 세계유산(2018)</td><td><a href="https://whc.unesco.org/en/list/1562">UNESCO ‘Sansa’</a></td></tr>
+        <tr><td>엘리자베스 2세 방문(1999. 4. 21.)</td><td><a href="https://m.seoul.co.kr/news/1999/04/22/19990422003001">서울신문 1999. 4. 22.</a> · <a href="https://www.imaeil.com/page/view/2019043010392600232">매일신문 2019. 4. 30.</a></td></tr>
+        <tr><td>임청각 연혁, 철로, 독립운동가 11명</td><td><a href="https://ko.wikipedia.org/wiki/임청각">위키백과 ‘임청각’</a> · <a href="https://www.imaeil.com/page/view/2024081309353057743">매일신문 2024. 8. 13.</a></td></tr>
+        <tr><td>임청각 복원 현황(2026)</td><td><a href="https://mobile.newsis.com/view/NISX20260804_0003736256">뉴시스 2026. 8. 4.</a> · <a href="https://www.imaeil.com/page/view/2026090309155748491">매일신문 2026. 9. 3.</a></td></tr>
+        <tr><td>안동댐, 월영교, 민속촌</td><td><a href="https://theme.archives.go.kr/next/koreaOfRecord/dam.do">국가기록원 ‘댐’</a> · <a href="https://www.ohmynews.com/NWS_Web/Mobile/at_pg.aspx?CNTN_CD=A0003204333">오마이뉴스</a> · <a href="https://www.cerik.re.kr/board/debate/1432">월영교 소개</a></td></tr>
+        <tr><td>유교책판 세계기록유산</td><td><a href="https://www.newsis.com/view/NISX20151010_0010341148">뉴시스 2015. 10. 10.</a> · <a href="https://heraldk.com/en/?p=26588">Herald ‘Why Confucian printing woodblocks matter’</a></td></tr>
+        <tr><td>안동 음식(헛제사밥·찜닭·간고등어)</td><td><a href="https://www.imaeil.com/page/view/2008091111522080333">매일신문 2008. 9. 11.</a></td></tr>
+        <tr><td>이동·운영 정보(버스, 요금, 시간)</td><td>여행 후기·시간표 사이트(asamaru, rome2rio, trvlogue). 모두 ‘확인 필요’</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 Wikimedia Commons와 Flickr의 이용 허락 사진(CC·공공누리 제1유형)이다. Commons는 Openverse 검색으로 먼저 찾았다. 원본 크기와 주소는 같은 폴더의 photo-sources.json에 있다. 유교책판·영산암·임청각 내부 사진은 찾아본 출처(Openverse, Wikimedia Commons)에서 구하지 못했다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>시사단 전경</td><td>문화재청(국가유산청)</td><td><a href="http://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EC%95%88%EB%8F%99_%EB%8F%84%EC%82%B0%EC%84%9C%EC%9B%90_%EC%B2%9C%EC%97%B0%EB%8C%80_(%EC%B4%AC%EC%98%81%EB%85%84%EB%8F%84_2015%EB%85%84).jpg">Wikimedia</a></td></tr>
+        <tr><td>도산서원 모형</td><td>Steve46814</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/w/index.php?curid=5745145">Wikimedia</a></td></tr>
+        <tr><td>도산서당</td><td>Xlargebee</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%8F%84%EC%82%B0%EC%84%9C%EC%9B%90_%EB%8F%84%EC%82%B0%EC%84%9C%EB%8B%B9.jpg">Wikimedia</a></td></tr>
+        <tr><td>농운정사</td><td>Julie</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Korea-Andong-Dosan_Seowon-Nongunjeongsa-01.jpg">Wikimedia</a></td></tr>
+        <tr><td>전교당</td><td>Julie</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/w/index.php?curid=4565499">Wikimedia</a></td></tr>
+        <tr><td>시사단 가까이</td><td>Steve46814</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/w/index.php?curid=5875399">Wikimedia</a></td></tr>
+        <tr><td>도산서원의 문</td><td>Jocelyndurrey</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%8F%84%EC%82%B0%EC%84%9C%EC%9B%90_(1).JPG">Wikimedia</a></td></tr>
+        <tr><td>봉정사 극락전</td><td>Steve46814</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/w/index.php?curid=12860582">Wikimedia</a></td></tr>
+        <tr><td>봉정사 대웅전</td><td>Steve46814</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/w/index.php?curid=12860576">Wikimedia</a></td></tr>
+        <tr><td>봉정사 전경</td><td>저작자 불명</td><td>퍼블릭 도메인(Commons 표기)</td><td><a href="https://commons.wikimedia.org/wiki/File:%EC%95%88%EB%8F%99%EB%B4%89%EC%A0%95%EC%82%AC%EC%A0%84%EA%B2%BD.jpg">Wikimedia</a></td></tr>
+        <tr><td>임청각</td><td>문화재청(국가유산청)</td><td><a href="http://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Andong_ImCheongGak.jpg">Wikimedia</a></td></tr>
+        <tr><td>월영교</td><td>Choi2451</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/w/index.php?curid=105826006">Wikimedia</a></td></tr>
+        <tr><td>안동댐</td><td>eekim</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://www.flickr.com/photos/63669472@N00/5148275827">Flickr</a></td></tr>
+        <tr><td>헛제사밥</td><td>ebifry</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Korean.food-Andong.Hansik-Heotjesabab.jpg">Wikimedia</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 경북 안동 도산서원·봉정사·시내</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="andong-hahoe">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxh567vz">
+<script src="../app/data.js?v=mxh567vz" defer></script>
+<script src="../app/app.js?v=mxh567vz" defer></script>
+<title>안동 하회마을·병산서원 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 안동 하회마을·병산서원 자료는 오륙도·DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">안동 하회마을·병산서원</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="andong-hahoe">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">낙동강이 감싸 도는 하회마을은 어떻게 『징비록』과 탈놀이를 함께 남겼을까?</h1>
+  <p class="g-lede">머리 사진에서 강이 마을을 둥글게 감싸고 도는 곳, 마을 안쪽에 몰려 있는 기와지붕과 초가지붕, 그리고 강 건너 바위 절벽(부용대)과 강가의 모래밭을 눈으로 따라가 본다. 이 마을은 강이 휘돌아 나가는 안쪽 땅에 앉았고, 그 모양이 이름이 되었다. 하회(河回)는 ‘강이 돌아 흐른다’는 뜻이다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>2010년: 하회마을이 양동마을과 함께 「한국의 역사마을: 하회와 양동」으로 세계유산이 되었다(7월 31일).</span></summary></details></li><li><details><summary><span class="g-num soft">2</span><span>하회(河回): 낙동강이 마을을 감싸고 돈다는 뜻이다.</span></summary><p>마을 이름이 곧 지형이다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>풍산 류씨: 고려 말 류종혜가 터를 잡았고, 형 겸암 류운룡과 아우 서애 류성룡이 마을을 빛냈다.</span></summary></details></li><li><details><summary><span class="g-num soft">4</span><span>류성룡과 『징비록』: 임진왜란 영의정 류성룡이 1598년 낙향해 쓴 전쟁 기록이며 국보 제132호다.</span></summary></details></li><li><details><summary><span class="g-num soft">5</span><span>탈과 서원: 하회탈은 국보, 별신굿탈놀이는 2022년 「한국의 탈춤」에 들어갔고, 병산서원은 2019년 세계유산이 되었다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 안동</p>
+  <h1>안동 하회마을·병산서원<small>낙동강이 감아 도는 땅의 풍산 류씨 마을, 류성룡이 『징비록』을 쓴 곳과 하회탈이 전해진 곳</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1920" height="1303" alt="낙동강이 큰 S자로 감아 도는 모래톱 안쪽에 기와집과 초가가 모인 하회마을을 위에서 본 모습">
+    <figcaption>하회마을을 위에서 본 모습. 강이 마을을 둥글게 감싸고 돈다.
+      <span class="credit">사진: Korea.net(한국문화홍보서비스) · CC BY-SA 2.0</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 설명이 달라 현장에서 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 정보다. 2026년 12월 10일 기준으로 썼다. 안동 일정의 다른 편 「안동 도산서원·봉정사·월영교·임청각·시내 음식」은 별도 자료에서 다룬다. 같은 세계유산으로 묶인 경주 양동마을은 양동 편에서 다룬다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 풍산 류씨의 입향, 물돌이 지형과 풍수, 류성룡과 『징비록』, 하회탈과 별신굿탈놀이, 병산서원의 이야기로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">하회마을은 경북 안동시 풍천면 하회리에 있다. 고려 말 풍산 류씨 류종혜가 터를 잡았다고 전하는 집성촌이고, 임진왜란 때 영의정이던 서애 류성룡(1542~1607)이 태어나 자란 마을이다. 2010년 경주 양동마을과 함께 유네스코 세계유산 「한국의 역사마을: 하회와 양동」으로 등재되었다. 마을은 지금도 주민이 사는 ‘살아 있는 마을’이라 해설은 고택 구경과 함께 관람 예절 안내도 겸한다. 마을 밖으로는 강 건너 부용대와 정사(겸암정사·옥연정사), 마을에서 차로 옮겨 가는 병산서원이 이어진다. 마을 안에서는 하회별신굿탈놀이를 보고 하회세계탈박물관에서 탈을 볼 수 있다. 양동마을과 공통인 세계유산 등재 배경은 양동 편으로 넘기고, 이 자료는 하회만의 것(풍산 류씨, 물돌이 지형, 탈놀이)에 집중한다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">하회마을</th><td>경북 안동시 풍천면 하회리. 국가민속문화유산(1984. 1. 14. 지정, 옛 지정번호 중요민속자료 제122호), 1,577필지·약 6,495,535㎡</td></tr>
+        <tr><th scope="row">세계유산</th><td>2010년 7월 31일 「한국의 역사마을: 하회와 양동」(경주 양동마을과 한 건). 병산서원은 2019년 「한국의 서원」에도 올라 있다</td></tr>
+        <tr><th scope="row">대표 고택</th><td>양진당(보물, 풍산 류씨 대종택), 충효당(보물, 류성룡 종택). 보물 번호는 2021년 이후 새 체계에서 쓰지 않지만 현장 안내판·자료에는 남아 있다</td></tr>
+        <tr><th scope="row">부용대 일대</th><td>겸암정사·옥연정사(모두 국가민속문화유산, 1979. 1. 26. 지정). 부용대 자체의 문화유산 지정 여부는 확인하지 못했다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">탈</th><td>국보 「안동 하회탈 및 병산탈」, 하회별신굿탈놀이(국가무형유산, 옛 제69호). 2022년 「한국의 탈춤」으로 유네스코 인류무형유산에 등재</td></tr>
+        <tr><th scope="row">병산서원</th><td>경북 안동시 풍천면 병산리. 사적 제260호(1978. 3. 31.), 만대루는 보물(2020. 12. 28.). 2019. 7. 6. 「한국의 서원」 등재</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">마을의 시작과 두 형제 (고려 말~16세기)</th></tr>
+        <tr><td class="year">고려 말</td><td>풍산 류씨 류종혜가 하회에 터를 잡았다고 전한다(자료마다 세대수와 시기 표현이 다르다) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1567</td><td>류운룡(1539~1601)이 부용대 위쪽에 겸암정사를 지어 학문과 제자 교육의 터로 삼았다. 국가유산포털 연혁표에는 1564년으로도 적혀 있다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1570년대</td><td>류성룡이 풍산 쪽의 풍악서당을 병산으로 옮겨 병산서당이 되었다. 1572년과 1575년으로 엇갈린다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1586</td><td>류성룡이 승려 탄홍의 도움으로 옥연정사를 완성했다(착공은 1576년이라는 자료가 있다)</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">전쟁과 『징비록』 (1592~1607)</th></tr>
+        <tr><td class="year">1592~1598</td><td>임진왜란. 류성룡은 영의정으로 전쟁을 수습했고, 1598년 관직에서 물러나 고향으로 내려왔다</td></tr>
+        <tr><td class="year">1598~1604경</td><td>『징비록』 집필. 완성은 1604년으로 보는 설이 있다. 옥연정사에서 썼다고 전한다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1607</td><td>류성룡 사망</td></tr>
+        <tr><td class="year">1613~1614</td><td>제자들이 존덕사를 세워(1613) 위패를 모시고(1614) 서원의 모습을 갖추었다고 한다. 1863년 철종이 ‘병산’ 사액을 내렸고, 1871년 서원철폐령에도 철폐되지 않았다</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">보호와 세계유산 (20세기 중반~현재)</th></tr>
+        <tr><td class="year">1964</td><td>하회탈·병산탈이 국보 제121호(3월 30일), 충효당이 보물(11월 14일)로 지정되었다</td></tr>
+        <tr><td class="year">1969 · 1978 · 1979</td><td>『징비록』 국보 제132호(1969). 병산서원 사적 제260호(1978. 3. 31.). 겸암정사·옥연정사 국가민속문화유산(1979. 1. 26.)</td></tr>
+        <tr><td class="year">1984. 1. 14.</td><td>하회마을 전체가 국가민속문화유산(당시 중요민속자료 제122호)으로 지정</td></tr>
+        <tr><td class="year">1999. 4. 21.</td><td>영국 엘리자베스 2세 여왕이 73세 생일에 하회마을을 찾았다</td></tr>
+        <tr><td class="year">2010. 7. 31.</td><td>양동마을과 함께 세계유산 등재</td></tr>
+        <tr><td class="year">2019. 7. 6.</td><td>병산서원 등 9곳 「한국의 서원」 세계유산 등재</td></tr>
+        <tr><td class="year">2020 · 2022</td><td>만대루 보물 지정(2020. 12. 28.). 「한국의 탈춤」 유네스코 인류무형유산 등재(2022. 11. 30.)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">고려 말~16세기 터를 잡은 집안과 두 형제</h3>
+  <p class="col"><strong>무엇이:</strong> 풍산 류씨가 강이 감싸는 땅에 자리를 잡고 마을을 이루었고, 16세기에 류운룡과 류성룡 형제가 이름을 떨쳤다. <strong>왜:</strong> 양반 집안이 학문과 벼슬로 위상을 높이면서 종택, 정사, 서원이 한곳에 모였다. <strong>지금 남은 것:</strong> 양진당(형 쪽 겸암파 중심)과 충효당(아우 쪽 서애파 중심), 겸암정사·옥연정사. <strong>해설의 줄기:</strong> 이 마을은 ‘한 집안이 오래 산 마을’이고, 그 집안에서 전쟁을 기록한 사람이 나왔다(3절 주제 1·4).</p>
+
+  <h3 id="s2-2">1592~1607 전쟁과 『징비록』</h3>
+  <p class="col"><strong>무엇이:</strong> 영의정으로 임진왜란을 겪은 류성룡이 낙향해 전쟁의 경과와 반성을 글로 남겼다. <strong>왜:</strong> 책 이름 ‘징비(懲毖)’는 지난 일을 경계해 뒷날의 근심을 막는다는 뜻으로 설명된다. <strong>지금 남은 것:</strong> 국보 『징비록』, 옥연정사 별당채의 툇마루와 부용대 아래 강. 해설의 줄기가 될 사건이다(3절 주제 1).</p>
+
+  <h3 id="s2-3">1613~1871 서원이 서고, 철폐령 속에서 남다</h3>
+  <p class="col"><strong>무엇이:</strong> 류성룡 사후 제자들이 존덕사를 세워 병산서원이 되었고, 1863년 사액을 받았다. 1871년 서원철폐령 때 전국에서 47곳만 남긴 가운데 병산서원은 철폐되지 않았다. <strong>왜:</strong> 한 사람을 한 곳에서만 모시는 ‘1인 1원’ 기준으로 대표 서원만 남겼다(양동 편 옥산서원과 같은 흐름). <strong>지금 남은 것:</strong> 만대루·입교당·존덕사가 이어진 서원 건물(3절 주제 5).</p>
+
+  <h3 id="s2-4">1964~2022 지정과 두 번의 세계유산, 유네스코 3관왕</h3>
+  <p class="col"><strong>무엇이:</strong> 탈·고택·서원이 차례로 국가 지정을 받고 2010년과 2019년 두 번 세계유산에 올랐으며, 2022년 탈놀이가 인류무형유산에 들었다. <strong>지금 남은 것:</strong> 안동시가 세계유산·세계기록유산·인류무형유산에 모두 이름을 올린 지자체라는 안내가 있다(언론 보도). 이 이야기는 해설에서 ‘안동이 가진 세 가지 유네스코’로 풀 수 있다 <span class="tag">확인</span>.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 류성룡과 『징비록』</h3>
+  <p class="col">류성룡(1542~1607)은 임진왜란 때 영의정으로 전쟁을 수습한 문신이다. 1598년 관직에서 물러나 고향 하회로 내려온 뒤 1592~1598년 7년의 전쟁을 기록했다. 이 기록이 『징비록』이고, 국보 제132호로 지정되어 있다(지정일은 1969년 11월 7일과 12일로 자료가 갈린다 <span class="tag">확인</span>). 집필은 1598년에 시작해 1604년에 끝났다는 설이 있으나 정확한 시기는 알려져 있지 않다.</p>
+  <p class="col">집필 장소로는 부용대 아래 강가의 옥연정사가 전해진다. 류성룡이 1586년에 완성한 정사이고, 집필실을 원락재로 보는 자료와 별당채 툇마루로 보는 자료가 있다. 어느 쪽이든 ‘전해진다’고 말한다. 형 류운룡의 겸암정사는 부용대 위쪽에 있고, 류성룡이 부용대 길을 따라 형을 자주 찾았다는 기록이 소개된다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/okyeonjeongsa.jpg" width="960" height="640" loading="lazy" alt="소나무 옆으로 기와지붕이 이어진 옥연정사의 건물들">
+      <figcaption>옥연정사. 류성룡이 『징비록』을 쓴 곳으로 전해진다.
+        <span class="credit">사진: Robert(Picasa) · CC BY-SA 3.0</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/chunghyodang.jpg" width="1920" height="1078" loading="lazy" alt="돌계단 위 대문과 흙벽 행랑채가 이어진 충효당 입구">
+      <figcaption>충효당 입구. 류성룡 종택이다.
+        <span class="credit">사진: Korearoadtour · CC BY-SA 4.0</span></figcaption>
+    </figure>
+  </div>
+  <div class="note col">
+    <h4>해설에서 말할 때</h4>
+    <p>“『징비록』은 이긴 이야기가 아니라 ‘무엇을 잘못했는지’를 적은 책입니다.” 정도로 줄이면 손님이 기억하기 쉽다. 책 이름의 뜻(징비)은 『시경』 구절에서 왔다는 설명이 일반적이나 이 자료에서 원문을 확인하지 못했으므로 ‘~라고 설명합니다’로 말한다 <span class="tag">확인</span>.</p>
+  </div>
+
+  <h3 id="s3-2">주제 2. 물돌이 마을의 풍수와 입지</h3>
+  <p class="col">하회의 형국은 여러 이름으로 불린다. 산과 물이 태극 모양을 이룬다는 ‘산태극 수태극’, 물 위에 핀 연꽃 같다는 ‘연화부수형’, 배가 물을 가르는 모양이라는 ‘행주형’이다. 같은 땅을 두고 풍수가 여럿 설명한다는 점이 해설의 포인트다. 마을 이름도 화산 자락을 화천(낙동강)이 휘돌아 나가는 지형에서 나왔다.</p>
+  <p class="col">지형을 다듬은 흔적도 마을에 남아 있다. 강가의 소나무 숲 만송정은 홍수와 서북풍을 막는 방풍·방수림이고, 류운룡이 부용대의 거친 기운을 누그러뜨리고 서북쪽의 빈 곳을 메우려 심었다고 전한다(‘1만 그루’ 전승). 마을 한가운데의 삼신당 느티나무는 600년 이상으로 추정되는 신목이다. 땅의 모자란 곳을 숲과 나무로 보완하는 ‘비보’의 풍수 이야기를 이 두 곳에서 할 수 있다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/mansongjeong.jpg" width="1920" height="1280" loading="lazy" alt="모래밭 너머 둔덕 위에 줄지어 선 소나무들">
+      <figcaption>만송정. 천연기념물 제473호(2006. 11. 27., 위키백과 기준).
+        <span class="credit">사진: 한국학중앙연구원/유남해 · 공공누리 제1유형 · 2008</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/samsindang.jpg" width="1024" height="713" loading="lazy" alt="새끼줄 울타리와 소원 종이가 걸린 굵은 느티나무 줄기">
+      <figcaption>삼신당 느티나무. 600년 이상으로 추정된다.
+        <span class="credit">사진: golbenge(골뱅이) · CC BY-SA 2.0</span></figcaption>
+    </figure>
+  </div>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>부용대 절벽의 높이는 위키백과가 80m, 한 언론은 64m라 적어 엇갈린다. 선유줄불놀이 소개 글은 65m, 70m 이상, 80m로 제각각이다. 해설에서는 “70m 안팎”처럼 말하지 않고 “높은 바위 절벽”까지만 말하거나 현장 안내판 수치를 따른다 <span class="tag">확인 필요</span>. 하회의 가옥 수·인구도 자료에서 확인하지 못했다(주민의 약 70%가 풍산 류씨라는 설명만 확인) <span class="tag">확인 필요</span>.</p>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/buyongdae-view.jpg" width="1920" height="1280" loading="lazy" alt="높은 곳에서 내려다본 하회마을 지붕들과 소나무 숲, 멀리 보이는 산">
+      <figcaption>부용대 쪽에서 내려다본 마을. 기와와 초가가 섞여 있다.
+        <span class="credit">사진: Bernard Gagnon · CC0</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/buyongdae-cliff.jpg" width="1023" height="683" loading="lazy" alt="강가에서 올려다본 부용대 바위 절벽과 강 위의 작은 배">
+      <figcaption>강 건너 부용대의 절벽. 강 위에는 나룻배가 보인다.
+        <span class="credit">사진: travel oriented · CC BY-SA 2.0</span></figcaption>
+    </figure>
+  </div>
+
+  <h3 id="s3-3">주제 3. 하회탈과 별신굿탈놀이: 양반을 웃음거리로 만든 놀이</h3>
+  <p class="col">하회별신굿탈놀이는 마을 서낭신을 모시는 별신굿에서 신을 즐겁게 하려고 벌인 탈놀이다. 서낭굿 주기는 3년·5년·10년 등 자료마다 다르게 적혀 ‘때때로 벌이던 큰 굿’ 정도로 말한다 <span class="tag">확인</span>. 전해지는 마당은 8마당(각시의 무동마당, 주지마당, 백정마당, 할미마당, 파계승마당, 양반과 선비마당, 혼례마당, 신방마당)이고, 현재의 상설공연은 이 가운데 6마당을 중심으로 보여 준다는 안내가 있다. 핵심은 파계승 조소와 양반·선비 풍자다. 하회 양반 마을에서 서민이 양반을 놀리는 놀이를 이어 왔다는 점이 이야기의 재미다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">무엇</th><th scope="col">지정·등재</th><th scope="col">알아 둘 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">하회탈 및 병산탈</th><td>국보(1964. 3. 30. 국보 제121호로 지정, 번호 폐지 후 국보)</td><td>하회탈 10종 11개와 병산탈 2개, 모두 13점. 제작 시기는 고려 후기로 안내된다. 허도령이 만들었다는 전설이 전한다</td></tr>
+        <tr><th scope="row">하회별신굿탈놀이</th><td>국가무형유산(옛 중요무형문화재 제69호)</td><td>공연에 쓰는 탈과 위 국보 원본의 관계는 이 자료에서 확인하지 못했다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">「한국의 탈춤」</th><td>2022. 11. 30. 유네스코 인류무형유산 등재(제17차 정부간위원회, 라바트)</td><td>국가무형유산 13종목과 시·도무형 5종목, 모두 18종목. 하회별신굿탈놀이 포함. 부산의 동래야류·수영야류도 13종목에 들어 있다</td></tr>
+        <tr><th scope="row">하회세계탈박물관</th><td>1995년 개관(옛 하회동탈박물관)</td><td>한국관·아시아관·세계관·특별전시관. 소장 수는 자료마다 달라 확인 필요 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <figure class="portrait">
+      <img src="photos/mask-museum.jpg" width="1777" height="2400" loading="lazy" alt="붉은 점과 뺨이 있는 흰 얼굴의 각시탈이 벽에 걸린 전시">
+      <figcaption>하회세계탈박물관에 전시된 각시탈. 국보 원본인지 복제인지는 안내판으로 확인한다.
+        <span class="credit">사진: Bernard Gagnon · CC0</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/mask-dance.jpg" width="1024" height="683" loading="lazy" alt="탈을 쓰고 붉은 장삼을 걸친 주지가 두 팔을 벌린 탈놀이 장면">
+      <figcaption>하회별신굿탈놀이의 한 장면.
+        <span class="credit">사진: Korea.net(한국문화홍보서비스) · CC BY-SA 2.0</span></figcaption>
+    </figure>
+  </div>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>하회탈의 재질은 한국민족문화대백과·디지털안동문화대전 등이 오리나무로 적지만, 국가유산청의 과학조사 보도자료는 제목에서 버드나무로 만들었다고 밝혀 엇갈린다. 해설에서는 재질을 단정하지 않고 “나무로 깎아 옻칠과 안료를 입힌 탈”로 말한다 <span class="tag">확인</span>. 탈 원본의 소장처도 자료마다 다르게 적혀 있어(1965년부터 국립중앙박물관이라는 설명, 안동시립민속박물관이라는 설명) 현장에서 ‘원본이 마을에 있다’고 말하지 않는다 <span class="tag">확인 필요</span>.</p>
+  </div>
+
+  <h3 id="s3-4">주제 4. 반가와 민가의 배치: 양진당과 충효당</h3>
+  <p class="col">마을은 중심 안길을 기준으로 북촌과 남촌으로 나뉘고, 고택·누정·서원이 곳곳에 흩어져 있다. 양진당은 풍산 류씨 대종택으로 ‘입암고택’ 편액이 걸려 있고(류중영의 호), 충효당은 류성룡 종택이다. 두 집은 서로 마주 보는 곳에 있어 해설에서는 형(겸암파)과 아우(서애파)의 대조로 연결할 수 있다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col"></th><th scope="col">양진당</th><th scope="col">충효당</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">누구의 집</th><td>풍산 류씨 대종택. 겸암 류운룡 쪽(겸암파)을 대표한다</td><td>서애 류성룡 종택. 서애파를 대표한다</td></tr>
+        <tr><th scope="row">지정</th><td>보물 제306호(1963. 1. 21., 위키백과 기준)</td><td>보물 제414호(1964. 11. 14.). 2021. 11. 19. 번호 폐지로 재지정되었다고 소개된다</td></tr>
+        <tr><th scope="row">모습</th><td>높은 축대 위 정면 4칸·측면 3칸의 사랑채가 누각 같은 인상을 준다. 원래 99칸이라 전하고 지금은 53칸이 남았다는 설명이 있다</td><td>국가유산포털 쪽 설명 본문과 건립 연혁은 이 자료에서 확인하지 못했다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">건립 시기</th><td>세종 32년(1450) 추정(포털 연혁표), 15세기 무렵 또는 1600년대 추정 등 자료마다 다르다 <span class="tag">확인</span></td><td>조선 중기(국가유산포털)</td></tr>
+        <tr><th scope="row">해설 포인트</th><td>대종가의 위계, 사당의 불천위 신주(류중영·류운룡 두 분)</td><td>류성룡 종택으로서의 『징비록』 이야기, 1999년 여왕 방문 기념식수(충효당 바깥마당, 위키백과 기준)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/yangjindang.jpg" width="1920" height="1440" loading="lazy" alt="높은 돌 축대 위에 앉은 양진당 사랑채와 마당">
+      <figcaption>양진당. 풍산 류씨 대종택의 사랑채.
+        <span class="credit">사진: hyolee2 · CC BY-SA 3.0</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/queen-tree.jpg" width="1024" height="768" loading="lazy" alt="돌담 앞 잔디밭에 안내판과 함께 서 있는 기념식수 나무">
+      <figcaption>엘리자베스 2세 여왕 기념식수와 안내판(촬영자의 사진 설명 기준).
+        <span class="credit">사진: Julie Facine · CC BY-SA 2.0</span></figcaption>
+    </figure>
+  </div>
+
+  <h3 id="s3-5">주제 5. 병산서원과 만대루: 한국의 서원</h3>
+  <p class="col">병산서원은 류성룡이 서당을 지금 자리로 옮긴 데서 비롯되었고, 사후에 제자들이 존덕사를 세우면서 서원이 되었다. 류성룡과 아들 류진을 모시며, 강학 전통을 18세기 후반까지 이어 간 서원으로 소개된다. 배치는 복례문(문) → 만대루(누각) → 입교당(강당) → 존덕사(사당) 순이고, 앞쪽이 낮고 뒤쪽이 높은 앞 학교 뒤 사당(전학후묘) 흐름이다. 만대루와 복례문 사이에는 물길을 끌어 만든 연못이 있다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">건물</th><th scope="col">역할</th><th scope="col">알아 둘 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">복례문</th><td>외삼문(정문)</td><td>서원의 첫 문</td></tr>
+        <tr><th scope="row">만대루</th><td>2층 누각, 보물(2020. 12. 28.)</td><td>정면 7칸·측면 2칸, 사방이 트인 마루. ‘만대’는 두보의 시구에서 땄다고 전한다 <span class="tag">확인</span>. 개좌와 파좌를 알리던 곳으로도 설명된다. 강 건너 병산을 마주 본다</td></tr>
+        <tr><th scope="row">입교당</th><td>강당</td><td>정면 5칸·측면 2칸</td></tr>
+        <tr><th scope="row">존덕사</th><td>사당</td><td>류성룡(주벽)과 아들 류진을 모신다. 정면 3칸·측면 2칸</td></tr>
+        <tr><th scope="row">동재·서재, 장판각</th><td>기숙사, 책판 보관</td><td>동직재·정허재 등으로 설명된다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/mandaeru.jpg" width="1280" height="720" loading="lazy" alt="기둥 사이로 숲과 산이 보이는 병산서원 만대루의 마루">
+      <figcaption>만대루. 기둥 사이로 산과 강변 풍경이 들어온다.
+        <span class="credit">사진: Ahn seung nam · CC BY-SA 4.0</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/byeongsan.jpg" width="960" height="640" loading="lazy" alt="우거진 산을 배경으로 누마루와 기와지붕이 이어진 병산서원 경내">
+      <figcaption>병산서원 경내의 누마루와 건물.
+        <span class="credit">사진: Robert(Picasa) · CC BY 3.0</span></figcaption>
+    </figure>
+  </div>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>풍악서당이 병산으로 옮겨진 때는 위키백과가 1572년, 언론이 1575년으로 적고 한국민족문화대백과는 풍악서당의 설립을 1563년으로 적는다. “1570년대에 류성룡이 서당을 이곳으로 옮겼다”까지만 말한다 <span class="tag">확인</span>. 병산서원의 관람 시간·요금·예약은 확인하지 못했다 <span class="tag">확인 필요</span>. 「한국의 서원」 9곳과 서원철폐령 47곳의 설명은 양동 편 옥산서원 해설과 겹치므로 한두 줄만 말한다.</p>
+  </div>
+
+  <h3 id="s3-6">주제 6. 선유줄불놀이: 부용대에서 만송정으로 이은 불줄</h3>
+  <p class="col">선유줄불놀이는 음력 7월 16일 하회 선비들이 부용대 아래 강에서 배를 띄워 시를 짓고(선유시회) 불꽃놀이를 곁들이던 풍류에서 유래했다고 설명된다. 줄불, 선유, 연화, 낙화 등으로 구성되고, 부용대 위에서 강 건너 만송정 쪽으로 줄을 걸어 숯봉지에 불을 붙여 올리는 장면이 핵심이다. 지정 여부는 확인하지 못했고, 류성룡이 즐기던 풍류에서 시작되었다는 설은 한 언론에만 나오는 이야기라 해설에서는 ‘그렇게 전하는 이야기도 있다’ 정도로 줄인다 <span class="tag">확인</span>. 2026년 안내에서는 18:00~22:00, 1인 1만 원(마을 입장권 포함)으로 소개되었으나 겨울 운영 여부는 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+  <figure>
+    <img src="photos/julbul.jpg" width="1920" height="1281" loading="lazy" alt="어둠 속에서 부용대 쪽에서 강 쪽으로 여러 줄기의 불꽃이 뻗어 내려오는 장면의 흑백 사진">
+    <figcaption>하회 줄불놀이. 절벽에서 아래로 불꽃이 이어진다(촬영자 설명 기준, 2016).
+      <span class="credit">사진: Mathew Schwartz · CC BY 3.0</span></figcaption>
+  </figure>
+
+  <h3 id="s3-7">주제 7. 1999년 엘리자베스 2세 여왕의 하회 방문</h3>
+  <p class="col">영국 엘리자베스 2세 여왕은 1999년 4월 19~22일 국빈으로 방한했고, 4월 21일 73세 생일에 하회마을을 찾았다. 보도에 따르면 담연재에서 안동소주 명인 조옥화 씨가 차린 생일상(47가지 음식)을 받았고, 하회별신굿탈놀이를 관람했다. 마을에는 방문 기념식수가 남아 있다. 나무 종류는 구상나무라는 보도와 사과나무라는 보도가 엇갈려 “기념식수가 있다”까지만 말한다 <span class="tag">확인</span>. 이 장면은 ‘하회가 세계에 알려진 계기’로 짧게 곁들인다.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">하회마을 일대를 ‘부용대 전망 → 마을(삼신당·양진당·충효당·만송정) → 탈놀이·탈박물관 → 병산서원’ 순으로 가정했다. 실제 순서는 공연 시간(14:00)과 병산서원 개방 사정에 맞춰 바꾼다(6절). 마을 안 걷는 시간은 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 부용대 전망(겸암정사·옥연정사)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 마을을 둥글게 감싸는 강, 기와와 초가가 섞인 지붕, 맞은편 만송정 솔숲.</li>
+    <li><strong>이어지는 이야기:</strong> 물돌이 지형과 풍수(3절 주제 2), 류성룡이 『징비록』을 썼다는 옥연정사(주제 1), 선유줄불놀이(주제 6).</li>
+    <li><strong>다음 자리로:</strong> “이 강이 마을을 감싸 돌아서 하회라는 이름이 붙었습니다. 이제 마을 안으로 들어가 이 마을의 신목부터 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 마을 입구·삼신당 느티나무</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 마을 한가운데 새끼줄을 두른 굵은 느티나무.</li>
+    <li><strong>이어지는 이야기:</strong> 600년 이상의 마을 수호목, 입향조가 심었다는 전승, 비보 풍수(주제 2).</li>
+    <li><strong>다음 자리로:</strong> “이 마을을 연 집안의 큰집으로 가 보겠습니다. 양진당입니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 양진당</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 높은 축대 위의 사랑채, 넓은 마당.</li>
+    <li><strong>이어지는 이야기:</strong> 풍산 류씨 대종택, 겸암파의 중심(주제 4).</li>
+    <li><strong>다음 자리로:</strong> “같은 집안이지만 아우 서애 류성룡을 모신 충효당은 골목을 건너 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 충효당</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 단정한 문간채와 안채, 기념식수 자리.</li>
+    <li><strong>이어지는 이야기:</strong> 류성룡의 종택, 『징비록』 이야기(주제 1), 1999년 여왕 방문(주제 7).</li>
+    <li><strong>다음 자리로:</strong> “이 마을은 강이 휘감아 돌아 홍수 걱정도 컸습니다. 강가의 소나무 숲으로 가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 만송정</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 모래밭 뒤 둔덕에 늘어선 소나무, 강 건너 부용대 절벽.</li>
+    <li><strong>이어지는 이야기:</strong> 방풍·방수 숲이자 비보 풍수, 류운룡이 심었다는 전승, 줄불놀이가 이어지는 자리(주제 2·6).</li>
+    <li><strong>다음 자리로:</strong> “이 마을에는 양반만 있었던 게 아닙니다. 양반을 놀리던 놀이를 보러 가겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 탈놀이 공연장·하회세계탈박물관</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 탈(양반·선비·할미·백정·각시), 공연 마당.</li>
+    <li><strong>이어지는 이야기:</strong> 별신굿탈놀이의 풍자, 국보 하회탈, 2022년 「한국의 탈춤」 등재(주제 3).</li>
+    <li><strong>다음 자리로:</strong> “이제 차로 옮겨 류성룡의 학문이 모인 서원으로 갑니다. 만대루에 앉아 강을 보겠습니다.”(이동 시간은 확인 필요)</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 병산서원(복례문 → 만대루 → 입교당 → 존덕사)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 만대루 기둥 사이로 보이는 병산과 낙동강, 뒤쪽의 강당과 사당.</li>
+    <li><strong>이어지는 이야기:</strong> 류성룡·류진 제향, 1871년에도 남은 서원, 2019년 세계유산(주제 5).</li>
+    <li><strong>마무리:</strong> “강이 감싸 돈 마을에서 한 집안이 책과 탈, 서원을 함께 남겼습니다.”</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “낙동강이 감싸 도는 하회마을은 어떻게 『징비록』과 탈놀이를 함께 남겼을까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>하회는 낙동강이 감싸 도는 땅에 풍산 류씨가 터를 잡은 양반 마을이다. 류성룡이 임진왜란 영의정을 지낸 뒤 고향 하회로 내려와 쓴 기록이 『징비록』(국보)이다. 같은 마을에서는 서낭신을 위한 별신굿탈놀이를 이어 왔는데, 양반과 파계승을 풍자하는 놀이이고 탈은 국보이며 2022년 「한국의 탈춤」으로 인류무형유산이 되었다. 마을은 2010년, 류성룡이 옮긴 서당에서 비롯된 병산서원은 2019년 세계유산이 되었다. (근거: 2절, 3절 주제 1·3·5)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“하회마을 이름은 강이 돌아 흐른다는 뜻입니다. 낙동강이 마을을 둥글게 감싸고, 맞은편에는 부용대 절벽이 서 있습니다. 이 마을은 풍산 류씨가 600년 가까이 살아온 곳이고, 임진왜란 영의정 류성룡이 『징비록』을 쓴 곳으로 전해집니다. 또 양반을 놀리는 탈놀이가 이어진 곳이기도 합니다. 지금도 주민이 사는 마을이라 조용히 걸어 보겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“하회마을은 안동 시내에서 서쪽으로 떨어진 낙동강가 마을입니다. 2010년에 경주 양동마을과 함께 세계유산이 되었습니다. 하회(河回)는 강이 돌아 흐른다는 뜻입니다. 위에서 보면 강이 마을을 S자로 감싸고, 그 모양을 산태극 수태극, 연꽃이 물에 뜬 모양이라고 풍수는 설명합니다. <span class="tag">줄일 때 생략</span> 강가의 솔숲 만송정과 마을 한가운데 느티나무는 땅의 모자람을 채우려는 ‘비보’ 풍수 이야기로 전해집니다.</p>
+    <p>이 마을은 풍산 류씨의 마을입니다. 고려 말 류종혜가 터를 잡았다고 전하고, 16세기에 형 류운룡과 아우 류성룡이 이름을 떨쳤습니다. 큰집 양진당과 아우를 모신 충효당이 마을을 대표합니다. 류성룡은 임진왜란 때 영의정이었고, 전쟁이 끝난 1598년에 고향으로 내려와 『징비록』을 썼습니다. 이긴 이야기가 아니라 잘못을 돌아보는 기록이어서 ‘징비’, 곧 미리 경계한다는 이름이 붙었다고 설명합니다. 이 책은 국보입니다. <span class="tag">줄일 때 생략</span> 류성룡이 책을 쓴 곳은 부용대 아래 옥연정사라고 전해집니다.</p>
+    <p>이 마을에서는 하회별신굿탈놀이도 이어 왔습니다. 마을 서낭신을 위한 굿이었는데, 파계승과 양반을 놀리는 대목이 핵심입니다. 하회탈은 국보이고, 2022년에 ‘한국의 탈춤’ 18종목의 하나로 유네스코 인류무형유산이 되었습니다. <span class="tag">줄일 때 생략</span> 류성룡을 모신 병산서원은 2019년 ‘한국의 서원’ 9곳으로 세계유산이 되었고, 만대루는 보물입니다.”</p>
+  </div>
+
+  <h3 id="s5-4">현장에서 한마디</h3>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디</strong></p>
+    <p>“이 집들에는 지금도 사람이 삽니다. 대문 안쪽은 허락 없이 들어가지 않고, 사진은 주민이 나오지 않게 찍어 주세요.”</p>
+  </div>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디</strong></p>
+    <p>“저 절벽 위가 부용대입니다. 강이 마을을 감싼 모양은 위에서 보면 한눈에 들어옵니다.”</p>
+  </div>
+
+  <h3 id="s5-5">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>하회라는 이름은 무슨 뜻인가요?</td><td>‘강(河)이 돌아(回) 흐른다’는 뜻입니다. 낙동강이 마을을 감싸고 돕니다.</td><td>왜 그렇게 돌까요? → 화산 자락을 화천(낙동강)이 휘돌아 나가는 지형이라고 설명한다(한국민족문화대백과).</td></tr>
+        <tr><td>지금도 사람이 사나요?</td><td>네, 주민이 사는 마을입니다. 고택 안채는 열지 않는 집이 많습니다.</td><td>들어가도 되나? → 집마다 다르다. 안내판과 주인의 뜻을 따른다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>양동마을과 뭐가 다른가요?</td><td>하회는 풍산 류씨의 개척입향 마을로 강이 감싸는 지형이고, 양동은 손씨·이씨가 산자락에 키운 마을입니다.</td><td>같이 등재된 이유는? → 조선 양반 씨족 마을의 두 대표 사례로 한 건에 묶였다(양동 편 참조).</td></tr>
+        <tr><td>『징비록』은 어떤 책인가요?</td><td>류성룡이 임진왜란(1592~1598)의 경과와 반성을 적은 기록으로 국보입니다.</td><td>어디서 썼나? → 옥연정사에서 썼다고 전한다. 집필 방은 자료마다 다르다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>하회탈은 진짜인가요?</td><td>국보 하회탈은 고려 후기로 안내되는 탈입니다. 마을에서 보는 탈이 원본인지는 안내판으로 확인합니다.</td><td>누가 만들었나? → 허도령이 만들었다는 전설이 있다. 사실 여부는 확인되지 않는다.</td></tr>
+        <tr><td>탈놀이는 언제 볼 수 있나요?</td><td>상설공연은 3~12월 화~일 14:00, 1~2월은 토·일로 안내됩니다(월요일 휴연).</td><td>임시 공연장은? → 2025~2026년 공사로 임시 공연장(선착순 200명 안내)을 썼다는 보도가 있어 방문 전 확인한다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>병산서원은 도산서원과 어떻게 다른가요?</td><td>둘 다 「한국의 서원」 9곳입니다. 병산서원은 류성룡, 도산서원은 이황을 모십니다. 도산서원은 안동 다른 편에서 다룹니다.</td><td>만대루는 뭐가 특별한가? → 사방이 트인 2층 누각으로 강과 산 풍경을 마루로 끌어들인 서원 누각의 대표작으로 평가된다(국가유산청).</td></tr>
+        <tr><td>여왕은 정말 왔나요?</td><td>1999년 4월 21일 73세 생일에 방문했고, 담연재에서 생일상을 받았다고 보도되었습니다.</td><td>무엇을 봤나? → 하회별신굿탈놀이를 관람했다고 한다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>부산과 견줄 때(어울릴 때만)</h4>
+    <p>탈놀이 이야기에서 부산의 동래야류(국가무형유산 제18호)·수영야류(제43호)가 하회별신굿탈놀이와 함께 「한국의 탈춤」 13개 국가 종목에 들어 있다는 점을 짧게 곁들일 수 있다. 부산 쪽 양반 풍자 마당의 구체 내용은 이 자료에서 확인하지 않았으므로 부산 편 자료로 확인한 뒤 말한다 <span class="tag">확인 필요</span>.</p>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">부산에서 하루 일정(하회마을 중심, 병산서원 포함)을 가정한다. 각 지점의 시간과 이동 시간은 가정이며 출장 전에 확인한다 <span class="tag">확인 필요</span>. 공연이 14:00 고정이므로 그 시간에 탈놀이를 맞춘다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 약 5시간 30분(가정)</th><th scope="col">20분 단축</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>마을 입구에서 ②→③→④→⑤(약 1시간 40분) → 14:00 ⑥ 탈놀이(1시간) → 박물관(20분) → ① 부용대(30~40분) → 이동 → ⑦ 병산서원(50분)</td><td>③ 양진당은 겉만 보고 ④ 충효당 중심으로, ① 부용대 전망은 생략하거나 ⑤ 만송정에서 멀리 가리킨다. 박물관은 생략</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>② 삼신당 앞에서 ‘줄일 때 생략’ 포함</td><td>④ 충효당 앞에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>선유줄불놀이, 여왕 방문, 하회탈 재질·소장처, 병산서원 연혁의 연도 차이</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>역사·임진왜란</td><td>④ 충효당, ① 옥연정사 쪽</td><td>류성룡과 『징비록』, 영의정의 낙향</td></tr>
+        <tr><td>탈·공연</td><td>⑥ 탈놀이, 박물관</td><td>양반 풍자, 8마당·6마당, 국가 지정과 「한국의 탈춤」</td></tr>
+        <tr><td>건축·한옥</td><td>③ 양진당, ⑦ 만대루</td><td>축대 위 사랑채, 사방이 트인 누각과 풍경</td></tr>
+        <tr><td>사진·풍경</td><td>① 부용대, ⑤ 만송정, ⑦ 병산서원</td><td>물돌이 한눈에 보기, 만대루에서 본 병산</td></tr>
+        <tr><td>세계유산 여행</td><td>② 삼신당, ⑦ 병산서원</td><td>2010년 하회·양동, 2019년 한국의 서원, 2022년 한국의 탈춤</td></tr>
+        <tr><td>걷기 어려운 손님</td><td>마을 입구·삼신당·양진당 중심</td><td>마을은 긴 길이 평지이나 부용대는 계단·비탈이 있어 생략을 제안한다(가정)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천</h3>
+  <ul class="col">
+    <li>입구 주차장에서 마을까지는 무료 셔틀이 있다는 안내가 있다(소요 약 5분, 운행 간격은 확인하지 못함). 대형버스 가능 여부와 단체 하차 위치는 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>재집결은 삼신당 앞 또는 마을 입구 등 눈에 띄는 자리로 시작 전에 정한다(가정). 마을은 길이 길어 손님이 흩어지기 쉽다.</li>
+    <li>고택은 주민의 집이므로 대문 안쪽 출입, 주민 촬영, 큰 소리와 확성기를 삼가도록 미리 말해 둔다.</li>
+    <li>비 오는 날은 부용대의 비탈과 계단이 미끄러울 수 있다. 하회세계탈박물관(실내)을 앞세우고 부용대를 줄이는 방안을 준비한다(가정). 우천 시 공연·셔틀 운영은 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+    <li>화장실 위치와 주변 식사 장소는 이번 조사에서 확인하지 못했다. 안동 시내 음식은 「안동 시내 음식」 편에서 다룬다 <span class="tag">확인 필요</span>.</li>
+    <li>마을에서 병산서원까지 이동 거리·시간, 병산서원 관람 가능 시간·단체 규정은 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <p class="col">확인일은 모두 2026년 12월 10일이다. 하회마을 공식 사이트(hahoe.or.kr)는 열람 중 접속이 끊겨 직접 확인하지 못했고, 아래 숫자는 여러 2026년 안내 글이 일치한 값이다. 방문 전 매표소·공식 사이트에서 다시 확인한다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">입장료</th><td>개인 성인 5,000원·청소년 2,500원·어린이 1,500원. 30명 이상 단체 성인 4,000원·청소년 2,000원·어린이 1,200원으로 안내된다. 만 65세 이상 내국인, 6세 이하(보호자 동반), 장애인·국가유공자 등은 무료로 안내된다. 확인처: 2026년 안내 글(siteinfor.co.kr 등) <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">관람 시간</th><td>입장 마감 4~9월 17:30, 10~3월 16:30으로 안내된다. 개장 시각은 09:00로 소개된다. 마감 시각을 폐장 시각으로 착각하지 않도록 주의 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">주차·셔틀</th><td>주차장과 셔틀 모두 무료로 안내된다. 확인처: 2026년 안내 글 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">탈놀이 상설공연</th><td>3~12월 화~일 14:00~15:00, 1~2월 토·일, 월요일 휴연, 무료. 장소는 하회별신굿탈놀이 전수회관(탈춤공연장). 2025년 6월부터 2026년 4월경까지 공연장 개선 공사로 임시 공연장(선착순 200명)을 썼다는 보도가 있다. 확인처: 안동관광 사이트(tourandong.com)·국립경국대신문 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">하회세계탈박물관</th><td>09:30~18:00, 관람료 무료로 안내되나 휴관일(설날·추석 등)과 요금은 자료마다 달라 확인 필요. 마을 입장료는 별도로 안내된다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">선유줄불놀이</th><td>2026년 안내에서 18:00~22:00(공연 18:00~20:00), 1인 1만 원(마을 입장권 포함), 예매는 ‘경북봐야지’로 소개. 연중 운영이 아니므로 운영 기간은 확인 필요 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">병산서원</th><td>관람 시간·요금·예약은 확인하지 못했다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">문의</th><td>매표소 054-840-3801, 관광안내소 054-840-3803, 관리사무소 054-854-3669, 안동 관광 054-840-3431, 관광통역안내 1330. 확인처: 2026년 안내 글·안동관광 사이트</td></tr>
+        <tr><th scope="row">부산에서 이동</th><td>승용차는 중앙고속도로 서안동IC에서 하회마을 방향이 안내된다. 부산에서 걸리는 시간은 확인하지 못했다(고속버스는 노포동에서 안동까지 약 2시간이라는 오래된 후기가 있다). 안동터미널·안동역에서 시내버스가 있으나 노선 번호(46·210·246번 등)와 배차는 자료마다 달라 안내소에서 확인 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <p class="col">UNESCO 등재명은 공식 표기다. 개별 건물·행사 영문명은 공식 표기를 확인하지 못해 로마자로 적은 것이 있다.</p>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>안동 하회마을</td><td>Hahoe Folk Village, Andong (영문 안내 표기)</td></tr>
+        <tr><td>한국의 역사마을: 하회와 양동</td><td>Historic Villages of Korea: Hahoe and Yangdong (UNESCO)</td></tr>
+        <tr><td>한국의 서원</td><td>Seowon, Korean Neo-Confucian Academies (UNESCO)</td></tr>
+        <tr><td>한국의 탈춤</td><td>Talchum, Mask Dance Drama in the Republic of Korea (UNESCO)</td></tr>
+        <tr><td>하회별신굿탈놀이</td><td>Hahoe Byeolsingut Talnori (mask dance drama) — 로마자, 공식 영문 확인 필요</td></tr>
+        <tr><td>하회탈</td><td>Hahoe masks</td></tr>
+        <tr><td>병산서원 · 만대루</td><td>Byeongsan Seowon · Mandaeru (pavilion)</td></tr>
+        <tr><td>양진당 · 충효당</td><td>Yangjindang · Chunghyodang</td></tr>
+        <tr><td>겸암정사 · 옥연정사</td><td>Gyeomamjeongsa · Okyeonjeongsa</td></tr>
+        <tr><td>부용대</td><td>Buyongdae Cliff</td></tr>
+        <tr><td>만송정</td><td>Mansongjeong (pine grove)</td></tr>
+        <tr><td>선유줄불놀이</td><td>Seonyu Julbul-nori (boat excursion and line fireworks) — 풀이는 설명용</td></tr>
+        <tr><td>징비록</td><td>Jingbirok (The Book of Corrections, 흔한 영역)</td></tr>
+        <tr><td>국가민속문화유산 · 국보 · 보물 · 사적</td><td>National Folk Cultural Heritage · National Treasure · Treasure · Historic Site</td></tr>
+        <tr><td>국가무형유산</td><td>National Intangible Heritage</td></tr>
+        <tr><td>종택 · 대종택</td><td>Head family house · Main head family house (jongtaek)</td></tr>
+        <tr><td>사랑채 · 안채</td><td>Men’s quarters (sarangchae) · Inner quarters (anchae)</td></tr>
+        <tr><td>비보</td><td>Geomantic supplement (bibo) — 풍수로 땅의 모자람을 채움</td></tr>
+        <tr><td>입향조</td><td>Founding ancestor who first settled in the village</td></tr>
+        <tr><td>물돌이</td><td>Riverbend (meander) village — 설명용 풀이</td></tr>
+        <tr><td>서원철폐령</td><td>Order to dismantle seowon (1871)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 하회마을이 세계유산이 된 해와 함께 등재된 마을은?</summary>
+    <p>2010년(7월 31일), 경주 양동마을과 함께 「한국의 역사마을: 하회와 양동」으로 등재되었다. (근거: 1절, 2절)</p>
+  </details>
+  <details class="col">
+    <summary>2. ‘하회(河回)’는 무슨 뜻이고, 풍수는 이 땅을 어떻게 설명하나?</summary>
+    <p>강이 돌아 흐른다는 뜻이다. 산태극 수태극, 연화부수형, 행주형으로 부른다. 강가 소나무 숲 만송정과 마을 한가운데 느티나무는 비보 풍수 이야기로 전한다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>3. 양진당과 충효당은 각각 누구의 집인가?</summary>
+    <p>양진당은 풍산 류씨 대종택으로 겸암 류운룡 쪽, 충효당은 서애 류성룡 종택이다. 둘 다 보물이다. (근거: 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>4. 『징비록』은 누가 언제부터 어디서 썼다고 전하며, 지정은?</summary>
+    <p>류성룡이 1598년 낙향한 뒤 쓰기 시작해 1604년에 끝났다는 설이 있고, 옥연정사에서 썼다고 전한다. 국보 제132호다. (근거: 2절, 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>5. 하회탈과 별신굿탈놀이는 어떤 지정·등재를 받았나?</summary>
+    <p>하회탈 및 병산탈은 국보(옛 제121호), 별신굿탈놀이는 국가무형유산(옛 제69호), 2022년 11월 30일 「한국의 탈춤」으로 유네스코 인류무형유산에 등재되었다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>6. 탈놀이의 풍자 대상과 마당 수를 말해 보자.</summary>
+    <p>파계승과 양반·선비를 풍자한다. 전해지는 마당은 8마당이고 상설공연은 6마당을 주로 보여 준다는 안내가 있다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>7. 병산서원의 배치 순서와 보물인 건물은?</summary>
+    <p>복례문 → 만대루 → 입교당 → 존덕사 순이고, 만대루가 보물(2020. 12. 28.)이다. 류성룡과 아들 류진을 모신다. (근거: 3절 주제 5)</p>
+  </details>
+  <details class="col">
+    <summary>8. 1999년 여왕은 하회에서 무엇을 했나?</summary>
+    <p>4월 21일 73세 생일에 방문해 담연재에서 생일상을 받고 하회별신굿탈놀이를 관람했다고 보도되었다. 기념식수 수종은 자료가 엇갈린다. (근거: 3절 주제 7)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문의 ‘확인’ 표시와 노란 상자에 적었다. 6절 운영 정보의 확인처는 그 표의 줄마다 적었다. 하회마을 공식 사이트(hahoe.or.kr)와 UNESCO 사이트는 열람 중 접속이 막혀 직접 보지 못했다. 조사 근거 전체는 같은 폴더의 research-notes.md에 있다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>하회마을 지정일(1984. 1. 14.)·면적·소재지</td><td><a href="http://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1483701220000">국가유산포털 ‘안동 하회마을’</a></td></tr>
+        <tr><td>류종혜 입향, 겸암파·서애파, 지형·형국, 만송정·삼신당</td><td><a href="https://encykorea.aks.ac.kr/Article/E0034689">한국민족문화대백과사전 ‘하회마을’</a></td></tr>
+        <tr><td>옛 지정번호 제122호, 세계유산 등재, 삼신당 느티나무, 만송정 천연기념물(제473호)</td><td><a href="https://ko.wikipedia.org/wiki/안동_하회마을">위키백과 하회마을</a> · <a href="https://ko.wikipedia.org/wiki/안동_하회마을_만송정_숲">만송정 숲</a></td></tr>
+        <tr><td>양진당(보물 제306호, 대종택)</td><td><a href="https://ko.wikipedia.org/wiki/안동_하회_양진당">위키백과 양진당</a></td></tr>
+        <tr><td>충효당 보물 지정일(1964. 11. 14.)</td><td><a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?VdkVgwKey=12%2C04140000%2C37&amp;pageNo=1_1_1_0">국가유산포털 ‘안동 하회 충효당’</a></td></tr>
+        <tr><td>겸암정사(1979. 1. 26., 건립 연도)</td><td><a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?pageNo=1_1_2_0&amp;ccbaCpno=1483700890000">국가유산포털 ‘안동 하회마을 겸암정사’</a></td></tr>
+        <tr><td>옥연정사(1979. 1. 26., 1586년, 징비록 집필 전승)</td><td><a href="https://encykorea.aks.ac.kr/Article/E0060754">한국민족문화대백과사전 ‘안동 하회마을 옥연정사’</a></td></tr>
+        <tr><td>『징비록』 국보 제132호, 집필 시기·범위</td><td><a href="https://encykorea.aks.ac.kr/Article/E0055088">한국민족문화대백과사전 ‘징비록’</a> · <a href="https://ko.wikipedia.org/wiki/징비록">위키백과 징비록</a> · <a href="https://ko.wikipedia.org/wiki/류성룡">류성룡</a></td></tr>
+        <tr><td>병산서원 연혁·건물·배치·세계유산·보물 지정일</td><td><a href="https://encykorea.aks.ac.kr/Article/E0023102">한국민족문화대백과사전 ‘안동 병산서원’</a> · <a href="https://ko.wikipedia.org/wiki/병산서원">위키백과 병산서원</a> · <a href="https://www.k-seowon.or.kr/?act=info.page&amp;pcode=sub3_7">한국의 서원 통합관리센터</a></td></tr>
+        <tr><td>만대루 보물 지정·지정 이유</td><td><a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1123721040000&amp;pageNo=1_1_1_0">국가유산포털 ‘안동 병산서원 만대루’</a></td></tr>
+        <tr><td>한국의 서원 등재(2019. 7. 6.)</td><td><a href="https://www.mofa.go.kr/www/brd/m_4080/view.do?seq=369359">외교부 보도자료</a></td></tr>
+        <tr><td>하회탈 및 병산탈(국보 지정일·구성)</td><td><a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?VdkVgwKey=11%2C01210000%2C37">국가유산포털 ‘안동 하회탈 및 병산탈’</a> · <a href="https://andong.grandculture.net/andong/search/GC02400734">디지털안동문화대전</a> · <a href="https://www.khs.go.kr/newsBbz/selectNewsBbzView.do?newsItemId=155704914&amp;sectionId=b_sec_1&amp;mn=NS_01_02">국가유산청 보도자료</a></td></tr>
+        <tr><td>하회별신굿탈놀이 마당·구성</td><td><a href="https://www.khs.go.kr/newsBbz/selectNewsBbzView.do?newsItemId=155366847&amp;sectionId=b_sec_1&amp;mn=NS_01_02_01">국가유산청 보도자료(2009)</a> · <a href="https://v.daum.net/v/M0Oe5jO2RD">‘하회별신굿탈놀이’ 기사</a></td></tr>
+        <tr><td>「한국의 탈춤」 등재(2022. 11. 30.)·18종목</td><td><a href="https://www.ajunews.com/view/20221130211757849">아주경제 기사</a> · <a href="https://www.mofa.go.kr/www/brd/m_4080/view.do?seq=373082">외교부 보도자료</a> · <a href="https://m.khan.co.kr/article/202211301907011">경향신문</a></td></tr>
+        <tr><td>탈놀이 상설공연 일정·장소</td><td><a href="https://www.tourandong.com/public/sub2/sub2.cshtml?seq=276&amp;page=1&amp;searchKey=0&amp;search=">안동관광 ‘하회별신굿 탈놀이 상설공연’</a> · <a href="http://news.gknu.ac.kr/news/articleView.html?idxno=1981">국립경국대신문</a></td></tr>
+        <tr><td>하회세계탈박물관</td><td><a href="https://ko.wikipedia.org/wiki/하회세계탈박물관">위키백과 하회세계탈박물관</a></td></tr>
+        <tr><td>선유줄불놀이 유래·구성, 2026 안내</td><td><a href="https://ko.wikipedia.org/wiki/안동_하회마을">위키백과 하회마을</a> · <a href="https://feed.viewus.co.kr/ai/article/335657/">2026 선유줄불놀이 안내 기사</a></td></tr>
+        <tr><td>1999년 엘리자베스 2세 하회 방문</td><td><a href="https://www.kukinews.com/article/view/kuk202209090010">국민일보 기사(2022. 9. 9.)</a></td></tr>
+        <tr><td>입장료·주차·마감 시각·문의</td><td><a href="https://siteinfor.co.kr/magazine/andong-hahoe-village-parking-free-shuttle-admission-2026/">2026 하회마을 안내 글</a> · <a href="https://www.tourandong.com">안동관광</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 Openverse 검색으로 찾은 Wikimedia Commons 파일과 Flickr 게시본이며, 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. 겸암정사 사진은 Openverse와 Commons에서 찾지 못했다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>하회마을 전경(항공 사진)</td><td>Korea.net / Korean Culture and Information Service</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:A_bird&#x27;s_eye_view_of_the_Hahoe_Folk_Village_(4458648859).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>부용대 쪽에서 본 마을</td><td>Bernard Gagnon</td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en/">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Hahoe_Folk_Village_03.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>부용대 절벽과 나룻배</td><td>travel oriented</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></td><td><a href="https://www.flickr.com/photos/99958070@N02/11320004713">Flickr</a></td></tr>
+        <tr><td>삼신당 느티나무</td><td>golbenge (골뱅이)</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></td><td><a href="https://www.flickr.com/photos/59899594@N00/36442428100">Flickr</a></td></tr>
+        <tr><td>만송정</td><td>한국학중앙연구원/유남해</td><td><a href="http://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Encykorea-%EC%95%88%EB%8F%99_%ED%95%98%ED%9A%8C%EB%A7%88%EC%9D%84_%EB%A7%8C%EC%86%A1%EC%A0%95_%EC%88%B2.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>양진당</td><td>hyolee2</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Yangjindang_Hahoe_Fork_Village.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>충효당 입구</td><td>Korearoadtour</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EC%B6%A9%ED%9A%A8%EB%8B%B9-Chunghyodang-1.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>옥연정사</td><td>Robert at w:Picasa</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Korea-Andong-Hahoe_Okyeonjeongsa-Buildings_and_pine_tree-01.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>하회세계탈박물관 각시탈</td><td>Bernard Gagnon</td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en/">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Hahoe_World_Mask_Museum_03.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>하회별신굿탈놀이</td><td>KOREA.NET - Official page of the Republic of Korea</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></td><td><a href="https://www.flickr.com/photos/42438955@N05/4459428890">Flickr</a></td></tr>
+        <tr><td>만대루</td><td>Ahn seung nam</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%B3%91%EC%82%B0%EC%84%9C%EC%9B%90_%EB%A7%8C%EB%8C%80%EB%A3%A8-1.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>병산서원 경내</td><td>Robert at w:Picasa</td><td><a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Korea-Andong-Byeongsan_Seowon-01.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>선유줄불놀이(줄불)</td><td>Mathew Schwartz</td><td><a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Fire_Festival_Andong_(176906793).jpeg">Wikimedia Commons</a></td></tr>
+        <tr><td>여왕 기념식수와 안내판</td><td>Julie Facine</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></td><td><a href="https://www.flickr.com/photos/84973257@N00/2553390414">Flickr</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 안동 하회마을·병산서원</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
