@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="hadong">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxh3mnwu">
+<script src="../app/data.js?v=mxh3mnwu" defer></script>
+<script src="../app/app.js?v=mxh3mnwu" defer></script>
+<title>하동 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 하동 자료는 남해·통영·오륙도 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">하동</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="hadong">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q">하나의 강을 사이에 둔 경상도와 전라도는 왜 화개에서 만났을까?</h1>
+  <p class="g-lede">머리 사진 속 강의 폭과 양쪽 산자락이다. 이 물길이 섬진강이고, 하동 화개면 탑리부터 강 건너편은 전라남도 구례 땅이 된다. 강 한 줄기를 사이에 두고 말씨와 음식이 다른 두 지방이 마주 선 곳에, 지리산에서 내려온 약초와 산나물, 호남의 곡식, 남해 포구의 수산물이 모여 장터가 섰다. 그 장터 위쪽 골짜기에는 신라 때부터 차를 가꾼 마을과 쌍계사가 있고, 아래쪽 악양 들판에는 소설 『토지』의 무대가 있다. 아래 질문을 머리에 두고 읽는다. 진주 편(진주)과 남해 편(남해)은 따로 다루므로 여기서는 한 줄씩만 이어 준다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>섬진강: 하동 화개면 탑리부터 경남과 전남의 경계다.</span></summary><p>경계에 선 화개장터는 영호남 화합의 상징으로 소개된다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>828년: 신라 흥덕왕 3년, 사신 대렴이 당에서 차 씨를 가져와 지리산에 심게 했다고 『삼국사기』가 전한다.</span></summary><p>하동은 이 시배 전승이 남은 곳이다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>2017년: 하동 전통 차농업이 FAO 세계중요농업유산으로 지정되었다.</span></summary><p>한국에서 세 번째, 차 분야로는 처음이라는 보도다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>887년: 쌍계사 진감선사탑비(국보)가 세워졌다.</span></summary><p>최치원이 비문을 짓고 글씨를 썼다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 하동은 강이 지은 경계에 장터가 서고, 산비탈에는 차밭과 사찰이, 들판에는 『토지』의 평사리가 겹쳐 있는 지리산 남쪽 고을이다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 경남 하동</p>
+  <h1>하동(河東)<small>섬진강 물길에서 화개장터, 쌍계사, 야생차밭, 평사리까지 이어지는 지리산 자락 하루 코스</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="2400" height="1600" alt="산자락 사이로 넓은 모래톱과 푸른 물이 이어지는 섬진강 상류 쪽 경치">
+    <figcaption>하동 북쪽의 섬진강. 하동 화개면 탑리부터 이 강이 경상남도와 전라남도의 경계가 된다.
+      <span class="credit">사진: Marco Schmidt · CC BY-SA 3.0 · 2013</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 설명이 달라 현장에서 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보나 공식 원문으로 확정하지 못한 항목이다. 2026년 12월 10일 기준으로 썼다. 국가유산의 옛 지정번호(국보 제○호 등)는 2021년 이후 공식 명칭에서 쓰지 않는 번호이며, 이 자료에서는 이해를 돕기 위해 ‘옛 번호’로만 덧붙였다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 장터, 차, 사찰, 소설 속 들판이 한 강가에서 왜 이어지는지 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">하동군은 경상남도 서쪽 끝, 지리산·섬진강·남해 바다 사이에 있다. 이 편은 하루 코스로 하동송림과 섬진강, 평사리 최참판댁과 악양 들판, 화개장터와 십리벚꽃길, 쌍계사와 야생차밭을 다룬다. 삼성궁(청학동)은 한 줄로만 곁들인다. 진주 편에서 남강과 진주성을 보고 오면 이 편은 서쪽 강가의 산골 쪽으로 이어지고, 남해 편이 다루는 남해대교·노량은 하동 쪽에서 바라보는 맞은편이므로 한 줄로 넘긴다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>경상남도 하동군. 부산에서 승용차로 남해고속도로 하동 방면, 거리·시간은 경로 앱으로 <span class="tag">확인 필요</span> (이번에 공식 자료로 확인하지 못함)</td></tr>
+        <tr><th scope="row">핵심 유산</th><td>진감선사탑비(국보), 쌍계사 대웅전(보물), 쌍계사 차나무 시배지(경상남도 기념물), 하동송림(천연기념물), 쌍계사와 불일폭포 일원(명승), 하동 전통 차농업(FAO 세계중요농업유산)</td></tr>
+        <tr><th scope="row">이 편의 정차</th><td>하동송림·섬진강 → 평사리 최참판댁 → 화개장터 → 십리벚꽃길 → 쌍계사(순서는 가정, 4절)</td></tr>
+        <tr><th scope="row">다른 편과 겹치는 것</th><td>진주: 남강과 진주성(진주 편). 남해: 남해대교와 노량해전(남해 편). 이 편에서는 각각 한 줄만.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img loading="lazy" src="photos/border.jpg" width="1920" height="1440" alt="국도 위의 파란 이정표에 경상남도 하동군을 알리는 글자가 적혀 있다">
+    <figcaption>국도 2호선의 전라남도 광양시와 경상남도 하동군 경계. 섬진강이 두 도의 경계를 이룬다.
+      <span class="credit">사진: hyolee2 · CC BY-SA 3.0 · 2012</span></figcaption>
+  </figure>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">통일신라: 사찰과 차의 시작</th></tr>
+        <tr><td class="year">723(성덕왕 23)</td><td>삼법이 옥천사(뒤의 쌍계사)를 창건했다고 전함(한국민족문화대백과). 722·724년으로 적은 자료도 있음 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">828(흥덕왕 3)</td><td>사신 대렴이 당에서 차 씨를 가져오자 왕이 지리산에 심게 함(『삼국사기』 전승, 쌍계사 차나무 시배지)</td></tr>
+        <tr><td class="year">830~850</td><td>진감선사 혜소가 당에서 돌아와(830) 지리산 화개곡에서 옥천사 가람을 갖춤. 850년 입적. 비문은 887년 건립</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">조선·근대: 장터와 송림</th></tr>
+        <tr><td class="year">1632(인조 10)</td><td>임진왜란에 불탄 쌍계사를 벽암이 다시 지음</td></tr>
+        <tr><td class="year">1745(영조 21)</td><td>도호부사 전천상이 하동읍 쪽 섬진강가에 소나무를 심음(하동송림)</td></tr>
+        <tr><td class="year">조선 중엽~해방 전</td><td>하동포구 수로로 곡물·수산물·산물이 오가며 화개장터가 번성했다고 소개됨(언론) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1929~1931</td><td>주민들이 화개~쌍계사 길에 벚나무를 심음. 1931년 신작로(언론) <span class="tag">확인</span></td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">현대: 소설, 지정, 화재와 복원</th></tr>
+        <tr><td class="year">1948</td><td>김동리 소설 『역마』 발표. 화개장터가 무대(언론) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1969~1994</td><td>박경리가 『토지』 집필. 전 5부 16권 완간(제1부 무대가 평사리)</td></tr>
+        <tr><td class="year">1998</td><td>섬진강 모래 채취가 끝남(1970년대부터). 하구 쪽 바닷물이 올라와 재첩이 줄었다고 서술(대백과)</td></tr>
+        <tr><td class="year">2005. 2. 18.</td><td>하동송림 천연기념물 지정</td></tr>
+        <tr><td class="year">2014. 11. 27.</td><td>화개장터 화재. 점포 80개 중 41개 소실(언론)</td></tr>
+        <tr><td class="year">2015. 4. 1. / 2016. 4. 1.</td><td>화개장터 1차 개장 / 전체 개장(언론)</td></tr>
+        <tr><td class="year">2015. 3. / 2017. 11.</td><td>하동 차농업 국가중요농업유산 제6호(보도) / FAO 세계중요농업유산 지정</td></tr>
+        <tr><td class="year">2018. 11. 30.</td><td>하동·광양 섬진강 재첩잡이 손틀어업 국가중요어업유산 제7호 지정(보도)</td></tr>
+        <tr><td class="year">2022. 11. 11.</td><td>‘지리산 쌍계사와 불일폭포 일원’ 명승 지정(대백과)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">신라: 차와 사찰이 함께 들어온 골짜기</h3>
+  <p class="col"><strong>무엇이:</strong> 지리산 남쪽 화개곡에 절이 서고 차를 심었다는 전승이 겹친다. <strong>왜:</strong> 당에서 돌아온 사신과 승려가 차 씨와 선종을 함께 들여온 시대였고, 지리산 산비탈이 차나무에 알맞았다고 전한다. <strong>지금 남은 것:</strong> 쌍계사, 진감선사탑비, 화개~쌍계사 야생차밭(3절 주제 1·5). 해설의 줄기가 되는 이야기다.</p>
+
+  <h3 id="s2-2">조선~근대: 물길 위의 장터</h3>
+  <p class="col"><strong>무엇이:</strong> 섬진강 수운이 닿는 경계에서 곡식과 수산물, 산나물이 오가는 장이 섰다. <strong>왜:</strong> 강이 길이자 경계라서 서로 다른 지방의 물건이 모이는 자리가 되었다. <strong>지금 남은 것:</strong> 복원된 화개장터와 섬진강, 하동송림(3절 주제 2·4).</p>
+
+  <h3 id="s2-3">현대: 소설과 유산 지정이 만든 관광지</h3>
+  <p class="col"><strong>무엇이:</strong> 『토지』의 평사리, 『역마』의 화개장터, 세계중요농업유산 같은 이름이 하동을 문학과 차의 고장으로 알렸다. <strong>왜:</strong> 지리산 산골과 강가가 오래된 생활과 이야기를 간직해서다. <strong>지금 남은 것:</strong> 최참판댁, 화개장터, 차밭 경관(3절 주제 1~3).</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 차의 고장 하동: 시배지, 덖음차, 세계중요농업유산</h3>
+  <p class="col">한국민족문화대백과에 따르면 신라 흥덕왕 3년(828) 당에 다녀온 대렴이 가져온 차나무 종자를 왕명으로 심었다고 『삼국사기』에 전하며, 그 자리를 쌍계사 차나무 시배지라 한다(경상남도 기념물). 같은 항목에는 흥덕왕 5년(830) 진감선사가 차를 널리 번식시켰다는 전설도 있다. 화개장터 동서쪽 산기슭에서 쌍계사를 지나 범왕리까지 화개천 양쪽에 야생 상태의 차밭이 이어진다고 설명한다(길이는 12km로 적은 대백과와 16km로 적은 농촌진흥청 글이 달라 ‘10여 km’로 말한다 <span class="tag">확인</span>). 화개면 운수리는 2008년 한국기록원에 공식 차 시배지로 등록되었다는 설명이 있다(농촌진흥청 글).</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">보는 점</th><th scope="col">내용</th><th scope="col">말할 때</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">시배 전승</th><td>828년 대렴, 『삼국사기』 근거. 그 이전부터 차가 있었다는 설명도 있다(농촌진흥청 글은 선덕여왕 때를 언급)</td><td>“전승으로는 828년입니다.”</td></tr>
+        <tr><th scope="row">진감선사와 차</th><td>대백과 쌍계사 항목은 진감국사가 중국에서 차 종자를 들여와 심었다고 하고, 시배지 항목은 830년 번식 전설이라 한다. 그러나 비문에는 한다(漢茶)를 가루 내지 않고 돌솥에 끓여 마셨다는 구절만 있고 심었다는 말은 없다</td><td>“심었다는 이야기는 전승, 마셨다는 것은 비문에 있습니다.”</td></tr>
+        <tr><th scope="row">덖음차</th><td>찻잎을 솥에 덖어 만든다. 증기로 찌는 방식과 달리 연한 호박색을 띠고, 수분이 빠져 보관·운반이 쉽다(농촌진흥청 글)</td><td>“솥에서 덖어서 노란빛이 돕니다.”</td></tr>
+        <tr><th scope="row">죽로차</th><td>쌍계사 승방에서는 대나무 곁에서 자란 잎으로 만든 죽로차(작설차)를 만든다고 전한다(대백과)</td><td>쌍계사에서 한 줄</td></tr>
+        <tr><th scope="row">세계중요농업유산</th><td>2017년 FAO 지정. 영문명 Traditional Hadong Tea Agrosystem in Hwagae-myeon. 약 1,200년의 역사, 지리산 산비탈에서 사람의 개입을 최소화한 방식, 참나무 숲 부산물 퇴비(pulbibae)를 쓴다(FAO 소개)</td><td>“약 1,200년 이어 왔다고 FAO가 소개합니다.”</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img loading="lazy" src="photos/tea-field.jpg" width="1920" height="1440" alt="벚꽃이 핀 산비탈 아래로 줄지어 심은 찻나무 이랑이 이어진 밭">
+    <figcaption>벚꽃철 화개 일대의 찻나무 밭. 원본 설명은 ‘화개 벚꽃 축제와 인근’의 사진이다(정확한 지점은 확인하지 못함).
+      <span class="credit">사진: Piotrus · CC BY-SA 3.0 · 2013</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>FAO 공식 소개 페이지는 지정 시작을 2017년, 상태를 ‘지정(Designated)’으로만 적고 정확한 날짜와 면적은 싣지 않았다. 국내 보도는 하동군이 2017년 11월 29일 발표했다고 하고, FAO 소식 검색 요약은 11월 28일 공표로 적는다. 면적 ‘1,200ha’와 ‘한국 세 번째’, ‘차 분야 세계 최초’는 보도 기준이다. 2015년 3월 국가중요농업유산 제6호도 보도 기준이다. 현장에서는 “2017년 11월”까지만 말한다.</p>
+  </div>
+
+  <h3 id="s3-2">주제 2. 화개장터와 영호남 화합</h3>
+  <p class="col">화개장터는 하동군 화개면 섬진강 화개천 쪽, 전남 구례와 마주 보는 경계에 선다. 언론은 하동포구의 수로를 통해 유통되어 조선 중엽부터 해방 전까지 번성했다고 소개하고, 김동리의 소설 『역마』(1948)의 무대이며 조영남의 노래로 널리 알려졌다고 한다 <span class="tag">확인</span>. 경남신문은 전라·경상도가 어우러진 ‘화합의 장’이라 소개하고, 하동군은 재개장하면서 전남 광양·구례 주민에게도 점포를 배정했다고 보도되었다(‘영호남 화합의 상징’이라는 표현은 군의 홍보 문구 성격이 강해, 현장에서는 “상징으로 소개된다”까지만 말한다).</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">시점</th><th scope="col">내용</th><th scope="col">비고</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">2014. 11. 27.</th><td>새벽 2시 30분쯤 화재. 점포 80개 중 41개와 초가 건물이 소실, 인명 피해 없음</td><td>피해액 1억 9천만 원(경찰 추산)~2억여 원 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">2015. 4. 1.</th><td>1차 복원. 목조·기와 장옥 5채를 먼저 지어 개장</td><td>언론</td></tr>
+        <tr><th scope="row">2016. 4. 1.</th><td>전체 개장. 장옥 추가</td><td>장옥 19동·점포 113칸(재개장 때 보도) 또는 건물 26동·점포 115칸(완전 복원 보도)으로 달라 <span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img loading="lazy" src="photos/jangteo.jpg" width="2272" height="1704" alt="파라솔과 초가지붕 가게가 늘어선 화개장터를 정자 안에서 내려다본 모습">
+    <figcaption>복원 전(2006년)의 화개장터. 초가지붕 점포와 파라솔이 모인 장터를 높은 곳에서 본 모습이다. 이 모습은 2014년 화재 이전 것이다.
+      <span class="credit">사진: eimoberg · CC BY 2.0 · 2006</span></figcaption>
+  </figure>
+  <figure>
+    <img loading="lazy" src="photos/jangteo-stone.jpg" width="1920" height="1440" alt="‘화개장터’ 글자가 새겨진 큰 바위 표석 뒤로 장터 천막이 보인다">
+    <figcaption>장터 입구의 ‘화개장터’ 표석(2013년 촬영, 화재 이전).
+      <span class="credit">사진: Piotrus · CC BY-SA 3.0 · 2013</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>사진 안내</h4>
+    <p>이 편의 장터 사진은 모두 2014년 화재 이전 모습이다. 복원 뒤(2015~2016) 장터를 찍은 자유 이용 사진은 찾지 못했다(Openverse, Commons 검색). 현장 건물은 사진과 다르다고 말해 둔다.</p>
+  </div>
+
+  <h3 id="s3-3">주제 3. 박경리 『토지』와 평사리</h3>
+  <p class="col">한국민족문화대백과에 따르면 『토지』는 1969년 집필을 시작해 1994년 전 5부 16권으로 완간한 대하소설이다(판본에 따라 권수가 다르다 <span class="tag">확인</span>). 제1부는 1897년 한가위부터 1908년 5월까지이고, 무대는 ‘평사리라는 전형적 농촌 마을’이며 지주 최참판댁과 소작인들이 중심이다. 하동군 악양면 평사리 상평마을의 최참판댁은 소설 속 집을 재현한 관광 시설이고, 드라마 촬영지로도 쓰였다(10여 편 보도). 경남신문 글에는 작가가 집필 중 평사리를 직접 답사하지 않아 소설 속 마을 구조와 실제가 다르다는 설명이 있는 반면, 다른 보도는 작가가 여행길에 우연히 평사리를 만나 첫 무대로 삼았다고 소개한다. 두 설명이 엇갈리므로 “소설 속 이야기를 평사리에 입혀 놓은 곳”이라고 말하고 실제 모델 여부는 단정하지 않는다 <span class="tag">확인</span>.</p>
+  <figure>
+    <img loading="lazy" src="photos/choi-front.jpg" width="1920" height="1440" alt="기와지붕의 한옥 건물과 마당, 뒤로 산이 이어지는 최참판댁 전면">
+    <figcaption>평사리 최참판댁 전면. 소설 속 지주 집을 재현한 한옥이다.
+      <span class="credit">사진: Gcd822 · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <figure>
+    <img loading="lazy" src="photos/choi-sarang.jpg" width="1920" height="1440" alt="마루가 있는 최참판댁 사랑채">
+    <figcaption>최참판댁 사랑채.
+      <span class="credit">사진: Gcd822 · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <figure>
+    <img loading="lazy" src="photos/choi-view.jpg" width="1920" height="1440" alt="산으로 둘러싸인 넓은 들판과 마을을 높은 곳에서 내려다본 모습">
+    <figcaption>최참판댁 쪽에서 내려다본 평사리 들판(악양 들판). 산이 들판을 둘러싸고 있다.
+      <span class="credit">사진: Gcd822 · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>최참판댁의 조성 연도와 건물 수(한옥 14동으로 안내하는 자료가 있음)는 공식 자료로 확인하지 못했다. 악양 들판의 동정호와 부부송은 위치만 확인했고, 이름의 유래·조성 연도는 확인하지 못해 설명하지 않는다. 동정호·부부송 사진은 쓸 수 있는 자유 이용 사진을 찾지 못했다 <span class="tag">확인 필요</span>.</p>
+  </div>
+
+  <h3 id="s3-4">주제 4. 섬진강 생태와 재첩</h3>
+  <p class="col">한국민족문화대백과의 섬진강 항목은 길이를 222.05km(사진 설명에는 212.3km)로 적고, 전북 진안·장수 경계의 팔공산에서 시작해 지리산 동쪽 기슭을 지나 광양만으로 흘러든다고 설명한다. 하동군 화개면 탑리부터 강이 경남과 전남의 경계가 되고, 1970년대부터 1998년까지 이어진 모래 채취로 하동읍 아래 하상이 낮아져 바닷물이 올라와 특산물 재첩이 사라지고 농업용수에도 염해가 생겼다고 서술한다. 이름은 고려 우왕 11년(1385) 왜구가 하구로 쳐들어올 때 수많은 두꺼비가 울어 왜구를 광양 쪽으로 몰아냈다는 설화에서 두꺼비 ‘섬(蟾)’ 자를 붙였다고 전한다. 설화는 침입 장소가 하구·광양·하동으로 기록마다 달라 사실처럼 말하지 않는다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">보는 점</th><th scope="col">내용</th><th scope="col">말할 때</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">경계</th><td>탑리 이하 경남 하동과 전남 구례·광양의 경계</td><td>“강 이쪽이 경상도, 저쪽이 전라도입니다.”</td></tr>
+        <tr><th scope="row">재첩잡이</th><td>거랭이라는 손틀로 강바닥을 긁어 잡는 방식. ‘하동·광양 섬진강 재첩잡이 손틀어업’이 2018년 11월 30일 국가중요어업유산 제7호(보도)</td><td>“전통 방식이 유산으로 지정되었습니다.”</td></tr>
+        <tr><th scope="row">국제 인정</th><td>해양수산부 자료는 이후 FAO 세계중요농업유산 등재를 2023년 7월로 적는다. 다른 검색 요약은 2025년 인증이라 적어 갈린다</td><td>“등재 시점은 확인이 필요합니다.” <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">두꺼비 설화</th><td>1385년 왜구와 두꺼비 떼. 침입 장소가 기록마다 다름</td><td>“이름에 얽힌 이야기입니다.”</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img loading="lazy" src="photos/songnim.jpg" width="2400" height="1600" alt="모래밭 너머로 소나무 숲이 이어지고 멀리 붉은 아치의 다리가 보인다">
+    <figcaption>섬진강변의 하동송림. 멀리 섬진교가 보인다. 1745년 도호부사 전천상이 강바람과 모래바람을 막으려 심은 숲으로 천연기념물이다.
+      <span class="credit">사진: 최옥석 · CC BY-SA 3.0 · 2018</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>하동 재첩이 국내 생산량의 90% 이상이라는 보도가 있으나 공식 통계는 확인하지 못했다. 하동송림의 나무 수는 750여 그루(국문 해설)·900여 그루(대백과)로 갈리고, 면적은 약 72,200㎡·길이 약 2km로 적은 자료가 있다. 송림 안 하상정은 1920년에 세웠고 원래 활터였다고 한다(향토문화 자료). 재첩 조리·채취 사진은 쓸 수 있는 자유 이용 사진을 찾지 못했다.</p>
+  </div>
+
+  <h3 id="s3-5">주제 5. 지리산 자락 사찰과 최치원</h3>
+  <p class="col">쌍계사는 723년(성덕왕 23) 의상의 제자 삼법이 창건했다고 전하며 처음 이름은 옥천사였다(한국민족문화대백과, 722·724년으로 적은 자료도 있음 <span class="tag">확인</span>). 진감선사 혜소는 804년 당에 가 출가했고 830년 귀국해 화개곡의 삼법화상 절터에 당우를 갖추고 육조영당을 세웠으며, 이웃 절과 이름이 겹치자 헌강왕이 두 시내가 마주 흐르는 지형을 따라 ‘쌍계(雙溪)’라는 이름을 내렸다고 비문에 적혀 있다. 진감선사탑비는 헌강왕의 명으로 최치원이 비문을 짓고 전자(篆字) 제액까지 쓴 비로, 887년 7월에 세웠다. 국보이며(옛 제47호) 높이는 3.63m, 비신 높이 2.13m라고 대백과가 적는다. 최치원이 지은 ‘사산비명’(네 선종 사찰 비문) 가운데 하나로 알려져 있다.</p>
+  <figure class="portrait">
+    <img loading="lazy" src="photos/jingam-stele.jpg" width="1866" height="2400" alt="거북 모양 받침돌 위에 용을 새긴 머릿돌을 얹은 석비">
+    <figcaption>쌍계사 진감선사탑비(국보). 887년 건립, 비문은 최치원이 짓고 썼다.
+      <span class="credit">사진: 작가 미상 · 퍼블릭 도메인(Wikimedia Commons)</span></figcaption>
+  </figure>
+  <div class="pair">
+    <figure>
+      <img loading="lazy" src="photos/ssanggyesa-gate.jpg" width="1920" height="1440" alt="금강문 앞 돌계단과 단청한 문, 대나무가 우거진 쌍계사 입구">
+      <figcaption>쌍계사 금강문. 대나무와 계곡이 이어지는 길 끝에 있다.
+        <span class="credit">사진: Piotrus · CC BY-SA 3.0 · 2013</span></figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="photos/ssanggyesa-daeungjeon.jpg" width="1920" height="1440" alt="돌계단과 석등 위로 ‘대웅전’ 현판이 걸린 법당">
+      <figcaption>쌍계사 대웅전. 1968년 보물로 지정되었다고 대백과는 적는다.
+        <span class="credit">사진: Piotrus · CC BY-SA 3.0 · 2013</span></figcaption>
+    </figure>
+  </div>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">비문이 말하는 것</th><th scope="col">대백과·전승이 말하는 것</th><th scope="col">말할 때</th></tr></thead>
+      <tbody>
+        <tr><td>혜소는 노악산 장백사 등을 거쳐 지리산 화개곡에 이르러 삼법화상의 절터에 당우를 갖춤. 절 이름은 옥천, 헌강왕이 ‘쌍계’를 내림</td><td>삼법이 육조 혜능의 머리를 모시려 했다는 창건 설화, 호랑이가 안내했다는 이야기</td><td>설화임을 밝히고 한 줄만</td></tr>
+        <tr><td>범패를 잘 불러 가르쳤다. 한다(漢茶)는 가루 내지 않고 돌솥에 끓여 마심</td><td>840년 진감국사가 차 종자를 심고 중창했다는 서술(쌍계사 항목), 830년 차 번식(시배지 항목)</td><td>“비문은 마셨다고만 합니다.” <span class="tag">확인</span></td></tr>
+        <tr><td>850년 입적, 77세. 유언으로 탑과 명을 세우지 말라 함</td><td>887년 왕명으로 최치원이 비문을 지음</td><td>유언과 탑비가 대비되는 점을 말하면 흥미롭다(추가 확인 필요)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>탑비의 지정 번호와 크기는 한국민족문화대백과 기준이고, 국가유산청(국가유산포털) 원문은 열지 못했다. 840년 ‘차 종자 도입’은 비문 어디에도 없어 쌍계사 항목의 서술을 그대로 말하지 않는다. 쌍계사의 다른 보물(동종 제1701호, 괘불도 제1695호 등)은 대백과에 번호가 있으나 이 편에서는 다루지 않는다. 삼성궁(청학동)은 하동군 청암면 묵계리에 있고 1983년부터 한풀선사가 소도를 복원했다고 소개된다(언론, 한 줄만 말하고 운영은 방문 전 확인 <span class="tag">확인 필요</span>).</p>
+  </div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">부산에서 아침에 출발해 남해고속도로로 하동읍에 닿아 섬진강가에서 시작하고, 평사리 → 화개장터 → 십리벚꽃길 → 쌍계사로 올라간 뒤 같은 길로 내려오는 순서를 가정했다. 정차 간 이동 시간은 이번에 확인하지 못했으므로 지도 앱으로 확인한다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 하동송림과 섬진강</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 모래밭 너머로 이어진 노송 숲, 멀리 섬진교, 강 건너 전남 광양 쪽 산.</li>
+    <li><strong>이어지는 이야기:</strong> 1745년 전천상의 송림 조성, 섬진강의 경계와 두꺼비 설화, 재첩(3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “이 강을 따라 위로 가면 소설 속 들판이 나옵니다. 악양의 평사리로 갑니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 평사리 최참판댁</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 소설 속 지주의 집을 재현한 한옥들, 마당에서 내려다보이는 악양 들판과 섬진강 쪽 산.</li>
+    <li><strong>이어지는 이야기:</strong> 『토지』 제1부의 평사리, 1969~1994 집필, 재현 시설과 드라마 촬영(3절 주제 3). 동정호·부부송은 차창에서 보이면 위치만 말한다.</li>
+    <li><strong>다음 자리로:</strong> “소설 속 마을에서 현실의 장터로, 두 지방이 만나는 화개장터로 갑니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 화개장터</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 복원된 장옥과 초가 점포, 강 건너 전남 쪽 산, ‘화개장터’ 표석. 경계에 서 있다는 것을 먼저 짚는다.</li>
+    <li><strong>이어지는 이야기:</strong> 수운과 장터, 『역마』, 2014 화재와 2015·2016 복원(3절 주제 2). 아래 사진은 화재 이전 모습이라 현장과 다름을 말한다.</li>
+    <li><strong>다음 자리로:</strong> “이 장터에서 쌍계사까지 이어진 길이 십리벚꽃길입니다. 장에서 내려온 사람들이 오르던 길이기도 합니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 십리벚꽃길</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 화개천을 따라 이어진 벚나무 가로수와 차밭이 있는 산비탈(봄 외 계절에는 줄기와 계곡 물소리).</li>
+    <li><strong>이어지는 이야기:</strong> 1929년부터 2년여 주민들이 심었다는 이야기(언론 <span class="tag">확인</span>), 길가 야생차밭(3절 주제 1). 길이는 4km(‘십리’)~5km로 자료마다 달라 ‘십 리’라고만 말한다.</li>
+    <li><strong>다음 자리로:</strong> “이 골짜기에서 차 씨가 처음 심겼다고 전하는 절로 올라갑니다.”</li>
+  </ul>
+  <figure>
+    <img loading="lazy" src="photos/cherry.jpg" width="1920" height="1440" alt="개울을 따라 벚꽃나무가 줄지어 핀 길과 그 위로 산이 이어진다">
+    <figcaption>화개천을 따라 벚꽃이 핀 길. 화개장터에서 쌍계사로 올라가는 길이다.
+      <span class="credit">사진: Piotrus · CC BY-SA 3.0 · 2013</span></figcaption>
+  </figure>
+
+  <h3 id="s4-5">⑤ 쌍계사 (진감선사탑비와 차 시배지)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 금강문, 대웅전, 진감선사탑비(국보)의 거북 받침과 용 머릿돌, 절 주변의 차밭과 대나무.</li>
+    <li><strong>이어지는 이야기:</strong> 723 창건 전승, 진감선사와 최치원의 비문, 828 시배 전승과 비문의 한다(3절 주제 1·5).</li>
+    <li><strong>마무리:</strong> “강이 경계를 만들고, 그 경계에 장터가 서고, 골짜기에서는 차를 마셨습니다. 오늘 본 것이 모두 한 물길에서 이어진 이야기입니다.” (삼성궁은 시간이 남을 때 차창에서 한 줄.)</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+  <h3 id="s5-1">먼저 해 보기</h3>
+  <p class="col">본문을 가리고 1절 질문에 소리 내어 답해 본다. 막히면 아래 ‘답의 줄기’만 본다. <strong>답의 줄기:</strong> 섬진강이 경계라서 서로 다른 지방의 물건과 사람이 한곳에 모여 화개장터가 섰고(2·3절), 장터 위 골짜기에서 차와 사찰, 최치원의 비가 이어지며(주제 1·5), 아래 들판에는 같은 지리산 자락의 『토지』가 있다(주제 3).</p>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <p class="col">“저 강이 섬진강입니다. 여기서부터 강 이쪽은 경상남도, 저쪽은 전라남도입니다. 이 경계에서 지리산 나물과 호남 곡식, 남해 수산물이 만나 장터가 섰고, 그 위 골짜기에서는 신라 때부터 차를 가꿨다고 전합니다. 오늘 이 강 하나가 만든 이야기를 따라가 보겠습니다.”</p>
+
+  <h3 id="s5-3">약 3분 해설 (줄일 대목 표시)</h3>
+  <p class="col">“하동은 지리산과 남해 사이 섬진강이 만든 고을입니다. 화개장터는 강 건너가 전라남도인 경계에 섰고, 복원되기 전에는 2014년 화재로 점포 절반이 탔습니다. <strong>[20초 줄일 수 있음: 화재 숫자]</strong> 장터에서 십 리쯤 올라가면 쌍계사가 있습니다. 쌍계사에는 887년에 세운 진감선사탑비가 있는데, 비문은 신라의 학자 최치원이 짓고 글씨도 직접 썼습니다. <strong>[30초 줄일 수 있음: 비문 내용]</strong> 이 골짜기가 하동 차의 중심입니다. 828년 대렴이 당에서 차 씨를 가져와 지리산에 심게 했다는 기록이 『삼국사기』에 있고, 2017년에는 하동의 전통 차농업이 FAO 세계중요농업유산으로 지정되었습니다. 아래 들판의 평사리는 소설 『토지』의 첫 무대입니다. 오늘 본 장터, 차밭, 절, 들판은 모두 섬진강과 지리산이 이어 준 하나의 이야기입니다.”</p>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답의 줄기</th><th scope="col">꼬리 질문과 근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">화개장터는 왜 유명한가?</th><td>경상·전라 경계의 옛 장터, 『역마』, 노래, 영호남 화합의 상징으로 소개됨</td><td>꼬리: “지금 건물은 옛 것인가?” → 2014 화재 후 2015·2016 복원(3절 주제 2)</td></tr>
+        <tr><th scope="row">하동 차가 왜 유산인가?</th><td>약 1,200년의 산비탈 차농업, 사람 개입을 최소화한 방식(FAO)</td><td>꼬리: “FAO가 지정한 날짜는?” → 2017년 11월, 정확한 날은 자료마다 다름(3절 주제 1 상자)</td></tr>
+        <tr><th scope="row">대렴이 정말 차를 심었나?</th><td>『삼국사기』 828년 기록과 쌍계사 차나무 시배지 전승</td><td>꼬리: “진감선사가 심었나?” → 비문에는 마셨다는 말만 있음(3절 주제 5)</td></tr>
+        <tr><th scope="row">최참판댁은 실제 집인가?</th><td>소설 속 집을 재현한 시설이다</td><td>꼬리: “작가가 평사리를 가 봤나?” → 보도가 엇갈려 단정하지 않음(3절 주제 3)</td></tr>
+        <tr><th scope="row">섬진강 이름은 왜?</th><td>1385년 두꺼비가 왜구를 물리쳤다는 설화에서 ‘蟾’ 자를 붙였다고 전함</td><td>꼬리: “사실인가?” → 설화이고 장소 기록이 갈림(3절 주제 4)</td></tr>
+        <tr><th scope="row">진주는 가까운가?</th><td>진주 편(남강·진주성)은 따로 다룬다</td><td>일정 연결은 6절 참고</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s5-5">부산과 견주기 (어울릴 때만)</h3>
+  <p class="col">부산 쪽 손님에게는 “부산의 동래·범어사 같은 곳과 달리 여기는 산골 차 마을과 강 경계라는 점이 다르다” 정도만 말하고, 억지 비교는 하지 않는다. 범어사 편은 <strong>범어사</strong> 편을 참고한다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">아래는 가정이다. 정차 간 이동 시간은 지도 앱으로 확인한다. 출장 전에 실제 일정에 맞춰 두 가지를 각각 가정해 본다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">정차</th><th scope="col">예정 시간(가정)</th><th scope="col">20분 줄이면</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">① 하동송림·섬진강</th><td>30분</td><td>10분: 강가에서 두꺼비 설화만 한 줄</td></tr>
+        <tr><th scope="row">② 평사리 최참판댁</th><td>50분</td><td>30분: 마당 중심, 건물 안 생략</td></tr>
+        <tr><th scope="row">③ 화개장터</th><td>40분</td><td>30분: 화재 숫자 생략, 표석·장터 골목만</td></tr>
+        <tr><th scope="row">④ 십리벚꽃길</th><td>차창 해설 15분</td><td>차창에서 생략하고 ⑤로 이동</td></tr>
+        <tr><th scope="row">⑤ 쌍계사</th><td>70분</td><td>60분: 탑비 앞에서 3분 해설로 끝</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르기</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">손님</th><th scope="col">보여 줄 곳</th><th scope="col">할 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>차·미식</td><td>⑤ 쌍계사 차밭, ③ 화개장터</td><td>828 시배 전승, 덖음차, 세계중요농업유산</td></tr>
+        <tr><td>역사·불교</td><td>⑤ 쌍계사 진감선사탑비</td><td>최치원 비문, 쌍계라는 이름</td></tr>
+        <tr><td>문학·드라마</td><td>② 평사리</td><td>『토지』 제1부와 재현 시설</td></tr>
+        <tr><td>풍경·사진</td><td>① 송림, ④ 십리벚꽃길</td><td>섬진강 경계, 벚나무(봄)</td></tr>
+        <tr><td>걷기 힘든 손님</td><td>③ 장터 입구, ② 마당</td><td>쌍계사는 입구 쪽만, 탑비 거리는 현장 확인</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천</h3>
+  <ul class="col">
+    <li>대형버스 주차·하차 위치는 곳마다 사전 확인 <span class="tag">확인 필요</span>. 최참판댁 안내는 주차 무료로 적은 자료가 있으나 확인 필요.</li>
+    <li>벚꽃 철(보통 4월 초)에는 화개~쌍계사 길이 크게 막힌다고 보도되므로 이 시기에는 시간을 더 잡는다(언론, 가정). 십리벚꽃길은 차창으로 지나가는 것을 기본으로 한다.</li>
+    <li>재집결은 주차장과 장터 표석 같은 눈에 띄는 곳에서 정하고, 정차마다 화장실 위치를 먼저 말한다(가정).</li>
+    <li>비가 오면 쌍계사 계단과 최참판댁 마당이 미끄럽다. 우천 시 화개장터의 지붕 있는 가게와 쌍계사 입구 위주로 줄인다(가정).</li>
+    <li>부산에서의 이동: 남해고속도로 하동 방면, 거리·시간·시외버스 시간표는 방문 전 확인 <span class="tag">확인 필요</span>.</li>
+    <li>식사: 재첩국은 섬진강가 하동읍·화개 식당 어디서나 낼 수 있으나 단체 예약 여부는 확인 필요. 재첩 철·채취 시기는 확인하지 못함.</li>
+    <li>진주 편과 한 일정으로 묶으면 진주 → 하동 순서가 하루에 부담이 크다. 하루 일정은 한 곳만 권하고, 묶을 때는 두 편에서 줄일 곳을 먼저 정한다(가정).</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <p class="col">확인일은 모두 2026년 12월 10일이다. 대부분 공식 사이트가 아닌 관광 안내 사이트라서 방문 전에 다시 확인한다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">최참판댁</th><td>09:00~18:00, 성인 2,000원·청소년 1,500원·어린이 1,000원(7세 이하·65세 이상·장애인·국가유공자·하동군민 무료, 증빙 필요), 주소 하동군 악양면 평사리길 66-7. 문의 하동군청 관광진흥과 055-880-2825. 확인처: 관광 안내 사이트, 확인일 2026-12-10 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">쌍계사</th><td>입장료·주차·운영시간 확인하지 못함 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">화개장터</th><td>주차(유료라는 안내가 있음)·점포 운영시간은 확인하지 못함. 장옥·점포는 상시 운영이 아닐 수 있음 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">하동송림</th><td>무료라는 안내가 있으나 운영 확인 못함 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">삼성궁</th><td>관람시간 08:30~16:30 안팎(자료마다 다름), 입장료 확인 필요. 문의 055-884-1279(검색 결과) <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>하동</td><td>Hadong</td></tr>
+        <tr><td>섬진강</td><td>Seomjin River</td></tr>
+        <tr><td>화개장터</td><td>Hwagae Market (Hwagae Jangteo) <span class="tag">확인 필요</span></td></tr>
+        <tr><td>십리벚꽃길</td><td>Ten-ri Cherry Blossom Road <span class="tag">확인 필요</span></td></tr>
+        <tr><td>쌍계사</td><td>Ssanggyesa Temple</td></tr>
+        <tr><td>진감선사탑비</td><td>Stele of National Master Jingam (설명용) <span class="tag">확인 필요</span></td></tr>
+        <tr><td>국보</td><td>National Treasure</td></tr>
+        <tr><td>보물</td><td>Treasure</td></tr>
+        <tr><td>명승</td><td>Scenic Site</td></tr>
+        <tr><td>천연기념물</td><td>Natural Monument</td></tr>
+        <tr><td>하동 전통 차농업</td><td>Traditional Hadong Tea Agrosystem in Hwagae-myeon (FAO 공식)</td></tr>
+        <tr><td>세계중요농업유산</td><td>Globally Important Agricultural Heritage Systems (GIAHS)</td></tr>
+        <tr><td>덖음차</td><td>pan-fired (roasted) green tea (설명용)</td></tr>
+        <tr><td>재첩</td><td>marsh clam (FAO 소식 표기는 ‘Seomjingang marsh clam fishery’로 검색 요약에서 확인) <span class="tag">확인 필요</span></td></tr>
+        <tr><td>토지(박경리)</td><td>Land (Toji) — English edition title(설명용) <span class="tag">확인 필요</span></td></tr>
+        <tr><td>최참판댁</td><td>Choi Champandaek (House of Choi Champan, 관광 안내 표기) <span class="tag">확인 필요</span></td></tr>
+        <tr><td>최치원</td><td>Choe Chi-won <span class="tag">확인 필요</span></td></tr>
+        <tr><td>범패</td><td>Buddhist chant (Beompae) (설명용)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">‘Traditional Hadong Tea Agrosystem in Hwagae-myeon’은 FAO 공식 소개 페이지에서 확인했다. 나머지는 국가유산청·한국관광공사 영문 사이트에서 모두 확인하지 못해 해설 설명용이다 <span class="tag">확인 필요</span>.</p>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 섬진강은 하동에서 어떤 구실을 하고, 화개장터는 왜 경계의 장터가 되었나?</summary>
+    <p>하동 화개면 탑리부터 경남과 전남의 경계다. 강 수운과 경계 덕에 지리산 산물, 호남 곡식, 남해 수산물이 모이는 장이 섰고, 영호남 화합의 상징으로 소개된다. (근거: 3절 주제 2·4)</p>
+  </details>
+  <details class="col">
+    <summary>2. 2014년 화개장터 화재와 복원은 어떻게 되었나?</summary>
+    <p>2014년 11월 27일 화재로 점포 80개 중 41개가 탔고, 2015년 4월 1일 1차 개장, 2016년 4월 1일 전체 개장했다(언론, 숫자는 자료마다 다름). (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>3. 하동 차의 시작을 전하는 기록과 진감선사의 차 이야기는 무엇이 다른가?</summary>
+    <p>『삼국사기』는 828년 대렴이 당에서 차 씨를 가져와 지리산에 심게 했다고 전한다. 진감선사는 830년 차를 번식시켰다는 전설이 있으나 비문에는 한다를 돌솥에 끓여 마셨다는 말만 있다. (근거: 3절 주제 1·5)</p>
+  </details>
+  <details class="col">
+    <summary>4. 2017년에 하동의 무엇이 FAO 세계중요농업유산이 되었나?</summary>
+    <p>‘하동 전통 차농업’(Traditional Hadong Tea Agrosystem in Hwagae-myeon)이다. 약 1,200년 이어 온 지리산 산비탈의 차농업이며, 지정 정확한 날짜는 자료마다 달라 2017년 11월이라고 말한다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>5. 진감선사탑비는 언제, 누가, 어떤 비인가?</summary>
+    <p>887년에 세웠고 국보다. 헌강왕의 명으로 최치원이 비문을 짓고 전자 제액까지 썼으며, 진감선사 혜소의 생애를 기록한다. 쌍계라는 이름의 유래도 비문에 있다. (근거: 3절 주제 5)</p>
+  </details>
+  <details class="col">
+    <summary>6. 『토지』는 언제 쓰였고 평사리는 어떤 곳인가? 최참판댁은 실제 집인가?</summary>
+    <p>1969년부터 1994년까지 쓰여 전 5부 16권이며, 제1부 무대가 평사리(1897~1908)다. 최참판댁은 소설 속 집을 재현한 관광 시설이고, 작가의 답사 여부는 자료마다 달라 단정하지 않는다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>7. 섬진강 이름의 설화와 재첩이 줄었던 이유는?</summary>
+    <p>1385년 왜구가 쳐들어왔을 때 두꺼비 떼가 울어 물리쳤다는 설화에서 ‘蟾’ 자를 붙였다고 전한다(설화). 1970년대부터 1998년까지 모래를 퍼내 하상이 낮아지고 바닷물이 올라와 재첩이 줄었다고 대백과가 서술한다. (근거: 3절 주제 4)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문에 ‘확인’으로 적었다. 국가유산포털(heritage.go.kr)과 하동군 공식 사이트는 이번에 열지 못해 지정 내용을 확정하지 못했고, 한국민족문화대백과(encykorea)·한국학중앙연구원 자료·FAO 소개 페이지·언론 보도를 기준으로 삼았다. 6절 운영 정보의 확인처는 그 표의 줄마다 적었다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>하동 전통 차농업: FAO 지정(2017)·영문명·특징</td><td><a href="https://www.fao.org/giahs/around-the-world/detail/korea-hadong-tea-agrosystem/">FAO GIAHS ‘Traditional Hadong Tea Agrosystem in Hwagae-myeon’</a> · <a href="https://m.go.seoul.co.kr/news/2017/11/30/20171130013022">서울신문(2017.11.30)</a>(날짜·1,200ha·한국 세 번째는 보도)</td></tr>
+        <tr><td>차 시배 전승·덖음차·시배지 등록</td><td><a href="https://encykorea.aks.ac.kr/Article/E0034099">대백과 ‘쌍계사 차나무 시배지’</a> · <a href="https://www.rda.go.kr/webzine/2020/09/sub3-3.html">농촌진흥청 ‘야생차의 고장’</a></td></tr>
+        <tr><td>쌍계사: 창건·중창·대웅전·명승 지정</td><td><a href="https://encykorea.aks.ac.kr/Article/E0034076">대백과 ‘쌍계사(하동)’</a></td></tr>
+        <tr><td>진감선사탑비: 국보·887·최치원·크기</td><td><a href="https://encykorea.aks.ac.kr/Article/E0034098">대백과 ‘하동 쌍계사 진감선사탑비’</a></td></tr>
+        <tr><td>진감선사 생애·범패·한다·쌍계 이름 하사(비문)</td><td><a href="https://dh.aks.ac.kr/wiki/index.php/하동_쌍계사_진감선사탑비문">한국학중앙연구원 ‘하동 쌍계사 진감선사탑비문’</a></td></tr>
+        <tr><td>하동송림: 천연기념물·1745·전천상</td><td><a href="https://encykorea.aks.ac.kr/Article/E0060579">대백과 ‘하동 송림’</a> · <a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/하동_송림">한국학중앙연구원 향토문화 ‘하동 송림’</a></td></tr>
+        <tr><td>섬진강: 길이·경계·모래 채취·재첩·두꺼비 설화</td><td><a href="https://encykorea.aks.ac.kr/Article/E0029141">대백과 ‘섬진강’</a></td></tr>
+        <tr><td>재첩잡이 손틀어업 국가중요어업유산 제7호·세계중요농업유산</td><td><a href="https://m.go.seoul.co.kr/news/2018/12/04/20181204017008">서울신문(2018.12.4)</a> · <a href="https://m.korea.kr/briefing/pressReleaseView.do?newsId=156663274">정책브리핑 해양수산부 보도자료</a>(2023.7 표기, 공식 원문 확인 필요)</td></tr>
+        <tr><td>화개장터: 화재·복원·영호남 화합</td><td><a href="https://m.go.seoul.co.kr/news/2014/11/28/20141128029010">서울신문(2014.11.28)</a> · <a href="https://m.go.seoul.co.kr/news/2016/03/14/20160314500200">서울신문(2016.3.14)</a> · <a href="https://knnews.co.kr/news/articleView.php?idxno=513784">경남신문 ‘화합의 장’</a></td></tr>
+        <tr><td>십리벚꽃길: 1929~1931 식재·『역마』</td><td><a href="https://www.khan.co.kr/article/201603310912001">경향신문(2016.3.31)</a>(검색 요약, 원문 확인 필요)</td></tr>
+        <tr><td>『토지』: 집필 기간·구성·평사리</td><td><a href="https://encykorea.aks.ac.kr/Article/E0059209">대백과 ‘토지’</a></td></tr>
+        <tr><td>평사리 최참판댁: 규모·재현·답사 이야기</td><td><a href="https://knnews.co.kr/news/articleView.php?idxno=325530">경남신문 ‘경남문화유산답사기 22 평사리’</a></td></tr>
+        <tr><td>삼성궁·최참판댁 운영 정보</td><td>관광 안내 사이트 요약(공식 원문 확인 필요)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. CC BY-SA 사진은 같은 조건으로 공유한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다. 동정호·부부송, 재첩 채취·조리, 복원 뒤 화개장터, 쌍계사 주변 야생차밭 근접 사진은 쓸 수 있는 사진을 찾지 못했다(찾아본 곳: Openverse, Wikimedia Commons).</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>섬진강(하동 북쪽)</td><td>Marco Schmidt</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Seomjingang_MS3672.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>광양-하동 경계 이정표</td><td>hyolee2</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Gwangyang,_Jeollanam-do_Hadong,_Gyeongsangnam-do_border.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>화개장터(2006, 화재 이전)</td><td>eimoberg</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Korea-Hadong-Hwagae.jangteo-Market-01.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>화개장터 표석(2013)</td><td>Piotrus</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Hwagae_Cherry_Blossoms_Festival_045.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>십리벚꽃길(화개천변)</td><td>Piotrus</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Hwagae_Cherry_Blossoms_Festival_001.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>벚꽃철 찻나무 밭</td><td>Piotrus</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Hwagae_Cherry_Blossoms_Festival_023.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>쌍계사 금강문</td><td>Piotrus</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Ssanggyesa_016.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>쌍계사 대웅전</td><td>Piotrus</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Ssanggyesa_035.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>쌍계사 진감선사탑비</td><td>작가 미상</td><td>Public domain</td><td><a href="https://commons.wikimedia.org/wiki/File:%ED%95%98%EB%8F%99_%EC%8C%8D%EA%B3%84%EC%82%AC_%EC%A7%84%EA%B0%90%EC%84%A0%EC%82%AC%ED%83%91%EB%B9%84.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>최참판댁 전면</td><td>Gcd822</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EC%B5%9C%EC%B0%B8%ED%8C%90%EB%8C%81_%EC%A0%84%EB%A9%B4.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>최참판댁 사랑채</td><td>Gcd822</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EC%B5%9C%EC%B0%B8%ED%8C%90%EB%8C%81_%EC%82%AC%EB%9E%91%EC%B1%84.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>평사리 들판 전경</td><td>Gcd822</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EC%B5%9C%EC%B0%B8%ED%8C%90%EB%8C%81_%EC%95%9E_%EC%A0%84%EA%B2%BD.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>하동송림</td><td>최옥석</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%ED%95%98%EB%8F%99_%EC%86%A1%EB%A6%BC.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 경남 하동</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
