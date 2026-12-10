@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="daegu">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxh8i53k">
+<script src="../app/data.js?v=mxh8i53k" defer></script>
+<script src="../app/app.js?v=mxh8i53k" defer></script>
+<title>대구 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 대구 자료는 DDP·오륙도 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 대구 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">대구</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="daegu">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">대구의 골목에는 왜 1907년의 빚 갚기와 1919년의 만세가 함께 남았을까?</h1>
+  <p class="g-lede">머리 사진의 계산성당이다. 이 성당 길 건너편 언덕 위가 청라언덕(동산)이고, 성당 뒤쪽 골목에는 이상화 고택과 서상돈 고택이 있다. 한 걸음 반경 안에 1900년대 서양식 건물, 시인의 집, 국채보상운동을 일으킨 사람의 집이 모여 있다. 성당 앞에서 ‘이 골목은 어떤 도시의 기억을 담았는가’를 묻는 것이 이 장의 출발이다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>1907년 2월 21일: 대구 북후정 군민대회에서 국채보상운동이 본격 시작되었다.</span></summary><p>서상돈·김광제가 제안했고 일본 차관은 1,300만 원이었다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>2017년: 국채보상운동 기록물이 유네스코 세계기록유산이 되었다.</span></summary><p>건수는 약 2,470건 안팎으로 출처마다 다르다 [확인] .</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1919년 3월 8일: 장날 서문시장에서 대구 3·1운동이 시작되었다.</span></summary><p>계성학교·신명여학교·대구고보 학생이 상인과 함께했다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>1601년과 1658년: 경상감영이 대구로 옮겨 오고(1601), 약령시가 열린다(1658).</span></summary><p>도시의 뿌리다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 대구 근대골목은 감영·약령시·장터 위에 선교와 신교육, 저항의 기억이 쌓인 도심의 길이다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 대구 도심</p>
+  <h1>대구 도심 근대골목<small>빚 갚기와 만세, 약재와 비단이 한 골목에 겹쳐 남은 도시</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="2400" height="1600" alt="뾰족한 첨탑 둘이 솟은 붉은 벽돌의 계산성당 정면">
+    <figcaption>대구 근대골목의 중심에 선 계산성당. 1902년에 지은 고딕풍 성당이다.
+      <span class="credit">사진: 최옥석 · CC BY-SA 4.0 · 2016</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 설명이 달라 현장에서 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보나 지정 번호다. 2026년 12월 10일 기준으로 썼다. 이 자료는 대구 도심 하루 도보 코스만 다루며, 팔공산(동화사·갓바위)은 한 줄로만 언급한다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  
+  <p class="col">이 장을 다 읽으면 국채보상운동(1907)과 대구 3·1운동(1919)이 어디에서 이어지는지, 약령시·경상감영·서문시장이 대구를 어떤 도시로 만들었는지로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">대구 중구 도심에는 조선 시대 경상감영(1601~), 약령시(1658~), 장터(서문시장)의 바탕 위에 개항기 선교사와 천주교 성당, 일제강점기 학교와 시인의 집이 겹쳐 있다. 이 가운데 근대 건물과 골목을 엮은 것이 ‘대구 근대골목’ 투어이고, 한국관광 100선에 뽑혔다고 한다. 코스는 다섯 갈래인데 이 자료는 2코스(근대문화골목, 청라언덕에서 약령시한의약박물관·진골목까지 약 1.6km, 약 2시간)를 중심으로, 4코스에 걸친 국채보상운동기념공원, 서문시장, 김광석 다시그리기길을 덧붙인다. 대구는 섬유와 약재의 도시이기도 하다. 음식(납작만두·막창·따로국밥·동인동 찜갈비)은 배경으로 한 단락만 둔다(3절 끝). 팔공산은 2023년에 국립공원이 되었고 동화사·갓바위가 있다. 도심 일정과 따로 하루를 잡아야 한다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>대구광역시 중구 도심(계산동·동산동·약전골목·포정동 등). 대구는 부산에서 KTX로 1시간 안팎</td></tr>
+        <tr><th scope="row">핵심 주제</th><td>국채보상운동(1907), 대구 3·1만세운동(1919), 약령시(1658~), 경상감영(1601~), 서문시장·섬유</td></tr>
+        <tr><th scope="row">주요 지정</th><td>계산성당 사적(1981년 지정, 옛 제290호), 대구 경상감영지 사적 제538호(2017), 국채보상운동 기록물 유네스코 세계기록유산(2017), 선교사 주택 3채 대구시 유형문화재(보도 기준, 번호는 <span class="tag">확인 필요</span>)</td></tr>
+        <tr><th scope="row">함께 볼 곳</th><td>김광석 다시그리기길(방천시장), 서문야시장, (별도 하루) 팔공산</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">조선: 감영과 약령시</th></tr>
+        <tr><td class="year">1601</td><td>경상감영이 대구에 자리 잡음(이전 경위는 출처마다 다름. 1596년에 처음 두었다가 옮겼다는 설명도 있다) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1658</td><td>관찰사 임의백이 경상감영 객사 주변에 약령시를 연 것으로 전함(효종 9년)</td></tr>
+        <tr><td class="year">17세기~</td><td>대구장이 장터로 자라 조선 3대 시장의 하나로 꼽힘(설립 연도 1669년설은 확인하지 못함) <span class="tag">확인</span></td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">개항기~일제강점기: 서양식 건물과 운동</th></tr>
+        <tr><td class="year">1902</td><td>계산성당 준공(축성식을 1903년으로 보는 설도 있음) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1907. 2.</td><td>국채보상운동. 2월 21일 북후정 군민대회. 1월 광문사에서 서상돈이 발의했다고 전함</td></tr>
+        <tr><td class="year">1908</td><td>약령시를 지금의 남성로(약전골목)로 옮김</td></tr>
+        <tr><td class="year">1910년경</td><td>동산(청라언덕)의 선교사 주택 건립(추정)</td></tr>
+        <tr><td class="year">1910~1966</td><td>경상감영 터가 경상북도 청사로 쓰임(1966년 산격동 이전)</td></tr>
+        <tr><td class="year">1919. 3. 8.</td><td>장날 서문시장에서 대구 3·1운동</td></tr>
+        <tr><td class="year">1920. 12.</td><td>대구장을 지금의 서문시장 자리로 옮김</td></tr>
+        <tr><td class="year">1922</td><td>박태준이 〈동무생각〉(처음 제목 ‘사우’)을 작곡</td></tr>
+        <tr><td class="year">1939~1943</td><td>시인 이상화가 말년을 계산동 고택에서 보냄</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">현대: 보존과 도시 재생</th></tr>
+        <tr><td class="year">1975·2005·2016</td><td>서문시장 큰 화재(1975년 11월 4지구, 2005년 12월 2지구, 2016년 11월 4지구)</td></tr>
+        <tr><td class="year">1978</td><td>약령시 부활 개장 행사</td></tr>
+        <tr><td class="year">1981</td><td>계산성당 사적 지정(옛 제290호)</td></tr>
+        <tr><td class="year">2010</td><td>방천시장 일대 김광석 다시그리기길 시작(2010년 11월 90m 구간에서 출발. 2011년 도시재생으로 적은 자료도 있음) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2016. 6.</td><td>서문야시장 개장</td></tr>
+        <tr><td class="year">2017</td><td>대구 경상감영지 사적 제538호 지정(4월 26일). 국채보상운동 기록물 세계기록유산 등재(10월)</td></tr>
+        <tr><td class="year">2023~2024</td><td>팔공산이 23번째 국립공원으로 승격(효력 시점 12월 31일·1월 1일 표기 차이) <span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">1601~1658 감영과 약령시</h3>
+  <p class="col"><strong>무엇이:</strong> 경상도의 행정 중심인 감영이 대구에 정착하고, 감영 곁에 약재 시장(약령시)이 섰다. <strong>왜:</strong> 관찰사가 있는 곳에 사람과 물자가 모였다. <strong>지금 남은 것:</strong> 선화당·징청각(경상감영공원)과 약전골목. <strong>해설의 줄기:</strong> “대구는 관아와 시장이 함께 키운 도시다.” 3절 주제 3·4.</p>
+
+  <h3 id="s2-2">1902~1919 성당, 학교, 만세</h3>
+  <p class="col"><strong>무엇이:</strong> 서양식 성당과 선교사 주택이 들어서고, 학교(계성·신명)와 교회가 세워졌다. 1907년 국채보상운동, 1919년 3·1운동이 이어졌다. <strong>왜:</strong> 선교와 신교육으로 새 지식인이 자라고, 장터와 학교가 동원의 자리가 되었다. <strong>지금 남은 것:</strong> 계산성당, 동산 선교사 주택, 3·1만세운동길의 90계단. 3절 주제 1·2.</p>
+
+  <h3 id="s2-3">1920~2016 장터의 이동과 시장의 화재</h3>
+  <p class="col"><strong>무엇이:</strong> 1920년 대구장이 지금 서문시장 자리로 옮기고, 이후 섬유·직물 시장으로 굳었다. <strong>지금 남은 것:</strong> 6개 지구에 점포 약 4천 개, 야시장. 3절 주제 5.</p>
+
+  <h3 id="s2-4">2010~2017 이야기가 있는 길로</h3>
+  <p class="col"><strong>무엇이:</strong> 근대골목 코스 정비, 김광석길 조성, 경상감영지 사적 지정, 국채보상운동 기록물 등재. <strong>왜:</strong> 낡은 도심을 이야기가 있는 걷기 코스로 다시 평가했다. 3절 주제 6.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 국채보상운동: 담배를 끊어 나랏빚을 갚자</h3>
+  <p class="col">1907년 대한제국은 일본에서 들여온 차관 1,300만 원을 지고 있었다. 이 빚이 경제 예속을 부른다고 보아, 국민이 모금해 갚자는 운동이 대구에서 일어났다. 서상돈은 1907년 1월 대구 광문사 부사장으로서 이를 발의했고, 3개월 동안 흡연을 끊고 담뱃값 20전씩을 모으면 갚을 수 있다고 제안했으며 그 자리에서 800원을 내놓았다고 전한다. 2월 21일 북후정 군민대회에서 모금이 본격화되었고, 운동은 신문을 타고 전국으로 퍼졌다. 통감부의 방해와 모금 횡령 소문 끝에 운동은 시들었다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">구분</th><th scope="col">내용</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">제안</th><td>서상돈·김광제(광문사). 양기탁 등 서울 신문사와 연결</td></tr>
+        <tr><th scope="row">방식</th><td>단연(담배 끊기)과 의연금 모금. 여성·상인·학생까지 참여</td></tr>
+        <tr><th scope="row">결과</th><td>통감부 방해로 좌절. 양기탁 횡령 혐의는 재판에서 무죄</td></tr>
+        <tr><th scope="row">기록</th><td>2017년 10월 유네스코 세계기록유산 ‘국채보상운동 기록물’. 건수는 2,470건(뉴시스)·2,472건(신청 단계 보도)·2,475건(논문)으로 갈린다 <span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/debt-park.jpg" width="2400" height="1807" loading="lazy" alt="붉은 기둥의 정자 달구벌대종과 젖은 광장, 뒤의 고층 건물">
+      <figcaption>국채보상운동기념공원의 달구벌대종 정자.
+        <span class="credit">사진: Syonsi · Public domain · 2011</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/debt-ledger.jpg" width="2400" height="1798" loading="lazy" alt="두루마리 모양으로 펼쳐 둔 국채보상운동 명부와 독립선언서·임시정부 공보 전시">
+      <figcaption>국채보상운동 명부(전시 사진). 기부자 이름과 금액을 적은 145×41cm 명부라고 사진 설명에 있다. 등재 기록물과 같은 것인지는 확인하지 못했다.
+        <span class="credit">사진: 고려 · CC BY 4.0 · 2021</span></figcaption>
+    </figure>
+  </div>
+  <div class="note col">
+    <h4>해설할 때</h4>
+    <p>“1,300만 원”은 당시 나라 살림에 맞먹는 규모의 빚이라고 흔히 설명하지만 근거를 확인하지 못했으니 숫자만 말한다. 운동의 실패보다 ‘민간이 자발적으로 나선 경제 독립 운동’이라는 점, 대구에서 시작되었다는 점을 먼저 말한다.</p>
+  </div>
+
+  <h3 id="s3-2">주제 2. 대구 3·1운동과 근대 선교·교육</h3>
+  <p class="col">대구의 3·1운동은 1919년 3월 8일 장날 서문시장(큰장)에서 시작되었다. 민족대표 33인의 한 사람인 대구 출신 이갑성이 불을 지폈고, 이만집 목사·김태련·계성학교 교감 김영서 등이 준비했다. 계성학교·대구고보·신명여학교 학생들이 합류해 상인·장꾼과 함께 약 1,000명이 거리로 나섰다고 전한다(인원·시각은 자료마다 다르다 <span class="tag">확인</span>). 신명여학교 교사 임봉선이 여학생을 이끌었다. 이들이 동산의 학교와 교회에서 도심 큰장으로 내려간 길이 오늘의 ‘3·1만세운동길’이고, 그 일부가 90계단이다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/stairs.jpg" width="1800" height="2400" loading="lazy" alt="건물 사이로 이어진 돌계단 3·1만세운동길의 90계단">
+      <figcaption>청라언덕에서 내려오는 90계단(3·1만세운동길).
+        <span class="credit">사진: Ycho410 · CC BY-SA 4.0 · 2018</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/missionary.jpg" width="2400" height="1800" loading="lazy" alt="붉은 벽돌 벽과 기와지붕이 함께 있는 선교사 스윗즈 주택, 앞에 안내판">
+      <figcaption>동산의 선교사 스윗즈 주택(선교박물관). 안내판은 1910년경 지었다고 적는다.
+        <span class="credit">사진: Namoroka · CC BY-SA 3.0 · 2013</span></figcaption>
+    </figure>
+  </div>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">대상</th><th scope="col">지금 보는 것</th><th scope="col">말할 점</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">선교사 주택 3채</th><td>스윗즈(선교박물관)·챔니스(의료박물관)·블레어(교육역사박물관). 1910년경 건축 추정, 대구시 유형문화재 24~26호라는 보도 <span class="tag">확인 필요</span></td><td>한옥 기와와 서양식 벽돌을 섞은 절충 양식. 일부 건물 내부는 출입이 제한될 수 있음</td></tr>
+        <tr><th scope="row">〈동무생각〉</th><td>청라언덕의 노래비</td><td>박태준 작곡·이은상 작사(1922). 계성학교 시절 신명여학교 학생을 짝사랑한 일화는 전승 성격이라 ‘전해 온다’로 말한다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">계산성당</th><td>1902년 준공, 사적(옛 제290호)</td><td>대구 최초의 서양식 건물로 소개된다. 설계자는 프와넬 신부·로베르 신부로 자료가 갈림 <span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/stainedglass.jpg" width="1440" height="1920" loading="lazy" alt="성당 안쪽의 스테인드글라스 창">
+    <figcaption>계산성당 안쪽의 스테인드글라스. 툴루즈 앙리 제스타의 작품이 들어왔다고 전한다 <span class="tag">확인</span>.
+      <span class="credit">사진: 나같은애어때 · CC BY-SA 4.0 · 2016</span></figcaption>
+  </figure>
+
+  <h3 id="s3-3">주제 3. 약령시와 한방</h3>
+  <p class="col">약령시는 약재를 사고파는 정기 시장이다. 대구약령시는 1658년(효종 9년) 관찰사 임의백이 경상감영 객사 주변에 열었다고 전한다. 처음에는 봄·가을 계절 시장이었고 1908년 지금의 남성로(약전골목)로 옮겼다. 일제강점기에 위축되었다가 1978년 부활 개장 행사가 열렸다. 2001년 한국기네스위원회가 ‘가장 오래된 약령시’로 인증했다. 서울(제기동)·전주와 함께 ‘조선 3대 약령시’로 묶는 설명이 흔한데, 이번 조사에서 공식 지정 자료는 확인하지 못했다 <span class="tag">확인</span>. 약령시한의약박물관은 2011년 박물관으로 승격했고 무료다(운영 정보는 6절).</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/yangnyeongsi-museum.jpg" width="2400" height="1600" loading="lazy" alt="기와 한옥 모양의 약령시 한의약박물관 외관">
+      <figcaption>약령시한의약박물관 외관.
+        <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2022</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/yangnyeongsi-drugs.jpg" width="1890" height="1417" loading="lazy" alt="약령시 가게 앞에 놓인 말린 한약재">
+      <figcaption>약령시의 한약재(2010년 촬영).
+        <span class="credit">사진: WolfgangMichel · CC0 · 2010</span></figcaption>
+    </figure>
+  </div>
+
+  <h3 id="s3-4">주제 4. 경상감영과 영남의 중심 대구</h3>
+  <p class="col">감영은 조선 시대 도(道)의 행정을 맡은 관찰사의 관청이다. 경상감영은 1601년 대구에 자리를 잡아 이후 경상도 전체를 다스렸다. 관찰사 집무소가 선화당, 처소가 징청각이다. 두 건물은 화재로 여러 차례 불탄 뒤 1807년 윤광안 관찰사 때 다시 지은 것이라고 한다 <span class="tag">확인</span>. 이 터는 1910년부터 1966년까지 경상북도 청사로 쓰이다가 도청이 산격동으로 옮겨 가며 공원이 되었다(1970년 중앙공원, 1997년 경상감영공원이라는 보도). 2017년 4월 26일 ‘대구 경상감영지’가 사적 제538호가 되었다(면적 14,678.7㎡).</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/seonhwadang.jpg" width="2400" height="1600" loading="lazy" alt="높은 기단 위의 선화당 건물과 마당">
+      <figcaption>선화당. 관찰사의 집무 건물이다.
+        <span class="credit">사진: 최옥석 · CC BY-SA 4.0 · 2016</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/jingcheonggak.jpg" width="2400" height="1600" loading="lazy" alt="기와지붕의 징청각 건물">
+      <figcaption>징청각. 관찰사의 처소였다.
+        <span class="credit">사진: 최옥석 · CC BY-SA 4.0 · 2016</span></figcaption>
+    </figure>
+  </div>
+  <div class="note col">
+    <h4>지정 등급은 확인</h4>
+    <p>선화당·징청각은 ‘대구시 유형문화재 제1·2호’로 소개되고, 일부 자료는 ‘2021년 보물 지정’이라고 적는다. 이번 조사에서 국가유산청 원문으로 확인하지 못했으니 ‘사적 대구 경상감영지 안의 건물’로 말하고 등급은 <span class="tag">확인 필요</span>로 둔다.</p>
+  </div>
+
+  <h3 id="s3-5">주제 5. 섬유도시와 서문시장</h3>
+  <p class="col">서문시장은 대구장에서 이어진 시장이다. 조선 중기부터 시장이 이어졌고 현종 때 대구읍성 북문 밖에서 서문 밖으로 옮겼으며, 1920년 12월 천황당지를 매립해 지금 자리로 옮겼다고 한다. 주로 섬유와 직물을 다룬다. 6개 지구에 점포 약 4천 개이고, 1975·2005·2016년의 큰 화재를 겪었다. 2016년 6월에 야시장이 문을 열었다. 대구가 섬유 도시로 성장한 배경(일제강점기 이후 산업 발달)은 이번 조사에서 근거를 더 확인하지 못해 한 줄 소개에 그친다 <span class="tag">확인 필요</span>.</p>
+  <figure>
+    <img src="photos/seomun-night.jpg" width="2400" height="1350" loading="lazy" alt="밤에 불을 밝힌 서문야시장 먹거리 가게와 사람들">
+    <figcaption>서문야시장.
+      <span class="credit">사진: Choi2451 · CC BY-SA 3.0 · 2016</span></figcaption>
+  </figure>
+
+  <h3 id="s3-6">주제 6. 1990년대 이후의 도시 변화: 김광석 다시그리기길 (짧게)</h3>
+  <p class="col">가수 김광석(1964~1996)은 대구 방천시장 일대에서 태어났다고 알려져 있다. 방천시장 상인회와 중구청이 2010년 ‘문전성시 사업’으로 벽화 골목을 만들며 시작한 것이 김광석 다시그리기길이다. 길이는 350m 안팎이다. 최근 이 길의 관광 방식을 둘러싼 논의가 있었다는 보도가 있으나 이번에 확인하지 못했다. 근대 도심과 달리 ‘문화로 되살린 시장’의 사례로 한 줄만 말한다.</p>
+  <figure>
+    <img src="photos/bangcheon.jpg" width="2048" height="1536" loading="lazy" alt="낮은 건물이 늘어선 방천시장 일대 거리">
+    <figcaption>김광석 다시그리기길이 시작된 방천시장 일대. 벽화 사진은 쓸 수 있는 것을 구하지 못했다.
+      <span class="credit">사진: kajikawa · CC BY 3.0 · 2012</span></figcaption>
+  </figure>
+
+  <h3 id="s3-7">배경: 대구 음식 한 단락</h3>
+  <p class="col">대구는 납작만두, 막창, 따로국밥, 동인동 찜갈비 같은 음식으로 알려져 있다. 각 음식의 유래와 대표 가게는 이번 조사에서 확인하지 못해 설명을 더하지 않았다 <span class="tag">확인 필요</span>. 점심·저녁 일정에 넣을 때는 식당 영업시간과 단체 예약을 따로 확인한다.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">근대골목 2코스를 앞쪽에 놓고, 국채보상운동기념공원·경상감영공원·서문시장을 이어 붙인 하루 도보 순서를 가정했다. 정차 순서와 지점 사이 거리는 지도로 확인해야 한다 <span class="tag">확인 필요</span>. 서문야시장은 저녁에만 열리므로 ⑨는 일정 끝에 둔다.</p>
+
+  <h3 id="s4-1">① 동산 청라언덕: 선교사 주택과 〈동무생각〉</h3>
+  <figure>
+    <img src="photos/missionary.jpg" width="2400" height="1800" loading="lazy" alt="붉은 벽돌과 기와지붕의 선교사 스윗즈 주택 입구와 안내판">
+    <figcaption>선교사 스윗즈 주택(선교박물관).
+      <span class="credit">사진: Namoroka · CC BY-SA 3.0 · 2013</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 벽돌 벽과 한옥 기와를 함께 쓴 주택, 안내판.</li>
+    <li><strong>이어지는 이야기:</strong> 선교·의료·교육이 한 언덕에서 시작된 일, 〈동무생각〉(3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “이 언덕의 학생들이 1919년 3월 8일에 이 계단을 내려갔다고 합니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 3·1만세운동길 90계단</h3>
+  <figure>
+    <img src="photos/stairs.jpg" width="1800" height="2400" loading="lazy" alt="청라언덕에서 내려가는 90계단">
+    <figcaption>3·1만세운동길의 90계단.
+      <span class="credit">사진: Ycho410 · CC BY-SA 4.0 · 2018</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 건물 사이를 내려가는 돌계단. 계단 수 90은 사진 파일명에서 확인했고 길의 이름 유래는 중구청 안내로 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>이어지는 이야기:</strong> 계성학교·신명여학교 학생이 큰장으로 모인 길(3절 주제 2). 위키백과는 소나무가 우거져 순사의 눈을 피했다는 이야기를 적는다 <span class="tag">확인</span>.</li>
+    <li><strong>다음 자리로:</strong> “계단을 내려와 길을 건너면 그날의 학생들이 본 성당이 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 계산성당</h3>
+  <figure>
+    <img src="photos/stainedglass.jpg" width="1440" height="1920" loading="lazy" alt="계산성당 안쪽의 스테인드글라스">
+    <figcaption>계산성당의 스테인드글라스. 내부는 미사 시간 등에 따라 제한될 수 있다 <span class="tag">확인 필요</span>.
+      <span class="credit">사진: 나같은애어때 · CC BY-SA 4.0 · 2016</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 붉은 벽돌 벽과 쌍둥이 첨탑(머리 사진), 스테인드글라스.</li>
+    <li><strong>이어지는 이야기:</strong> 1902년 준공, 대구 최초의 서양식 건물, 사적. 서상돈은 천주교 신자였다(3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “성당 바로 곁에 국채보상운동을 일으킨 사람과 〈빼앗긴 들에도 봄은 오는가〉를 쓴 시인의 집이 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 이상화·서상돈 고택, 뽕나무골목</h3>
+  <figure class="portrait">
+    <img src="photos/sanghwa-site.jpg" width="1440" height="2400" loading="lazy" alt="이상화 생가터 표지판과 고택 안내가 적힌 안내판">
+    <figcaption>이상화 생가터 표지판. 서문로2가 11번지, 고택(계산동2가 84번지, 거주 1939~1943)은 2008년 8월 12일 개관해 체험 학습장으로 쓰인다고 적혀 있다. 고택 사진은 아니다.
+      <span class="credit">사진: Qkqhrhkdtn · CC BY-SA 3.0 · 2014</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 이상화 고택(계산동 84번지)과 가까이 있는 서상돈 고택(88번지), 좁은 골목. 두 고택은 이상화기념사업회가 관리한다는 보도가 있다. 이 사진 속 표지판은 생가터(서문로2가)이므로 고택과 구분해서 말한다. 두사충 뽕나무골목은 계산성당에서 동아쇼핑 사이 골목으로 소개된다.</li>
+    <li><strong>이어지는 이야기:</strong> 국채보상운동 발의자 서상돈(1850~1913)과 시인 이상화(1901~1943). 뽕나무골목의 ‘뽕도 따고 임도 본다’ 일화는 단일 출처라 ‘전해 온다’로 말한다 <span class="tag">확인</span>.</li>
+    <li><strong>사진:</strong> 서상돈 고택과 뽕나무골목은 쓸 수 있는 사진을 구하지 못했다.</li>
+    <li><strong>다음 자리로:</strong> “약재 냄새가 나는 골목으로 가겠습니다. 약령시입니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 약전골목과 약령시한의약박물관</h3>
+  <figure>
+    <img src="photos/yangnyeongsi-museum.jpg" width="2400" height="1600" loading="lazy" alt="약령시한의약박물관 외관">
+    <figcaption>약령시한의약박물관.
+      <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2022</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 약재 가게, 박물관(무료), 약재 냄새.</li>
+    <li><strong>이어지는 이야기:</strong> 1658년 개설, 1908년 이전, 1978년 부활(3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “약령시를 열던 관청, 경상감영으로 가겠습니다. 영남 전체를 다스리던 곳입니다.”</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 진골목</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 약전골목에서 종로 쪽으로 이어지는 옛 골목. ‘진’은 경상도 말 ‘긴’에서 왔다는 설명이 있다 <span class="tag">확인</span>.</li>
+    <li><strong>이어지는 이야기:</strong> 근대골목 2코스의 막바지 경유지(약령시한의약박물관·영남대로·종로·진골목·대구화교소학교).</li>
+    <li><strong>사진:</strong> 쓸 수 있는 사진을 구하지 못했다(Wikimedia Commons·Openverse 확인).</li>
+    <li><strong>다음 자리로:</strong> “감영 터는 바로 이웃입니다.”(거리는 지도로 확인 <span class="tag">확인 필요</span>)</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 경상감영공원</h3>
+  <figure>
+    <img src="photos/seonhwadang.jpg" width="2400" height="1600" loading="lazy" alt="선화당 건물">
+    <figcaption>선화당.
+      <span class="credit">사진: 최옥석 · CC BY-SA 4.0 · 2016</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 선화당과 징청각(3절 사진).</li>
+    <li><strong>이어지는 이야기:</strong> 1601년 감영, 1910~1966 경북도청사, 2017 사적(3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “1907년 빚을 갚자던 사람들의 이야기를 하러 국채보상운동기념공원으로 가겠습니다.”(이동은 택시·버스, 확인 필요)</li>
+  </ul>
+
+  <h3 id="s4-8">⑧ 국채보상운동기념공원·기념관</h3>
+  <figure>
+    <img src="photos/debt-park.jpg" width="2400" height="1807" loading="lazy" alt="공원의 달구벌대종 정자">
+    <figcaption>공원의 달구벌대종 정자.
+      <span class="credit">사진: Syonsi · Public domain · 2011</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 공원, 기념관, 대종 정자. 별도의 기념도서관(공평로10길 25)에는 1~2층 기록전시관이 있다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>이어지는 이야기:</strong> 서상돈·김광제, 800원 출연, 2017 세계기록유산(3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “이 운동이 있던 해에서 12년 뒤, 학생들이 모인 장터로 가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-9">⑨ 서문시장(저녁 야시장)</h3>
+  <figure>
+    <img src="photos/seomun-night.jpg" width="2400" height="1350" loading="lazy" alt="서문야시장의 밤 풍경">
+    <figcaption>서문야시장.
+      <span class="credit">사진: Choi2451 · CC BY-SA 3.0 · 2016</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 섬유·직물 가게, 야시장 먹거리.</li>
+    <li><strong>이어지는 이야기:</strong> 1919년 3월 8일 만세의 출발점, 섬유 시장(3절 주제 2·5).</li>
+    <li><strong>마무리:</strong> “빚을 갚으려 하고, 만세를 부르고, 약을 지어 먹고, 옷감을 사던 길이 모두 한 도심에 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-10">⑩ 선택: 김광석 다시그리기길</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 벽화 골목(방천시장 일대 사진은 3절 주제 6, 벽화 사진은 구하지 못함).</li>
+    <li><strong>이어지는 이야기:</strong> 1964~1996 김광석, 2010년 조성. 도심 코스와 따로 이동한다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “대구의 골목에는 왜 1907년의 빚 갚기와 1919년의 만세가 함께 남았을까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>대구는 감영(1601)과 약령시(1658), 큰 장터가 있던 영남의 중심 도시였고, 개항기에 선교사와 성당, 학교가 들어와 신교육과 새 지식인이 자랐다. 그 장터와 학교가 1907년 국채보상운동(서상돈·김광제, 2월 21일 군민대회)과 1919년 3월 8일 서문시장 만세의 동원 자리가 되었다. 그 기억이 계산성당·선교사 주택·90계단·기념공원으로 지금 도심 골목에 남아 있다. (근거: 2절, 3절 주제 1·2·4·5)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“대구 도심의 이 작은 골목에 100년 전 두 가지 이야기가 겹쳐 있습니다. 1907년 나라의 빚을 국민이 갚자던 국채보상운동이 이 도시에서 시작되었고, 1919년에는 서문시장에서 만세가 터졌습니다. 오늘은 계산성당과 동산 언덕, 약령시, 경상감영을 걸으며 이 도시가 어떤 곳이었는지 보겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“대구는 조선 시대 경상도의 중심이었습니다. 1601년에 경상감영이 이곳으로 옮겨 왔고, 1658년에는 감영 곁에 약재 시장인 약령시가 섰습니다. <span class="tag">줄일 때 생략</span> 지금도 약전골목에는 약재 냄새가 납니다.</p>
+    <p>개항기에는 서양 선교사가 동산 언덕에 집을 짓고, 1902년에는 이 계산성당이 준공됩니다. 학교도 생겼습니다. 이런 근대 교육과 종교가 새 세대를 키웠습니다.</p>
+    <p>1907년 대구에서 서상돈과 김광제가 일본에서 들여온 1,300만 원의 빚을 국민이 갚자고 제안했습니다. 담배를 끊어 돈을 모으자는 운동이 전국으로 번졌고, 통감부의 방해로 실패했지만 그 기록은 2017년 유네스코 세계기록유산이 되었습니다. <span class="tag">줄일 때 생략</span> 건수는 2,470건 안팎입니다.</p>
+    <p>1919년 3월 8일 장날, 계성학교·신명여학교·대구고보 학생들이 서문시장에 모여 상인들과 함께 만세를 불렀습니다. 방금 내려온 90계단이 그 길이라고 합니다. <span class="tag">줄일 때 생략</span> 오늘 이 길이 걷기 코스가 된 것은, 낡은 도심의 이야기를 다시 읽으려 했기 때문입니다.”</p>
+  </div>
+
+  <h3 id="s5-4">현장에서 한마디</h3>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디</strong></p>
+    <p>“나랏빚을 갚자고 담배를 끊은 사람들이 있었습니다. 지금 같으면 어떤 방식으로 모았을까요?”</p>
+  </div>
+
+  <h3 id="s5-5">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>국채보상운동은 성공했나요?</td><td>돈은 일부 모였지만 통감부 방해와 소문으로 좌절했습니다.</td><td>왜 중요한가? → 민간이 자발적으로 경제 주권을 지키려 한 운동이며 기록이 세계기록유산이 되었다.</td></tr>
+        <tr><td>등재 기록물이 몇 건인가요?</td><td>2,470건 안팎입니다.</td><td>정확히는? → 2,470·2,472·2,475건으로 보도·논문이 갈려 ‘2,470건 안팎’으로 말한다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>3·1운동은 어디서 시작했나요?</td><td>1919년 3월 8일 장날 서문시장입니다.</td><td>몇 명? → 약 1,000명이라 전하지만 자료마다 다르다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>선교사 주택은 언제 지었나요?</td><td>1910년경으로 추정합니다.</td><td>문화재인가? → 대구시 유형문화재 24~26호라는 보도가 있다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>동무생각 이야기는 사실인가요?</td><td>박태준이 1922년 작곡하고 이은상이 가사를 붙였다고 합니다.</td><td>짝사랑 일화는? → 전승 성격이라 ‘전해 온다’로 말한다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>약령시는 언제부터인가요?</td><td>1658년 관찰사 임의백이 열었다고 전합니다.</td><td>지금 자리는? → 1908년에 남성로로 옮겼다.</td></tr>
+        <tr><td>서문시장은 언제 생겼나요?</td><td>조선 중기부터 이어진 대구장이 뿌리입니다.</td><td>1669년설은? → 확인하지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>부산과 비교</h4>
+    <p>부산 초량·광복동의 근대 건물이 개항장에서 시작했다면, 대구의 근대골목은 내륙 감영 도시 위에 선교·교육이 쌓인 점이 다르다. 비교는 손님이 물을 때만 한 줄로 한다.</p>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">부산 출발 당일 코스로 현지 도보 약 5~6시간을 가정했다(지점별 시간은 가정). 20분이 줄면 약령시와 경상감영에서 시간을 줄인다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 약 330분(가정)</th><th scope="col">20분 단축, 약 310분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>① 청라언덕 40 → ② 90계단 10 → ③ 계산성당 20 → ④ 고택 일대 30 → ⑤ 약령시·박물관 50 → ⑥ 진골목 10 → ⑦ 감영공원 30 → ⑧ 국채보상공원 40 → ⑨ 서문시장 60 → 이동·휴식 40</td><td>⑤ 40분, ⑦ 20분으로 줄임(합계 20분 단축)</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>③ 계산성당 앞에서</td><td>같은 자리, ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>동무생각 일화, 기록물 건수, 뽕나무골목 일화, 섬유 배경, 김광석길</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>독립운동·근현대사</td><td>② 90계단, ④ 고택, ⑧ 기념공원</td><td>국채보상운동, 대구 3·1운동</td></tr>
+        <tr><td>건축·종교</td><td>① 선교사 주택, ③ 계산성당</td><td>한양 절충 주택, 1902 성당</td></tr>
+        <tr><td>한방·건강</td><td>⑤ 약령시, 박물관</td><td>1658 약령시, 한방 문화</td></tr>
+        <tr><td>조선 시대</td><td>⑦ 경상감영공원</td><td>선화당·징청각, 1601 감영</td></tr>
+        <tr><td>시장·먹거리</td><td>⑨ 서문시장</td><td>섬유 시장, 야시장, 대구 음식</td></tr>
+        <tr><td>대중문화</td><td>⑩ 김광석길, ① 동무생각 노래비</td><td>김광석, 박태준</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천</h3>
+  <ul class="col">
+    <li>도보 코스는 청라언덕과 계산성당 사이에 계단이 있다. 90계단은 휠체어·유모차 손님에게 어렵다(대안 경로는 확인 필요 <span class="tag">확인 필요</span>).</li>
+    <li>버스 하차 위치와 주차는 확인하지 못했다. 도심 골목은 대형버스 진입이 어려울 수 있어 사전 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>재집결 장소(계산성당 앞 등)를 사전에 정한다(가정).</li>
+    <li>우천 때는 선교사 주택 내부 박물관, 약령시한의약박물관, 국채보상 기록전시관에서 시간을 늘린다(가정).</li>
+    <li>화장실과 식사: 위치를 확인하지 못했다. 서문시장·약전골목 주변 식당의 영업시간과 단체 예약을 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>토요일에는 근대골목 2코스 가이드 투어(오전·오후 각 2시간)가 있다는 설명이 있다. 신청 방법은 중구청에서 확인한다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <p class="col">확인일은 모두 2026년 12월 10일이다. 확인처는 각 줄에 적었다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">근대골목 코스</th><td>2코스 약 1.64km, 약 2시간(위키백과 ‘대구 근대골목’). 코스별 길이·시간은 중구청 공식 안내로 재확인 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">약령시한의약박물관</th><td>무료, 09:00~18:00(입장 마감 30분 전). 월요일·1월 1일·설·추석 휴관(월요일이 공휴일일 때 처리는 자료마다 다름). 확인처: 대구시 안내 페이지 검색 요약 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">국채보상운동기념도서관·기록전시관</th><td>평일 09~18시(도서관 일부 22시), 주말 09~17시, 매월 첫째·셋째 월요일과 공휴일 휴관(보도). 기념공원 기념관(국채보상로 670)의 운영 시간은 확인하지 못했다. 문의 053-231-2000 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">선교사 주택·계산성당·경상감영공원</th><td>관람 시간·내부 개방은 확인하지 못했다. 챔니스 주택은 내부 출입이 제한된 적이 있다(2023년 보도) <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">서문야시장</th><td>2026년 보도: 금·토·일 운영, 금·토 19:00~23:30, 일 19:00~22:30, 12월까지. 일반 서문시장은 09:00~18:00, 첫째·셋째 일요일 휴무라는 안내가 있다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">부산에서 가기</th><td>부산역→동대구역 KTX 약 46~53분, 일반실 17,100원(시간표 사이트 기준). 동대구역에서 도심(반월당·청라언덕 일대)까지 지하철 이동 노선은 확인하지 못했다. 확인처: 시간표 사이트(info.koreacharts.com), 코레일 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <p class="col">공식 영문 표기는 한국관광공사 영문 사이트와 국가유산청 영문 안내를 우선하되, 이번 조사에서 직접 대조하지 못한 것은 관례 표기이며 <span class="tag">확인</span> 표시했다.</p>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>대구 근대골목</td><td>Daegu Modern Alley (Modern History Alley) <span class="tag">확인</span></td></tr>
+        <tr><td>청라언덕</td><td>Cheongnaeondeok Hill (Green Ivy Hill) <span class="tag">확인</span></td></tr>
+        <tr><td>선교사 주택</td><td>Missionary Houses (Dongsan Missionary Houses) <span class="tag">확인</span></td></tr>
+        <tr><td>3·1만세운동길</td><td>March 1 Independence Movement Road <span class="tag">확인</span></td></tr>
+        <tr><td>계산성당</td><td>Gyesan Cathedral (Our Lady of Lourdes Cathedral) <span class="tag">확인</span></td></tr>
+        <tr><td>국채보상운동</td><td>National Debt Repayment Movement (1907)</td></tr>
+        <tr><td>국채보상운동 기록물</td><td>Archives of the National Debt Redemption Movement (UNESCO Memory of the World) <span class="tag">확인</span></td></tr>
+        <tr><td>대구약령시</td><td>Daegu Yangnyeongsi Herbal Medicine Market <span class="tag">확인</span></td></tr>
+        <tr><td>약령시한의약박물관</td><td>Yangnyeongsi Museum of Oriental Medicine</td></tr>
+        <tr><td>경상감영</td><td>Gyeongsang Gamyeong (provincial governor’s office) <span class="tag">확인</span></td></tr>
+        <tr><td>선화당 · 징청각</td><td>Seonhwadang Hall · Jingcheonggak Pavilion <span class="tag">확인</span></td></tr>
+        <tr><td>서문시장</td><td>Seomun Market (Seomun Night Market) <span class="tag">확인</span></td></tr>
+        <tr><td>김광석 다시그리기길</td><td>Kim Kwang-seok Street <span class="tag">확인</span></td></tr>
+        <tr><td>팔공산 국립공원</td><td>Palgongsan National Park</td></tr>
+        <tr><td>사적</td><td>Historic Site</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 국채보상운동은 언제 어디서 시작했고 누가 제안했나?</summary>
+    <p>1907년 2월 21일 대구 북후정 군민대회에서 본격화되었고, 서상돈·김광제가 제안했다. 차관은 1,300만 원이었다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>2. 국채보상운동 기록물은 언제 무엇이 되었나?</summary>
+    <p>2017년 10월 유네스코 세계기록유산에 등재되었다. 건수는 2,470건 안팎이다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>3. 대구 3·1운동은 언제 어디서, 누가 참여했나?</summary>
+    <p>1919년 3월 8일 장날 서문시장. 계성학교·신명여학교·대구고보 학생과 상인이 약 1,000명 규모로 참여했다고 전한다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>4. 약령시는 언제 열렸고 지금 자리로는 언제 옮겼나?</summary>
+    <p>1658년 경상감영 객사 주변에서 열렸고, 1908년 남성로(약전골목)로 옮겼다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>5. 경상감영은 언제 대구에 자리 잡았고 지금 사적 번호는?</summary>
+    <p>1601년에 자리 잡았고, 2017년 4월 26일 사적 제538호 ‘대구 경상감영지’가 되었다. (근거: 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>6. 계산성당은 언제 지었고 어떤 양식인가?</summary>
+    <p>1902년 준공, 고딕 요소를 가미한 로마네스크 양식이라고 소개된다. 설계자는 자료마다 달라 단정하지 않는다. (근거: 2절, 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>7. 서문시장은 어떤 시장이고 화재는 언제 있었나?</summary>
+    <p>섬유·직물 중심의 시장이다. 1975년 11월, 2005년 12월, 2016년 11월에 큰 화재가 있었다. (근거: 2절, 3절 주제 5)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문의 노란 상자와 <span class="tag">확인</span> 표시에 적었다. 6절 운영 정보의 확인처는 그 표의 줄마다 적었다. 주장별 근거 주소는 같은 폴더 research-notes.md에 있다. 위키백과·언론 보도에 의존한 부분이 많아 국가유산포털(heritage.go.kr)·대구 중구청의 공식 자료로 재확인이 필요하다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>국채보상운동 개요, 서상돈</td><td><a href="https://ko.wikipedia.org/wiki/%EA%B5%AD%EC%B1%84%EB%B3%B4%EC%83%81%EC%9A%B4%EB%8F%99">위키백과 ‘국채보상운동’</a> · <a href="https://ko.wikipedia.org/wiki/%EC%84%9C%EC%83%81%EB%8F%88">위키백과 ‘서상돈’</a></td></tr>
+        <tr><td>국채보상운동 기록물 등재</td><td><a href="https://mobile.newsis.com/view/NISX20171031_0000133267">뉴시스(2017. 10.)</a></td></tr>
+        <tr><td>대구 근대골목 코스</td><td><a href="https://ko.wikipedia.org/wiki/%EB%8C%80%EA%B5%AC_%EA%B7%BC%EB%8C%80%EA%B3%A8%EB%AA%A9">위키백과 ‘대구 근대골목’</a> · <a href="https://www.imaeil.com/page/view/2009072307183792416">매일신문</a></td></tr>
+        <tr><td>선교사 주택·청라언덕·동무생각</td><td><a href="https://www.imaeil.com/page/view/2023051609013133020">매일신문(2023)</a> · <a href="https://v.daum.net/v/20250506185523667">다음 뉴스 ‘동무 생각’(2025)</a></td></tr>
+        <tr><td>대구 3·1운동</td><td><a href="https://news.tf.co.kr/read/ogmeta/1881683.htm">더팩트(3·8만세운동)</a> · <a href="https://www.imaeil.com/page/view/2019030116304050379">매일신문(2019)</a></td></tr>
+        <tr><td>계산성당</td><td><a href="https://m.seoul.co.kr/news/2007/07/25/20070725023001">서울신문(2007)</a> · <a href="https://www.dailian.co.kr/news/view/1376436">데일리안</a></td></tr>
+        <tr><td>이상화·서상돈 고택, 뽕나무골목, 진골목</td><td><a href="https://www.imaeil.com/page/view/2014011010380715462">매일신문(2014)</a> · <a href="https://kbmaeil.com/article/20251008500062">경북매일(2025. 10.)</a> · <a href="https://m.seoul.co.kr/news/2004/07/01/20040701066001">서울신문(2004) ‘뽕나무 골목’</a></td></tr>
+        <tr><td>대구약령시</td><td><a href="https://ko.wikipedia.org/wiki/%EB%8C%80%EA%B5%AC_%EC%95%BD%EB%A0%B9%EC%8B%9C">위키백과 ‘대구 약령시’</a> · <a href="https://www.daegu.go.kr/dgomeng/index.do">대구시 약령시한의약박물관 안내</a></td></tr>
+        <tr><td>경상감영, 선화당·징청각</td><td><a href="https://ko.wikipedia.org/wiki/%EB%8C%80%EA%B5%AC_%EA%B2%BD%EC%83%81%EA%B0%90%EC%98%81%EC%A7%80">위키백과 ‘대구 경상감영지’</a> · <a href="https://namu.wiki/w/%EA%B2%BD%EC%83%81%EA%B0%90%EC%98%81">나무위키 ‘경상감영’</a>(보조)</td></tr>
+        <tr><td>서문시장, 서문야시장</td><td><a href="https://ko.wikipedia.org/wiki/%EC%84%9C%EB%AC%B8%EC%8B%9C%EC%9E%A5">위키백과 ‘서문시장’</a> · <a href="https://www.kukinews.com/article/view/kuk202603260005">쿠키뉴스(2026)</a></td></tr>
+        <tr><td>김광석 다시그리기길</td><td><a href="https://weekly.khan.co.kr/article/201204171724041">주간경향(2012)</a> · <a href="https://www.lawtimes.co.kr/news/articleView.html?idxno=230041">법률신문</a></td></tr>
+        <tr><td>국채보상운동기념도서관</td><td><a href="https://www.wikitree.co.kr/articles/873049">위키트리</a> · <a href="https://www.yugacrew.com/crewletter/gukchae-lib">유가크루</a></td></tr>
+        <tr><td>팔공산 국립공원</td><td><a href="https://www.newsis.com/view/NISX20240304_0002647089">뉴시스(2024. 3.)</a> · <a href="https://www.segye.com/newsView/20230523520937">세계일보(2023. 5.)</a></td></tr>
+        <tr><td>부산→대구 이동</td><td><a href="https://info.koreacharts.com/traintime/10020/10030/contents.html">KTX 시간표(koreacharts)</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고(Openverse·Commons 검색으로 찾음), 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다. 서상돈 고택·뽕나무골목·진골목은 쓸 수 있는 사진을 구하지 못했다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>계산성당(머리 사진)</td><td>최옥석</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File%3A%EA%B3%84%EC%82%B0%EB%8F%99_%EC%84%B1%EB%8B%B9.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>선교사 스윗즈 주택</td><td>Namoroka</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File%3AHouse_of_American_Christian_Missionary_Switzer_in_Daegu.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>3·1만세운동길 90계단</td><td>Ycho410</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File%3A90_Step_Stairs_on_March_1_Independence_Road.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>계산성당 스테인드글라스</td><td>나같은애어때</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File%3A%EA%B3%84%EC%82%B0%EB%8F%99_%EC%84%B1%EB%8B%B9_%EB%82%B4%EB%B6%80_%EC%8A%A4%ED%85%8C%EC%9D%B8%EB%93%9C%EA%B8%80%EB%9D%BC%EC%8A%A4.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>국채보상운동기념공원 달구벌대종</td><td>Syonsi</td><td>Public domain</td><td><a href="https://commons.wikimedia.org/wiki/File%3ANational_Debt_Repayment_Movement_Park-1.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>국채보상운동 명부(전시)</td><td>고려</td><td><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File%3AArchives_of_the_National_Debt_Redemption_Movement%2C_Proclamation_of_Korean_Independence.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>이상화 생가터 표지판</td><td>Qkqhrhkdtn</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File%3AThe_Signal_of_the_house_site_of_Sanghwa_Lee%27s_birth_in_Daegu.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>약령시한의약박물관</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File%3AYangnyeongsi_Oriental_Medicine_Museum_%28Daegu%29_20221126_001.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>약령시 한약재</td><td>WolfgangMichel</td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File%3ACrude-Korean-Drugs-Daegu-Market.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>선화당</td><td>최옥석</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File%3A%EC%84%A0%ED%99%94%EB%8B%B9.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>징청각</td><td>최옥석</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File%3A%EC%A7%95%EC%B2%AD%EA%B0%81.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>서문야시장</td><td>Choi2451</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File%3ASeomun_Night_Market%2C_Daegu.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>방천시장 일대</td><td>kajikawa</td><td><a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File%3ABancheon_Market_-_panoramio_%281%29.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 대구 도심</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
