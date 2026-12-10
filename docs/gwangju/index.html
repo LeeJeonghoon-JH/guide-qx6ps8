@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="gwangju">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxhbc1pm">
+<script src="../app/data.js?v=mxhbc1pm" defer></script>
+<script src="../app/app.js?v=mxhbc1pm" defer></script>
+<title>광주 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 광주 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">광주</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="gwangju">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q">광주의 5월은 왜 오늘의 민주주의로 이어질까?</h1>
+  <p class="g-lede">머리 사진에서 두 기둥 위쪽에 얹힌 둥근 형상이다. 손으로 감싼 알처럼 보이며, 부활을 상징한다고 설명된다. 그 아래 언덕에는 비석이 줄지어 있다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>1980년 5월 18일~27일: 광주 시민이 비상계엄 확대와 계엄군의 폭력에 맞선 열흘이 5·18민주화운동이다.</span></summary><p>27일 새벽 계엄군이 도청을 진압하며 끝났다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1997년: 5월 18일이 국가기념일이 되었다.</span></summary><p>같은 해 새 5·18묘역이 완공되었다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>2011년: 5·18 기록물이 유네스코 세계기록유산에 올랐다.</span></summary><p>이 기록을 보존·전시하는 5·18민주화운동기록관은 2015년에 문을 열었다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>1904년: 미국 남장로교 선교사 유진 벨과 오웬이 양림동에서 광주 선교를 시작했다.</span></summary><p>학교와 병원, 서양식 건물이 이 언덕에 남았다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>2018년: 무등산권이 유네스코 세계지질공원이 되었다.</span></summary><p>2023년과 2026년에 재인증을 받았다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 호남</p>
+  <h1>광주(光州)<small>5월의 광장, 양림동 언덕, 무등의 돌기둥</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1920" height="1440" alt="국립5·18민주묘지의 두 기둥 추모탑과 뒤편의 묘역 언덕">
+    <figcaption>국립5·18민주묘지의 추모탑. 두 기둥이 위쪽에서 둥근 알 모양을 감싸 쥐고 있다.
+      <span class="credit">사진: *Youngjin · CC BY-SA 4.0 · 2025</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 설명이 다르거나 공식 원문까지 보지 못해 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 읽으면 1980년의 열흘, 그 뒤의 진상 규명과 기록, 다시 문을 연 옛 전남도청으로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">광주는 호남의 중심 도시이고, 동쪽에 무등산이 있다. 관광 일정은 대개 북쪽의 국립5·18민주묘지, 도심의 5·18민주광장·옛 전남도청·전일빌딩245·국립아시아문화전당, 남쪽의 양림동 근대역사마을, 그리고 무등산으로 짠다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">행정구역</th><td>2026년 7월 1일 광주광역시와 전라남도가 <strong>전남광주통합특별시</strong>(약칭 광주특별시)로 합쳐졌다. 구 이름은 그대로여서 주소는 ‘전남광주통합특별시 동구’처럼 쓴다. 옛 안내판·자료에는 ‘광주광역시’가 남아 있다. 이 자료의 ‘광주’는 옛 광주광역시 지역을 가리킨다.</td></tr>
+        <tr><th scope="row">핵심 장소</th><td>국립5·18민주묘지, 5·18민주광장·옛 전남도청, 전일빌딩245, 5·18민주화운동기록관, 국립아시아문화전당, 양림동, 무등산</td></tr>
+        <tr><th scope="row">핵심 주제</th><td>5·18민주화운동, 세계기록유산, 근대 선교와 교육, 아시아 문화, 주상절리와 지질공원</td></tr>
+        <tr><th scope="row">이웃 편</th><td>담양(죽녹원 등)은 별도 편에서 다룬다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">근대</th></tr>
+        <tr><td class="year">1899</td><td>양림동 이장우 가옥(당시 정씨 집) 건립</td></tr>
+        <tr><td class="year">1904. 12.</td><td>선교사 유진 벨·오웬이 양림리에서 첫 예배</td></tr>
+        <tr><td class="year">1914</td><td>오웬기념각 건립</td></tr>
+        <tr><td class="year">1919. 3.</td><td>수피아여학교 학생 등이 광주 만세운동에 참여</td></tr>
+        <tr><td class="year">1930 무렵</td><td>전남도청 본관 건립(설계 김순하) <span class="tag">확인</span></td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">1980년 5월</th></tr>
+        <tr><td class="year">5. 14.~16.</td><td>도청 앞 분수대에서 민족민주화대성회</td></tr>
+        <tr><td class="year">5. 17.</td><td>비상계엄 전국 확대(24시), 학생·정치인 연행</td></tr>
+        <tr><td class="year">5. 18.</td><td>전남대 정문 앞 충돌, 공수부대의 강경 진압</td></tr>
+        <tr><td class="year">5. 19.~20.</td><td>진압과 항의가 커지고 발포 시작</td></tr>
+        <tr><td class="year">5. 21.</td><td>도청 앞 집단 발포. 시민이 무장하고 계엄군은 외곽으로 물러나 광주를 봉쇄</td></tr>
+        <tr><td class="year">5. 22.~26.</td><td>시민이 자치 질서를 세우고 수습위원회가 협상, 광장에서 궐기대회</td></tr>
+        <tr><td class="year">5. 27.</td><td>새벽 최종 진압작전. 도청에서 윤상원 등 시민군이 숨지고 항쟁이 끝남</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">진상 규명·기억·문화</th></tr>
+        <tr><td class="year">1995</td><td>5·18민주화운동 등에 관한 특별법 제정</td></tr>
+        <tr><td class="year">1997</td><td>전두환 무기징역·노태우 징역 17년 확정, 12월 특별사면. 5월 18일 국가기념일. 새 묘역 완공</td></tr>
+        <tr><td class="year">2002</td><td>5·18묘지가 국립묘지로 승격(2006년 ‘국립5·18민주묘지’로 개칭)</td></tr>
+        <tr><td class="year">2011</td><td>5·18 기록물 유네스코 세계기록유산 등재</td></tr>
+        <tr><td class="year">2013</td><td>무등산 국립공원 지정</td></tr>
+        <tr><td class="year">2015</td><td>5·18민주화운동기록관 개관(5월), 국립아시아문화전당 개관(11월 25일)</td></tr>
+        <tr><td class="year">2018</td><td>무등산권 세계지질공원 인증. 5·18 진상규명 특별법 제정</td></tr>
+        <tr><td class="year">2020. 5.</td><td>전일빌딩245 개관</td></tr>
+        <tr><td class="year">2021. 1.</td><td>5·18 허위사실 유포 처벌 조항 신설</td></tr>
+        <tr><td class="year">2024</td><td>5·18진상규명조사위원회 종합보고서(6월). 광주 출신 작가 한강 노벨문학상(10월)</td></tr>
+        <tr><td class="year">2026</td><td>복원한 옛 전남도청 개관(5월 18일). 전남광주통합특별시 출범(7월 1일)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">언덕 위의 선교 마을</h3>
+  <p class="col"><strong>무엇이:</strong> 성 밖 양림동 언덕에 선교사 사택, 교회, 학교, 병원이 들어섰다. <strong>왜:</strong> 미국 남장로교가 광주를 선교 거점으로 삼았다. <strong>지금 남은 것:</strong> 우일선 선교사 사택, 오웬기념각, 수피아여학교 건물, 선교사 묘원.</p>
+
+  <h3 id="s2-2">1980: 열흘의 항쟁</h3>
+  <p class="col"><strong>무엇이:</strong> 학생 시위에서 시작해 시민 전체의 항쟁이 되었고, 계엄군의 발포와 진압으로 많은 사람이 죽고 다쳤다. <strong>왜:</strong> 1979년 10월 26일 이후 12·12로 군권을 잡은 신군부가 계엄을 전국으로 넓혔고, 광주에서 공수부대가 시민을 폭력으로 진압했다. <strong>지금 남은 것:</strong> 옛 전남도청, 광장과 분수대, 전일빌딩의 탄흔, 묘지와 기록. <strong>해설의 줄기.</strong></p>
+
+  <h3 id="s2-3">1988~2024: 이름을 되찾고 따져 묻다</h3>
+  <p class="col"><strong>무엇이:</strong> 정부가 한때 ‘사태’·‘폭동’으로 부르던 일이 법과 국가기념일의 ‘민주화운동’이 되었다. <strong>왜:</strong> 유가족과 시민의 요구, 민주화 뒤의 국회 조사·재판·특별법이 이어졌다. <strong>지금 남은 것:</strong> 국립묘지, 세계기록유산, 아직 다 밝혀지지 않은 과제. <strong>해설의 줄기.</strong></p>
+
+  <h3 id="s2-4">2015 이후: 도청 자리가 문화의 전당으로, 그리고 복원</h3>
+  <p class="col"><strong>무엇이:</strong> 전남도청이 옮겨 간 자리 일대에 국립아시아문화전당이 섰고, 2026년에는 1980년 모습으로 복원한 옛 도청이 문을 열었다. <strong>왜:</strong> 최후 항쟁지를 보존하면서 문화 거점을 만들려 했고, 원형 훼손 문제를 바로잡는 복원 요구가 있었다. <strong>지금 남은 것:</strong> 땅 아래의 전당과 땅 위의 흰 도청.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 5·18, 무엇이 확인되었고 무엇이 남았나</h3>
+  <p class="col">해설은 <strong>법원 판결과 국가 조사로 확인된 사실</strong>을 뼈대로 삼는다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">구분</th><th scope="col">내용</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">법적 평가</th><td>1997년 대법원 확정판결로 신군부 핵심 인사가 처벌되었다(같은 해 12월 특별사면). 5·18은 국가기념일이다.</td></tr>
+        <tr><th scope="row">사망자</th><td>2024년 조사위 보고서를 전한 보도는 항쟁 기간 사망자를 166명으로 적었다. 우리역사넷은 사망 165명, 행방불명 65명, 상이 후 사망 376명으로 적는다. 기준에 따라 숫자가 다르므로 <strong>출처를 붙여</strong> 말한다.</td></tr>
+        <tr><th scope="row">헬기 사격</th><td>조사위는 5월 21일 광주천 사직공원 일대, 5월 27일 전일빌딩 일대의 헬기 사격을 확인했다.</td></tr>
+        <tr><th scope="row">북한군 개입설</th><td>조사위는 허위이며 사실무근이라고 결론 냈다.</td></tr>
+        <tr><th scope="row">남은 과제</th><td>최초·집단 발포의 명령자, 암매장과 행방불명자 문제는 다 밝혀지지 않았다는 평가가 있다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>외국인에게 설명할 때 주의할 표현</h4>
+    <ul>
+      <li><strong>이름:</strong> “the May 18 Democratic Uprising” 또는 “the May 18 Democratization Movement”라고 한다. 앞의 것은 유네스코 등재명에 쓰인 표현이다. “Gwangju riot”, ‘광주사태’, ‘폭동’은 쓰지 않는다.</li>
+      <li><strong>주체:</strong> “군과 시민이 서로 싸운 내전”처럼 대등한 충돌로 만들지 않는다. 신군부의 계엄 확대와 진압에 시민이 저항한 일이다. 시민이 무장한 것은 21일 집단 발포를 전후한 일이라고 순서를 지킨다.</li>
+      <li><strong>군인:</strong> 지금의 한국군이나 개인 장병 전체를 비난하는 말투를 피하고, “the military junta led by Chun Doo-hwan(전두환 신군부)”처럼 책임 주체를 분명히 한다.</li>
+      <li><strong>숫자:</strong> “수천 명” 같은 확인되지 않은 추정치를 말하지 않는다.</li>
+      <li><strong>왜곡 주장:</strong> 손님이 북한 개입설을 물으면 “국가 조사에서 사실이 아닌 것으로 결론 났다”고 짧게 답한다. 한국에는 5·18에 관한 허위사실 유포를 처벌하는 법 조항이 있다(예술·학문·보도 목적 등은 예외).</li>
+      <li><strong>정치:</strong> 지금의 정당·선거 이야기로 넓히지 않는다. 묘지에서는 목소리를 낮추고, 비석과 영정을 가까이 찍지 않게 안내한다.</li>
+    </ul>
+  </div>
+
+  <h3 id="s3-2">주제 2. 국립5·18민주묘지와 구묘지</h3>
+  <p class="col">1980년의 희생자들은 처음에 망월동 시립묘지 제3묘역에 묻혔다. 1993년 정부가 묘역 성역화 계획을 밝히고 1997년 인근에 새 묘역을 완공해 옮겨 모셨다. 2002년 국립묘지가 되었다. 옛 자리는 ‘5·18구묘지’(망월동 묘역)로 남아 이후의 민주화운동 관련 인사들도 묻혀 있다. 광주시는 구묘지를 민주공원으로 정비하는 사업을 추진한다고 보도되었다 <span class="tag">확인 필요</span>.</p>
+  <figure>
+    <img src="photos/graves.jpg" width="1920" height="1440" loading="lazy" alt="꽃병과 작은 태극기가 놓인 묘비들이 잔디 언덕 아래 줄지어 있다">
+    <figcaption>국립묘지의 묘역. 언덕을 따라 단을 지어 비석이 놓였다.
+      <span class="credit">사진: *Youngjin · CC BY-SA 4.0 · 2025</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/old-cemetery.jpg" width="1920" height="1440" loading="lazy" alt="천 덮개를 씌운 봉분이 빽빽한 망월동 구묘지">
+    <figcaption>2008년 5월 18일의 망월동 구묘지. 지금의 정비 상태는 다를 수 있다.
+      <span class="credit">사진: Rhythm · CC BY-SA 3.0 · 2008</span></figcaption>
+  </figure>
+  <p class="col">구묘지에는 1980년 광주를 영상으로 알린 독일 ARD 기자 위르겐 힌츠페터를 기리는 공간(머리카락·손톱 등 유품 안장)과 그를 광주까지 태운 택시기사 김사복의 유해가 있다고 보도되었다. 영화 『택시운전사』(2017)를 본 손님에게 연결하기 좋다. 영화 속 장면을 모두 사실로 말하지는 않는다.</p>
+
+  <h3 id="s3-3">주제 3. 5·18 기록물: 유네스코 세계기록유산</h3>
+  <p class="col">2011년 5월, ‘1980년 인권기록유산 5·18광주민주화운동 기록물’이 세계기록유산에 올랐다(영문 등재명은 7절). 가해 쪽 기관이 만든 문서부터 시민의 일기까지, 서로 다른 눈으로 남긴 기록이 함께 있다는 점이 설명의 핵심이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">갈래</th><th scope="col">5·18기록관이 밝힌 규모</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">공공기관 생산 자료</th><td>25건</td></tr>
+        <tr><th scope="row">국회 진상규명 회의록</th><td>3권</td></tr>
+        <tr><th scope="row">흑백필름·사진</th><td>필름 2,017컷, 사진 1,733점</td></tr>
+        <tr><th scope="row">김대중 내란음모사건 자료</th><td>5권</td></tr>
+        <tr><th scope="row">피해자 보상 자료</th><td>3,880권(695,336쪽)</td></tr>
+        <tr><th scope="row">시민 증언</th><td>1,472명</td></tr>
+        <tr><th scope="row">성명서·일기·취재수첩</th><td>목록 요약 21건. 세부 설명과 합계가 달라 보인다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">병원 치료 기록</th><td>30권(12,766매)</td></tr>
+        <tr><th scope="row">미국 비밀해제 문서</th><td>3,471쪽</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/archive-letter.jpg" width="1920" height="1080" loading="lazy" alt="전시 진열장 안의 손으로 쓴 1980년 5월의 호소문">
+    <figcaption>기록관 전시. ‘전국 민주학생에게 보내는 글’이라는 설명표가 붙은 손글씨 문서(2015년 촬영, 지금 전시는 다를 수 있다).
+      <span class="credit">사진: Mar del Este · CC BY-SA 4.0 · 2015</span></figcaption>
+  </figure>
+  <p class="col">광주 출신 작가 한강의 장편 『소년이 온다』(2014, 영어판 <em>Human Acts</em>, 2016)는 1980년 광주를 다룬다. 2024년 노벨문학상 이후 이 소설을 읽고 찾아오는 손님이 있을 수 있다. 소설과 기록은 구분해 말한다.</p>
+
+  <h3 id="s3-4">주제 4. 광장·도청·전일빌딩: 현장 읽기</h3>
+  <p class="col"><strong>5·18민주광장</strong>은 도청 앞 분수대를 둘러싼 광장이다. 1980년 5월 집회와 궐기대회의 중심이었다. 광장의 시계탑은 옮겨졌다가 돌아왔고, 매일 오후 5시 18분에 ‘임을 위한 행진곡’이 나온다고 알려져 있다 <span class="tag">확인</span>.</p>
+  <figure>
+    <img src="photos/square.jpg" width="1620" height="1080" loading="lazy" alt="둥근 분수대를 중심으로 한 5·18민주광장과 주변 건물, 높은 시계탑">
+    <figcaption>5·18민주광장(2018). 가운데가 분수대다.
+      <span class="credit">사진: 대한민국역사박물관 현대사 아카이브 · 공공누리 제1유형 · 2018</span></figcaption>
+  </figure>
+  <p class="col"><strong>옛 전남도청</strong>은 항쟁 지도부와 시민군이 마지막까지 지킨 곳이다. 문화전당 공사 때 달라진 모습을 두고 복원 요구가 이어졌고, 2023년 복원 공사를 거쳐 2026년 5월 18일 문을 열었다. 개방 공간은 도청 본관, 도경찰국 본관·민원실, 도청 회의실, 상무관, 별관 방문자센터다. <strong>상무관</strong>은 1980년 희생자의 시신을 안치했던 곳이며 지금은 추모 공간이다.</p>
+  <figure>
+    <img src="photos/provincial-office.jpg" width="1920" height="1080" loading="lazy" alt="흰색 3층의 옛 전남도청 본관과 앞의 파란 글자 조형물">
+    <figcaption>옛 전남도청 본관(2019). 복원 공사 전 모습이고, 앞의 글자 조형물 등은 지금과 다를 수 있다.
+      <span class="credit">사진: LERK · CC BY-SA 4.0 · 2019</span></figcaption>
+  </figure>
+  <p class="col"><strong>전일빌딩245</strong>는 1968년에 지은 옛 전일빌딩이다. 2016~2017년 국립과학수사연구원 조사 등으로 건물에서 총탄 흔적이 확인되었고, 헬기 사격의 증거로 주목받았다. 이름의 245는 처음 확인된 탄흔 245개와 도로명 주소 ‘금남로 245’를 함께 가리킨다. 이후 탄흔이 더 발견되었다고 하므로 “탄흔은 모두 245개”라고 단정하지 않는다 <span class="tag">확인</span>. 9~10층에 5·18 전시 공간, 옥상에 전망 정원이 있다.</p>
+
+  <h3 id="s3-5">주제 5. 양림동 근대역사마을</h3>
+  <p class="col">1904년 12월 유진 벨(한국명 배유지)과 오웬(오기원)이 양림리에 자리를 잡고 첫 예배를 드렸다. 오웬은 1909년 병으로 숨졌고, 그를 기려 1914년 오웬기념각이 지어졌다. 수피아여학교 학생들은 1919년 3월 만세운동에 참여했다. 호남신학대학교 언덕에는 선교사와 가족의 묘원이 있다. 서양식 벽돌 건물과 조선 말 상류 한옥이 한 동네에 있다는 점이 볼거리다.</p>
+  <figure>
+    <img src="photos/wilson-house.jpg" width="1654" height="1034" loading="lazy" alt="숲을 배경으로 선 회색 벽돌 2층 서양식 주택">
+    <figcaption>우일선(Robert M. Wilson) 선교사 사택. 1920년대에 지었다고 전하지만 정확한 연대는 알려지지 않았다. 1989년 시 기념물로 지정.
+      <span class="credit">사진: Htus · CC BY-SA 4.0 · 2014</span></figcaption>
+  </figure>
+  <div class="pair">
+    <figure>
+      <img src="photos/owen-hall.jpg" width="1920" height="1440" loading="lazy" alt="아치 현관을 가운데 둔 회갈색 벽돌 2층 건물 오웬기념각">
+      <figcaption>오웬기념각(1914).
+        <span class="credit">사진: Kimge2020 · CC BY 4.0 · 2025</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/leejangwoo.jpg" width="1920" height="897" loading="lazy" alt="둥근 정원을 앞에 둔 기와집 이장우 가옥">
+      <figcaption>이장우 가옥. 상량문 기록으로 1899년 건축이 확인되는 상류 주택이다. 이름은 뒤에 집을 산 소유자에게서 왔다.
+        <span class="credit">사진: NZ 토끼들 · CC BY-SA 4.0 · 2025</span></figcaption>
+    </figure>
+  </div>
+
+  <h3 id="s3-6">주제 6. 국립아시아문화전당(ACC)</h3>
+  <p class="col">2005년 설계 공모에서 건축가 우규승의 ‘빛의 숲’이 뽑혔고 2015년 11월 25일 개관했다. 옛 도청 건물이 드러나도록 새 건물 대부분을 <strong>땅 아래</strong>에 두고, 지붕의 채광정으로 빛을 들인다. 지상은 공원처럼 쓰인다. 전시·공연·아시아문화 자료·어린이 시설이 있고, 2026년 5월에는 민주평화교류원이 정식 개관했다.</p>
+  <figure>
+    <img src="photos/acc.jpg" width="1920" height="619" loading="lazy" alt="도심 한가운데 낮게 펼쳐진 국립아시아문화전당 전경">
+    <figcaption>위에서 본 문화전당 일대(2015). 건물이 높이 솟지 않고 낮게 깔려 있다.
+      <span class="credit">사진: Lain4lest · CC BY-SA 3.0 · 2015</span></figcaption>
+  </figure>
+
+  <h3 id="s3-7">주제 7. 무등산: 주상절리와 세계지질공원</h3>
+  <p class="col">무등산(약 1,187m)은 광주의 진산이다. 정상부의 <strong>입석대·서석대</strong>에는 중생대 백악기 화산 활동으로 생긴 기둥 모양 바위, 곧 주상절리가 서 있다. 뜨거운 화산 물질이 식으며 줄어들 때 틈이 생겨 다각형 기둥이 된다고 설명하면 쉽다. 무등산 주상절리대는 2005년 천연기념물로 지정되었고, 산은 2013년 21번째 국립공원이 되었다. 세계지질공원의 범위는 산 하나가 아니라 광주와 담양, 화순 일부를 아우른다.</p>
+  <figure>
+    <img src="photos/jusangjeolli.jpg" width="1920" height="1280" loading="lazy" alt="눈꽃 핀 관목 위로 솟은 무등산의 돌기둥 무리">
+    <figcaption>눈꽃 속의 무등산 주상절리대(2009).
+      <span class="credit">사진: Seong Ilhan · CC BY-SA 4.0 · 2009</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col"></th><th scope="col">입석대</th><th scope="col">서석대</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">모양</th><td>풍화가 더 진행된 따로 선 기둥</td><td>풍화가 덜 된 병풍 모양</td></tr>
+        <tr><th scope="row">말할 거리</th><td>돌기둥 하나하나의 각진 면</td><td>산의 옛 이름 ‘서석(瑞石)’과 연결</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">태종대·오륙도의 해안 지형을 보고 온 손님에게는 “바닷가가 아니라 해발 1,000m 안팎 산 위의 돌기둥”이라는 점이 비교 거리다. ‘무등’이라는 이름의 유래는 여러 설이 있어 하나로 단정하지 않는다.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">부산에서 올라와 묘지 → 도심 5·18 현장 → 양림동 순서로 도는 동선을 가정했다. 묘지는 도심에서 떨어진 북구에 있어 차로 옮기고, ④~⑧은 가까이 모여 있어 걸어서 잇는다. 이동 시간은 지도로 확인한다 <span class="tag">확인 필요</span>. 무등산은 반나절 이상 따로 잡는다.</p>
+
+  <h3 id="s4-1">① 국립5·18민주묘지 민주의 문</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 기와지붕을 얹은 큰 문과 넓은 마당.</li>
+    <li><strong>이어지는 이야기:</strong> 이곳은 관람지이기 전에 묘지라는 것, 1980년의 날짜와 이름(2절).</li>
+    <li><strong>다음 자리로:</strong> “문을 지나면 두 기둥의 탑이 보입니다. 그 앞에서 잠시 묵념하겠습니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/minju-gate.jpg" width="1920" height="1440" loading="lazy" alt="푸른 하늘 아래 기와지붕의 민주의 문과 앞마당">
+    <figcaption>민주의 문(2025).
+      <span class="credit">사진: *Youngjin · CC BY-SA 4.0 · 2025</span></figcaption>
+  </figure>
+
+  <h3 id="s4-2">② 추모탑과 묘역</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 약 40m 추모탑과 알 모양 조형, 언덕의 비석.</li>
+    <li><strong>이어지는 이야기:</strong> 부활의 상징, 망월동에서 옮겨 온 과정, 1997년과 2002년(3절 주제 2). 영정을 모신 유영봉안소도 있다.</li>
+    <li><strong>다음 자리로:</strong> “이분들이 처음 묻혔던 곳이 가까이에 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 5·18구묘지(망월동, 선택)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 빽빽한 봉분과 추모 표지.</li>
+    <li><strong>이어지는 이야기:</strong> 당시의 매장, 힌츠페터와 김사복(3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “이제 그 일이 벌어진 도심의 광장으로 가겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 5·18민주광장</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 분수대와 시계탑, 광장에서 뻗는 금남로.</li>
+    <li><strong>이어지는 이야기:</strong> 대성회와 궐기대회, 21일 집단 발포(2절).</li>
+    <li><strong>다음 자리로:</strong> “분수대 너머 흰 건물이 마지막까지 지켰던 도청입니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 옛 전남도청</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 흰 본관과 상무관.</li>
+    <li><strong>이어지는 이야기:</strong> 5월 27일 새벽, 상무관의 추모 공간, 2026년 복원 개관(3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “길 건너 높은 건물의 벽에는 다른 증거가 남아 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 전일빌딩245</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 9~10층에 보존한 탄흔, 옥상에서 내려다보는 광장과 금남로.</li>
+    <li><strong>이어지는 이야기:</strong> 헬기 사격 확인(3절 주제 1·4).</li>
+    <li><strong>다음 자리로:</strong> “위에서 본 이 길을 따라 조금 걸으면, 그날을 적어 둔 기록들이 있습니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/from-jeonil.jpg" width="1920" height="1440" loading="lazy" alt="전일빌딩 위에서 내려다본 분수대 광장과 문화전당 일대, 멀리 무등산 자락">
+    <figcaption>전일빌딩 최상층에서 본 광장(2025). 위치 관계를 설명하기 좋다.
+      <span class="credit">사진: Kimge2020 · CC BY-SA 4.0 · 2025</span></figcaption>
+  </figure>
+  <figure class="portrait">
+    <img src="photos/geumnamno.jpg" width="1440" height="1920" loading="lazy" alt="고층 건물 사이로 곧게 뻗은 금남로">
+    <figcaption>전일빌딩 최상층에서 본 금남로(2025). 1980년 시위 행렬의 중심 거리였다.
+      <span class="credit">사진: Kimge2020 · CC BY-SA 4.0 · 2025</span></figcaption>
+  </figure>
+
+  <h3 id="s4-7">⑦ 5·18민주화운동기록관</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 손글씨 성명서와 일기, 취재수첩, 사진. 건물은 옛 가톨릭센터(금남로 221)다.</li>
+    <li><strong>이어지는 이야기:</strong> 세계기록유산(3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “기록의 길에서 문화의 마당으로 돌아갑니다.”</li>
+  </ul>
+
+  <h3 id="s4-8">⑧ 국립아시아문화전당</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 지붕 위 정원과 채광 시설, 아래로 파인 광장.</li>
+    <li><strong>이어지는 이야기:</strong> ‘빛의 숲’ 설계, 도청을 앞에 두고 몸을 낮춘 건물(3절 주제 6).</li>
+    <li><strong>다음 자리로:</strong> “이번에는 백 년 전 광주의 언덕, 양림동으로 갑니다.”</li>
+  </ul>
+
+  <h3 id="s4-9">⑨ 양림동: 오웬기념각 → 이장우 가옥 → 우일선 사택</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 벽돌 강당, 기와집, 언덕 위 회색 벽돌집.</li>
+    <li><strong>이어지는 이야기:</strong> 1899년의 한옥과 1904년 이후의 서양식 건물(3절 주제 5).</li>
+    <li><strong>마무리:</strong> “언덕에서는 근대 학교가, 광장에서는 민주주의가 시민의 손으로 자랐습니다.”</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “광주의 5월은 왜 오늘의 민주주의로 이어질까?”에 1분 동안 소리 내어 답한 뒤 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>1980년 광주 시민이 신군부의 계엄 확대와 폭력 진압에 맞섰고 많은 희생이 났다. 진실을 요구한 노력이 특별법·재판·국가기념일·국립묘지로 이어졌고, 기록은 2011년 세계기록유산이 되었다. 복원한 도청과 남은 과제가 보여 주듯 이야기는 지금도 이어진다. (근거: 2절, 3절 주제 1~4)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“광주(光州)는 ‘빛고을’이라는 뜻입니다. 1980년 5월, 이곳 시민들은 군부에 맞서 열흘을 버텼고 많은 분이 돌아가셨습니다. 오늘은 그분들이 잠든 묘지와 광장, 그 기록, 그리고 백 년 전 근대의 언덕을 함께 걷겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“1979년 대통령이 피살된 뒤, 전두환을 중심으로 한 군인들이 권력을 잡았습니다. 1980년 5월 17일 밤 계엄이 전국으로 넓어졌고, 18일 광주에서 학생들이 항의하자 공수부대가 폭력으로 진압했습니다.</p>
+    <p>시민들이 함께 거리로 나섰고, 21일 도청 앞에서 군이 집단 발포를 했습니다. 시민들은 무장했고 군은 시 외곽으로 물러나 도시를 봉쇄했습니다. <span class="tag">줄일 때 생략</span> 그 며칠 동안 시민들은 스스로 질서를 지키며 광장에서 집회를 열었습니다.</p>
+    <p>27일 새벽 군이 도청을 다시 점령하면서 항쟁은 끝났습니다. 하지만 기억은 끝나지 않았습니다. 1997년 책임자들이 유죄 확정 판결을 받았고 5월 18일은 국가기념일이 되었습니다. <span class="tag">줄일 때 생략</span> 두 사람은 같은 해 말 특별사면되었습니다.</p>
+    <p>2011년에는 당시의 문서와 사진, 시민의 일기가 유네스코 세계기록유산이 되었습니다. <span class="tag">줄일 때 생략</span> 2024년 노벨문학상을 받은 한강 작가의 『소년이 온다』도 이 일을 다룹니다.</p>
+    <p>2026년 5월에는 복원한 옛 도청이 다시 문을 열었습니다. 민주주의가 거저 온 것이 아니라는 사실을, 광주는 장소와 기록으로 보여 줍니다.”</p>
+  </div>
+
+  <h3 id="s5-4">현장에서 한마디</h3>
+  <div class="terms-box col">
+    <p><strong>양림동에서</strong></p>
+    <p>“기와집은 1899년, 언덕의 벽돌 건물들은 1904년 선교사들이 온 뒤의 것입니다. 한 골목에서 두 시대를 비교해 보세요.”</p>
+  </div>
+  <div class="terms-box col">
+    <p><strong>무등산에서</strong></p>
+    <p>“이 돌기둥은 사람이 깎은 것이 아닙니다. 중생대 화산이 남긴 것이 식고 갈라지며 만든 모양입니다.”</p>
+  </div>
+
+  <h3 id="s5-5">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답(근거)</th></tr></thead>
+      <tbody>
+        <tr><td>왜 광주였나요?</td><td>17일 계엄 확대 뒤에도 광주에서는 학생 시위가 이어졌고, 투입된 공수부대의 가혹한 진압이 시민 전체의 분노를 불렀습니다.</td><td>다른 도시는 조용했나? → 이 질문은 단순 비교하지 않는다. 계엄이 정치활동과 집회를 막고 있었다고 설명한다(2절).</td></tr>
+        <tr><td>몇 명이 죽었나요?</td><td>2024년 국가 조사 보고 기준 보도로는 166명이며, 행방불명자와 후유증 사망자가 따로 있습니다.</td><td>왜 숫자가 여러 개인가? → 집계 시점과 포함 기준(행방불명, 상이 후 사망 등)이 다르다(3절 주제 1).</td></tr>
+        <tr><td>누가 발포를 명령했나요?</td><td>책임은 신군부에 있다고 판단되지만, 구체적인 발포 명령 경위는 다 밝혀지지 않았습니다.</td><td>처벌은 받았나? → 1997년 확정판결과 특별사면(2절).</td></tr>
+        <tr><td>북한이 개입했다던데요?</td><td>국가 조사에서 사실이 아닌 것으로 결론 났습니다.</td><td>근거는? → 진상규명조사위가 관련 주장과 미국 기록 등을 검토했다(3절 주제 1).</td></tr>
+        <tr><td>외국은 몰랐나요?</td><td>보도가 통제된 가운데 독일 기자 힌츠페터 등이 영상을 밖으로 알렸습니다.</td><td>영화와 같나? → 『택시운전사』는 실화를 바탕으로 한 영화라 장면은 각색이 있다(3절 주제 2).</td></tr>
+        <tr><td>양림동 선교사들은 무엇을 남겼나요?</td><td>교회와 함께 학교·의료의 터전을 남겼습니다.</td><td>어느 나라 사람인가? → 미국 남장로교 선교사들이다(3절 주제 5).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-6">부산과 비교해 한마디(어울릴 때만)</h3>
+  <p class="col">부산에는 1979년 부마민주항쟁과 1987년 6월 항쟁의 기억이 있다. 부산 손님이나 부산을 거쳐 온 손님에게는 “1979년 부산·마산, 1980년 광주, 1987년 전국”의 흐름으로 이어 말하면 좋다. 부산 쪽 이야기는 부산 편(민주공원)으로 넘긴다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">부산에서 가는 길</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">전세버스·차</th><td>편도 약 250km, 3시간 안팎으로 안내하는 길찾기 사이트가 있다. 출발지와 정체에 따라 지도로 확인한다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">고속·시외버스</th><td>부산(노포) 또는 부산서부(사상) → 광주종합버스터미널(유스퀘어) 약 3시간(민간 시간표 사이트 기준). 시간·요금은 예매처 확인 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">열차</th><td>편한 직통편을 확인하지 못했다. 코레일에서 경로와 환승(광주송정역 도착)을 확인 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">시내 → 묘지</th><td>시내버스 518번(광주역·종합버스터미널 경유). 확인처: 국립5·18민주묘지 ‘찾아오는 길’. 배차는 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">도심 현장</th><td>도시철도 1호선 문화전당역 일대</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">예정 시간과 20분 단축</h3>
+  <p class="col">묘지 1시간 10분, 도심 5·18 현장 2시간 30분, 양림동 1시간 10분을 가정했다(이동·식사 제외, 지점별 시간은 가정).</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정(가정)</th><th scope="col">20분 단축</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">묘지</th><td>①→②→③ 70분</td><td>①→② 50분. 구묘지는 말로만 설명</td></tr>
+        <tr><th scope="row">도심</th><td>④→⑤→⑥→⑦→⑧ 150분</td><td>⑦ 생략 또는 ⑧은 지상에서 조망만 해 20분을 줄인다</td></tr>
+        <tr><th scope="row">양림동</th><td>⑨ 70분</td><td>오웬기념각 → 이장우 가옥만 50분</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>기록물 갈래별 숫자, 선교사 개인 이름, 설계 공모 이야기</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">당일 왕복이면 이동만 6시간 안팎이므로 묘지와 도심 현장 두 덩어리만 잡는다.</p>
+
+  <h3 id="s6-3">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>민주주의·인권</td><td>②, ⑤, ⑦</td><td>진상 규명 과정, 세계기록유산</td></tr>
+        <tr><td>문학·영화</td><td>③, ⑥, ⑦</td><td>『소년이 온다』, 『택시운전사』</td></tr>
+        <tr><td>건축·미술</td><td>⑧, ⑨</td><td>지하의 전당, 벽돌 건축과 한옥</td></tr>
+        <tr><td>기독교·교육사</td><td>⑨</td><td>남장로교 선교, 수피아</td></tr>
+        <tr><td>자연·지질·등산</td><td>무등산</td><td>주상절리, 세계지질공원</td></tr>
+        <tr><td>가족·아이</td><td>⑧ 어린이문화원</td><td>빛이 드는 지하 건물</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-4">하차·대기·재집결·우천·편의</h3>
+  <ul class="col">
+    <li>대형버스 승하차·주차 위치는 도심(광장·문화전당·양림동)과 묘지 모두 사전에 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>도심 재집결은 광장의 분수대나 시계탑처럼 눈에 띄는 곳으로 정한다. 행사·집회가 있으면 문화전당 방문자센터 쪽으로 바꾼다.</li>
+    <li>5월, 특히 15~18일 전후에는 금남로 교통 통제와 버스 우회, 묘지 혼잡이 있다. 광주시 공지를 확인하고 여유를 둔다.</li>
+    <li>비가 오면 기록관 → 전일빌딩245 → 문화전당 실내를 먼저 돌고 양림동 산책은 줄인다. 월요일에는 도청·기록관·문화전당이 모두 쉬므로 일정을 바꾼다.</li>
+    <li>단체 식당과 화장실 위치는 답사나 지도로 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>무등산 정상(천왕봉 일대)은 군부대 구역이라 평소 오를 수 없다. 개방 행사 여부, 탐방 통제, 입산 시간은 국립공원공단에서 확인한다. 서석대까지의 산행은 단체 도보 관광이 아니라 등산 일정이다.</li>
+    <li>양림동은 주민 생활 공간과 학교·병원 부지가 섞여 있어 출입 가능 범위와 소음에 주의한다.</li>
+  </ul>
+
+  <h3 id="s6-5">운영 정보</h3>
+  <p class="col">확인일은 모두 2026년 12월 10일이다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">국립5·18민주묘지</th><td>참배 09:00~18:00. 단체 참배(10인 이상)는 사전 연락, 인터넷 신청은 1일 전까지. 헌화용 꽃은 참배자가 준비. 확인처: 관리소 누리집(mpva.go.kr/518), 062-268-5189. 해설 시간은 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">옛 전남도청</th><td>10:00~18:00, 월요일 휴관(공휴일이면 다음 날), 무료. 해설 예약은 누리집(518history.go.kr), 062-601-4185. 영어 해설·단체는 3일 전 신청으로 안내됨 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">전일빌딩245</th><td>5·18 기념공간 10:00~19:00(30분 전 입장 마감), 1월 1일·설날·추석 휴관. 062-225-0245. 기념공간 무료(5·18기록관 누리집 안내). 해설 시간 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">5·18민주화운동기록관</th><td>09:00~18:00, 월요일·1월 1일·설날·추석 휴관, 무료. 062-613-8204. 확인처: 518archives.go.kr</td></tr>
+        <tr><th scope="row">국립아시아문화전당</th><td>내부시설 10:00~18:00(문화정보원·문화창조원은 수·토 20:00까지), 월요일·1월 1일 휴관. 전시·공연·어린이체험관은 요금이 따로 있다. 외국어 투어는 3일 전 신청으로 안내됨. 1899-5566, acc.go.kr</td></tr>
+        <tr><th scope="row">이장우 가옥·선교사 사택·오웬기념각</th><td>개방 시간과 내부 관람 가능 여부 <span class="tag">확인 필요</span>(광주 남구청에 문의)</td></tr>
+        <tr><th scope="row">무등산국립공원</th><td>062-227-1187(사무소), 061-371-1187(동부사무소). 확인처: knps.or.kr 실시간 탐방통제</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <p class="col">유네스코 등재명을 빼고는 공식 영문 사이트와 모두 대조하지 못했다. 방문 전 한국관광공사 영문 사이트와 각 시설 영문 안내를 확인한다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>5·18민주화운동</td><td>May 18 Democratic Uprising / May 18 Democratization Movement</td></tr>
+        <tr><td>5·18 기록물(유네스코 등재명)</td><td>Human Rights Documentary Heritage 1980 Archives for the May 18th Democratic Uprising against Military Regime, in Gwangju</td></tr>
+        <tr><td>세계기록유산</td><td>UNESCO Memory of the World</td></tr>
+        <tr><td>비상계엄 · 신군부</td><td>martial law · the new military junta</td></tr>
+        <tr><td>계엄군 · 시민군</td><td>martial law troops · citizens’ militia</td></tr>
+        <tr><td>진상 규명 · 명예 회복</td><td>truth-finding · restoration of honor</td></tr>
+        <tr><td>국립5·18민주묘지</td><td>May 18th National Cemetery</td></tr>
+        <tr><td>5·18민주광장</td><td>May 18 Democratic Square</td></tr>
+        <tr><td>옛 전남도청</td><td>Former Jeollanam-do Provincial Office</td></tr>
+        <tr><td>전일빌딩245</td><td>Jeonil Building 245</td></tr>
+        <tr><td>탄흔</td><td>bullet marks</td></tr>
+        <tr><td>국립아시아문화전당</td><td>Asia Culture Center (ACC)</td></tr>
+        <tr><td>양림동 근대역사마을 · 선교사 사택</td><td>Yangnim-dong History and Culture Village · missionary’s residence</td></tr>
+        <tr><td>무등산 · 주상절리</td><td>Mudeungsan Mountain · columnar joints</td></tr>
+        <tr><td>세계지질공원</td><td>UNESCO Global Geopark</td></tr>
+        <tr><td>전남광주통합특별시</td><td>Jeonnam-Gwangju Integrated Special City</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 5월 17일, 18일, 21일, 27일에 각각 무슨 일이 있었나?</summary>
+    <p>17일 비상계엄 전국 확대, 18일 전남대 앞 충돌과 강경 진압, 21일 도청 앞 집단 발포와 시민 무장, 27일 새벽 도청 진압. (근거: 2절)</p>
+  </details>
+  <details class="col">
+    <summary>2. 5·18 기록물이 담고 있는 서로 다른 눈은?</summary>
+    <p>공공기관 문서와 국회 회의록, 재판 자료, 시민의 성명서·일기·증언, 기자의 취재수첩, 사진, 병원 기록, 미국 문서. 2011년 세계기록유산. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>3. 전일빌딩245의 ‘245’는 무엇인가?</summary>
+    <p>처음 확인된 탄흔 245개와 도로명 주소 금남로 245. 이후 더 발견되었다는 설명이 있어 총수로 단정하지 않는다. (근거: 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>4. “북한군이 왔다던데?”라는 질문에 어떻게 답하나?</summary>
+    <p>국가 조사(5·18진상규명조사위원회)에서 사실이 아닌 것으로 결론 났다고 짧고 분명하게 답한다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>5. 국립아시아문화전당이 땅 아래로 지어진 까닭은?</summary>
+    <p>옛 전남도청의 역사성이 드러나도록 새 건물을 낮추었다. 설계는 우규승의 ‘빛의 숲’. (근거: 3절 주제 6)</p>
+  </details>
+  <details class="col">
+    <summary>6. 무등산 주상절리의 대표 두 곳과 산의 국제 인증은?</summary>
+    <p>입석대와 서석대. 2018년 유네스코 세계지질공원 인증, 2023·2026년 재인증. (근거: 3절 주제 7)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 확인했다. 일부는 검색 결과 요약으로 확인했고, 주장별 근거와 한계는 같은 폴더의 research-notes.md에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>행정구역 통합</td><td><a href="https://gonggam.korea.kr/newsContentView.es?mid=a12503000000&amp;section_id=NCCD_POLICY&amp;news_id=8b9422d1-e993-4b00-9c75-fa1da37638c2">대한민국 정책주간지 K-공감</a></td></tr>
+        <tr><td>5·18 전개, 특별법·판결·국가기념일, 사망·행방불명 집계</td><td><a href="https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i501000&amp;code=kc_age_50">우리역사넷(국사편찬위원회)</a></td></tr>
+        <tr><td>2024 종합보고서(사망 166명, 헬기 사격)</td><td><a href="https://www.imaeil.com/page/view/2024062419072613418">매일신문</a> · <a href="https://www.seoul.co.kr/news/society/2024/06/24/20240624500223">서울신문</a></td></tr>
+        <tr><td>발포 명령 미규명, 북한군 개입설 허위</td><td><a href="https://www.polinews.co.kr/news/articleView.html?idxno=637350">폴리뉴스</a> · <a href="https://www.newsis.com/view/NISX20240402_0002685461">뉴시스(2024. 4.)</a></td></tr>
+        <tr><td>허위사실 유포 처벌 조항</td><td><a href="https://www.moj.go.kr/bbs/moj/159/540995/artclView.do">법무부</a> · <a href="https://mpva.go.kr/mpva/contents.do?key=2183">국가보훈부 신고 안내</a></td></tr>
+        <tr><td>민족민주화대성회</td><td><a href="https://www.newsis.com/view/NISX20220513_0001869458">뉴시스</a></td></tr>
+        <tr><td>국립묘지 조성·승격·개칭</td><td><a href="https://www.archives.go.kr/next/newsearch/listSubjectDescription.do?id=000223&amp;sitePage=">국가기록원</a> · <a href="https://archive.much.go.kr/data/01/folderView.do?jobdirSeq=1313">대한민국역사박물관 아카이브</a></td></tr>
+        <tr><td>묘지 참배 안내·교통</td><td><a href="https://www.mpva.go.kr/518/contents.do?key=393">참배 안내</a> · <a href="https://www.mpva.go.kr/518/contents.do?key=444">찾아오는 길</a></td></tr>
+        <tr><td>추모탑·유영봉안소</td><td><a href="https://www.mdilbo.com/detail/mtbhp6/755457">무등일보</a> · <a href="https://ko.wikipedia.org/wiki/%EA%B5%AD%EB%A6%BD5%C2%B718%EB%AF%BC%EC%A3%BC%EB%AC%98%EC%A7%80">위키백과</a></td></tr>
+        <tr><td>힌츠페터·김사복</td><td><a href="https://www.newsis.com/view/NISX20190518_0000654721">뉴시스</a> · <a href="https://www.khan.co.kr/article/201708252025025">경향신문</a></td></tr>
+        <tr><td>유네스코 기록물</td><td><a href="https://www.518archives.go.kr/dcma/DcmaPageLink.do?link=1020300&amp;baseMenuNo=1020000">5·18기록관 등재 목록</a> · <a href="https://www.unesco.org/en/memory-world/human-rights-documentary-heritage-1980-archives-may-18th-democratic-uprising-against-military-regime">UNESCO</a></td></tr>
+        <tr><td>기록관 운영·위치</td><td><a href="https://www.518archives.go.kr/dcma/main/Home.do">5·18민주화운동기록관</a> · <a href="https://www.khan.co.kr/article/201505122145415">경향신문(2015)</a></td></tr>
+        <tr><td>한강 『소년이 온다』</td><td><a href="https://www.nobelprize.org/prizes/literature/2024/bio-bibliography/">NobelPrize.org</a></td></tr>
+        <tr><td>옛 전남도청 개관·운영</td><td><a href="https://518history.go.kr/">옛전남도청 누리집</a> · <a href="https://www.khan.co.kr/article/202605181127011">경향신문(2026)</a></td></tr>
+        <tr><td>상무관, 도청 본관 건립</td><td><a href="https://www.khan.co.kr/article/202302281656011">경향신문(2023)</a> · <a href="https://encykorea.aks.ac.kr/Article/E0049322">대백과 ‘전남도청 회의실’</a></td></tr>
+        <tr><td>시계탑</td><td><a href="https://dh.aks.ac.kr/~gwangju/wiki/index.php/5.18%EB%AF%BC%EC%A3%BC%EA%B4%91%EC%9E%A5_%EC%8B%9C%EA%B3%84%ED%83%91">광주문화예술인문스토리플랫폼</a></td></tr>
+        <tr><td>전일빌딩245</td><td><a href="https://www.gwangju.go.kr/jeonil/contentsView.do?pageId=jeonil22">광주시 관람안내</a> · <a href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=a06dc569-8247-4570-a663-850bd08cb8b5">대한민국 구석구석</a></td></tr>
+        <tr><td>양림동 선교·오웬기념각</td><td><a href="https://encykorea.aks.ac.kr/Article/E0076749">대백과 ‘광주양림교회’</a> · <a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/%EC%98%A4%EC%9B%AC%EA%B8%B0%EB%85%90%EA%B0%81">디지털 위키 ‘오웬기념각’</a></td></tr>
+        <tr><td>수피아 만세운동·선교사 묘원</td><td><a href="https://v.daum.net/v/uvP5NmQ9MP">광주 서서평 길 기사</a> · <a href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=5a6293ae-075a-44fd-a4bf-a3a7f7807f24">대한민국 구석구석 ‘선교사 묘지’</a></td></tr>
+        <tr><td>우일선 사택·이장우 가옥</td><td><a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2332400150000">국가유산포털 ‘우일선 선교사 사택’</a> · <a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2442400010000">국가유산포털 ‘이장우 가옥’</a></td></tr>
+        <tr><td>국립아시아문화전당</td><td><a href="https://www.acc.go.kr/main/menu.do?PID=06">ACC 개관시간·입장료</a> · <a href="https://www.acc.go.kr/main/contents.do?PID=060107">ACC 투어</a> · <a href="https://www.jjan.kr/articleAmp/20240304580253">전북일보 건축기행</a> · <a href="https://www.esquirekorea.co.kr/article/36307">에스콰이어</a></td></tr>
+        <tr><td>무등산</td><td><a href="https://m.knps.or.kr/park/parkmain.do?parkId=122000">국립공원공단</a> · <a href="https://encykorea.aks.ac.kr/Article/E0018993">대백과 ‘무등산’</a></td></tr>
+        <tr><td>주상절리대</td><td><a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/%EB%AC%B4%EB%93%B1%EC%82%B0_%EC%A3%BC%EC%83%81%EC%A0%88%EB%A6%AC%EB%8C%80">디지털 위키 ‘무등산 주상절리대’</a></td></tr>
+        <tr><td>세계지질공원</td><td><a href="https://view.asiae.co.kr/article/2026042710175274071">아시아경제(2026)</a> · <a href="https://www.khan.co.kr/article/201804161147001">경향신문(2018)</a></td></tr>
+        <tr><td>부산에서 가는 길</td><td><a href="https://bustrain.kr/expressbus/326">고속버스 시간표(bustrain)</a> · <a href="https://www.rome2rio.com/s/Gwangju/Busan">Rome2rio</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">모두 Wikimedia Commons에서 받아 필요한 것만 크기를 줄였다(자르지 않음). 원본 주소는 photo-sources.json에도 있다.</p>
+  <div class="table-wrap sources">
+<table>
+<thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+<tbody>
+<tr><td>추모탑</td><td>*Youngjin</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:May_18th_National_Cemetery_20250629_03.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>민주의 문</td><td>*Youngjin</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:May_18th_National_Cemetery_20250629_01.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>국립묘지 묘역</td><td>*Youngjin</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:May_18th_National_Cemetery_20250629_04.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>망월동 구묘지</td><td>Rhythm</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Mangwol-dong-cemetery.JPG">Wikimedia Commons</a></td></tr>
+<tr><td>5·18민주광장</td><td>대한민국역사박물관 현대사 아카이브</td><td><a href="http://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:5%C2%B718_%EB%AF%BC%EC%A3%BC%EA%B4%91%EC%9E%A5.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>옛 전남도청 본관</td><td>LERK</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Former_Provincial_government_main_building_of_Jeollanam-do_20190521_083242.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>전일빌딩에서 본 광장</td><td>Kimge2020</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EA%B5%AC_%EC%A0%84%EB%82%A8%EB%8F%84%EC%B2%AD.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>전일빌딩에서 본 금남로</td><td>Kimge2020</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EA%B8%88%EB%82%A8%EB%A1%9C_%EC%A0%84%EA%B2%BD.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>기록관 전시 문서</td><td>Mar del Este</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:May_18th_Movement_Archives7.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>국립아시아문화전당</td><td>Lain4lest</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Asian_culture_complexp.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>우일선 선교사 사택</td><td>Htus</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EC%9A%B0%EC%9B%94%EC%88%9C_%EC%84%A0%EA%B5%90%EC%82%AC%EB%8B%98_%EC%A7%91.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>오웬기념각</td><td>Kimge2020</td><td><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EC%98%A4%EC%9B%AC%EA%B8%B0%EB%85%90%EA%B0%81.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>이장우 가옥</td><td>NZ 토끼들</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EC%9D%B4%EC%9E%A5%EC%9A%B0_%EA%B0%80%EC%98%A51.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>무등산 주상절리대</td><td>Seong Ilhan</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%AC%B4%EB%93%B1%EC%82%B0_%EC%A3%BC%EC%83%81%EC%A0%88%EB%A6%AC%EB%8C%80.jpg">Wikimedia Commons</a></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<footer>관광가이드 교육자료 · 광주</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
