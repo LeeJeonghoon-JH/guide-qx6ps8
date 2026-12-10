@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="hapcheon-haeinsa">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxh1hcex">
+<script src="../app/data.js?v=mxh1hcex" defer></script>
+<script src="../app/app.js?v=mxh1hcex" defer></script>
+<title>해인사 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 해인사 자료는 오륙도·DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">해인사 (합천)</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="hapcheon-haeinsa">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q">몽골 침입 때 새긴 나무 경판이 어떻게 770년 넘게 온전할까?</h1>
+  <p class="g-lede">머리 사진 속 길게 이어진 기와지붕 건물, 장경판전의 벽이다. 벽 위아래에 창살이 뚫려 있고 그 크기가 서로 다르다. 이 창이 왜 이렇게 생겼는지를 떠올리며 이 장을 읽는다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>해인사: 802년 순응과 이정이 세운 가야산의 절로, 삼보사찰 가운데 법보사찰이다.</span></summary></details></li><li><details><summary><span class="g-num soft">2</span><span>1232~1251년: 몽골 침입으로 초조대장경이 불타자 1236년 대장도감을 두고 다시 새겨 1251년 9월 마무리했다.</span></summary><p>이것이 해인사 대장경판(재조대장경)이다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1398년: 강화 선원사에 있던 경판을 서울을 거쳐 해인사로 옮겼다(도착 해는 1398년 또는 1399년으로 자료마다 다르다).</span></summary></details></li><li><details><summary><span class="g-num soft">4</span><span>장경판전: 1488년에 완공된 것으로 보는 건물로, 크기가 다른 창과 숯·소금·횟가루를 넣은 흙바닥으로 바람과 습기를 조절한다.</span></summary><p>1995년 세계유산.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 해인사는 몽골 침입기에 새긴 팔만대장경판을 자연 환기 건물에 보관해 온 법보사찰이다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 경남 합천</p>
+  <h1>해인사(海印寺)<small>팔만대장경을 간직한 법보사찰, 가야산 자락의 장경판전</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="2141" height="1415" alt="기와지붕이 길게 이어진 해인사 장경판전 건물">
+    <figcaption>해인사 장경판전. 대적광전 뒤 가장 높은 터에서 고려대장경판을 지켜 온 건물이다.
+      <span class="credit">사진: 한국민족문화대백과사전(한국학중앙연구원) · 공공누리 제1유형</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 설명이 달라 현장에서 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보다. 어느 출처가 무엇이라고 하는지는 각 절의 노란 상자와 9절 ‘참고 자료’에 있다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 대장경을 새긴 까닭, 강화에서 가야산까지의 이운, 장경판전의 창·바닥 구조로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">해인사는 경남 합천군 가야면 가야산 서쪽 자락의 절이다. 신라 802년에 창건되었고, 불교의 세 보배 가운데 ‘법(가르침)’을 대표하는 법보사찰이다. 고려 때 새긴 대장경판 8만여 장이 이 절의 장경판전에 보관되어 있어 ‘팔만대장경’의 절로 불린다. 장경판전은 1995년 유네스코 세계유산에, 대장경판은 2007년 세계기록유산에 올랐다. 삼보사찰 전체의 비교는 통도사 편으로 넘기고 여기서는 한 줄만 쓴다. 통도사는 부처(불보), 해인사는 가르침(법보), 송광사는 스님들(승보)이다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>경상남도 합천군 가야면 치인리 일대, 가야산(상왕봉 1,430m) 자락</td></tr>
+        <tr><th scope="row">창건</th><td>802년(신라 애장왕 3). 순응이 시작하고 이정이 이어 완성</td></tr>
+        <tr><th scope="row">핵심 문화유산</th><td>장경판전(국보, 1962년 지정), 해인사 대장경판(국보, 1962년 지정). 2021년 이후 지정번호 없이 ‘합천 해인사 장경판전’·‘합천 해인사 대장경판’으로 부른다. 옛 번호는 각각 제52호·제32호</td></tr>
+        <tr><th scope="row">세계유산</th><td>장경판전 1995년 세계유산, 고려대장경판 및 제경판 2007년 세계기록유산</td></tr>
+        <tr><th scope="row">판 수</th><td>81,258판(문화재청 발표 숫자로 널리 쓰임). 최근 보존관리 조사에서는 81,350판으로 집계 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">함께 볼 곳</th><td>홍류동 계곡과 해인사 소리길, 농산정, 일주문~해탈문 가람 길, 대적광전, 성철스님 사리탑</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/daejeokgwangjeon.jpg" width="2400" height="1576" loading="lazy" alt="해인사의 중심 법당인 대적광전 정면">
+    <figcaption>대적광전. 해인사의 중심 법당으로, 그 뒤쪽 높은 터에 장경판전이 있다.
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+  </figure>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">창건과 대장경 조성</th></tr>
+        <tr><td class="year">802</td><td>순응이 해인사 건물 공사를 시작하고 이정이 이어 완성(최치원이 쓴 기록 인용)</td></tr>
+        <tr><td class="year">898</td><td>최치원이 가족과 함께 가야산 해인사에 은거했다고 전함 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1232</td><td>몽골 침입으로 대구 부인사의 초조대장경판이 불탐</td></tr>
+        <tr><td class="year">1236</td><td>강화에 대장도감을 설치하고 재조대장경 판각 시작</td></tr>
+        <tr><td class="year">1251. 9.</td><td>대장경 조성 불사 마무리(판각 마친 해는 1248년 간기)</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">이운과 장경판전</th></tr>
+        <tr><td class="year">1398</td><td>강화 선원사에서 서울 지천사를 거쳐 해인사로 옮김(도착은 1398 또는 1399)</td></tr>
+        <tr><td class="year">1488</td><td>장경판전 완공. 와당의 ‘홍치원년’ 글자를 근거로 추정</td></tr>
+        <tr><td class="year">1695~1871</td><td>해인사에 화재가 일곱 차례 일어남. 장경판전은 온전했다고 전함</td></tr>
+        <tr><td class="year">1817</td><td>큰 화재로 수천 칸이 불탐. 이후 대적광전 등을 다시 지음</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">현대</th></tr>
+        <tr><td class="year">1951</td><td>6·25 전쟁 때 해인사 폭격 명령을 따르지 않은 공군 대령 김영환 일화(날짜는 자료마다 다름) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1962. 12. 20.</td><td>대장경판과 장경판전이 국보로 지정됨</td></tr>
+        <tr><td class="year">1993. 11.</td><td>성철스님 입적. 11월 10일 해인사에서 다비식</td></tr>
+        <tr><td class="year">1995. 12.</td><td>장경판전 유네스코 세계유산 등재</td></tr>
+        <tr><td class="year">2007</td><td>고려대장경판 및 제경판 유네스코 세계기록유산 등재</td></tr>
+        <tr><td class="year">2011</td><td>대장경천년세계문화축전을 계기로 합천 대장경테마파크 조성</td></tr>
+        <tr><td class="year">2021. 6.</td><td>법보전 내부를 사전 예약 탐방으로 일반에 공개(보도)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">802~898 산속의 절이 서다</h3>
+  <p class="col"><strong>무엇이:</strong> 신라 애장왕 때 순응이 착수하고 이정이 이어 해인사를 완성했다. <strong>왜:</strong> 왕실(성목태후)의 후원을 받은 화엄 계열 승려들이 가야산에 큰 도량을 세웠다. <strong>지금 남은 것:</strong> 가야산 자락의 가람과 홍류동 계곡의 최치원 전승. <strong>해설의 줄기:</strong> 이 절은 처음부터 산골짜기 깊은 곳에 앉은 절이었다. 3절 주제 4.</p>
+
+  <h3 id="s2-2">1232~1251 몽골 침입과 대장경</h3>
+  <p class="col"><strong>무엇이:</strong> 초조대장경판이 불타자 1236년 새 대장경 판각을 시작해 1251년 9월 마무리했다. <strong>왜:</strong> 몽골의 침입을 부처의 힘으로 물리치려는 염원이 담겼다(이규보의 1237년 기고문). <strong>지금 남은 것:</strong> 해인사의 팔만대장경판 8만여 판. 3절 주제 1.</p>
+
+  <h3 id="s2-3">1398~1488 강화에서 가야산으로, 새 건물로</h3>
+  <p class="col"><strong>무엇이:</strong> 경판이 강화 선원사에서 서울을 거쳐 해인사로 옮겨지고, 1488년 장경판전이 완공되었다. <strong>왜:</strong> 옮긴 까닭을 직접 적은 기록은 이번에 확인하지 못했다 <span class="tag">확인 필요</span>. <strong>지금 남은 것:</strong> 장경판전 건물과 대적광전 외벽의 이운 장면 벽화. 3절 주제 1·2.</p>
+
+  <h3 id="s2-4">1695~1951 불과 전쟁을 넘기다</h3>
+  <p class="col"><strong>무엇이:</strong> 해인사는 1695·1696·1743·1763·1780·1817·1871년에 화재를 겪었다. 1817년 화재로 수천 칸이 탔지만 장경각은 온전했다. 6·25 전쟁 때는 폭격을 피했다는 일화가 전한다. <strong>왜:</strong> 화재가 장경판전까지 번지지 않은 이유를 하나로 단정한 자료는 확인하지 못했다. 장경판전이 대적광전 뒤 가장 높은 터에 따로 서 있다는 사실만 말한다. <strong>지금 남은 것:</strong> 단 한 장의 분실 없이 보존된다는 평가. 3절 주제 3.</p>
+
+  <h3 id="s2-5">1962~2021 지키는 문화유산이 되다</h3>
+  <p class="col"><strong>무엇이:</strong> 1962년 국보, 1995년 세계유산, 2007년 세계기록유산이 되었고 2021년에는 법보전 내부가 예약 탐방으로 공개되었다. <strong>왜:</strong> 판각의 완성도와 보존 건축이 세계적 가치를 인정받았다. <strong>지금 남은 것:</strong> 일반 방문객은 건물 앞마당과 창살 사이로 경판을 본다. 3절 주제 5.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 몽골 침입과 대장경 조성</h3>
+  <p class="col">고려는 11세기에 이미 대장경(초조대장경)을 새겨 대구 부인사에 두었다. 1232년(고종 19) 몽골군의 침입으로 이 경판이 불타 없어지자, 1236년 강화에 대장도감을 설치해 다시 새기기 시작했다. 그래서 해인사 판을 ‘다시 만든 대장경’이란 뜻으로 재조대장경이라 부른다. 이규보가 1237년에 쓴 기고문에는 부처의 힘으로 몽골의 침입을 물리치려는 염원이 담겨 있다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col"></th><th scope="col">초조대장경</th><th scope="col">재조대장경(해인사 대장경판)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보관</th><td>대구 부인사</td><td>강화 → 1398년 이후 해인사</td></tr>
+        <tr><th scope="row">운명</th><td>1232년 몽골 침입으로 대부분 소실</td><td>현재 8만 1천여 판 남아 있음</td></tr>
+        <tr><th scope="row">조성</th><td>1011년 시작, 1087년 완성</td><td>1236년 대장도감 설치, 1251년 9월 마무리</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s3-2">제작 단계와 숫자</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">단계</th><th scope="col">내용</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">관청</th><td>강화에 대장도감, 남해에 분사대장도감(합천군 자료)</td></tr>
+        <tr><th scope="row">나무 준비</th><td>산벚나무 등 10여 종을 썼다. 바닷물에 1~2년 담갔다가 소금물에 삶아 약 1년 말렸다(합천군 자료)</td></tr>
+        <tr><th scope="row">원고와 새김</th><td>여러 대장경을 비교해 교정한 뒤 한 면 23줄·한 줄 14자로 썼다. 숙련된 각수가 한 면을 약 5일에 새겼다</td></tr>
+        <tr><th scope="row">마무리</th><td>양쪽 끝에 마구리를 붙이고 옻칠을 했다</td></tr>
+        <tr><th scope="row">규모</th><td>경판 81,258판(최근 조사 81,350판 <span class="tag">확인</span>). 한 판 세로 24cm·가로 69cm·두께 2.6~3.9cm. 전체 무게 약 280t. 정장은 1,497종 6,558권</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/woodblock.jpg" width="2400" height="1641" loading="lazy" alt="판가에 세로로 꽂힌 대장경판의 마구리">
+    <figcaption>판가에 세워 꽂은 경판. 경판 양쪽 끝에 붙인 마구리가 판끼리 닿지 않게 해 바람이 통하게 한다.
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>조성 기간은 자료마다 다르다. 대백과는 1251년 9월 25일 완성이라는 기록과 함께, 판각이 간기상 1248년에 끝났고 대장도감 설치부터 완성까지가 16년이라는 견해를 소개한다. 한국관광공사 안내는 1237~1248년이라 적는다. 해설에서는 “1236년 시작, 1251년 마무리(판각은 1248년 무렵 끝)”로 말하면 어느 자료와도 어긋나지 않는다. 판 수도 81,258판과 81,350판이 함께 쓰이고, 합천군은 정밀 조사로 확정할 예정이라고 안내한다. 강화의 대장도감 위치는 학설이 갈린다.</p>
+  </div>
+
+  <h3 id="s3-3">주제 2. 장경판전 보존 과학</h3>
+  <p class="col">장경판전은 정면 15칸 규모의 같은 모양 건물 둘(남쪽 수다라장, 북쪽 법보전)과 작은 사간판전 둘(동·서)이 직사각형으로 앞마당을 둘러싼 구조다. 대적광전 뒤 해발 약 700m, 절 안에서 가장 높은 터에 앉아 있다. 계곡 바람이 건물을 통과하게 하고, 습기를 땅이 조절하게 하는 것이 핵심이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">장치</th><th scope="col">작동 방식</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">크기가 다른 살창</th><td>벽 위아래, 건물 앞뒤 창살의 크기를 다르게 해 바람이 건물 안을 고루 돌아 빠져나간다</td></tr>
+        <tr><th scope="row">5단 판가</th><td>굵은 각재 판가에 경판을 세로로 꽂고 판 사이 틈이 굴뚝처럼 작용해 온도·습도를 조절한다(합천군)</td></tr>
+        <tr><th scope="row">흙바닥</th><td>땅을 깊이 파 숯·찰흙(또는 마사토)·모래·소금·횟가루를 깔았다. 습하면 흡수하고 마르면 내보낸다</td></tr>
+        <tr><th scope="row">경판 자체</th><td>소금물에 삶아 말린 나무, 옻칠, 마구리</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/panjeon-yard.jpg" width="2400" height="1350" loading="lazy" alt="장경판전 앞마당과 창살이 보이는 건물 벽">
+    <figcaption>장경판전 앞마당. 건물 벽의 살창이 위아래로 크기가 다르다.
+      <span class="credit">사진: SpongeFan0304 · CC BY-SA 4.0 · 2017</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/salchang.jpg" width="2400" height="1350" loading="lazy" alt="수다라장 현판 위에 격자 살창이 달린 장경판전 출입구">
+    <figcaption>수다라장 현판 위의 살창. 창살 모양과 크기가 위치마다 다르다.
+      <span class="credit">사진: SpongeFan0304 · CC BY-SA 4.0 · 2017</span></figcaption>
+  </figure>
+  <p class="col">합천군 자료는 목재 보존에 알맞은 환경을 온도 20℃ 안팎, 습도 80% 이하로 제시하고, 장경판전의 평균 습도를 여름 89.09%, 겨울 75.91%로 적었다. 습도가 높은 편이지만 자연 환기로 경판이 마른다는 설명이다. 바깥 바람이 초속 2m일 때 실내에서 초속 0.5m 이상, 1m일 때 0.3m 이상의 공기 흐름이 측정되었다고 한다.</p>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>바닥 재료는 자료마다 적는 목록이 다르다(숯·찰흙·모래·소금·횟가루 / 소금·숯·횟가루·마사토 / 황토·숯·횟가루·소금). 재료와 층 순서를 단정하지 말고 “숯과 소금, 횟가루를 넣은 흙바닥” 정도로 말한다. 목재 보존에 알맞은 습도 기준도 60~70%(보도)와 80% 이하(합천군)로 다르다.</p>
+  </div>
+
+  <h3 id="s3-4">주제 3. 해인사 화재와 장경판전이 살아남은 이야기</h3>
+  <p class="col">대백과는 해인사가 1695년(숙종 21), 1696년, 1743년(영조 19), 1763년, 1780년(정조 4), 1817년(순조 17), 1871년(고종 8)에 화재를 겪었다고 적는다. 1817년에는 수천 칸이 탔지만 장경각은 창건 이후 화재를 겪으면서도 온전히 보존되었다. 그 밖에 왜구의 침입, 임진왜란, 6·25 전쟁도 넘겼다고 합천군은 소개한다.</p>
+  <p class="col"><strong>김영환 일화.</strong> 6·25 전쟁 때 해인사에 인민군이 숨었다는 이유로 폭격 명령이 내려졌고, 공군 제10전투비행전대장 김영환 대령이 편대를 이끌고 출격했으나 폭탄을 해인사에 떨어뜨리지 않았다고 전한다. 대적광전 앞마당이 목표로 표시되었다는 설명이 있다. 합천군도 이 일을 소개한다.</p>
+  <div class="note col">
+    <h4>이 일화를 말할 때 조심할 것</h4>
+    <p>날짜가 자료마다 1951년 8월(대백과 ‘김영환’), 9월 18일(경남신문), 12월 18일(정책브리핑 옛 기사)로 갈린다. 이번 조사에서 공군의 공식 작전 기록은 찾지 못했고, 해인사 측 설명과 기념비 문구, 후손의 회고에 근거한 보도가 대부분이다. 조카는 “명령 불복종이 아니라 편대장의 권한”이라고 말한다. 김영환의 생몰·실종 연도도 자료마다 다르다(대백과는 1920~1957로 적고 보도는 1954·1955년 실종·순직으로 적는다). 해설에서는 “1951년 전쟁 중, 폭격 명령을 받은 공군 조종사가 폭탄을 떨어뜨리지 않아 해인사가 무사했다고 전해집니다”로 말하고 날짜·계급·출격 장소를 단정하지 않는다.</p>
+  </div>
+
+  <h3 id="s3-5">주제 4. 최치원과 가야산 홍류동</h3>
+  <p class="col">최치원은 898년 42세에 가족과 함께 가야산 해인사로 들어가 말년을 보냈다고 전한다. 해인사로 오르는 계곡이 홍류동이다. 가을 단풍이 붉어 흐르는 물까지 붉게 비친다고 해서 붙은 이름이다. 계곡 물소리가 바위에 부딪혀 너무 커 최치원의 귀가 먹을 정도였다는 이야기도 전하고, 갓과 신발만 남기고 신선이 되어 사라졌다는 전설도 있다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">곳</th><th scope="col">내용</th><th scope="col">근거 정도</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">농산정(籠山亭)</th><td>홍류동 계곡의 정자. 정면·측면 2칸 팔작지붕. 건축 연대는 정확히 알 수 없고 1922년 해체해 원래 모습으로 다시 지은 것을 1936년에 보수했다</td><td>1990년 경남 문화재자료(현 문화유산자료). 이름은 최치원의 시구에서 따왔다</td></tr>
+        <tr><th scope="row">건너편 바위</th><td>최치원의 시가 새겨졌다고 하는 바위. 제시석·치원대라고도 부른다</td><td>전승. 글씨가 최치원의 친필이라는 점은 확인 필요</td></tr>
+        <tr><th scope="row">치인리</th><td>해인사 아래 마을 이름이 최치원의 이름 ‘치원’에서 왔다는 설</td><td>전승(보도)</td></tr>
+        <tr><th scope="row">소리길</th><td>대장경테마파크에서 해인사 영산교까지 홍류동 계곡을 따라 걷는 길. 낙화담·분옥폭포가 길 위에 있다</td><td>길이는 5.8~7.3km로 자료마다 다르다 <span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-6">주제 5. 유네스코 세계유산과 세계기록유산</h3>
+  <p class="col">해인사는 유네스코 목록에 두 번 올라 있다. 하나는 건물, 하나는 경판이라는 점을 구분해 말해야 헷갈리지 않는다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col"></th><th scope="col">세계유산(1995)</th><th scope="col">세계기록유산(2007)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">대상</th><td>해인사 장경판전(보관 건물)</td><td>고려대장경판 및 제경판(경판 자체)</td></tr>
+        <tr><th scope="row">영문 이름</th><td>Haeinsa Temple Janggyeong Panjeon, the Depositories for the Tripitaka Koreana Woodblocks</td><td>Printing woodblocks of the Tripitaka Koreana and miscellaneous Buddhist scriptures</td></tr>
+        <tr><th scope="row">핵심</th><td>15세기에 지은 건물이 경판 보존에 뛰어난 해법을 갖춤. 세계유산 기준 (iv)·(vi)</td><td>불교 교리 텍스트 가운데 가장 중요하고 완전한 모음의 하나로 평가</td></tr>
+        <tr><th scope="row">등재 위원회</th><td>제19차 세계유산위원회(1995, 베를린)</td><td>2007년 등재</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>삼보사찰은 짧게</h4>
+    <p>손님이 “삼보사찰이 뭐냐”고 물으면 “통도사는 부처님, 해인사는 부처님의 말씀, 송광사는 스님들”로 한 줄 답하고, 자세한 비교는 통도사 편에서 한다. 해인사 장경판전은 통도사 등 ‘산사, 한국의 산지승원’(2018) 일곱 곳과 별도로 1995년에 등재된 것이다.</p>
+  </div>
+
+  <h3 id="s3-7">주제 6. 성철스님과 곁다리 한 줄</h3>
+  <p class="col">성철스님(1912~1993)은 해인사 백련암에 머물며 수행했고 1981년 조계종 6대 종정에 추대되었다. 1993년 11월 입적했고 11월 10일 해인사에서 다비식이 열렸다. 보도로는 사리가 모두 110과 수습되었다. 사리탑은 1995년 보도에서 일주문에서 100m 떨어진 동쪽 산기슭에 세울 계획이라 했지만 완공 시기와 현재 참배 방법은 확인하지 못했다 <span class="tag">확인 필요</span>. 백련암은 해인사의 암자 한 곳이라 단체 일정에는 넣지 않는다고 가정한다(위치와 접근은 확인 필요). 합천 대장경테마파크는 2011년 대장경천년세계문화축전을 계기로 가야면에 조성한 전시·체험 시설이다.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">소리길 입구에서 홍류동 계곡을 따라 올라 일주문부터 가람 길을 걷고 장경판전에서 마치는 순서를 기본으로 가정했다. 하루 코스에서 소리길 전체(5.8~7.3km)는 걷기 어려워, 단체는 차로 올라 농산정 부근만 보는 쪽을 가정한다. 거리와 시간은 출장 전에 지도로 확인한다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 홍류동 계곡·농산정(소리길)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 바위 사이 물길과 계곡 가의 정자.</li>
+    <li><strong>이어지는 이야기:</strong> 최치원 은거 전승과 홍류동 이름(3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “최치원이 걸었다는 이 길의 끝에 가야산의 절이 있습니다. 이제 절 문으로 올라가 보겠습니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/nongsanjeong.jpg" width="750" height="503" loading="lazy" alt="홍류동 계곡 바위와 소나무 사이에 서 있는 정자 농산정">
+    <figcaption>농산정. 홍류동 계곡 가에 선 정자로, 최치원의 시구에서 이름을 땄다.
+      <span class="credit">사진: 국가유산청 · 공공누리 제1유형</span></figcaption>
+  </figure>
+
+  <h3 id="s4-2">② 일주문</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 기둥이 한 줄로 선 절의 첫 문. 현재 건물은 1940년에 세웠다.</li>
+    <li><strong>이어지는 이야기:</strong> 해인사 창건(2절 802년)과 절이 가야산 깊은 곳에 앉은 이유.</li>
+    <li><strong>다음 자리로:</strong> “문 안으로 들어가면 봉황문, 해탈문이 차례로 나옵니다. 문을 지날 때마다 절 한가운데 가까워집니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/iljumun.jpg" width="2400" height="1600" loading="lazy" alt="‘伽倻山海印寺’ 현판이 걸린 해인사 일주문">
+    <figcaption>일주문. 현판에 가야산 해인사라고 적혀 있다.
+      <span class="credit">사진: 촬영기관 : 한국관광공사, 소장기관 : 유네스코한국위원회 · 공공누리 제1유형 · 2015</span></figcaption>
+  </figure>
+
+  <h3 id="s4-3">③ 봉황문</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 일주문 다음의 두 번째 문.</li>
+    <li><strong>이어지는 이야기:</strong> 7차례 화재를 겪고도 이어진 가람(3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “다음 문 이름이 해탈문입니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/bonghwangmun.jpg" width="732" height="479" loading="lazy" alt="단청한 벽면의 봉황문 정면">
+    <figcaption>봉황문.
+      <span class="credit">사진: 국가유산청 · 공공누리 제1유형</span></figcaption>
+  </figure>
+
+  <h3 id="s4-4">④ 해탈문</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 세 번째 문과 그 안쪽 가람의 시작.</li>
+    <li><strong>이어지는 이야기:</strong> 삼보사찰 중 법보사찰이라는 정체(3절 주제 5 노란 상자).</li>
+    <li><strong>다음 자리로:</strong> “이 문을 지나면 구광루가 나오고, 계단을 올라 대적광전에 닿습니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/haetalmun.jpg" width="2400" height="1800" loading="lazy" alt="돌계단 위에 선 해탈문과 안쪽 가람">
+    <figcaption>해탈문. 계단 위 문을 지나면 가람의 안쪽이다.
+      <span class="credit">사진: hyolee2 · CC BY-SA 3.0 · 2010</span></figcaption>
+  </figure>
+
+  <h3 id="s4-5">⑤ 구광루~대적광전</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 구광루(1818년 건립)와 해인사의 중심 법당인 대적광전, 그 외벽의 이운 장면 벽화.</li>
+    <li><strong>이어지는 이야기:</strong> 1817년 대화재와 재건(2절), 강화에서 가야산까지의 이운(3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “이 법당 뒤, 절에서 가장 높은 터에 경판이 있습니다. 그 건물이 왜 높은 곳에 있는지 보러 올라갑니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/gugwangnu.jpg" width="2400" height="1600" loading="lazy" alt="넓은 마당 너머의 누각 구광루">
+    <figcaption>구광루. 마당을 지나 대적광전으로 올라가는 자리에 있다.
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+  </figure>
+
+  <h3 id="s4-6">⑥ 장경판전(수다라장·법보전)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 앞마당에서 올려다보는 두 건물의 벽 살창과 창살 사이로 비치는 경판.</li>
+    <li><strong>이어지는 이야기:</strong> 몽골 침입과 대장경(3절 주제 1), 창·바닥 구조(3절 주제 2), 세계유산(3절 주제 5).</li>
+    <li><strong>마무리:</strong> “몽골 침입을 겪으며 새긴 나무 경판을, 바람과 땅으로 700년 넘게 지켜 온 건물입니다. 여러분이 보시는 창살이 그 비밀입니다.”</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 성철스님 사리탑(선택)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 일주문 부근 산기슭의 사리탑(위치 확인 필요).</li>
+    <li><strong>이어지는 이야기:</strong> 1993년 다비식과 사리 수습(3절 주제 6).</li>
+    <li><strong>다음 자리로:</strong> 시간이 남을 때만 들른다.</li>
+  </ul>
+  <figure>
+    <img src="photos/seongcheol.jpg" width="2400" height="1800" loading="lazy" alt="둥근 조형물이 놓인 성철스님 추모 시설">
+    <figcaption>성철스님 추모 시설. Commons 제목은 ‘Memorial of Seong Cheol’이며 이 자리가 사리탑인지는 확인 필요.
+      <span class="credit">사진: G41rn8 · CC BY-SA 4.0 · 2016</span></figcaption>
+  </figure>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “몽골 침입 때 새긴 나무 경판이 어떻게 770년 넘게 온전할까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>1232년 몽골 침입으로 초조대장경이 불타자 1236년 강화에 대장도감을 두고 다시 새겨 1251년 9월 마무리했다. 나무는 바닷물과 소금물 처리와 옻칠을 거쳤고, 1398년 해인사로 옮긴 뒤 1488년에 완공된 장경판전에 보관했다. 이 건물은 크기가 다른 창으로 바람이 돌게 하고 숯·소금·횟가루를 넣은 흙바닥으로 습기를 조절한다. 그래서 해인사는 화재를 여러 번 겪고도 경판을 지켰고 건물은 1995년 세계유산, 경판은 2007년 세계기록유산이 되었다. (근거: 2절, 3절 주제 1·2·5)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“지금 보시는 건물 벽에 창살이 보이시죠? 위쪽과 아래쪽 크기가 다릅니다. 이 건물 안에는 고려 사람들이 몽골 침입 때 새긴 나무 경판 8만여 장이 있습니다. 나무가 700년이 넘도록 썩지 않은 비결이 이 창과 바닥에 있어서, 오늘은 그 비밀을 풀어 보면서 올라가 보겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“해인사는 802년 신라 때 순응과 이정이라는 스님이 세운 절입니다. 불교의 세 보배인 부처·가르침·스님 가운데 ‘가르침’, 곧 법보를 대표해서 법보사찰이라고 부릅니다. <span class="tag">줄일 때 생략</span> 삼보사찰은 통도사는 부처님, 해인사는 부처님의 말씀, 송광사는 스님들로 기억하시면 됩니다.</p>
+    <p>고려는 1232년 몽골 군대의 침입으로 대구 부인사에 있던 대장경판을 잃었습니다. 그러자 1236년 강화에 대장도감이라는 관청을 두고 다시 새기기 시작해 1251년에 마무리합니다. 이 경판이 지금 해인사에 있는 팔만대장경입니다. 경판은 8만 1천 장이 넘고, 새긴 글자는 5천만 자가 넘는다고 합니다. <span class="tag">줄일 때 생략</span> 나무를 바닷물에 담갔다가 소금물에 삶아 말리고, 완성한 뒤에는 옻칠을 했습니다.</p>
+    <p>경판은 강화에서 서울을 거쳐 1398년쯤 이곳 가야산으로 옮겨졌습니다. 이 건물, 장경판전은 1488년에 완공된 것으로 봅니다. 벽 위아래 창이 크기가 서로 달라서 바람이 건물 안을 고루 돌고, 바닥에는 숯과 소금, 횟가루를 넣어 습기가 많으면 빨아들이고 마르면 내놓습니다. 그래서 이 건물은 1995년 유네스코 세계유산이, 경판은 2007년 세계기록유산이 되었습니다.</p>
+    <p><span class="tag">줄일 때 생략</span> 해인사는 화재를 일곱 번이나 겪었지만 이 건물은 무사했고, 6·25 전쟁 때는 공군 조종사가 폭탄을 떨어뜨리지 않아 절이 살았다는 이야기가 전해집니다.”</p>
+  </div>
+
+  <h3 id="s5-4">현장에서 한마디</h3>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디</strong></p>
+    <p>“벽에 난 창살, 위아래 크기가 다른 것 보이시죠? 이게 바람이 건물을 한 바퀴 돌게 하는 장치입니다. 에어컨도 제습기도 없던 시절에 나무를 700년 넘게 마르게 지킨 방법입니다.”</p>
+  </div>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디</strong></p>
+    <p>“이 길을 따라 올라오는 동안 계곡 소리 들으셨죠? 신라의 천재 최치원이 말년에 이 골짜기에 은거했다고 전해집니다. 이름이 홍류동, 단풍이 물까지 붉게 물들인다는 뜻입니다.”</p>
+  </div>
+
+  <h3 id="s5-5">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>팔만대장경은 정말 8만 장인가요?</td><td>8만 4천 법문을 담았다고 해서 ‘팔만’이라 부르고, 실제 판 수는 81,258판으로 널리 소개합니다.</td><td>정확한 숫자는? → 최근 보존관리 조사에서는 81,350판으로 집계되어 합천군이 정밀 조사로 확정하겠다고 안내한다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>경판을 직접 볼 수 있나요?</td><td>일반 방문은 장경판전 앞마당과 창살 사이로 봅니다.</td><td>안에 들어가려면? → 2021년부터 법보전은 사전 예약 탐방(보도 기준 토·일 10시·14시, 회당 20명 안팎)으로 열렸고 법보전 안 사진 촬영은 금지다. 수다라장은 비공개로 보도되었다. 현재 운영은 확인 필요 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>왜 나무 경판이 안 썩었나요?</td><td>크기가 다른 살창으로 바람이 돌고, 숯·소금·횟가루를 넣은 흙바닥이 습기를 조절합니다.</td><td>바닥 재료 순서는? → 자료마다 다르게 적어 순서는 단정하지 않는다(3절 주제 2).</td></tr>
+        <tr><td>장경판전 안에서 사진을 찍을 수 있나요?</td><td>법보전 안은 촬영이 금지된 것으로 보도되었습니다. 앞마당에서 건물 바깥을 찍는 것은 가능한 것으로 보이지만 안내문을 따릅니다.</td><td>공식 기준은? → 해인사 공식 사이트를 읽지 못해 확인하지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>6·25 때 정말 폭격을 피했나요?</td><td>공군 조종사 김영환 대령이 폭탄을 떨어뜨리지 않았다는 이야기가 전해집니다.</td><td>날짜와 사실관계는? → 자료마다 1951년 8·9·12월로 갈리고 공군 공식 기록은 찾지 못했다. 조카는 불복종이 아니라 편대장 권한이라고 말한다(3절 주제 3).</td></tr>
+        <tr><td>최치원이 정말 여기서 살았나요?</td><td>898년 가족과 함께 가야산 해인사에 은거했다고 전하고, 홍류동에 농산정과 그의 시가 새겨진 바위가 있습니다.</td><td>근거는? → 농산정은 최치원을 기려 후대에 세운 정자이고 은거 연도는 보도 인용이라 ‘전합니다’로 말한다(3절 주제 4).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-6">부산 손님에게 이어 줄 이야기</h3>
+  <p class="col">부산 근교 통도사(양산)는 불보사찰이라 해인사와 짝으로 삼보 이야기를 이을 수 있다. 통도사 편에서 삼보사찰 비교를 한 번에 정리했으므로 여기서는 한 줄로만 연결한다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">부산에서 자가용으로 약 2시간(서부터미널 기준 약 144km, 지도 앱 추정치)이 걸려 하루 코스로 가정한다. 해인사 안에서는 4시간을 예정으로, 20분 단축은 3시간 40분으로 가정했다. 지점별 시간은 모두 가정이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 4시간(가정)</th><th scope="col">20분 단축, 3시간 40분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①홍류동·농산정 30분 → ②~④ 세 문 20분 → ⑤대적광전 30분 → ⑥장경판전 60분 → ⑦사리탑(선택) 30분 + 이동·자유시간</td><td>①을 차창 설명 10분으로 줄이고 ②~④를 10분으로 줄인다. ⑥은 60분 유지</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>⑥ 장경판전 앞마당 창 앞에서</td><td>⑥ 앞마당에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>삼보사찰 비교, 제작 단계 상세, 화재 연표, 김영환 일화, 성철스님, 최치원 은거 세부</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>역사·유산</td><td>⑥ 장경판전</td><td>몽골 침입과 재조대장경, 1398 이운, 세계유산·기록유산 구분</td></tr>
+        <tr><td>건축·과학</td><td>⑥ 장경판전 앞마당</td><td>크기가 다른 살창, 숯·소금·횟가루 바닥, 5단 판가</td></tr>
+        <tr><td>자연·걷기</td><td>① 홍류동 계곡·소리길</td><td>최치원 전승, 단풍과 홍류동 이름, 낙화담·분옥폭포</td></tr>
+        <tr><td>불교·수행</td><td>⑤ 대적광전, ⑦ 사리탑</td><td>법보사찰의 뜻, 성철스님(백련암 수행, 1993 입적)</td></tr>
+        <tr><td>어르신 손님·무릎이 불편한 손님</td><td>② 일주문 앞, ① 농산정 주변</td><td>장경판전은 가람 위쪽 계단과 오르막을 걸어야 하므로 걷는 거리를 먼저 알린다(가정)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천</h3>
+  <ul class="col">
+    <li>주차 위치는 대형버스가 일주문 앞까지 들어갈 수 있는지부터 확인한다. 성보박물관 주차장에서 일주문까지는 약 800m, 10분 정도 걸린다는 안내가 있다 <span class="tag">확인 필요</span>.</li>
+    <li>재집결은 장경판전 앞마당 입구나 대적광전 앞 같은 눈에 띄는 자리로 미리 정한다(가정).</li>
+    <li>법보전 내부 예약 탐방은 장경판전 해설 시간과 겹치지 않게 일정에 따로 넣는다. 예약 방식과 인원은 보도 시점마다 달랐다 <span class="tag">확인 필요</span>.</li>
+    <li>우천에는 소리길 걷기를 줄이고 처마 아래 가람 길과 장경판전 앞마당 해설 위주로 짠다(가정). 계단과 흙길이 미끄러울 수 있다.</li>
+    <li>화장실 위치와 식당·휴게 시설은 이번 조사에서 확인하지 못했다. 합천군 자료에는 해인사 일대 식당 두 곳이 안내되어 있다 <span class="tag">확인 필요</span>.</li>
+    <li>복장: 법보전 탐방은 슬리퍼·하이힐·반바지·민소매·레깅스 차림이 제한된 것으로 보도되었다. 단체에는 미리 알린다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <p class="col">확인일은 모두 2026년 12월 10일이다. 해인사 공식 사이트(haeinsa.or.kr)는 보안 인증서 오류로 열리지 않아 읽지 못했다. 아래는 공식 사이트가 아닌 언론·합천군·관광 자료에 근거한다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">관람 시간</th><td>자료마다 08:30~18:00(하절기)·08:30~17:00(동절기), 09:00~17:30 등으로 달라 모두 확인이 필요하다. 확인처: 해인사 대표번호 055-934-3000 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">입장료</th><td>2021년 보도는 성인 3,000원·어린이 700원, 2023년 이후 정보는 무료로 갈린다(문화유산관람료 면제 시점을 공식 자료로 확인하지 못함). 확인처: 해인사 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">장경판전 관람</th><td>앞마당과 창살로 외부 관람. 법보전 내부는 사전 예약 탐방(보도 기준 토·일 10:00·14:00). 예약은 해인사 누리집. 문의 해인사 포교국 055-934-3006 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">주차</th><td>유료. 2021년 보도는 승용차 4,000원, 한 블로그는 대형버스 6,000원. 확인처: 해인사·합천군 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">부산 출발</th><td>자가용 약 2시간(약 144km, Rome2Rio 추정). 대중교통은 서부터미널에서 직행 노선을 확인하지 못했고, 대구 서부정류장 환승(대구서부 → 해인사 약 56분) 또는 창녕 경유 안내가 있다. 확인처: 버스타고·티머니GO <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">소리길</th><td>대장경테마파크~해인사 영산교. 길이 5.8~7.3km, 약 2시간 30분(합천군 6.4km). 확인처: 합천군 문화관광 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">대장경테마파크</th><td>합천군 가야면 가야산로 1160. 하절기 09:00~18:00, 동절기 09:00~17:00, 성인 5,000원 안내(출처 날짜 불명). 확인처: 합천군 055-930-4696 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <p class="col">국가유산청·유네스코의 공식 영문 표기를 먼저 쓰고, 공식 표기를 찾지 못한 것은 로마자와 설명을 함께 적었다.</p>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>해인사</td><td>Haeinsa Temple</td></tr>
+        <tr><td>법보사찰 (삼보사찰)</td><td>Dharma Jewel Temple (one of the Three Jewel Temples)</td></tr>
+        <tr><td>해인사 장경판전</td><td>Haeinsa Temple Janggyeong Panjeon, the Depositories for the Tripitaka Koreana Woodblocks</td></tr>
+        <tr><td>고려대장경판 (팔만대장경)</td><td>Tripitaka Koreana (Palman Daejanggyeong)</td></tr>
+        <tr><td>고려대장경판 및 제경판 (세계기록유산)</td><td>Printing woodblocks of the Tripitaka Koreana and miscellaneous Buddhist scriptures</td></tr>
+        <tr><td>수다라장 · 법보전</td><td>Sudarajang · Beopbojeon (the two main depositories)</td></tr>
+        <tr><td>대적광전</td><td>Daejeokgwangjeon (main hall)</td></tr>
+        <tr><td>일주문 · 봉황문 · 해탈문</td><td>Iljumun · Bonghwangmun · Haetalmun (the temple’s three gates)</td></tr>
+        <tr><td>살창</td><td>Latticed (slatted) window</td></tr>
+        <tr><td>마구리</td><td>End batten (end-cap of a woodblock)</td></tr>
+        <tr><td>대장도감</td><td>Daejang Dogam (Office for the Tripitaka Koreana)</td></tr>
+        <tr><td>홍류동 계곡 · 농산정</td><td>Hongnyudong Valley · Nongsanjeong Pavilion</td></tr>
+        <tr><td>해인사 소리길</td><td>Haeinsa Sorigil Trail</td></tr>
+        <tr><td>국보</td><td>National Treasure</td></tr>
+        <tr><td>세계유산 · 세계기록유산</td><td>World Heritage Site · Memory of the World Register</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 해인사 대장경판은 왜, 언제 만들었나?</summary>
+    <p>1232년 몽골 침입으로 초조대장경이 불타자 1236년 강화에 대장도감을 설치해 다시 새기기 시작했고, 1251년 9월 마무리했다(판각은 1248년 간기). (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>2. 경판은 어떻게 해인사로 오게 되었나?</summary>
+    <p>강화 선원사에 있던 경판을 1398년(태조 7) 서울(지천사)을 거쳐 해인사로 옮겼다. 도착이 1398년인지 1399년인지는 자료마다 다르고, 육로와 해로 두 가지 운반설이 있다. (근거: 2절, 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>3. 장경판전이 경판을 지키는 장치 세 가지는?</summary>
+    <p>크기가 다른 살창으로 바람이 건물을 돌고, 숯·소금·횟가루 등을 넣은 흙바닥이 습기를 조절하며, 5단 판가의 틈이 굴뚝처럼 작용한다. 경판 자체도 소금물 처리와 옻칠을 했다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>4. 1995년과 2007년 유네스코 등재의 차이는?</summary>
+    <p>1995년은 건물(장경판전)이 세계유산으로, 2007년은 경판(고려대장경판 및 제경판)이 세계기록유산으로 올랐다. (근거: 3절 주제 5)</p>
+  </details>
+  <details class="col">
+    <summary>5. 김영환 일화를 말할 때 어디까지만 말하나?</summary>
+    <p>6·25 전쟁 때 폭격 명령을 받은 공군 조종사가 폭탄을 떨어뜨리지 않아 절이 무사했다고 ‘전해진다’까지만 말한다. 날짜(8월·9월·12월), 계급과 출격 지점은 자료가 엇갈리고 공군 공식 기록은 확인하지 못했다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>6. 홍류동 이름과 최치원 이야기는?</summary>
+    <p>가을 단풍이 물에 붉게 비친다고 홍류동이다. 최치원이 898년 가족과 해인사에 은거했다고 전하며, 농산정과 그의 시가 새겨진 바위(제시석)가 있다. (근거: 3절 주제 4)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문의 노란 상자에 적었다. 6절 운영 정보의 확인처는 그 표의 줄마다 적었다. 유네스코 사이트와 해인사 공식 사이트는 직접 열리지 않아(403·인증서 오류) 검색 결과 요약으로 확인했다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>창건 802년, 화재 7회, 건물 연대, 문화재, 이운 1398</td><td><a href="https://encykorea.aks.ac.kr/Article/E0062704">한국민족문화대백과사전 ‘가야산 해인사’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0031929">‘순응’</a></td></tr>
+        <tr><td>장경판전 1488년 건립 추정, 건물 구성, 1995 세계유산</td><td><a href="https://encykorea.aks.ac.kr/Article/E0062725">한국민족문화대백과사전 ‘합천 해인사 장경판전’</a></td></tr>
+        <tr><td>대장경 조성 과정, 판각·간기, 정장 종·권수, 인출 이력</td><td><a href="https://encykorea.aks.ac.kr/Article/E0062710">한국민족문화대백과사전 ‘해인사 대장경’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0014690">‘대장도감’</a></td></tr>
+        <tr><td>판 수, 경판 규격, 제작 과정, 이운, 건축의 비밀, 지형·기후, 소리길</td><td>합천군 문화관광 ‘대장경이야기’: <a href="https://www.hc.go.kr/06572/06700/06763.web">팔만대장경이란?</a> · <a href="https://www.hc.go.kr/06572/06700/06764.web">제작과정</a> · <a href="https://www.hc.go.kr/06572/06700/06765.web">이운</a> · <a href="https://www.hc.go.kr/06572/06700/06766.web">위기</a> · <a href="https://www.hc.go.kr/06572/06700/06767.web">건축의 비밀</a> · <a href="https://www.hc.go.kr/06572/06700/06769.web">지형/기후의 비밀</a> · <a href="https://www.hc.go.kr/06572/06700/06762.web">인근나들이</a></td></tr>
+        <tr><td>세계유산 1995(기준 iv·vi), 장경판전 설명</td><td><a href="https://whc.unesco.org/en/list/737">UNESCO World Heritage ‘Haeinsa Temple Janggyeong Panjeon’</a> · <a href="https://whc.unesco.org/en/decisions/3097">제19차 위원회 결정</a></td></tr>
+        <tr><td>세계기록유산 2007 영문 이름</td><td><a href="https://es.unesco.org/silkroad/node/471">UNESCO Silk Roads ‘Printing woodblocks of the Tripitaka Koreana…’</a></td></tr>
+        <tr><td>김영환 일화, 날짜·이견</td><td><a href="https://encykorea.aks.ac.kr/Article/E0009897">한국민족문화대백과사전 ‘김영환’</a> · <a href="https://knnews.co.kr/news/articleView.php?idxno=810472">경남신문 보도</a> · <a href="https://www.korea.kr/briefing/policyBriefingView.do?newsId=70086712">정책브리핑 ‘팔만대장경과 해인사 장경각’</a></td></tr>
+        <tr><td>법보전 내부 공개·예약·촬영 금지</td><td><a href="https://www.asiae.co.kr/en/article/2021060315462500616">아시아경제(영문) 2021. 6. 3.</a> · <a href="https://m.seoul.co.kr/news/2022/08/04/20220804014006">서울신문 2022. 8. 4.</a> · <a href="https://www.ajunews.com/view/20220816090354899">아주경제 2022. 8. 16.</a></td></tr>
+        <tr><td>최치원, 농산정, 홍류동 이름</td><td><a href="https://encykorea.aks.ac.kr/Article/E0013120">한국민족문화대백과사전 ‘농산정’</a> · <a href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=74dbabf4-4964-4206-bd09-a949a10ad993">한국관광공사 ‘홍류동계곡’</a> · <a href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=9572ba88-2a47-403c-a2e4-085c626645b9">‘가야산 소리길’</a></td></tr>
+        <tr><td>장경판전 규모(길이 61m·폭 9m), 글자 수</td><td><a href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=5b39544e-6adc-4728-91b4-c1a5a21bac4d">한국관광공사 ‘불심으로 새기고 지혜로 보존하다’</a></td></tr>
+        <tr><td>성철스님 생애, 입적, 사리, 사리탑 계획</td><td>서울신문 1993. 11. 5.·11. 11. 보도, 1995. 10. 22. 보도(<a href="https://www.seoul.co.kr/news/1995/10/22/19951022009001">사리탑·기념관 추진</a>)</td></tr>
+        <tr><td>삼보사찰</td><td><a href="../tongdosa/tongdosa-guide.html">이 자료의 통도사 편</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다. 홍류동 계곡 사진은 Wikimedia Commons와 Openverse(검색어 홍류동·Hongnyudong·가야산 계곡·Gayasan valley·소리길 등)에서 이용 조건이 맞고 장소가 확인되는 것을 찾지 못해 넣지 못했다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>장경판전 전경</td><td>한국민족문화대백과사전(한국학중앙연구원)</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%ED%95%A9%EC%B2%9C_%ED%95%B4%EC%9D%B8%EC%82%AC_%EC%9E%A5%EA%B2%BD%ED%8C%90%EC%A0%84.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>대적광전</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Daejeokgwangjeon_01.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>판가의 대장경판</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Tripitaka_Koreana_02.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>장경판전 앞마당</td><td>SpongeFan0304</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:20170812.%ED%95%B4%EC%9D%B8%EC%82%AC_%EC%9E%A5%EA%B2%BD%ED%8C%90%EC%A0%84(Haeinsa_Janggyeong_Panjeon).01.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>수다라장 살창</td><td>SpongeFan0304</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:20170812.%ED%95%B4%EC%9D%B8%EC%82%AC_%EC%9E%A5%EA%B2%BD%ED%8C%90%EC%A0%84(Haeinsa_Janggyeong_Panjeon).03.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>농산정</td><td>국가유산청</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%ED%95%A9%EC%B2%9C_%EB%86%8D%EC%82%B0%EC%A0%95.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>일주문</td><td>촬영기관 : 한국관광공사, 소장기관 : 유네스코한국위원회</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EC%9D%BC%EC%A3%BC%EB%AC%B8_3.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>봉황문</td><td>국가유산청</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%ED%95%A9%EC%B2%9C_%ED%95%B4%EC%9D%B8%EC%82%AC_%EB%B4%89%ED%99%A9%EB%AC%B8.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>해탈문</td><td>hyolee2</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Haeinsa_Haedalmun.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>구광루</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Haeinsa_Temple_03.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>성철스님 추모 시설</td><td>G41rn8</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Memorial_of_Seong_Cheol_IMG_20161002_112258.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 경남 합천 해인사</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
