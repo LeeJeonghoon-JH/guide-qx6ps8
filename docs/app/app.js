@@ -157,7 +157,8 @@
         : '<p class="g-empty">아직 담은 장소가 없습니다. 방문할 곳을 순서대로 담고, 장소 사이에 이어 할 말을 적어 보세요.</p>'}
       <button class="g-add" type="button">+ 장소 담기</button>
       <h2 class="g-h2">실무 노트</h2>
-      <ul class="g-links">${D.notes.map((n) => `<li><a href="${url(`${n.doc}/#${n.id}`)}">${esc(n.t)}${/휴무/.test(n.t) ? '<span class="g-chip">방문일 확인</span>' : ''}</a></li>`).join('')}</ul>`;
+      ${[...new Set(D.notes.map((n) => n.doc))].map((doc) => { const ns = D.notes.filter((n) => n.doc === doc);
+        return `<h3 class="g-h3">${esc(ns[0].dt || '')}</h3><ul class="g-links">${ns.map((n) => `<li><a href="${url(`${n.doc}/#${n.id}`)}">${esc(n.t)}${/휴무/.test(n.t) ? '<span class="g-chip">방문일 확인</span>' : ''}</a></li>`).join('')}</ul>`; }).join('')}`;
     const redraw = () => { save(); renderTrip(); };
     $('.g-add', main).addEventListener('click', () => sheet(`<h2>장소 담기</h2><p>코스 끝에 붙습니다.</p><div class="opts">${D.places.map((p) => `<button class="opt" type="button" data-p="${p.id}">${esc(p.title)} <small style="color:var(--g-muted);font-weight:400">${esc(p.area)}</small></button>`).join('')}</div>`,
       (el, close) => $$('.opt', el).forEach((b) => b.addEventListener('click', () => { c.items.push({ place: b.dataset.p, min: 60, link: '' }); close(); redraw(); }))));

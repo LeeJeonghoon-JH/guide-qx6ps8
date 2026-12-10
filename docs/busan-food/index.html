@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="busan-food">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgy038o">
+<script src="../app/data.js?v=mxgy038o" defer></script>
+<script src="../app/app.js?v=mxgy038o" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>부산 식사 준비 - 식성·알레르기 손님</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 배치: 한 단 읽기 폭 문서. 맨 위 목차, 표는 각자 가로 스크롤, '확인' 딱지는 바뀌는 중인 정보에만 붙인다. */
+:root{
+  --bg:#F2F5F4; --surface:#FFFFFF; --ink:#17211F; --muted:#55645F; --line:#D3DCD8;
+  --accent:#234A7C; --green:#2C6B5B; --warn:#B4412A; --warn-bg:#FAE9E3; --note-bg:#E4EEEA; --closed:#C9452E; --closed-ink:#FFFFFF;
+  --display:"Noto Serif KR","Nanum Myeongjo","Batang",serif;
+  --body:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10171A; --surface:#182226; --ink:#E5ECE9; --muted:#9AAAA4; --line:#2C3B3F;
+    --accent:#8FB6E8; --green:#7DC6AF; --warn:#F08A6E; --warn-bg:#39211B; --note-bg:#1A2C29; --closed:#D9573F; --closed-ink:#10171A;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10171A; --surface:#182226; --ink:#E5ECE9; --muted:#9AAAA4; --line:#2C3B3F;
+  --accent:#8FB6E8; --green:#7DC6AF; --warn:#F08A6E; --warn-bg:#39211B; --note-bg:#1A2C29; --closed:#D9573F; --closed-ink:#10171A;
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:46rem;margin:0 auto;padding-block:2.5rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:2.75rem}
+header{display:flex;flex-direction:column;gap:.9rem;border-bottom:3px double var(--line);padding-bottom:1.75rem}
+.kicker{font-size:.8rem;letter-spacing:.14em;color:var(--green);font-weight:600;margin:0}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(1.9rem,6vw,2.7rem);line-height:1.25;margin:0;text-wrap:balance}
+.lede{margin:0;color:var(--muted);font-size:1.02rem}
+nav{display:flex;flex-wrap:wrap;gap:.4rem .5rem}
+nav a{font-size:.85rem;color:var(--accent);text-decoration:none;border:1px solid var(--line);background:var(--surface);padding:.2rem .7rem;border-radius:2px}
+nav a:hover,nav a:focus-visible{border-color:var(--accent)}
+a{color:var(--accent)}
+a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section{display:flex;flex-direction:column;gap:1rem}
+h2{font-family:var(--display);font-weight:900;font-size:1.5rem;line-height:1.35;margin:0;text-wrap:balance}
+h3{font-size:1.08rem;font-weight:700;margin:.6rem 0 0;color:var(--accent)}
+p{margin:0}
+ul,ol{margin:0;padding-left:1.25rem;display:flex;flex-direction:column;gap:.35rem}
+strong{font-weight:700}
+.chk{display:inline-block;font-size:.7rem;font-weight:700;line-height:1;color:var(--warn);border:1px solid var(--warn);padding:.2rem .35rem;border-radius:2px;vertical-align:.12em;margin-left:.2rem;white-space:nowrap}
+.note{background:var(--note-bg);padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.5rem;border-radius:2px}
+.alert{background:var(--warn-bg);padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.5rem;border-radius:2px}
+.alert b{color:var(--warn)}
+.en{font-size:.93rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:.5rem;margin-top:.2rem}
+.en span{font-weight:600;color:var(--green);margin-right:.4rem;font-size:.78rem;letter-spacing:.06em}
+.scroll{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{padding:.55rem .7rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+thead th{font-size:.8rem;color:var(--muted);font-weight:600;background:var(--note-bg);white-space:nowrap}
+.week th,.week td{text-align:center;white-space:nowrap}
+.week td:first-child,.week th:first-child{text-align:left;font-weight:600}
+.week td.x{background:var(--closed);color:var(--closed-ink);font-weight:700}
+.week td.o{color:var(--muted)}
+.spot{background:var(--surface);border:1px solid var(--line);padding:1.1rem 1.15rem;display:flex;flex-direction:column;gap:.65rem}
+.spot h3{margin:0;font-family:var(--display);font-size:1.2rem;color:var(--ink)}
+.meta{font-size:.85rem;color:var(--muted)}
+.day{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:.55rem 1rem;background:var(--surface);border:1px solid var(--line);padding:1.1rem 1.15rem}
+.day time{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.6rem}
+.nums div{background:var(--surface);border:1px solid var(--line);padding:.7rem .85rem;min-width:0}
+.nums b{display:block;font-family:var(--display);font-size:1.25rem;font-variant-numeric:tabular-nums}
+.nums span{font-size:.83rem;color:var(--muted)}
+.todo{list-style:none;padding:0;gap:.5rem}
+.todo label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.todo input{margin-top:.42rem;width:1rem;height:1rem;flex:none;accent-color:var(--green)}
+.src{font-size:.85rem;color:var(--muted)}
+.src li{overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding-top:1.25rem;font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="g-top"><a class="back" href="../trip/">출장 준비</a><div class="t" id="g-top-title">부산 식사 준비</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="wrap">
+
+<header>
+  <p class="kicker">부산 관광통역안내사 실무 노트</p>
+  <h1>부산 식사 준비 — 식성·알레르기 손님</h1>
+  <p class="lede">채식·비건, 할랄, 글루텐·견과 손님이 오면 점심 자리에서 급하게 찾기 어렵습니다. 관광지 묶음별로 식당, 식당이 없을 때의 대안, 가까운 응급실을 미리 정리했어요.</p>
+  <nav aria-label="목차">
+    <a href="#pitfalls">자주 걸리는 것</a>
+    <a href="#wondosim">원도심</a>
+    <a href="#yeongdo">영도</a>
+    <a href="#west-coast">서부 해안</a>
+    <a href="#namgu">남구</a>
+    <a href="#haeundae-gijang">수영·해운대·기장</a>
+    <a href="#north">북부</a>
+    <a href="#store">편의점과 성분표</a>
+    <a href="#sources">찾아본 자료</a>
+  </nav>
+  <div class="note">
+    <p><strong>이 자료 읽는 법.</strong> 2026년 12월 10일 기준입니다. 식당 정보 대부분이 집계 사이트(HappyCow, HalalSpy 등)와 블로그에 기대고 있어서, 영업 여부·시간·메뉴는 방문 전에 지도앱이나 전화로 한 번 더 확인하세요. <span class="chk">방문 전 확인 필요</span> 딱지가 붙은 곳은 특히 그렇습니다. 할랄은 분류마다 뜻이 달라서 손님의 신앙 수준에 맞는지 분류를 직접 확인해야 해요. 거리 중 '추정'은 지도로 재지 않은 어림값입니다.</p>
+  </div>
+</header>
+
+<section>
+  <h2 id="pitfalls">한국 음식에서 자주 걸리는 것</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>음식·재료</th><th>걸리는 것</th><th>조심할 손님</th></tr></thead>
+      <tbody>
+        <tr><td><strong>국·찌개 국물</strong></td><td>대부분 멸치 육수가 기본입니다. 채소·두부·된장만 든 국도 멸치 육수일 가능성이 커요. 미역국·떡국은 쇠고기 육수인 경우가 있습니다.</td><td>채식·비건</td></tr>
+        <tr><td><strong>김치</strong></td><td>새우젓·멸치젓·액젓이 들어갑니다. 백김치도 마찬가지예요.</td><td>채식·비건</td></tr>
+        <tr><td><strong>간장·고추장·된장</strong></td><td>시판 제품은 밀이 들어간 라벨이 흔합니다. 국간장은 거의 글루텐 프리라는 글도 있어 제품마다 달라요. 라벨 확인이 답입니다. <span class="chk">공식 근거 못 찾음</span></td><td>글루텐</td></tr>
+        <tr><td><strong>참기름·들기름</strong></td><td>나물·비빔류에 거의 다 들어갑니다. 참깨·들깨는 아직 표시 의무 대상이 아닐 수 있어요(<a href="#store">아래 편의점 절</a>).</td><td>견과·씨앗</td></tr>
+        <tr><td><strong>씨앗호떡</strong></td><td>견과·씨앗을 섞은 소와 밀 반죽입니다. 우유가 들어갈 수 있어요. <span class="chk">검색 요약 근거</span></td><td>견과, 글루텐, 우유</td></tr>
+        <tr><td><strong>돼지국밥</strong></td><td>돼지뼈 육수에 수육이라 돼지고기를 못 먹는 손님은 안 됩니다.</td><td>할랄, 채식</td></tr>
+        <tr><td><strong>밀면</strong></td><td>밀 국수에 닭이나 쇠고기 육수입니다. 양념장 성분은 확인하지 못했어요.</td><td>글루텐, 채식</td></tr>
+        <tr><td><strong>어묵</strong></td><td>생선살에 밀가루가 일반적입니다. 부산 명물이라 길에서 자주 마주쳐요.</td><td>글루텐, 생선, 채식</td></tr>
+        <tr><td><strong>떡볶이</strong></td><td>떡은 식물성이지만 소스에 멸치 육수가 들어가고 어묵을 같이 끓입니다.</td><td>채식, 글루텐</td></tr>
+        <tr><td><strong>잡채·비빔밥·파전</strong></td><td>고기, 굴소스, 계란, 고추장 속 젓갈이 들어갈 수 있고 파전은 계란과 해물을 씁니다.</td><td>채식, 알레르기</td></tr>
+        <tr><td><strong>튀김·부침</strong></td><td>밀가루 반죽이고 같은 기름을 쓰면 교차오염이 됩니다. <span class="chk">검색 요약 근거</span></td><td>글루텐</td></tr>
+        <tr><td><strong>라면 수프</strong></td><td>쇠고기·해산물 엑기스, 대두, 면의 밀이 흔합니다. 제품마다 라벨을 보세요.</td><td>전반</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>주문 요령.</strong> "채식주의자예요"라고만 하면 큰 고기 덩어리만 빼 주는 것으로 이해하는 식당이 있어요. "고기와 해산물을 안 먹고, 육수도 안 됩니다"까지 구체적으로 말해야 합니다. 사찰음식은 고기·생선·유제품·계란이 없어서 가장 확실한 전통 채식이에요.</p>
+  <p>글루텐 항목은 여행·셀리악 블로그 수준의 근거라서 식약처·관광공사 같은 공식 근거는 못 찾았습니다.</p>
+
+  <h3 id="x-1">무슬림 친화 식당 4분류</h3>
+  <p>한국관광공사 영문 페이지가 식당을 네 그룹으로 나눕니다. 손님이 어느 선까지 받아들이는지 먼저 물어야 해요.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>분류</th><th>뜻</th><th>주의</th></tr></thead>
+      <tbody>
+        <tr><td><strong>할랄 인증</strong></td><td>한국이슬람교중앙회(KMF) 등 공인 인증기관의 인증을 받은 식당</td><td>가장 안전한 기준입니다.</td></tr>
+        <tr><td><strong>자가 인증</strong></td><td>모든 음식이 할랄이고, 무슬림 업주가 스스로 할랄이라고 인증</td><td>공인 기관 인증은 아닙니다.</td></tr>
+        <tr><td><strong>무슬림 프렌들리</strong></td><td>일부 할랄 메뉴를 제공하고 주류도 판매할 수 있음</td><td>조리도구·기름을 나누는지는 분류 정의에 없습니다.</td></tr>
+        <tr><td><strong>포크 프리</strong></td><td>할랄 메뉴는 없지만 돼지고기는 쓰지 않음. 주류 판매 가능</td><td>고기가 할랄 도축이 아닐 수 있습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><span class="chk">목록 최신성 확인 필요</span> 한국관광공사의 무슬림 친화 식당 사업이 2021년까지만 운영됐다는 2024년 보도가 있어서, 지금도 목록이 갱신되는지는 확인하지 못했어요. 이 노트의 할랄 분류는 공식 목록이 아니라 집계 사이트(HalalSpy)가 옮긴 것이라, 안전 기준은 KMF 인증으로 보세요.</p>
+</section>
+
+<section>
+  <h2 id="wondosim">원도심 — 자갈치·용두산·국제시장·근현대역사관·영도대교</h2>
+  <h3 id="x-2">식당</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>종류</th><th>이름</th><th>위치·거리</th><th>먹을 수 있는 메뉴</th><th>확인처</th><th>확인일</th></tr></thead>
+      <tbody>
+        <tr><td>할랄(분류 미확인)</td><td>Warung Jaya Mbak Tia</td><td>중구 광복로49번길 4, BIFF광장 근처. 용두산·국제시장에서 도보권(추정)</td><td>인도네시아 요리: 오리튀김(bebek goreng), mee goreng, soto ayam. 사장이 매장 내 기도를 허용한다고 함. 무슬림 소유라는 근거는 있지만 할랄 인증서·한국관광공사 분류는 확인 못 함. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://halalspy.com/asia/south-korea/busan/">HalalSpy</a>, <a href="https://www.pelago.com/en/articles/halal-food-in-busan/">Pelago</a></td><td>2026-12-10</td></tr>
+        <tr><td>할랄(무슬림 프렌들리 추정)</td><td>New Little India (남포·BIFF)</td><td>남포동 BIFF 광장로 33-1</td><td>인도 커리·난, 고기는 할랄 준수라고 함. 채식·비건 메뉴도 있음. 주류를 팔아요. 영업 10:00~22:00. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://halalspy.com/asia/south-korea/busan/">HalalSpy</a>(2차 자료), <a href="https://www.happycow.net/asia/south_korea/busan/print">HappyCow</a></td><td>2026-12-10</td></tr>
+        <tr><td>채식·비건</td><td>Azimae Kitchen(아즈매부엌)</td><td>중구 광복로35번길 25-1, 광복동. 용두산에서 도보권(추정)</td><td>비건 표시 메뉴가 있음(구체 메뉴 미확인). 월~토 11:30~18:30. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://www.happycow.net/asia/south_korea/busan/print">HappyCow</a></td><td>2026-12-10</td></tr>
+        <tr><td>채식·비건</td><td>홍주방 남포본점</td><td>중구 구덕로 72 1층, 남포동</td><td>비건 국수 옵션. 고기 메뉴도 파는 일반 식당이라 같은 조리대를 쓰는지 미확인. 매일 11:00~22:00. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://www.happycow.net/asia/south_korea/busan/print">HappyCow</a></td><td>2026-12-10</td></tr>
+        <tr><td>채식</td><td>자연속의밥상</td><td>중구 충장대로5번길 5 1층. 근현대역사관·영도대교 쪽(추정)</td><td>비건 프렌들리로 표시(구체 메뉴 미확인). 평일 11:30~14:00 점심만. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://www.happycow.net/asia/south_korea/busan/print">HappyCow</a></td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>이 묶음 안에서는 글루텐·견과 회피 식당을 찾지 못함. 밀면·완당은 밀가루를 쓰니 후보가 아닙니다.</p>
+
+  <h3 id="x-3">식당이 없을 때</h3>
+  <ul>
+    <li>편의점으로 때우는 방법은 <a href="#store">편의점과 성분표</a>를 보세요.</li>
+    <li>손님이 가져온 음식을 먹을 수 있는 곳은 근거를 못 찾았어요. 확인 필요.</li>
+    <li>국제시장 먹자골목·BIFF 노점은 대부분 할랄 인증이 없다고 합니다(2차 자료). 자갈치시장은 해산물이 많아 포크 프리에 가깝지만 인증은 없고 주류를 팔아요. 구이·찜으로, 소주·미림 없이 조리해 달라고 요청해야 합니다.</li>
+  </ul>
+
+  <h3 id="x-4">가까운 응급실</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>병원</th><th>지정 종별</th><th>주소</th><th>관광지에서 거리</th><th>확인처</th></tr></thead>
+      <tbody>
+        <tr><td>메리놀병원</td><td>지역응급의료기관(2025-01 자료 기준, 2026 현재 유지 여부 확인 필요)</td><td>중구 중구로 121 <span class="chk">방문 전 확인 필요</span></td><td>근현대역사관·국제시장·용두산에서 약 1~1.5km(추정)</td><td><a href="http://news.lghellovision.net/news/articleView.html?idxno=494791">부산시 자료 보도</a>, e-gen.or.kr</td></tr>
+        <tr><td>동아대학교병원</td><td>권역응급의료센터(재지정, 2026-11~2029-10)</td><td>서구 대신공원로 26 <span class="chk">방문 전 확인 필요</span></td><td>자갈치·남포동에서 약 3~4km(추정)</td><td><a href="https://news.knn.co.kr/news/article/190157">KNN 2026-07-16</a></td></tr>
+        <tr><td>부산대학교병원</td><td>지역응급의료센터(재지정, 2026-11-01~2029-10-31)</td><td>서구 구덕로 179 <span class="chk">방문 전 확인 필요</span></td><td>국제시장에서 약 2~3km(추정)</td><td><a href="https://kormedi.com/2896358/">코메디닷컴</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>응급 상황에서는 119에 먼저 전화한다.</p>
+</section>
+
+<section>
+  <h2 id="yeongdo">영도 — 흰여울·깡깡이마을·국립해양박물관·태종대</h2>
+  <h3 id="x-5">식당</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>종류</th><th>이름</th><th>위치·거리</th><th>먹을 수 있는 메뉴</th><th>확인처</th><th>확인일</th></tr></thead>
+      <tbody>
+        <tr><td>채식·비건</td><td>ARP(아르프)</td><td>영도구 태종로99번길 35 1층(봉래동). 영도대교 약 1.5km, 깡깡이마을 약 1km, 흰여울 약 2km(모두 추정)</td><td>100% 비건. 고사리 파스타, 참나물 파스타, 알배추 구이, 비트 버거, 파니푸리. 월~수 11:30~16:00, 금~일 11:30~20:00, 목 휴무. 예약 권장. 견과 사용 여부는 미확인이라 견과 알레르기 손님은 직접 물어보세요. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://www.happycow.net/asia/south_korea/busan/print">HappyCow</a>, <a href="https://guide.michelin.com/kr/en/busan-region/busan_1025838/restaurant/arp">미쉐린 가이드</a></td><td>2026-12-10</td></tr>
+        <tr><td>채식·비건</td><td>Piscina(피시나)</td><td>영도구 절영로 224-1 1층. 다른 관광지와의 거리는 확인 못 함</td><td>카페. 귀리(오트) 우유 커피 등. 완전 비건은 아닙니다. 평일 10:00~18:30, 주말 10:00~19:00. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://www.happycow.net/asia/south_korea/busan/print">HappyCow</a></td><td>2026-12-10</td></tr>
+        <tr><td>채식·비건</td><td>손목서가</td><td>영도구 흰여울길 307, 흰여울문화마을 안</td><td>북카페. 플랫폼에 '비건메뉴' 태그만 있고 메뉴 내용은 확인 못 함. 확인 필요: 메뉴를 직접 확인하기 전에는 비건으로 안내하지 마세요. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://polle.com/place/2C5R0v/%EC%86%90%EB%AA%A9%EC%84%9C%EA%B0%80">polle</a></td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>이 묶음 안에서는 할랄과 글루텐·견과 식당을 찾지 못함 — 가까운 대안: 원도심의 Warung Jaya Mbak Tia(중구, <a href="#wondosim">원도심 표</a>).</p>
+
+  <h3 id="x-6">식당이 없을 때</h3>
+  <ul>
+    <li>편의점으로 때우는 방법은 <a href="#store">편의점과 성분표</a>를 보세요.</li>
+    <li>국립해양박물관은 관내 취식이 금지입니다(공식 유의사항, 검색 요약). 1층 푸드코트·편의점이 있고 건물 밖 원형광장·아미르공원에서 먹는 방법이 있어요. 외부 음식 반입이 되는 공간은 확인하지 못했으니 051-309-1900으로 전화 확인하세요.</li>
+    <li>태종대 자갈마당에는 조개구이 노점이 모여 있습니다(검색 요약). 휴게소·잔디광장에서 가져온 음식을 먹어도 되는지는 확인 필요.</li>
+    <li>흰여울문화마을·깡깡이마을에서 가져온 음식을 먹을 곳은 근거를 못 찾았어요. 확인 필요.</li>
+  </ul>
+
+  <h3 id="x-7">가까운 응급실</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>병원</th><th>지정 종별</th><th>주소</th><th>관광지에서 거리</th><th>확인처</th></tr></thead>
+      <tbody>
+        <tr><td>해동병원</td><td>지역응급의료기관(2025-01 자료 기준, 현재 유지 여부 확인 필요)</td><td>영도구 태종로 133 <span class="chk">방문 전 확인 필요</span></td><td>영도대교 약 1.5km, 깡깡이마을 약 1km, 흰여울 약 2.5km(모두 추정)</td><td><a href="http://news.lghellovision.net/news/articleView.html?idxno=494791">부산시 자료 보도</a>, e-gen.or.kr</td></tr>
+        <tr><td>영도병원</td><td>지역응급의료기관(2025-01 자료 기준, 현재 유지 여부 확인 필요)</td><td>영도구 태종로 85 <span class="chk">방문 전 확인 필요</span></td><td>영도대교에서 약 1km(추정)</td><td><a href="http://news.lghellovision.net/news/articleView.html?idxno=494791">부산시 자료 보도</a></td></tr>
+        <tr><td>동아대학교병원 / 부산대학교병원</td><td>권역응급의료센터 / 지역응급의료센터</td><td><a href="#wondosim">원도심 표</a> 참고</td><td>흰여울·태종대에서 차로 이동</td><td><a href="https://kormedi.com/2896358/">코메디닷컴</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>국립해양박물관·태종대(동삼동)에서는 위 영도 병원까지 약 5~8km(추정)로 멉니다. 이쪽 일정이면 병원을 미리 정해 두세요. 응급 상황에서는 119에 먼저 전화한다.</p>
+</section>
+
+<section>
+  <h2 id="west-coast">서부 해안 — 송도·감천문화마을·다대포·을숙도</h2>
+  <h3 id="x-8">식당</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>종류</th><th>이름</th><th>위치·거리</th><th>먹을 수 있는 메뉴</th><th>확인처</th><th>확인일</th></tr></thead>
+      <tbody>
+        <tr><td>채식·비건</td><td>Bibibim(비비빔)</td><td>사하구 감천2동 10-3 1층, 감천문화마을 안</td><td>비건 표기 메뉴: 비빔밥 부리토, 간장·고추장 잡채, 감자전, 간장·고추장 떡볶이. 고기 메뉴도 같이 파는 일반 식당이에요. 매일 9:30~18:00. 육수·소스의 동물성 재료는 주문할 때 확인하세요. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://www.happycow.net/reviews/bibibim-busan-372830">HappyCow</a>(최신 후기 2026-09-22)</td><td>2026-12-10</td></tr>
+        <tr><td>채식·비건</td><td>소반 비건식당</td><td>서구 대영로85번길 21. 서구 도심이라 감천·송도에서 차로 이동</td><td>100% 비건. 두부 순두부찌개, 콩고기 불고기, 잡채, 표고강정. 월·화·목~토 11:30~19:00(주문 마감 18:00), 수·일 휴무. 테이블 약 4개. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://happycow.net/reviews/soban-vegan-busan-205805">HappyCow</a>(최신 후기 2026-11-22)</td><td>2026-12-10</td></tr>
+        <tr><td>채식·비건</td><td>ARP 을숙도점</td><td>사하구 낙동남로 1191 4층, 을숙도 쪽</td><td>HappyCow 목록에 비건으로만 올라 있음. 확인 필요: 메뉴와 영업 여부를 확인하지 못했습니다. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://www.happycow.net/asia/south_korea/busan/print">HappyCow</a></td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>이 묶음 안에서는 할랄과 글루텐·견과 식당을 찾지 못함 — 가까운 대안: 중구 남포동의 Warung Jaya Mbak Tia(<a href="#wondosim">원도심 표</a>). 감천문화마을의 The Plate(감내2로 113)와 Vegan Food(감내2로 161)는 목록에만 올라 있고 메뉴·영업을 확인하지 못해 뺐습니다. 송도·다대포 주변은 채식·할랄 식당을 못 찾았어요.</p>
+
+  <h3 id="x-9">식당이 없을 때</h3>
+  <ul>
+    <li>편의점으로 때우는 방법은 <a href="#store">편의점과 성분표</a>를 보세요.</li>
+    <li>가져온 음식을 먹을 수 있는 곳은 근거를 못 찾았습니다. 송도·다대포 해변은 열린 공공 공간이지만 취식 가능 구역은 확인 필요.</li>
+  </ul>
+
+  <h3 id="x-10">가까운 응급실</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>병원</th><th>지정 종별</th><th>주소</th><th>관광지에서 거리</th><th>확인처</th></tr></thead>
+      <tbody>
+        <tr><td>고신대학교복음병원</td><td>지역응급의료센터(재지정, 2026-11-01~2029-10-31)</td><td>서구 감천로 262 <span class="chk">방문 전 확인 필요</span></td><td>송도·감천문화마을과 같은 서구 서쪽 동네로 가장 가까운 후보(거리 미측정)</td><td><a href="https://kormedi.com/2896358/">코메디닷컴</a></td></tr>
+        <tr><td>동아대학교병원</td><td>권역응급의료센터(재지정)</td><td>서구 대신공원로 26 <span class="chk">방문 전 확인 필요</span></td><td>감천에서 도심 쪽(거리 미측정)</td><td><a href="https://news.knn.co.kr/news/article/190157">KNN 2026-07-16</a></td></tr>
+        <tr><td>장림한서병원</td><td>지정 여부 확인 필요</td><td>사하구 다대로 315 <span class="chk">방문 전 확인 필요</span></td><td>다대포 쪽 사하구(거리 미측정)</td><td>e-gen.or.kr에서 조회</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>사하구 안에는 지정 응급의료기관을 찾지 못했습니다. 다대포·몰운대·을숙도에서는 가장 가까운 지정 기관이 서구의 고신대학교복음병원이에요. 응급 상황에서는 119에 먼저 전화한다.</p>
+</section>
+
+<section>
+  <h2 id="namgu">남구 — 유엔기념공원·이기대·오륙도</h2>
+  <h3 id="x-11">식당</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>종류</th><th>이름</th><th>위치·거리</th><th>먹을 수 있는 메뉴</th><th>확인처</th><th>확인일</th></tr></thead>
+      <tbody>
+        <tr><td>채식·비건</td><td>Kantipur</td><td>남구 용소로13번길 16. 유엔기념공원(대연동)과 같은 대연 일대(거리 미측정)</td><td>인도·네팔식. 비건 표시 메뉴: 알루고비, 달프라이, 믹스 채소 카레, 차나마살라, 채소 비리야니. 매일 11:00~01:30. 할랄 언급은 없으니 할랄로 안내하지 마세요. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://www.happycow.net/reviews/kantipur-busan-462556">HappyCow</a>(최신 후기 2026-09-09)</td><td>2026-12-10</td></tr>
+        <tr><td>채식·비건</td><td>Bhavan Indian Restaurant(바반인도레스토랑)</td><td>남구 유엔로 171-1 4층, 대연동 UN로</td><td>비건 옵션 식당으로 목록에 올라 있음. 메뉴·할랄 여부는 확인 못 함. 확인 필요. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://www.happycow.net/reviews/bhavan-indian-restaurant-busan-424340">HappyCow</a></td><td>2026-12-10</td></tr>
+        <tr><td>채식·비건</td><td>Bengal Cuisine</td><td>남구 수영로266번길 61 2층. 이기대·오륙도와는 다소 떨어짐</td><td>방글라데시 카레, 비건 옵션. 할랄 인증 근거는 못 찾음. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://spinach.guide/venues/bengal-cuisine-217042/">spinach.guide</a></td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>이 묶음 안에서는 할랄과 글루텐·견과 식당을 찾지 못함 — 가까운 대안: 광안리 쪽 비건 식당(수영구, 아래 <a href="#haeundae-gijang">수영·해운대·기장</a>), 영도의 ARP(<a href="#yeongdo">영도 표</a>), 할랄은 중구 남포동의 Warung Jaya Mbak Tia(<a href="#wondosim">원도심 표</a>). 이기대·오륙도 스카이워크(용호동) 주변에서는 채식 식당을 못 찾았습니다.</p>
+
+  <h3 id="x-12">식당이 없을 때</h3>
+  <ul>
+    <li>편의점으로 때우는 방법은 <a href="#store">편의점과 성분표</a>를 보세요.</li>
+    <li>가져온 음식을 먹을 수 있는 곳은 근거를 못 찾았어요. 확인 필요.</li>
+  </ul>
+
+  <h3 id="x-13">가까운 응급실</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>병원</th><th>지정 종별</th><th>주소</th><th>관광지에서 거리</th><th>확인처</th></tr></thead>
+      <tbody>
+        <tr><td>부산성모병원</td><td>지역응급의료기관(2025-01 자료 기준, 2026-11 지정 목록 기사에는 없어 현재 유지 여부 확인 필요)</td><td>남구 용호로232번길 25-14 <span class="chk">방문 전 확인 필요</span></td><td>이기대·오륙도와 같은 용호동으로 가장 가까운 후보(거리 미측정). 대연동 유엔기념공원에서는 다소 거리가 있음</td><td><a href="http://news.lghellovision.net/news/articleView.html?idxno=494791">부산시 자료 보도</a>, e-gen.or.kr</td></tr>
+        <tr><td>동아대학교병원</td><td>권역응급의료센터(재지정)</td><td>서구 대신공원로 26 <span class="chk">방문 전 확인 필요</span></td><td>남구 밖, 거리가 있음(미측정)</td><td><a href="https://news.knn.co.kr/news/article/190157">KNN 2026-07-16</a></td></tr>
+        <tr><td>부산대학교병원</td><td>지역응급의료센터(재지정)</td><td>서구 구덕로 179 <span class="chk">방문 전 확인 필요</span></td><td>남구 밖 도심(미측정)</td><td><a href="https://kormedi.com/2896358/">코메디닷컴</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>남구 안에서 2026-11 기준으로 지정이 확인된 응급의료센터는 찾지 못했습니다. 응급 상황에서는 119에 먼저 전화한다.</p>
+</section>
+
+<section>
+  <h2 id="haeundae-gijang">수영·해운대·기장 — 광안리·해운대·기장 해안(해동용궁사)</h2>
+  <h3 id="x-14">식당</h3>
+  <p>할랄은 한국관광공사 분류를 HalalSpy가 옮긴 것이라 아래 분류는 모두 2차 자료입니다. 할랄 인증으로 안내하지 마세요.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>종류</th><th>이름</th><th>위치·거리</th><th>먹을 수 있는 메뉴</th><th>확인처</th><th>확인일</th></tr></thead>
+      <tbody>
+        <tr><td>채식·비건</td><td>베지나랑(Vegenarang)</td><td>수영구 민락동 110-54 9층, 광안리해수욕장 동쪽 끝 인근(도보권, 추정)</td><td>전부 비건(템플푸드 스타일). 올블랙 라이스빈 커틀릿, 아보카도·표고 롤, 연잎밥·연잎 국수, 비건 치킨·스테이크, 비빔밥. 11:30~15:00, 17:00~21:00, 매월 2·4번째 월요일 휴무. 세트만 되는 날이 있고 예약이 필요할 때도 있어요. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://www.happycow.net/reviews/vegenarang-busan-75142">HappyCow</a>(최신 후기 2026-11-22)</td><td>2026-12-10</td></tr>
+        <tr><td>채식·비건</td><td>홈 비스트로&amp;카페(HOME Bistro and Cafe)</td><td>해운대구 달맞이길117번가길 17-11, 해운대해수욕장 동쪽 언덕(약 1~2km, 추정)</td><td>비건 메뉴. 수~일 저녁 운영이라고만 표기됨. 폐업 여부 미확인. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://www.happycow.net/asia/south_korea/busan/print">HappyCow</a></td><td>2026-12-10</td></tr>
+        <tr><td>채식·비건</td><td>스프링힐(Spring Hill)</td><td>해운대구 달맞이길117번길 75</td><td>비건 볼, 두부 카레, 아보카도 토스트. 채식 친화. 폐업 여부 미확인. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://www.happycow.net/asia/south_korea/busan/print">HappyCow</a></td><td>2026-12-10</td></tr>
+        <tr><td>채식·비건</td><td>나마스테 해운대(Namaste Haeundae)</td><td>해운대구 해운대해변로265번길 7 지하 1층, 해운대해수욕장 바로 앞 골목</td><td>비건 달, 알루고비, 로티. 닭고기 메뉴도 있는 인도·네팔 식당이라 조리를 나누는지 물어봐야 합니다. 아래 할랄 행과 같은 곳. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://www.happycow.net/asia/south_korea/busan/print">HappyCow</a></td><td>2026-12-10</td></tr>
+        <tr><td>채식·비건</td><td>러빙헛 해운대(Loving Hut)</td><td>해운대역 인근, 해변까지 도보 약 5분(HappyCow 리뷰 발췌)</td><td>비건 체인. 리뷰가 오래돼 현재 영업 여부 확인 필요. 안내에 쓰기 전에 지도에서 반드시 확인하세요. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://www.happycow.net/reviews/loving-hut-haeundae-busan-24013/69116">HappyCow</a></td><td>2026-12-10</td></tr>
+        <tr><td>할랄(무슬림 프렌들리)</td><td>나마스테 해운대</td><td>해운대해수욕장 바로 앞(위와 같은 곳)</td><td>탄두리 치킨, 치킨 마크하니, 로티·커리, 비리야니. 11:00~23:00. 할랄 인증은 아닙니다. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://halalspy.com/asia/south-korea/busan/">HalalSpy</a></td><td>2026-12-10</td></tr>
+        <tr><td>할랄(무슬림 프렌들리)</td><td>펀자브 인디안 레스토랑(Punjab)</td><td>해운대구 구남로 31, 해운대해수욕장 구남로 먹자골목</td><td>탄두리 치킨, 치킨 티카 마살라. 하이 아시아와 같은 번지로 보이나 층·상호는 미확인. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://halalspy.com/asia/south-korea/busan/">HalalSpy</a></td><td>2026-12-10</td></tr>
+        <tr><td>할랄(무슬림 프렌들리)</td><td>헬로 인디아 알와하(Hello India Al-Waha)</td><td>해운대구 구남로 23</td><td>치킨 티카 마살라, 난. 폐업 여부 미확인. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://halalspy.com/asia/south-korea/busan/">HalalSpy</a></td><td>2026-12-10</td></tr>
+        <tr><td>할랄(무슬림 프렌들리)</td><td>어부(Eobu)</td><td>해운대구 구남로12번길 10, 해운대해수욕장 인근</td><td>숯불 조개구이 등 해산물. 음식에 술은 안 쓰지만 주류를 팝니다. 16:00~02:00(집계 표기). 동명 가게가 많아 지도에서 주소 확인 필요. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://www.pelago.com/en/articles/halal-food-in-busan/">Pelago</a></td><td>2026-12-10</td></tr>
+        <tr><td>할랄(블로그 소개)</td><td>하이 아시아(Hi Asia)</td><td>해운대구 구남로 31 2층</td><td>인도네시아·인도·파키스탄 음식. 인증 기관은 미확인이고 블로그 하나만 근거입니다. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://www.popbela.com/lifestyle/travel/7-restoran-halal-di-busan-korea-selatan-ada-makanan-indonesia-00-rhrd4-r4xshj">Popbela</a></td><td>2026-12-10</td></tr>
+        <tr><td>할랄(블로그 소개)</td><td>고마대구탕(Goma Daegutang)</td><td>수영구 광안해변로 127, 광안리해수욕장 해변 끝자락</td><td>대구탕(생선 찌개). 블로그 한 곳이 '할랄'이라고 했고 인증 근거는 미확인. 광안리 쪽 할랄은 이 한 곳뿐이라 근거가 약해요. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://www.popbela.com/lifestyle/travel/7-restoran-halal-di-busan-korea-selatan-ada-makanan-indonesia-00-rhrd4-r4xshj">Popbela</a></td><td>2026-12-10</td></tr>
+        <tr><td>할랄(집계 등재)</td><td>스타 케밥(Star Kebab)</td><td>해운대구 해운대해변로 287 코오롱씨클라우드호텔</td><td>터키 케밥. Zabihah에 할랄 인증·무주류로 올라 있다는 인용. 확인 필요: 현재 영업 여부를 확인하지 못했습니다. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://www.zabihah.com/restaurants/cb214fa5-7767-11ef-95ae-6045bdeb9f57/star-kebab-haeundae-gu-busan">Zabihah</a></td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>글루텐·견과 회피: 이 묶음 안에서는 근거 있는 식당을 찾지 못함. 이용자 등록 목록에 글루텐프리 베이커리가 있으나 대부분 미검증이라 뺐어요. 해산물 구이·회나 비건 식당의 쌀 위주 메뉴가 대안이지만 간장·장류에 밀이 들어가므로 '글루텐프리'라고 안내하지 마세요.</p>
+  <p>기장 해안(해동용궁사·송정): 채식·할랄 식당을 찾지 못함(확인 필요). 기장군의 비건은 빵집과 푸드트럭뿐이고 식사류가 아니었어요. 기장 대게시장은 할랄 식당은 아니지만 해산물만 먹을 거면 무난하다는 소개가 있습니다(인증 아님). 기장으로 갈 때는 해운대에서 먼저 먹이는 동선이 안전합니다.</p>
+
+  <h3 id="x-15">식당이 없을 때</h3>
+  <ul>
+    <li>편의점으로 때우는 방법은 <a href="#store">편의점과 성분표</a>를 보세요.</li>
+    <li>해운대해수욕장·광안리·달맞이길 공원에서 가져온 음식을 먹을 수 있는지는 근거를 못 찾았어요. 확인 필요.</li>
+  </ul>
+
+  <h3 id="x-16">가까운 응급실</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>병원</th><th>지정 종별</th><th>주소</th><th>관광지에서 거리</th><th>확인처</th></tr></thead>
+      <tbody>
+        <tr><td>인제대학교해운대백병원</td><td>권역응급의료센터(재지정, 2026-11~2029-10)</td><td>해운대구 해운대로 875 <span class="chk">방문 전 확인 필요</span></td><td>해운대해수욕장에서 약 4~6km(추정)</td><td><a href="https://news.knn.co.kr/news/article/190157">KNN 2026-07-16</a></td></tr>
+        <tr><td>해운대부민병원</td><td>지역응급의료기관(2025-01 자료 기준, 현재 유지 여부 확인 필요)</td><td>해운대구 해운대로 584 <span class="chk">방문 전 확인 필요</span></td><td>거리 미측정</td><td><a href="http://news.lghellovision.net/news/articleView.html?idxno=494791">부산시 자료 보도</a></td></tr>
+        <tr><td>좋은강안병원</td><td>지역응급의료센터(신규, 2026-11-01~)</td><td>수영구 수영로 493 <span class="chk">방문 전 확인 필요</span></td><td>광안리와 같은 수영구, 가까움(거리 미측정)</td><td><a href="https://www.medigatenews.com/news/391881582">메디게이트뉴스</a></td></tr>
+        <tr><td>센텀종합병원</td><td>지역응급의료센터(신규, 2026-11-01~)</td><td>주소 확인 필요(자료마다 다름)</td><td>거리 미측정</td><td><a href="https://kormedi.com/2896358/">코메디닷컴</a>, <a href="https://centumhospital.com/">병원 누리집</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>기장군 안에는 지정 응급의료기관을 찾지 못했습니다. 기장병원은 응급의료시설(등급 낮음)로 지정 종별이 아니에요. 가장 가까운 지정 기관은 해운대백병원이고, 송정에서 약 10km, 해동용궁사에서 약 20km 이상(추정, 지도 측정 전에는 확정하지 마세요)입니다. 응급 상황에서는 119에 먼저 전화한다.</p>
+</section>
+
+<section>
+  <h2 id="north">북부 — 범어사·금정산성·동래·부산시민공원</h2>
+  <h3 id="x-17">식당</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>종류</th><th>이름</th><th>위치·거리</th><th>먹을 수 있는 메뉴</th><th>확인처</th><th>확인일</th></tr></thead>
+      <tbody>
+        <tr><td>채식·비건</td><td>희소(Heeso)</td><td>부산진구 전포대로186번길 16, 전포동. 시민공원 쪽 약 1km대(추정)</td><td>전체 비건. 재료가 떨어지면 일찍 닫아요. 폐업 여부 미확인. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://www.happycow.net/asia/south_korea/busan/print">HappyCow</a></td><td>2026-12-10</td></tr>
+        <tr><td>채식·비건</td><td>태태태(Tae Tae Tae)</td><td>부산진구 서전로10번길 22-9, 서면</td><td>별도 비건 메뉴가 있는 채식 친화 식당. 폐업 여부 미확인. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://www.happycow.net/asia/south_korea/busan/print">HappyCow</a></td><td>2026-12-10</td></tr>
+        <tr><td>채식·비건</td><td>우정 돌솥비빔밥</td><td>부산진구 동천로85번길 3, 서면</td><td>비건 비빔밥(주문할 때 계란 등을 조정). 육수·젓갈은 주문할 때 물어보세요. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://www.happycow.net/asia/south_korea/busan/print">HappyCow</a></td><td>2026-12-10</td></tr>
+        <tr><td>채식·비건</td><td>보울스 포케 샐러드 / 샐러드 바스켓</td><td>서전로58번길 86 / 서면로 55 2~3층, 서면</td><td>비건 파스타·샐러드, 콩·병아리콩 단백질. 폐업 여부 미확인. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://www.happycow.net/asia/south_korea/busan/print">HappyCow</a></td><td>2026-12-10</td></tr>
+        <tr><td>채식·비건</td><td>나유타스 키친(Nayuta's Kitchen)</td><td>오륜동 325-2(동래구 지역). 동래읍성·복천박물관과의 거리는 확인 못 함</td><td>유기농 비건. 토·일만 영업, 예약 필요. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://www.happycow.net/asia/south_korea/busan/print">HappyCow</a></td><td>2026-12-10</td></tr>
+        <tr><td>할랄(무슬림 프렌들리)</td><td>라마&amp;바바나(Rama &amp; Bavana) 서면점</td><td>부산진구 중앙대로702번길 33, 서면</td><td>나시고렝 등 아시아 음식. 고기 조달처를 물어보길 권해요. 폐업 여부 미확인. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://halalspy.com/asia/south-korea/busan/">HalalSpy</a></td><td>2026-12-10</td></tr>
+        <tr><td>할랄(자가 인증)</td><td>카파도키아 터키 케밥 하우스(Cappadocia)</td><td>금정구 금단로 123-9, 부산 알파타 성원 옆(두실역 방향). 범어사·금정산성에서는 도심 쪽으로 이동해야 함(거리 미측정)</td><td>시시 케밥, 치킨 케밥, 바클라바. 11:30~22:00. 자가 인증이라 공인 인증은 아닙니다. 폐업 여부 미확인. <span class="chk">방문 전 확인 필요</span></td><td><a href="https://halalspy.com/asia/south-korea/busan/">HalalSpy</a></td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>글루텐·견과 회피: 이 묶음 안에서는 근거 있는 식당을 찾지 못함. 범어사 인근 사찰음식 식당도 못 찾았습니다(확인 필요). 범어사 사찰음식연구소는 체험·교육 프로그램이고 일반 식당이 아니에요. 범어사·산성마을 일대는 흑염소·오리 같은 육류 식당이 중심이라는 기사가 있습니다. 사찰음식이라도 계란·젓갈 사용 여부는 물어봐야 하고, 범어사 문의 번호는 051-508-3122(검색 요약)입니다. 금정산성·동래읍성·복천박물관·온천장·범어사 바로 앞의 할랄 식당은 못 찾았어요.</p>
+
+  <h3 id="x-18">식당이 없을 때</h3>
+  <ul>
+    <li>편의점으로 때우는 방법은 <a href="#store">편의점과 성분표</a>를 보세요.</li>
+    <li>부산시민공원: 공원 안에 푸드코트·편의점이 있다는 시민 건의 글이 있지만 현재 운영 여부가 불확실합니다. 도시락 반입 규정은 확인 필요이고, 취식 가능 여부는 부산시설공단에 문의하세요.</li>
+    <li>범어사·금정산성·동래·온천장에서 가져온 음식을 먹을 곳은 근거를 못 찾았어요. 확인 필요.</li>
+  </ul>
+
+  <h3 id="x-19">가까운 응급실</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>병원</th><th>지정 종별</th><th>주소</th><th>관광지에서 거리</th><th>확인처</th></tr></thead>
+      <tbody>
+        <tr><td>인제대학교부산백병원</td><td>권역응급의료센터(신규, 조건부 지정 — 2027-04-30까지 현장평가)</td><td>부산진구 복지로 75 <span class="chk">방문 전 확인 필요</span></td><td>부산시민공원·서면 쪽. 시민공원 서쪽 인접으로 보임(거리 미측정)</td><td><a href="https://www.busan.com/view/busan/view.php?code=2026071510265078686">부산일보 2026-07-15</a></td></tr>
+        <tr><td>온종합병원</td><td>지역응급의료센터(재지정)</td><td>부산진구 가야대로 721 <span class="chk">방문 전 확인 필요</span></td><td>서면 쪽(거리 미측정)</td><td><a href="https://www.medigatenews.com/news/391881582">메디게이트뉴스</a></td></tr>
+        <tr><td>대동병원</td><td>지역응급의료센터(재지정)</td><td>동래구 충렬대로 187 <span class="chk">방문 전 확인 필요</span></td><td>동래읍성·복천박물관·온천장 시내권, 가까움(거리 미측정). 범어사에서는 약 8~10km(추정), 산성마을은 그보다 멀다</td><td><a href="https://kormedi.com/2896358/">코메디닷컴</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>금정구 안에는 지정 응급의료기관이 없습니다(세웅병원은 응급의료시설로 지정 종별이 아님). 범어사·금정산성에서 가장 가까운 지정 기관은 동래구의 대동병원이고, 거리는 지도 측정 전에는 확정하지 마세요. 응급 상황에서는 119에 먼저 전화한다.</p>
+</section>
+
+<section>
+  <h2 id="store">식당이 없을 때: 편의점과 성분표</h2>
+  <h3 id="x-20">알레르기 표시 제도</h3>
+  <ul>
+    <li>현행 표시 대상은 22종이고, 2028-01-01부터 참깨·들깨·아몬드·캐슈너트 4종이 추가돼 26종이 된다는 보도가 있습니다. 식약처 보도자료(2026-11-27 등록)는 확인했지만 목록과 시행일은 첨부 파일에 있어서, 22종 수치와 시행일은 연합뉴스발 보도 요약입니다. <span class="chk">원문 첨부 대조 필요</span></li>
+    <li>그래서 <strong>참깨·들깨(참기름·들기름)·아몬드·캐슈는 2028년 전까지 표시 의무가 없을 수 있어요.</strong> 견과·씨앗 알레르기 손님은 이 4종을 성분표의 의무 표시에 의존하면 안 됩니다.</li>
+    <li>22종 전체 목록은 확인하지 못했습니다. 정부 Q&amp;A 페이지에는 19개 항목만 나와 있어요(항목 수가 안 맞는 이유는 미확인).</li>
+    <li>표시 대상은 알레르기 물질을 원재료로 쓴 식품과 그 추출 성분을 원재료로 쓴 식품입니다.</li>
+  </ul>
+
+  <h3 id="x-21">성분표에서 찾을 한글</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>성분표의 한글</th><th>뜻</th><th>참고</th></tr></thead>
+      <tbody>
+        <tr><td><strong>밀</strong></td><td>wheat (글루텐)</td><td>간장·고추장·라면 면에 흔함</td></tr>
+        <tr><td><strong>대두</strong></td><td>soy</td><td>된장·간장·라면 수프에 흔함</td></tr>
+        <tr><td><strong>땅콩 · 호두 · 잣</strong></td><td>peanut, walnut, pine nut</td><td>2028년 전 표시 대상은 이 셋뿐(아몬드·캐슈 미포함일 수 있음)</td></tr>
+        <tr><td><strong>우유</strong></td><td>milk</td><td></td></tr>
+        <tr><td><strong>알류(가금류)</strong></td><td>egg(달걀)</td><td>법정 명칭이 '알류'라서 '달걀'만 찾으면 놓칩니다.</td></tr>
+        <tr><td><strong>새우 · 게 · 고등어 · 오징어 · 조개류</strong></td><td>shrimp, crab, mackerel, squid, shellfish</td><td>조개류에는 굴·전복·홍합이 포함됩니다.</td></tr>
+        <tr><td><strong>돼지고기 · 쇠고기 · 닭고기</strong></td><td>pork, beef, chicken</td><td>돼지고기는 할랄 손님이 먼저 볼 항목입니다.</td></tr>
+        <tr><td><strong>함유</strong></td><td>contains</td><td>'원재료명' 괄호 안도 같이 읽으세요.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="x-22">'같은 제조시설' 문구</h3>
+  <p>알레르기 물질을 쓰는 제품과 같은 작업자·기구·제조라인을 쓰는 등 혼입 우려가 있으면 "같은 제조시설에서 ○○를 사용" 같은 주의 문구를 적도록 되어 있습니다. 법적 근거 조항은 식약처 원문을 못 읽었어요. 뜻은 원재료는 아니지만 교차 접촉 가능성이 있다는 것이고, 민감한 손님에게는 위험 신호로 다뤄야 합니다.</p>
+
+  <h3 id="x-23">비건·할랄 표시</h3>
+  <ul>
+    <li><strong>비건 표시는 공인 인증이 아닙니다.</strong> 식품 분야에는 정부 공인 비건 인증기관이 없고, 인증 없이도 비건·식물성 표기를 할 수 있어요. 식약처가 2023년에 비건 표시·광고 가이드라인을 마련했다는 보도가 있습니다(본문 미확인). 비건을 내세운 제품에 소고기·우유·새우가 들어 있어 논란이 된 보도도 있어서, 마크만 믿지 말고 원재료명을 읽어야 합니다.</li>
+    <li><strong>할랄 상품은 확인 필요.</strong> 편의점의 현재 할랄 인증 상품 목록은 확인하지 못했어요. 2021년에 CU가 할랄 인증 원재료를 쓴 간편식을 냈다는 기사 제목만 봤고, 지금도 파는지는 모릅니다. 라면의 할랄 인증 여부도 확인하지 못했습니다.</li>
+  </ul>
+</section>
+
+<section>
+  <h2 id="sources">찾아본 자료</h2>
+  <p class="meta">확인일 2026-12-10. 원문을 직접 읽은 것과 검색 결과 요약만 본 것이 섞여 있어요. 웹 조사 범위에서 응급의료포털(e-gen.or.kr)은 인증서 오류로 열지 못했습니다.</p>
+  <h3 id="x-24">음식·알레르기·할랄</h3>
+  <ul class="src">
+    <li><a href="https://seoulstart.com/guides/vegetarian-food-korea-guide">seoulstart.com — 한국 채식 음식 가이드(육수·젓갈·주문 요령)</a></li>
+    <li><a href="https://english.visitkorea.or.kr/svc/thingsToDo/subMuslimFriendly.do">한국관광공사 영문 — 무슬림 프렌들리 식당 4분류</a></li>
+    <li><a href="https://www.kukinews.com/article/view/kuk202403230055">쿠키뉴스 2024-03 — 무슬림 친화 식당 사업 2021년까지 운영 보도</a></li>
+    <li><a href="https://www.mfds.go.kr/brd/m_99/view.do?seq=50539">식약처 보도참고 — 알레르기 유발물질 표시대상 4종 추가(2026-11-27)</a></li>
+    <li><a href="https://www.110.go.kr/data/counselView.do?num=B03_668837">정부민원안내 110 — 알레르기 표시 대상 Q&amp;A</a></li>
+    <li><a href="https://www.bizhankook.com/bk/article/23448">비즈한국 — 식약처 비건 표시·광고 가이드라인</a></li>
+    <li><a href="https://www.asiae.co.kr/en/article/2021031007545704811">아시아경제 2021 — CU 할랄 인증 간편식</a></li>
+    <li><a href="https://www.hotels.com/go/south-korea/kr-best-local-dishes-from-busan">hotels.com — 부산 향토 음식(씨앗호떡·돼지국밥·밀면)</a></li>
+    <li><a href="https://www.secretflying.com/guides/busan/food/">SecretFlying — 부산 음식(어묵)</a></li>
+    <li><a href="https://www.beyondceliac.org/gluten-free-diet/is-it-gluten-free/gochujang/">Beyond Celiac — 고추장</a>, <a href="https://www.legalnomads.com/gluten-free/south-korea">Legal Nomads — 한국 글루텐프리</a>, <a href="https://gogohanguk.com/en/blog/eating-gluten-free-in-korea/">gogohanguk — 한국에서 글루텐프리</a></li>
+  </ul>
+  <h3 id="x-25">식당 집계·소개</h3>
+  <ul class="src">
+    <li><a href="https://www.happycow.net/asia/south_korea/busan/print">HappyCow — 부산 목록</a> 및 개별 후기(위 표의 링크)</li>
+    <li><a href="https://halalspy.com/asia/south-korea/busan/">HalalSpy — 부산 할랄</a></li>
+    <li><a href="https://www.pelago.com/en/articles/halal-food-in-busan/">Pelago — 부산 할랄 음식</a></li>
+    <li><a href="https://www.popbela.com/lifestyle/travel/7-restoran-halal-di-busan-korea-selatan-ada-makanan-indonesia-00-rhrd4-r4xshj">Popbela — 부산 할랄 식당 7곳</a></li>
+    <li><a href="https://www.zabihah.com/restaurants/cb214fa5-7767-11ef-95ae-6045bdeb9f57/star-kebab-haeundae-gu-busan">Zabihah — 스타 케밥</a></li>
+    <li><a href="https://guide.michelin.com/kr/en/busan-region/busan_1025838/restaurant/arp">미쉐린 가이드 — ARP</a></li>
+    <li><a href="https://spinach.guide/venues/bengal-cuisine-217042/">spinach.guide — Bengal Cuisine</a></li>
+    <li><a href="https://polle.com/place/2C5R0v/%EC%86%90%EB%AA%A9%EC%84%9C%EA%B0%80">polle — 손목서가</a></li>
+    <li><a href="https://www.atly.com/best/gluten-free/south-korea-busan">Atly — 부산 글루텐프리</a>(미검증 표기가 많아 식당은 넣지 않음)</li>
+    <li><a href="https://www.koreadaily.com/article/20260530150048390">코리아데일리 — 범어사 일대 식당</a></li>
+  </ul>
+  <h3 id="x-26">응급의료기관 지정</h3>
+  <ul class="src">
+    <li><a href="https://news.knn.co.kr/news/article/190157">KNN 2026-07-16 — 권역응급의료센터 재지정</a></li>
+    <li><a href="https://www.busan.com/view/busan/view.php?code=2026071510265078686">부산일보 2026-07-15 — 부산백병원 신규 권역(조건부)</a></li>
+    <li><a href="https://www.busan.go.kr/eng/ai-translated-press-releases/1754495">부산시 영문 보도자료 2026-09-16 — 지역응급의료센터</a></li>
+    <li><a href="https://www.medigatenews.com/news/391881582">메디게이트뉴스 2026-10-31</a>, <a href="https://kormedi.com/2896358/">코메디닷컴 2026-11-02</a></li>
+    <li><a href="http://news.lghellovision.net/news/articleView.html?idxno=494791">LG헬로비전 2025-01-22 — 부산시 응급의료기관 주소·종별(지역응급의료기관은 이 날짜 기준)</a></li>
+    <li><a href="https://mobile.newsis.com/view/NISX20260514_0003628640">뉴시스 2026-05-14 — 갑을녹산병원 응급실 폐쇄 계획</a></li>
+    <li><a href="https://www.data.go.kr/data/15143921/fileData.do">공공데이터 15143921 — 내려받지 못함(현행 명단 대조용 후보)</a></li>
+  </ul>
+</section>
+
+<footer>
+  <p>이 노트는 2026년 12월 10일 웹 검색으로 만든 준비 자료입니다. 영업 정보와 응급의료기관 지정은 바뀌므로 현장에서 지도앱·응급의료포털로 다시 확인하세요.</p>
+</footer>
+
+</div>
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
+</body>
+</html>

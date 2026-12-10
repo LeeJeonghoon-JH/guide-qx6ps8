@@ -10,6 +10,13 @@
       "source": "../서울가이드-현장노트.html"
     },
     {
+      "slug": "busan-food",
+      "area": "부산",
+      "title": "부산 식사 준비",
+      "summary": "식성이 특이하거나 알레르기에 예민한 손님용. 관광지 묶음별 채식·비건·할랄 식당, 식당이 없을 때 편의점, 가까운 응급실.",
+      "source": "../교육자료/busan-food/busan-food-guide.html"
+    },
+    {
       "slug": "gyeongbokgung",
       "area": "서울",
       "title": "경복궁",

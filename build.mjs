@@ -264,7 +264,7 @@ for (const m of site.materials) {
     mine = [{ ...p, id: m.slug, doc: m.slug, title: m.title, area: m.area, tag: p.tag || m.summary, cover: at(p.cover) }];
   } else {
     kind = 'notes';
-    for (const n of raw.matchAll(/<h2 id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)) notes.push({ id: n[1], t: strip(n[2]), doc: m.slug });
+    for (const n of raw.matchAll(/<h2 id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)) notes.push({ id: n[1], t: strip(n[2]), doc: m.slug, dt: m.title });
   }
 
   const place = mine[0] && kind === 'nine' ? { ...mine[0], hero: mine[0].heroRel } : null;
