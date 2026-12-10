@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="gyeongju-museum">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgsrf0t">
+<script src="../app/data.js?v=mxgsrf0t" defer></script>
+<script src="../app/app.js?v=mxgsrf0t" defer></script>
+<title>국립경주박물관·황룡사지·분황사 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 경주 박물관 편은 오륙도 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">국립경주박물관·황룡사지·분황사</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="gyeongju-museum">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">성덕대왕신종에 붙은 아기 설화는 어디까지가 사실이고, 황룡사 9층 목탑이 사라진 터에서 우리는 신라의 무엇을 읽을 수 있을까?</h1>
+  <p class="g-lede">머리 사진 종의 아랫부분을 두른 무늬 띠와, 오른쪽에 걸려 있는 굵은 나무 막대(당목)다. 이 종은 몸통에 긴 글(명문)이 새겨져 있고, 누가 시작해 누가 끝냈는지가 그 글에 적혀 있다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>771년: 성덕대왕신종이 완성되었다.</span></summary><p>경덕왕이 아버지 성덕왕을 기리려 시작했고 아들 혜공왕이 끝냈다. 무게는 18.9톤이다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>에밀레 설화: 아기를 쇳물에 넣었다는 이야기는 설화이고, 종 성분에서 인은 검출되지 않았다고 전문가들은 설명한다.</span></summary></details></li><li><details><summary><span class="g-num soft">3</span><span>553년: 진흥왕이 황룡사를 짓기 시작했다.</span></summary><p>569년 완성, 574년 장륙존상(높이 1장 6척)이 완성되었다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>645년: 자장의 건의로 황룡사 9층 목탑이 완성되었다.</span></summary><p>높이 약 80m, 1238년 몽골 침입 때 절 전체가 불탔다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>634년: 선덕여왕 때 분황사를 세웠다.</span></summary><p>분황사 모전석탑은 안산암을 벽돌처럼 다듬어 쌓았고, 지금은 3층만 남았다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 경주</p>
+  <h1>국립경주박물관·황룡사지·분황사<small>종 하나, 사라진 탑 하나, 남은 탑 하나로 읽는 신라</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="2400" height="1800" alt="국립경주박물관 마당의 성덕대왕신종">
+    <figcaption>국립경주박물관 마당의 성덕대왕신종. 771년에 완성된 신라의 큰 종이다.
+      <span class="credit">사진: JaykateChang · CC BY-SA 4.0 · 2023</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 설명이 달라 현장에서 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보다. 2026년 12월 10일 기준으로 썼다. 경주는 네 편으로 나뉜다. 이 편은 박물관·황룡사지·분황사이고, 불국사·석굴암, 월성 일대(대릉원·첨성대·동궁과 월지), 양동마을·옥산서원은 각 편에서 다룬다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 종의 실제 내력과 설화의 구분, 황룡사의 창건과 소실, 분황사 모전석탑이 지금까지 남은 이유로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">국립경주박물관은 신라의 왕경이던 경주의 출토품을 모은 박물관이다. 상설 전시는 신라역사관·신라미술관·월지관·옥외전시와 수장 시설 신라천년보고로 나뉘고, 마당에는 성덕대왕신종이 있다. 박물관에서 가까운 구황동에는 신라 최대의 절이던 황룡사 터가 있고, 그 바로 옆에 634년에 세운 분황사가 있다. 황룡사는 553년 착공해 645년 9층 목탑까지 세웠지만 1238년 몽골 침입 때 불탔고, 분황사 모전석탑은 3층만 남은 채 지금도 서 있다. 박물관은 이 절터들에서 나온 유물을 모아 보여 주고, 터와 탑은 현장에서 본다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">국립경주박물관</th><td>경북 경주시 일정로 186. 상설 전시: 신라역사관·신라미술관·월지관·옥외전시, 수장 시설 신라천년보고. 휴관 1월 1일·설날·추석과 3·6·9·12월 둘째 월요일(옥외전시는 개방)</td></tr>
+        <tr><th scope="row">성덕대왕신종</th><td>771년 완성, 무게 18.9톤, 국보(1962년 지정. 지금은 지정번호 없이 ‘국보 성덕대왕신종’이라 부른다)</td></tr>
+        <tr><th scope="row">황룡사지</th><td>553년 착공, 569년 완성. 1963년 사적 지정(옛 제6호), 1238년 소실. 발굴 1976~1983년</td></tr>
+        <tr><th scope="row">분황사</th><td>634년 창건. 분황사 모전석탑은 국보(1962년 지정, 옛 제30호), 현재 3층</td></tr>
+        <tr><th scope="row">경주의 다른 편</th><td>불국사·석굴암, 월성 일대(대릉원·첨성대·동궁과 월지), 양동마을·옥산서원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/museum.jpg" width="2400" height="1863" loading="lazy" alt="국립경주박물관 본관 건물과 앞마당">
+    <figcaption>국립경주박물관 외관. 이 박물관 부지 안에 신라역사관·신라미술관·월지관이 있다.
+      <span class="credit">사진: Christophe95 · CC BY-SA 4.0 · 2018</span></figcaption>
+  </figure>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">신라: 절과 탑과 종</th></tr>
+        <tr><td class="year">553</td><td>진흥왕이 새 궁궐터에 황룡이 나타났다 하여 절로 바꾸고 황룡사 건립 시작(569년 완성)</td></tr>
+        <tr><td class="year">574</td><td>황룡사 장륙존상 완성(573년 10월 시작)</td></tr>
+        <tr><td class="year">634</td><td>선덕여왕 3년, 분황사 창건과 함께 모전석탑을 세웠다고 본다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">643~645</td><td>자장의 건의로 황룡사 9층 목탑을 세움(643년 착수, 645년 완성)</td></tr>
+        <tr><td class="year">771</td><td>혜공왕 때 성덕대왕신종 완성</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">고려와 조선: 불타고 옮겨진 것들</th></tr>
+        <tr><td class="year">1238</td><td>몽골 침입으로 황룡사 9층 목탑과 장륙존상을 비롯한 절 전체가 불탐</td></tr>
+        <tr><td class="year">세종 때</td><td>북천이 넘쳐 봉덕사가 물에 잠기고 종은 한동안 방치됨</td></tr>
+        <tr><td class="year">1460</td><td>종을 영묘사로 옮겨 달았다(세조 6년)</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">근현대: 지정과 발굴, 전시</th></tr>
+        <tr><td class="year">1915</td><td>종을 박물관으로 옮김. 같은 해 분황사 모전석탑을 일본인들이 해체·수리함</td></tr>
+        <tr><td class="year">1962</td><td>성덕대왕신종과 분황사 모전석탑이 국보로 지정(12월 20일)</td></tr>
+        <tr><td class="year">1963</td><td>황룡사지 사적 지정(1월 21일)</td></tr>
+        <tr><td class="year">1976~1983</td><td>황룡사지 발굴조사. 1탑 3금당 가람 배치가 밝혀짐</td></tr>
+        <tr><td class="year">2015</td><td>황룡사 9층 목탑 건립 기록 「황룡사 찰주본기」가 보물로 지정(국립경주박물관 소장)</td></tr>
+        <tr><td class="year">2022</td><td>황룡사지 건물지 기단 복구와 남쪽광장 정비 계획 승인</td></tr>
+        <tr><td class="year">2025~2026</td><td>신라 금관 6점 특별전(~2026년 2월 22일), 황룡사지 발굴 50주년 특별전(2026년 6월 11일~10월 11일)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">553~574 황룡사, 신라 불교의 중심이 서다</h3>
+  <p class="col"><strong>무엇이:</strong> 진흥왕이 553년 새 궁궐을 짓던 터를 절로 바꿔 황룡사를 세우고, 574년 장륙존상(금동 불상)을 완성했다. <strong>왜:</strong> 새 궁궐터에 황룡이 나타났다는 이야기를 따라 절로 바꿨고, 장륙존상은 인도의 아육왕(아소카왕)이 보낸 재료로 만들었다는 전설과 함께 신라의 정통성을 상징했다. <strong>지금 남은 것:</strong> 금당터의 큰 돌 대좌뿐이다. 3절 주제 4.</p>
+
+  <h3 id="s2-2">634~645 선덕여왕 시기의 두 절</h3>
+  <p class="col"><strong>무엇이:</strong> 634년 분황사가 세워지고 645년 황룡사에 9층 목탑이 완성되었다. <strong>왜:</strong> 당나라에서 유학하고 돌아온 자장이 9층 탑을 세우면 이웃 나라가 항복한다고 건의했기 때문이다. <strong>지금 남은 것:</strong> 분황사 모전석탑과 황룡사지 목탑 터의 주춧돌. 해설의 줄기: 같은 시기 한 곳에는 탑이 남고 한 곳에는 터만 남았다. 3절 주제 4·5.</p>
+
+  <h3 id="s2-3">771 종이 완성되다</h3>
+  <p class="col"><strong>무엇이:</strong> 경덕왕이 부왕을 위해 시작한 대종을 아들 혜공왕이 771년에 완성했다. <strong>왜:</strong> 아버지의 공덕을 널리 알리려는 뜻이었다. <strong>지금 남은 것:</strong> 종 자체와 몸통에 새긴 글, 그리고 이 종에 대한 두 겹의 이야기(사실과 설화). 3절 주제 1.</p>
+
+  <h3 id="s2-4">1238 몽골 침입, 사라진 것들</h3>
+  <p class="col"><strong>무엇이:</strong> 황룡사 9층 목탑과 장륙존상, 절 전체가 불탔다. <strong>왜:</strong> 몽골 침입 때 불에 탔다. <strong>지금 남은 것:</strong> 주춧돌과 대좌, 그리고 불탄 터에서 나온 기와와 사리 장치. 3절 주제 4.</p>
+
+  <h3 id="s2-5">1915~현재 지정, 발굴, 전시</h3>
+  <p class="col"><strong>무엇이:</strong> 종은 1915년 박물관으로 옮겨져 1962년 국보가 되었고, 황룡사지는 1963년 사적, 1976~1983년 발굴되었다. <strong>왜:</strong> 일제강점기 수리와 해방 뒤 정비·조사가 이어졌다. <strong>지금 남은 것:</strong> 박물관의 출토품, 2022년 기단 복구 계획에 따른 터의 정비, 그리고 복원 논의. 3절 주제 2·4.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 성덕대왕신종: 기록과 설화를 나누기</h3>
+  <p class="col">성덕대왕신종은 박물관 입구에 서 있는 신라의 큰 종이다. 한국민족문화대백과사전에 따르면 경덕왕이 아버지 성덕왕을 위해 만들기 시작했으나 뜻을 이루지 못하고 죽었고, 아들 혜공왕이 771년에 완성했다. 종은 처음 봉덕사에 걸렸다(그래서 ‘봉덕사종’이라고도 한다). 조선 세종 때 북천이 넘쳐 봉덕사가 물에 잠기자 종은 한동안 방치되었다가 1460년(세조 6) 영묘사로 옮겨 달렸고, 1915년 박물관으로 옮겨졌다. 1962년 12월 20일 국보로 지정되었다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">구분</th><th scope="col">기록·조사로 확인되는 것</th><th scope="col">설화로 전하는 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">누가·언제</th><td>경덕왕이 시작, 혜공왕이 771년 완성(종 몸통 명문)</td><td>에밀레종이라는 이름 자체가 설화에서 나왔다</td></tr>
+        <tr><th scope="row">재료</th><td>구리·주석 합금에 납·아연·황·철·니켈이 미량. 인은 검출되지 않았다고 설명한다. 구리 12만 근 <span class="tag">확인</span></td><td>어린아이를 쇳물에 넣어야 소리가 났다는 이야기</td></tr>
+        <tr><th scope="row">설화의 평가</th><td>불교가 말하는 자비와 맞지 않고, 사람을 넣으면 종이 깨진다는 지적. 전문가 다수는 사실로 보지 않는다</td><td>종소리가 ‘에밀레’로 들린다는 이야기</td></tr>
+        <tr><th scope="row">설화의 시기</th><td>일본인이 만들어 퍼뜨렸다는 주장에 대해, 1895년 미국인 알렌이 이 설화를 소개한 기록이 있다고 반박하는 글이 있다 <span class="tag">확인</span></td><td>조선 후기 이후 유림이 불교를 낮추려고 만들었다는 추정도 있다(한 교수의 추정, 입증된 사실 아님)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">크기는 자료마다 다르다. 무게 18.9톤(1997년 측정)과 입지름 2.27m는 같지만 높이는 3.66m, 3.75m, 333cm로 나온다 <span class="tag">확인</span>. 현장에서는 “높이 3미터 훨씬 넘는, 약 19톤”이라고 말한다. 명문도 대백과는 서문 630자·시 200자라 하고, 언론은 ‘1000여 자’라 해 숫자가 다르다 <span class="tag">확인</span>.</p>
+  <figure>
+    <img src="photos/bell-relief.jpg" width="1802" height="2400" loading="lazy" alt="성덕대왕신종 몸통에 새긴 하늘을 나는 천인(비천상)">
+    <figcaption>종 몸통의 비천상(하늘의 천인) 조각.
+      <span class="credit">사진: Josep Panadero · CC BY-SA 4.0 · 2018</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>안내할 때</h4>
+    <p>“에밀레종 이야기를 아시나요?”로 시작하면 손님이 먼저 관심을 보인다. 그다음 “이건 설화입니다. 실제 종은 771년에 왕의 효심을 담아 만든 것이고, 성분 조사에서도 인체 성분은 나오지 않았다고 합니다”로 정리한다. 설화를 부정만 하지 말고, 종을 만드는 일이 그만큼 어려웠다는 뜻으로 이 이야기가 전해진다고 덧붙인다.</p>
+  </div>
+
+  <h3 id="s3-2">주제 2. 신라역사관과 금관</h3>
+  <p class="col">신라역사관은 기원전 57년부터 935년까지 신라의 흐름을 보여 주는 전시관이다. 2025년에는 이곳에서 특별전 ‘신라 금관, 권력과 위신’이 열려 금관총·서봉총·금령총·교동·천마총·황남대총 북분 금관 6점이 한자리에 모였다. 이 6점이 함께 놓인 것은 1921년 금관총 금관이 처음 발견된 지 약 104년 만이라고 보도되었다. 금관총·천마총·황남대총 북분 금관은 국보이고, 서봉총·금령총 금관은 보물이며, 교동 금관은 국가 지정 유산이 아니다. 이 특별전은 2026년 2월 22일까지 열렸으므로 지금은 끝났다. 상설 전시에서 어떤 금관을 볼 수 있는지는 방문 전에 확인해야 한다 <span class="tag">확인 필요</span>.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/crown-hwangnam.jpg" width="1536" height="2048" loading="lazy" alt="황남대총에서 나온 신라 금관">
+      <figcaption>황남대총 금관(북분 출토). 나뭇가지 모양 장식이 달려 있다.
+        <span class="credit">사진: xcoldricex · CC BY-SA 2.0 · 2006</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/crown-cheonma.jpg" width="1226" height="2400" loading="lazy" alt="천마총에서 나온 신라 금관">
+      <figcaption>천마총 금관.
+        <span class="credit">사진: 국립중앙박물관 · 공공누리 제1유형 · 2012</span></figcaption>
+    </figure>
+  </div>
+
+  <h3 id="s3-3">주제 3. 월지관과 옥외전시</h3>
+  <p class="col">월지관은 신라 동궁의 인공 연못 월지(조선 시대 이후 안압지라 불렸다)에서 나온 유물을 모았다. 동궁과 월지에서 나온 약 3만 점 가운데 1,100여 점을 주제별로 골라 통일신라 왕실과 귀족의 생활을 보여 준다. 복원 건축 모형과 월지 모형, 금동 가위 같은 금속 공예품이 있다. 월지 자체는 월성 일대 편에서 다룬다. 신라미술관 2층 불교사원실에는 황룡사·분황사·감은사 출토 사리기, 기와, 전돌이 있어 이 편의 절터와 이어진다. 옥외전시에는 경주와 인근 절터·궁궐터·성터에서 옮겨 온 석조품 1,100~1,300여 점이 있다 <span class="tag">확인</span>(누리집 1,100여 점, 경주시 웹진 약 1,300점).</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/wolji-hall.jpg" width="2400" height="1800" loading="lazy" alt="국립경주박물관 월지관 건물">
+      <figcaption>월지관 외관.
+        <span class="credit">사진: あばさー · 퍼블릭 도메인 · 2016</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/outdoor-turtles.jpg" width="1920" height="1270" loading="lazy" alt="옥외전시장 잔디밭의 동물 모양을 새긴 돌 받침">
+      <figcaption>옥외전시의 석조 유물. 동물 모양을 새긴 돌 받침이다.
+        <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+    </figure>
+  </div>
+  <div class="note col">
+    <h4>전시관은 바뀐다</h4>
+    <p>신라역사관은 2020년, 신라미술관은 2022년, 월지관은 그 뒤에 새 단장을 했다는 보도가 있다 <span class="tag">확인</span>. 전시실 이름과 배치, 특별전은 자주 바뀌므로 방문 전 누리집을 본다 <span class="tag">확인 필요</span>.</p>
+  </div>
+
+  <h3 id="s3-4">주제 4. 황룡사: 신라 최대의 절과 사라진 9층탑</h3>
+  <p class="col"><strong>창건.</strong> 553년 진흥왕이 새 궁궐을 짓던 터에 황룡이 나타났다 하여 절로 바꾸었고 569년 완성되었다. 발굴 결과 원래 늪지를 메운 터였고, 탑 하나에 금당 셋을 두는 가람 배치(1탑 3금당)가 밝혀졌다. 경역은 25,000여 평이다.</p>
+  <p class="col"><strong>신라삼보.</strong> 574년 완성된 장륙존상(높이 1장 6척, 약 4.5~5m 추정), 9층 목탑, 진평왕의 옥대(천사옥대)를 신라 사람들은 세 가지 보물로 받들었다. 장륙존상은 인도의 아소카왕이 보낸 재료로 만들었다는 이야기가 『삼국유사』에 전한다.</p>
+  <p class="col"><strong>9층 목탑.</strong> 자장이 당나라에서 돌아와 건의했고, 643년 시작해 645년 완성했다. 백제의 장인 아비지가 기술을 맡았고 약 200명이 일했다. 높이는 약 80m(225척)로, 층마다 일본·당·말갈 같은 이웃 나라를 누른다는 뜻이 있었다. 신라와 고려 동안 여섯 번 수리하거나 다시 세웠고, 1238년 몽골 침입 때 불탔다. 지금은 64개의 주춧돌과 중심 주춧돌이 남아 있다.</p>
+  <figure>
+    <img src="photos/hwangnyongsa-site.jpg" width="1920" height="1440" loading="lazy" alt="건물 없이 넓게 펼쳐진 황룡사지 터와 멀리 보이는 산">
+    <figcaption>황룡사지. 건물은 없고 넓은 터가 산 아래까지 펼쳐진다.
+      <span class="credit">사진: あばさー · 퍼블릭 도메인 · 2016</span></figcaption>
+  </figure>
+  <div class="pair">
+    <figure>
+      <img src="photos/hwangnyongsa-site2.jpg" width="1920" height="1277" loading="lazy" alt="황룡사지 안내 표지판과 터 옆으로 난 보행로">
+      <figcaption>황룡사지 안내 표지판과 터 옆 보행로.
+        <span class="credit">사진: riNux · CC BY-SA 2.0 · 2006</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/hwangnyongsa-site3.jpg" width="1920" height="1440" loading="lazy" alt="황룡사지 건물터. 낮은 석재와 계단 모양이 땅에 남아 있다">
+      <figcaption>황룡사지 건물터. 낮은 석재와 계단 모양이 남아 있다.
+        <span class="credit">사진: あばさー · 퍼블릭 도메인 · 2016</span></figcaption>
+    </figure>
+  </div>
+
+  <h4 style="margin:0.5rem 0 0;font-family:var(--font-head);">발굴, 복원 논의, 현재</h4>
+  <p class="col">1976~1983년 발굴로 경역과 건물터가 확인되었다. 강당터 북쪽에서 나온 치미(지붕 장식 기와)는 높이 약 180cm로 국내에서 가장 큰 것이라고 한다 <span class="tag">확인</span>. 황룡사 9층 목탑 복원은 2008년과 2013년 보도에 ‘2015년 착공, 2025년까지’ 같은 구상이 나왔으나, 당시에도 탑의 모양을 알 증거가 거의 없다는 지적이 있었고 가상현실 같은 디지털 복원을 대안으로 보는 연구도 나왔다. 실물 복원의 현재 상태는 이번에 확인하지 못했다 <span class="tag">확인 필요</span>. 대신 2022년 6월 문화재청이 중문·회랑·남문 건물지 기단 복구와 남쪽광장(너비 50m, 길이 500m) 정비 계획을 승인했고, 이후 탑지·금당·강당 기단도 복구할 계획이라고 밝혔다. 2025년 8월에는 중금당 복원 연구 학술대회가 열렸다.</p>
+  <p class="col">황룡사역사문화관은 터 옆에서 9층 목탑의 10분의 1 크기 모형, 3D 영상, 발굴 유물 전시를 갖춘 시설이다 <span class="tag">확인 필요</span>. 발굴 50주년 특별전(2026년 6월 11일~10월 11일)에서는 「황룡사 찰주본기」를 포함한 322점이 공개되었으나 지금은 끝났다.</p>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>9층 목탑의 연도는 자료마다 다르다. 대백과 ‘황룡사’ 항목은 643년에 세웠다고 적고, ‘구층목탑’ 항목은 643년 착수·645년 완성으로 정리하며, 다른 자료는 645년 완성이라 한다. 이 자료는 “643년 착수, 645년 완성”으로 썼다. 높이도 약 80m(대백과)와 82m 추정(언론)으로 다르니 “80m 안팎”이라고 말한다. 대백과 ‘황룡사’ 항목은 698년에 벼락으로 탑이 피해를 입어 여러 번 수리했다고도 적는다. 탑이 누르는 나라의 이름은 자료마다 달라 “일본·당·말갈 같은 이웃 나라”까지만 말한다.</p>
+  </div>
+
+  <h3 id="s3-5">주제 5. 분황사 모전석탑: 남은 탑</h3>
+  <p class="col">분황사는 634년 선덕여왕 때 세워졌고, 황룡사 바로 옆에 있다. 모전석탑은 돌을 벽돌 모양으로 잘라 쌓은 탑이다. 회색 안산암을 작은 벽돌 크기로 다듬어 쌓았고, 높이는 9.3m, 기단은 한 변 약 13m다. 현재는 3층까지 남았다. 기단 네 모퉁이에는 화강암 사자상이 있고(수컷 2마리, 암컷 2마리), 탑 4면에 감실(작은 방)을 내어 입구 양쪽에 인왕상 8구를 세웠다. 감실 안의 머리 없는 불상은 원래 자리의 것이 아니다.</p>
+  <p class="col">건립 연도는 634년 창건과 함께라고 보지만, 여러 차례 보수되어 원형이 얼마나 남았는지는 알 수 없다. 1915년 일본인들이 해체·수리했고 지금 모습은 그때 상태를 따라 복원한 것이다. 이때 2층과 3층 사이에서 사리 장치가 나왔는데 함께 든 옛 돈을 근거로 고려 숙종~예종 때 만든 것으로 보는 견해도 있다. 『동경잡기』에 ‘분황사 9층탑’이라 적혀 있으나 대백과는 이를 그대로 믿을 근거는 없다고 하고, 본래 5층 이상이었다는 견해도 있다 <span class="tag">확인</span>.</p>
+  <figure>
+    <img src="photos/bunhwangsa-pagoda.jpg" width="1920" height="1280" loading="lazy" alt="분황사 모전석탑 전경">
+    <figcaption>분황사 모전석탑. 벽돌처럼 쌓은 3층의 탑이다.
+      <span class="credit">사진: Black207 · CC BY-SA 4.0 · 2007</span></figcaption>
+  </figure>
+  <figure>
+      <img src="photos/bunhwangsa-guardian.jpg" width="1280" height="854" loading="lazy" alt="탑 감실 입구 양쪽에 선 인왕상">
+      <figcaption>감실 입구를 지키는 인왕상(금강역사).
+        <span class="credit">사진: Junho Jung · CC BY-SA 3.0 · 2009</span></figcaption>
+    </figure>
+  <p class="col"><strong>원효와 자장.</strong> 분황사에는 자장과 원효가 머물렀고, 원효가 이곳에서 『화엄경소』 등을 지었다고 전한다. 경내에는 원효에게 고려 때 화쟁국사 시호를 내리고 세운 비의 받침돌(화쟁국사비부)이 남아 있다(경상북도 유형문화유산). 탑 자체가 원효와 직접 관련된다는 근거는 없다. 보광전의 약사여래입상은 경상북도 문화유산자료다.</p>
+
+  <h3 id="s3-6">주제 6. 자장으로 잇는 통도사</h3>
+  <p class="col">자장은 황룡사 9층 목탑을 건의한 승려이고, 부산 근교 통도사에서는 643년 당나라에서 불사리와 가사를 가져와 절을 세운 창건주로 나온다. 황룡사 탑이 643년에 시작된 때와 통도사의 창건 시기가 맞물려, 두 곳을 함께 가는 손님에게는 “같은 해, 같은 사람이 한 곳에서는 탑을, 한 곳에서는 사리를 모셨다”고 이어 줄 수 있다. 통도사 편에서 더 읽는다.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">박물관 → 황룡사역사문화관·황룡사지 → 분황사 순서를 기본으로 가정했다. 세 곳 사이 이동은 걸어서 갈지 차로 갈지 출장 전에 지도로 확인한다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 박물관 마당: 성덕대왕신종</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 마당의 큰 종, 몸통의 당좌와 비천상, 새겨진 명문.</li>
+    <li><strong>이어지는 이야기:</strong> 771년 완성과 내력, 에밀레 설화와 사실의 구분(3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “이 종을 쓴 절은 어땠을까요? 신라에서 가장 큰 절 황룡사 이야기는 안에서 먼저 유물로 만나고 가겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 신라역사관</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 신라의 건국부터 멸망까지의 흐름, 금관(전시 여부는 확인 필요).</li>
+    <li><figure><img src="photos/silla-history-hall.jpg" width="2400" height="1800" loading="lazy" alt="신라역사관 건물과 앞 광장"><figcaption>신라역사관 외관.<span class="credit">사진: あばさー · 퍼블릭 도메인 · 2016</span></figcaption></figure></li>
+    <li><strong>이어지는 이야기:</strong> 금관 6점 특별전과 국보·보물 구분(3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “금관이 땅속 무덤에서 나왔다면, 다음은 땅 위에 있던 절터 유물입니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 신라미술관 2층·월지관·옥외전시</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 황룡사·분황사 출토 사리기·기와·전돌(불교사원실), 월지에서 나온 왕실 유물, 마당의 석조 유물.</li>
+    <li><strong>이어지는 이야기:</strong> 월지관은 월성 편으로, 사리 장치는 9층 목탑 이야기로(3절 주제 3·4).</li>
+    <li><strong>다음 자리로:</strong> “이제 이 유물이 나온 자리, 황룡사 터로 가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 황룡사역사문화관</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 9층 목탑의 10분의 1 모형, 3D 영상, 발굴 유물, 창밖의 황룡사지 <span class="tag">확인 필요</span>.</li>
+    <li><strong>이어지는 이야기:</strong> 목탑의 높이·건립 경위·소실(3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “모형은 10분의 1입니다. 실제 탑이 서 있던 자리를 밟아 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 황룡사지</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 건물 없는 넓은 터, 목탑 터의 주춧돌, 금당터의 큰 돌 대좌.</li>
+    <li><strong>이어지는 이야기:</strong> 553년 창건, 신라삼보, 645년 9층탑, 1238년 소실, 복원 논의(3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “같은 선덕여왕 때 세운 다른 탑이 바로 옆에 남아 있습니다. 걸어가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 분황사 모전석탑</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 벽돌처럼 쌓은 3층 탑, 기단의 사자상, 감실의 인왕상, 경내 우물.</li>
+    <li><strong>이어지는 이야기:</strong> 634년 창건, 1915년 수리, 원효와 자장(3절 주제 5·6).</li>
+    <li><strong>마무리:</strong> “종은 소리로, 황룡사는 터로, 분황사는 탑으로 남았습니다. 신라 사람들의 믿음이 세 가지 모양으로 이어져 온 셈입니다.”</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “성덕대왕신종에 붙은 아기 설화는 어디까지가 사실이고, 황룡사 9층 목탑이 사라진 터에서 우리는 신라의 무엇을 읽을 수 있을까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>종은 경덕왕이 시작하고 혜공왕이 771년 완성한 실제 유물이다. 아기를 쇳물에 넣었다는 에밀레 이야기는 설화이고, 성분 조사에서 인은 검출되지 않았다고 설명한다. 황룡사는 553년 착공한 신라 최대의 절로, 645년 자장의 건의로 높이 약 80m의 9층 목탑이 완성되었지만 1238년 몽골 침입으로 불탔다. 지금은 주춧돌과 대좌가 남아 있고, 같은 시기에 세운 분황사 모전석탑은 3층만 남아 서 있다. 터와 탑을 보며 신라가 불교로 나라를 지키려 했던 마음을 읽을 수 있다. (근거: 2절, 3절 주제 1·4·5)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“박물관 마당의 이 큰 종은 771년에 만든 성덕대왕신종입니다. 흔히 에밀레종이라 불러 아기를 쇳물에 넣었다는 이야기가 유명한데, 그건 설화입니다. 오늘은 이 종과, 이 종이 만들어진 시대 신라의 가장 큰 절 황룡사, 그리고 그 곁에 남은 분황사 탑까지 걸으며 신라 사람들이 무엇을 세우고 무엇을 잃었는지 보겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“여기는 신라 천 년의 중심 경주입니다. 박물관 마당의 종은 경덕왕이 아버지 성덕왕을 기리려고 시작했지만 완성을 보지 못했고, 아들 혜공왕이 771년에 끝냈습니다. 무게는 18.9톤입니다. <span class="tag">줄일 때 생략</span> 아기를 쇳물에 넣었다는 이야기는 설화입니다. 사람을 넣으면 종이 깨지고, 성분을 조사했을 때 인 성분이 나오지 않았다고 합니다.</p>
+    <p>이 종이 선 도시에서 가장 큰 절이 황룡사였습니다. 553년 진흥왕이 새 궁궐 터에 황룡이 나타났다 하여 절로 바꿨고, 574년에는 높이 1장 6척의 금동 불상 장륙존상을 만들었습니다. 645년에는 자장의 건의로 9층 목탑이 완성됐습니다. 높이가 약 80미터이고, 층마다 이웃 나라를 누른다는 뜻이 있었다고 합니다. <span class="tag">줄일 때 생략</span> 백제의 장인 아비지가 기술을 맡았습니다.</p>
+    <p>이 탑과 장륙존상은 1238년 몽골 침입 때 절 전체와 함께 불탔습니다. 지금 보이는 것은 넓은 터와 주춧돌, 불상이 앉았던 돌 대좌뿐입니다. 박물관이 이 터에서 발굴한 유물을 보관하고, 2022년부터는 건물터의 기단을 복구하는 정비가 추진되고 있습니다. <span class="tag">줄일 때 생략</span> 탑을 다시 세울지는 아직 논의 중입니다.</p>
+    <p>바로 옆 분황사에는 634년에 세운 모전석탑이 있습니다. 돌을 벽돌처럼 잘라 쌓은 탑으로 지금은 3층이 남았습니다. 원효가 머물며 책을 썼다고 전하는 절입니다. 종은 소리로, 황룡사는 터로, 분황사는 탑으로 신라가 남아 있습니다.”</p>
+  </div>
+
+  <h3 id="s5-4">현장에서 한마디</h3>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디</strong></p>
+    <p>“여기가 높이 80미터쯤 되는 나무 탑이 서 있던 자리입니다. 지금 이 넓은 땅 전체가 절 안이었고, 저쪽 주춧돌 하나하나가 탑을 받치던 자리입니다.”</p>
+  </div>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디</strong></p>
+    <p>“이 탑은 돌인데 벽돌처럼 쌓았죠? 모전석탑이라고 부릅니다. 원래 몇 층이었는지는 확실하지 않고, 지금은 3층만 남았습니다.”</p>
+  </div>
+
+  <h3 id="s5-5">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>에밀레종의 아기 이야기는 사실인가요?</td><td>설화입니다. 성분 조사에서 인이 나오지 않았고, 사람을 넣으면 종이 깨진다는 지적이 있습니다.</td><td>그럼 누가 지어냈나? → 일본인이 만들었다는 주장이 있으나 1895년 미국인 알렌의 소개 기록이 있어 일본인 창작은 아니라는 글이 있다. 조선 후기에 불교를 낮추려 만들었다는 추정도 있으나 입증된 사실은 아니다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>종 이름이 왜 여러 개인가요?</td><td>공식 이름은 성덕대왕신종, 처음 걸린 절 이름으로 봉덕사종, 설화에서 에밀레종입니다.</td><td>종은 어디를 거쳤나? → 봉덕사 → 영묘사(1460) → 박물관(1915) → 지금의 박물관 마당.</td></tr>
+        <tr><td>황룡사 탑은 왜 복원하지 않나요?</td><td>탑의 정확한 모양을 알 증거가 거의 없다는 지적이 있고, 실물 복원 대신 디지털 복원을 대안으로 보는 의견도 있습니다.</td><td>지금 무엇을 하나? → 2022년 중문·회랑 기단 복구와 남쪽광장 정비 계획이 승인되었고, 이후 탑지·금당·강당 기단도 복구할 계획이다. 실물 복원 현황은 확인하지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>황룡사 탑은 얼마나 높았나요?</td><td>약 80미터로 봅니다(225척).</td><td>다른 수치는? → 82m 추정이라는 보도도 있어 “80미터 안팎”으로 말한다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>분황사 탑은 원래 몇 층이었나요?</td><td>확실하지 않습니다. 지금은 3층이고, 기록에는 9층이라 되어 있으나 믿기 어렵다고 하며, 본래 5층 이상이라는 견해도 있습니다.</td><td>왜 모전석탑이라 하나? → 돌을 벽돌 모양으로 잘라 쌓아서 벽돌탑(전탑)을 본뜬 모양이기 때문이다.</td></tr>
+        <tr><td>원효가 이 탑을 세웠나요?</td><td>아닙니다. 원효는 분황사에 머물며 책을 썼다고 전하지만, 탑 자체가 원효와 관련된다는 근거는 없습니다.</td><td>탑은 언제? → 634년 창건과 함께라고 보나, 여러 차례 보수되어 원형이 얼마나 남았는지 알 수 없다.</td></tr>
+        <tr><td>금관은 어디서 볼 수 있나요?</td><td>2025년 특별전에서 6점이 모였으나 2026년 2월 끝났습니다.</td><td>지금은? → 상설 전시 금관은 확인하지 못했다. 방문 전 누리집을 본다 <span class="tag">확인 필요</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">박물관 90분, 황룡사지·역사문화관 60분, 분황사 30분을 합쳐 3시간(이동 제외)을 가정한다. 지점별 시간은 가정이다. 상설 전시관 해설 시간과 휴관은 방문일마다 달라진다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 3시간(가정)</th><th scope="col">20분 단축, 2시간 40분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③(90분) → ④→⑤(60분) → ⑥(30분)</td><td>①종 → ②신라역사관은 하이라이트만, ③ 생략 → ④ 생략하고 ⑤황룡사지 → ⑥분황사</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>⑤ 황룡사지 목탑 터에서</td><td>⑤ 황룡사지에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>월지관, 옥외전시, 장륙존상 재료 전설, 복원 논의, 원효 화쟁국사비</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>역사·신라</td><td>② 신라역사관, ⑤ 황룡사지</td><td>553년 창건과 645년 9층탑, 1238년 소실, 금관 특별전</td></tr>
+        <tr><td>불교·종교</td><td>⑤ 황룡사지, ⑥ 분황사</td><td>장륙존상, 자장과 원효, 통도사와의 연결</td></tr>
+        <tr><td>설화·이야기</td><td>① 종 앞</td><td>에밀레 설화와 사실의 구분, 종의 내력</td></tr>
+        <tr><td>사진·풍경</td><td>⑤ 황룡사지, ⑥ 분황사 모전석탑</td><td>넓은 터, 벽돌 모양 3층 탑, 사자상·인왕상</td></tr>
+        <tr><td>어린이 동반</td><td>① 종, ④ 황룡사역사문화관 3D 영상</td><td>9층 탑 모형 크기 비교, 설화는 짧게 <span class="tag">확인 필요</span>(박물관 어린이박물관은 임시 휴관 중)</td></tr>
+        <tr><td>오래 걷기 힘든 손님</td><td>① 마당 종, ② 신라역사관 실내</td><td>실내 위주 일정, 황룡사지는 입구 전망으로 대체</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">부산에서 가는 길, 하차·대기·재집결·우천</h3>
+  <ul class="col">
+    <li>부산에서 경주는 KTX(신경주역)로 약 30분이라는 시간표 정보가 있다. 신경주역에서 박물관·황룡사지까지의 이동 방법은 확인하지 못했다 <span class="tag">확인 필요</span>. 자동차·시외버스 시간도 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+    <li>대형버스 승하차와 주차 위치는 박물관·역사문화관·분황사 모두 사전에 확인한다 <span class="tag">확인 필요</span>. 황룡사역사문화관 주차는 무료라는 정보가 있다.</li>
+    <li>박물관은 실내 전시가 많아 우천에 적합하고, 황룡사지·분황사는 야외라 우산·모자·물을 준비시킨다.</li>
+    <li>박물관 입구 종 앞은 단체 사진 장소가 된다. 재집결은 종 앞이 쉽다(가정).</li>
+    <li>화장실·식사 장소는 이번 조사에서 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <p class="col">확인일은 모두 2026년 12월 10일이다. 확인처는 각 줄에 적었다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">국립경주박물관</th><td>10:00~18:00, 3~10월 토요일은 20:00까지, 입장 마감은 30분 전. 휴관 1월 1일·설날·추석, 3·6·9·12월 둘째 월요일(상설 전시관만. 옥외전시는 개방). 2026년 12월 14일은 상설전시관 휴관. 확인처: 국립경주박물관 누리집. 경주시 웹진은 ‘3~12월 토요일 21:00까지’로 달라 누리집을 따랐다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">박물관 요금</th><td>누리집에서 확인하지 못했다. 상설 전시는 무료라는 검색 정보가 있다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">박물관 주소·문의</th><td>경북 경주시 일정로 186, 054-740-7500. 확인처: 국립경주박물관 누리집</td></tr>
+        <tr><th scope="row">박물관 어린이박물관</th><td>2025년 7월 1일부터 시설 개선을 위해 임시 휴관 중(누리집 공지). 해설 시간은 2026년 12월 1일부터 바뀌었다</td></tr>
+        <tr><th scope="row">황룡사역사문화관</th><td>주소 경주시 임해로 64-19. 평일 09:00~18:00, 주말·공휴일 4~10월 09:00~19:00·11~3월 09:00~18:00, 입장 마감 30분 전. 휴관 1월 1일·설날·추석. 성인 3,000원(단체 2,000원), 군인·중고생 2,000원, 어린이 1,500원, 6세 이하·65세 이상 무료. 054-777-6862. 확인처: K-TRIP TIPS(갱신 2026-11-12, 공식 사이트가 아님) <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">황룡사지</th><td>터 본체의 개방 시간과 입장료는 확인하지 못했다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">분황사</th><td>경주시 분황로 94-11, 무료, 4~10월 09:00~17:30·11~3월 09:00~17:00, 연중무휴, 054-742-9922. 확인처: K-TRIP TIPS(갱신 2026-11-11, 공식 사이트가 아님). 다른 사이트는 시간을 다르게 안내한다 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <p class="col">공식 영문 표기를 국가유산청·박물관 영문 자료에서 확인하지 못한 항목은 설명용 영어로 적고 <span class="tag">확인 필요</span>를 붙였다.</p>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>국립경주박물관</td><td>Gyeongju National Museum</td></tr>
+        <tr><td>신라역사관 · 신라미술관 · 월지관</td><td>Silla History Hall · Silla Art Museum · Wolji Hall (museum site)</td></tr>
+        <tr><td>옥외전시</td><td>Outdoor Exhibition</td></tr>
+        <tr><td>신라천년보고</td><td>Silla Millennium Storage</td></tr>
+        <tr><td>성덕대왕신종</td><td>Divine Bell of King Seongdeok the Great (also called the Emille Bell) <span class="tag">확인 필요</span></td></tr>
+        <tr><td>비천상</td><td>Relief of flying apsaras <span class="tag">확인 필요</span></td></tr>
+        <tr><td>금관</td><td>Gold crown</td></tr>
+        <tr><td>황룡사지</td><td>Hwangnyongsa Temple Site</td></tr>
+        <tr><td>황룡사 9층 목탑</td><td>Nine-story Wooden Pagoda of Hwangnyongsa Temple <span class="tag">확인 필요</span></td></tr>
+        <tr><td>장륙존상</td><td>Sixteen-foot Buddha triad (jangnyuk) <span class="tag">확인 필요</span></td></tr>
+        <tr><td>분황사</td><td>Bunhwangsa Temple</td></tr>
+        <tr><td>분황사 모전석탑</td><td>Stone Pagoda built in the style of a brick pagoda at Bunhwangsa <span class="tag">확인 필요</span></td></tr>
+        <tr><td>국보 · 사적 · 보물</td><td>National Treasure · Historic Site · Treasure</td></tr>
+        <tr><td>치미</td><td>Chimi (ornamental roof-end tile)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 성덕대왕신종은 누가 시작하고 누가 언제 완성했나?</summary>
+    <p>경덕왕이 아버지 성덕왕을 위해 시작했고, 아들 혜공왕이 771년에 완성했다. 무게는 18.9톤이다. (근거: 2절, 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>2. 에밀레 설화는 왜 사실로 보지 않는가?</summary>
+    <p>성분 조사에서 인이 검출되지 않았고, 사람을 쇳물에 넣으면 종이 깨진다는 지적이 있으며, 자비를 말하는 불교의 종과도 맞지 않는다. 설화는 종 제작이 어려웠다는 뜻으로 전한다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>3. 황룡사의 창건과 장륙존상, 9층 목탑 연도를 순서대로 말해 보자.</summary>
+    <p>553년 착공(569년 완성), 574년 장륙존상 완성, 643년 착수·645년 9층 목탑 완성. 1238년 몽골 침입 때 모두 불탔다. (근거: 2절, 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>4. 황룡사 터에 지금 남은 것과 그곳의 정비는?</summary>
+    <p>주춧돌(64개와 중심 주춧돌), 금당터의 대좌. 1976~1983년 발굴로 1탑 3금당 배치가 밝혀졌고, 2022년 건물지 기단 복구와 남쪽광장 정비 계획이 승인되었다. 탑 실물 복원 현황은 확인 필요. (근거: 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>5. 분황사 모전석탑의 특징과 층수에 대한 논의는?</summary>
+    <p>634년 창건과 함께 세웠다고 보며, 안산암을 벽돌 모양으로 다듬어 쌓았다. 높이 9.3m, 현재 3층, 기단 모퉁이에 사자상 4마리, 감실에 인왕상 8구. 원래 층수는 확실하지 않다. 1915년 해체·수리해 지금 모습이 되었다. (근거: 3절 주제 5)</p>
+  </details>
+  <details class="col">
+    <summary>6. 자장은 황룡사와 통도사에서 각각 무엇을 했나?</summary>
+    <p>황룡사에서는 9층 목탑을 건의했고, 통도사에서는 당나라에서 가져온 불사리를 모셔 절을 세웠다. (근거: 3절 주제 4·6)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문의 노란 상자와 <span class="tag">확인</span> 표시에 적었다. 6절 운영 정보의 확인처는 그 표의 줄마다 적었다. 주장별 출처는 같은 폴더의 research-notes.md에 있다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>성덕대왕신종 제작 경위, 명문, 국보 지정, 이전 내력</td><td><a href="https://encykorea.aks.ac.kr/Article/E0029268">한국민족문화대백과사전 ‘성덕대왕신종’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0023825">‘봉덕사’</a></td></tr>
+        <tr><td>에밀레 설화 평가, 성분, 크기·무게</td><td><a href="https://www.segye.com/newsView/20170314002695">세계일보 2017. 3. 14.</a> · <a href="https://www.imaeil.com/page/view/2008100406491137017">매일신문(설화 기원 논란)</a></td></tr>
+        <tr><td>황룡사 창건, 장륙존상</td><td><a href="https://encykorea.aks.ac.kr/Article/E0065126">대백과 ‘황룡사’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0065129">‘황룡사 장륙존상’</a></td></tr>
+        <tr><td>9층 목탑 높이·건립·소실, 발굴</td><td><a href="https://encykorea.aks.ac.kr/Article/E0065127">대백과 ‘황룡사 구층목탑’</a></td></tr>
+        <tr><td>2022년 기단 복구·남쪽광장 정비</td><td><a href="https://m.korea.kr/briefing/pressReleaseView.do?newsId=156509957">문화재청 보도자료(2022. 6. 2.)</a></td></tr>
+        <tr><td>황룡사지 발굴 50주년 특별전</td><td><a href="https://mobile.newsis.com/view/NISX20260611_0003665691">뉴시스(2026. 6. 11.)</a></td></tr>
+        <tr><td>목탑 복원 논의</td><td><a href="https://m.go.seoul.co.kr/news/2013/10/19/20131019009012">서울신문(2013. 10. 19.)</a></td></tr>
+        <tr><td>분황사 모전석탑</td><td><a href="https://encykorea.aks.ac.kr/Article/E0024896">대백과 ‘경주 분황사 모전석탑’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0024898">‘분황사 화쟁국사 비부’</a></td></tr>
+        <tr><td>박물관 전시 구성, 관람 안내, 휴관</td><td><a href="https://gyeongju.museum.go.kr">국립경주박물관 누리집</a> · <a href="https://www.gyeongju.go.kr/webzine/GJstory/vol166/html/post/5054.html">경주시 웹진 vol.166</a></td></tr>
+        <tr><td>신라 금관 특별전</td><td><a href="https://www.hankyung.com/article/2025112303661">한국경제(2025. 11. 23.)</a> · <a href="https://mobile.newsis.com/view/NISX20260211_0003511306">뉴시스(2026. 2. 11.)</a></td></tr>
+        <tr><td>황룡사역사문화관, 분황사 운영</td><td><a href="https://www.ktriptips.com/kor/culture/2760939">K-TRIP TIPS ‘황룡사역사문화관’</a> · <a href="https://www.ktriptips.com/kor/tourspot/317503">‘분황사’</a> (공식 사이트가 아니라 방문 전 확인 필요)</td></tr>
+        <tr><td>자장·통도사 연결</td><td>같은 교육자료 모음의 통도사 편(tongdosa-guide.html)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다. 장륙존상과 황룡사역사문화관은 이용할 수 있는 사진을 구하지 못했다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>성덕대왕신종(머리 사진)</td><td>JaykateChang</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EC%84%B1%EB%8D%95%EB%8C%80%EC%99%95_%EC%8B%A0%EC%A2%85.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>성덕대왕신종 비천상</td><td>Josep Panadero</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Apsara_relief._Bell_of_King_Seongdeok.National_Museum_of_Gyeongju.Korea.2018.P1410600.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>국립경주박물관 외관</td><td>Christophe95</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Gyeongju_National_Museum_in_2018.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>신라역사관 외관</td><td>あばさー (Abasaa)</td><td>퍼블릭 도메인</td><td><a href="https://commons.wikimedia.org/wiki/File:Gyeongju_National_Museum_Silla_History_Gallery.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>월지관 외관</td><td>あばさー (Abasaa)</td><td>퍼블릭 도메인</td><td><a href="https://commons.wikimedia.org/wiki/File:Gyeongju_National_Museum_Wolji_Gallery.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>황남대총 금관</td><td>xcoldricex</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Gold_crown_from_Hwangnam_Daechong.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>천마총 금관</td><td>국립중앙박물관</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EC%B2%9C%EB%A7%88%EC%B4%9D_%EA%B8%88%EA%B4%80.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>옥외전시 석조 유물</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Sculpture_of_tortoises.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>황룡사지 전경</td><td>あばさー (Abasaa)</td><td>퍼블릭 도메인</td><td><a href="https://commons.wikimedia.org/wiki/File:Hwangnyongsa_Temple_Site_01.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>황룡사지 표지판과 보행로</td><td>riNux</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Korea-Gyeongju-Hwangnyongsa-01.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>황룡사지 건물터</td><td>あばさー (Abasaa)</td><td>퍼블릭 도메인</td><td><a href="https://commons.wikimedia.org/wiki/File:Hwangnyongsa_Temple_Site_02.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>분황사 모전석탑</td><td>Black207</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Gyeongju_Bunhwangsa_Mojeonseoktap_shot_by_Black207_for_WLM_2016.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>탑 감실의 인왕상</td><td>Junho Jung</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Korea-Gyeongju-Bunhwangsa-Diamond_men-01.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 경주 국립경주박물관·황룡사지·분황사</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

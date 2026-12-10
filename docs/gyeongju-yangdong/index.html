@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="gyeongju-yangdong">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgsrf0t">
+<script src="../app/data.js?v=mxgsrf0t" defer></script>
+<script src="../app/app.js?v=mxgsrf0t" defer></script>
+<title>경주 양동마을·옥산서원 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 경주 양동마을·옥산서원 자료는 오륙도·DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">경주 양동마을·옥산서원</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="gyeongju-yangdong">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">손씨와 이씨 두 집안이 산자락의 골짜기마다 집을 앉혀 지금까지 이어 온 양동마을은 어떻게 세계유산이 되었고, 이 마을에서 자란 학자 이언적을 모신 옥산서원은 왜 서원철폐령에서도 살아남아 또 하나의 세계유산이 되었을까?</h1>
+  <p class="g-lede">머리 사진에서 마을 맨 앞의 낮은 돌담과, 그 너머 산자락 비탈에 층층이 올라앉은 지붕들이다. 기와지붕이 비탈 위쪽에, 작은 집이 아래쪽에 보이는지 눈으로 따라가 본다. 이 마을은 평지에 반듯하게 짠 것이 아니라 산의 능선과 골짜기에 집을 앉힌 마을이다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>2010년: 양동마을이 하회마을과 함께 「한국의 역사마을: 하회와 양동」으로 세계유산이 되었다.</span></summary></details></li><li><details><summary><span class="g-num soft">2</span><span>두 성씨: 월성(경주) 손씨와 여강 이씨.</span></summary><p>손소가 1457년 처가 마을에 자리 잡았고, 사위 이번이 이어 들어와 그 아들이 이언적이다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>勿자형: 설창산에서 뻗은 능선과 골짜기가 ‘勿’ 자 모양을 이루고, 집은 그 능선과 골을 따라 앉았다.</span></summary></details></li><li><details><summary><span class="g-num soft">4</span><span>네 고택: 서백당(손씨 종가), 무첨당·향단(이씨 쪽, 보물 411·412호), 관가정(보물 442호, 손중돈의 집).</span></summary></details></li><li><details><summary><span class="g-num soft">5</span><span>옥산서원: 1572년 이언적을 기려 세웠고, 1871년 서원철폐령에도 남은 47곳 중 하나이며, 2019년 세계유산이 되었다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 경주</p>
+  <h1>경주 양동마을·옥산서원<small>두 집안이 이어 온 세계유산 마을과, 그 마을이 낳은 학자를 모신 서원</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1920" height="1280" alt="낮은 돌담 너머 산자락 비탈에 기와집과 초가가 이어진 양동마을 전경">
+    <figcaption>양동마을 전경. 비탈을 따라 집이 자리 잡았다.
+      <span class="credit">사진: Mobius6 · CC BY 4.0 · 2024</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 설명이 달라 현장에서 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 정보다. 2026년 12월 10일 기준으로 썼다. 경주 일정의 다른 편은 불국사·석굴암, 월성 일대, 국립경주박물관·황룡사지 자료에서 다룬다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 두 성씨의 입향, 勿자형 지형과 집의 배치, 대표 고택, 이언적과 옥산서원의 이야기로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">양동마을은 경주 시내에서 동북쪽으로 약 20km 떨어진 강동면 양동리에 있다. 15세기에 월성(경주) 손씨와 여강(여주) 이씨가 터를 잡은 두 성씨의 집성촌이고, 2010년 안동 하회마을과 함께 유네스코 세계유산 「한국의 역사마을: 하회와 양동」으로 등재되었다. 옥산서원은 마을에서 자란 성리학자 회재 이언적(1491~1553)을 모신 서원으로, 2019년 유네스코 세계유산 「한국의 서원」 9곳 가운데 한 곳이다. 양동마을에는 지금도 주민이 살고 있어, 이 장소의 해설은 고택 구경과 함께 ‘남의 집 마을을 지나는 법’도 함께 안내하는 일이다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">양동마을</th><td>경북 경주시 강동면 양동리. 국가민속문화유산(1984. 12. 24. 지정, 옛 지정번호 중요민속자료 제189호), 474필지·969,115㎡</td></tr>
+        <tr><th scope="row">두 성씨</th><td>월성(경주) 손씨와 여강(여주) 이씨. 국가유산청·마을 공식 사이트는 ‘경주 손씨’로 적는다</td></tr>
+        <tr><th scope="row">세계유산</th><td>2010년 7월 31일(제34차 세계유산위원회, 브라질리아) 「한국의 역사마을: 하회와 양동」. 등재 기준 (iii)(iv)</td></tr>
+        <tr><th scope="row">대표 고택</th><td>서백당(손씨 종가, 국가민속문화유산), 무첨당(보물 제411호), 향단(보물 제412호), 관가정(보물 제442호). 보물 번호는 2021년 이후 새 체계에서 쓰지 않지만 현장 안내판·자료에는 남아 있다</td></tr>
+        <tr><th scope="row">옥산서원</th><td>경북 경주시 안강읍 옥산리. 사적(1967. 3. 8. 지정, 옛 지정번호 제154호), 면적 95,681㎡. 2019년 7월 6일 「한국의 서원」 등재</td></tr>
+        <tr><th scope="row">함께 볼 곳</th><td>독락당(보물 제413호). 이언적이 지은 별채로 옥산서원 맞은편 계곡에 있다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">마을의 시작 (15세기)</th></tr>
+        <tr><td class="year">1457</td><td>손소(1433~1484)가 처가인 류복하 집안 마을 양동에 정착. 몇 해 뒤 송첨(서백당)을 짓고 분가했다고 전한다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">15세기 후반</td><td>손소의 사위 이번(영일에서 옮겨 옴)이 양동에 들어와 살고, 그 아들 이언적이 태어남(1491)</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">조선 전기: 집과 서원</th></tr>
+        <tr><td class="year">1514</td><td>손중돈이 관가정을 짓고 손소의 신주를 모셨다고 전한다</td></tr>
+        <tr><td class="year">1532년 이후</td><td>이언적이 옥산리에 독락당을 지음(안채는 1516년이라는 자료도 있다) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1543경</td><td>향단 건립. 이언적이 경상도 관찰사로 부임할 때 중종이 어머니를 돌보도록 지어 주었다고 전한다</td></tr>
+        <tr><td class="year">1553</td><td>이언적 사망</td></tr>
+        <tr><td class="year">1572 · 1573</td><td>경주부윤 이제민이 유림과 옥산서원 창건(1572). 이듬해 ‘옥산’ 사액</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">서원의 시련</th></tr>
+        <tr><td class="year">1871</td><td>서원철폐령. 전국에서 47곳만 남기고 훼철. 옥산서원은 존속</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">보호와 세계유산</th></tr>
+        <tr><td class="year">1964</td><td>무첨당(제411호)·향단(제412호)·독락당(제413호) 보물 지정(11월 14일). 관가정(제442호)은 1966년 4월 11일</td></tr>
+        <tr><td class="year">1967 · 1970</td><td>옥산서원 사적 지정(3월 8일). 서백당 지정(12월 29일)</td></tr>
+        <tr><td class="year">1984. 12. 24.</td><td>양동마을 전체가 국가민속문화유산(당시 중요민속자료 제189호)으로 지정</td></tr>
+        <tr><td class="year">2010. 7. 31.</td><td>하회마을과 함께 세계유산 등재</td></tr>
+        <tr><td class="year">2019. 7. 6.</td><td>옥산서원 등 9곳 「한국의 서원」 세계유산 등재</td></tr>
+        <tr><td class="year">2022. 7.</td><td>옥산서원 무변루 보물 지정(28일 발표)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">1457~15세기 후반 처가에서 시작된 마을</h3>
+  <p class="col"><strong>무엇이:</strong> 손소가 처가를 따라 양동에 자리 잡았고, 이어 이번이 손소의 사위로 들어왔다. <strong>왜:</strong> 조선 전기에는 사위가 처가 마을에 들어가 사는 일이 흔했고, 처가의 재산을 물려받아 터전을 마련할 수 있었다. <strong>지금 남은 것:</strong> 마을 안의 손씨·이씨 두 갈래 종가와 고택. <strong>해설의 줄기:</strong> 양동은 ‘혼인으로 들어온 사위들이 일군 마을’이다. 하회가 새 터를 연 입향이라면 양동은 처가에 든 입향이다(3절 주제 2).</p>
+
+  <h3 id="s2-2">1514~1543 대표 고택이 들어서다</h3>
+  <p class="col"><strong>무엇이:</strong> 손씨 쪽에서는 서백당과 손중돈의 관가정, 이씨 쪽에서는 이언적의 향단과 무첨당이 중심 건물이 되었다. <strong>왜:</strong> 손중돈과 이언적이 이름난 벼슬아치·학자로 성장하면서 두 집안의 위상이 높아졌다. <strong>지금 남은 것:</strong> 보물 3채와 종가 서백당이 지금도 마을을 대표한다. 3절 주제 3.</p>
+
+  <h3 id="s2-3">1572~1871 서원이 서고, 사라지는 속에서 남다</h3>
+  <p class="col"><strong>무엇이:</strong> 이언적이 세상을 떠난 지 19년 뒤인 1572년 옥산서원이 섰고 이듬해 사액을 받았다. 1871년 서원철폐령으로 전국 서원이 정리될 때 옥산서원은 47곳 가운데 하나로 남았다. <strong>왜:</strong> 한 사람을 한 곳에서만 모신다는 ‘1인 1원’ 기준에 따라 예조가 도학·충절의 대표 서원을 골랐다. <strong>지금 남은 것:</strong> 전학후묘 배치의 서원 건물. 3절 주제 4~5.</p>
+
+  <h3 id="s2-4">1964~2022 보호와 세계유산</h3>
+  <p class="col"><strong>무엇이:</strong> 개별 고택이 먼저 보물이 되고(1964~66), 1984년 마을 전체가 지정되었으며, 2010년과 2019년에 두 번 세계유산에 오른다. <strong>지금 남은 것:</strong> 주민이 사는 채 보존되는 ‘살아 있는 마을’과 서원. 이 점이 관람 예절과 직결된다(6절).</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 勿자형 지형과 신분별 집의 자리</h3>
+  <p class="col">양동마을은 북쪽 설창산에서 뻗어 내린 능선과 골짜기 사이에 앉았다. 능선과 골이 갈라지는 모양이 한자 ‘勿(물)’ 자와 같다고 해서 勿자형 마을이라 한다. 그 골 하나하나에 집이 모여 있는 것이 이 마을의 구조다. 조선 후기 이후 지리지 『택리지』가 이곳을 살 만한 땅으로 꼽았다고 전한다.</p>
+  <p class="col">집의 자리는 신분과도 맞물린다. 양반의 기와집은 능선과 골의 높은 곳에, 초가는 낮은 쪽에 자리 잡는 것이 이 마을의 특징으로 설명된다. 그래서 고택에 오르는 것은 곧 마을의 위계를 거꾸로 걸어 올라가는 일이다. 향단은 勿자의 가장 앞쪽에, 서백당은 마을 안쪽 깊숙이 있다. 마을 사람들 사이에서는 손씨가 정자를 세우면 이씨가 맞은편에 정자를 세우는 식의 ‘기싸움’ 이야기도 전해진다(언론 소개 수준의 이야기로, 해설에서는 ‘전해진다’고 말한다).</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/well.jpg" width="1920" height="1280" loading="lazy" alt="마을 안 돌로 두른 우물과 나무 지붕">
+      <figcaption>마을 안 우물. 지금도 주민의 생활 공간이다.
+        <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/thatched.jpg" width="1920" height="1533" loading="lazy" alt="땔감이 쌓인 기와집 옆 골목과 작은 곳간">
+      <figcaption>마을 골목의 작은 집과 곳간.
+        <span class="credit">사진: Schölla Schwarz · CC BY 3.0 · 2011</span></figcaption>
+    </figure>
+  </div>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>위키백과는 1984년 지정 날짜를 12월 20일과 24일로 엇갈려 적는데, 국가유산포털은 1984. 12. 24.이다. 마을 전체 가옥 수는 출처마다 달라(UNESCO 자료 요약에 ‘149채’ 수치가 있으나 시점이 불분명하다) 단정하지 않고 “150채 안팎이라고 안내된다”는 식으로 말하되 방문 전에 마을 공식 사이트나 해설사에게 확인한다 <span class="tag">확인 필요</span>.</p>
+  </div>
+
+  <h3 id="s3-2">주제 2. 하회마을과 양동마을: 두 세계유산 마을의 비교</h3>
+  <p class="col">둘은 같은 날(2010. 7. 31.) 같은 이름으로 등재되었지만 만들어진 과정과 모양이 다르다. 한 쌍으로 안내하면 이해가 쉽다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col"></th><th scope="col">양동마을(경주)</th><th scope="col">하회마을(안동)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">성씨</th><td>월성(경주) 손씨 + 여강(여주) 이씨, 두 성씨</td><td>풍산 류씨 중심</td></tr>
+        <tr><th scope="row">마을이 생긴 방식</th><td>혼인으로 처가에 들어온 ‘처가입향’</td><td>새 터를 찾아 들어온 ‘개척입향’</td></tr>
+        <tr><th scope="row">지형</th><td>산자락의 능선·골짜기, 勿자형</td><td>낙동강이 마을을 휘감아 도는 물돌이(‘하회(河回)’라는 이름도 ‘물이 돌아 흐른다’는 뜻)</td></tr>
+        <tr><th scope="row">집이 앉은 모양</th><td>비탈을 따라 높낮이가 나뉜 배치</td><td>강과 부용대 절벽을 마주한 마을</td></tr>
+        <tr><th scope="row">국내 지정</th><td>국가민속문화유산(1984. 12. 24., 옛 중요민속자료 제189호)</td><td>국가민속문화유산(1984. 1. 14., 옛 중요민속자료 제122호)</td></tr>
+        <tr><th scope="row">대표 고택</th><td>서백당, 무첨당·향단·관가정</td><td>양진당(보물 제306호), 충효당(보물 제414호)</td></tr>
+        <tr><th scope="row">함께 볼 것</th><td>옥산서원·독락당(이언적)</td><td>하회별신굿탈놀이(국가무형문화재 제69호), 병산서원(「한국의 서원」)</td></tr>
+        <tr><th scope="row">세계유산</th><td colspan="2">「한국의 역사마을: 하회와 양동」 한 건으로 묶여 2010년 등재(기준 (iii)(iv)). 하회의 병산서원과 양동 쪽 옥산서원은 2019년 「한국의 서원」에도 올라 있다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">손님이 하회에 다녀왔다면 “하회는 한 집안이 새 땅을 열었고, 양동은 두 집안이 처가 땅에서 함께 키웠다”로 대비한다. 하회의 물돌이·가옥 수 등 하회 쪽 세부는 안동 편 자료에서 다시 확인한다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s3-3">주제 3. 양동의 대표 고택 네 채</h3>
+  <p class="col">서백당→무첨당→향단→관가정이 마을 공식 안내의 핵심 코스로 소개된다. 모두 사람이 사는 집이거나 주민이 관리하는 집이라, 안채는 비공개인 경우가 많다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">고택</th><th scope="col">지정</th><th scope="col">누구의 집인가</th><th scope="col">볼 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">서백당<br>(송첨종택)</th><td>국가민속문화유산(옛 제23호, 1970. 12. 29.)</td><td>손씨 종가. 손소가 지었다고 전한다</td><td>마을 안쪽 비탈의 집, 사랑채, 향나무(경북 기념물, 1974). 손중돈과 이언적이 태어난 곳으로 전한다</td></tr>
+        <tr><th scope="row">무첨당</th><td>보물 제411호(1964. 11. 14.)</td><td>이언적 종가(여강 이씨 대종가)의 별당</td><td>정면 5칸·측면 2칸, 가운데 대청 3칸과 양옆 온돌방, 누마루. 손님 접대와 독서의 공간</td></tr>
+        <tr><th scope="row">향단</th><td>보물 제412호(1964. 11. 14.)</td><td>이언적을 위해 중종이 지어 주었다고 전한다(1543년경)</td><td>양반 살림집으로는 드문 평면. 두 개의 작은 안마당을 사이에 둔 구성, 맞배지붕의 사랑채</td></tr>
+        <tr><th scope="row">관가정</th><td>보물 제442호(1966. 4. 11.)</td><td>손중돈(1463~1529)의 옛집, 손씨 쪽</td><td>사랑채와 안채가 ㅁ자형으로 이어진 집, 누마루 ‘관가정(觀稼亭)’ 현판, 마을 앞 들판 조망</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/seobaekdang.jpg" width="1920" height="1280" loading="lazy" alt="돌 축대 위에 앉은 서백당의 기와집과 나무">
+      <figcaption>서백당. 마을 안쪽 비탈의 손씨 종가.
+        <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/mucheomdang.jpg" width="1920" height="1280" loading="lazy" alt="높은 누마루와 대청이 이어진 무첨당 건물과 마당">
+      <figcaption>무첨당. 누마루와 대청이 이어진 이언적 종가의 별당.
+        <span class="credit">사진: Mobius6 · CC BY 4.0 · 2024</span></figcaption>
+    </figure>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/hyangdan.jpg" width="1920" height="1148" loading="lazy" alt="돌 기단 위에 길게 이어진 향단의 목조 건물 정면">
+      <figcaption>향단. 길게 이어진 건물 몸체가 특징이다.
+        <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/hyangdan2.jpg" width="1920" height="1280" loading="lazy" alt="향단의 처마와 지붕이 겹쳐 보이는 측면">
+      <figcaption>향단을 다른 각도에서 본 모습. 지붕이 겹쳐 보인다.
+        <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+    </figure>
+  </div>
+  <figure>
+    <img src="photos/gwangajeong.jpg" width="1920" height="1091" loading="lazy" alt="돌계단 위 대문과 담장이 이어진 관가정 입구">
+    <figcaption>관가정 입구. 계단을 올라 대문으로 들어간다.
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>서백당 이야기: 세 명의 현인</h4>
+    <p>풍수가가 이 터에서 세 명의 큰 인물이 나리라 예언했고, 손중돈과 이언적이 이 집에서 태어났다고 전한다. ‘세 번째 인물’이 누구인지는 자료에서 확인되지 않는 전설이다. 해설에서는 “전해지는 이야기”라고 말하고, 두 사람이 이 집에서 태어났다는 설명도 전승임을 밝힌다. 건립 연도는 경주시 자료 1454년, 다른 자료 1456·1457년, 한국민족문화대백과의 또 다른 전승 1484년으로 엇갈려 “15세기 중후반”으로 말한다 <span class="tag">확인</span>. 향나무 나이도 500~550년으로 자료마다 다르다 <span class="tag">확인</span>.</p>
+  </div>
+
+  <h3 id="s3-4">주제 4. 옥산서원: 이언적을 모신 서원</h3>
+  <p class="col">이언적(1491~1553)은 양동에서 자라 벼슬에 올랐고, 학문으로는 영남 성리학의 선구로 평가되며 ‘동방 5현’ 가운데 한 사람으로 꼽힌다. 옥산서원은 그를 기려 1572년(선조 5) 경주부윤 이제민이 유림과 뜻을 모아 세웠고, 이듬해 임금이 ‘옥산’ 편액을 내려(사액) 나라가 인정한 서원이 되었다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">건물</th><th scope="col">역할</th><th scope="col">알아 둘 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">역락문</th><td>외삼문(정문)</td><td>서원의 첫 문</td></tr>
+        <tr><th scope="row">무변루</th><td>문루. 2층</td><td>정면 7칸·측면 2칸, 1572년 창건 때 건물. 아래층은 출입문, 위층은 온돌방과 누마루. 2022년 보물 지정. 현판은 한호(석봉), 이름은 노수신이 지었다고 전한다. ‘풍월무변(風月無邊)’에서 따온 말</td></tr>
+        <tr><th scope="row">구인당</th><td>강당</td><td>정면 5칸·측면 2칸. 1839년 화재 뒤 다시 지었다고 한다</td></tr>
+        <tr><th scope="row">민구재·암수재</th><td>동재·서재</td><td>유생이 공부하며 지낸 방</td></tr>
+        <tr><th scope="row">체인묘</th><td>사당</td><td>이언적의 위패를 모신 곳. 강당 뒤에 두는 ‘전학후묘’ 배치</td></tr>
+        <tr><th scope="row">문집판각</th><td>책판 보관</td><td>1835년 건립. 문집 판목을 보관하는 건물이다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <figure class="portrait">
+      <img src="photos/mubyeonnu.jpg" width="1807" height="1920" loading="lazy" alt="붉은 기둥과 난간이 있는 2층 문루인 무변루">
+      <figcaption>무변루. 붉은 기둥의 2층 문루.
+        <span class="credit">사진: 작가 미상 · 공공저작물(PD-South Korea) · 연도 미상</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/bangak.jpg" width="1920" height="1351" loading="lazy" alt="주변 나무와 돌 기단 위에 선 문집판각 건물">
+      <figcaption>문집판각.
+        <span class="credit">사진: 작가 미상 · 공공저작물(PD-South Korea) · 연도 미상</span></figcaption>
+    </figure>
+  </div>
+  <figure>
+    <img src="photos/guindang.jpg" width="1629" height="786" loading="lazy" alt="기둥 사이로 보이는 구인당 강당 정면">
+    <figcaption>구인당. 서원의 강당. 기둥 사이로 본 모습.
+      <span class="credit">사진: 작가 미상 · 공공저작물(PD-South Korea) · 연도 미상</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>사진 이용 조건과 세계유산 범위에 대한 확인</h4>
+    <p>옥산서원 사진 3장은 Commons에 ‘공공저작물(PD-South Korea), 작가·연도 미상, 출처 한국저작권위원회 공유마당’으로 올라 있다. 이용 조건은 Commons 표기를 따랐다. 한국민족문화대백과는 옥산서원이 2010년 「한국의 역사마을」 등재 때 부속 건물로 포함되었다고 적지만, 양동마을 등재 구성 요소는 UNESCO 자료로 확인하지 못했다. 해설에서는 “2019년 한국의 서원 9곳 중 하나”로만 말한다 <span class="tag">확인 필요</span>.</p>
+  </div>
+
+  <h3 id="s3-5">주제 5. 서원철폐령에서 살아남다</h3>
+  <p class="col">서원은 선비가 공부하고 선현을 제사 지내는 사립 교육 기관이지만, 조선 후기에는 세금과 군역을 피하는 폐단과 세력 다툼의 근거지가 되기도 했다. 흥선대원군은 1864년부터 서원 실태를 조사하고 1868년 미사액 서원을 정리한 뒤, 1871년(고종 8) 사액서원까지 훼철하라는 명을 내렸다. 한 사람을 한 곳에서만 모신다는 ‘1인 1원’ 기준을 두고 그 밖의 서원은 모두 철폐했다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">남긴 곳</th><td>47곳. 묘 1, 원 26, 사 20으로 구성(한국민족문화대백과)</td></tr>
+        <tr><th scope="row">고른 기준</th><td>문묘에 모셔진 도학자와 관련된 곳, 충절의 대의가 있는 곳. 예조가 골랐다</td></tr>
+        <tr><th scope="row">옥산서원</th><td>이언적을 모신 서원으로 47곳 가운데 하나. 소수서원·도산서원·병산서원·도동서원 등도 이 가운데 거론된다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">그래서 「한국의 서원」 9곳은 서원철폐령을 이겨 낸 ‘남은 서원’이기도 하다. 9곳은 소수서원(영주), 남계서원(함양), 옥산서원(경주), 도산서원(안동), 필암서원(장성), 도동서원(대구 달성), 병산서원(안동), 무성서원(정읍), 돈암서원(논산)이다.</p>
+
+  <h3 id="s3-6">주제 6. 독락당: 이언적이 혼자 즐기던 집(짧게)</h3>
+  <p class="col">독락당(獨樂堂)은 이언적이 벼슬에서 물러나 고향에 내려와 지은 별채로, 옥산서원 맞은편 계곡 쪽에 있다(보물 제413호, 1964년 지정). 정면 4칸·측면 2칸의 팔작지붕 건물이고, 한쪽은 온돌방, 다른 쪽은 사랑대청이다. 집 옆 계곡의 정자 계정(溪亭)과, 임금이 내린 글을 보관했다는 어서각이 딸려 있다. 안채는 1516년, 나머지 건물은 1532년 이후라는 설명이 있다 <span class="tag">확인</span>. 독락당 내부는 사유·관리 상황에 따라 관람이 제한될 수 있다 <span class="tag">확인 필요</span>.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/dokrakdang.jpg" width="946" height="620" loading="lazy" alt="산을 배경으로 낮은 기와집이 모인 독락당 일대 전경">
+      <figcaption>독락당 일대 전경.
+        <span class="credit">사진: 문화체육관광부 · CC BY-SA 4.0 · 2019</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/gyejeong.jpg" width="604" height="401" loading="lazy" alt="계곡 물가 바위 위의 정자 계정">
+      <figcaption>계정. 계곡 물가의 정자.
+        <span class="credit">사진: 문화체육관광부 · CC BY-SA 4.0 · 2019</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">양동마을의 공식 핵심 코스(서백당 → 무첨당 → 향단 → 관가정)를 기본으로, 양동에서 옥산서원으로 옮겨 가는 흐름을 가정했다. 마을 안 고택의 실제 동선과 걷는 시간은 출장 전에 마을 안내도로 확인한다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 마을 입구·전망 자리</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 낮은 돌담 너머 산자락 비탈에 층층이 앉은 지붕. 높은 곳의 기와집과 낮은 곳의 작은 집.</li>
+    <li><strong>이어지는 이야기:</strong> 勿자형 지형과 신분별 배치(3절 주제 1), 두 성씨(2절).</li>
+    <li><strong>다음 자리로:</strong> “이 마을은 사위들이 처가에서 키운 마을입니다. 가장 안쪽의 손씨 종가부터 올라가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 서백당</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 비탈 높은 곳의 종가, 사랑 마당의 향나무.</li>
+    <li><strong>이어지는 이야기:</strong> 손소의 입향(2절), 손중돈과 이언적이 태어났다는 전승과 ‘세 명의 현인’ 이야기(3절 주제 3 노란 상자).</li>
+    <li><strong>다음 자리로:</strong> “여기서 태어난 이언적의 종가가 건너편 이씨 쪽에 있습니다. 무첨당으로 가 봅니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 무첨당</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 누마루와 대청이 이어진 별당, 넓게 열린 마당.</li>
+    <li><strong>이어지는 이야기:</strong> 보물 제411호, 이언적 종가의 별당(3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “다음은 이언적을 위해 임금이 지어 주었다고 전하는 집입니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 향단</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 돌 기단 위로 길게 이어진 몸체, 겹쳐 보이는 지붕.</li>
+    <li><strong>이어지는 이야기:</strong> 1543년경 중종이 이언적의 어머니를 돌보도록 지어 주었다는 전승, 勿자의 앞자리(3절 주제 1·3).</li>
+    <li><strong>다음 자리로:</strong> “이번에는 손씨 쪽, 손중돈의 집으로 갑니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 관가정</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 계단 위 대문, ㅁ자 사랑채·안채, 누마루에서 내다보이는 들판.</li>
+    <li><strong>이어지는 이야기:</strong> 청백리 손중돈, 1514년 건립 전승, 보물 제442호.</li>
+    <li><strong>다음 자리로:</strong> “양동에서 자란 이언적을 모신 서원으로 이동하겠습니다. 차로 옮겨 갑니다.” (이동 시간은 확인 필요)</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 옥산서원(역락문 → 무변루 → 구인당 → 체인묘)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 2층 문루 무변루, 그 안쪽의 강당 구인당, 맨 뒤 사당.</li>
+    <li><strong>이어지는 이야기:</strong> 1572년 창건·1573년 사액, 전학후묘 배치(3절 주제 4), 서원철폐령에서 살아남은 일(3절 주제 5).</li>
+    <li><strong>다음 자리로:</strong> “이언적이 직접 지은 집이 맞은편 계곡에 있습니다. 시간이 되면 독락당도 들러 봅니다.”</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 독락당(선택)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 계곡 물가의 정자 계정, 낮은 별채.</li>
+    <li><strong>이어지는 이야기:</strong> 이언적의 별채와 계정(3절 주제 6).</li>
+    <li><strong>마무리:</strong> “두 집안이 키운 마을에서 자란 한 학자의 이야기가 마을의 집과 서원에 모두 남아 있습니다.”</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “손씨와 이씨 두 집안이 산자락의 골짜기마다 집을 앉혀 지금까지 이어 온 양동마을은 어떻게 세계유산이 되었고, 이 마을에서 자란 학자 이언적을 모신 옥산서원은 왜 서원철폐령에서도 살아남아 또 하나의 세계유산이 되었을까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>양동마을은 손소가 1457년 처가 마을에 자리 잡고 사위 이번이 들어오면서 월성 손씨와 여강 이씨 두 집안이 勿자형 능선과 골에 집을 앉힌 마을이다. 서백당·무첨당·향단·관가정 같은 조선 전기 고택이 지금까지 남아, 2010년 하회마을과 함께 세계유산이 되었다. 마을에서 자란 이언적을 기려 1572년 세운 옥산서원은 ‘1인 1원’ 기준으로 47곳만 남긴 1871년 서원철폐령에도 존속했고, 2019년 「한국의 서원」 9곳의 하나로 세계유산이 되었다. (근거: 2절, 3절 주제 1·4·5)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여기는 두 집안이 산자락에 앉혀 600년 가까이 이어 온 마을입니다. 한 집안은 손씨, 한 집안은 이씨인데, 둘 다 처가 마을에 들어와서 이 마을을 키웠습니다. 지금도 주민이 사는 곳이라 조용히 걸어야 합니다. 높은 곳의 기와집과 낮은 곳의 작은 집이 어떻게 앉았는지 보면서 걸어 보겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“양동마을은 경주 시내에서 동북쪽으로 20km쯤 떨어진 마을입니다. 2010년에 안동 하회마을과 함께 세계유산이 되었습니다. 이 마을은 두 집안의 마을입니다. 월성 손씨의 손소가 1457년 처가 마을에 들어왔고, 그의 사위 이번이 이어 들어와 살았는데, 그 아들이 학자 이언적입니다. <span class="tag">줄일 때 생략</span> 하회가 새 땅을 연 마을이라면 양동은 처가에 든 사위들이 키운 마을이라는 점이 다릅니다.</p>
+    <p>마을을 위에서 보면 능선과 골짜기가 ‘勿’ 자 모양으로 갈라집니다. 이 골을 따라 집이 앉았고, 기와집은 높은 곳, 초가는 낮은 곳에 자리 잡았다고 설명합니다. 손님이 걸어 올라가는 길이 곧 옛 마을의 위계를 거슬러 오르는 길인 셈입니다.</p>
+    <p>대표 집은 네 채입니다. 손씨 종가 서백당, 이씨 쪽의 무첨당과 향단, 그리고 손중돈의 집 관가정입니다. 무첨당·향단·관가정이 보물입니다. <span class="tag">줄일 때 생략</span> 서백당은 세 명의 현인이 날 터라는 풍수 이야기가 전하는데, 손중돈과 이언적이 이 집에서 태어났다고 합니다.</p>
+    <p>이언적을 모신 옥산서원은 1572년에 세워졌습니다. 1871년 흥선대원군이 전국의 서원을 정리할 때 47곳만 남겼는데, 옥산서원이 그 가운데 하나입니다. 그래서 2019년 「한국의 서원」 9곳에 들어 두 번째 세계유산이 되었습니다. <span class="tag">줄일 때 생략</span> 옥산서원의 2층 문루 무변루는 2022년에 보물이 되었습니다.”</p>
+  </div>
+
+  <h3 id="s5-4">현장에서 한마디</h3>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디</strong></p>
+    <p>“이 집들에는 지금도 사람이 삽니다. 대문 안쪽과 안채는 주인의 허락 없이 들어가지 않고, 사진도 주민이 나오지 않게 찍어 주세요.”</p>
+  </div>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디</strong></p>
+    <p>“여기서 높은 쪽과 낮은 쪽 집을 눈으로 따라가 보세요. 집이 앉은 높이가 곧 그 집의 자리였다고 합니다.”</p>
+  </div>
+
+  <h3 id="s5-5">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>지금도 사람이 사나요?</td><td>네, 주민이 사는 마을입니다. 안채 등 사생활 공간은 열지 않는 집이 많고 반려동물·자전거는 들어갈 수 없습니다.</td><td>고택 안에 들어가도 되나? → 집마다 다르다. 개방 여부는 현장 안내와 주인의 뜻을 따른다(마을 공식 사이트·언론 안내) <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>하회마을과 뭐가 다른가요?</td><td>하회는 풍산 류씨가 낙동강 물돌이 땅에 새로 터를 연 마을이고, 양동은 손씨·이씨가 산자락에 처가입향으로 키운 마을입니다.</td><td>둘이 같이 등재된 이유는? → 조선 시대 양반 씨족 마을의 두 대표 사례여서 한 건으로 묶였다(UNESCO, 기준 (iii)(iv)).</td></tr>
+        <tr><td>勿자형이 무슨 뜻인가요?</td><td>설창산에서 뻗은 능선과 골짜기가 ‘勿’ 자처럼 갈라진다는 풍수 설명입니다.</td><td>‘勿’의 뜻은? → ‘~하지 말라’는 한자. 지형 모양을 가리키는 이름으로만 쓰인다.</td></tr>
+        <tr><td>서백당에서 누가 태어났나요?</td><td>손중돈과 이언적이 이 집에서 태어났다고 전해집니다.</td><td>세 번째 현인은? → 자료로 확인되지 않는 전설이다. “세 명이 나리라 했다”까지만 말한다.</td></tr>
+        <tr><td>이언적은 어떤 사람인가요?</td><td>양동에서 자란 조선 전기 학자(1491~1553)로, 영남 성리학의 선구이자 ‘동방 5현’으로 꼽힙니다.</td><td>옥산서원은 왜 이언적을? → 1572년 후학이 그를 기려 세웠고 1573년 임금이 ‘옥산’ 편액을 내렸다.</td></tr>
+        <tr><td>서원은 향교와 어떻게 다른가요?</td><td>서원은 선비들이 세운 사립 교육·제향 기관이고, 향교는 나라가 지방에 둔 관립 교육 기관입니다.</td><td>왜 철폐했나? → 서원이 지나치게 늘어 폐단이 생기자 1871년 ‘1인 1원’ 기준으로 47곳만 남겼다.</td></tr>
+        <tr><td>독락당은 세계유산인가요?</td><td>보물(제413호)이고 옥산서원 맞은편에 있습니다. 세계유산 구성 요소 여부는 확인하지 못했습니다.</td><td>어떻게 말하나? → “이언적이 지은 별채”까지만 말하고 세계유산 여부는 단정하지 않는다 <span class="tag">확인 필요</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>부산과 견줄 때(어울릴 때만)</h4>
+    <p>서원은 사립, 향교는 관립이라는 구분을 부산의 지방 교육 시설과 짧게 견주면 손님이 이해하기 쉽다. 부산 쪽 구체 사례는 이 자료에서 확인하지 않았으므로 해당 편 자료로 확인한 뒤 말한다 <span class="tag">확인 필요</span>.</p>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">양동마을 핵심 고택 네 채 + 옥산서원을 한 번에 도는 일정을 가정한다. 각 지점의 시간과 이동 시간은 가정이며 출장 전에 확인한다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 약 3시간 30분(가정)</th><th scope="col">20분 단축</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤(마을 약 1시간 40분) → 이동 → ⑥ 옥산서원(약 50분) → ⑦ 독락당(선택, 15분)</td><td>①②③⑤ 중심, 향단은 겉만 본다. 옥산서원은 무변루와 구인당 위주로 30분, 독락당은 생략</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>① 마을 전망 자리에서 勿자형과 두 성씨 중심으로</td><td>② 서백당에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>하회 비교, 세 명의 현인, 독락당, 무변루 보물 지정 이야기</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>건축·한옥</td><td>③ 무첨당, ④ 향단, ⑤ 관가정</td><td>누마루·대청의 구성, 향단의 드문 평면, 신분별 집의 높낮이</td></tr>
+        <tr><td>유교·학문</td><td>⑥ 옥산서원</td><td>이언적, 1인 1원과 서원철폐령, 전학후묘, 무변루의 ‘풍월무변’</td></tr>
+        <tr><td>사진·풍경</td><td>① 마을 전망 자리, ⑤ 관가정 누마루</td><td>勿자형 지형, 기와와 초가의 높이 차이</td></tr>
+        <tr><td>세계유산 여행</td><td>① 마을 전망 자리, ⑥ 옥산서원</td><td>2010년 하회와 함께, 2019년 한국의 서원, 두 마을 비교</td></tr>
+        <tr><td>걷기 어려운 손님</td><td>① 입구·전망 자리 중심</td><td>비탈과 계단이 많아 고택 일부만 오르고 나머지는 사진으로 대신한다(가정)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천</h3>
+  <ul class="col">
+    <li>양동마을 주차장 위치·대형버스 주차 가능 여부는 확인하지 못했다. 일부 자료는 무료 주차장이 있다고 적는다 <span class="tag">확인 필요</span>.</li>
+    <li>마을은 비탈과 돌계단이 많고 길이 좁아 단체가 흩어지기 쉽다. 시작 전에 재집결 시간과 장소(마을 입구)를 정하고 소리를 낮추도록 안내한다(가정).</li>
+    <li>고택은 주민의 집이므로 안채·대문 안쪽은 허락 없이 들어가지 않고, 주민 촬영과 큰 소리·확성기를 삼가도록 미리 말해 둔다.</li>
+    <li>비 오는 날은 돌길과 마루가 미끄럽다. 서백당 쪽 비탈은 짧게 오르고 옥산서원 비중을 늘리는 방안을 준비한다(가정). 우천 때 운영은 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+    <li>화장실 위치와 주변 식사 장소는 이번 조사에서 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+    <li>옥산서원·독락당의 관람 시간·요금·휴무와 마을에서의 이동 거리·시간은 확인하지 못했다. 경주시 문화관광 또는 서원 관리처에 확인한다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <p class="col">확인일은 모두 2026년 12월 10일이다. 확인처는 각 줄에 적었다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">양동마을 관람 시간</th><td>4~9월 마을 개방 09:00~19:00(매표 09:00~18:00), 10~3월 개방 09:00~18:00(매표 09:00~17:00). 입장 마감은 폐장 1시간 전. 확인처: 양동마을 공식 사이트(yangdongvillage.or.kr). 다른 자료와 시간이 달라 방문 전 전화 확인 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">요금</th><td>개인 성인 4,000원·청소년 및 군인 2,000원·어린이 1,500원. 30명 이상 단체 3,400·1,700·1,200원. 포항·영덕·울진·울릉 주민은 신분증 지참 시 50% 할인. 확인처: 양동마을 공식 사이트</td></tr>
+        <tr><th scope="row">휴무</th><td>문화관은 월요일 휴관, 마을은 열려 있다. 확인처: 양동마을 공식 사이트</td></tr>
+        <tr><th scope="row">해설</th><td>시간대 해설(오전 10시·11시, 오후 1~4시 정각). 같은 시간에 예약 단체가 있으면 합류할 수 있다. 외국어 해설은 사전 문의 <span class="tag">확인 필요</span>. 확인처: 양동마을 공식 사이트</td></tr>
+        <tr><th scope="row">문의</th><td>양동마을 054-762-2630, 매표소 054-762-6263, 경주시 문화유산과 054-779-6123. 확인처: 양동마을 공식 사이트</td></tr>
+        <tr><th scope="row">대중교통</th><td>경주 시내버스 203번, 양동민속마을 정류장 하차 후 도보 약 3분이라는 안내가 있다(언론 소개). 부산에서의 이동: 승용·고속열차·고속버스 후 경주 환승이 일반적이나 시간·편수는 확인 필요 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">부산에서 이동</th><td>부산에서 경주 시내까지 승용차로 약 1시간 안팎(가정). 시내에서 양동마을까지 약 20km, 옥산서원은 양동마을과 같은 경주 북쪽 권역이나 거리 확인 필요 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">옥산서원</th><td>안강읍 옥산리. 관람 시간·요금·주차는 확인하지 못했다 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <p class="col">‘양동마을’의 영문 명칭과 UNESCO 등재명은 공식 표기다. 개별 건물 영문명은 공식 표기를 확인하지 못해 로마자로 적은 것이 있다.</p>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>경주 양동마을</td><td>Yangdong Village, Gyeongju (국가유산포털 영문명)</td></tr>
+        <tr><td>한국의 역사마을: 하회와 양동</td><td>Historic Villages of Korea: Hahoe and Yangdong (UNESCO)</td></tr>
+        <tr><td>한국의 서원</td><td>Seowon, Korean Neo-Confucian Academies (UNESCO)</td></tr>
+        <tr><td>옥산서원</td><td>Oksan Seowon</td></tr>
+        <tr><td>서백당 · 무첨당 · 향단 · 관가정</td><td>Seobaekdang · Mucheomdang · Hyangdan · Gwangajeong</td></tr>
+        <tr><td>독락당</td><td>Dokrakdang (Dongnakdang으로도 적는다)</td></tr>
+        <tr><td>무변루 · 구인당 · 체인묘</td><td>Mubyeonnu · Guindang · Cheinmyo</td></tr>
+        <tr><td>국가민속문화유산</td><td>National Folk Cultural Heritage</td></tr>
+        <tr><td>보물 · 사적</td><td>Treasure · Historic Site</td></tr>
+        <tr><td>서원 · 향교</td><td>Seowon (private Confucian academy) · Hyanggyo (state-run local school)</td></tr>
+        <tr><td>종가</td><td>Head family house (jongga)</td></tr>
+        <tr><td>사랑채 · 안채</td><td>Men’s quarters (sarangchae) · Inner quarters (anchae)</td></tr>
+        <tr><td>누마루</td><td>Raised pavilion floor (numaru)</td></tr>
+        <tr><td>입향조</td><td>Founding ancestor who first settled in the village</td></tr>
+        <tr><td>勿자형</td><td>Mul-shaped (勿) layout, after the Chinese character 勿</td></tr>
+        <tr><td>서원철폐령</td><td>Order to dismantle seowon (1871)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 양동마을이 세계유산이 된 해와 함께 등재된 마을은?</summary>
+    <p>2010년(7월 31일), 안동 하회마을과 함께 「한국의 역사마을: 하회와 양동」으로 등재되었다. (근거: 1절, 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>2. 양동의 두 성씨와 입향 과정을 말해 보자.</summary>
+    <p>월성(경주) 손씨와 여강(여주) 이씨. 손소가 1457년 처가 마을 양동에 자리 잡았고, 손소의 사위 이번이 들어와 그 아들이 이언적이다. 처가입향이라는 점이 하회의 개척입향과 다르다. (근거: 2절, 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>3. 勿자형 마을에서 신분별로 집은 어디에 앉았나?</summary>
+    <p>설창산에서 뻗은 능선과 골을 따라 집이 앉았고, 양반의 기와집은 높은 곳, 초가는 낮은 곳에 자리 잡았다고 설명한다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>4. 양동의 대표 고택 네 채와 보물 번호는?</summary>
+    <p>서백당(손씨 종가, 국가민속문화유산), 무첨당(보물 제411호), 향단(제412호), 관가정(제442호). (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>5. 옥산서원은 언제 세워져 언제 사액을 받았고, 누가 세웠나?</summary>
+    <p>1572년 경주부윤 이제민이 유림과 함께 이언적을 기려 세웠고, 1573년 ‘옥산’ 사액을 받았다. (근거: 2절, 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>6. 서원철폐령에서 몇 곳이 남았고 옥산서원은 어떻게 되었나?</summary>
+    <p>1871년 ‘1인 1원’ 기준으로 47곳만 남기고 철폐했다. 옥산서원은 남은 47곳 중 하나이고, 2019년 「한국의 서원」 9곳으로 세계유산이 되었다. (근거: 3절 주제 5)</p>
+  </details>
+  <details class="col">
+    <summary>7. 서백당의 ‘세 명의 현인’ 이야기를 어떻게 말해야 하나?</summary>
+    <p>풍수가가 이 터에서 큰 인물 셋이 나리라 했다는 전설이며, 손중돈과 이언적이 태어났다고 전한다. 세 번째 인물은 확인되지 않으므로 ‘전해진다’고 말한다. (근거: 3절 주제 3 노란 상자)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문의 노란 상자에 적었다. 6절 운영 정보의 확인처는 그 표의 줄마다 적었다. UNESCO 사이트는 접속이 막혀 직접 열람하지 못했고, 등재 연도·기준은 외교부 보도자료와 언론·백과의 요약으로 확인했다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>양동마을 지정일(1984. 12. 24.)·면적·소재지</td><td><a href="http://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1483701890000">국가유산포털 ‘경주 양동마을’</a></td></tr>
+        <tr><td>손소 입향(1457), 서백당·송첨종택, 손중돈·이언적 출생, 관가정 1514</td><td><a href="https://encykorea.aks.ac.kr/Article/E0069054">한국민족문화대백과사전 ‘경주 양동마을 송첨종택’</a></td></tr>
+        <tr><td>향단: 1543년경 건립, 보물 지정, 평면</td><td><a href="https://encykorea.aks.ac.kr/Article/E0062889">한국민족문화대백과사전 ‘경주 양동 향단’</a></td></tr>
+        <tr><td>무첨당·관가정 보물 번호와 구조, 勿자형, 설창산, 2010 등재, 하회마을 지정(제122호)·양진당·충효당</td><td><a href="https://ko.wikipedia.org/wiki/경주_양동_무첨당">위키백과 무첨당</a> · <a href="https://ko.wikipedia.org/wiki/경주_양동_관가정">관가정</a> · <a href="https://ko.wikipedia.org/wiki/경주_양동마을">양동마을</a> · <a href="https://ko.wikipedia.org/wiki/안동_하회마을">하회마을</a></td></tr>
+        <tr><td>관람 시간·요금·문의·해설·휴관·금지 사항</td><td><a href="http://yangdongvillage.or.kr">양동마을 공식 사이트</a></td></tr>
+        <tr><td>신분별 집 위치, 서백당 향나무와 세 현인, 개척입향·처가입향, 문중 기싸움</td><td>와이드트리 기사 ‘하회마을만 아셨나요?’ · 서울신문 ‘세계유산 하회마을과 양동마을’(2010. 8. 1.) · 머니투데이 ‘이 마을 양반들 기싸움’(2010. 11. 4.) · 경주시 관광 안내</td></tr>
+        <tr><td>옥산서원 창건(1572)·사액(1573)·건물·사적·철폐령 존속</td><td><a href="https://encykorea.aks.ac.kr/Article/E0038725">한국민족문화대백과사전 ‘옥산서원’</a></td></tr>
+        <tr><td>무변루 보물 지정(2022)</td><td><a href="https://m.seoul.co.kr/news/life/2022/07/29/20220729500031">서울신문 ‘한석봉이 현판 쓴 옥산서원 무변루 보물 지정’</a></td></tr>
+        <tr><td>서원철폐령 1871·47곳(묘 1, 원 26, 사 20)</td><td><a href="https://encykorea.aks.ac.kr/Article/E0076385">한국민족문화대백과사전 ‘서원훼철령’</a></td></tr>
+        <tr><td>한국의 서원 등재(2019. 7. 6.)와 9곳</td><td><a href="https://www.mofa.go.kr/www/brd/m_4080/view.do?seq=369359">외교부 보도자료</a></td></tr>
+        <tr><td>독락당 보물 제413호, 구조</td><td><a href="https://encykorea.aks.ac.kr/Article/E0015957">한국민족문화대백과사전 ‘경주 독락당’</a></td></tr>
+        <tr><td>하회 물돌이, 류종혜 입향</td><td><a href="https://encykorea.aks.ac.kr/Article/E0034689">한국민족문화대백과사전 ‘하회마을’</a> 등</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>양동마을 전경</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Yangdong_Village_20240113_001.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>서백당</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Seobaekdang_House.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>무첨당</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Mucheomdang_20240113_004.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>관가정 입구</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Gwangajeong_House_01.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>향단 (2장)</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Hyangdan_House_01.jpg">01</a> · <a href="https://commons.wikimedia.org/wiki/File:Hyangdan_House_02.jpg">02</a></td></tr>
+        <tr><td>마을 우물</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Water_well_in_Yangdong_Village.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>마을 골목의 작은 집</td><td>Schölla Schwarz</td><td><a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Small_House_in_Yang_Dong_-_panoramio.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>무변루·구인당·문집판각</td><td>작가 미상(한국저작권위원회 공유마당 출처)</td><td>공공저작물 PD-South Korea(Commons 표기). 작가·연도 미상이라 방문 전 이용 조건 재확인 권장 <span class="tag">확인</span></td><td><a href="https://commons.wikimedia.org/wiki/File:경주_옥산서원_무변루.jpg">무변루</a> · <a href="https://commons.wikimedia.org/wiki/File:경주_옥산서원_구인당.jpg">구인당</a> · <a href="https://commons.wikimedia.org/wiki/File:경주_옥산서원_문집판각.jpg">문집판각</a></td></tr>
+        <tr><td>독락당 전경·계정</td><td>문화체육관광부</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:경주_독락당의_전경.jpg">전경</a> · <a href="https://commons.wikimedia.org/wiki/File:경주_독락당_계정.jpg">계정</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 경주 양동마을·옥산서원</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

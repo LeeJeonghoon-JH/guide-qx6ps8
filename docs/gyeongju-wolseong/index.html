@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="gyeongju-wolseong">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgsrf0t">
+<script src="../app/data.js?v=mxgsrf0t" defer></script>
+<script src="../app/app.js?v=mxgsrf0t" defer></script>
+<title>경주 월성 일대(대릉원·첨성대·동궁과 월지) 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 오륙도 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">경주 월성 일대</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="gyeongju-wolseong">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">신라 사람들은 왕이 살던 월성 곁에 왜 산 같은 무덤과 별 보는 탑과 연못 정원을 함께 두었고, 그 가운데 오늘 우리가 확실히 아는 것은 어디까지일까?</h1>
+  <p class="g-lede">머리 사진 한가운데 솟은 둥근 봉분들이다. 여기는 공원이 아니라 신라 왕과 왕족의 무덤 수십 기가 모여 있는 대릉원이고, 이 무덤들의 바로 남쪽·동쪽에 왕궁터 월성과 별을 보았다는 첨성대, 태자의 궁에 딸린 못이 걸어서 닿는 거리에 있다. 무덤의 크기와 봉분 사이로 보이는 도시의 지붕을 번갈아 보며, 천 년 전의 도시가 어디까지였을지 떠올려 본다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>2000년: 경주역사유적지구가 세계유산이 되었다.</span></summary><p>남산·월성·대릉원·황룡사·산성 다섯 지구이고, 이 장은 월성지구와 대릉원지구다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>101년: 『삼국사기』는 파사 이사금 22년(101)에 월성을 쌓고 왕이 옮겨 갔다고 적는다.</span></summary><p>둘레 2,340m, 긴 반달 모양이고 신라가 끝날 때까지 쓰였다. 발굴로는 4세기 중엽에 기초가 놓이고 5세기 초에 완성된 것으로 본다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1973년: 천마총(황남동 155호분)을 발굴했다.</span></summary><p>구조는 돌무지덧널무덤, 자작나무 껍질에 그린 천마도 말다래에서 이름이 나왔고, 출토품은 11,526점이다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>632~647년: 선덕여왕 때 세운 것으로 추정하는 첨성대는 국보이고, 27단 원통형이다.</span></summary><p>천문대설이 중심이지만 제단·상징설 등 용도는 아직 논쟁 중이다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>2011년: 사적 명칭이 ‘경주 동궁과 월지’로 바뀌었다.</span></summary><p>옛 통칭 ‘안압지’는 조선 때 폐허가 된 못에 기러기와 오리가 든다는 데서 나온 이름이고, 문무왕 14년(674) 못을 판 기록이 『삼국사기』에 있다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 경주</p>
+  <h1>경주 월성 일대<small>대릉원 · 첨성대 · 계림 · 월성 · 동궁과 월지, 신라 왕경의 한가운데</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1920" height="1280" alt="풀이 덮인 둥근 봉분 여러 기가 이어진 대릉원">
+    <figcaption>대릉원의 봉분들. 신라 왕과 왕족의 무덤이 도시 한가운데 모여 있다.
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 설명이 달라 현장에서 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보나 끝내 확인하지 못한 내용이다. 어느 출처가 무엇이라고 하는지는 각 절의 노란 상자와 9절 ‘참고 자료’에 있다. 2026년 12월 10일 기준으로 썼다. 2021년부터 문화재 지정번호를 쓰지 않는 국가유산 명칭 체계가 시행되어 공식 표기는 ‘국보 경주 첨성대’처럼 번호 없이 쓰지만, 자료마다 옛 번호가 아직 남아 있어 구별하기 쉽도록 괄호로 옛 번호를 함께 적는다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 월성의 시작, 대릉원 무덤의 구조와 천마총 발굴, 첨성대 용도 논쟁, 동궁과 월지 이름이 바뀐 경위로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">경주는 신라의 천 년 도읍이다. 2000년 유네스코는 경주 시내와 교외에 흩어진 다섯 구역을 묶어 ‘경주역사유적지구’로 세계유산에 올렸다. 이 자료가 다루는 곳은 그 가운데 월성지구와 대릉원지구, 그리고 둘 사이를 잇는 시내 유적이다. 신라의 왕궁 월성을 가운데 두고, 북쪽의 왕릉 구역(대릉원), 숲(계림), 천문 시설로 알려진 첨성대, 동쪽의 동궁과 월지가 둘러서 있다. 교촌마을과 월정교는 월성 남쪽 문천 가에 있다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">세계유산</th><td>경주역사유적지구(Gyeongju Historic Areas), 2000년 등재. 다섯 지구: 남산·월성·대릉원(고분군)·황룡사·산성. 기준 (ii)(iii)</td></tr>
+        <tr><th scope="row">이 자료의 범위</th><td>월성지구: 월성, 계림, 첨성대, 동궁과 월지. 대릉원지구: 대릉원(천마총·황남대총). 짧게: 교촌마을·경주향교·월정교</td></tr>
+        <tr><th scope="row">나머지 세 지구</th><td>남산지구는 신라 불교 조각이 많은 산, 황룡사지구는 황룡사 터, 산성지구는 도읍을 둘러싼 산성 유적이다. 황룡사지는 ‘국립경주박물관·황룡사지·분황사’ 편에서 다룬다. 황룡사·산성지구의 세부 구성은 이번에 확인하지 못했다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">경주의 다른 편</th><td>불국사·석굴암 편, 국립경주박물관·황룡사지·분황사 편, 양동마을·옥산서원 편이 따로 있다. 이 편은 시내 왕경 유적에 집중한다</td></tr>
+        <tr><th scope="row">함께 걷는 거리</th><td>첨성대는 대릉원 정문 가까이(걸어서 약 2분), 월지는 대릉원·첨성대에서 걸어서 약 20분(한국관광공사 영문 안내)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/cheomseongdae.jpg" width="1920" height="1280" loading="lazy" alt="푸른 하늘 아래 선 병 모양의 석조 탑 첨성대">
+    <figcaption>첨성대. 아래가 둥글고 위가 네모난 27단 석조물이다.
+      <span class="credit">사진: Kouz14 · CC BY-SA 4.0 · 2017</span></figcaption>
+  </figure>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">신라 왕경의 시간</th></tr>
+        <tr><td class="year">기원전 32</td><td>『삼국사기』: 금성에 궁실을 지음. 월성보다 앞선 궁</td></tr>
+        <tr><td class="year">60 · 65</td><td>김알지 탄생 설화(시림→계림). 『삼국사기』는 65년(탈해왕 9), 대백과는 60년(탈해왕 4)으로 적음 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">101</td><td>『삼국사기』: 파사 이사금 22년 월성을 쌓고 왕이 옮김. 발굴로는 4세기 중엽 기초·5세기 초 완성으로 봄</td></tr>
+        <tr><td class="year">4~6세기</td><td>왕과 왕족의 대형 고분을 도시 안에 쌓음(대릉원 일대). 황남대총·천마총의 연대는 연구자마다 다름</td></tr>
+        <tr><td class="year">487</td><td>『동경잡기』: 소지마립간 9년 왕이 월성으로 이거</td></tr>
+        <tr><td class="year">632~647</td><td>선덕여왕 때 첨성대 건립(추정)</td></tr>
+        <tr><td class="year">674</td><td>『삼국사기』: 문무왕 14년, 궁 안에 못을 파고 산을 만들었다</td></tr>
+        <tr><td class="year">679 · 680</td><td>동궁 창건 기록(679). 못 터에서 ‘의봉4년’(679) 기와, ‘조로2년’(680) 벽돌 출토</td></tr>
+        <tr><td class="year">682</td><td>신문왕 2년 국학 설치. 교촌마을·경주향교 터가 그 자리라는 전승</td></tr>
+        <tr><td class="year">760</td><td>『삼국사기』: 경덕왕 19년 궁 남쪽 문천 위에 춘양·월정 두 다리를 놓음</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">끝남과 이름만 남은 시간</th></tr>
+        <tr><td class="year">9~10세기</td><td>월성의 사용이 멈춤. 석축해자도 이때 폐기된 것으로 봄</td></tr>
+        <tr><td class="year">931</td><td>경순왕이 고려 태조를 맞아 못가에서 연회를 연 기록이 마지막</td></tr>
+        <tr><td class="year">1741 · 1803</td><td>월성 서쪽에서 옮겨 쌓은 석빙고(1741). 계림에 김알지 탄생비를 세움(1803)</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">발굴과 보존</th></tr>
+        <tr><td class="year">1962. 12. 20.</td><td>첨성대 국보 지정</td></tr>
+        <tr><td class="year">1963. 1. 21.</td><td>월성·동궁과 월지(옛 임해전지)·계림 사적 지정</td></tr>
+        <tr><td class="year">1973</td><td>천마총 발굴(4~12월). 황남대총 발굴(1973~1975)</td></tr>
+        <tr><td class="year">1975. 3.</td><td>월지 못과 건물터 본격 발굴 시작(앞서 1974년 11월 준설·정화 공사)</td></tr>
+        <tr><td class="year">1978</td><td>천마총 금관·금제관모·금제 허리띠 국보 지정</td></tr>
+        <tr><td class="year">2000</td><td>경주역사유적지구 세계유산 등재</td></tr>
+        <tr><td class="year">2011</td><td>대릉원 일원 사적 제512호로 통합 재지정(7월 28일). 월지 사적 명칭 변경</td></tr>
+        <tr><td class="year">2014. 10. 21.</td><td>월성 발굴허가. 이듬해부터 중앙부(C지구)·서성벽·문지(A지구) 본격 발굴</td></tr>
+        <tr><td class="year">2018. 4.</td><td>월정교 양 끝 문루까지 준공(교량은 2013년 복원)</td></tr>
+        <tr><td class="year">2019. 3.</td><td>월성 해자를 물 담은 석축해자로 정비하는 공사 착공</td></tr>
+        <tr><td class="year">2023. 5. 4.</td><td>대릉원 입장료 폐지(천마총은 유료 유지)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">101~5세기 월성이 신라의 궁이 되다</h3>
+  <p class="col"><strong>무엇이:</strong> 『삼국사기』는 101년 파사 이사금이 월성을 쌓고 왕이 옮겨 갔다고 적고, 『동경잡기』는 487년 소지마립간이 월성으로 이거했다고 적는다. 발굴 결과는 4세기 중엽 기초, 5세기 초 완성이다. <strong>왜:</strong> 기록의 연대와 발굴의 연대가 서로 같지 않아 ‘언제부터 왕궁이었는가’는 하나로 정해지지 않는다. <strong>지금 남은 것:</strong> 둘레 2,340m의 긴 반달 모양 토성, 북쪽 바깥의 해자, 1741년에 옮겨 지은 석빙고. <strong>해설의 줄기:</strong> 월성은 신라가 끝날 때까지 쓰인 왕궁이다. 3절 주제 4.</p>
+
+  <h3 id="s2-2">4~6세기 왕을 도시 한복판에 묻다</h3>
+  <p class="col"><strong>무엇이:</strong> 왕과 왕족의 거대한 무덤이 도읍 안, 왕궁 곁에 쌓였다. 황남대총은 남북 120m, 동서 80m의 쌍분이고 천마총은 지름 47m·높이 12.7m다. <strong>왜:</strong> 신라는 나무덧널을 돌로 덮고 흙을 씌우는 돌무지덧널무덤을 썼고, 금관·장신구·마구 같은 껴묻거리를 많이 넣었다. <strong>지금 남은 것:</strong> 대릉원의 봉분들과 1973년 이후 발굴된 유물. <strong>해설의 줄기:</strong> 무덤의 크기와 껴묻거리는 신라 왕권의 크기를 보여 준다. 3절 주제 1.</p>
+
+  <h3 id="s2-3">632~647 첨성대</h3>
+  <p class="col"><strong>무엇이:</strong> 선덕여왕(632~647) 때 세운 것으로 추정하는 27단 석탑이다. 기록에 따라 건립 연도가 다르다. <strong>왜:</strong> 하늘을 읽는 일은 농사 시기와 나라의 길흉을 가늠하는 일이었다는 설명이 있고, 일부는 제단이나 상징물로 본다. <strong>지금 남은 것:</strong> 약 9m 높이의 원통형 석조물 하나, 국보 지정. 3절 주제 2.</p>
+
+  <h3 id="s2-4">674~680 문무왕의 동궁과 못</h3>
+  <p class="col"><strong>무엇이:</strong> 674년 궁 안에 못을 파고 산을 만들었다는 기록이 있고, 679년 동궁을 세웠다. <strong>왜:</strong> 통일 직후 왕궁 곁에 태자의 궁과 연회 공간을 마련하려 했다. 931년 경순왕이 고려 태조를 맞이한 연회가 마지막 기록이다. <strong>지금 남은 것:</strong> 석축 호안으로 둘러싼 못과 세 섬, 복원된 건물 세 채, 출토 유물 약 2만 4천 점(한국관광공사 영문). 3절 주제 5.</p>
+
+  <h3 id="s2-5">9세기 이후~1970년대 폐허, 그리고 발굴</h3>
+  <p class="col"><strong>무엇이:</strong> 신라가 끝난 뒤 궁은 폐허가 되었고, 조선에서는 못에 기러기와 오리가 든다고 ‘안압지’라 불렀다. 1970년대에 고분 공원과 못을 정비하며 대규모 발굴이 이어졌다. <strong>왜:</strong> 1973년 경주 개발 사업의 일환으로 고분 공원을 만들며 발굴했고, 월지는 1974년 11월 준설·정화 공사 중 유물이 드러나며 1975년 3월 발굴이 시작되었다. <strong>지금 남은 것:</strong> 대릉원이라는 이름(『삼국사기』 미추 이사금 장례 기록의 ‘대릉’을 따랐다)과 복원된 천마총 내부. 3절 주제 1·5.</p>
+
+  <h3 id="s2-6">2000~지금 세계유산과 월성 복원</h3>
+  <p class="col"><strong>무엇이:</strong> 2000년 세계유산에 오르고, 2011년 대릉원이 한 사적으로 합쳐졌으며, 2014년부터 월성 본격 발굴과 복원 정비가 시작되었다. 2023년에는 대릉원 입장료가 사라졌다. <strong>왜:</strong> 신라 왕경 핵심 유적을 되살리는 국가 사업의 일부다. <strong>지금 남은 것:</strong> 2019년 착공한 담수 석축해자, 계속되는 월성 발굴, 야간 개방. 2026~2030년 ‘신라왕경 핵심유적 복원·정비 종합계획’이 국가유산청 자료로 나와 있다(내용은 확인하지 못했다 <span class="tag">확인 필요</span>). 3절 주제 4.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 대릉원: 돌무지덧널무덤과 천마총 발굴</h3>
+  <p class="col">대릉원은 황남동·황오동·노동동·노서동·인왕동 고분군을 묶은 무덤 공원이다. 이름은 『삼국사기』 미추 이사금 장례 기록에 보이는 ‘대릉(大陵)’을 따서 1970년대 공원을 만들며 붙였다. 2011년 7월 28일 따로 지정되어 있던 사적 다섯 곳(제38~42호)을 합쳐 사적 제512호 ‘경주 대릉원 일원’이 되었다.</p>
+  <p class="col"><strong>돌무지덧널무덤.</strong> 신라의 대형 무덤은 땅 위에 나무방(덧널)을 놓고 목관을 넣은 뒤 그 둘레와 위를 냇돌로 쌓고 다시 흙으로 덮은 구조다. 천마총의 경우 나무방은 길이 6.6m, 너비 4.2m, 높이 약 2.1m(복원치)다. 이 구조 때문에 도굴이 어려웠고 껴묻거리가 온전히 남았다는 설명이 흔하지만, 이 연결은 이번 조사에서 근거 문헌을 따로 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col"></th><th scope="col">천마총(황남동 155호분)</th><th scope="col">황남대총(황남동 98호분)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">발굴</th><td>1973년(4~12월)</td><td>1973년(7월, 국가유산청은 6월)~1975년 10월</td></tr>
+        <tr><th scope="row">규모</th><td>지름 47m, 높이 12.7m</td><td>남북 120m, 동서 80m. 남분 22m, 북분 23m</td></tr>
+        <tr><th scope="row">구조</th><td>돌무지덧널무덤, 단독 원형 봉분</td><td>돌무지덧널무덤 두 기를 이은 쌍분(표형분). 남분을 먼저 쌓고 북분을 나중에 붙임</td></tr>
+        <tr><th scope="row">주인</th><td>발굴보고서는 소지마립간 또는 지증왕, 대백과는 잠정적으로 지증왕릉(6세기 초)</td><td>북분 은제 허리띠의 ‘부인대(夫人帶)’ 명문을 근거로 남분 남성(약 60세), 북분 여성으로 추정. 부부총</td></tr>
+        <tr><th scope="row">대표 유물</th><td>금관·금제관모·금제 허리띠, 천마도 말다래, 출토 11,526점</td><td>남분·북분 금관, 은제 허리띠, 유리잔 네 점 등(북분)</td></tr>
+        <tr><th scope="row">연대</th><td>6세기 초 전후</td><td>발굴단은 남분 4세기 중엽, 북분 4세기 말~5세기 초로 봤으나 다른 연구자는 남분 5세기 중후반, 북분 6세기 초로 늦춰 본다 <span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/cheonmachong.jpg" width="1920" height="1440" loading="lazy" alt="천마총 내부 복원 전시. 나무 널과 그 둘레의 냇돌, 금제 장신구가 놓여 있다">
+    <figcaption>천마총 내부 복원. 나무 덧널 둘레에 냇돌을 쌓은 돌무지덧널무덤 구조와 껴묻거리를 볼 수 있다.
+      <span class="credit">사진: Choi2451 · CC BY-SA 3.0 · 2018</span></figcaption>
+  </figure>
+  <p class="col"><strong>천마총 이름과 천마도.</strong> 천마총은 원래 ‘황남동 155호분’이라 부르던 무덤이다. 1973년 발굴에서 말다래(말 배 양쪽에 늘어뜨리는 장니)가 나왔는데, 자작나무 껍질을 여러 겹 누벼 가죽으로 가장자리를 댄 것이고 가로 75cm, 세로 53cm, 두께 약 6mm이다. 그 한가운데에 하늘로 날아오르는 흰 말이 그려져 있어 ‘천마총’이라 부르게 되었다. 이 그림은 고구려 무용총 벽화 양식과 비슷하다고 평가하며, 말이 아니라 기린이라는 이견도 있다. 그래서 ‘천마총 주인이 천마를 탄 왕’이라는 말은 이름 풀이이지 기록이 아니다.</p>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>천마도 말다래의 국보 지정일은 국립중앙박물관이 1978년, 국가유산청 쪽 자료가 1982년 11월 16일로 달라 어느 쪽이라고 단정하지 않는다(번호는 옛 제207호). 천마총 출토품은 11,526점(대백과·국립중앙박물관)과 11,297점·11,500여 점(안내문류)으로 갈린다. 천마총 내부 공개의 시작 연도는 ‘1975~76년 내부 복원 뒤’라는 설명만 확인했고 정확한 개방일은 찾지 못했다 <span class="tag">확인 필요</span>.</p>
+  </div>
+
+  <h3 id="s3-2">주제 2. 첨성대: 무엇을 하던 곳인가</h3>
+  <p class="col">첨성대는 경주시 인왕동에 있고 1962년 12월 20일 국보로 지정되었다. 국가유산청 설명은 선덕여왕(재위 632~647) 때 세운 것으로 추정되는 천체 관측대이고, 둥근 몸통은 부채꼴 돌을 27단으로 쌓았으며 남동쪽에 창이 나 있다고 한다. 건립 기록은 『삼국유사』가 선덕여왕대, 『세종실록』 지리지가 당 태종 7년(633), 『증보문헌비고』가 선덕여왕 16년(647)으로 서로 다르다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">설</th><th scope="col">내용</th><th scope="col">누가 · 언제(2차 자료)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">천문대설</th><td>하늘의 움직임을 관측해 농사 시기를 정하고 나라의 길흉을 점치는 곳. 국가유산청의 설명도 이 설명을 따른다</td><td>세키노 다다시(1904), 와다 유지·루퍼스(1917) 등이 주목</td></tr>
+        <tr><th scope="row">규표(해시계)설</th><td>절기와 역법을 바로잡는 측경대</td><td>전상운(1964)</td></tr>
+        <tr><th scope="row">제단설</th><td>제사를 지내던 일종의 제단</td><td>김용운(1974)</td></tr>
+        <tr><th scope="row">정치적 조영물설</th><td>정치적 목적의 건축물</td><td>조세환(1998)</td></tr>
+        <tr><th scope="row">우물설</th><td>다른 세계로 이동하기 위한 우물</td><td>김기홍(2000)</td></tr>
+        <tr><th scope="row">상징설</th><td>천원지방(하늘은 둥글고 땅은 모남)에 맞춘 구조, 27단은 선덕여왕이 27대 왕임을 나타냄</td><td>제안자 불명</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">한국민족문화대백과사전은 첨성대를 별을 보고 나라의 운수를 읽는 점성(astrology)과 해·달·오행성을 살펴 달력을 만드는 관측(astronomy)을 모두 하던 곳으로 설명하며, 점성이 먼저이고 관측은 뒤로 갈수록 강해졌다고 본다. 안내할 때는 “천문대로 보는 설이 가장 널리 퍼져 있지만 한 가지로 정해지지 않았다”고 말하면 틀리지 않는다. 학설 표의 제안자와 연도는 위키백과를 바탕으로 한 것이어서 원 논문으로 확인하지 못했다 <span class="tag">확인</span>.</p>
+  <div class="note col">
+    <h4>수치가 갈린다</h4>
+    <p>높이는 국가유산청이 ‘약 9m’(상세 표에는 9.07m), 특허청 자료가 9.17m, 대백과 요약이 약 9.5m로 서로 다르다. 돌 개수 362매는 위키백과에만 있어 확인하지 못했다 <span class="tag">확인</span>. 현장에서는 “약 9미터, 27단”까지만 말한다. 안쪽으로 들어가는 창은 남동쪽이라고 국가유산청이 쓰고, 위키백과는 ‘남향’이라 적는다.</p>
+  </div>
+  <figure>
+    <img src="photos/cheomseongdae-night.jpg" width="1920" height="1280" loading="lazy" alt="보랏빛 밤하늘 아래 조명을 받은 첨성대">
+    <figcaption>밤의 첨성대. 첨성대는 별을 보던 곳이라는 설이 가장 널리 퍼져 있다.
+      <span class="credit">사진: Brinacor · CC BY-SA 4.0 · 2018</span></figcaption>
+  </figure>
+
+  <h3 id="s3-3">주제 3. 계림: 김알지와 닭</h3>
+  <p class="col">경주시 교동의 숲으로, 1963년 1월 21일 사적으로 지정되었다. 원래 시림(始林)이라 불렀다. 대백과에 따르면 탈해왕 4년(60) 8월 4일 밤 시림에 자줏빛 구름이 드리우고 나뭇가지에 걸린 금궤에서 흰 닭이 울었으며, 궤 안의 아이를 알지라 부르고 금궤에서 나왔다 해서 김씨 성을 삼았다. 이때부터 숲을 계림(鷄林)이라 했다. 『삼국사기』는 같은 이야기를 탈해왕 9년(65)의 일로 적는다. 계림은 신라의 다른 이름으로도 쓰였다. 알지의 6대손 미추가 김씨 최초의 왕이 되었고, 대릉원 안에 미추왕릉이 있어 이야기가 이어진다. 숲에는 왕버들·느티나무 같은 고목이 약 100주 남아 있고, 1803년(순조 3)에 세운 비가 있다.</p>
+  <figure>
+    <img src="photos/gyerim.jpg" width="1920" height="1278" loading="lazy" alt="밤하늘 아래 조명을 받은 계림의 고목 숲">
+    <figcaption>조명을 켠 밤의 계림. 김알지가 금궤에서 나왔다는 숲이다.
+      <span class="credit">사진: 한솔임 · CC BY-SA 4.0 · 2017</span></figcaption>
+  </figure>
+
+  <h3 id="s3-4">주제 4. 월성: 신라 왕궁터와 2014년 이후의 발굴</h3>
+  <p class="col">월성은 둘레 2,340m, 내부 면적 207,528㎡의 긴 반달 모양 토성으로 ‘반월성’이라고도 한다. 1963년 1월 21일 사적으로 지정되었다. 『삼국사기』는 101년에 쌓고 왕이 옮겼다고 적고, 발굴 결과는 4세기 중엽에 기초를 놓아 5세기 초 완성된 것으로 본다. 9~10세기에 사용이 멈췄다. 월성 안에는 1741년에 서쪽에서 옮겨 쌓은 석빙고가 남아 있다.</p>
+  <p class="col"><strong>발굴.</strong> 1914년 남쪽 성벽 기초 조사, 1979~1989년 경주고적발굴조사단, 1990년부터 국립경주문화재연구소의 해자 발굴이 이어졌다. 2014년 10월 21일 발굴 허가를 받아 지금의 신라왕궁(월성) 복원 정비 사업 발굴이 시작되었고, 2015년 중앙부(C지구)와 서성벽·문지(A지구) 본격 발굴로 이어졌다. 해자는 통일 이전의 흙을 판 해자에서 통일 이후 석축해자로 바뀐 것이 확인되었고, 2019년 3월 물을 채운 석축해자로 정비하는 공사가 시작되었다. 중앙부에서는 동서 51m, 남북 50.7m 담장 안팎에 건물 14기가 배치된 통일신라 후기 관청 터로 추정되는 건물지군이 확인되었다.</p>
+  <div class="note col">
+    <h4>복원 현황은 확인이 필요하다</h4>
+    <p>복원 사업은 2014~2025년 12년, 사업비 2,700억 원이라는 2016년의 계획 설명이 시 누리집에 남아 있으나 계획 단계의 내용이다. 해자 정비의 완료 시점은 2020년(연혁표), 2022년(2026년 계획 요약)으로 자료마다 다르고, 중앙부 발굴은 진행 중이라고 국가유산청 자료가 쓴다. 현재 어디까지 복원되었고 어디가 출입 통제인지는 방문 전에 확인한다 <span class="tag">확인 필요</span>. 대백과 요약에는 축성 연도가 ‘201년’으로 적혀 있으나 본문은 101년이어서 쓰지 않는다.</p>
+  </div>
+  <figure>
+    <img src="photos/wolseong.jpg" width="1920" height="1440" loading="lazy" alt="월성 안 넓은 터에 발굴 구덩이를 천막으로 덮어 둔 모습">
+    <figcaption>월성 안의 발굴 현장(2018년). 멀리 시내와 산이 보인다.
+      <span class="credit">사진: Christophe95 · CC BY-SA 4.0 · 2018</span></figcaption>
+  </figure>
+
+  <h3 id="s3-5">주제 5. 동궁과 월지: 이름이 바뀐 경위와 발굴</h3>
+  <p class="col">동궁은 왕위를 이을 태자가 머문 궁이고, 월지는 그 곁의 못이다. 『삼국사기』 문무왕 14년(674) 기록에 못을 파고 산을 만들었다는 내용이 있고, 679년 동궁 창건 기록이 있다. 못 터에서 나온 ‘의봉4년’(679) 기와와 ‘조로2년’(680) 보상화무늬 벽돌이 문무왕 때 지었음을 뒷받침한다. 못 안에는 봉래·방장·영주를 상징하는 섬 세 개를 만들었고, 궁 안의 산은 중국 무산의 열두 봉우리를 본떴다고 한다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">이름</th><th scope="col">언제 · 왜</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">월지(月池)</th><td>신라 때 이름이라고 본다. ‘월지’가 새겨진 토기 조각이 나와 원래 이름을 되찾았다(한국관광공사 영문). 월지궁·월지악전 기록도 참고</td><td>발굴 유물, 『삼국사기』 계통 기록. 토기 발견 시점은 1975년과 1980년으로 글마다 다름 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">안압지(雁鴨池)</th><td>조선 때 신라 궁이 폐허가 되자 기러기와 오리가 날아드는 못이라 해서 부른 이름</td><td>『동국여지승람』·『동경잡기』 등</td></tr>
+        <tr><th scope="row">임해전지</th><td>사적 지정 때(1963) 쓰인 이름. 임해전은 못 서쪽의 큰 건물터로 추정</td><td>국가유산 디지털 서비스 연혁(‘경주임해전지→경주 동궁과 월지’, 2011)</td></tr>
+        <tr><th scope="row">동궁과 월지</th><td>2011년 사적 명칭. 월지궁·월지악전 등의 기록을 참고해 바꿈</td><td>국가유산청 월간 『국가유산사랑』. 사적 제18호(1963. 1. 21.)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col"><strong>발굴.</strong> 1974년 11월 준설·정화 공사를 하다 기와 같은 유물이 드러나 1975년 3월부터 연못과 건물터를 발굴했다. 서쪽 못가에서 건물터 다섯 곳이 확인되어 1980년 정화 뒤 누각 세 채를 복원했고, 나머지는 주춧돌만 정비했다. 건물터 26곳, 유물 약 2만 4천 점(한국관광공사 영문). 일제강점기 철도 부설 등으로 훼손된 임해전 터 주변에서 회랑지와 건물터가 나왔다(국가유산 디지털 서비스). 한 번 짓고 쓴 연못이 곡선과 지형으로 어느 쪽에서도 전체가 한눈에 보이지 않도록 꾸며졌다는 설명도 있다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/wolji-day.jpg" width="1920" height="1280" loading="lazy" alt="못가에 복원된 누각이 서 있는 동궁과 월지">
+      <figcaption>동궁과 월지의 복원 누각과 못.
+        <span class="credit">사진: Kouz14 · CC BY-SA 4.0 · 2017</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/wolji-night.jpg" width="1920" height="1280" loading="lazy" alt="해 진 직후 못 위에 비치는 동궁과 월지의 누각">
+      <figcaption>해 진 직후의 동궁과 월지. 조명이 켜지면 못에 반영이 비친다.
+        <span class="credit">사진: Basile Morin · CC BY-SA 4.0 · 2024</span></figcaption>
+    </figure>
+  </div>
+  <div class="note col">
+    <h4>동궁은 어디였나</h4>
+    <p>2025년 2월 보도는 월지 동쪽에서 태자가 머문 건물터가 새로 확인되어, 지금까지 동궁으로 여기던 서쪽 건물터는 왕의 공간으로 보는 견해가 제시되었다고 전한다. 신문 보도(2차)이고 국가유산청 확인 전이어서 현장에서는 “최근 연구에서 새 건물터가 확인되었다고 한다” 정도로 말한다 <span class="tag">확인 필요</span>. 야경은 해가 지면 조명이 켜져 못에 반영이 비친다(국가유산청).</p>
+  </div>
+
+  <h3 id="s3-6">주제 6. 짧게: 교촌마을·경주향교·월정교</h3>
+  <p class="col"><strong>월정교.</strong> 『삼국사기』 경덕왕 19년(760)에 “궁의 남쪽 문천 위에 춘양·월정 두 다리를 놓았다”고 한다. 1984~1986년 조사에서 나무다리 터를 처음 확인했고, 2008~2013년 교량을 복원했으며 2018년 4월 양 끝 문루까지 준공했다. 길이 66.15m, 폭 13m, 높이 6m(대백과). 사적 명칭은 ‘경주 춘양교지와 월정교지’다.</p>
+  <p class="col"><strong>교촌마을·경주향교.</strong> 신문왕 2년(682) 국학이 있던 자리라는 전승이 있고, 고려 향학, 조선 향교로 이어졌다고 경주시는 설명한다. 대백과는 경주향교의 창건 연대를 미상으로 보며, 조선 성종 23년(1492)에 성균관을 본떠 고쳐 짓고 선조 33년(1600)에 대성전을 다시 지었다고 한다. 마을 이름 ‘교촌’은 향교가 있어서다. 최부자 고택을 중심으로 한옥이 남아 있다.</p>
+  <figure>
+    <img src="photos/woljeonggyo.jpg" width="1920" height="960" loading="lazy" alt="조명이 켜진 문루가 있는 복원 목조 다리 월정교">
+    <figcaption>월정교. 2018년 문루까지 복원한 목조 다리로 야경이 알려져 있다.
+      <span class="credit">사진: Basile Morin · CC BY-SA 4.0 · 2024</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>수치가 갈린다</h4>
+    <p>월정교 사적 지정은 대백과가 2004년 11월 27일, 국가유산 디지털 서비스의 연혁표는 2003년으로 적는다 <span class="tag">확인</span>. 교량 크기도 경주시 보도자료의 ‘길이 66m·폭 9m’와 대백과의 ‘66.15m·13m’가 다르다. 현장에서는 “복원된 국내 최대급 목조 다리, 길이 약 66m”로만 말한다.</p>
+  </div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">대릉원 → 첨성대 → 계림 → 월성 → 동궁과 월지 순서로 걷는 것을 기본으로 가정했다. 첨성대는 대릉원 정문 가까이에 있고, 계림은 대백과 설명대로 첨성대와 월성 사이의 숲이며, 동궁(월지)은 월성의 동쪽이다. 구간별 걷는 시간과 정문·후문·동문 선택은 출장 전에 지도로 확인한다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 대릉원</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 둥근 봉분이 줄지어 선 공원, 그 사이 가장 큰 황남대총의 두 봉분(남북으로 이어진 쌍분), 입장권을 사서 들어가는 천마총 입구.</li>
+    <li><strong>이어지는 이야기:</strong> 돌무지덧널무덤 구조, 1973년 천마총 발굴과 천마도(3절 주제 1), 대릉원이라는 이름의 유래(‘대릉’, 미추왕).</li>
+    <li><strong>다음 자리로:</strong> “무덤 속은 왕의 이야기였고, 이제 나가서 하늘을 본 사람들의 흔적을 보겠습니다. 정문 바로 옆에 둥근 석탑이 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 첨성대</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 아래가 둥글고 위가 네모난 27단 석탑, 몸통 가운데 난 사각형 창.</li>
+    <li><strong>이어지는 이야기:</strong> 선덕여왕 때 건립 추정, 천문대설과 제단·상징설(3절 주제 2). 건립 기록이 세 가지로 다르다는 점.</li>
+    <li><strong>다음 자리로:</strong> “이 탑 뒤쪽 숲이 계림입니다. 하늘이 알려 준 시조의 이야기가 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 계림</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 왕버들·느티나무 고목, 김알지 탄생비.</li>
+    <li><strong>이어지는 이야기:</strong> 시림→계림, 금궤와 흰 닭, 『삼국사기』 65년·대백과 60년의 연도 차이(3절 주제 3). 알지의 후손이 대릉원 미추왕릉으로 이어진다.</li>
+    <li><strong>다음 자리로:</strong> “숲 끝에서 둥글게 솟은 흙 언덕이 보이면 월성의 서쪽 성벽입니다. 신라 왕이 살던 궁터입니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 월성</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 긴 반달 모양으로 솟은 토성, 성 안 넓은 터, 1741년에 옮겨 지은 석빙고, 북쪽 바깥의 해자.</li>
+    <li><strong>이어지는 이야기:</strong> 101년 축성 기록과 발굴 연대의 차이, 2014년 이후 발굴과 석축해자 정비(3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “이 궁의 동쪽, 다음 임금이 될 태자가 머물던 곳으로 갑니다. 해가 지면 못에 불이 켜집니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 동궁과 월지</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 석축 호안으로 둘러싼 못과 섬 세 개, 복원된 누각 세 채, 물가의 오솔길. 어디서도 못 전체가 한눈에 보이지 않는다.</li>
+    <li><strong>이어지는 이야기:</strong> 674년 못을 판 기록, 1975년 발굴, 안압지에서 동궁과 월지로 바뀐 이름(3절 주제 5).</li>
+    <li><strong>마무리:</strong> “천 년 도읍의 한가운데에서 왕은 궁에, 선조는 무덤에, 시조는 숲에 모셨습니다. 걸어서 두 시간 남짓한 이 길이 신라 왕경의 중심이었습니다.”(걷는 시간은 가정)</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 선택: 교촌마을·월정교</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 문루가 있는 복원 목조 다리, 한옥이 모인 교촌, 향교.</li>
+    <li><strong>이어지는 이야기:</strong> 760년 두 다리 기록(3절 주제 6), 682년 국학 터 전승.</li>
+    <li><strong>다음 자리로(또는 마무리):</strong> “월성의 남쪽 문천을 건너는 다리와 배움터의 터입니다. 야경이 아름다운 곳이라 저녁 일정에 어울립니다.”</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “신라 사람들은 왕이 살던 월성 곁에 왜 산 같은 무덤과 별 보는 탑과 연못 정원을 함께 두었고, 그 가운데 오늘 우리가 확실히 아는 것은 어디까지일까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>신라는 천 년 도읍 한가운데에 왕궁 월성(101년 축성 기록, 둘레 2,340m)을 두고 그 둘레에 왕의 무덤(대릉원, 돌무지덧널무덤), 하늘을 읽는 첨성대(선덕여왕 때 추정), 태자의 동궁과 못(674년 못을 판 기록)을 함께 두었다. 확실히 아는 것은 발굴로 드러난 무덤의 구조와 유물(천마총 1973, 월지 1975), 『삼국사기』의 연대 기록, 지정 번호와 이름 변경 같은 행정 기록이다. 반대로 첨성대의 용도, 천마총·황남대총의 주인과 연대, 월성이 왕궁이 된 시기, 동궁의 위치는 연구에 따라 달라 정해지지 않았다. (근거: 2절, 3절 주제 1·2·4·5)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여기는 천 년 동안 신라의 수도였던 곳입니다. 지금 서 계신 곳 주변에 왕이 살던 궁 월성, 왕의 무덤이 모인 대릉원, 별을 보았다고 하는 첨성대, 태자의 궁과 못이 걸어서 닿는 거리에 모여 있습니다. 같은 도시 안에 산 사람과 죽은 사람과 하늘이 다 들어 있다는 점이 신라 왕경의 특징입니다. 무덤 이야기부터 시작하겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“먼저 대릉원입니다. 이 둥근 언덕들은 모두 신라 왕이나 왕족의 무덤입니다. 신라 사람들은 나무로 방을 짜 관을 넣고 그 위에 냇돌을 산처럼 쌓은 뒤 흙을 덮었습니다. 가장 큰 황남대총은 남북 120미터로, 무덤 두 개를 붙인 쌍분입니다. 북쪽 무덤에서 ‘부인대’라는 글자가 새겨진 은제 허리띠가 나와 남쪽은 남자, 북쪽은 여자의 무덤으로 추정합니다. <span class="tag">줄일 때 생략</span> 연대는 연구자마다 달라 4세기에서 6세기 초까지 폭이 있습니다.</p>
+    <p>천마총은 1973년에 발굴했습니다. 이름은 자작나무 껍질에 그린 하늘을 나는 흰 말, 천마도에서 왔습니다. 말다래라는 말의 배 가리개에 그려진 그림입니다. 이 무덤에서만 만 천 점이 넘는 유물이 나왔습니다. <span class="tag">줄일 때 생략</span> 주인은 지증왕으로 보는 견해가 있지만 확정은 아닙니다.</p>
+    <p>무덤에서 나오면 첨성대입니다. 선덕여왕 때 세운 것으로 추정하고 27단 원통형이며 높이는 약 9미터입니다. 천문대로 보는 설이 가장 많지만 제단이었다거나 상징물이라는 주장도 있습니다. 뒤쪽 숲은 계림, 김알지가 금궤에서 나왔다는 숲입니다. <span class="tag">줄일 때 생략</span> 닭이 울어 시림이 계림이 되었다는 이야기입니다.</p>
+    <p>그 옆 둔덕이 월성입니다. 101년에 쌓았다는 기록이 있는 신라의 왕궁입니다. 지금 이곳은 2014년부터 다시 발굴하고 있습니다. 마지막으로 동쪽 못, 동궁과 월지입니다. 674년에 못을 팠다는 기록이 있고, 조선에서는 기러기와 오리가 찾는다고 해서 안압지라 불렀습니다. 2011년에 이름이 동궁과 월지로 바뀌었습니다.”</p>
+  </div>
+
+  <h3 id="s5-4">현장에서 한마디</h3>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디 (대릉원)</strong></p>
+    <p>“이 언덕 하나하나가 무덤입니다. 천마총은 왕이 말을 탔다는 뜻이 아니라, 무덤에서 천마가 그려진 말다래가 나와서 붙은 이름이에요.”</p>
+  </div>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디 (월지)</strong></p>
+    <p>“이 못의 이름이 세 번 바뀌었습니다. 신라 때는 월지, 조선에서는 안압지, 지금 사적 이름은 동궁과 월지입니다. 어느 쪽에서 봐도 못 전체가 한눈에 안 들어오게 만든 정원입니다.”</p>
+  </div>
+
+  <h3 id="s5-5">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>천마총에는 천마가 묻혀 있나요?</td><td>아닙니다. 말다래에 천마가 그려져 있어서 붙은 이름입니다. 무덤 주인은 신라 왕으로 보며 지증왕설이 있습니다.</td><td>그림은 말인가? → 말이 아니라 기린이라는 의견도 있다(대백과). 고구려 무용총 벽화 양식과 비슷하다고 평가한다.</td></tr>
+        <tr><td>왜 무덤이 이렇게 도시 한가운데 있나요?</td><td>신라는 왕궁 곁에 왕릉을 두었고, 대릉원은 4~6세기 고분이 모인 곳입니다. 지금의 공원은 1970년대에 정비했습니다.</td><td>왜 그랬나? → 이유를 설명한 문헌은 확인하지 못했다. 현장에서는 “그렇게 보인다” 수준으로만 말한다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>첨성대는 정말 천문대였나요?</td><td>천문대로 보는 설이 가장 널리 퍼져 있고, 국가유산청도 천체 관측대로 설명합니다. 제단·해시계·상징물이라는 설도 있습니다.</td><td>왜 학설이 갈리나? → 기록이 거의 없고, 건립 연도도 『삼국유사』·『세종실록』·『증보문헌비고』가 다르다. 학설 제안자는 2차 자료로 확인했다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>안압지는 왜 이름이 바뀌었나요?</td><td>2011년 사적 명칭을 ‘경주 동궁과 월지’로 바꿨습니다. 안압지는 조선 때 폐허가 된 못에 기러기와 오리가 든다는 데서 붙은 이름이고, 신라 때는 월지라 불렀다고 봅니다.</td><td>바뀌기 전 이름은? → 국가유산 디지털 서비스는 ‘경주임해전지’라 적고, 일반 자료는 안압지라 적는다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>계림에 닭이 살았나요?</td><td>김알지가 나올 때 흰 닭이 울었다는 설화에서 시림이 계림으로 바뀌었다고 합니다.</td><td>연도는? → 대백과 60년(탈해왕 4), 『삼국사기』 65년(탈해왕 9)이다.</td></tr>
+        <tr><td>월성은 지금 들어갈 수 있나요? 다 복원됐나요?</td><td>2014년부터 발굴·복원 정비가 진행 중입니다. 해자는 물을 채운 석축해자로 정비를 시작했습니다(2019년 착공).</td><td>어디까지 개방? → 이번에 확인하지 못했다. 국가유산청·경주시 공지를 본다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>부산과 비교할 수 있나요?</td><td>이번 조사에서는 확인된 부산 비교 소재가 없어 억지로 넣지 않았습니다.</td><td>(해당 없음)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">기본 동선 5곳(대릉원·첨성대·계림·월성·동궁과 월지)을 전부 걷는 데 반나절(3시간)을 잡은 것은 가정이다. 이 180분 코스와, 20분을 줄여 160분만 있는 경우를 함께 준비한다. 구간별 시간은 현장 지도로 확인한다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 180분(가정)</th><th scope="col">20분 단축, 160분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤ 전부. 천마총 내부 포함</td><td>①을 대릉원 겉만 걷고 천마총 내부는 선택, ③ 계림은 입구에서 설화만 하고 지나간다</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>② 첨성대 앞에서 전체 흐름 정리</td><td>① 대릉원 입구에서 무덤+천마총 이야기까지만, 나머지는 걸으며 한 줄씩</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>황남대총 연대 논쟁, 첨성대 학설 전체(천문대설과 제단설 둘만), 월성 해자 발굴 상세, 월정교·교촌</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>역사·고고학</td><td>① 대릉원(천마총 내부), ④ 월성</td><td>돌무지덧널무덤, 천마도, 월성 2014년 발굴과 해자, 연대 논쟁</td></tr>
+        <tr><td>과학·천문</td><td>② 첨성대</td><td>천문대설과 다른 설, 27단 구조, 건립 기록 차이</td></tr>
+        <tr><td>설화·문학</td><td>③ 계림, ⑤ 동궁과 월지</td><td>김알지와 금궤, 안압지·월지 이름</td></tr>
+        <tr><td>사진·야경</td><td>⑤ 동궁과 월지, ② 첨성대, ⑥ 월정교</td><td>야간 조명과 못에 비친 반영, 월정교 야경. 입장 시각은 확인</td></tr>
+        <tr><td>가족·어르신</td><td>② 첨성대, ③ 계림</td><td>짧은 설화 위주. 대릉원은 걷는 거리가 길어 한 곳만</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천</h3>
+  <ul class="col">
+    <li>하차 지점과 대형버스 주차 위치는 이번에 확인하지 못했다 <span class="tag">확인 필요</span>. 대릉원은 정문·후문·동문 세 문이 있어(경주시 2023년 보도), 들어간 문과 나올 문이 다를 수 있다. 재집결 문을 미리 정한다(가정).</li>
+    <li>대릉원 안에서는 음식물, 반려동물, 전동차 반입이 제한된다(경주시 2023년 보도). 도시락·휠체어 안내는 확인 필요.</li>
+    <li>월성은 발굴·복원 중이라 출입 구역이 바뀔 수 있다. 우천에는 천마총 내부와 첨성대 겉보기를 중심으로 짜고, 월성·계림은 짧게 한다(가정).</li>
+    <li>동궁과 월지는 해가 진 뒤 조명이 켜지는 야경이 핵심이다. 저녁 일정이면 ⑤를 마지막에 둔다.</li>
+    <li>화장실 위치와 주변 식사 시설은 이번 조사에서 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <p class="col">확인일은 모두 2026년 12월 10일이다. 확인처는 각 줄에 적었다. 경주시 누리집 일부 페이지는 서버 오류로 열리지 않아 검색 요약에서 가져온 값에는 따로 표시했다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">대릉원</th><td>09:00~22:00(매표 마감 21:30 안내). 대릉원 입장료 폐지(2023. 5. 4.), 정문·후문·동문 개방(경주시 2023년 보도). 확인일 2026. 12. 10. 안내 문구는 검색 요약 기준 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">천마총</th><td>유료. 어른 3,000원, 청소년·군인 2,000원, 어린이 1,000원(경주시 입장료 안내를 검색 요약으로 확인). 천마총만 21:30까지라는 안내도 있다 <span class="tag">확인</span>. 문의 번호가 054-750-8650과 054-771-8650으로 엇갈린다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">첨성대</th><td>11~2월 09:00~21:00, 3~10월 09:00~22:00(한국관광공사 영문, 검색 요약). 주소는 국가유산청 영문 ‘839-1 Inwang-dong’, 한국관광공사 ‘140-25 Cheomseong-ro’로 표기가 다르다. 요금·휴무 확인 필요</td></tr>
+        <tr><th scope="row">계림</th><td>운영시간·요금은 이번에 확인하지 못했다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">월성</th><td>개방 구역·시간은 발굴·복원 진행에 따라 달라질 수 있어 이번에 확인하지 못했다. 문의: 경주시 신라왕경 담당 054-779-6131(2016년 게시) <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">동궁과 월지</th><td>09:00~22:00, 주소 경주시 원화로 102, 문의 054-750-8655(한국관광공사 영문, 확인일 2026. 12. 10.). 요금은 경주시 시설관리공단 관광지 입장료 대상 9곳에 포함되나 개별 금액은 확인하지 못했다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">월정교·교촌</th><td>월정교는 야간 조명 야경 명소로 소개된다(경주시). 교촌길 39-2(경주시 교촌마을 안내). 운영시간·요금은 확인 필요</td></tr>
+        <tr><th scope="row">교통(부산 출발)</th><td>경주시 ‘경주오는길’ 안내는 부산→경주 KTX 약 30분(신경주역에서 시내까지 버스 약 20분, 60·61번 등), 고속·시외버스 약 50분~1시간 10분, 자가용은 경부고속도로 경주IC로 나가 약 1시간이라고 적는다(검색 요약으로 확인, 오래된 자료가 섞여 있음). 열차 시간표·요금과 주차장·대형버스 정차 위치는 출장 전에 확인한다 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>경주역사유적지구</td><td>Gyeongju Historic Areas (UNESCO) / Gyeongju Historic Area (VisitKorea)</td></tr>
+        <tr><td>신라</td><td>Silla</td></tr>
+        <tr><td>대릉원</td><td>Daereungwon Ancient Tomb Complex (UNESCO 지구명 ‘Tumuli Park’)</td></tr>
+        <tr><td>천마총</td><td>Cheonmachong Tomb (‘Heavenly Horse Tomb’, 공식 영문 표기 확인 필요)</td></tr>
+        <tr><td>천마도</td><td>Cheonmado, painting of a flying horse</td></tr>
+        <tr><td>황남대총</td><td>Hwangnamdaechong Tomb</td></tr>
+        <tr><td>돌무지덧널무덤</td><td>Stone-mound wooden-chamber tomb</td></tr>
+        <tr><td>말다래(장니)</td><td>Mud flap (saddle flap) of a horse harness</td></tr>
+        <tr><td>마립간</td><td>Maripgan (Silla royal title)</td></tr>
+        <tr><td>첨성대</td><td>Cheomseongdae Observatory</td></tr>
+        <tr><td>계림</td><td>Gyerim Forest</td></tr>
+        <tr><td>월성</td><td>Wolseong Palace Site</td></tr>
+        <tr><td>해자 · 석축해자</td><td>Moat · Stone-lined moat</td></tr>
+        <tr><td>석빙고</td><td>Seokbinggo (stone ice house)</td></tr>
+        <tr><td>동궁과 월지</td><td>Donggung Palace and Wolji Pond</td></tr>
+        <tr><td>안압지</td><td>Anapji Pond (former name)</td></tr>
+        <tr><td>임해전</td><td>Imhaejeon (hall by the pond)</td></tr>
+        <tr><td>월정교</td><td>Woljeonggyo Bridge</td></tr>
+        <tr><td>교촌마을</td><td>Gyochon Village</td></tr>
+        <tr><td>경주향교</td><td>Gyeongju Hyanggyo (local Confucian school)</td></tr>
+        <tr><td>사적 · 국보</td><td>Historic Site · National Treasure</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 경주역사유적지구의 다섯 지구와 이 자료가 다루는 지구는?</summary>
+    <p>남산·월성·대릉원·황룡사·산성 지구이고, 2000년 세계유산에 등재되었다. 이 자료는 월성지구와 대릉원지구를 다룬다. (근거: 1절)</p>
+  </details>
+  <details class="col">
+    <summary>2. 월성이 언제 쌓였다고 기록하고, 발굴은 무엇이라 하나?</summary>
+    <p>『삼국사기』는 101년 파사 이사금 22년에 월성을 쌓고 왕이 옮겼다고 적고, 발굴은 4세기 중엽 기초와 5세기 초 완성으로 본다. 둘레 2,340m의 긴 반달 모양이고 9~10세기에 사용이 멈췄다. (근거: 2절, 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>3. 돌무지덧널무덤은 어떤 구조이며, 천마총은 어떻게 이름 붙었나?</summary>
+    <p>땅 위에 나무방(덧널)을 놓고 관을 넣은 뒤 냇돌로 덮고 흙을 씌운 구조다. 천마총은 1973년 발굴에서 자작나무 껍질에 천마를 그린 말다래가 나와 붙은 이름이고, 원래는 황남동 155호분이다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>4. 천마총과 황남대총을 규모와 구조로 비교해 보자.</summary>
+    <p>천마총은 지름 47m, 높이 12.7m의 단독 원형 봉분이고, 황남대총은 남북 120m, 동서 80m의 쌍분(남분 22m, 북분 23m)이다. 황남대총은 남분이 먼저, 북분이 나중에 붙었다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>5. 첨성대의 용도에 관한 설을 둘 이상 말하고, 왜 하나로 정해지지 않는지 설명하자.</summary>
+    <p>천문대설(국가유산청 설명), 규표(해시계)설, 제단설, 정치적 조영물설, 우물설, 천원지방·27단 상징설이 있다. 문헌 기록이 적고 건립 연도조차 『삼국유사』·『세종실록』 지리지·『증보문헌비고』가 다르기 때문이다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>6. 동궁과 월지의 이름 변화를 순서대로 말해 보자.</summary>
+    <p>신라 때는 월지로 불렀다고 보고, 조선에서는 기러기와 오리가 든다 해서 안압지라 했으며, 사적 지정(1963) 때는 임해전지, 2011년 ‘경주 동궁과 월지’로 바뀌었다. 문무왕 14년(674) 못을 판 기록이 있고 1975년 3월부터 발굴했다. (근거: 3절 주제 5)</p>
+  </details>
+  <details class="col">
+    <summary>7. 계림 이야기의 연도가 두 가지인 까닭은?</summary>
+    <p>대백과는 탈해왕 4년(60), 『삼국사기』는 탈해왕 9년(65)을 김알지 탄생 시기로 적는다. 시림이 계림으로 바뀐 이유는 나뭇가지의 금궤에서 닭이 울었다는 설화다. (근거: 3절 주제 3)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문의 노란 상자에 적었다. 국가유산포털(heritage.go.kr) 상세 페이지는 내용이 비어 열리지 않아, 국가유산 디지털 서비스와 한국민족문화대백과를 대신 썼다. 6절 운영 정보의 확인처는 그 표의 줄마다 적었다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>세계유산 등재, 다섯 지구, 영문 명칭</td><td><a href="https://whc.unesco.org/en/list/976/">UNESCO 세계유산센터 ‘Gyeongju Historic Areas’</a> · <a href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=92120">한국관광공사 영문 ‘Gyeongju Historic Area’</a></td></tr>
+        <tr><td>대릉원 사적 통합(제512호), 황남대총·천마총 요약</td><td><a href="https://ko.wikipedia.org/wiki/대릉원">위키백과 ‘대릉원’</a>(2차 자료) · <a href="https://encykorea.aks.ac.kr/Article/E0065102">한국민족문화대백과 ‘황남대총’</a></td></tr>
+        <tr><td>천마총 구조·규모·유물·피장자 추정, 천마도</td><td><a href="https://encykorea.aks.ac.kr/Article/E0055857">한국민족문화대백과 ‘천마총’</a> · <a href="https://m.khs.go.kr/public/commentary/culSelectDetail.do?ccbaKdcd=11&amp;ccbaAsno=0002070000000&amp;ccbaCtcd=37&amp;ccbaCpno=&amp;menuId=03">국가유산청 ‘국보 경주 천마총 장니 천마도’</a></td></tr>
+        <tr><td>대릉원 이름의 유래, 천마총 1973년 발굴, 내부 복원</td><td><a href="https://www.khs.go.kr/cop/bbs/selectBoardArticle.do?nttId=85467&amp;bbsId=BBSMSTR_1008&amp;mn=NS_01_09_01">국가유산청 월간 『국가유산사랑』 ‘천마총 발굴 50년’</a>(검색 요약 확인)</td></tr>
+        <tr><td>대릉원 입장료 폐지·개방 문</td><td><a href="https://gyeongju.go.kr/news/page.do?mnu_uid=1336&amp;parm_bod_uid=256759&amp;step=258">경주시 보도(2023. 4. 20.)</a></td></tr>
+        <tr><td>첨성대 지정·연혁·규모, 용도</td><td><a href="https://digital.khs.go.kr/heri/heriDetail.do?ctptUid=13898859665995200028&amp;ctptNo=1113700310000">국가유산 디지털 서비스 ‘경주 첨성대’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0056197">한국민족문화대백과 ‘첨성대’</a> · <a href="https://ko.wikipedia.org/wiki/첨성대">위키백과 ‘첨성대’</a>(학설 제안자, 2차 자료)</td></tr>
+        <tr><td>계림</td><td><a href="https://encykorea.aks.ac.kr/Article/E0002821">한국민족문화대백과 ‘경주 계림’</a></td></tr>
+        <tr><td>월성 규모·축조·발굴 이력</td><td><a href="https://encykorea.aks.ac.kr/Article/E0002909">한국민족문화대백과 ‘경주 월성’</a> · <a href="https://www.gyeongju.go.kr/open_content/ko/page.do?mnu_uid=403">경주시 ‘신라왕궁(월성)복원’</a> · <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148660457">정책브리핑 ‘월성해자 정비 마무리’</a></td></tr>
+        <tr><td>월성 해자 정비 착공(2019), 건물지군, 발굴 진행</td><td>국가유산청 보도자료(검색 요약 확인): 신라 천 년 궁성 ‘경주 월성’의 해자 정비 착수, 월성에서 통일신라 후기 관청지 건물지군 확인</td></tr>
+        <tr><td>동궁과 월지 연혁(2011 명칭 변경), 발굴</td><td><a href="https://digital.khs.go.kr/heri/heriDetail.do?ctptUid=13898859673662200665&amp;ctptNo=1333700180000">국가유산 디지털 서비스 ‘경주 동궁과 월지’</a> · <a href="https://www.khs.go.kr/cop/bbs/selectBoardArticle.do?nttId=90045&amp;bbsId=BBSMSTR_1008&amp;mn=NS_01_09_01">국가유산청 『국가유산사랑』</a> · <a href="https://encykorea.aks.ac.kr/Article/E0002916">한국민족문화대백과 ‘경주 동궁과 월지’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0034876">‘안압지’</a></td></tr>
+        <tr><td>월지 운영 정보, 유물 수, 월지 명문</td><td><a href="https://english.visitkorea.or.kr/svc/sp/luxury/contentsView.do?menuSn=945&amp;dataSetId=213&amp;vcontsId=219957">한국관광공사 영문 ‘Donggung Palace and Wolji Pond’</a></td></tr>
+        <tr><td>동궁 위치 재검토(2025)</td><td><a href="https://www.khan.co.kr/article/202502061910001">경향신문(2025. 2. 6.)</a>(보도, 2차)</td></tr>
+        <tr><td>부산→경주 이동 수단과 시간</td><td><a href="https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4619">경주시 ‘경주오는길’</a>(검색 요약 확인)</td></tr>
+        <tr><td>월정교, 교촌마을, 경주향교</td><td><a href="https://encykorea.aks.ac.kr/Article/E0067041">한국민족문화대백과 ‘경주 일정교지·월정교지’</a> · <a href="https://www.gyeongju.go.kr/gyochon/page.do?mnu_uid=2980">경주시 ‘교촌마을’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0002934">한국민족문화대백과 ‘경주향교’</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>대릉원 전경</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Daereungwon_Tomb_Complex.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>천마총 입구</td><td>Choi2451</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Cheonmachong,_Gyeongju_on_December_24th,_2018.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>첨성대</td><td>Kouz14</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Cheomseongdae_Observatory_(%EA%B2%BD%EC%A3%BC_%EC%B2%A8%EC%84%B1%EB%8C%80)_1.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>밤의 첨성대</td><td>Brinacor</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Cheomseongdae_Night_Violet.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>계림</td><td>한솔임</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EA%B2%BD%EC%A3%BC%EA%B3%84%EB%A6%BC_%EC%82%AC%EC%A0%81%EC%A0%9C19%ED%98%B8.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>월성</td><td>Christophe95</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Gyeongju_Wolseong_Palace_Site_1.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>동궁과 월지(낮)</td><td>Kouz14</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Gyeongju_Donggung_Palace_and_Wolji_Pond_(%EA%B2%BD%EC%A3%BC_%EB%8F%99%EA%B6%81%EA%B3%BC_%EC%9B%94%EC%A7%80)_2.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>동궁과 월지(해 진 뒤)</td><td>Basile Morin</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Water_reflection_of_Donggung_Palace_in_Wolji_Pond_at_blue_hour_in_Gyeongju_South_Korea.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>월정교</td><td>Basile Morin</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Illuminated_Woljeonggyo_Bridge_at_blue_hour_in_Gyeongju_South_Korea.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 경주 월성 일대</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

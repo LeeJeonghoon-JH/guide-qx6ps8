@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="gyeongju-bulguksa">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgsrf0t">
+<script src="../app/data.js?v=mxgsrf0t" defer></script>
+<script src="../app/app.js?v=mxgsrf0t" defer></script>
+<title>경주 불국사·석굴암 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 경주 불국사·석굴암 자료는 오륙도 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">경주 불국사·석굴암</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="gyeongju-bulguksa">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">751년 김대성이 짓기 시작한 불국사와 석굴암은 임진왜란의 불길, 일제강점기의 해체, 1960~70년대의 복원을 겪고도 어떻게 세계유산이 되었고, 지금 우리가 보는 것은 어디까지가 신라의 것일까?</h1>
+  <p class="g-lede">머리 사진 맨 아래, 돌을 층층이 쌓은 석축과 그 위로 오르는 돌계단이다. 신라 때 돌로 쌓은 이 부분과 그 위의 나무 건물을 나눠 보면, 같은 절 안에서도 시대가 다른 부분이 보인다. 돌과 나무가 만나는 선을 눈으로 따라가 본다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>751년: 김대성이 불국사와 석굴암을 짓기 시작했다(『삼국유사』).</span></summary><p>774년 그가 죽은 뒤 나라가 완공했다. 석가탑 속 문서로는 742년 무렵 시작설도 있다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1593년: 임진왜란에 불국사의 나무 건물이 모두 불탔다(1592년으로 적는 자료도 있다).</span></summary><p>석탑·돌다리·석축은 남았고, 지금의 나무 건물은 1969~1973년 복원이 큰 몫을 차지한다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>두 탑: 석가탑(경주 불국사 삼층석탑, 10.75m)은 단순한 비례, 다보탑(약 10.29m)은 화려한 장식이다.</span></summary><p>같은 앞마당에서 마주 보는 한 쌍이다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>1966년: 석가탑 수리 중 무구정광대다라니경이 나왔다.</span></summary><p>현존 최고(最古) 목판인쇄물로 알려져 있다. 석가탑은 2012년 해체수리를 시작해 2016년 마쳤다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 석굴암은 화강암으로 쌓은 인공 석굴이고, 일제강점기 해체와 시멘트 보수로 습기 문제가 생겨 1960년대 다시 보수한 뒤 지금은 유리 너머로 본존불을 본다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 경주</p>
+  <h1>경주 불국사·석굴암<small>1995년 유네스코 세계유산, 김대성이 751년에 짓기 시작한 절과 석굴</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="2400" height="1350" alt="불국사 석축 위로 올라가는 돌계단과 그 위의 나무 건물">
+    <figcaption>불국사 석축과 돌계단 일대. 아래의 돌 구조와 위의 나무 건물이 이어진다.
+      <span class="credit">사진: Choi2451 · CC BY-SA 4.0 · 2018</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 설명이 달라 현장에서 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보다. 어느 출처가 무엇이라고 하는지는 각 절의 노란 상자와 9절 ‘참고 자료’에 있다. 2026년 12월 10일 기준으로 썼다. 국보·보물의 옛 지정번호는 2021년 번호 폐지 뒤의 명칭 체계에 맞춰 쓰지 않고 명칭만 적는다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 창건 설화, 두 구역의 가람, 두 탑, 석굴암의 구조와 보수 이야기로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">불국사는 경주 토함산 서쪽 기슭의 절이고, 석굴암은 같은 산 동쪽 중턱, 동해 쪽을 바라보는 인공 석굴이다. 두 곳은 1995년 “석굴암과 불국사”라는 이름 하나로 유네스코 세계유산에 올랐다. 불국사는 석가여래를 모신 대웅전 영역과 아미타불을 모신 극락전 영역이 나란히 있고, 대웅전 앞마당에는 석가탑과 다보탑이 마주 선다. 석굴암은 화강암 돌을 쌓아 만든 둥근 방 안에 본존불이 앉아 있는 석굴 사원이다. 두 곳 모두 신라의 재상 김대성과 이어져 전한다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>경상북도 경주시 진현동 토함산. 불국사는 불국로 385, 석굴암은 석굴암로 238(두 사찰 공식 사이트)</td></tr>
+        <tr><th scope="row">창건</th><td>『삼국유사』는 751년(경덕왕 10) 김대성이 짓기 시작해 774년 그가 죽은 뒤 나라가 완공했다고 한다. 석가탑에서 나온 문서에는 742년에 공사를 시작했다는 기록이 있어 742년 무렵으로 보는 견해가 있다</td></tr>
+        <tr><th scope="row">세계유산</th><td>1995년 “석굴암과 불국사”(Seokguram Grotto and Bulguksa Temple)</td></tr>
+        <tr><th scope="row">지정</th><td>불국사: 사적 ‘경주 불국사’(2009년 재지정). 다보탑·석가탑(삼층석탑)·청운교와 백운교·연화교와 칠보교·금동비로자나불좌상·금동아미타여래좌상: 국보. 대웅전: 보물. 석굴암: 국보 ‘경주 석굴암 석굴’</td></tr>
+        <tr><th scope="row">함께 볼 곳</th><td>석굴암에서 동해 쪽 조망, 토함산 일대. 같은 경주의 다른 곳은 다른 편에서 다룬다: 월성 일대(대릉원·첨성대·동궁과 월지), 국립경주박물관·황룡사지·분황사, 양동마을·옥산서원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/two-pagodas.jpg" width="2400" height="895" loading="lazy" alt="대웅전을 가운데 두고 양쪽에 석가탑과 다보탑이 마주 선 앞마당 전경">
+    <figcaption>대웅전 앞마당. 두 탑이 대웅전 앞 양옆에 마주 선다. 한쪽은 단순한 삼층석탑(석가탑), 다른 쪽은 화려한 다보탑이다.
+      <span class="credit">사진: Christophe95 · CC BY-SA 4.0 · 2018</span></figcaption>
+  </figure>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">신라: 창건</th></tr>
+        <tr><td class="year">742?</td><td>석가탑에서 나온 문서에 이 해 두 탑 공사를 시작했다는 기록. 창건을 742년 무렵으로 보는 견해</td></tr>
+        <tr><td class="year">751</td><td>『삼국유사』: 경덕왕 10년 김대성이 불국사와 석불사(지금의 석굴암) 공사를 시작</td></tr>
+        <tr><td class="year">774</td><td>김대성이 죽은 뒤 나라에서 완공</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">고려·조선: 불탐과 중건</th></tr>
+        <tr><td class="year">1593</td><td>임진왜란 때 불국사 대웅전 등 80여 동, 2,000여 칸이 불탐(대백과). 1592년으로 적는 자료도 있다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1659</td><td>대웅전 등 일부 건물만 중건</td></tr>
+        <tr><td class="year">1703 · 1758</td><td>석굴암 중수(굴 앞 돌계단 등)</td></tr>
+        <tr><td class="year">1765</td><td>대웅전 중창. 지금의 대웅전이 이때 모습</td></tr>
+        <tr class="era colonial"><th colspan="2" scope="colgroup">일제강점기: 해체와 시멘트</th></tr>
+        <tr><td class="year">1913~1915</td><td>석굴암 해체·재조립. 석벽 뒤에 시멘트를 바름</td></tr>
+        <tr><td class="year">1917 이후</td><td>석굴 누수·습기. 1920~1923 방수 재보수, 1927 증기 세척</td></tr>
+        <tr><td class="year">1918~1925</td><td>조선총독부의 불국사 수리. 1924~1925 다보탑 해체 때 사리함과 유물이 사라짐</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">현대: 복원과 보호</th></tr>
+        <tr><td class="year">1961~1964</td><td>석굴암 보수. 이중 돔과 앞 전각, 1964년 준공</td></tr>
+        <tr><td class="year">1962</td><td>다보탑·석가탑·두 쌍의 돌다리 등이 국보로 지정</td></tr>
+        <tr><td class="year">1966</td><td>석가탑 수리 중 사고. 무구정광대다라니경과 사리장엄구 수습</td></tr>
+        <tr><td class="year">1969~1973</td><td>불국사 복원 공사. 무설전·비로전·관음전·회랑·일주문 등이 다시 세워짐</td></tr>
+        <tr><td class="year">1995</td><td>석굴암과 불국사 유네스코 세계유산 등재</td></tr>
+        <tr><td class="year">2009. 12. 21.</td><td>사적 ‘경주 불국사’로 재지정</td></tr>
+        <tr><td class="year">2012~2016</td><td>석가탑 해체수리(2012년 시작, 2016년 해체·조립과 주변 정비 완료)</td></tr>
+        <tr><td class="year">2026 하반기 예정</td><td>대웅전 해체 수리 예정(국가유산청 방침 보도). 관람 제한 여부는 미정 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">742~774 창건</h3>
+  <p class="col"><strong>무엇이:</strong> 김대성이 현생의 부모를 위해 불국사를, 전생의 부모를 위해 석불사를 짓기 시작했다는 이야기가 『삼국유사』에 실려 있다. <strong>왜:</strong> 설화는 효심을 이유로 들고, 기록상으로는 신라 왕실의 지원을 받은 대규모 사업이었다. 김대성이 죽은 뒤 나라가 완공했다. <strong>지금 남은 것:</strong> 석축, 두 탑, 돌다리, 석굴암의 돌 구조. <strong>해설의 줄기:</strong> 신라의 부처 나라(불국)를 땅 위에 옮겨 놓았다는 이야기. 3절 주제 1~2.</p>
+
+  <h3 id="s2-2">1593 임진왜란과 1659~1765 중건</h3>
+  <p class="col"><strong>무엇이:</strong> 불국사의 나무 건물이 모두 타고 돌로 된 것만 남았다. 17세기 이후 몇 차례 다시 지었고 대웅전은 1765년 중창되었다. <strong>왜:</strong> 나무 건물은 불에 약하고 석조물은 견뎠기 때문이다. <strong>지금 남은 것:</strong> 대웅전의 기단과 돌은 8세기 모습을 간직하고, 위의 나무 건물은 조선 중창의 모습이다. 3절 주제 2.</p>
+
+  <h3 id="s2-3">1913~1927 석굴암 해체와 시멘트</h3>
+  <p class="col"><strong>무엇이:</strong> 일제강점기에 석굴암을 해체해 다시 쌓으면서 석벽 뒤에 시멘트를 발랐다. 곧 누수와 습기가 생겨 방수와 청소를 되풀이했다. <strong>왜:</strong> 석굴 위 흙을 걷어내고 콘크리트로 덮었는데, 원래 있던 물 흐름과 공기 통로가 막혔다고 평가된다. <strong>지금 남은 것:</strong> 습기 문제와 그 뒤 1960년대 보수의 논란. 3절 주제 5.</p>
+
+  <h3 id="s2-4">1961~1973 보수와 복원</h3>
+  <p class="col"><strong>무엇이:</strong> 석굴암은 1961~1964년 이중 돔을 씌우고 앞 전각을 지었으며, 불국사는 1969~1973년 대규모 복원을 했다. <strong>왜:</strong> 습기를 막고 불에 탄 절의 모습을 되살리기 위해서였다. <strong>지금 남은 것:</strong> 지금의 불국사 나무 건물 상당수와 석굴암의 관람 방식. 시대별 양식이 섞였다는 평가가 있다. 3절 주제 5.</p>
+
+  <h3 id="s2-5">1966~2016 석가탑</h3>
+  <p class="col"><strong>무엇이:</strong> 1966년 도굴 미수 뒤 수리 중 무구정광대다라니경이 나왔고, 2012~2016년 전면 해체수리를 했다. <strong>왜:</strong> 2010년 점검에서 상층기단 덮개석 균열이 확인되어 원인 조사를 거쳐 수리에 들어갔다. <strong>지금 남은 것:</strong> 2016년 9월 경주 지진에도 피해가 없었다는 평가. 3절 주제 3.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 김대성 설화와 751년 창건 기록</h3>
+  <p class="col">『삼국유사』 「대성효이세부모(大城孝二世父母)」는 이렇게 전한다. 모량리의 가난한 여인 경조에게 머리가 크고 이마가 넓어 성(城) 같다는 아들이 있어 이름을 대성(大城)이라 했다. 대성은 품팔이로 얻은 밭을 절에 시주했고, 얼마 뒤 죽어 재상 김문량 집에 다시 태어났다. 자란 뒤 전생의 어머니를 위해 석불사(석굴암)를, 현생의 부모를 위해 불국사를 지었다는 이야기다. 이것은 『삼국유사』의 설화이고, 사실로 확인된 부분과 구분해 말한다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">내용</th><th scope="col">무엇이 전하나</th><th scope="col">근거·주의</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">『삼국유사』</th><td>751년(경덕왕 10) 김대성이 공사 시작, 774년 그가 죽은 뒤 나라가 완공</td><td>대백과 ‘경주 불국사’</td></tr>
+        <tr><th scope="row">석가탑 속 문서</th><td>742년에 두 탑 공사를 시작했다는 기록. 창건을 742년 무렵으로 보는 견해</td><td>대백과 ‘경주 불국사’, ‘경주 석굴암 석굴’</td></tr>
+        <tr><th scope="row">『불국사고금창기』</th><td>528년 법흥왕 때 창건설</td><td>다른 기록과 유물로 뒷받침되지 않는다</td></tr>
+        <tr><th scope="row">새 학설</th><td>2024년 한 연구자가 석굴암 창건이 706~711년 성덕왕 때라고 주장</td><td>언론 보도로 확인. 학계 정설이 아니므로 ‘이런 주장도 나왔다’ 정도로만 소개 <span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">해설에서는 “751년 김대성이 시작했다고 『삼국유사』가 전한다”고 말하면 틀리지 않는다. 시작 연도를 742년으로 보는 견해는 석가탑에서 나온 문서가 근거라는 점까지 덧붙이면 좋다.</p>
+
+  <h3 id="s3-2">주제 2. 불국사의 두 구역과 네 개의 돌계단</h3>
+  <p class="col">불국사는 부처 나라를 둘로 나눠 보여 준다. 석가여래의 세계로 오르는 길과 아미타불의 극락으로 오르는 길이 각각 돌계단(다리)으로 놓여 있다. 이 돌계단들은 ‘다리(橋)’라는 이름을 쓰지만 사람이 오르는 계단이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">구역</th><th scope="col">오르는 길</th><th scope="col">문 → 본당</th><th scope="col">모신 부처</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">대웅전 영역</th><td>청운교·백운교(아래가 청운교, 위가 백운교)</td><td>자하문 → 대웅전. 앞마당에 석가탑·다보탑, 뒤에 무설전</td><td>석가여래 삼존불. 대웅전은 1765년 중창, 보물</td></tr>
+        <tr><th scope="row">극락전 영역</th><td>연화교·칠보교</td><td>안양문 → 극락전</td><td>금동아미타여래좌상(국보)</td></tr>
+        <tr><th scope="row">그 밖</th><td></td><td>비로전(1973년 복원), 관음전, 무설전(1708년 중건, 1969~1973 복원)</td><td>비로전에 금동비로자나불좌상(국보)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/stairs.jpg" width="2400" height="1799" loading="lazy" alt="자하문으로 오르는 돌계단 정면 모습">
+    <figcaption>자하문으로 오르는 돌계단. 청운교·백운교는 1962년 국보로 지정되었다.
+      <span class="credit">사진: Christophe95 · CC BY-SA 4.0 · 2018</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/daeungjeon.jpg" width="2400" height="1600" loading="lazy" alt="돌 기단 위에 선 대웅전 정면과 앞마당">
+    <figcaption>대웅전. 지금 건물은 1765년 중창이고, 기단과 석재는 8세기 모습을 간직한다고 한다.
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/geungnakjeon.jpg" width="2400" height="1597" loading="lazy" alt="앞마당 석등과 극락전 정면">
+    <figcaption>극락전. 아미타불을 모신 영역으로 연화교·칠보교와 안양문을 지나 닿는다.
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/geungnakjeon-interior.jpg" width="1920" height="1171" loading="lazy" alt="극락전 안 불단 위에 앉은 금빛 불상과 양옆의 보살상">
+    <figcaption>극락전 내부. 금동아미타여래좌상이 모셔져 있다.
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>숫자와 복원의 한계</h4>
+    <p>청운교 17계단·백운교 16계단(합 33)이라는 설명이 자주 쓰이지만 공식 자료로 확인하지 못했다 <span class="tag">확인</span>. 청운교·백운교는 조선 1686년·1715년에 중수하고 1973년 복원 때 돌난간을 복원했다고 전하며, 구품연지 터로 추정되는 석축이 1973년 발견되었으나 복원에서 빠졌다는 설명도 있다 <span class="tag">확인</span>. 지금의 나무 건물은 시대별 양식이 섞였다는 평가가 있어, “이 건물이 신라 그대로”라고 말하지 않는다. 돌 구조(석축·계단·탑)와 나무 건물(중창·복원)을 나누어 말한다.</p>
+  </div>
+
+  <h3 id="s3-3">주제 3. 다보탑과 석가탑</h3>
+  <p class="col">대웅전 앞마당에 마주 선 두 탑은 서로 다른 모양이 한 쌍을 이룬다. 두 이름은 근대에 붙은 것이고, 원래는 석가탑이 ‘석가여래상주설법탑’, 다보탑이 ‘다보여래상주증명탑’이었다고 설명된다. 법화경에서 석가여래가 설법할 때 다보여래가 나타나 그 설법이 진실임을 증명했다는 내용과 이어 해설한다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col"></th><th scope="col">석가탑</th><th scope="col">다보탑</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">명칭</th><td>경주 불국사 삼층석탑</td><td>경주 불국사 다보탑</td></tr>
+        <tr><th scope="row">높이</th><td>10.75m</td><td>약 10.29m <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">모양</th><td>이중 기단 위에 삼층 탑신. 단순하고 균형 잡힌 신라 삼층석탑의 전형</td><td>네 방향 계단, 사각·팔각·원 형태가 섞이고 몇 층인지 말하기 어려운 이형 석탑</td></tr>
+        <tr><th scope="row">잃은 것</th><td>1966년 해체 중 도르래 사고로 2층 옥개석이 떨어져 손상</td><td>돌사자 네 마리 중 세 마리가 사라지고 한 마리만 남음. 1924~1925 해체 때 사리와 사리함도 사라짐</td></tr>
+        <tr><th scope="row">발견·수리</th><td>1966년 무구정광대다라니경 발견, 2012~2016 전면 해체수리</td><td>2008년 12월부터 약 1년 수리. 2016년 지진에 동쪽 난간 일부가 쓰러짐</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/seokgatap.jpg" width="1714" height="2400" loading="lazy" alt="이중 기단 위에 삼층으로 오른 석가탑">
+      <figcaption>석가탑(경주 불국사 삼층석탑).
+        <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/dabotap.jpg" width="1551" height="2400" loading="lazy" alt="사각 기단과 팔각 탑신 위에 겹쳐 오른 다보탑">
+      <figcaption>다보탑.
+        <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+    </figure>
+  </div>
+  <h3 id="s3-4">석가탑에서 나온 것</h3>
+  <p class="col">1966년 10월 해체 중 2층 옥개석을 들던 도르래가 무너져 탑이 손상되었다. 같은 해 가을 도굴 시도로 사리장엄구가 드러났고, 그 안에서 무구정광대다라니경이 수습되었다. 현존 최고(最古) 목판인쇄물로 알려져 있다. 이 경과 사리장엄구는 국보(‘경주 불국사 삼층석탑 사리장엄구’)로 지정되어 있다. 2012년 9월 27일 보주 해체로 전면 해체수리가 시작되었고, 2013년 4월 사리공이 드러나 47년 만에 사리장엄구를 수습했다(사리 1과, 사리공은 41cm 정사각·깊이 19cm). 2016년 해체·조립과 주변 정비를 마쳤고, 수리보고서(전 2권)는 2017년 7월 발간되었다.</p>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>수리 시작은 2012년이 확실하고, 완료는 처음 2014년 12월 목표였다가 2016년 현장 공사 완료로 정리된다. 국립문화유산연구원 연표에는 2016년 4월 석탑 조립, 5월 가설덧집 해체, 7월 주변 정비 완료가 나오고, 2017년 2월 준공 회향식이 따로 있다. 해설에서는 “2012년에 시작해 2016년에 마쳤다”고 말한다. 무구정광대다라니경의 제작 시기(704~751년 사이로 보는 견해)는 자료마다 달라 연도를 단정하지 않는다 <span class="tag">확인</span>.</p>
+  </div>
+
+  <h3 id="s3-5">주제 4. 석굴암의 구조와 본존불</h3>
+  <p class="col">석굴암은 자연 동굴이 아니라 화강암을 다듬어 쌓아 만든 인공 석굴이다. 네모난 앞방(전실), 좁은 통로(비도), 둥근 주실로 이어지고, 주실 천장은 돌을 둥글게 쌓아 올린 돔이다. 주실에는 본존불을 가운데 두고 벽을 따라 보살상·제자상·금강역사·천왕 등 38점의 조각이 위계에 맞게 배치되어 있고, 본존불 바로 뒤에는 십일면관음보살상이 있다. 돌을 쌓는 데 모르타르를 쓰지 않고 돌 사이를 맞물렸다고 설명한다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/seokguram-buddha.jpg" width="1280" height="837" loading="lazy" alt="둥근 벽 앞에 앉아 오른손으로 땅을 가리키는 석굴암 본존불">
+      <figcaption>석굴암 본존불. 오른손으로 땅을 짚는 항마촉지인이다.
+        <span class="credit">사진: 문화재청(현 국가유산청) · 공공누리 제1유형 · 2011</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/seokguram-chamber.jpg" width="1920" height="1404" loading="lazy" alt="앞방에서 통로 너머로 본 석굴암 주실의 본존불과 양옆의 부조상">
+      <figcaption>앞방에서 통로 너머로 본 주실. 양옆 벽에 금강역사와 천왕이 새겨져 있다.
+        <span class="credit">사진: Seok-Hong, Han · 공공누리 제1유형 · 2000</span></figcaption>
+    </figure>
+  </div>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">본존불 높이</th><td>약 3.4m(위키백과). 3.5m 안팎으로 적는 자료도 있어 “3.4m 남짓”이라고 말한다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">주실 크기</th><td>좌우 약 6.7m, 전후 약 6.6m, 입구 너비 3.35m(위키백과) <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">조각</th><td>38점(대백과). 본존 정후면에 십일면관음</td></tr>
+        <tr><th scope="row">원래 이름</th><td>석불사(石佛寺). 석굴암은 뒤에 붙은 이름</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s3-6">본존불은 누구인가: 학설이 갈린다</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">설</th><th scope="col">내용</th><th scope="col">비고</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">석가여래설</th><td>항마촉지인, 열 제자상 등을 근거로 석가모니불로 본다</td><td>가장 널리 받아들여짐. 국가유산 안내도 ‘석가여래’로 소개</td></tr>
+        <tr><th scope="row">아미타불설 외</th><td>아미타불·비로자나불·약사여래·노사나불·연등불·미륵불 등으로 보는 주장도 있다</td><td>대백과와 위키백과가 모두 “논의가 있다”고 정리</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">해설에서는 “대체로 석가여래로 보지만 학계에 다른 견해도 있다”고 말하고, 한쪽으로 단정하지 않는다. 불국사와 연결할 때는 석가여래는 대웅전, 아미타불은 극락전이라는 구분을 끌어와도 되지만, 석굴암의 본존불을 아미타불로 단정해 말하지는 않는다.</p>
+
+  <h3 id="s3-7">주제 5. 석굴암의 해체와 보수</h3>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr><td class="year">1907</td><td>일본이 석굴암을 처음 발견한 것처럼 선전하고 해체·반출을 꾀했으나 경주 주민의 반발로 무산(국가기록원)</td></tr>
+        <tr><td class="year">1913~1915</td><td>데라우치 총독 방문 뒤 해체·재조립. 1915년 석벽 뒤에 약 30cm 두께로 시멘트를 바름(위키백과) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1917~1927</td><td>누수와 습기 → 1920~1923 방수 재보수, 1927 증기 세척</td></tr>
+        <tr><td class="year">1961~1964</td><td>이중 돔 설치, 앞에 목조 전각, 1964년 준공. 빛구멍과 감실 쪽 창이 막혔다는 비판이 있다</td></tr>
+        <tr><td class="year">1966</td><td>제습 기계장치 공사 준공 보고(국가기록원)</td></tr>
+        <tr><td class="year">그 뒤</td><td>입구를 유리로 막아 지금은 유리 너머로 본존불을 본다. 유리 설치 연도는 1970년이라는 자료가 있다 <span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">일제강점기 공사는 석굴암을 해체해 다시 쌓은 일이고, 이때 시멘트와 콘크리트를 쓴 것이 습기 문제의 원인으로 지적된다. 1960년대 보수는 습기를 막으려 이중 돔과 기계 장치를 더했지만 결로 문제는 완전히 해결되지 않았고, 앞 전각과 빛 구멍을 둘러싼 논란이 남았다. 오늘날 유리 너머로 보는 모습이 신라 때와 똑같은 것은 아니라는 점이 이 주제의 요점이다.</p>
+  <figure>
+    <img src="photos/seokguram-entrance.jpg" width="1920" height="1235" loading="lazy" alt="석굴암 앞방 전각 앞에서 차례를 기다리는 방문객들">
+    <figcaption>석굴암 입구의 전각. 안으로 들어가 유리 너머로 본존불을 본다.
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>일반인의 석굴 내부 출입은 막혀 있고 유리 너머로 본다는 설명(위키백과)과, 단체가 안내를 받아 앞방까지 들어간다는 현장 후기가 섞여 있다. 내부 촬영 금지도 여행 사이트에서만 확인했다. 방문 전 석굴암 사무소(054-746-9933)에 관람 방식과 촬영 규정을 확인한다 <span class="tag">확인 필요</span>. 보수 연도는 자료마다 조금씩 달라(1961~1964, 1962~1964 등) 시작 연도는 “1960년대 초”로 말해도 된다.</p>
+  </div>
+
+  <h3 id="s3-8">주제 6. 토함산과 해돋이</h3>
+  <p class="col">석굴암은 토함산 동쪽 중턱에서 동해를 향해 앉아 있다. 그래서 새벽 일출과 함께 이야기되는 곳이다. 다만 본존불이 정확히 어느 날의 해돋이 방향을 마주 보는지(동짓날설 등)는 자료마다 다르고 이번 조사에서 공식 자료로 확인하지 못했다 <span class="tag">확인</span>. 날짜별 일출 시각과 방위는 천문 자료로 따로 확인한다. 일출 시간대에 석굴암이 열려 있는지도 계절마다 달라 확인이 필요하다.</p>
+  <figure>
+    <img src="photos/tohamsan-view.jpg" width="2400" height="1800" loading="lazy" alt="토함산 위에서 내려다본 겹겹의 산줄기와 억새">
+    <figcaption>토함산 일대의 산줄기. 석굴암에서는 동쪽으로 바다 쪽 시야가 열린다.
+      <span class="credit">사진: Christophe95 · CC BY-SA 4.0 · 2018</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/seokguram-site.jpg" width="2400" height="1800" loading="lazy" alt="숲 속 언덕 아래 앞 전각과 그 옆의 작은 건물이 보이는 석굴암 경내">
+    <figcaption>숲으로 둘러싸인 석굴암 경내. 흙을 덮은 언덕 아래에 석굴이 있다.
+      <span class="credit">사진: Christophe95 · CC BY-SA 4.0 · 2018</span></figcaption>
+  </figure>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">불국사에서 석굴암으로 올라가는 순서를 기본으로 가정했다. 순서와 걷는 시간, 두 곳 사이를 어떻게 옮길지는 출장 전에 지도와 운영사에 확인한다 <span class="tag">확인 필요</span>. 석굴암을 먼저 가는 일정도 가능하며, 그때는 순서를 거꾸로 바꿔 말한다.</p>
+
+  <h3 id="s4-1">① 불국사 매표소·일주문 쪽 → 석축 아래</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 돌을 층층이 쌓은 석축과 그 위로 오르는 돌계단, 위쪽의 나무 건물.</li>
+    <li><strong>이어지는 이야기:</strong> 돌은 신라, 나무는 중창·복원이라는 구분(1절 첫 안내, 3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “돌 부분과 나무 부분의 나이가 다릅니다. 부처님 나라로 들어가는 문, 자하문까지 올라가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 청운교·백운교 → 자하문</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 아래 청운교, 위 백운교로 이어지는 돌계단과 자하문.</li>
+    <li><strong>이어지는 이야기:</strong> 석가여래의 세계로 오르는 길(3절 주제 2), 1962년 국보 지정, 계단 수는 자료마다 달라 단정하지 않기.</li>
+    <li><strong>다음 자리로:</strong> “문을 지나면 두 탑이 마주 선 마당입니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 대웅전 앞마당: 석가탑과 다보탑</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 단순한 삼층석탑과 화려한 이형 석탑, 가운데 대웅전.</li>
+    <li><strong>이어지는 이야기:</strong> 법화경의 두 부처(3절 주제 3), 1925년 다보탑 사리 분실과 돌사자, 1966년 다라니경, 2012~2016 수리, 대웅전 1765년 중창과 2026 하반기 수리 예정.</li>
+    <li><strong>다음 자리로:</strong> “석가여래를 모신 이 영역 옆에는 아미타불의 극락이 따로 있습니다. 돌계단을 하나 더 오르면 그 영역입니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 극락전 영역(연화교·칠보교, 안양문)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 극락전 앞의 돌계단, 안양문, 극락전과 금동아미타여래좌상.</li>
+    <li><strong>이어지는 이야기:</strong> 두 구역 가람 구성(3절 주제 2), 1593년 소실과 1969~1973년 복원으로 건물이 섞인 일(2절).</li>
+    <li><strong>다음 자리로:</strong> “불국사의 설명을 마치고, 같은 산 반대편으로 올라가 석굴암을 보겠습니다. 이번에는 돌로 만든 부처님의 방입니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 석굴암 입구와 경내</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 숲 속 언덕 아래 앞 전각과 입구.</li>
+    <li><strong>이어지는 이야기:</strong> 김대성 설화에서 석불사가 전생 부모를 위한 것이라는 대목(3절 주제 1), 석굴이 자연 동굴이 아니라 쌓은 것이라는 점(3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “이제 안으로 들어가 유리 너머로 본존불을 보겠습니다. 이 앞에서 보는 모습이 어떤 보수를 거쳤는지 이야기하겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 본존불 앞(유리 너머)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 둥근 벽 앞의 본존불, 양옆의 부조상.</li>
+    <li><strong>이어지는 이야기:</strong> 본존불 학설(3절 주제 4), 일제강점기 해체·시멘트·습기, 1960년대 보수, 유리로 막은 이유(3절 주제 5).</li>
+    <li><strong>다음 자리로:</strong> “석굴암은 동쪽 동해를 바라봅니다. 바깥으로 나와 토함산의 시야를 보고 마치겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 석굴암 앞 조망(토함산)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 동쪽으로 열린 시야와 산줄기.</li>
+    <li><strong>이어지는 이야기:</strong> 토함산 해돋이(3절 주제 6). 일출 방위는 확인이 필요하다고 솔직히 말한다.</li>
+    <li><strong>마무리:</strong> “751년 김대성의 이야기에서 시작해 불에 타고, 해체되고, 다시 지은 천 년을 지나 오늘의 모습에 이르렀습니다. 어디까지가 신라의 것인지 묻는 것이 이 두 곳을 읽는 열쇠입니다.”</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “751년 김대성이 짓기 시작한 불국사와 석굴암은 임진왜란의 불길, 일제강점기의 해체, 1960~70년대의 복원을 겪고도 어떻게 세계유산이 되었고, 지금 우리가 보는 것은 어디까지가 신라의 것일까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>불국사의 석축·계단·탑과 석굴암의 돌 구조는 신라 때부터 이어졌고, 나무 건물은 1593년에 불타 1765년 대웅전 중창과 1969~1973년 복원으로 다시 지어졌다. 석굴암은 일제강점기 해체와 시멘트 보수로 습기 문제를 얻고 1960년대 다시 보수해 지금은 유리 너머로 본다. 그래도 신라 불교 건축·조각의 높은 수준을 보여 주는 점이 인정되어 1995년 세계유산이 되었다. 그러므로 ‘돌은 신라, 나무는 중창과 복원, 석굴은 신라의 돌에 근대 수리가 겹친 것’이라고 답한다. (근거: 2절, 3절 주제 2·5)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여기는 신라의 재상 김대성이 751년에 짓기 시작했다고 『삼국유사』가 전하는 절입니다. 현생의 부모를 위해 불국사를, 전생의 부모를 위해 산 반대편에 석굴암을 지었다고 하죠. 그런데 이 절의 나무 건물은 임진왜란에 모두 불탔고, 지금 건물 상당수는 1970년대 전후에 다시 지은 것입니다. 그러면 지금 우리가 보는 것 가운데 어디까지가 신라의 것일까요? 돌을 보면 알 수 있습니다. 같이 올라가 보시죠.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“불국사와 석굴암은 1995년 하나로 묶여 유네스코 세계유산이 되었습니다. 『삼국유사』는 751년 김대성이 공사를 시작했고, 그가 774년에 죽은 뒤 나라가 마무리했다고 전합니다. <span class="tag">줄일 때 생략</span> 석가탑에서 나온 문서에는 742년에 공사를 시작했다는 기록이 있어, 창건을 742년 무렵으로 보는 견해도 있습니다.</p>
+    <p>지금 서 계신 이 계단 위쪽은 석가여래를 모신 영역이고, 옆의 극락전 영역은 아미타불의 세계입니다. 두 영역이 나란히 있는 것이 불국사의 특징입니다. 임진왜란 때 나무 건물은 모두 불에 탔습니다. 하지만 돌로 된 석축과 계단, 두 탑은 남았습니다.</p>
+    <p>두 탑을 보시죠. 단순한 것이 석가탑, 화려한 것이 다보탑입니다. 법화경에서 석가여래가 설법하자 다보여래가 나타나 그 말이 진실이라고 증명했다고 합니다. <span class="tag">줄일 때 생략</span> 1966년 석가탑을 고치다가 무구정광대다라니경이 나왔는데, 현존 최고 목판인쇄물로 알려져 있습니다. 2012년에서 2016년까지 다시 해체수리를 했고요. 다보탑은 돌사자 네 마리 가운데 세 마리가 사라졌고 한 마리만 남아 있습니다.</p>
+    <p>산 너머 석굴암은 자연 동굴이 아니라 화강암을 쌓아 만든 석굴입니다. 일제강점기에 해체해 다시 쌓으면서 시멘트를 썼고, 그 뒤 습기 문제가 생겼습니다. 1960년대에 다시 보수했고 지금은 유리 너머로 봅니다. <span class="tag">줄일 때 생략</span> 본존불이 누구인지는 석가여래로 보는 설이 가장 널리 받아들여지지만 다른 견해도 있습니다.”</p>
+  </div>
+
+  <h3 id="s5-4">현장에서 한마디</h3>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디</strong></p>
+    <p>“저 아래 돌과 위의 나무를 같이 보세요. 돌은 신라 때부터 이어졌고, 나무는 불타고 다시 지은 것입니다. 이 절은 돌과 나무의 나이가 다릅니다.”</p>
+  </div>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디</strong></p>
+    <p>“저 둥근 방은 자연 동굴이 아닙니다. 돌을 하나씩 쌓고 맞물려 만든 건축입니다. 지금 보는 모습에는 일제강점기와 1960년대 보수의 흔적도 같이 들어 있습니다.”</p>
+  </div>
+
+  <h3 id="s5-5">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>이 절은 언제 누가 지었나요?</td><td>『삼국유사』에 따르면 751년 김대성이 짓기 시작했고, 774년 그가 죽은 뒤 나라가 완공했습니다.</td><td>742년설은? → 석가탑에서 나온 문서에 742년에 두 탑 공사를 시작했다는 기록이 있어 창건을 742년 무렵으로 보는 견해가 있다(대백과).</td></tr>
+        <tr><td>지금 건물이 신라 때 그대로인가요?</td><td>아닙니다. 나무 건물은 임진왜란(1593)에 불탔고, 대웅전은 1765년 중창, 상당수는 1969~1973년에 복원했습니다. 석축·계단·탑은 신라 돌입니다.</td><td>복원 때 무엇이 섞였나? → 목조건물의 양식이 시대별로 섞였다는 평가가 있다(대백과).</td></tr>
+        <tr><td>다보탑의 사자는 왜 한 마리뿐인가요?</td><td>원래 네 마리가 있었다고 하는데 세 마리가 사라지고 한 마리만 남았습니다.</td><td>어디로 갔나? → 1925년경 일본인 수리 때 기록이 남지 않았고 행방은 알려지지 않았다. 영국박물관에 있다는 주장은 확인된 것이 아니다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>석가탑에서 나온 것은?</td><td>1966년 무구정광대다라니경과 사리장엄구가 나왔습니다. 현존 최고 목판인쇄물로 알려져 있습니다.</td><td>지금은 어디에? → 사리장엄구는 국보로 지정되어 있고 일부는 불교중앙박물관 소장이라는 보도가 있다. 소장처는 방문 전 확인 <span class="tag">확인</span>.</td></tr>
+        <tr><td>석굴암 본존불은 누구인가요?</td><td>대체로 석가여래로 봅니다.</td><td>다른 설은? → 아미타불·비로자나불 등 여러 주장이 있어 학계에서 논의가 이어진다.</td></tr>
+        <tr><td>석굴암은 왜 유리 너머로 보나요?</td><td>습기와 사람 출입에 의한 훼손을 막기 위해서입니다.</td><td>왜 습기가 문제였나? → 일제강점기 해체와 시멘트 보수 뒤 누수와 결로가 생겼고, 1960년대 보수 뒤에도 문제가 이어졌다. 유리 설치 연도는 자료마다 다르다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>석굴암에서 해돋이를 볼 수 있나요?</td><td>석굴암은 토함산 동쪽 중턱에서 동해를 향합니다.</td><td>몇 시에 여나? → 계절별 개방 시간이 자료마다 다르다. 방문 전 사무소에 확인 <span class="tag">확인 필요</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-6">부산 비교: 임진왜란 뒤의 사찰</h3>
+  <p class="col">같은 임진왜란을 겪은 부산의 범어사는 1592년 모두 불탔고 1613년부터 다시 지어 1700년 무렵 지금의 가람 배치를 갖췄다. 통도사는 2018년 “산사, 한국의 산지승원” 7곳 중 하나로 세계유산이 되었다. 불국사는 석탑·석축이 남고 나무 건물이 1969~1973년에 대규모로 복원된 점, 석굴암은 동해 쪽을 바라보는 인공 석굴이라는 점이 다르다. 손님이 부산 사찰을 다녀왔다면 “임진왜란에 불탄 뒤 다시 지은 절”이라는 공통점으로 이어 말하고, 신라 창건의 돌 구조가 남은 점으로 구분한다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">불국사만 보는 일정은 90분, 불국사와 석굴암을 함께 보는 일정은 반나절(3시간 안팎)을 가정한다. 지점별 시간은 모두 가정이고, 두 사찰 사이 이동 시간은 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 약 3시간(가정)</th><th scope="col">20분 단축, 약 2시간 40분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③(20분)→④(15분)→⑤→⑥(25분)→⑦</td><td>④ 극락전 영역을 생략하고 ③에서 두 탑에 집중, ⑥ 본존불 앞은 유지</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>③ 대웅전 앞마당 두 탑 앞에서</td><td>③에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>742년설, 새 학설(706~711), 청운교·백운교의 계단 수, 극락전 영역의 구품연지, 토함산 해돋이</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>역사·설화</td><td>③ 대웅전 앞마당, ⑤ 석굴암 입구</td><td>김대성 설화, 751년과 742년, 임진왜란과 복원</td></tr>
+        <tr><td>건축·석조 기술</td><td>② 청운교·백운교, ③ 두 탑, ⑥ 석굴암</td><td>석축과 돌계단, 이형 석탑, 석굴의 돔 쌓기와 습기 문제</td></tr>
+        <tr><td>불교 문화</td><td>③ 두 탑, ④ 극락전, ⑥ 본존불</td><td>법화경의 두 부처, 석가여래와 아미타불의 두 영역, 본존불 학설</td></tr>
+        <tr><td>사진</td><td>② 계단, ③ 두 탑, ⑦ 석굴암 앞 조망</td><td>돌과 나무의 대비, 동쪽 시야</td></tr>
+        <tr><td>다리가 불편한 손님</td><td>① 석축 아래, ③ 앞마당 일부</td><td>계단이 많은 길(청운교·백운교)과 석굴암 오르막은 미리 확인 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천</h3>
+  <ul class="col">
+    <li>불국사에는 불이문 매표소 쪽 주차장과 정문 매표소 쪽 주차장이 있고 혼잡하다는 후기가 있다. 대형버스 승하차 위치는 사전에 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>재집결은 ③ 대웅전 앞마당 입구 쪽이 알기 쉽다(가정). 석굴암은 입구 전각 앞에 모이게 한다(가정).</li>
+    <li>석굴암 본존불 앞에서는 유리 너머로 보고 내부 촬영이 제한될 수 있어, 입장 전에 규정을 알려 준다 <span class="tag">확인 필요</span>.</li>
+    <li>2026년 하반기에 대웅전 해체 수리가 예정되어 있다. 가림막이 설치될 수 있으니 출장 전에 공사 현황을 확인하고, 대웅전이 가려지면 두 탑과 극락전 영역을 중심으로 바꾼다.</li>
+    <li>우천 때는 돌계단과 석굴암 오르막이 미끄럽다. 극락전 영역과 대웅전 처마 밑 설명을 늘린다(가정).</li>
+    <li>화장실·식사 시설 위치는 이번 조사에서 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <p class="col">확인일은 모두 2026년 12월 10일이다. 확인처는 각 줄에 적었다. 공식 사이트의 ‘관람시간 및 요금’ 쪽은 열지 못했다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">불국사</th><td>입장료 없음, 매일 09:00~18:00 운영이라는 보도(위키트리, 2026). 계절별 입장 마감이 다를 수 있다. 확인처: 불국사 054-746-9913, 확인일 2026년 12월 10일 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">석굴암</th><td>관람 무료(2023년 5월부터라는 자료), 주차 유료(소형 2,000원·대형 4,000원이라는 사이트 자료). 개방 시간은 자료마다 09:00~18:00, 겨울 09:00~17:00, 일찍 06:30 등으로 달라 공식 확인이 필요하다. 확인처: 석굴암 054-746-9933, 확인일 2026년 12월 10일 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">대웅전 수리</th><td>2026년 하반기 해체 수리 예정. 관람 제한은 미정(2026. 2. 23. 보도). 확인처: 국가유산청·불국사 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">부산에서 이동</th><td>자가용 약 1시간 10분대. 대중교통은 KTX 부산역→신경주역 30분대 + 시내버스 700번(약 1시간, 시간당 1회 안팎) 합쳐 2시간 남짓. 모두 여행 사이트 자료라 대략 값 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">불국사↔석굴암</th><td>시내버스 12번이 이어 준다는 안내가 있다. 노선·요금은 바뀔 수 있다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">주소</th><td>불국사 경주시 불국로 385, 석굴암 경주시 석굴암로 238(공식 사이트)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <p class="col">국가유산청·한국관광공사 영문 사이트에서 직접 확인한 표기는 유네스코 등재명뿐이다. 나머지는 위키백과와 일반 자료의 표기이므로 안내문에 쓸 때는 영문 사이트와 대조한다 <span class="tag">확인</span>.</p>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>불국사</td><td>Bulguksa Temple</td></tr>
+        <tr><td>석굴암 석굴</td><td>Seokguram Grotto</td></tr>
+        <tr><td>석굴암과 불국사(세계유산)</td><td>Seokguram Grotto and Bulguksa Temple</td></tr>
+        <tr><td>대웅전</td><td>Daeungjeon Hall</td></tr>
+        <tr><td>극락전</td><td>Geungnakjeon Hall</td></tr>
+        <tr><td>비로전</td><td>Birojeon Hall</td></tr>
+        <tr><td>청운교·백운교</td><td>Cheongungyo and Baegungyo (bridges/stairways)</td></tr>
+        <tr><td>연화교·칠보교</td><td>Yeonhwagyo and Chilbogyo (bridges/stairways)</td></tr>
+        <tr><td>다보탑</td><td>Dabotap Pagoda</td></tr>
+        <tr><td>석가탑(삼층석탑)</td><td>Seokgatap Pagoda (Three-story Stone Pagoda)</td></tr>
+        <tr><td>무구정광대다라니경</td><td>Mugujeonggwang Great Dharani Sutra</td></tr>
+        <tr><td>금동아미타여래좌상</td><td>Gilt-bronze Seated Amitabha Buddha</td></tr>
+        <tr><td>금동비로자나불좌상</td><td>Gilt-bronze Seated Vairocana Buddha</td></tr>
+        <tr><td>본존불</td><td>Main Buddha statue (main image)</td></tr>
+        <tr><td>십일면관음보살상</td><td>Eleven-faced Avalokiteshvara</td></tr>
+        <tr><td>항마촉지인</td><td>Earth-touching gesture (bhumisparsha mudra)</td></tr>
+        <tr><td>인공 석굴</td><td>Artificial stone grotto</td></tr>
+        <tr><td>삼국유사</td><td>Samguk Yusa</td></tr>
+        <tr><td>통일신라</td><td>Unified Silla</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 불국사와 석굴암의 창건 기록과 이를 둘러싼 다른 견해를 말해 보자.</summary>
+    <p>『삼국유사』는 751년 김대성이 공사를 시작했고 774년 그가 죽은 뒤 나라가 완공했다고 전한다. 석가탑에서 나온 문서에는 742년 공사 시작 기록이 있어 창건을 742년 무렵으로 보는 견해가 있다. 『불국사고금창기』의 528년설은 뒷받침되지 않는다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>2. 불국사의 두 구역과 올라가는 길 이름은?</summary>
+    <p>대웅전 영역은 청운교·백운교를 올라 자하문을 지나고, 극락전 영역은 연화교·칠보교를 건너 안양문을 지난다. 대웅전에는 석가여래, 극락전에는 금동아미타여래좌상이 있다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>3. 임진왜란 뒤와 1969~1973년 복원 이후, 불국사의 어디가 신라의 것이고 어디가 아닌가?</summary>
+    <p>석축·계단·탑 같은 돌 구조는 신라 때부터 남은 것이고, 나무 건물은 1593년에 불탄 뒤 1659년 일부 중건, 1765년 대웅전 중창, 1969~1973년 복원으로 다시 세워졌다. 복원 때 양식이 섞였다는 평가가 있다. (근거: 2절, 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>4. 석가탑과 다보탑의 차이, 석가탑에서 나온 것, 수리 연도는?</summary>
+    <p>석가탑은 단순한 삼층석탑(10.75m), 다보탑은 사각·팔각·원이 섞인 이형 석탑(약 10.29m)이다. 석가탑에서 1966년 무구정광대다라니경이 나왔고(현존 최고 목판인쇄물로 알려짐), 2012년 해체수리를 시작해 2016년 마쳤다. 다보탑은 돌사자 한 마리만 남았다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>5. 석굴암의 구조와 본존불 학설을 한 문장씩 말해 보자.</summary>
+    <p>구조: 화강암을 쌓은 인공 석굴로 앞방·통로·둥근 주실의 돔이며 38점의 조각이 있다. 본존불: 석가여래로 보는 설이 가장 널리 받아들여지지만 아미타불·비로자나불 등 다른 견해가 있어 단정하지 않는다. (근거: 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>6. 석굴암의 해체·보수 역사를 순서대로 말해 보자.</summary>
+    <p>1913~1915 일제강점기 해체·재조립과 시멘트 사용 → 누수·습기, 1920~1923 방수 재보수·1927 증기 세척 → 1961~1964 보수(이중 돔·앞 전각) → 지금은 유리 너머로 관람. 유리 설치 연도는 자료마다 달라 확인이 필요하다. (근거: 3절 주제 5)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문의 노란 상자에 적었다. 6절 운영 정보의 확인처는 그 표의 줄마다 적었다. 위키백과 등 2차 자료로만 확인한 내용은 본문에 <span class="tag">확인</span>을 달았다. 장별 근거 메모는 같은 폴더의 research-notes.md에 있다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>창건(751·742·528), 임진왜란, 중건, 복원, 가람 구성, 청운교·연화교, 두 탑 이름, 세계유산</td><td><a href="https://encykorea.aks.ac.kr/Article/E0024933">한국민족문화대백과사전 ‘경주 불국사’</a></td></tr>
+        <tr><td>불국사 경내 지정 이력, 1969~1973 복원</td><td><a href="https://encykorea.aks.ac.kr/Article/E0002885">한국민족문화대백과사전 ‘경주 불국사 경내’</a></td></tr>
+        <tr><td>석굴암 구조, 조각 수, 본존불 학설, 일제 수리</td><td><a href="https://encykorea.aks.ac.kr/Article/E0028362">한국민족문화대백과사전 ‘경주 석굴암 석굴’</a></td></tr>
+        <tr><td>석굴암 연표(1907·1913·1960년대·1966)</td><td><a href="https://theme.archives.go.kr/next/koreaOfRecord/seokguram.do">국가기록원 ‘석굴암’</a></td></tr>
+        <tr><td>석가탑 해체수리 2012~2016, 균열, 지진 영향, 수리보고서 2017</td><td><a href="https://khs.go.kr/newsBbz/selectNewsBbzView.do?mn=NS_01_02_01&amp;newsItemId=155700353">국가유산청 ‘경주 불국사 삼층석탑의 해체수리를 기록하다’</a></td></tr>
+        <tr><td>석가탑 해체 시작, 사리장엄구 수습(2012·2013)</td><td><a href="https://seoul.co.kr/news/life/2012/09/27/20120927800169">서울신문 2012. 9. 27.</a> · <a href="https://m.seoul.co.kr/news/2013/04/02/20130402500022">2013. 4. 2.</a></td></tr>
+        <tr><td>다보탑·석가탑 높이, 1966년 사건, 사자 분실(보조)</td><td><a href="https://ko.wikipedia.org/wiki/경주_불국사_다보탑">한국어 위키백과 ‘경주 불국사 다보탑’</a> · <a href="https://ko.wikipedia.org/wiki/경주_불국사_삼층석탑">‘경주 불국사 삼층석탑’</a></td></tr>
+        <tr><td>석굴암 일제강점기 수리 세부, 본존불 학설 나열, 크기(보조)</td><td><a href="https://ko.wikipedia.org/wiki/경주_석굴암_석굴">한국어 위키백과 ‘경주 석굴암 석굴’</a> · <a href="https://en.wikipedia.org/wiki/Seokguram">영어 위키백과 ‘Seokguram’</a></td></tr>
+        <tr><td>김대성 설화(「대성효이세부모」)</td><td><a href="https://encykorea.aks.ac.kr/Article/E0008915">한국민족문화대백과사전 ‘김대성’</a></td></tr>
+        <tr><td>2026 하반기 대웅전 해체 수리 예정, 관람 제한 미정</td><td><a href="https://www.twig24.com/news/2026/02/23/20260223500283">트윅24(2026. 2. 23.)</a> · <a href="https://www.wikitree.co.kr/articles/1122010">위키트리</a></td></tr>
+        <tr><td>불국사·석굴암 주소, 문의 전화</td><td><a href="https://www.bulguksa.or.kr">불국사 공식</a> · <a href="http://www.seokguram.org">석굴암 공식</a></td></tr>
+        <tr><td>유네스코 등재(1995)</td><td><a href="https://whc.unesco.org/en/list/736">UNESCO World Heritage Centre 736</a></td></tr>
+        <tr><td>부산 비교</td><td>이 자료집 범어사·통도사 편</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>불국사 석축과 돌계단 일대</td><td>Choi2451</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Cheongungyo_and_Baegungyo,_Bulguksa.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>청운교·백운교와 자하문 쪽</td><td>Christophe95</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Cheongungyo_and_Baegungyo_stairways_at_Bulguksa.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>대웅전 앞마당과 두 탑</td><td>Christophe95</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Daeungjeon,_Seokgatap_and_Dabotap.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>대웅전</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Daeungjeon,_Bulguksa_01.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>다보탑</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Dabotap_Pagoda_01.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>석가탑</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Seokgatap_Pagoda.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>극락전</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Geungnakjeon,_Bulguksa_01.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>극락전 내부</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Geungnakjeon,_Bulguksa_02.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>석굴암 입구 전각</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Seokguram_Grotto_03.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>석굴암 본존불</td><td>문화재청(현 국가유산청)</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Front_view_of_Buddha_at_Seokguram.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>석굴암 앞방에서 본 주실</td><td>Seok-Hong, Han</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Front_view_of_Seokguram_from_front_chamber.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>석굴암 경내</td><td>Christophe95</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Seokguram_and_Sugwangjeon.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>토함산 산줄기</td><td>Christophe95</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:View_from_Tohamsan_1.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 경주 불국사·석굴암</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

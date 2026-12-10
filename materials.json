@@ -313,6 +313,34 @@
       "title": "울산 해안과 태화강",
       "summary": "공업도시의 강은 어떻게 국가정원이 되었나. 대왕암공원과 문무대왕 전설, 울기등대, 태화강 국가정원과 십리대숲, 간절곶 해돋이의 조건, 장생포 고래문화특구, 영어 용어.",
       "source": "../교육자료/ulsan-coast/ulsan-coast-guide.html"
+    },
+    {
+      "slug": "gyeongju-bulguksa",
+      "area": "부산 근교",
+      "title": "경주 불국사·석굴암",
+      "summary": "김대성 창건 설화와 751년, 청운교·백운교와 두 구역, 다보탑·석가탑과 무구정광대다라니경, 석굴암의 구조, 일제강점기 보수와 습기 문제, 본존불을 둘러싼 학설, 영어 용어.",
+      "source": "../교육자료/gyeongju-bulguksa/gyeongju-bulguksa-guide.html"
+    },
+    {
+      "slug": "gyeongju-wolseong",
+      "area": "부산 근교",
+      "title": "경주 월성 일대",
+      "summary": "대릉원과 천마총(돌무지덧널무덤), 첨성대 용도 논쟁, 계림, 월성 왕궁터 발굴, 동궁과 월지의 이름이 바뀐 경위, 월정교, 경주역사유적지구, 영어 용어.",
+      "source": "../교육자료/gyeongju-wolseong/gyeongju-wolseong-guide.html"
+    },
+    {
+      "slug": "gyeongju-museum",
+      "area": "부산 근교",
+      "title": "국립경주박물관·황룡사지·분황사",
+      "summary": "성덕대왕신종과 에밀레 설화, 신라 금관, 월지관, 황룡사 9층 목탑과 몽골 침입 소실, 분황사 모전석탑과 원효, 통도사 자장과의 연결, 영어 용어.",
+      "source": "../교육자료/gyeongju-museum/gyeongju-museum-guide.html"
+    },
+    {
+      "slug": "gyeongju-yangdong",
+      "area": "부산 근교",
+      "title": "경주 양동마을·옥산서원",
+      "summary": "두 성씨가 함께 사는 역사마을, 서백당·무첨당·관가정·향단, 하회마을과의 비교, 이언적과 옥산서원, 독락당, 세계유산 두 가지, 영어 용어.",
+      "source": "../교육자료/gyeongju-yangdong/gyeongju-yangdong-guide.html"
     }
   ]
 }
