@@ -17,6 +17,13 @@
       "source": "../교육자료/busan-food/busan-food-guide.html"
     },
     {
+      "slug": "seoul-food",
+      "area": "서울",
+      "title": "서울 식사 준비",
+      "summary": "식성이 특이하거나 알레르기에 예민한 손님용. 관광지 묶음별 채식·비건·할랄 식당(구글 지도 확인), 식당이 없을 때 편의점, 가까운 응급실.",
+      "source": "../교육자료/seoul-food/seoul-food-guide.html"
+    },
+    {
       "slug": "gyeongbokgung",
       "area": "서울",
       "title": "경복궁",
@@ -183,6 +190,34 @@
       "title": "DMZ (파주)",
       "summary": "정전 70년이 넘도록 닫힌 폭 4km의 띠. 임진각, 민통선, 제3땅굴, 도라전망대, 도라산역 순서로. 6절은 버스 안 해설 시간을 줄이는 경우. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/seoul-sites/dmz.html"
+    },
+    {
+      "slug": "chuncheon-nami",
+      "area": "서울 밖",
+      "title": "남이섬 (춘천)",
+      "summary": "북한강 가의 언덕이 섬이 되고, 외국인 손님이 줄지어 건너는 곳이 되기까지. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
+      "source": "../교육자료/chuncheon-nami/chuncheon-nami-guide.html"
+    },
+    {
+      "slug": "sokcho-seorak",
+      "area": "서울 밖",
+      "title": "설악산 외설악 (속초)",
+      "summary": "대청봉에서 동해로 뻗은 화강암 절벽. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
+      "source": "../교육자료/sokcho-seorak/sokcho-seorak-guide.html"
+    },
+    {
+      "slug": "gangneung",
+      "area": "서울 밖",
+      "title": "강릉",
+      "summary": "율곡과 신사임당의 선비 고장에서 단오제·커피·올림픽의 도시로. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
+      "source": "../교육자료/gangneung/gangneung-guide.html"
+    },
+    {
+      "slug": "pyeongchang",
+      "area": "서울 밖",
+      "title": "평창",
+      "summary": "월정사와 오대산 사고, 110년 만에 돌아온 실록. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
+      "source": "../교육자료/pyeongchang/pyeongchang-guide.html"
     },
     {
       "slug": "seoul-sites",

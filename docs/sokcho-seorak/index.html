@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="sokcho-seorak">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgyvf3u">
+<script src="../app/data.js?v=mxgyvf3u" defer></script>
+<script src="../app/app.js?v=mxgyvf3u" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>설악산 국립공원(외설악) 해설 · 출장 전 공부용</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+.toc .toc-title { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; font-weight: 700; }
+h4 { font-family: var(--font-head); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; margin: 0.5rem 0 0; }
+.note h4 { margin: 0; }
+details { border-top: 1px solid var(--line); padding-block: 0.6rem; }
+details summary { cursor: pointer; font-weight: 700; }
+details p { margin-top: 0.5rem; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media print { details { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">설악산 외설악 (속초)</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="sokcho-seorak">
+  <div class="g-hero"><img src="photos/seorak-ulsanbawi-summit.jpg" alt=""></div>
+  <h1 class="g-q long">대청봉에서 동쪽 바다로 뻗은 외설악은 왜 칼과 창처럼 솟은 화강암 절벽이 되었을까요?</h1>
+  <p class="g-lede">머리 사진에서 둥글게 닳은 화강암 봉우리의 표면을 보십시오. 바위 덩어리 사이로 세로로 길게 갈라진 틈이 보입니다. 이 틈이 절리이고, 비와 얼음이 이 틈을 따라 바위를 깎아 냈기 때문에 단단한 덩어리만 이렇게 남았습니다. 아래쪽 붉은 난간의 철제 계단은 이 봉우리를 오르내리는 탐방로입니다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>설악산 최고봉 대청봉은 해발 1,708m입니다.</span></summary><p>남한에서 한라산, 지리산 다음으로 높고, 눈이 한가위 무렵부터 내려 하지에야 녹는다는 데서 설악(雪嶽)이라는 이름이 나왔다고 합니다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>설악산은 1970년에 국립공원이 되었습니다.</span></summary><p>그보다 앞선 1965년에 천연기념물로 묶였고, 1982년에는 유네스코 생물권보전지역이 되었습니다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>외설악은 대청봉 동쪽, 속초 쪽 설악입니다.</span></summary><p>칼과 창처럼 솟은 화강암 절벽이 특징이어서 남성적이라고 하고, 서쪽 내설악은 계곡이 깊고 우아해서 여성적이라고 합니다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>울산바위는 6개 봉우리의 화강암 바위로 2013년 명승이 되었습니다.</span></summary><p>금강산에 가다 설악산에 눌러앉았다는 전설이 전해집니다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>외설악의 절은 652년 자장이 세운 향성사에서 시작해 1644년 지금 자리의 신흥사가 되었습니다.</span></summary><p>입구에는 1997년에 점안한 높이 14.6m의 통일대불이 앉아 있습니다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">강원 · 속초</p>
+  <h1>설악산 국립공원(외설악)</h1>
+  <p class="lede">화강암 암봉과 전설, 천 년 넘은 절이 한자리에 모인 동해안의 산</p>
+  <figure>
+    <img src="photos/seorak-ulsanbawi-summit.jpg" width="1280" height="853" alt="철제 난간 계단이 걸린 둥글고 가는 화강암 암봉들과 그 뒤로 이어지는 산줄기">
+    <figcaption>울산바위 일대로 분류된 사진의 화강암 암봉. 바위 덩어리 사이의 세로 틈이 절리입니다.
+      <span class="credit">사진: kallerna · CC BY-SA 4.0</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <p class="toc-title">차례</p>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인 필요</span> 표시는 자료마다 다르거나 방문 전에 공식 안내로 다시 확인해야 하는 내용입니다. 근거는 9절에 있습니다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-1"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  
+  <p class="col">이 장을 다 읽으면 이 질문에 "땅속에서 식은 화강암이 갈라진 틈을 따라 깎이며 드러났다"는 지질 이야기와, 그 바위에 사람들이 붙인 전설과 절로 답할 수 있습니다. 답은 5절에서 직접 말해 봅니다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">설악산은 강원도 속초시, 양양군, 인제군, 고성군에 걸친 태백산맥의 큰 산이고, 최고봉 대청봉은 해발 1,708.1m로 남한에서 한라산, 지리산 다음으로 높습니다. 1965년에 천연기념물로 묶였고, 1970년에 국립공원이 되었으며, 1982년에는 유네스코 생물권보전지역이 되었습니다. 대청봉을 가운데 두고 동쪽 바다 쪽을 외설악, 서쪽 내륙 쪽을 내설악, 남쪽을 남설악이라고 나눕니다. 외국인 단체가 가장 많이 도는 곳은 속초 설악동에서 시작하는 외설악입니다. 설악동 소공원에서 통일대불과 신흥사를 보고, 케이블카로 권금성에 올라 병풍처럼 선 바위 능선을 내려다보는 것이 보통의 한나절 코스입니다. 시간이 있으면 와선대와 비선대까지 계곡길을 걷습니다. 그래서 설악산을 설명할 때는 "화강암이 만든 풍경, 그 위에 얹힌 전설, 그 아래 천 년 넘은 절"을 한 줄로 이어 들려주는 것이 손님에게 가장 잘 남습니다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>강원특별자치도 속초시 설악동(외설악 입구). 속초시, 양양군, 인제군, 고성군에 걸침</td></tr>
+        <tr><th scope="row">최고봉</th><td>대청봉 1,708.1m. 남한에서 세 번째로 높은 산</td></tr>
+        <tr><th scope="row">지정</th><td>1965년 천연기념물(천연보호구역), 1970년 3월 24일 국립공원, 1982년 8월 12일 유네스코 생물권보전지역, 2013년 울산바위·비선대와 천불동계곡 등 명승 지정</td></tr>
+        <tr><th scope="row">면적</th><td>약 398㎢. 자료에 따라 398.237㎢, 398.539㎢ 등으로 적음</td></tr>
+        <tr><th scope="row">지질</th><td>중생대 화강암이 편마암 사이로 뚫고 올라와 식은 뒤, 갈라진 틈을 따라 깎여 기암절벽이 됨</td></tr>
+        <tr><th scope="row">외설악 입구</th><td>설악동 소공원(탐방안내소, 케이블카 하부역, 통일대불, 신흥사 가는 길)</td></tr>
+        <tr><th scope="row">관리</th><td>국립공원공단 설악산국립공원사무소(문의 033-801-0900). 신흥사 땅은 신흥사와 함께 관리</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-2"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">설악산은 산 자체가 수천만 년 전에 만들어진 바위이고, 사람이 붙인 이야기는 그 위에 층층이 쌓였습니다. 여기서는 사람의 시간만 따라갑니다. 절이 들어선 신라, 산성을 쌓은 고려, 금강산과 견주던 조선, 분단과 전쟁, 그리고 보호와 개방의 시대입니다. 먼저 여섯 전환점을 보고 연표와 시대별 이야기로 넘어갑니다. 바위와 전설을 깊게 다룬 이야기는 3절에 있습니다.</p>
+
+  <h3 id="s2-1">전환점</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">전환점</th><th scope="col">무엇이</th><th scope="col">왜</th><th scope="col">지금 남은 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">652 향성사와 계조암</th><td>자장이 외설악에 향성사와 계조암을 세웠다고 전함</td><td>신라 불교가 산을 수행 터로 삼던 흐름</td><td>향성사 터의 삼층석탑(보물), 흔들바위 곁의 계조암</td></tr>
+        <tr><th scope="row">고려 말 권금성</th><td>주민들이 높은 바위 위에 성을 쌓고 피란했다는 기록</td><td>몽골 침입 같은 전란에서 피할 천연 요새가 필요했음</td><td>둘레 약 3,500m, 터만 남은 석성. 지금은 케이블카로 오름</td></tr>
+        <tr><th scope="row">1642~1644 신흥사로 이전</th><td>불탄 선정사 터를 떠나 지금 자리에 신흥사를 세움</td><td>1642년 화재로 절이 타 버림</td><td>극락보전, 보제루, 목조 불상들</td></tr>
+        <tr><th scope="row">1945~1953 분단과 전쟁</th><td>해방 뒤 한국전쟁 때까지 설악산 일대가 북한 땅이었다가 휴전 뒤 남한에 속함</td><td>분단과 전쟁으로 나라의 경계가 바뀜</td><td>함경도에서 내려온 실향민이 모여 산 속초 아바이마을</td></tr>
+        <tr><th scope="row">1965~1971 보호와 관광</th><td>1965년 천연기념물, 1970년 국립공원, 1971년 케이블카 개통</td><td>자연을 지키려는 뜻과 관광 개발이 함께 움직임</td><td>국립공원 체계, 권금성 케이블카</td></tr>
+        <tr><th scope="row">1982~2015 국제 인정과 개방</th><td>1982년 생물권보전지역, 2005년 IUCN 분류 상향, 2013년 명승 지정, 2015년 토왕성폭포 전망대 개방</td><td>생태 가치를 인정받고, 오래 막았던 길이 열림</td><td>토왕성폭포 전망대, 2016년 다시 연 만경대</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-2">연표</h3>
+  <p class="col"><span class="tag">줄기</span>는 해설의 줄기로 삼을 사건입니다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">신라에서 조선까지</th></tr>
+        <tr><td class="year">652</td><td>자장이 향성사와 계조암을 세웠다고 전함(진덕여왕 6년) <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">701</td><td>향성사가 불탐. 뒤에 의상이 선정사를 세웠다고 전함</td></tr>
+        <tr><td class="year">고려</td><td>권금성 산성이 쌓임. 고려 말 몽골 침입 때 주민이 피란했다고 전함 <span class="tag">확인 필요</span></td></tr>
+        <tr><td class="year">조선</td><td>『동국여지승람』이 설악이라는 이름을 눈이 늦게 녹는 데서 왔다고 기록</td></tr>
+        <tr><td class="year">1642</td><td>선정사가 불탐</td></tr>
+        <tr><td class="year">1644</td><td>영서, 연옥, 혜원 스님이 지금 자리에 절을 세우고 신흥사라 이름 붙임 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1647</td><td>극락보전을 처음 지음. 1750년과 1821년에 크게 고침</td></tr>
+        <tr><td class="year">1788</td><td>보제루의 동종 제작</td></tr>
+        <tr class="era colonial"><th colspan="2" scope="colgroup">근대와 분단</th></tr>
+        <tr><td class="year">1912</td><td>신흥사가 건봉사의 말사가 됨</td></tr>
+        <tr><td class="year">1926</td><td>한용운이 내설악 백담사에서 쓴 시집 『님의 침묵』 간행</td></tr>
+        <tr><td class="year">1945~1953</td><td>해방 뒤 한국전쟁 때까지 설악산 일대가 북한 영토. 휴전 뒤 남한 영토가 됨 <span class="tag">줄기</span></td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">보호와 개방</th></tr>
+        <tr><td class="year">1965</td><td>11월 5일 천연보호구역(163.4㎢), 천연기념물 지정 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1970</td><td>3월 24일 국립공원 지정. 같은 해 설악관광주식회사 설립 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1971</td><td>권금성 케이블카 운행 시작. 신흥사가 제3교구 본사가 됨</td></tr>
+        <tr><td class="year">1982</td><td>8월 12일 유네스코 생물권보전지역 지정 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1984</td><td>신흥사 일원이 강원도 문화재자료 제7호로 지정</td></tr>
+        <tr><td class="year">1987~1997</td><td>통일대불 착공(1987), 1997년 10월 25일 점안식 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2005</td><td>IUCN 보호지역 분류가 카테고리 V에서 II(국립공원)로 올라감</td></tr>
+        <tr><td class="year">2006</td><td>3월 24일 탐방안내소 개소</td></tr>
+        <tr><td class="year">2013</td><td>울산바위, 비선대와 천불동계곡, 토왕성폭포 등 명승 지정 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2015</td><td>12월 토왕성폭포 전망대 개방(45년 만에 열렸다고 보도)</td></tr>
+        <tr><td class="year">2016</td><td>만경대 탐방로가 46년 만에 다시 열림</td></tr>
+        <tr><td class="year">2018</td><td>신흥사 극락보전이 보물 제1981호로 지정</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-3">시대별 이야기</h3>
+  <h4>신라와 고려: 수행의 산, 피란의 산</h4>
+  <p class="col">외설악의 불교 이야기는 652년으로 올라갑니다. 『한국민족문화대백과』는 자장이 향성사와 계조암을 함께 세웠고, 뒤에 원효와 의상 같은 이름난 스님들이 이어 수행해서 계조암이라는 이름이 붙었다고 적습니다. 701년에 향성사가 불타자 의상이 다른 터에 선정사를 세웠다는 이야기가 이어집니다. 이 시기의 사실은 대부분 전승이어서 "그렇게 전한다"로 말하는 것이 안전합니다. 고려 때는 외설악의 높은 바위가 산성이 되었습니다. 권금성이 그곳이고, 『낙산사기』에는 고려 말 몽골이 쳐들어왔을 때 주민들이 성을 쌓고 피란했다고 나옵니다.</p>
+  <h4>조선: 불탄 절이 옮겨 앉다</h4>
+  <p class="col">1642년(인조 20) 선정사가 불에 타 없어졌고, 2년 뒤인 1644년 영서, 연옥, 혜원 세 스님이 지금 자리에 새 절을 세워 신흥사라 불렀습니다. 그래서 신흥사의 건물은 대부분 17세기 이후의 것입니다. 극락보전은 1647년에 처음 지었다고 하고, 보제루는 1644년에 세웠다는 기록과 1770년에 고쳤다는 기록이 함께 전합니다. 한편 설악산 이름은 『동국여지승람』에 한가위에 내리기 시작한 눈이 하지에야 녹는다는 데서 왔다고 나옵니다. 울산바위는 조선 학자 주세붕이 칭찬하고 김홍도가 그렸다고 합니다.</p>
+  <h4>근대와 분단: 북한 땅이었다가 남한으로 온 산</h4>
+  <p class="col">일제강점기에 신흥사는 건봉사의 말사였고, 내설악 백담사에는 한용운이 머물며 글을 썼습니다. 해방 뒤 한국전쟁 때까지 설악산 일대는 북한 영토였고, 휴전 뒤에야 남한에 속했습니다. 그래서 속초에는 함경도에서 내려온 실향민 마을이 있고, 이 이야기는 속초 시내 아바이마을과 이어집니다. 설악산 자락의 단체 해설에서 분단 이야기를 꺼낼 때는 평가를 덧붙이지 말고 날짜와 사실만 전합니다.</p>
+  <h4>보호와 개방: 지키면서 여는 산</h4>
+  <p class="col">1965년 천연보호구역, 1970년 국립공원, 1982년 생물권보전지역으로 이어지며 설악산은 "보호해야 할 산"이 되었습니다. 한편 1971년에는 케이블카가 놓여 누구나 권금성에 오르는 "보러 가는 산"이기도 했습니다. 2015년 토왕성폭포 전망대와 2016년 만경대 재개방은 오래 막았던 길을 조심스럽게 여는 흐름입니다. 지금은 오색 케이블카를 둘러싼 논쟁처럼 보호와 이용의 균형이 계속 쟁점입니다. 이 쟁점은 3절에서 다시 만납니다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-3"><span class="num">3</span>깊이 읽기</h2>
+  <p class="col">설악산의 고유한 주제를 나누어 읽습니다. 앞쪽은 이 산을 만든 화강암과 지정·보호의 층위, 가운데는 울산바위, 신흥사와 통일대불, 권금성과 케이블카, 비선대와 금강굴, 흔들바위 같은 외설악의 명소, 뒤쪽은 내설악·남설악과 속초 시내, 외국인 손님이 이 산을 아는 경로입니다.</p>
+
+  <h3 id="s3-1">화강암이 만든 풍경</h3>
+  <h4>땅속에서 식은 바위가 드러나기까지 <span class="han">granite, joint, differential erosion</span></h4>
+  <p class="col">『한국민족문화대백과』는 설악산이 화강편마암, 결정편암, 화강암으로 이루어졌다고 설명합니다. 먼저 중생대 지층을 덮고 있던 편마암 사이로 마그마가 뚫고 올라와 식어서 큰 화강암 덩어리가 되었고, 그 뒤 오랜 시간 깎이고 닳는 과정에서 단단한 곳은 남고 약한 곳은 파였습니다. 이것을 차별침식이라고 합니다. 화강암은 식으면서 부피가 줄고 위의 흙이 벗겨지면서 눌림이 풀려 수직과 수평으로 갈라지는데, 이 갈라진 면이 절리입니다. 비와 얼음이 절리 사이로 스며들어 바위를 쪼개고 깎아 내면 칼날 같은 암봉과 매끈한 절벽이 남습니다. 손님에게는 "땅속에서 식은 바위가 틈을 따라 깎여서 드러났다"고 한 문장으로 말하면 충분합니다.</p>
+  <figure>
+    <img src="photos/seorak-ulsanbawi-far.jpg" width="1280" height="851" loading="lazy" alt="초록 산자락 위로 솟은 회갈색 화강암 암벽과 뒤로 겹겹이 이어진 산줄기">
+    <figcaption>멀리서 본 울산바위(2008년 촬영). 암벽 표면에 수직 틈이 많습니다.
+      <span class="credit">사진: Olga Lipunova · CC BY-SA 3.0</span></figcaption>
+  </figure>
+  <p class="col">울산바위 항목은 같은 이야기를 더 구체적으로 적습니다. 바위 둘레의 풍화된 부분이 다 씻겨 나가고 상대적으로 틈이 적은 단단한 덩어리만 서 있는 것인데, 이런 바위를 본하르트(bornhardt)라고 부른다고 설명합니다. 속초 일대의 화강암은 백악기 후기에 만들어진 조립질 흑운모 화강암으로, 유백색에서 회색을 띤다고 합니다. 이 점에 대해서는 자료에 따라 "중생대 대보 화강암"이라고만 적기도 하므로 연대를 단정하기보다 "중생대 화강암"으로 말하는 편이 안전합니다.</p>
+
+  <h4>외설악, 내설악, 남설악 <span class="han">Outer, Inner, Southern Seorak</span></h4>
+  <p class="col">설악산은 대청봉에서 이어지는 백두대간 주능선을 기준으로 나눕니다. 동쪽 바다 쪽이 외설악, 서쪽 내륙 쪽이 내설악, 남쪽 양양 쪽이 남설악입니다. 외설악은 칼과 창처럼 솟은 절벽이 많아 남성적이라고 하고, 내설악은 깊은 계곡과 맑은 물이 많아 우아하고 여성적이라고 설명합니다. 이 말은 기록에 있는 표현이므로 "그렇게들 부릅니다"로 전하면 좋습니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">구역</th><th scope="col">위치</th><th scope="col">풍경</th><th scope="col">대표 명소</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">외설악</th><td>대청봉 동쪽. 속초시 설악동이 입구</td><td>급경사 암봉과 절벽, 동해 전망. 해양성 기후로 비가 많음(연 강우량 약 1,300mm)</td><td>울산바위, 권금성, 비선대와 천불동계곡, 금강굴, 흔들바위, 비룡폭포, 토왕성폭포, 신흥사</td></tr>
+        <tr><th scope="row">내설악</th><td>대청봉 서쪽. 인제군</td><td>깊은 계곡과 두꺼운 흙, 울창한 숲. 연 강우량 약 1,000mm</td><td>백담사, 백담계곡, 수렴동계곡, 십이선녀탕, 봉정암, 공룡능선 일대</td></tr>
+        <tr><th scope="row">남설악</th><td>대청봉 남쪽. 양양군</td><td>가파른 계곡과 약수, 고갯길</td><td>오색약수, 대승폭포(낙차 88m), 장수대, 한계령, 점봉산</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-2">지정과 보호의 층위</h3>
+  <p class="col">설악산은 여러 번에 걸쳐 여러 겹으로 보호되어 왔습니다. 손님이 "국립공원이면 다 같은 것이냐"고 물을 때 이 표가 도움이 됩니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">시기</th><th scope="col">지정</th><th scope="col">뜻</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1965년 11월 5일</th><td>천연보호구역(163.4㎢), 천연기념물</td><td>산 전체를 문화유산법의 자연유산으로 묶음. 천연기념물 번호는 자료마다 다르게 적혀 확인 필요</td></tr>
+        <tr><th scope="row">1970년 3월 24일</th><td>국립공원</td><td>국립공원법에 따른 공원. 『한국민족문화대백과』는 다섯 번째 국립공원으로 설명. 첫 번째로 적은 자료도 있어 순서는 말하지 않는 편이 안전함</td></tr>
+        <tr><th scope="row">1982년 8월 12일</th><td>유네스코 생물권보전지역</td><td>보전과 이용을 함께 관리하는 지역. 1993년 추가 지정 기록도 있음</td></tr>
+        <tr><th scope="row">2005년 12월 6일</th><td>IUCN 보호지역 카테고리 II</td><td>경관보호구역(V)에서 국립공원(II)으로 상향. 국내 국립공원 가운데 가장 먼저 이루어졌다고 함</td></tr>
+        <tr><th scope="row">2013년</th><td>명승 지정(울산바위, 비선대와 천불동계곡, 토왕성폭포, 비룡폭포 계곡, 십이선녀탕, 수렴동·구곡담 계곡, 용아장성, 만경대, 대승폭포)</td><td>국가유산청이 경치 자체를 문화유산으로 지정</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">수치가 자료마다 다릅니다. 면적은 398.237㎢, 398.539㎢ 등으로 적히고 일부 미디어 설명에는 373㎢도 나옵니다. 식물은 『한국민족문화대백과』 국립공원 항목이 1,123종, 산 항목이 822종, 위키백과가 1,013종으로 적습니다. 그래서 "약 400㎢", "천 종 안팎의 식물, 천오백 종이 넘는 동물"로 말하는 편이 안전합니다. 동물 가운데 산양, 반달가슴곰, 사향노루, 수달, 열목어, 어름치는 천연기념물로 지정되어 있고, 산양은 설악산을 대표하는 동물로 소개됩니다.</p>
+  <div class="note col">
+    <h4>손님이 물을 때</h4>
+    <p>"생물권보전지역이 무엇이냐"는 질문에는 "자연을 지키면서 사람이 이용하는 방법까지 함께 연구하고 관리하는 지역입니다. 설악산은 1982년에 지정되었습니다"라고 답합니다. 보호구역 안에서 케이블카를 얼마나 늘릴 것인가는 지금도 논쟁 중이라고 덧붙이면 정확합니다.</p>
+  </div>
+
+  <h3 id="s3-3">울산바위: 이름 세 가지, 전설 두 가지</h3>
+  <p class="col">울산바위는 속초 설악동과 고성군 토성면의 경계에 있는 화강암 바위산으로, 2013년 3월 11일 명승 제100호로 지정되었습니다. 여섯 개의 큰 봉우리로 이루어져 병풍처럼 서 있고, 둘레는 약 4km, 바위 아래에서 정상까지 절벽 높이는 약 200m입니다. 정상부에는 항아리 모양으로 파인 구멍이 다섯 개 있다고 합니다. 해발 높이는 『한국민족문화대백과』가 873m, 영어 위키백과가 874m로 적고, 사진 설명에 950m나 900m 부근으로 적은 자료도 있어 "해발 870미터 안팎"으로 말하면 안전합니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">이름의 설</th><th scope="col">내용</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">울타리 설</th><td>바위가 울타리처럼 늘어섰다고 해서 울산(鬱山) 또는 이산(離山)이라 했다는 설</td></tr>
+        <tr><th scope="row">울산 출신 설</th><td>영남의 울산(蔚山)에서 왔다는 바위라는 설. 『조선지지자료』에 울산암(蔚山巖)으로 적혀 있음</td></tr>
+        <tr><th scope="row">울음 설</th><td>바람이 바위 사이를 지날 때 우는 소리가 난다고 해서 "우는 산"이라 했고, 한자를 蔚로 적었다는 설. 천후산(天吼山)이라는 별칭도 같은 뜻</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h4>금강산에 가려던 바위</h4>
+  <p class="col">가장 널리 알려진 전설은 이렇습니다. 하늘의 신이 금강산을 가장 아름답게 만들려고 전국의 빼어난 바위를 불러 모았습니다. 울산에 있던 큰 바위도 길을 나섰지만 몸이 무거워 설악산에서 쉬다가 약속한 날에 늦었습니다. 금강산은 이미 다 채워졌고, 울산으로 돌아가기도 부끄러워 그대로 설악산에 눌러앉았다고 합니다. 영어 위키백과는 설악산의 전령이 바위를 돌려보내자 바위가 울었고 그 눈물이 호수가 되었다는 다른 판본도 소개합니다. 구전이므로 "이런 이야기가 전해진다"고 시작합니다.</p>
+  <h4>새끼줄과 세금 이야기</h4>
+  <p class="col">두 번째 전설은 바위 아래의 절과 관련됩니다. 울산의 한 관리가 "울산바위가 울산 것이니 세금을 내라"며 신흥사에 요구했습니다. 어린 스님이 "그러면 바위를 울산으로 가져가라"고 답하고, 바위를 소금물에 적신 새끼줄로 묶은 뒤 태웠다고 합니다. 새끼줄이 그을려 보이니 바위를 묶어 두었다는 뜻이 되어 관리가 세금을 포기했다는 이야기입니다. 두 전설은 속초의 불교 구전으로 함께 전해지며 둘째가 첫째를 뒷받침한다고 설명됩니다. 아이가 어른을 이기는 이야기라 가족 손님에게 인기가 있습니다.</p>
+  <h4>올라가는 길</h4>
+  <p class="col">울산바위 정상에는 설악동에서 신흥사와 계조암을 거쳐 편도 3.8km를 걸어 오릅니다. 예전에는 808개의 계단이 있었고, 2013년에 철제 계단으로 바뀌었다고 합니다. 정상에서는 대청봉, 중청봉, 천불동계곡, 화채능선, 동해와 속초 시내가 보입니다. 이 길은 왕복이 한나절이어서 단체 일정에서는 보통 권금성 케이블카나 소공원에서 올려다보는 것으로 대신합니다.</p>
+
+  <h3 id="s3-4">신흥사와 통일대불</h3>
+  <h4>자장에서 인조 때까지 <span class="han">향성사, 선정사, 신흥사</span></h4>
+  <p class="col">신흥사 이야기는 향성사에서 시작합니다. 652년(진덕여왕 6) 자장이 향성사와 계조암을 세웠다고 전하고, 701년에 향성사가 불타자 의상이 능인암 터에 선정사를 세웠다고 합니다. 선정사가 1642년(인조 20)에 불타 없어지자 1644년에 영서, 연옥, 혜원 스님이 지금 자리에 신흥사를 세웠습니다. 신흥사는 1912년에 건봉사의 말사가 되었다가 1971년 조계종 제3교구 본사가 되었고, 1995년 한자를 神興寺에서 新興寺로 바꾸었습니다. 신라 때 향성사의 터에 있던 삼층석탑은 지금도 남아 보물로 지정되어 있습니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">문화유산</th><th scope="col">지정</th><th scope="col">설명</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">극락보전</th><td>보물 제1981호(2018년 6월 4일)</td><td>1647년 창건, 1750년과 1821년 대수리. 정면 3칸, 측면 3칸의 다포식 팔작지붕. 안에 보물 제1721호 삼존상을 모심</td></tr>
+        <tr><th scope="row">목조아미타여래삼존좌상</th><td>보물 제1721호(2011년)</td><td>극락보전의 본존불</td></tr>
+        <tr><th scope="row">목조지장보살삼존상</th><td>보물 제1749호(2012년)</td><td>지장보살과 협시상으로 이루어진 삼존상</td></tr>
+        <tr><th scope="row">향성사지 삼층석탑</th><td>보물(1966년 지정. 번호는 제443호로 적은 자료가 있어 확인 필요)</td><td>신라 향성사 터의 탑</td></tr>
+        <tr><th scope="row">보제루</th><td>강원도 유형문화재 제104호(1985년)</td><td>1644년에 세웠다는 기록과 1770년 중수 기록이 함께 전함</td></tr>
+        <tr><th scope="row">동종</th><td>강원도 유형문화재(2011년)</td><td>1788년(정조 12) 제작. 보제루에 걸림</td></tr>
+        <tr><th scope="row">신흥사 일원</th><td>강원도 문화재자료 제7호(1984년)</td><td>절 영역 전체</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/seorak-sinheungsa-bojeru.jpg" width="1280" height="720" loading="lazy" alt="붉은 기둥 위에 단청을 올린 이층 지붕 누각과 뒤쪽 숲">
+    <figcaption>신흥사의 누각(Commons 표제는 보제루). 단청이 화려한 처마가 보입니다.
+      <span class="credit">사진: Dr. Thomas Liptak · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <h4>통일대불 <span class="han">Unification Great Buddha</span></h4>
+  <p class="col">소공원에서 신흥사로 들어서면 청동 좌불이 먼저 맞이합니다. 1997년 10월 12일 서울신문 보도에 따르면 이 불상은 1987년에 착공해 1997년 10월 25일 점안식을 열었고, 높이 14.6m, 좌대 4.3m, 청동 무게 108톤입니다. 통일을 기원하려는 뜻에서 세웠다고 신흥사 스님이 밝혔습니다. 신문 제목에는 높이가 1.46m로 적혀 있으나 오타로 보이고 본문은 14.6m입니다. 다른 자료에는 16m로 적은 곳도 있어 "높이 약 15미터"처럼 말하기도 합니다. 분단된 나라에서 설악산이 한때 북한 땅이었다는 사실과 이어서 들려주면 좋습니다.</p>
+
+  <h3 id="s3-5">권금성과 케이블카</h3>
+  <h4>산성 이야기 <span class="han">Gwongeumseong Fortress</span></h4>
+  <p class="col">권금성은 설악동 위쪽 바위 능선에 쌓은 고려시대 석축 산성으로 설악산성이라고도 합니다. 둘레는 약 3,500m이고 성벽 대부분은 자연 암벽을 그대로 썼으며 일부만 돌을 쌓았습니다. 성벽은 거의 허물어져 터만 남았습니다. 『세종실록』 지리지에는 옹금산석성으로 적혀 있고 둘레는 1,980보라고 합니다. 『신증동국여지승람』은 권씨와 김씨 두 사람이 난리를 피해 이곳에 머문 데서 권금성이라는 이름이 붙었다는 전설을 전합니다. 전설에서는 권씨가 산 밑의 냇돌을 던지고 김씨가 받아 쌓아 하룻밤 사이에 성의 윤곽을 만들었다고 합니다. 『낙산사기』에는 고려 말 몽골이 쳐들어오자 인근 주민이 이곳에 성을 쌓고 피란했다고 나옵니다. 정확히 언제 처음 쌓았는지는 기록이 없습니다.</p>
+  <h4>설악산 케이블카</h4>
+  <p class="col">케이블카는 1971년에 운행을 시작했습니다. 경향신문 2026년 3월 3일 기사에 따르면 운영사 동효(옛 설악관광주식회사)는 1970년에 설립되었고, 영구 면허로 운영되어 왔으나 법 개정으로 곧 재허가 심사를 받게 됩니다. 정확한 구간 길이는 약 1.1km로 소개됩니다. 하부역은 소공원, 상부역은 권금성이고 소요 시간은 편도 5분에서 10분으로 자료마다 다릅니다. 상부 높이는 해발 약 700m로 소개되지만, 『한국민족문화대백과』 권금성 항목은 높이 800m 지점이라고 적습니다. 왕복권만 팔고 편도는 없습니다. 상부역에서 바위 능선을 약 15분 걸으면 전망 지점에 닿고(자료에 따라 다름), 왼쪽으로 5분쯤 내려가면 신라 때 세웠다는 안락암이 있습니다. 안락암 근처에는 약 800년 된 것으로 소개되는 무학송이 있습니다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">구간</th><td>소공원(하부)에서 권금성(상부). 길이 약 1.1km</td></tr>
+        <tr><th scope="row">시간</th><td>편도 5분에서 10분(자료마다 다름). 배차 간격은 이용객이 적으면 10~15분, 많으면 5분</td></tr>
+        <tr><th scope="row">요금</th><td>왕복 대인 16,000원, 소인 12,000원, 36개월 미만 무료. 단체 할인 없음 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">예약</th><td>온라인 예약 없음. 당일 현장 매표소에서 구입</td></tr>
+        <tr><th scope="row">운행</th><td>고정 시간표 없음. 계절과 날씨에 따라 달라지고 공식 누리집에 매일 게시. 강풍과 악천후에는 운행 중단</td></tr>
+        <tr><th scope="row">운영사</th><td>동효(옛 설악관광주식회사). 재허가 심사 예정</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">운영에 대한 비판도 있습니다. 같은 기사에서 한국국립공원시민모임은 정상부 훼손 복구 비용 부담, 일일 탑승 인원 제한, 주기적인 생태 휴식기 도입을 요구했습니다. 손님에게는 이 쟁점을 꺼내지 않아도 되지만, 질문이 나오면 "케이블카가 편리한 만큼 보호구역에 주는 부담도 논의 중"이라고 답합니다.</p>
+
+  <h3 id="s3-6">비선대, 금강굴, 흔들바위</h3>
+  <h4>와선대와 비선대 <span class="han">Waseondae, Biseondae</span></h4>
+  <p class="col">소공원에서 비선대까지는 약 3.0km의 완만한 계곡길이고 편도 1시간 20분 정도 걸린다고 안내됩니다. 비선대 300m쯤 앞 계곡의 넓은 바위가 와선대(臥仙臺)이고, 비선대(飛仙臺)는 천불동계곡이 시작되는 큰 바위 터입니다. 전설은 마고선이라는 신선이 와선대에 누워 놀다가 비선대에서 하늘로 날아올랐다고 하는데, 승천한 장소를 와선대로 보는 이야기와 비선대로 보는 이야기가 섞여 있습니다. 사진 속 바위에는 한자로 새긴 이름과 글씨가 가득합니다. 비선대와 천불동계곡은 2013년에 함께 명승으로 지정되었습니다.</p>
+  <figure>
+    <img src="photos/seorak-biseondae-rock.jpg" width="1280" height="853" loading="lazy" alt="계곡물 옆 평평한 큰 화강암 바위 면에 한자로 새긴 이름과 글씨가 가득한 모습">
+    <figcaption>비선대의 바위 면. 한자 이름이 빼곡히 새겨져 있습니다.
+      <span class="credit">사진: De-Shao Liu (Terry850324) · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <h4>금강굴 <span class="han">Geumganggul</span></h4>
+  <p class="col">비선대에서 금강굴까지 약 600m는 절벽을 따라 놓은 가파른 철제 계단입니다. 금강굴은 해발 약 600m 암벽의 자연 석굴로 길이 18m, 넓이 약 23.1㎡이며 원효가 수도하며 『금강삼매경론』을 풀이한 곳이라는 전승이 있고 지금은 신흥사 소속 암자입니다. 굴 안에는 석불좌상과 수행자가 쓰던 토기가 남아 있다고 합니다. 굴 앞에서는 비선대, 천불동계곡과 대청봉에서 이어지는 능선이 보입니다. 소공원에서 편도 3.6km 약 2시간, 왕복 7.2km 3시간 20분으로 안내됩니다. 단체 일정에는 보통 넣지 않고 체력이 좋은 자유 시간 손님에게만 권합니다.</p>
+  <h4>계조암과 흔들바위 <span class="han">Gyejoam, Heundeulbawi (Rocking Rock)</span></h4>
+  <p class="col">계조암은 652년 자장이 향성사와 함께 세웠고 원효, 의상 같은 스님이 이어 수행해서 그런 이름이 붙었다고 합니다. 계조암이 들어선 바위가 목탁처럼 생겨서 "이 암자는 목탁 속에 있으니 다른 절에서 10년 걸릴 공부가 5년이면 끝난다"는 말이 전합니다. 암자 입구의 넓고 평평한 바위 위에 둥근 큰 바위가 얹혀 있는데 이것이 흔들바위입니다. 혼자 밀든 여럿이 밀든 흔들리는 정도가 비슷하다고 안내됩니다. 소공원에서 약 1시간, 여기서 울산바위까지 다시 1시간 남짓 걸립니다. 크기와 무게에 대한 숫자는 찾지 못했습니다 <span class="tag">확인 필요</span>.</p>
+  <h4>비룡폭포와 토왕성폭포 <span class="han">Biryong Falls, Towangseong Falls</span></h4>
+  <p class="col">소공원에서 2.4km 올라가면 육담폭포와 비룡폭포가 있고, 2015년 12월 비룡폭포 위쪽에 토왕성폭포 전망대가 열렸습니다. 토왕성폭포는 위에서부터 150m, 80m, 90m로 이어져 총 320m로 소개되는 국내에서 가장 긴 연폭입니다. 약 45년 동안 일반인의 출입이 통제되던 구간이었다고 하며 지금은 전망대에서만 봅니다. 비룡폭포에서 전망대까지는 약 900개의 계단이 있습니다. 토왕성폭포는 2013년 명승 제96호로 지정되었습니다. 운영 구간과 통제 시기는 해마다 달라 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s3-7">내설악과 남설악 짧게 보기</h3>
+  <p class="col">외설악 단체 일정에서 내설악과 남설악은 "저쪽에도 설악이 있다"는 정도로 짧게 언급합니다. 내설악의 백담사는 신라 진덕여왕 때 자장이 한계리에 세웠다고 전하고 여러 번 불타 지금 자리로 옮겼습니다. 일제강점기에 한용운이 머물며 『조선불교유신론』을 쓰고 시집 『님의 침묵』(1926년 간행)을 남긴 곳으로 알려졌습니다. 1988년 11월 전두환 전 대통령이 머물면서 널리 알려지기도 했습니다. 용대리에서 백담사까지는 약 8km로 셔틀버스가 오갑니다. 봉정암은 우리나라 5대 적멸보궁의 하나로 설악산에서 가장 높은 곳에 있는 암자입니다.</p>
+  <p class="col">남설악에는 오색약수(2011년 1월 천연기념물 지정), 대승폭포(낙차 88m, 우리나라 3대 폭포로 꼽힘), 한계령이 있습니다. 오색에서 대청봉까지는 약 5km로 가장 짧지만 가파릅니다. 오색에서 끝청으로 오르는 케이블카는 2026년 7월 보도에 따르면 공사가 계속 지연되어 아직 운행하지 않으므로, 손님이 물으면 "아직 열지 않았다"고 말합니다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s3-8">속초 시내 한두 줄</h3>
+  <p class="col">설악동에서 속초 시내까지는 차로 이동하는 거리이고, 시내에는 6.25 이후 함경도에서 내려온 실향민이 모여 산 아바이마을과 갯배, 속초관광수산시장(중앙시장)의 닭강정이 있습니다. 2000년 드라마 〈가을동화〉의 촬영지로 알려져 아바이마을과 갯배가 이름난 관광 코스가 되었다고 합니다. 설악산 일정과 묶어 1박 2일로 도는 상품이 흔합니다. 속초 시내는 따로 페이지가 생길 수 있어 여기서는 연결만 해 둡니다.</p>
+  <figure>
+    <img src="photos/sokcho-city-view.jpg" width="1280" height="960" loading="lazy" alt="푸른 바다를 낀 항구 도시의 건물들과 붉은 아치 다리">
+    <figcaption>설악산에서 내려다본 속초 시내와 항구(2007년 촬영).
+      <span class="credit">사진: Steve46814 · CC BY-SA 3.0</span></figcaption>
+  </figure>
+
+  <h3 id="s3-9">외국인 손님이 설악산을 아는 경로</h3>
+  <p class="col">외국인 탐방객 수를 정리한 자료는 찾지 못했습니다 <span class="tag">확인 필요</span>. 확인되는 경로는 세 가지입니다. 첫째 한국관광공사의 영문 안내에 설악산 케이블카와 신흥사, 속초관광수산시장, 아바이마을 갯배가 올라 있습니다. 둘째 가을 단풍입니다. 설악산은 전국에서 가장 먼저 단풍이 드는 산으로, 단풍이 보통 9월 중순 대청봉에서 시작해 천불동계곡을 거쳐 소공원까지 내려오고 10월 말에 끝난다고 합니다. 평년 절정은 10월 17일 무렵이고 2025년에는 산림청이 10월 25일 무렵으로 예보했습니다. 셋째 한류입니다. 드라마 〈가을동화〉를 통해 속초를 아는 손님이 있을 수 있습니다. 이 외에 영문 투어 상품이 설악산 국립공원과 신흥사를 하루 일정으로 묶어 팔고 있습니다.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-4"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">외설악 일정은 설악동 소공원에서 시작합니다. 소공원 입구에서 통일대불과 신흥사를 먼저 보고 소공원으로 돌아와 케이블카로 권금성에 오른 뒤, 시간과 체력이 남는 손님만 비선대 쪽 계곡길이나 흔들바위 쪽으로 걷는 순서를 기본으로 잡았습니다. 케이블카 대기가 길면 신흥사를 먼저 보고 나중에 타도 됩니다. 앞의 ①~④는 단체 기본 코스, ⑤~⑧은 시간이 있을 때 고르는 선택 지점입니다. 정차 지점마다 보이는 것 하나를 앞 절 이야기에 묶었습니다. 실제 걷는 시간과 개방 구역은 출장 전에 다시 확인해야 합니다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 소공원과 통일대불 <span class="han">Sogongwon, Unification Great Buddha</span></h3>
+  <p class="col">소공원은 외설악으로 들어가는 문입니다. 케이블카 하부역, 탐방안내소, 주차장이 모여 있고 신흥사와 비선대, 흔들바위, 비룡폭포로 가는 길이 여기서 갈라집니다. 입구 쪽에 높이 14.6m의 청동 좌불 통일대불이 앉아 있습니다. 1987년에 착공해 1997년 10월 25일 점안식을 열었고 청동 108톤이 들어갔습니다. 손님이 몰리는 사진 지점이므로 전체 설명은 이곳에서 짧게 합니다.</p>
+  <figure>
+    <img src="photos/seorak-tongil-daebul.jpg" width="1280" height="853" loading="lazy" alt="청동 연꽃 좌대 위에 앉은 통일대불과 그 뒤 숲 위로 솟은 흰 화강암 암벽">
+    <figcaption>소공원 쪽에서 본 통일대불. 왼쪽 숲 위로 설악의 흰 암벽이 보입니다.
+      <span class="credit">사진: Dr. Thomas Liptak · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 청동 좌불과 연꽃 좌대, 그 뒤 숲 위로 솟은 흰 화강암 암벽(사진). 좌불 왼쪽 숲 위로 보이는 흰 암벽이 외설악의 암봉입니다.</li>
+    <li><strong>이어지는 이야기:</strong> 통일을 기원하며 세운 불상(3절 통일대불), 설악산이 해방 뒤 한국전쟁 때까지 북한 땅이었다는 사실(2절 연표), 불상 뒤 바위벽이 만들어진 과정(3절 화강암). 1절 여는 질문의 답은 이 바위벽을 가리키며 시작합니다.</li>
+    <li><strong>다음 자리로:</strong> "이 큰 부처님 뒤쪽 길을 따라 들어가면 1,300년 넘게 전해 오는 절터에 닿습니다."</li>
+  </ul>
+
+  <h3 id="s4-2">② 신흥사 <span class="han">新興寺 Sinheungsa Temple</span></h3>
+  <p class="col">신흥사는 일주문을 지나 보제루와 극락보전으로 이어지는 절입니다. 현재 위치는 1644년에 영서, 연옥, 혜원 스님이 세웠고, 652년 자장의 향성사에서 이어진다고 전해집니다. 일주문에는 "설악산 신흥사"라고 쓴 현판이 걸려 있습니다. 문화재구역 입장료는 현재 무료로 안내되지만 확인이 필요합니다 <span class="tag">확인 필요</span>. 경내의 중심은 극락보전(보물 제1981호)이고 보제루에는 1788년에 만든 동종이 걸려 있습니다.</p>
+  <figure>
+    <img src="photos/seorak-sinheungsa-gate.jpg" width="1280" height="853" loading="lazy" alt="붉은 기둥에 단청을 입힌 일주문과 雪嶽山新興寺라고 쓴 현판, 문 너머 절 마당">
+    <figcaption>신흥사 일주문. 현판에 설악산 신흥사라고 적혀 있습니다.
+      <span class="credit">사진: De-Shao Liu (Terry850324) · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 붉은 기둥에 단청을 입힌 일주문과 현판, 문 너머 마당과 전각(사진).</li>
+    <li><strong>이어지는 이야기:</strong> 향성사에서 선정사를 거쳐 신흥사가 된 과정과 1642년 화재, 1644년 이전(2절 전환점, 3절 신흥사), 보물 지정 현황(3절 표). 소공원에서 본 통일대불과 연결하면 "통일을 비는 절"이 됩니다.</li>
+    <li><strong>다음 자리로:</strong> "이 절은 바위산 바로 아래 있습니다. 이제 저 바위 능선 위로 올라가서 이 절을 내려다보겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-3">③ 케이블카로 오르기 <span class="han">Seorak Cable Car</span></h3>
+  <p class="col">케이블카 하부역은 소공원 입구에서 도보 약 5분입니다. 케이블카는 1971년부터 운행했고 왕복권만 팝니다. 표는 당일 현장 매표소에서 사고, 탑승 5분 전까지 2층 탑승장으로 가야 한다고 안내됩니다. 단체 할인이 없고 현장 매표만 되므로 표 구입과 줄서기에 시간이 걸린다고 가정하고, 기다리는 동안 신흥사와 울산바위 이야기를 해 두면 좋습니다 <span class="tag">확인 필요</span>.</p>
+  <figure>
+    <img src="photos/seorak-cable-car.jpg" width="1280" height="853" loading="lazy" alt="줄에 매달린 케이블카 객실 너머로 멀리 암봉과 골짜기 아래 절 건물들이 보이는 풍경">
+    <figcaption>케이블카 창밖. 멀리 암봉(울산바위 방향)과 골짜기 아래 절 건물들이 보입니다.
+      <span class="credit">사진: Dr. Thomas Liptak · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 창밖으로 멀리 암봉(울산바위 방향), 발아래 골짜기의 절 건물들(사진). 이동하는 동안 만물상도 보인다고 합니다.</li>
+    <li><strong>이어지는 이야기:</strong> 이름의 세 가지 설과 두 가지 전설(3절 울산바위), 1971년 개통과 운영 논쟁(2절 연표, 3절 케이블카). 신흥사가 바위 아래 터를 잡은 위치를 눈으로 확인합니다.</li>
+    <li><strong>다음 자리로:</strong> "도착하면 성벽 터와 바위 능선이 나옵니다. 그곳은 고려시대 사람들이 전쟁을 피해 올라온 자리입니다."</li>
+  </ul>
+
+  <h3 id="s4-4">④ 권금성 <span class="han">權金城 Gwongeumseong Fortress</span></h3>
+  <p class="col">상부역은 해발 약 700m(자료에 따라 800m)에 있습니다. 내리면 바위 능선과 산성 터가 이어지고 외설악의 암봉, 속초 시내, 동해가 한꺼번에 보입니다. 성벽은 거의 허물어져 터만 남았고, 둘레가 약 3,500m였다고 합니다. 걷는 시간은 전망 지점까지 약 15분이어서 이 페이지는 상부 체류를 30~40분으로 가정합니다(가정, 현장에서 다시 잼) <span class="tag">확인 필요</span>. 바람이 센 날은 운행이 멈출 수 있으므로 올라간 뒤 돌아올 시간을 반드시 정해 줍니다.</p>
+  <figure>
+    <img src="photos/seorak-gwongeumseong-crags.jpg" width="1280" height="853" loading="lazy" alt="황금빛 목조 전각과 소나무 너머 산 위 암봉 사이로 케이블카 한 대가 오르는 모습">
+    <figcaption>신흥사 쪽에서 올려다본 외설악 암봉과 케이블카 줄(Commons 표제는 권금성).
+      <span class="credit">사진: Dr. Thomas Liptak · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 신흥사 전각 너머 산자락 위로 케이블카 줄이 지나가는 바위 암봉(사진). 그 줄 끝이 권금성 쪽입니다.</li>
+    <li><strong>이어지는 이야기:</strong> 권씨와 김씨 전설과 몽골 침입 때의 피란(3절 권금성), 『세종실록』 지리지의 옹금산석성 기록. 바위가 요새가 된 까닭은 1절 질문의 지질 답과 이어집니다.</li>
+    <li><strong>다음 자리로:</strong> "내려가서 시간이 남으면 계곡길로 3km쯤 들어가 신선이 하늘로 올랐다는 바위까지 걸어 볼 수 있습니다."</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 와선대와 비선대 <span class="han">Waseondae, Biseondae</span> (선택)</h3>
+  <p class="col">소공원에서 비선대까지는 약 3.0km, 편도 1시간 20분으로 안내되는 완만한 계곡길입니다. 왕복 2시간 40분 이상이라 단체 기본 코스에는 넣기 어렵고, 자유 시간이 길거나 걷기를 좋아하는 손님에게 권합니다. 비선대에서 천불동계곡이 시작되고, 공룡능선 쪽 등산로가 이어집니다.</p>
+  <figure>
+    <img src="photos/seorak-biseondae-cliffs.jpg" width="1280" height="853" loading="lazy" alt="올려다본 뾰족한 화강암 암봉들과 세로 줄무늬가 진 바위 벽면">
+    <figcaption>비선대 둘레의 암봉과 바위 벽.
+      <span class="credit">사진: De-Shao Liu (Terry850324) · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 올려다보면 뾰족한 암봉과 세로 줄무늬가 진 벽면(사진). 비선대 둘레는 장군봉, 형제봉, 적벽 같은 큰 바위벽이 둘러싼 곳이라고 소개됩니다.</li>
+    <li><strong>이어지는 이야기:</strong> 마고선 전설(3절 와선대와 비선대), 계곡 바닥의 화강암 절리와 차별침식(3절 화강암), 2013년 명승 지정(3절 표).</li>
+    <li><strong>다음 자리로:</strong> "여기서 더 위쪽 절벽 중턱에 원효 스님이 수행했다는 굴이 있습니다."</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 금강굴 <span class="han">Geumganggul Cave</span> (선택, 체력 필요)</h3>
+  <p class="col">비선대에서 금강굴까지 약 600m는 절벽에 붙은 가파른 철제 계단입니다. 소공원에서 편도 3.6km, 약 2시간이고 왕복 7.2km에 3시간 20분이 걸린다고 안내됩니다. 비가 오면 계단이 미끄럽습니다. 일반 단체 일정에는 맞지 않으므로 손님이 직접 묻거나 체력이 좋은 개별 손님이 있을 때만 소개합니다.</p>
+  <figure>
+    <img src="photos/seorak-geumganggul-view.jpg" width="883" height="662" loading="lazy" alt="굴 입구의 어두운 바위 틀 사이로 푸른 하늘과 톱니 같은 설악 능선이 보이는 풍경">
+    <figcaption>금강굴 안에서 내다본 설악 능선.
+      <span class="credit">사진: Solène Huille · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 굴 입구의 검은 바위 틀 사이로 보이는 설악 능선(사진).</li>
+    <li><strong>이어지는 이야기:</strong> 원효가 수행한 곳이라는 전승, 지금은 신흥사 소속 암자(3절 금강굴). 신라 때부터 이 산이 수행처였다는 이야기(2절 시대별 이야기)와 연결합니다.</li>
+    <li><strong>다음 자리로:</strong> "다시 내려와 신흥사 쪽에서 흔들바위 길로 올라가는 코스도 있습니다."</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 계조암과 흔들바위 <span class="han">Gyejoam, Heundeulbawi</span> (선택)</h3>
+  <p class="col">흔들바위는 소공원에서 신흥사를 지나 약 1시간 걸으면 나오는 계조암 입구에 있습니다. 둥근 큰 바위가 평평한 반석 위에 얹혀 있고, 밀면 흔들리지만 쓰러지지 않습니다. 손님은 직접 밀어 보는 것을 좋아합니다. 안전을 위해 한 번에 한두 명씩 밀게 합니다.</p>
+  <figure>
+    <img src="photos/seorak-heundeulbawi.jpg" width="1280" height="960" loading="lazy" alt="평평한 반석 위에 얹힌 둥근 큰 바위를 한 사람이 두 손으로 밀고 있고 뒤에 기와 전각이 있는 모습">
+    <figcaption>계조암 입구의 흔들바위(2007년 촬영).
+      <span class="credit">사진: Steve46814 · CC BY-SA 3.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 반석 위에 얹힌 둥근 바위와 뒤쪽의 암자 지붕(사진, 2007년 촬영).</li>
+    <li><strong>이어지는 이야기:</strong> 계조암의 652년 창건 전승과 목탁 바위 이야기(3절 계조암과 흔들바위), 둥근 바위가 만들어지는 화강암 풍화(3절 화강암).</li>
+    <li><strong>다음 자리로:</strong> "여기서 한 시간쯤 더 오르면 울산바위 정상입니다. 오늘은 올려다보는 것으로 대신합니다."</li>
+  </ul>
+
+  <h3 id="s4-8">⑧ 울산바위 올려다보기 <span class="han">Ulsanbawi</span></h3>
+  <p class="col">울산바위 정상은 편도 3.8km이므로 단체는 오르지 않고 소공원, 신흥사, 케이블카 창밖에서 올려다봅니다. 좋은 사진을 찍으려면 맑은 날 케이블카 안에서가 가장 낫습니다. 전체 해설의 마무리는 이 바위 앞에서 합니다.</p>
+  <figure>
+    <img src="photos/seorak-ulsanbawi-cliff.jpg" width="1280" height="853" loading="lazy" alt="소나무 가지 사이로 세로 틈이 길게 난 거대한 화강암 벽면이 보이는 모습">
+    <figcaption>울산바위의 화강암 벽면(2017년 5월 촬영). 세로로 갈라진 틈이 절리입니다.
+      <span class="credit">사진: Eugenia15 · CC BY-SA 3.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 세로로 길게 갈라진 틈이 있는 화강암 벽면과 소나무 가지 틈으로 보이는 정상부(사진, 2017년 5월 촬영).</li>
+    <li><strong>이어지는 이야기:</strong> 1절 여는 질문의 답, 곧 절리와 차별침식(3절 화강암), 금강산에 늦은 바위 전설과 새끼줄 전설(3절 울산바위).</li>
+    <li><strong>마무리 말:</strong> "단단한 바위만 남고 약한 곳은 깎여 나간 것이 이 산의 모습입니다. 사람들은 그 바위에 이야기를 붙였습니다."</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-5"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 "대청봉에서 동쪽 바다로 뻗은 외설악은 왜 칼과 창처럼 솟은 화강암 절벽이 되었을까요?"에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 봅니다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>설악산은 중생대에 땅속에서 올라온 마그마가 편마암 사이에서 식어 만들어진 큰 화강암 덩어리입니다. 화강암은 식고 위의 흙이 벗겨지면서 수직과 수평으로 갈라지는데, 이 틈이 절리입니다. 비와 얼음이 틈으로 스며들어 약한 곳은 깎고 단단한 곳은 남겨서 차별침식이 일어났고, 그래서 칼날 같은 암봉과 매끈한 절벽이 드러났습니다. 울산바위는 틈이 적은 단단한 덩어리만 서 있는 대표적인 예입니다. 그 바위에 사람들은 금강산 경연에 늦은 바위, 새끼줄로 묶어 세금을 면한 바위 같은 전설을 붙였고, 바위 아래에는 652년 자장이 세웠다고 전하는 절이 1644년 신흥사로 자리 잡았습니다. 1965년 천연기념물, 1970년 국립공원, 1982년 생물권보전지역으로 이어지며 이 풍경은 보호받게 되었습니다. (근거: 1절 외울 것, 2절 연표, 3절 화강암이 만든 풍경, 3절 울산바위)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>"여기는 설악산 외설악 입구, 설악동 소공원입니다. 설악산은 1970년에 국립공원이 되었고, 1982년에는 유네스코 생물권보전지역이 되었습니다. 저 뒤로 보이는 하얀 바위벽은 땅속에서 식은 화강암이 갈라진 틈을 따라 깎여서 드러난 것입니다. 오늘은 신라 때부터 전해 오는 절 신흥사를 보고, 케이블카로 고려시대 산성 터 권금성에 올라 이 바위들을 내려다보겠습니다. 바위에 얽힌 전설도 들려드리겠습니다."</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어집니다.</p>
+  <div class="terms-box col">
+    <p>"설악산은 최고봉 대청봉이 1,708미터로 남한에서 한라산, 지리산 다음으로 높습니다. 이름은 한가위 무렵부터 눈이 내려 하지가 되어야 녹는다는 데서 왔다고 합니다. 산의 동쪽, 바다 쪽을 외설악, 서쪽을 내설악이라 부릅니다. 외설악은 칼과 창처럼 솟은 바위가 많아서 남성적이라고들 말합니다. <span class="tag">줄일 때 생략</span> 내설악은 계곡이 깊고 우아해서 여성적이라고 합니다.</p>
+    <p>이 바위들은 대부분 화강암입니다. 땅속에서 마그마가 식어 굳은 바위인데, 식으면서 갈라진 틈이 생깁니다. 비와 바람이 그 틈을 따라 오랫동안 깎아서 단단한 곳만 남은 것이 지금의 풍경입니다. 저 앞의 울산바위가 대표적입니다. 여섯 봉우리가 병풍처럼 서 있고 2013년에 명승이 되었습니다.</p>
+    <p>울산바위에는 전설이 있습니다. 하늘의 신이 금강산에 전국의 멋진 바위를 모을 때, 울산에서 출발한 이 바위가 너무 무거워 설악산에서 쉬다가 늦었다고 합니다. 금강산은 이미 다 찼고, 돌아가기도 민망해서 그대로 눌러앉았다고 합니다. <span class="tag">줄일 때 생략</span> 또 다른 이야기에서는 울산 관리가 이 바위가 울산 것이라며 절에 세금을 요구하자 어린 스님이 새끼줄로 묶어 가져가라고 답해 세금을 면했다고 합니다.</p>
+    <p>이 바위 아래에는 신흥사가 있습니다. 652년 자장이 향성사를 세웠다고 전하고, 1644년에 지금 자리로 옮겨 신흥사가 되었습니다. 입구의 큰 청동 좌불은 1997년에 점안한 통일대불로 높이가 14.6미터입니다. <span class="tag">줄일 때 생략</span> 설악산이 한때 북한 땅이었던 것을 생각하면 이 이름이 더 가깝게 들립니다.</p>
+    <p>이제 케이블카로 권금성에 오르겠습니다. 고려시대 사람들이 전쟁을 피해 이 바위 능선에 성을 쌓았다고 합니다. 위에서 보면 외설악 전체와 동해가 한눈에 들어옵니다."</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답의 뼈대</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">설악산은 얼마나 높은가요?</th><td>최고봉 대청봉이 1,708미터로 남한에서 세 번째로 높습니다.</td><td>1절 개요</td></tr>
+        <tr><th scope="row">└ 꼬리: 이름은 무슨 뜻인가요?</th><td>눈 덮인 산이라는 뜻입니다. 한가위에 내리기 시작한 눈이 하지에야 녹는다는 『동국여지승람』의 설명이 있습니다.</td><td>1절 외울 것</td></tr>
+        <tr><th scope="row">국립공원은 언제 지정됐나요?</th><td>1970년 3월 24일입니다. 1965년에 천연기념물로 먼저 묶였고, 1982년에는 생물권보전지역이 되었습니다.</td><td>3절 지정과 보호의 층위</td></tr>
+        <tr><th scope="row">└ 꼬리: 생물권보전지역이 무엇인가요?</th><td>자연을 지키면서 사람이 이용하는 방법까지 함께 관리하는 유네스코 지정 지역입니다.</td><td>3절 지정과 보호의 층위</td></tr>
+        <tr><th scope="row">왜 바위가 이렇게 뾰족한가요?</th><td>화강암이 갈라진 틈을 따라 깎이면서 단단한 곳만 남았기 때문입니다.</td><td>3절 화강암이 만든 풍경</td></tr>
+        <tr><th scope="row">└ 꼬리: 외설악과 내설악은 어떻게 다른가요?</th><td>동쪽은 암봉과 절벽이 많아 남성적, 서쪽은 계곡이 깊고 우아해 여성적이라고 부릅니다.</td><td>3절 외설악, 내설악, 남설악</td></tr>
+        <tr><th scope="row">울산바위는 왜 울산바위인가요?</th><td>이름 유래는 울타리 설, 울산 출신 설, 울음 설이 있고 가장 알려진 전설은 금강산에 늦은 바위 이야기입니다.</td><td>3절 울산바위</td></tr>
+        <tr><th scope="row">└ 꼬리: 높이가 얼마나 되나요?</th><td>해발 870미터 안팎입니다. 자료에 따라 873미터, 874미터로 적습니다.</td><td>3절 울산바위</td></tr>
+        <tr><th scope="row">신흥사는 언제 지었나요?</th><td>1644년에 지금 자리에 세웠고, 652년 자장의 향성사에서 이어진다고 전합니다.</td><td>2절 연표, 3절 신흥사</td></tr>
+        <tr><th scope="row">└ 꼬리: 큰 부처님은 언제 세웠나요?</th><td>통일대불은 1987년에 착공해 1997년에 점안했고 높이 14.6미터, 청동 108톤입니다.</td><td>3절 통일대불</td></tr>
+        <tr><th scope="row">권금성은 누가 쌓았나요?</th><td>권씨와 김씨의 전설이 있고, 고려시대 산성으로 분류됩니다. 처음 쌓은 시기는 기록이 없습니다.</td><td>3절 권금성</td></tr>
+        <tr><th scope="row">└ 꼬리: 케이블카는 언제부터 있었나요?</th><td>1971년부터 운행했습니다. 지금은 재허가 심사를 앞두고 있습니다.</td><td>3절 케이블카</td></tr>
+        <tr><th scope="row">비선대는 왜 그런 이름인가요?</th><td>신선이 하늘로 날아올랐다는 전설에서 왔다고 합니다. 승천한 곳을 와선대로 보는 이야기도 있습니다.</td><td>3절 와선대와 비선대</td></tr>
+        <tr><th scope="row">흔들바위는 정말 흔들리나요?</th><td>사람이 밀면 흔들리지만 쓰러지지 않는다고 안내됩니다. 혼자 밀든 여럿이 밀든 흔들림은 비슷하다고 합니다.</td><td>3절 계조암과 흔들바위</td></tr>
+        <tr><th scope="row">단풍은 언제가 좋은가요?</th><td>9월 중순 대청봉에서 시작해 10월 중하순 소공원 일대에 닿습니다. 평년 절정은 10월 17일 무렵이고 해마다 달라 확인이 필요합니다.</td><td>3절 외국인 손님이 설악산을 아는 경로, 6절</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">부산 비교는 이 장에서 쓰지 않습니다. 설악산과 부산의 산이나 절을 견줄 만한 근거 자료를 확인하지 못했기 때문입니다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-6"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">부산에서 가는 길</h3>
+  <p class="col">부산에서 속초까지는 승용차로 약 386~398km, 5시간 20분에서 30분 정도로 안내됩니다. 부산 중앙터미널에서 속초 시외버스터미널까지 직행버스는 하루 5회, 약 5시간 37분으로 나옵니다(Rome2rio 집계, 터미널과 시기에 따라 다름). 속초까지 가는 KTX 직통 노선은 확인하지 못했습니다. 속초 시외버스터미널에서 설악산 소공원 종점까지는 7번 또는 7-1번 시내버스가 다닌다고 안내됩니다. 편도에만 6시간 가까이 걸리므로 당일 일정은 현실적이지 않고, 속초나 강릉 숙박을 끼우는 일정을 전제로 합니다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s6-2">예정 시간과 20분 단축</h3>
+  <p class="col">설악동 소공원 도착부터 출발까지 약 3시간을 기본으로 가정합니다. 시간 배분은 가정이며 현장에서 다시 잽니다. 케이블카 대기 시간이 가장 큰 변수입니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">예정 약 180분(가정)</th><th scope="col">20분 단축, 약 160분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①소공원과 통일대불 15분, ②신흥사 35분, ③④케이블카와 권금성 100분(대기, 탑승, 상부 체류 포함), 마무리 ⑧ 10분, 화장실과 이동 20분</td><td>①10분, ②20분(일주문, 보제루, 극락보전 바깥에서 보기), ③④ 케이블카 100분 그대로, ⑧은 케이블카 창밖에서, 이동 30분</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>① 통일대불 앞에서 전체 해설</td><td>① 앞에서 '줄일 때 생략'을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음). 시간이 남으면 ⑤ 와선대까지 10분 정도 걸으며 마고선 전설</td><td>신흥사 문화유산 표(보물 번호), 권금성 둘레와 『세종실록』 기록, 지정 층위 표의 IUCN 단계, 바위 이름 세 가지 설(전설 하나만 남김)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">고를 이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">자연·지질</th><td>③ ④ ⑧</td><td>화강암, 절리, 차별침식, 외설악과 내설악, 생물권보전지역</td></tr>
+        <tr><th scope="row">불교·템플</th><td>① ②</td><td>향성사에서 신흥사로, 통일대불, 극락보전 보물, 계조암의 목탁 바위 이야기</td></tr>
+        <tr><th scope="row">전설·가족</th><td>④ ⑧</td><td>금강산에 늦은 바위, 새끼줄과 세금, 권씨와 김씨의 성 쌓기</td></tr>
+        <tr><th scope="row">역사·분단</th><td>① ④</td><td>설악산이 한때 북한 땅이었다는 사실, 몽골 침입과 산성, 통일대불. 평가 없이 날짜와 사실만 전함</td></tr>
+        <tr><th scope="row">사진·풍경</th><td>③ ④</td><td>케이블카 창밖의 울산바위, 권금성 전망, 가을 단풍</td></tr>
+        <tr><th scope="row">걷기·등산</th><td>⑤ ⑥ ⑦</td><td>비선대 계곡길, 금강굴 철계단, 흔들바위, 토왕성폭포 전망대</td></tr>
+        <tr><th scope="row">한류·드라마</th><td>속초 시내</td><td>〈가을동화〉 촬영지 아바이마을과 갯배. 설악동 일정 뒤 시내로 이동</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-4">현장 요령</h3>
+  <ul class="col">
+    <li>케이블카는 왕복권만 팔고, 강풍이나 악천후에는 운행이 멈출 수 있습니다. 올라간 뒤 내려올 시간을 정해 두고, 멈추면 미사용 표는 전액 환불된다고 안내됩니다.</li>
+    <li>고정 시간표가 없고 운행 시간은 공식 누리집에 매일 올라옵니다. 방문 전날 한 번, 아침에 한 번 확인합니다 <span class="tag">확인 필요</span>.</li>
+    <li>소공원과 권금성 사이 도보 구간(1.2km)은 봄(3월 2일~5월 15일)과 가을(11월 1일~12월 15일)에 입산이 통제된다고 안내됩니다. 이 구간을 걸어 오르는 계획은 세우지 않고 케이블카를 기본으로 합니다 <span class="tag">확인 필요</span>.</li>
+    <li>금강굴 철제 계단은 비가 오면 미끄럽습니다. 손님에게 권하기 전에 날씨와 체력을 확인합니다.</li>
+    <li>가을 단풍철과 주말, 연휴에는 케이블카 대기가 길어집니다. 평년 절정이 10월 17일 무렵이므로 그 주 전후 일정은 신흥사를 먼저 보고 케이블카를 나중에 타는 순서도 준비합니다.</li>
+    <li>분단과 전쟁 이야기는 평가를 덧붙이지 말고 날짜와 사실만 전합니다.</li>
+    <li>오색 케이블카는 2026년 7월 보도 기준으로 아직 운행하지 않습니다. 손님이 물으면 "공사가 늦어지고 있다"고 답하고 날짜를 약속하지 않습니다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-5">현장 실무</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">상태</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">단체 버스 하차·주차</th><td>소공원 주차장은 하루 6,000원(선불)으로 안내됨. 케이블카 전용 주차장은 없고 신흥사 유료 주차장을 씀. 대형 버스 요금과 단체 하차 위치는 자료마다 다름</td><td><span class="tag">확인 필요</span> 주차장 관리실 033-636-4050</td></tr>
+        <tr><th scope="row">대기·재집결</th><td>통일대불 앞 계단 또는 케이블카 하부역 앞 중 찾기 쉬운 곳을 정해 손님에게 사진으로 보여 줍니다. 후보일 뿐입니다</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">우천·강풍</th><td>케이블카 운행 중단 가능. 대안은 신흥사 경내(전각 처마 아래)와 탐방안내소. 비가 오면 금강굴 철계단은 제외</td><td>운행 여부는 <span class="tag">확인 필요</span> 당일 공식 누리집</td></tr>
+        <tr><th scope="row">혼잡</th><td>단풍철(평년 절정 10월 17일 무렵), 주말, 연휴의 케이블카 대기. 흔들바위와 울산바위 길 입구</td><td><span class="tag">확인 필요</span> 해마다 다름</td></tr>
+        <tr><th scope="row">화장실·식사</th><td>케이블카 상하부, 흔들바위, 금강굴 근처에 화장실이 있다고 안내됨. 단체 식사 가능한 식당은 확인하지 못했고, 속초 시내에서 먹는 계획이 흔함</td><td><span class="tag">확인 필요</span> 식당 위치와 단체 가능 여부</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-6">운영시간·휴무·요금·예약</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">국립공원 입장료</th><td>무료로 안내됨. 사찰 문화재구역 입장료도 현재 무료라는 2026년 10월 보도가 있으나 방문 전 확인 <span class="tag">확인 필요</span></td><td>설악산국립공원사무소 033-801-0900, 뉴스와 2026-10-02 보도</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">탐방로 개방·통제</th><td>코스별 입산통제 시간이 다르고 봄·가을 통제 기간이 있음 <span class="tag">확인 필요</span></td><td>국립공원공단 누리집 www.knps.or.kr, 사무소 033-801-0900</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">케이블카 운행시간</th><td>고정 시간표 없음. 자료에 따라 평일 9시~17시 30분, 주말 8시 30분~17시 30분, 겨울 8시 30분~17시 등으로 다름 <span class="tag">확인 필요</span></td><td>설악산 케이블카 누리집 www.sorakcablecar.co.kr, 문의 033-636-4300</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">케이블카 요금</th><td>왕복 대인 16,000원, 소인 12,000원, 36개월 미만 무료. 단체 할인 없음. 경로 14,000원(성수기 비적용 기간 있음) <span class="tag">확인 필요</span></td><td>travelmapjourney 2026-09-24 정리, 설악산 케이블카 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">케이블카 휴무</th><td>연중무휴로 안내됨. 강풍과 악천후에는 중단 <span class="tag">확인 필요</span></td><td>한국관광공사 정보(ktriptips 128788), 케이블카 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">케이블카 예약</th><td>온라인 사전예약 없음. 당일 현장 매표 <span class="tag">확인 필요</span></td><td>travelmapjourney 2026-09-24 정리</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">단체 예약·해설사</th><td>단체 입장이나 해설 예약이 필요한지 확인하지 못함 <span class="tag">확인 필요</span></td><td>설악산국립공원사무소 033-801-0900</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">주차</th><td>소공원 주차장 하루 6,000원(선불). 차종별 요금은 자료마다 다름 <span class="tag">확인 필요</span></td><td>주차장 관리실 033-636-4050, 뉴스와 2026-10-02 보도</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">토왕성폭포 전망대</th><td>2015년 12월 개방. 현재 운영 구간과 통제는 확인하지 못함 <span class="tag">확인 필요</span></td><td>국립공원공단 누리집, 사무소</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">케이블카 재허가</th><td>2026년 3월 보도 기준 재허가 심사를 앞둠. 운영 주체와 조건이 바뀔 수 있음 <span class="tag">확인 필요</span></td><td>경향신문 2026-03-03</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-7"><span class="num">7</span>영어 용어</h2>
+  <p class="col">공식 영문 명칭이 확인된 것은 그대로 썼고, 확인하지 못한 것은 설명하는 말로 적었습니다. 현장 표지판의 영문 표기는 다를 수 있습니다.</p>
+  <h3 id="s7-1">국립공원과 지정</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>설악산국립공원</td><td>Seoraksan National Park</td></tr>
+        <tr><td>대청봉</td><td>Daecheongbong Peak</td></tr>
+        <tr><td>외설악</td><td>Outer Seorak</td></tr>
+        <tr><td>내설악</td><td>Inner Seorak</td></tr>
+        <tr><td>남설악</td><td>Southern Seorak</td></tr>
+        <tr><td>천연기념물</td><td>Natural Monument</td></tr>
+        <tr><td>천연보호구역</td><td>Natural Reserve</td></tr>
+        <tr><td>명승</td><td>Scenic Site</td></tr>
+        <tr><td>유네스코 생물권보전지역</td><td>UNESCO Biosphere Reserve</td></tr>
+        <tr><td>국립공원공단</td><td>Korea National Park Service</td></tr>
+        <tr><td>탐방안내소</td><td>visitor center</td></tr>
+        <tr><td>입산통제</td><td>trail closure</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-2">지형과 지질</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>화강암</td><td>granite</td></tr>
+        <tr><td>편마암</td><td>gneiss</td></tr>
+        <tr><td>절리</td><td>joint</td></tr>
+        <tr><td>풍화</td><td>weathering</td></tr>
+        <tr><td>차별침식</td><td>differential erosion</td></tr>
+        <tr><td>본하르트(바위산)</td><td>bornhardt</td></tr>
+        <tr><td>암봉</td><td>rocky peak</td></tr>
+        <tr><td>능선</td><td>ridge</td></tr>
+        <tr><td>계곡</td><td>valley, gorge</td></tr>
+        <tr><td>폭포</td><td>waterfall</td></tr>
+        <tr><td>동굴(석굴)</td><td>cave, grotto</td></tr>
+        <tr><td>해발</td><td>above sea level</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-3">명소 이름</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>울산바위</td><td>Ulsanbawi Rock</td></tr>
+        <tr><td>권금성</td><td>Gwongeumseong Fortress</td></tr>
+        <tr><td>설악산 케이블카</td><td>Seorak Cable Car (Seoraksan Cable Car)</td></tr>
+        <tr><td>소공원</td><td>Sogongwon (Seorak small park)</td></tr>
+        <tr><td>비선대</td><td>Biseondae (Fairy Rock)</td></tr>
+        <tr><td>와선대</td><td>Waseondae</td></tr>
+        <tr><td>천불동계곡</td><td>Cheonbuldong Valley</td></tr>
+        <tr><td>금강굴</td><td>Geumganggul Cave</td></tr>
+        <tr><td>흔들바위</td><td>Heundeulbawi (Rocking Rock)</td></tr>
+        <tr><td>비룡폭포</td><td>Biryong Falls</td></tr>
+        <tr><td>토왕성폭포</td><td>Towangseong Falls</td></tr>
+        <tr><td>공룡능선</td><td>Dinosaur Ridge (Gongnyong Ridge)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-4">절과 불교</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>신흥사</td><td>Sinheungsa Temple</td></tr>
+        <tr><td>통일대불</td><td>Unification Great Buddha (Tongil Daebul)</td></tr>
+        <tr><td>일주문</td><td>Iljumun Gate (first gate)</td></tr>
+        <tr><td>극락보전</td><td>Geungnakbojeon Hall</td></tr>
+        <tr><td>보제루</td><td>Bojeru Pavilion</td></tr>
+        <tr><td>암자</td><td>hermitage</td></tr>
+        <tr><td>계조암</td><td>Gyejoam Hermitage</td></tr>
+        <tr><td>본사(교구 본사)</td><td>head temple of a district</td></tr>
+        <tr><td>조계종</td><td>Jogye Order</td></tr>
+        <tr><td>점안식</td><td>eye-opening ceremony</td></tr>
+        <tr><td>청동 좌불</td><td>seated bronze Buddha</td></tr>
+        <tr><td>삼층석탑</td><td>three-story stone pagoda</td></tr>
+        <tr><td>동종</td><td>bronze bell</td></tr>
+        <tr><td>보물</td><td>Treasure</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-5">전설과 역사</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>전설</td><td>legend</td></tr>
+        <tr><td>산성</td><td>mountain fortress</td></tr>
+        <tr><td>피란</td><td>taking refuge</td></tr>
+        <tr><td>실향민</td><td>displaced person from the North</td></tr>
+        <tr><td>분단</td><td>division (of the Korean Peninsula)</td></tr>
+        <tr><td>단풍</td><td>autumn foliage</td></tr>
+        <tr><td>왕복권</td><td>round-trip ticket</td></tr>
+        <tr><td>강풍으로 운행 중단</td><td>suspended due to strong winds</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-8"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 봅니다.</p>
+  <details class="col">
+    <summary>1. 설악산이 국립공원이 된 해와, 그 앞뒤에 이루어진 두 가지 지정은?</summary>
+    <p>1970년 3월 24일에 국립공원이 되었습니다. 앞서 1965년 11월 5일 천연기념물(천연보호구역)로 지정되었고, 뒤에 1982년 8월 12일 유네스코 생물권보전지역이 되었습니다. (근거: 1절 외울 것, 3절 지정과 보호의 층위)</p>
+  </details>
+  <details class="col">
+    <summary>2. 외설악과 내설악은 무엇을 기준으로 나누고 풍경은 어떻게 다른가요?</summary>
+    <p>대청봉에서 이어지는 주능선을 기준으로 동쪽 바다 쪽이 외설악, 서쪽 내륙 쪽이 내설악입니다. 외설악은 칼과 창 같은 암봉과 절벽이 많아 남성적, 내설악은 깊은 계곡과 맑은 물로 여성적이라고 설명합니다. (근거: 1절 외울 것, 3절 외설악, 내설악, 남설악)</p>
+  </details>
+  <details class="col">
+    <summary>3. 설악산의 바위가 칼날처럼 솟은 지질학적 까닭은?</summary>
+    <p>땅속에서 식은 화강암이 식으면서 갈라진 절리를 따라 비와 얼음에 깎이고, 단단한 곳만 남는 차별침식이 일어났기 때문입니다. (근거: 3절 화강암이 만든 풍경)</p>
+  </details>
+  <details class="col">
+    <summary>4. 울산바위의 이름에 얽힌 설 세 가지와 대표 전설은?</summary>
+    <p>울타리 같아서 울산(鬱山), 울산에서 왔다는 바위라서 울산(蔚山), 바람 소리가 우는 것 같아서 울산이라는 설이 있습니다. 전설은 금강산 바위 모임에 늦어 설악산에 눌러앉았다는 이야기와, 울산 관리의 세금 요구를 새끼줄 꾀로 물리쳤다는 이야기입니다. (근거: 3절 울산바위)</p>
+  </details>
+  <details class="col">
+    <summary>5. 신흥사가 지금 자리에 서기까지의 과정은?</summary>
+    <p>652년 자장이 향성사를 세웠다고 전하고, 701년 불탄 뒤 의상이 선정사를 세웠다고 합니다. 선정사가 1642년에 불타자 1644년 영서, 연옥, 혜원 스님이 지금 자리에 신흥사를 세웠습니다. (근거: 2절 연표, 3절 신흥사와 통일대불)</p>
+  </details>
+  <details class="col">
+    <summary>6. 통일대불의 높이, 청동 무게, 착공과 점안 연도는?</summary>
+    <p>높이 14.6m, 좌대 4.3m, 청동 108톤입니다. 1987년에 착공해 1997년 10월 25일 점안식을 열었습니다. (근거: 2절 연표, 3절 통일대불)</p>
+  </details>
+  <details class="col">
+    <summary>7. 권금성의 이름 전설과 역사 기록은?</summary>
+    <p>권씨와 김씨가 난리를 피해 머물렀다는 전설에서 이름이 나왔습니다. 『세종실록』 지리지에는 옹금산석성으로 나오고, 『낙산사기』에는 고려 말 몽골 침입 때 주민이 피란했다고 합니다. 고려시대 산성으로 분류되고 처음 쌓은 시기는 불분명합니다. (근거: 3절 권금성)</p>
+  </details>
+  <details class="col">
+    <summary>8. 케이블카를 안내할 때 꼭 알려야 할 것 세 가지는?</summary>
+    <p>왕복권만 판다는 것, 당일 현장 매표만 된다는 것, 강풍과 악천후에는 운행이 멈출 수 있고 시간표가 매일 달라진다는 것입니다. 1971년부터 운행했습니다. (근거: 3절 케이블카, 6절 운영시간·휴무·요금·예약)</p>
+  </details>
+  <details class="col">
+    <summary>9. 비선대와 와선대의 이름에 얽힌 전설은?</summary>
+    <p>마고선이라는 신선이 와선대에 누워 놀다가 하늘로 날아올랐다는 이야기에서 나왔다고 합니다. 승천한 곳을 와선대로 보는 이야기와 비선대로 보는 이야기가 섞여 있습니다. (근거: 3절 와선대와 비선대)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-9"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">조사 방법</h3>
+  <p class="col">본문은 2026년 12월 10일에 한국민족문화대백과, 위키백과(2차 자료), 언론 보도, 한국관광공사 계열 관광 정보를 열람해 쓴 것입니다. 사실마다 근거는 같은 폴더의 research-notes.md에 있습니다. 자료끼리 다른 숫자는 본문에서 "자료에 따라"로 적었습니다. 1절의 여는 질문, 외울 것, 2절의 전환점, 4절의 '다음 자리로', 5절의 30초 도입·3분 해설·꼬리 질문, 6절의 일정 가정, 8절은 공부용으로 새로 썼습니다.</p>
+
+  <h3 id="s9-2">참고 자료</h3>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">자료</th><th scope="col">내용</th><th scope="col">URL</th></tr></thead>
+      <tbody>
+        <tr><td>한국민족문화대백과, 설악산</td><td>높이, 명칭 유래, 지질, 외설악·내설악·남설악, 신흥사·백담사</td><td><a href="https://encykorea.aks.ac.kr/Article/E0029053">encykorea.aks.ac.kr/Article/E0029053</a></td></tr>
+        <tr><td>한국민족문화대백과, 설악산국립공원</td><td>지정 연혁(1965·1970·1982·2005), 명승, 식물·동물, 문화유산</td><td><a href="https://encykorea.aks.ac.kr/Article/E0029054">encykorea.aks.ac.kr/Article/E0029054</a></td></tr>
+        <tr><td>한국민족문화대백과, 권금성</td><td>산성 규모, 『세종실록』 지리지, 전설, 『낙산사기』</td><td><a href="https://encykorea.aks.ac.kr/Article/E0006850">encykorea.aks.ac.kr/Article/E0006850</a></td></tr>
+        <tr><td>한국민족문화대백과, 울산바위</td><td>이름의 세 설, 높이, 둘레, 지질, 명승 지정</td><td><a href="https://encykorea.aks.ac.kr/Article/E0074969">encykorea.aks.ac.kr/Article/E0074969</a></td></tr>
+        <tr><td>한국민족문화대백과, 계조암</td><td>652년 창건, 원효·의상 수도(검색 결과로 확인)</td><td><a href="https://encykorea.aks.ac.kr/Article/E0003242">encykorea.aks.ac.kr/Article/E0003242</a></td></tr>
+        <tr><td>위키백과, 설악산(2차)</td><td>천연기념물 지정일, 국립공원 지정일, 분단 뒤 영토, 구역 소개, 울산바위 전설</td><td><a href="https://ko.wikipedia.org/wiki/설악산">ko.wikipedia.org/wiki/설악산</a></td></tr>
+        <tr><td>위키백과, 울산바위(2차)</td><td>명승 제100호(2013-03-11), 지질, 전설</td><td><a href="https://ko.wikipedia.org/wiki/울산바위">ko.wikipedia.org/wiki/울산바위</a></td></tr>
+        <tr><td>영어 위키백과, Ulsanbawi(2차)</td><td>전설 두 가지, 높이 874m</td><td><a href="https://en.wikipedia.org/wiki/Ulsanbawi">en.wikipedia.org/wiki/Ulsanbawi</a></td></tr>
+        <tr><td>위키백과, 신흥사(2차)</td><td>창건과 이전 연혁, 보물 지정, 1912·1971·1995년 변화</td><td><a href="https://ko.wikipedia.org/wiki/신흥사_(속초시)">ko.wikipedia.org/wiki/신흥사_(속초시)</a></td></tr>
+        <tr><td>서울신문 1997-10-12, 통일대불 점안식</td><td>높이 14.6m, 좌대 4.3m, 청동 108톤, 1987년 착공, 10월 25일 점안</td><td><a href="https://www.seoul.co.kr/news/1997/10/12/19971012011001">seoul.co.kr/news/1997/10/12/19971012011001</a></td></tr>
+        <tr><td>경향신문 2026-03-03, 케이블카 재허가</td><td>1971년 운행, 운영사 동효, 재허가 심사, 시민단체 요구</td><td><a href="https://www.khan.co.kr/article/202603031631021">khan.co.kr/article/202603031631021</a></td></tr>
+        <tr><td>travelmapjourney, 설악산 케이블카 정리(2026-09-24)</td><td>요금, 현장 매표, 운행 중단, 대중교통</td><td><a href="https://travelmapjourney.com/seoraksan-cablecar-parking-onsite-ticket-2026/">travelmapjourney.com/seoraksan-cablecar-parking-onsite-ticket-2026</a></td></tr>
+        <tr><td>한국관광공사 계열 정보, 설악산 케이블카</td><td>1.1km, 소요 시간, 연중무휴, 전화·누리집</td><td><a href="https://www.ktriptips.com/kor/tourspot/128788">ktriptips.com/kor/tourspot/128788</a></td></tr>
+        <tr><td>한국관광공사 계열 정보, 권금성</td><td>둘레, 소공원~권금성 도보 구간 입산통제</td><td><a href="https://www.ktriptips.com/kor/tourspot/125798">ktriptips.com/kor/tourspot/125798</a></td></tr>
+        <tr><td>한국관광공사 계열 정보, 금강굴</td><td>해발 600m, 길이 18m, 23.1㎡, 소요 시간</td><td><a href="https://www.ktriptips.com/kor/tourspot/125730">ktriptips.com/kor/tourspot/125730</a></td></tr>
+        <tr><td>한국관광공사 계열 정보, 울산바위·흔들바위</td><td>개방 시간, 주차 요금, 문의 전화</td><td><a href="https://www.ktriptips.com/kor/tourspot/125805">ktriptips.com/kor/tourspot/125805</a>, <a href="https://www.ktriptips.com/kor/tourspot/125806">125806</a></td></tr>
+        <tr><td>뉴스와 2026-10-02, 소공원~비선대</td><td>3.0km, 편도 1시간 20분, 금강굴 전설, 주차·문화재구역 입장료</td><td><a href="https://news-wa.com/article/travel/tour-korea/2026/10/02/20261002500008">news-wa.com/article/travel/tour-korea/2026/10/02/20261002500008</a></td></tr>
+        <tr><td>문화체육관광부 영문 기사, Sokcho 안내</td><td>케이블카 구간, 아바이마을, 가을동화, 무학송</td><td><a href="https://www.mcst.go.kr/english/policy/kocis/newsView.jsp?pSeq=290">mcst.go.kr/english/policy/kocis/newsView.jsp?pSeq=290</a></td></tr>
+        <tr><td>MTN 2026-07-08, 오색케이블카</td><td>공사 지연, 2029년 완공 가정 시 사업비(검색 요약으로 확인)</td><td><a href="https://news.mtn.co.kr/news-detail/2026070811420044790">news.mtn.co.kr/news-detail/2026070811420044790</a></td></tr>
+        <tr><td>Rome2rio, 부산-속초 이동(검색 요약)</td><td>거리, 승용차·버스 소요 시간</td><td><a href="https://www.rome2rio.com/s/Busan/Sokcho">rome2rio.com/s/Busan/Sokcho</a></td></tr>
+        <tr><td>위키트리, 설악산 단풍 시기(검색 요약)</td><td>평년 절정 10월 17일, 단풍 이동 경로</td><td><a href="https://www.wikitree.co.kr/articles/1164491">wikitree.co.kr/articles/1164491</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-3">운영 정보</h3>
+  <p class="col">운영 정보 확인일: 2026-12-10. 6절의 운영시간·휴무·요금·예약은 위 자료에서 확인한 것만 적었고, 공식 누리집을 직접 열어 확인하지 못한 것은 '확인 필요'로 두었습니다. 방문 전에 국립공원공단 설악산국립공원사무소(033-801-0900), 설악산 케이블카(033-636-4300)의 공식 안내로 다시 확인합니다.</p>
+
+  <h3 id="s9-4">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 작가와 조건을 표시합니다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">작가</th><th scope="col">이용조건</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><td>울산바위 일대로 분류된 사진의 화강암 암봉. 바위 덩어리 사이의 세로 틈이 절리입니다.</td><td>kallerna</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons (Seoraksan National Park Korea 10.jpg)</td></tr>
+        <tr><td>멀리서 본 울산바위(2008년 촬영). 암벽 표면에 수직 틈이 많습니다.</td><td>Olga Lipunova</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons (Seoraksan National Park, Ulsanbawi.jpg)</td></tr>
+        <tr><td>울산바위의 화강암 벽면(2017년 5월 촬영). 세로로 갈라진 틈이 절리입니다.</td><td>Eugenia15</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons (Ulsanbawi Legend (Seoraksan National Park).jpg)</td></tr>
+        <tr><td>소공원 쪽에서 본 통일대불. 왼쪽 숲 위로 설악의 흰 암벽이 보입니다.</td><td>Dr. Thomas Liptak</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons (Sokcho, Seoraksan National Park, Tongil Daebul.jpg)</td></tr>
+        <tr><td>신흥사 일주문. 현판에 설악산 신흥사라고 적혀 있습니다.</td><td>De-Shao Liu (Terry850324)</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons (Sinheungsa, Seoraksan 2018-09-02-01.jpg)</td></tr>
+        <tr><td>신흥사의 누각(Commons 표제는 보제루). 단청이 화려한 처마가 보입니다.</td><td>Dr. Thomas Liptak</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons (Sokcho, Seoraksan National Park, Sinheungsa (Bojeru pavilion).jpg)</td></tr>
+        <tr><td>케이블카 창밖. 멀리 암봉(울산바위 방향)과 골짜기 아래 절 건물들이 보입니다.</td><td>Dr. Thomas Liptak</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons (Sokcho, Seoraksan National Park, Seorak Cable Car.jpg)</td></tr>
+        <tr><td>신흥사 쪽에서 올려다본 외설악 암봉과 케이블카 줄(Commons 표제는 권금성).</td><td>Dr. Thomas Liptak</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons (Sokcho, Seoraksan National Park, Gwongeumseong.jpg)</td></tr>
+        <tr><td>비선대의 바위 면. 한자 이름이 빼곡히 새겨져 있습니다.</td><td>De-Shao Liu (Terry850324)</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons (Biseondae-2018-09-02-01.jpg)</td></tr>
+        <tr><td>비선대 둘레의 암봉과 바위 벽.</td><td>De-Shao Liu (Terry850324)</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons (Biseondae-2018-09-02-02.jpg)</td></tr>
+        <tr><td>금강굴 안에서 내다본 설악 능선.</td><td>Solène Huille</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons (Geumganggul Cave.jpg)</td></tr>
+        <tr><td>계조암 입구의 흔들바위(2007년 촬영).</td><td>Steve46814</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons (Korea-Seoraksan-Kyejoam-Heundeulbawi-01.jpg)</td></tr>
+        <tr><td>설악산에서 내려다본 속초 시내와 항구(2007년 촬영).</td><td>Steve46814</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons (Korea-Sokcho from Seoraksan-01.jpg)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 설악산 국립공원(외설악)</footer>
+
+</div>
+</div>
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
+</body>
+</html>

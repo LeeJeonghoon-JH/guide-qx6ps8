@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="gangneung">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgyvf3u">
+<script src="../app/data.js?v=mxgyvf3u" defer></script>
+<script src="../app/app.js?v=mxgyvf3u" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>강릉 해설 · 출장 전 공부용</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+.toc .toc-title { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; font-weight: 700; }
+h4 { font-family: var(--font-head); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; margin: 0.5rem 0 0; }
+.note h4 { margin: 0; }
+details { border-top: 1px solid var(--line); padding-block: 0.6rem; }
+details summary { cursor: pointer; font-weight: 700; }
+details p { margin-top: 0.5rem; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media print { details { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">강릉</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="gangneung">
+  <div class="g-hero"><img src="photos/oj-d.jpg" alt=""></div>
+  <h1 class="g-q long">5천원권의 율곡 이이와 5만원권의 신사임당이 한 집안에서 이어지는 도시 강릉은, 어떻게 선비의 고장에서 단오제와 커피와 올림픽의 도시로까지 넓어졌을까요?</h1>
+  <p class="g-lede">머리 사진의 문성사 현판(文成祠)과 처마선입니다. 문성사는 1975년 정화사업 때 기념관과 함께 세워진 건물입니다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>오죽헌은 신사임당과 율곡 이이가 태어난 집으로, 보물입니다.</span></summary><p>율곡이 태어난 방이 몽룡실이고, 5천원권(2006년 발행 현용권)에 오죽헌 몽룡실과 신사임당의 초충도가 함께 있습니다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>선교장은 99칸 규모의 조선 후기 상류주택입니다.</span></summary><p>사랑채 열화당은 1815년, 연못가 정자 활래정은 1816년에 지어졌다고 전하고, 이름은 경포호를 배다리로 건넜다는 이야기에서 왔다고 설명합니다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>경포대는 2019년 보물로 지정된 누각이고, 앞의 경포호는 모래톱이 만을 막아 생긴 석호입니다.</span></summary><p>약 6,000년 전에는 바다로 열린 만이었고, 지금 둘레는 약 5.21km입니다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>강릉단오제는 음력 5월 5일 단오를 중심으로 열리는 천년 축제입니다.</span></summary><p>1967년 국가무형문화재 제13호가 되었고 2005년 유네스코 걸작으로 선포되었으며, 우리나라에 하나뿐인 무언 가면극 관노가면극이 이 축제에서 공연됩니다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>강릉은 2018년 동계올림픽의 빙상 경기 도시였고 지금은 부산에서 열차로 닿습니다.</span></summary><p>2025년 12월 30일 동해선 KTX-이음이 부전~강릉에 들어와 최단 3시간 50분이 걸립니다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">강원 · 강릉</p>
+  <h1>강릉</h1>
+  <p class="lede">신사임당과 율곡, 허난설헌과 허균이 태어난 동해안 도시. 고택과 호수와 해변, 천년 단오제와 커피, 올림픽 경기장이 한 도시 안에 모여 있습니다</p>
+<figure>
+    <img src="photos/oj-d.jpg" width="1920" height="1440" alt="오죽헌 문성사 건물 정면. 처마 아래 현판에 한자로 文成祠라고 적혀 있다">
+    <figcaption>오죽헌 경내 문성사. 현판에 文成祠가 걸려 있습니다.
+      <span class="credit">사진: Altostratus · CC BY-SA 4.0</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <p class="toc-title">차례</p>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인 필요</span> 표시는 자료마다 다르거나 방문 전에 공식 안내로 다시 확인해야 하는 내용입니다. 근거는 9절에 있습니다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-1"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  
+  <p class="col">이 장을 다 읽으면 이 질문에 "집과 인물, 호수와 축제, 그리고 근래의 얼굴"이라는 세 덩어리로 답할 수 있습니다. 답은 5절에서 직접 말해 봅니다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">강릉은 강원특별자치도 동해안 중부에 있는 시입니다. 이 자료에서 다루는 곳은 크게 네 묶음입니다. 첫째는 오죽헌과 선교장처럼 조선 시대 사대부의 집이 남은 곳, 둘째는 경포대와 경포호, 경포해변으로 이어지는 호수와 바다의 풍경, 셋째는 초당 순두부 마을과 허균·허난설헌 생가터, 넷째는 단오제, 안목 커피거리, 2018년 동계올림픽 경기장, 드라마 「도깨비」 촬영지처럼 지금의 강릉을 알리는 얼굴입니다. 한 도시 안에서 사진 몇 장으로 이만큼 다른 시대를 보여 줄 수 있는 곳은 흔치 않습니다. 외국인 손님에게는 "한국 지폐 속 모자가 태어난 집"이라는 한 줄이 가장 빠른 입구가 됩니다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>강원특별자치도 강릉시. 오죽헌 주소는 강릉시 율곡로3139번길 24(죽헌동), 선교장은 강릉시 운정길 63</td></tr>
+        <tr><th scope="row">오죽헌</th><td>보물(1963-01-21 지정으로 표기). 신사임당과 율곡 이이가 태어난 집. 몽룡실이 있는 별당 건물</td></tr>
+        <tr><th scope="row">선교장</th><td>국가민속문화유산(국가민속문화재 제5호로 표기). 99칸 규모의 조선 후기 상류주택. 지정일은 자료마다 다름 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">경포대·경포호</th><td>경포대는 2019-12-30 보물 지정, 경포대와 경포호는 2013-12-30 명승. 경포호는 면적 약 0.896㎢, 둘레 약 5.21km의 석호</td></tr>
+        <tr><th scope="row">강릉단오제</th><td>1967년 국가무형문화재 제13호. 2005년 유네스코 걸작 선포 뒤 인류무형문화유산 대표목록에 오름</td></tr>
+        <tr><th scope="row">올림픽</th><td>2018 동계올림픽 빙상 경기(아이스하키·컬링·스피드스케이팅·쇼트트랙·피겨) 도시. 경기장은 강릉 올림픽파크(교동)에 모여 있음</td></tr>
+        <tr><th scope="row">부산에서</th><td>2025-12-30부터 동해선 KTX-이음이 부전~강릉을 최단 3시간 50분에 연결. 현재 시간표는 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-2"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">강릉의 시간은 세 겹으로 쌓여 있습니다. 조선 시대에 만들어진 집과 누각, 근대에 위축되었다가 되살아난 단오제, 그리고 올림픽과 커피와 철도로 새로 덧입혀진 현대의 얼굴입니다. 먼저 일곱 전환점을 표로 보고, 연표와 시대별 이야기로 이어 갑니다. 한 대상을 깊게 다룬 이야기는 3절에 있습니다.</p>
+
+  <h3 id="s2-1">전환점</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">전환점</th><th scope="col">무엇이</th><th scope="col">왜</th><th scope="col">지금 남은 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">고려 후기~조선 전기</th><td>경포대가 1326년에 세워지고 1508년 지금 자리로 옮겨짐. 오죽헌은 15세기 무렵 지어진 집으로 추정</td><td>동해안의 이름난 경치에 관아와 사대부가 정자와 별당을 짓는 일이 이어짐</td><td>경포대, 오죽헌(건립 연대는 자료에 따라 15세기 전반 또는 후반)</td></tr>
+        <tr><th scope="row">16세기 인물의 시대</th><td>신사임당(1504), 이이(1536), 허난설헌(1563), 허균(1569)이 차례로 태어남</td><td>조선 전기에는 남자가 처가에 살며 처가 재산을 물려받는 서류부가혼 풍습이 일반적이어서 외가에서 자란 인물이 많음</td><td>오죽헌 몽룡실, 초당의 허균·허난설헌 생가터</td></tr>
+        <tr><th scope="row">조선 후기 대가의 집</th><td>선교장이 효령대군 후손 이내번에 의해 세워지고 열화당(1815), 활래정(1816)이 더해짐</td><td>만석꾼 집안으로 불릴 만큼 재산이 쌓이며 대대로 집을 늘려 감</td><td>99칸 규모의 선교장, 12개 대문</td></tr>
+        <tr><th scope="row">일제강점기</th><td>1920년대 단오제의 중심 건물 대성황사가 헐리고, 중앙시장 상인들이 축소판을 이어 가며 장소가 남대천 둔치로 옮겨짐</td><td>지역의 공동 제사가 통제되며 관과 백성이 함께하던 성격이 약해짐</td><td>남대천 단오장, 제례와 굿, 난장의 뼈대</td></tr>
+        <tr><th scope="row">1960~70년대 문화재 정비</th><td>오죽헌 보물 지정(1963), 선교장과 단오제 지정(1967), 오죽헌 정화사업(1975), 경포 도립공원 지정(1982)</td><td>국가가 문화재를 체계적으로 지정하고 관광지로 정비하기 시작함</td><td>문성사와 기념관, 도립공원 지정의 틀</td></tr>
+        <tr><th scope="row">2000년대 세계가 알아본 강릉</th><td>단오제가 2005년 유네스코 걸작으로 선포되고, 2009년 5만원권(신사임당)이 나오며, 같은 해 강릉커피축제가 시작됨</td><td>전통 문화유산과 지폐 인물, 해변 카페 문화가 함께 알려짐</td><td>유네스코 등재, 5천원권·5만원권, 매년 가을 커피축제</td></tr>
+        <tr><th scope="row">2018~2025 올림픽과 철도</th><td>2018 동계올림픽 빙상 경기 개최, 2025-12-30 동해선 KTX-이음으로 부산 직통 3시간 50분대</td><td>동해안 철도 연결과 올림픽 유산 활용으로 접근성이 크게 바뀜</td><td>강릉 올림픽파크 경기장, 부전~강릉 KTX-이음</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-2">연표</h3>
+  <p class="col"><span class="tag">줄기</span>는 해설의 줄기로 삼을 사건입니다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">고대와 고려</th></tr>
+        <tr><td class="year">3세기</td><td>중국 기록 『삼국지』에 강릉 일대가 동예 땅으로 나옴. 동예의 제천 행사 무천을 단오제의 먼 뿌리로 보는 설명이 있음</td></tr>
+        <tr><td class="year">고려 초</td><td>『고려사』에 왕순식 장군이 대관령 산신에게 제사를 올린 기록이 있고, 대관령이 영동 지역의 신앙 중심이었다고 봄</td></tr>
+        <tr><td class="year">1326</td><td>강원도 존무사 박숙정이 경포대를 처음 세움(방해정 뒷산 인월사 터)</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">조선 전기와 중기</th></tr>
+        <tr><td class="year">1508</td><td>강릉부사 한급이 경포대를 지금 자리로 옮겨 지음</td></tr>
+        <tr><td class="year">15세기</td><td>오죽헌이 지어졌다고 추정(최응현 고택으로 불림). 15세기 전반 또는 후반으로 자료가 갈림</td></tr>
+        <tr><td class="year">1504</td><td>신사임당이 강릉에서 태어남 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1536</td><td>이이(율곡)가 오죽헌 몽룡실에서 태어남(음력 12월 26일) <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1563</td><td>허난설헌이 초당에서 태어남. 1569년 동생 허균이 태어남 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1603</td><td>허균이 대관령 산신 단오 의례를 글로 남김(『성소부부고』) <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1626</td><td>강릉부사 이명준이 경포대를 크게 중수</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">조선 후기</th></tr>
+        <tr><td class="year">1745</td><td>부사 조하망이 지금의 경포대 건물을 세웠다고 전함(1873년 이직현 중건설도 있음)</td></tr>
+        <tr><td class="year">1788</td><td>정조의 명으로 율곡의 『격몽요결』과 벼루를 보관할 어제각을 세웠다고 전함 <span class="tag">확인 필요</span></td></tr>
+        <tr><td class="year">1815~1816</td><td>선교장 열화당(1815), 활래정(1816)이 세워지거나 중건됨 <span class="tag">줄기</span></td></tr>
+        <tr class="era colonial"><th colspan="2" scope="colgroup">일제강점기</th></tr>
+        <tr><td class="year">1920년대</td><td>대성황사가 헐려 단오제의 전통 내용과 관민 합동의 성격이 손상됨. 상인들이 축소판을 이어 감 <span class="tag">줄기</span></td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">해방 이후</th></tr>
+        <tr><td class="year">1963</td><td>오죽헌이 보물로 지정됨(1963-01-21로 표기)</td></tr>
+        <tr><td class="year">1967</td><td>강릉단오제가 국가무형문화재 제13호로 지정됨. 선교장도 이 무렵 국가민속자료로 지정 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1975</td><td>오죽헌 정화사업으로 문성사와 기념관이 세워지고 안채·곳간채·사주문이 해체됨. 단오제 관리가 강릉단오제위원회로 넘어감</td></tr>
+        <tr><td class="year">1982</td><td>경포 도립공원 지정(6월 26일)</td></tr>
+        <tr><td class="year">1995</td><td>오죽헌 뒤 본가 복원</td></tr>
+        <tr><td class="year">2005</td><td>강릉단오제가 유네스코 인류 구전 및 무형유산 걸작으로 선포됨(11월 25일로 적는 자료가 있음) <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2009</td><td>5만원권 발행(6월 23일, 신사임당). 강릉커피축제 시작</td></tr>
+        <tr><td class="year">2013</td><td>경포대와 경포호가 명승으로 지정됨(12월 30일)</td></tr>
+        <tr><td class="year">2018</td><td>평창 동계올림픽. 강릉 올림픽파크에서 빙상 경기가 열림 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2019</td><td>경포대가 보물로 지정됨(12월 30일)</td></tr>
+        <tr><td class="year">2025</td><td>1월 1일 ITX-마음 부산(부전)~강릉 직통. 12월 30일 동해선 KTX-이음 투입 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2028(목표)</td><td>강릉~제진 구간을 2028년 상반기 개통 목표로 공사 중이라는 보도</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-3">시대별 이야기</h3>
+  <h4>고대와 고려: 산과 바다 사이의 제사</h4>
+  <p class="col">강릉은 대관령 동쪽의 좁은 바닷가 평야 지대입니다. 강릉단오제 공식 소개는 강릉이 3세기 『삼국지』에 나오는 동예 땅이었고, 동예가 하늘에 제사하며 춤추던 무천을 단오제의 가장 이른 바탕으로 본다고 설명합니다. 고려 초에는 왕순식 장군이 대관령 산신에게 제사를 지냈다는 기록이 있어, 이 일대가 일찍부터 산신 신앙의 중심이었음을 짐작하게 합니다. 이 이야기는 3절의 단오제에서 이어집니다.</p>
+  <h4>조선 전기와 중기: 누각을 세우고 집을 물려주던 때</h4>
+  <p class="col">경포대는 1326년에 세워진 뒤 1508년에 지금 자리로 옮겨졌습니다. 오죽헌은 최응현의 고택으로 불리는 집이며, 사위 이사온과 외손자 권처균에게 재산이 나뉘어 이어졌습니다. 이 집에서 1536년 이이가 태어났습니다. 신사임당은 결혼한 뒤에도 친정에서 지내다 이이를 낳았고, 아버지가 세상을 떠난 뒤에는 친정에서 3년상을 치렀다고 전합니다. 초당에서는 1563년 허난설헌, 1569년 허균이 태어났습니다. 16세기의 강릉은 이렇게 한 세대 안에 나라를 대표하는 인물을 잇달아 낸 곳입니다.</p>
+  <h4>조선 후기: 대가의 집이 자라난 시대</h4>
+  <p class="col">선교장은 효령대군의 후손 이내번이 처음 지었다고 전합니다. 누리집은 건립 시기를 "300여 년 전"이라고만 적고, 1703년이라는 자료도 있습니다. 이후 10대에 걸쳐 집을 늘렸고 사랑채 열화당은 1815년, 연못가 정자 활래정은 1816년에 만들어졌다고 합니다. 경포대는 1745년에 지금 건물이 섰다고 전해집니다. 강릉은 여전히 지방 도시였지만 호수와 누각, 큰 집이 어우러진 모습은 이 무렵에 갖추어졌습니다.</p>
+  <h4>일제강점기와 해방 이후: 끊길 뻔한 제사와 문화재 정비</h4>
+  <p class="col">1920년대에 단오제의 중심 건물인 대성황사가 헐리면서 관과 백성이 함께 올리던 제례의 성격이 약해졌습니다. 중앙시장 상인들이 작은 규모로 단오제를 이어 가며 장소가 남대천 둔치로 옮겨졌고, 제례와 굿, 민속놀이, 난장이라는 뼈대는 살아남았습니다. 해방 뒤에는 1963년 오죽헌, 1967년 선교장과 단오제가 차례로 지정되었고, 1975년 오죽헌 정화사업으로 지금의 문성사와 기념관이 들어섰습니다. 오죽헌 뒤 본가는 1995년에 복원되어 지금 모습이 갖추어졌습니다.</p>
+  <h4>2000년대 이후: 세계와 부산이 가까워진 강릉</h4>
+  <p class="col">2005년 단오제가 유네스코 걸작으로 선포되고, 2009년 5만원권에 신사임당이 실리며 강릉의 이름이 교실 밖으로 넓어졌습니다. 같은 해 시작된 강릉커피축제는 안목해변의 커피 문화를 도시 전체로 퍼뜨렸습니다. 2018년에는 평창 동계올림픽의 빙상 경기가 이곳 올림픽파크에서 열렸습니다. 2025년 12월 30일에는 동해선 KTX-이음이 부전과 강릉을 이어 부산 손님에게도 가까운 도시가 되었습니다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-3"><span class="num">3</span>깊이 읽기</h2>
+  <p class="col">강릉의 고유한 주제를 나누어 읽습니다. 앞쪽은 오죽헌과 신사임당·율곡, 선교장, 경포대와 경포호처럼 조선 시대 유산이고, 뒤쪽은 초당과 허난설헌·허균, 단오제, 안목 커피거리, 올림픽, 도깨비 촬영지, 정동진처럼 지금의 강릉을 알리는 이야기입니다. 부산 손님에게는 부산과 비교할 수 있는 대목이 마지막에 있습니다.</p>
+
+  <h3 id="s3-1">오죽헌: 집은 어떻게 인물을 키웠나</h3>
+  <p class="col">오죽헌은 율곡 이이가 태어난 몽룡실이 있는 별당 건물과 그 둘레의 건물군을 말합니다. 대백과는 오죽헌을 정면 3칸, 측면 2칸의 일자형 건물로 설명하고, 대청 4칸과 온돌방 1칸 반, 툇마루로 이루어진 동남향 집이라고 적습니다. 이름은 집 둘레를 검은 대나무(오죽)가 둘러싸고 있다는 데서 왔다고 전합니다. 강릉시립박물관 항목은 오죽헌을 이익공식을 취한 가장 오래된 익공집으로 건축사적 가치를 인정한다고 소개합니다.</p>
+  <p class="col">이 집의 내력은 조선 전기의 혼인 풍습과 함께 설명하면 이해가 쉽습니다. 건립 연대는 분명하지 않지만 병조참판과 대사헌을 지낸 최응현(1428~1507)의 고택으로 불리고, 대백과 본문은 적어도 15세기 후반에 지어졌을 것으로 추정합니다. 같은 항목의 미디어 설명은 15세기 전반(추정)이라고 적어 자료마다 다릅니다. 집은 최응현의 사위 이사온, 다시 외손자 권처균에게 나뉘어 안동권씨 집안으로 이어졌습니다. 남자가 처가에 살며 처가 재산을 물려받는 서류부가혼이 일반적이던 시대여서, 신사임당이 친정에서 율곡을 낳은 일도 이 풍습 안에서 보입니다.</p>
+  <figure>
+    <img src="photos/oj-c.jpg" width="1920" height="1307" loading="lazy" alt="한옥 건물 안쪽 통로에서 내다본 뜰. 바깥에 모란꽃이 핀 정원이 보인다">
+    <figcaption>오죽헌 한옥의 마루 쪽에서 바라본 정원. 밖에 모란이 피어 있습니다.
+      <span class="credit">사진: Mobius6 · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">경내 시설</th><th scope="col">내용</th><th scope="col">해설할 때 쓸 점</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">오죽헌과 몽룡실</th><td>보물. 율곡이 태어난 방이 몽룡실. 신사임당이 흑룡이 하늘로 오르는 꿈을 꾼 뒤 이이를 잉태했다는 일화에서 이름이 나옴</td><td>"용꿈을 꾸고 난 방"이라고 말하되, 꿈 이야기는 전하는 일화로 구분</td></tr>
+        <tr><th scope="row">문성사</th><td>1975년 정화사업 때 새로 세운 건물(율곡을 모신 사당). 대백과는 어제각이 있던 자리에 있다고 적음</td><td>원래 건물이 아니라 1975년에 지은 건물이라고 덧붙임</td></tr>
+        <tr><th scope="row">어제각</th><td>1788년 정조의 명으로 『격몽요결』과 율곡의 벼루를 보관하려고 세웠다고 전함 <span class="tag">확인 필요</span></td><td>"왕이 직접 보관을 명한 책"이라는 점이 포인트</td></tr>
+        <tr><th scope="row">본가(안채 일대)</th><td>1975년 정화 때 해체되었다가 1995년 복원. ㅁ자형 평면</td><td>지금 건물 일부는 복원이라고 말해야 정확</td></tr>
+        <tr><th scope="row">강릉시립박물관·율곡기념관</th><td>시립박물관은 1992년 향토사료관으로 문을 열었고 1998년 오죽헌과 통합. 율곡기념관과 율곡어린이박물관이 있음</td><td>비 오는 날의 실내 대안. 공지에 따라 휴관할 수 있음 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-2">신사임당과 율곡: 지폐 속 모자</h3>
+  <p class="col">신사임당(1504~1551)은 강릉 죽헌리 북평촌에서 태어났고, 이이(1536~1584)는 그의 아들입니다. 이이는 과거에서 아홉 번 장원을 해 구도장원공이라 불렸다고 합니다. 『격몽요결』은 글을 배우는 사람을 위한 기초 교육서로 1577년 황해도 해주 석담에서 지었고, 『성학집요』는 1581년 무렵 펴냈습니다. 일본의 침략에 대비해 10만 명의 군사를 기르자고 했다는 십만양병설은 출처가 분명치 않다는 지적도 있어, 사실로 단정하지 않고 "그렇게 전한다"로 말하는 편이 안전합니다.</p>
+  <p class="col">외국인 손님이 가장 빨리 이해하는 지점은 지폐입니다. 한국은행 자료에 따르면 현용 5천원권(2006년 1월 2일 발행)에는 율곡 이이 초상과 오죽헌 몽룡실, 그리고 신사임당의 초충도가 들어 있고, 5만원권(2009년 6월 23일 발행)의 인물은 신사임당입니다. 어머니와 아들이 각각 다른 지폐의 주인공이면서 그 집이 지폐 도안에 들어 있다는 점이 오죽헌 해설의 가장 강한 장면입니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">지폐</th><th scope="col">인물</th><th scope="col">도안에 들어간 것</th><th scope="col">발행</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">5천원권</th><td>율곡 이이(1536~1584)</td><td>이이 초상, 오죽헌 몽룡실, 오죽, 전(傳) 신사임당 초충도(수박과 맨드라미)</td><td>현용권 2006-01-02 (최초 발행 1972-07-01)</td></tr>
+        <tr><th scope="row">5만원권</th><td>신사임당(1504~1551)</td><td>묵포도도, 초충도수병의 가지 그림, 월매도, 풍죽도(그림 소재 목록)</td><td>2009-06-23</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">신사임당의 호 사임(師任)은 주나라 문왕의 어머니 태임을 본받는다는 뜻으로 골랐다고 전해지고, 뒤에 '당(堂)'이 붙었다고 합니다. 다만 한 자료 안에서도 사망일이 서로 다르게 적혀 있어 연월일 표기는 조심해야 합니다.</p>
+
+  <h3 id="s3-3">선교장: 99칸과 배다리의 집</h3>
+  <p class="col">선교장은 강릉시 운정동에 있는 국가민속문화유산으로, 효령대군(세종의 형)의 후손 이내번이 처음 지었다고 전합니다. 누리집은 건립을 "300여 년 전"이라고만 적고 이후 10대에 걸쳐 증축되었다고 설명합니다. 안채를 시작으로 동별당, 서별당, 연지당, 외별당, 사랑채, 중사랑, 행랑채, 사당이 차례로 지어졌고 99칸 규모에 큰대문을 포함한 12개의 대문이 남아 있다고 합니다. 만석꾼 집안이어서 곳간채를 갖추었고 흉년에는 곡식을 이웃과 나누었다고 전합니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">건물·요소</th><th scope="col">내용</th><th scope="col">해설 포인트</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">행랑채와 솟을대문</th><td>대문 양쪽에 붙은 주거 공간, 가운데 솟을대문</td><td>대문 양쪽에 붙은 주거 공간. 집의 얼굴로 소개</td></tr>
+        <tr><th scope="row">열화당</th><td>사랑채. 정면 4칸·측면 3칸, 대청·사랑방·침방·누마루. 1815년 이후가 세웠다고 전함. 수요일 13시 오르간 공연(공지)</td><td>사대부 남자 주인이 손님을 맞던 곳. 차양이 달린 모습이 특징</td></tr>
+        <tr><th scope="row">활래정</th><td>연못가 ㄱ자형 정자, 1816년 이근우가 중건했다고 전함. 연못에 삼신선산을 본뜬 인공 산</td><td>연못과 정자의 정원 문화. 경포호와 관동팔경을 바라볼 수 있었다는 설명</td></tr>
+        <tr><th scope="row">안채·동별당·서별당</th><td>안채는 부엌·안방·대청·건넌방. 서별당은 한국전쟁 때 소실되어 1996년 복원</td><td>여성의 공간. 서별당은 복원 건물이라고 말함</td></tr>
+        <tr><th scope="row">곳간채</th><td>만석꾼 집안의 저장 공간</td><td>"부자였지만 흉년에는 나누었다"는 이야기</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">이름의 유래는 두 가지 설명이 함께 있습니다. 누리집은 집 앞 경포호를 배를 이어 만든 다리(船橋)로 건넜다는 데서 선교장이라 불렀다고 하고, 대백과는 집터가 뱃머리를 연상하게 한다는 설명을 적습니다. 풍수상 명당이라 족제비 떼가 터를 점지했다는 전설도 전합니다. 지정 시기도 자료마다 다릅니다. 대백과는 1967년 4월 20일 국가민속문화재로 지정되었다고 하고, 선교장 누리집의 역사 쪽은 1965년 중요민속자료 제5호라고 적습니다. 2000년에는 KBS가 뽑은 20세기 한국 TOP 10에서 전통가옥 분야 최고로 꼽혔다고 합니다.</p>
+  <figure>
+    <img src="photos/sg-d.jpg" width="1920" height="1441" loading="lazy" alt="연잎이 가득한 연못 가운데에 선 정자 활래정. 처마 아래 현판이 보인다">
+    <figcaption>선교장 활래정. 연잎이 덮인 연못 위에 세운 정자입니다.
+      <span class="credit">사진: Christophe95 · CC BY-SA 4.0</span></figcaption>
+  </figure>
+
+  <h3 id="s3-4">경포대와 경포호: 누각과 거울 같은 호수</h3>
+  <p class="col">경포대는 관동팔경의 하나로 꼽히는 누각이고, 지금 건물은 정면 5칸, 측면 5칸의 단층 팔작지붕입니다. 연혁은 1326년 강원도 존무사 박숙정 창건, 1508년 강릉부사 한급의 이전, 1626년 이명준의 중수로 이어지고, 현재 건물은 1745년 부사 조하망이 세웠다고 전합니다. 1873년 이직현이 중건했다는 설도 있습니다. 현판에는 '第一江山'이 있고 '第一'과 '江山'의 필체가 다릅니다. 경포대는 2019년 12월 30일 보물로 지정되었고 지정 번호는 관광 안내 글에 제2046호로 나옵니다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">경포호 위치</th><td>강릉시 저동·강문동·초당동·운정동·안현동에 걸친 석호</td></tr>
+        <tr><th scope="row">규모</th><td>면적 약 0.896㎢, 둘레 약 5.21km(대백과). 위키백과는 면적을 1.064㎢로 적는 등 자료마다 다름</td></tr>
+        <tr><th scope="row">형성</th><td>약 6,000년 전에는 만이었으나 모래톱(사주)이 발달해 바다와 갈라져 석호가 됨. 20세기 초 약 1.74㎢에서 매립과 토사로 줄어 2000년대 약 0.90㎢</td></tr>
+        <tr><th scope="row">수심</th><td>과거 2~3m에서 퇴적으로 얕아져 현재 평균 약 1m(대백과 ‘경포호’)</td></tr>
+        <tr><th scope="row">호수 안의 것</th><td>홍장암과 조암 같은 바위섬, 조암 위의 월파정. 배후에 가시연습지</td></tr>
+        <tr><th scope="row">지정</th><td>경포 도립공원(1982-06-26), 경포대와 경포호 명승(2013-12-30), 2016-12-20 호수와 가시연습지 일대 외 지역은 도립공원에서 해제</td></tr>
+        <tr><th scope="row">철새</th><td>고니, 청둥오리, 재두루미 등. 2018년 조사에서 멸종위기종 참매 포함 29종의 조류 관찰</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">경포대 해설에서 자주 쓰는 "달이 다섯 개 뜬다"는 이야기(하늘, 바다, 호수, 술잔, 임의 눈동자에 비친 달)는 관광 안내에 널리 나오지만, 이번 조사에서 공식 자료로는 확인하지 못했습니다 <span class="tag">확인 필요</span>. 근거를 모르는 상태에서는 "이런 이야기로 소개된다"는 정도로만 말하는 것이 안전합니다. 경포호는 '거울처럼 맑은 석호'라는 뜻의 이름이고 『고려사 지리지』 이후 경포로 적었다고 합니다. 선교장 이름이 이 호수를 건너던 배다리에서 나왔다는 설명이 있어, 선교장과 경포호는 한 이야기로 이어집니다.</p>
+  <figure>
+    <img src="photos/gpl-a.jpg" width="1920" height="1280" loading="lazy" alt="파란 하늘 아래 잔잔한 경포호. 호수를 가로지르는 다리가 보인다">
+    <figcaption>경포호. 잔잔한 호수 위로 다리가 놓여 있습니다.
+      <span class="credit">사진: Mobius6 · CC BY-SA 4.0</span></figcaption>
+  </figure>
+
+  <h3 id="s3-5">초당: 순두부와 허난설헌·허균</h3>
+  <p class="col">초당은 경포호 남쪽의 마을입니다. 초당순두부는 간수 대신 동해 바닷물로 콩물을 굳히는 것이 특징이라고 설명합니다. 마을 이름과 두부 이름은 조선 중기 문신 허엽(1517~1580)의 호 초당에서 나왔다는 이야기가 널리 퍼져 있습니다. 대백과는 허엽이 바닷물 간수로 두부를 만든 데서 이름이 붙었다는 설이 있지만 문헌 근거는 없다고 분명히 적고, 『문종실록』 문종 1년 기사에는 두부 간수로 바닷물이나 소금물을 쓴다는 내용이 있다고 덧붙입니다. 그러니 "그렇게 전한다"로 말하고, 근거 없는 설이라는 점을 함께 알려 주는 것이 좋습니다.</p>
+  <p class="col">허난설헌(1563~1589)은 초당에서 태어나 27세에 세상을 떠난 시인이고, 동생 허균(1569~1618)은 『홍길동전』의 작가로 알려져 있습니다. 허균은 1603년 대관령 산신 단오 의례를 『성소부부고』에 기록한 인물이어서 단오제 해설과도 이어집니다. 허난설헌의 시는 명나라에서 시집이 간행되어 격찬을 받았고 일본에서도 1711년에 간행되어 널리 읽혔다고 전합니다. 시집 간행 연도는 1606년, 1607년, 1608년 등 자료마다 다르므로 연도는 말하지 않는 편이 안전합니다.</p>
+  <p class="col">허균·허난설헌 생가터는 강릉시가 2001년에 허씨 가족이 살았다고 전해지는 가옥을 사들여 복원한 곳으로, 강원도 문화재자료 제59호로 소개됩니다(2차 자료). 현재 건물이 원래 집인지에 대한 평가는 자료마다 다르다는 점도 알려져 있습니다. 가장 안전한 말은 "이 근처에서 태어났다고 전해지는 터"입니다.</p>
+
+  <h3 id="s3-6">강릉단오제: 천년 축제의 뼈대</h3>
+  <p class="col">강릉단오제위원회는 이 축제를 천 년 넘게 이어진 전통이라고 소개합니다. 허균이 1603년 대관령 산신 단오 의례를 기록했고, 관이 중심이 되고 백성이 적극 참여한 성황제의 대표 형태였다고 설명합니다. 일제강점기에 중심 건물 대성황사가 헐리면서 성격이 손상되었으나 중앙시장 상인들이 축소판을 이어 갔습니다. 1967년 국가무형문화재 제13호로 지정되었고 2005년 유네스코 걸작으로 선포되었습니다. 영문 위키백과는 2008년 대표목록으로 올랐다고 적으니, 해설에서는 "2005년 걸작으로 선포되고 이후 인류무형문화유산 대표목록에 올랐다"가 안전합니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">구성</th><th scope="col">내용</th><th scope="col">손님에게 줄 한 줄</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">제례</th><td>신주(神酒)를 빚고 대관령 산신제와 대관령국사성황제를 올림. 국사성황은 통일신라 승려 범일과 관련해 모신다는 설명(2차)</td><td>"산의 신과 마을의 수호신에게 올리는 제사가 중심입니다."</td></tr>
+        <tr><th scope="row">영신행차와 단오굿</th><td>산에서 신을 모셔 와 행렬을 하고 굿을 함. 축제 기간 단오굿이 이어짐</td><td>"유교식 제사와 무속 굿이 한 축제 안에 함께 있습니다."</td></tr>
+        <tr><th scope="row">관노가면극</th><td>우리나라에 하나뿐인 무언(말 없는) 가면극. 양반광대, 소매각시, 시시딱딱이, 장자마리 등이 나옴</td><td>"말 없이 몸짓으로만 하는 가면극은 한국에 이것 하나입니다."</td></tr>
+        <tr><th scope="row">민속놀이</th><td>씨름, 그네, 투호, 줄다리기, 윷놀이</td><td>"단오는 여름 더위를 앞두고 건강을 비는 날입니다."</td></tr>
+        <tr><th scope="row">체험촌과 난장</th><td>창포 머리감기, 수리취떡 맛보기, 단오부채 그리기, 단오빔 입기. 전국 최대 규모의 난장(장터)</td><td>"창포 삶은 물에 머리를 감으면 나쁜 기운을 막는다고 믿었습니다."</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">2026년 행사는 6월 15일부터 22일까지 8일간 남대천 단오장 일대에서 열렸고 입장은 무료였습니다. 음력 5월 5일인 단오는 2026년 6월 19일이었고, 13개 분야 약 70개 프로그램이 있었으며 일본, 중국, 필리핀, 태국, 몽골 팀이 공연했습니다. 영문 위키백과는 전체 기간을 음력 3월 20일부터 5월 7일까지 47일로 적습니다. 2027년 일정은 아직 확인하지 못했습니다 <span class="tag">확인 필요</span>. 단오제는 방문 시기가 맞아야 볼 수 있으므로 6월 일정이 아니면 오죽헌 시립박물관과 영상, 사진으로 설명하는 준비가 필요합니다.</p>
+  <figure>
+    <img src="photos/dn-b.jpg" width="1920" height="1110" loading="lazy" alt="천막 아래 강릉단오제 공개행사 현장. 흑색 제복을 입은 제관들이 매트 위에서 절하고, 제단에는 오색 종이꽃과 제물이 놓여 있다">
+    <figcaption>강릉단오제 공개행사 가운데 조전제, 단오굿, 송신제 장면. 제관들이 절하고 오색 종이꽃이 제단을 채우고 있습니다.
+      <span class="credit">사진: Korea.net / Korean Culture and Information Service (Jeon Han) · CC BY-SA 2.0</span></figcaption>
+  </figure>
+
+  <h3 id="s3-7">안목 커피거리: 자판기에서 커피 도시까지</h3>
+  <p class="col">안목해변의 커피 문화는 1980년대 해변 자판기 커피에서 시작되었다고 합니다. 2013년 기사는 한때 자판기가 100여 대에 이르렀다가 많이 줄었다고 전하고, 1990년대 이후 전문 바리스타와 로스터가 들어서며 전문점 중심으로 바뀌었다고 설명합니다. 강릉커피축제는 2009년에 시작되었고, 2026년 제18회는 10월 21일부터 25일까지 열렸으며 주문진, 중앙시장, 오죽헌, 옥계 등으로 행사 공간을 넓혔다고 소개됩니다. 현재 카페 수와 자판기 수는 확인하지 못했습니다 <span class="tag">확인 필요</span>. 외국인 손님에게는 "바다를 보며 커피를 마시는 해변"이라는 한 줄이 좋습니다.</p>
+
+  <h3 id="s3-8">2018 동계올림픽: 강릉 올림픽파크의 빙상 경기</h3>
+  <p class="col">2018 평창 동계올림픽에서 강릉은 해안 클러스터로 빙상 경기를 맡았습니다. 경기장은 강릉 올림픽파크(교동)에 모여 있습니다. 영문 위키백과 기준으로 강릉하키센터는 남자 아이스하키, 강릉컬링센터는 컬링, 강릉오벌은 스피드스케이팅, 강릉아이스아레나는 쇼트트랙과 피겨가 열린 곳입니다. 컬링센터는 강릉실내종합체육관을 고친 시설로 올림픽파크에서 도보 약 15분 거리라고 합니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">경기장(영문명)</th><th scope="col">경기 종목</th><th scope="col">지금 쓰임</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">강릉하키센터 (Gangneung Hockey Centre)</th><td>아이스하키(남자)</td><td>2027년 1~2월 유소년 빙상 캠프 예정 보도 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">강릉컬링센터 (Gangneung Curling Centre)</th><td>컬링</td><td>현재 활용 정보를 확인하지 못함 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">강릉오벌 (Gangneung Oval)</th><td>스피드스케이팅</td><td>강릉 스피드스케이팅장은 강원도가 강원개발공사에 위탁 관리. 전시 공간으로 쓰인다는 보도 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">강릉아이스아레나 (Gangneung Ice Arena)</th><td>쇼트트랙, 피겨스케이팅</td><td>복합문화스포츠 공간으로 활용된다는 소개. 2025년에는 실내 윈터 행사장으로 쓰임 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">강원도는 강릉 스피드스케이팅장과 하키센터를 포함한 올림픽 경기장 6곳을 강원개발공사에 위탁해 관리하고 있고, 보존과 활용에 연간 약 63억 원이 든다는 2025년 보도가 있습니다. 경기장 내부를 보여 줄 수 있는지, 관람 시간은 어떤지는 공식 확인이 필요합니다.</p>
+
+  <h3 id="s3-9">도깨비 촬영지: 주문진 영진해변 방파제</h3>
+  <p class="col">드라마 「도깨비」(tvN, 2016년 12월 2일~2017년 1월 21일, 16부작과 특집 3편)의 빨간 목도리 장면이 강릉 주문진 영진해변의 호안(방파제)에서 촬영되었다고 2026년 1월 기사가 전합니다. 이곳은 원래 이름이 없었으나 드라마 이후 '도깨비 방파제'로 불린다고 합니다. 강원특별자치도는 2025년에 노후한 호안을 정비했고, 기사는 국내외 관광객이 꾸준히 찾는 곳이라고 적습니다. 주소는 주문진읍 해안로 1609로 소개됩니다(2차 자료). 외국인 손님이 이 장소를 어느 정도 아는지는 통계를 찾지 못했으므로, 「도깨비」를 본 손님에게만 꺼내는 것이 안전합니다.</p>
+
+  <h3 id="s3-10">정동진: 3절에서 짧게</h3>
+  <p class="col">정동진은 서울 광화문에서 보아 정동쪽이라 붙은 이름이라고 전해집니다. 바다와 가장 가까운 기차역으로 소개되는 정동진역이 있고, 드라마 「모래시계」(1995년 방영으로 알려짐) 이후 널리 알려졌습니다. 동해선 KTX-이음이 정차하는 11개 역 가운데 하나여서, 부산에서 열차로 오는 손님에게는 강릉역에 닿기 직전 정차하는 역으로 설명할 수 있습니다. 한국관광공사 코스 값으로 오죽헌에서 정동진 모래시계공원까지 자동차 약 27분(23.4km)입니다. 정동진은 따로 정리할 페이지가 생길 수 있어 여기서는 연결만 적습니다.</p>
+
+  <h3 id="s3-11">부산과 견주어 말할 수 있는 것</h3>
+  <p class="col">같은 동해안 도시라는 점에서 비교해 볼 만한 것이 몇 가지 있습니다. 다만 아래 비교는 사실 확인된 항목에 한정했고, 근거 없는 우열 비교는 하지 않습니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">주제</th><th scope="col">강릉</th><th scope="col">부산에서 말할 수 있는 연결</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">바다와 열차</th><td>동해선이 이어져 정동진과 강릉에 KTX-이음이 정차</td><td>부산 부전에서 같은 동해선으로 직통. 손님에게 "내일 갈 곳이 열차로 닿습니다"라고 설명 가능</td></tr>
+        <tr><th scope="row">해변 문화</th><td>안목해변의 카페 거리</td><td>부산 광안리·해운대 해변 카페 문화와 견주어 이야기할 수 있으나 수치 비교는 하지 않음</td></tr>
+        <tr><th scope="row">전통 축제</th><td>단오제(유네스코 인류무형문화유산)</td><td>부산의 유네스코 관련 항목과 비교하려면 별도 근거를 확인한 뒤에 말함 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-4"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">하루 동안 돌 수 있는 순서로 여덟 곳을 묶었습니다. 아침에 오죽헌과 선교장으로 조선 시대 집 이야기를 하고, 낮에 경포대와 경포호, 경포해변, 초당에서 호수와 순두부로 넘어가며, 오후에 안목 커피거리, 올림픽파크, 주문진으로 현대의 강릉을 보여 주는 흐름입니다. 지점 사이 이동은 한국관광공사 코스 값(2023년 등록, 정체 미반영)만 근거가 있고 나머지 시간은 확인하지 못했습니다. 차량 이동이 기본이고, 시내버스 번호와 배차는 강릉시 버스정보에서 방문 전에 확인합니다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">순서</th><th scope="col">지점</th><th scope="col">다음 지점까지 이동</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">①</th><td>오죽헌</td><td>② 선교장까지: 자동차, 거리와 시간 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">②</th><td>선교장</td><td>③ 경포대까지: 자동차 또는 도보 가능 여부 <span class="tag">확인 필요</span> (경포대와 오죽헌 사이는 자동차 4분, 2.8km)</td></tr>
+        <tr><th scope="row">③</th><td>경포대와 경포호</td><td>④ 경포해변까지: 같은 경포 권역 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">④</th><td>경포해변</td><td>⑤ 초당까지: 인접. 점심 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">⑤</th><td>초당 순두부 마을과 허균·허난설헌 기념공원</td><td>⑥ 안목까지: 자동차 <span class="tag">확인 필요</span> (경포대에서 안목은 7.1km, 자동차 10분)</td></tr>
+        <tr><th scope="row">⑥</th><td>안목 커피거리</td><td>⑦ 올림픽파크까지: 자동차 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">⑦</th><td>강릉 올림픽파크</td><td>⑧ 주문진까지: 자동차 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">⑧</th><td>주문진 영진해변</td><td>정동진 또는 강릉역으로 복귀 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s4-1">① 오죽헌 <span class="han">烏竹軒 Ojukheon</span> (보물)</h3>
+  <p class="col">오죽헌은 하루의 첫 자리입니다. 입구를 지나면 검은 대나무가 보이고, 별당 건물 안 몽룡실에서 율곡이 태어났다고 합니다. 문성사와 율곡기념관, 시립박물관이 같은 경내에 있어서 한 곳에서 지폐 이야기와 실내 전시를 함께 다룰 수 있습니다. 관람은 09:00~18:00이고 입장은 17:00까지입니다.</p>
+  <figure>
+    <img src="photos/oj-b.jpg" width="1920" height="1392" loading="lazy" alt="붉은 문 사이로 보이는 오죽헌 경내. 벽돌을 깐 넓은 마당과 그 너머의 또 다른 문이 보인다">
+    <figcaption>오죽헌의 붉은 문 안쪽 모습. 벽돌 깔린 마당 너머로 다음 문이 보입니다.
+      <span class="credit">사진: Mobius6 · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 사진의 문 안쪽 넓은 벽돌 마당과 다음 문, 현판 文成祠가 걸린 문성사. 현장에서는 몽룡실이 있는 일자형 별당과 둘레의 검은 대나무(오죽)를 찾아보게 합니다.</li>
+    <li><strong>이어지는 이야기:</strong> 5천원권의 율곡과 오죽헌 몽룡실, 5만원권의 신사임당(3절 신사임당과 율곡), 서류부가혼으로 외가에서 태어난 인물(2절 전환점). 1절 질문의 첫 답이 여기서 나옵니다.</li>
+    <li><strong>다음 자리로:</strong> "이 집을 지킨 집안은 외가였습니다. 이제 같은 강릉에서 99칸 집을 대대로 키워 온 가문의 집으로 가 보겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-2">② 선교장 <span class="han">船橋莊 Seongyojang</span> (국가민속문화유산)</h3>
+  <p class="col">선교장은 99칸의 규모를 한눈에 보기보다 건물 하나하나를 지나며 볼 때 이해됩니다. 행랑채와 솟을대문, 열화당 사랑채, 연못가 활래정 순서로 걷는 것이 좋습니다. 해설사(30~40분)를 쓰려면 09~16시 정시, 점심시간(12:00~13:30)을 피해야 하고 인터넷 예약이 필요합니다. 방문 직전에 선교장 누리집 공지에서 임시 휴관과 촬영으로 인한 구역 제한이 있는지 확인합니다(2026년 10월과 11월에 실제로 있었습니다).</p>
+  <figure>
+    <img src="photos/sg-c.jpg" width="1920" height="1280" loading="lazy" alt="선교장 전경. 소나무가 선 야트막한 언덕 앞으로 기와지붕의 행랑채가 길게 늘어서 있다">
+    <figcaption>선교장 전경. 소나무 언덕을 등지고 행랑채 지붕이 길게 이어집니다.
+      <span class="credit">사진: Mobius6 · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 소나무 숲을 등지고 길게 이어진 지붕선과 행랑채(머리 쪽 사진), 열화당의 대청과 누마루, 연못 가운데에서 보이는 활래정(3절 사진).</li>
+    <li><strong>이어지는 이야기:</strong> 이내번과 열 세대의 증축(3절 선교장), 배다리에서 나왔다는 이름, 경포호까지 이어지던 시선.</li>
+    <li><strong>다음 자리로:</strong> "이 집 이름은 호수를 배로 건너던 데서 왔다고 합니다. 그 호수와 누각으로 갑니다."</li>
+  </ul>
+
+  <h3 id="s4-3">③ 경포대와 경포호 <span class="han">鏡浦臺 Gyeongpodae Pavilion, Gyeongpo Lake</span> (보물, 명승)</h3>
+  <p class="col">경포대는 누각 위에서 호수와 바다 방향을 함께 보는 자리입니다. 현판 '第一江山'을 먼저 보게 하고, 1326년 창건과 1745년 현재 건물의 연혁을 짧게 말합니다. 다섯 개의 달 이야기는 확인하지 못했으므로 "이렇게도 소개한다" 정도로 다룹니다. 호수 쪽에서는 홍장암, 조암, 월파정이 보이는지 확인합니다.</p>
+  <figure>
+    <img src="photos/gpd-a.jpg" width="1920" height="1440" loading="lazy" alt="누각 형태의 경포대 정면. 처마 아래 鏡浦臺 현판과 第一江山 현판이 보인다">
+    <figcaption>경포대. 정자에 鏡浦臺와 第一江山 현판이 함께 걸려 있습니다.
+      <span class="credit">사진: Christophe95 · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 정면 5칸 누각, 현판 第一江山, 앞에 펼쳐진 호수.</li>
+    <li><strong>이어지는 이야기:</strong> 석호의 형성(3절 경포대와 경포호), 선교장과 경포호의 연결, 2013년 명승·2019년 보물 지정(2절 연표).</li>
+    <li><strong>다음 자리로:</strong> "호수가 바다와 모래톱으로 갈라져 있다고 했습니다. 그 모래톱 쪽 해변으로 가 보겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-4">④ 경포해변 <span class="han">Gyeongpo Beach</span></h3>
+  <p class="col">경포해변은 경포호와 모래톱으로 나뉜 동해 쪽 해변입니다. 3절의 석호 설명을 눈으로 확인하는 자리여서, 호수에서 해변으로 걸어 건너는 길이 있는지 현장에서 확인합니다 <span class="tag">확인 필요</span>. 여름 해수욕철과 겨울의 풍경이 많이 다릅니다.</p>
+  <figure>
+    <img src="photos/gpb-a.jpg" width="1920" height="1280" loading="lazy" alt="경포해변의 모래밭에 선 나무 그네 쉼터. 그 너머로 바다와 수평선이 보인다">
+    <figcaption>경포해변. 모래밭 위 나무 그네 쉼터와 동해 바다가 보입니다.
+      <span class="credit">사진: Mobius6 · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 모래 해변 위의 나무 그네와 수평선, 먼 바다의 등표.</li>
+    <li><strong>이어지는 이야기:</strong> 모래톱이 만을 막아 석호가 된 과정(3절). 조용한 호수 쪽과 파도가 치는 바다 쪽의 대비.</li>
+    <li><strong>다음 자리로:</strong> "점심은 이 호수 남쪽 마을의 순두부입니다. 바닷물로 굳힌다는 두부로 갑니다."</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 초당 순두부 마을과 허균·허난설헌 기념공원 <span class="han">Chodang Sundubu Village, Heo Gyun and Heo Nanseolheon Memorial Park</span></h3>
+  <p class="col">초당은 순두부 한 끼와 두 남매 시인의 이야기를 함께 하는 자리입니다. 식당에서 순두부를 먹으며 간수 대신 바닷물을 쓴다는 점을 말하고, 이어서 기념공원 쪽으로 걸으며 허난설헌과 허균을 소개합니다. 생가터 복원 건물이 원래 집인지는 자료마다 평가가 다르므로 "전해지는 터"라고 말합니다. 기념관은 월요일 휴관, 09:00~18:00, 무료라는 2차 안내가 있으나 공식 확인은 하지 못했습니다 <span class="tag">확인 필요</span>.</p>
+  <figure>
+    <img src="photos/cd-b.jpg" width="1920" height="1075" loading="lazy" alt="나무 탁자 위에 놓인 순두부 한 상. 접시의 두부, 사발의 순두부, 오른쪽 냄비의 순두부찌개와 여러 반찬이 보인다">
+    <figcaption>초당 순두부 한 상. 두부, 순두부, 순두부찌개와 반찬이 차려져 있습니다.
+      <span class="credit">사진: Republic of Korea from Seoul, Republic of Korea · CC BY-SA 2.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 순두부 한 상(두부, 순두부, 순두부찌개와 반찬). 기념공원에서는 복원한 생가터를 봅니다.</li>
+    <li><strong>이어지는 이야기:</strong> 허엽의 호 초당과 근거 없는 두부 유래설(3절 초당), 허난설헌의 시와 허균이 남긴 1603년 단오 기록(3절 단오제).</li>
+    <li><strong>다음 자리로:</strong> "점심 뒤에는 이 도시의 현대로 갑니다. 바닷가 커피 거리로 차를 돌리겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 안목 커피거리 <span class="han">Anmok Beach Coffee Street</span></h3>
+  <p class="col">안목해변은 바다를 앞에 두고 카페가 늘어선 해변입니다. 자판기 커피에서 시작된 이야기를 먼저 말하고, 카페 안에서 바다를 바라보며 쉬는 시간으로 이어 갑니다. 주말 오후에는 안목과 경포 일대에 정체와 주차난이 심하다는 안내가 있어 시간을 넉넉히 둡니다.</p>
+  <figure>
+    <img src="photos/am-a.jpg" width="1920" height="1280" loading="lazy" alt="안목해변의 나무 데크 길. 길 끝에 흰 컵 모양 조형물, 바다와 방파제, 그 뒤의 건물이 보인다">
+    <figcaption>안목해변. 나무 데크 길 끝에 컵 모양 조형물이 있고, 멀리 방파제와 건물이 보입니다.
+      <span class="credit">사진: Mobius6 · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 해변의 나무 데크 길과 컵 모양의 흰 조형물, 바다, 방파제. 카페는 해변 뒤쪽 길에서 확인합니다.</li>
+    <li><strong>이어지는 이야기:</strong> 1980년대 자판기와 1990년대 이후 전문점의 등장, 2009년 시작된 커피축제(3절 안목 커피거리).</li>
+    <li><strong>다음 자리로:</strong> "겨울 스포츠로 세계에 이름을 알린 경기장도 이 도시에 있습니다. 올림픽파크로 가겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 강릉 올림픽파크 <span class="han">Gangneung Olympic Park</span></h3>
+  <p class="col">올림픽파크는 경기장 건물의 바깥모습을 보며 2018년 이야기를 하는 자리입니다. 안으로 들어갈 수 있는지는 확인하지 못했으므로 밖에서 설명하는 것을 기본으로 합니다 <span class="tag">확인 필요</span>. 2026년 9월 보도에 따르면 빙상장이 교통기술 전시 공간으로 쓰이고, 하키센터에서는 2027년 1~2월 유소년 빙상 캠프가 예정되어 있습니다.</p>
+  <figure>
+    <img src="photos/op-a.jpg" width="1920" height="1314" loading="lazy" alt="넓은 광장 너머로 스케이트화 모양 조형물이 서 있고, 왼쪽 경기장 지붕에 PyeongChang 2018 글자가, 오른쪽 건물에 GANGNEUNG HOCKEY CENTRE 글자가 보인다">
+    <figcaption>강릉 올림픽파크. 스케이트화 모양 조형물과 지붕에 PyeongChang 2018 글자가 보이는 경기장, 오른쪽에 강릉하키센터가 있습니다.
+      <span class="credit">사진: Christophe95 · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 지붕에 PyeongChang 2018 글자가 보이는 오벌, 스케이트화 모양 조형물, 오른쪽의 강릉하키센터 건물.</li>
+    <li><strong>이어지는 이야기:</strong> 아이스하키, 컬링, 스피드스케이팅, 쇼트트랙, 피겨가 열린 곳(3절 올림픽), 경기장 유지 비용 이야기.</li>
+    <li><strong>다음 자리로:</strong> "마지막은 한류 팬이 찾는 바닷가입니다. 드라마 도깨비의 한 장면을 찍은 방파제로 갑니다."</li>
+  </ul>
+
+  <h3 id="s4-8">⑧ 주문진 영진해변 <span class="han">Yeongjin Beach, Jumunjin</span> (선택)</h3>
+  <p class="col">영진해변 방파제는 손님이 「도깨비」를 알 때만 꺼내는 선택 코스입니다. 강릉 시내에서 북쪽에 있어 시간이 가장 많이 듭니다. 일정이 줄어들면 가장 먼저 뺍니다. 주차장과 화장실이 있다는 2차 안내가 있으나 현장 확인이 필요합니다 <span class="tag">확인 필요</span>.</p>
+  <figure>
+    <img src="photos/jm-a.jpg" width="1920" height="738" loading="lazy" alt="넓게 굽은 모래 해변과 잔잔한 바다. 오른쪽 끝으로 방파제가 이어지고 해변에 사람들이 흩어져 있다">
+    <figcaption>영진해변. 모래 해변이 완만하게 굽어 있고 오른쪽 끝에 방파제가 이어집니다.
+      <span class="credit">사진: 최광모 (Choe Kwangmo) · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 완만하게 굽은 모래 해변과 오른쪽 끝의 방파제. 어느 구조물이 드라마 속 호안인지는 현장 안내로 확인합니다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>이어지는 이야기:</strong> 2016~2017년 방영 드라마와 2025년 호안 정비(3절 도깨비 촬영지).</li>
+    <li><strong>마무리 말:</strong> "오늘 본 것을 세 줄로 정리하면 집과 인물, 호수와 축제, 그리고 지금의 얼굴입니다."</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-5"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 "5천원권의 율곡 이이와 5만원권의 신사임당이 한 집안에서 이어지는 도시 강릉은, 어떻게 선비의 고장에서 단오제와 커피와 올림픽의 도시로까지 넓어졌을까요?"에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 봅니다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>첫째, 집과 인물입니다. 오죽헌에서 1536년 이이가 태어났고, 어머니 신사임당과 함께 5천원권과 5만원권의 인물이 되었습니다. 선교장은 99칸 규모의 조선 후기 상류주택이고, 초당에서는 허난설헌과 허균이 태어났습니다. 둘째, 호수와 축제입니다. 경포대는 1326년에 처음 세워진 누각으로 2019년 보물이 되었고, 앞의 경포호는 모래톱이 만을 막아 생긴 석호입니다. 대관령 산신과 국사성황에게 올리는 제사에서 비롯된 단오제는 일제강점기에 위축되었다가 1967년 국가무형문화재, 2005년 유네스코 걸작이 되었습니다. 셋째, 근래의 얼굴입니다. 1980년대 자판기 커피에서 시작된 안목 커피거리, 2018년 동계올림픽 빙상 경기장, 드라마 「도깨비」 촬영지가 더해졌고, 2025년 12월 30일 KTX-이음이 부산과 강릉을 3시간 50분대로 이었습니다. (근거: 2절 연표, 3절 오죽헌·선교장·경포대·초당·단오제)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>"여러분 지갑 속 5천원 지폐에 율곡 이이와 오죽헌이 있고, 5만원 지폐에는 그 어머니 신사임당이 있습니다. 두 사람이 태어난 집이 바로 이 강릉 오죽헌입니다. 강릉은 이 집 말고도 99칸 고택 선교장, 거울 같은 호수 경포호, 유네스코가 인정한 단오제, 바닷가 커피 거리, 2018년 동계올림픽 빙상 경기장까지 갖춘 도시입니다. 오늘은 집과 인물, 호수와 축제, 그리고 지금의 얼굴 세 가지를 순서대로 보겠습니다."</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어집니다.</p>
+  <div class="terms-box col">
+    <p>"강릉의 첫 이야기는 이 집에서 시작합니다. 오죽헌은 율곡 이이와 어머니 신사임당이 태어난 집이고 보물입니다. 이름은 집을 둘러싼 검은 대나무에서 나왔다고 전합니다. 이이는 1536년 몽룡실이라는 방에서 태어났다고 합니다. <span class="tag">줄일 때 생략</span> 신사임당이 용꿈을 꾸었다는 일화에서 방 이름이 나왔습니다. 지금 5천원권에는 율곡과 이 집 몽룡실이, 5만원권에는 신사임당이 있습니다.</p>
+    <p>조선 시대에는 남자가 처가에 살며 처가의 재산을 물려받는 풍습이 흔했습니다. 그래서 외가에서 자란 인물이 많았습니다. 같은 강릉의 선교장은 이 집안과 다른 대가의 집으로, 99칸 규모에 대문이 열두 개 남아 있습니다. 사랑채 열화당은 1815년, 연못가 정자 활래정은 1816년에 지어졌다고 합니다. <span class="tag">줄일 때 생략</span> 선교장이라는 이름은 집 앞 경포호를 배다리로 건넜다는 데서 왔다고 설명합니다.</p>
+    <p>그 경포호는 약 6,000년 전에는 바다로 열린 만이었는데 모래톱이 입구를 막아 호수가 되었습니다. 호숫가 누각 경포대는 1326년에 처음 세워졌고 지금 건물은 1745년에 세웠다고 전하며, 2019년 보물이 되었습니다. <span class="tag">줄일 때 생략</span> 초당에서는 바닷물로 굳힌 순두부를 먹고, 허난설헌과 허균 남매가 태어났다고 전해지는 터를 지납니다.</p>
+    <p>강릉은 해마다 열리는 단오제로도 알려져 있습니다. 대관령 산신에게 올리는 제사에서 비롯된 천년 축제이고, 2005년 유네스코가 걸작으로 선포했습니다. 말 없이 몸짓으로만 하는 관노가면극이 이 축제에서 공연됩니다. 지금의 강릉에는 1980년대 자판기 커피에서 출발한 안목 커피거리와 2018년 동계올림픽 빙상 경기장도 있습니다. 2025년 12월 30일부터는 KTX-이음이 부산 부전에서 강릉까지 3시간 50분대로 오갑니다."</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답의 뼈대</th><th scope="col">꼬리 질문</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">오죽헌은 언제 지었나요?</th><td>정확한 건립 연대는 알려지지 않았습니다. 15세기 후반으로 추정하고, 15세기 전반으로 적은 설명도 있습니다.</td><td>그럼 누가 지었나요? 최응현의 고택으로 불린다고만 합니다.</td><td>3절 오죽헌</td></tr>
+        <tr><th scope="row">왜 이름이 오죽헌인가요?</th><td>집 둘레를 검은 대나무(오죽)가 둘러싸고 있다는 데서 붙었다고 전합니다.</td><td>5천원권에도 오죽이 나오나요? 한국은행 자료에 오죽헌과 오죽이 도안 소재로 나옵니다.</td><td>3절 오죽헌, 신사임당과 율곡</td></tr>
+        <tr><th scope="row">신사임당은 왜 강릉에서 아들을 낳았나요?</th><td>조선 전기에는 남자가 처가에 살며 재산을 물려받는 서류부가혼이 일반적이었고, 신사임당도 결혼 뒤 친정에서 지냈습니다.</td><td>그럼 파주에 시댁이 있었나요? 친정어머니를 모시느라 강릉과 파주를 오갔다고 전합니다.</td><td>2절 전환점, 3절 오죽헌</td></tr>
+        <tr><th scope="row">선교장은 왜 선교장인가요?</th><td>집 앞 경포호를 배다리로 건넜다는 설명, 터가 뱃머리를 닮았다는 설명이 함께 있습니다.</td><td>정말 99칸인가요? 누리집이 99칸 규모의 상류주택이라고 설명합니다.</td><td>3절 선교장</td></tr>
+        <tr><th scope="row">경포호는 왜 호수인데 짠 물이 섞이나요?</th><td>바다와 모래톱으로 갈라진 석호입니다. 약 6,000년 전에는 만이었습니다.</td><td>호수는 점점 줄고 있나요? 20세기 초 약 1.74㎢에서 2000년대 약 0.90㎢로 줄었습니다.</td><td>3절 경포대와 경포호</td></tr>
+        <tr><th scope="row">경포대에서 달이 다섯 개 보인다는 게 사실인가요?</th><td>관광 안내에 널리 소개되지만 공식 자료로 확인하지 못했으므로 "이렇게 소개합니다"로 말합니다.</td><td>누가 처음 말했나요? 확인하지 못했습니다.</td><td>3절 경포대와 경포호 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">초당 순두부는 허엽이 만들었나요?</th><td>그렇게 전하는 설이 있지만 문헌 근거는 없다고 대백과가 적습니다.</td><td>바닷물로 굳히는 건 맞나요? 바닷물 간수가 특징이라고 설명합니다.</td><td>3절 초당</td></tr>
+        <tr><th scope="row">단오제는 언제 가면 볼 수 있나요?</th><td>음력 5월 5일 단오 무렵 6월에 열립니다. 2026년은 6월 15~22일이었고 입장은 무료였습니다.</td><td>2027년은 언제인가요? 확인하지 못했습니다.</td><td>3절 단오제 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">관노가면극은 무엇이 특별한가요?</th><td>우리나라에 하나뿐인 무언 가면극입니다. 말 없이 몸짓으로 공연합니다.</td><td>누가 나오나요? 양반광대, 소매각시, 시시딱딱이, 장자마리 등입니다.</td><td>3절 단오제</td></tr>
+        <tr><th scope="row">안목 커피거리는 왜 유명한가요?</th><td>1980년대 해변 자판기 커피에서 시작해 1990년대 이후 전문점이 늘었고, 2009년부터 커피축제가 열립니다.</td><td>카페가 몇 곳인가요? 확인하지 못했습니다.</td><td>3절 안목 커피거리 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">올림픽 경기장은 지금 뭐에 쓰나요?</th><td>강원도가 강원개발공사에 위탁해 관리하며 행사와 전시, 캠프에 활용됩니다. 현재 개방 여부는 확인이 필요합니다.</td><td>관리비는 얼마인가요? 연 약 63억 원이라는 2025년 보도가 있습니다.</td><td>3절 올림픽 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">부산에서 강릉까지 얼마나 걸리나요?</th><td>KTX-이음으로 평균 3시간 54분, 최단 3시간 50분이고 ITX-마음은 약 5시간 4분입니다. 시간표와 요금은 코레일에서 확인합니다.</td><td>어느 역에 서나요? 강릉, 정동진, 묵호, 동해, 삼척, 울진, 영덕, 포항, 경주, 태화강, 부전 11개 역입니다.</td><td>6절 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-6"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">부산에서 가는 길</h3>
+  <p class="col">부산에서 강릉까지 환승 없이 오는 열차가 있습니다. 2025년 1월 1일부터 ITX-마음이 부산(부전)~강릉을 하루 왕복 8회, 약 5시간 4분에 운행했고, 2025년 12월 30일부터는 동해선 KTX-이음이 하루 6회(상하행 각 3회), 평균 3시간 54분, 최단 3시간 50분으로 운행합니다. 정차역은 강릉, 정동진, 묵호, 동해, 삼척, 울진, 영덕, 포항, 경주, 태화강, 부전 11개입니다. 이후 북울산과 남창 정차가 추가되었다는 기사 제목이 있으나 내용은 확인하지 못했습니다. 현재의 열차 시간표, 요금, 정차는 코레일 공식 안내로 방문 전에 다시 확인합니다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">수단</th><th scope="col">내용</th><th scope="col">확인처</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">KTX-이음 (부전~강릉)</th><td>2025-12-30부터 하루 6회, 평균 3시간 54분(최단 3시간 50분), 11개 역 정차. 개통 첫날 하루 이용객 2천 명 이상, 일부 열차 매진</td><td>코레일 보도자료, 정책브리핑. 현재 시간표 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">ITX-마음</th><td>2025-01-01부터 부전~강릉 환승 없이 하루 왕복 8회, 약 5시간 4분. KTX-이음 투입 뒤 일부 열차의 종착이 동해로 조정되었다는 보도</td><td>정책브리핑. 현재 운행 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">고속·시외버스, 승용차</th><td>부산~강릉 소요시간과 요금 자료를 찾지 못함. 서울에서 강릉IC까지는 약 223.9km로 안내됨</td><td>고속버스(kobus.co.kr), 시외버스(bustago.or.kr) <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">강릉 시내</th><td>버스, 택시, 관광 자율주행 셔틀 링크가 시 관광 누리집에 있음. 노선 번호와 배차 간격은 확인하지 못함</td><td>강릉시 버스정보 bis.gn.go.kr, 관광안내소 033-660-2018 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">예정 시간과 20분 단축</h3>
+  <p class="col">시간 배분은 가정입니다. 지점별 실제 걷는 시간과 지점 사이 이동 시간은 확인하지 못했으므로 현장에서 다시 잽니다. 예정 일정은 하루 8시간, 20분 줄어든 일정은 7시간 40분으로 가정했습니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">예정 8시간(가정)</th><th scope="col">20분 단축, 7시간 40분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤(점심)→⑥→⑦. ⑧은 손님이 「도깨비」를 알 때만</td><td>①→②→③→⑤(점심)→⑥. ④와 ⑦은 밖에서 지나며 설명</td></tr>
+        <tr><th scope="row">오죽헌 시간</th><td>약 60분(지폐 이야기, 몽룡실, 박물관 일부)</td><td>약 45분(몽룡실과 문성사 중심)</td></tr>
+        <tr><th scope="row">선교장 시간</th><td>약 60분(해설사 30~40분 포함)</td><td>약 45분(열화당과 활래정만)</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>① 오죽헌 앞에서 전체 해설</td><td>① 오죽헌 앞에서 '줄일 때 생략'을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음). 시간이 남으면 안목에서 커피 문화 이야기</td><td>경포호 줄어든 면적 이야기, 신사임당 호의 뜻, 올림픽 경기장 관리비, 도깨비</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">고를 이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">한국 역사·유교</th><td>① ②</td><td>서류부가혼, 몽룡실, 이이의 『격몽요결』, 선교장의 99칸</td></tr>
+        <tr><th scope="row">한국 전통 건축</th><td>① ② ③</td><td>이익공식, 열화당 누마루, 활래정, 경포대 팔작지붕</td></tr>
+        <tr><th scope="row">자연·사진</th><td>③ ④ ⑥</td><td>경포호의 석호, 해변, 안목의 바다</td></tr>
+        <tr><th scope="row">음식</th><td>⑤ ⑥</td><td>바닷물 간수 순두부, 커피 거리</td></tr>
+        <tr><th scope="row">K-드라마·한류</th><td>⑧</td><td>도깨비 호안, 2025년 정비</td></tr>
+        <tr><th scope="row">스포츠</th><td>⑦</td><td>2018 올림픽, 경기장 유산</td></tr>
+        <tr><th scope="row">축제·무속</th><td>단오제 기간 남대천 단오장</td><td>관노가면극, 단오굿, 창포 머리감기</td></tr>
+        <tr><th scope="row">부산 손님·열차</th><td>정동진 또는 강릉역</td><td>KTX-이음, 정동진역</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-4">하차·대기·재집결, 우천·혼잡·계절, 화장실·식사</h3>
+  <ul class="col">
+    <li>비 오는 날은 오죽헌 안의 강릉시립박물관과 율곡기념관이 실내 대안입니다. 다만 2026년 12월 9~15일 율곡기념관 임시 휴관, 12월 2일 시립박물관 훈증소독 폐관 공지가 있었듯 공지에 따라 달라집니다.</li>
+    <li>선교장은 비나 눈이 오면 둘레길, 계단, 언덕길이 미끄럽다고 안내합니다. 외부 음식물 취식과 드론 촬영은 허가 없이 안 됩니다.</li>
+    <li>주말 오후에는 강릉 시내와 안목, 경포 일대에 정체와 주차난이 심하다는 안내가 있습니다. 안목과 경포는 점심 전에 지나는 편이 안전합니다.</li>
+    <li>단오제 기간(6월)에는 남대천 일대가 혼잡하고 숙소와 주차가 어렵습니다 <span class="tag">확인 필요</span>.</li>
+    <li>선교장은 사진 촬영 때 다른 관람객에게 피해가 가지 않게 하라고 안내합니다. 손님에게 미리 알려 둡니다.</li>
+  </ul>
+
+  <h3 id="s6-5">현장 실무</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">상태</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">단체 버스 하차·주차</th><td>오죽헌 주차는 무료라는 안내(2차). 선교장은 외부 음식물 취식 불가를 야외 주차장도 포함해 안내</td><td><span class="tag">확인 필요</span> 각 시설 문의</td></tr>
+        <tr><th scope="row">대기·재집결</th><td>오죽헌 입구 매표소 앞, 선교장 행랑채 앞을 후보로 둠</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">우천·한파</th><td>오죽헌 시립박물관과 율곡기념관, 안목 카페가 실내 대안</td><td>휴관 공지 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">혼잡</th><td>주말 오후 안목·경포, 6월 단오제 기간 남대천</td><td><span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">화장실·식사</th><td>초당 순두부 마을의 식당(식사). 주문진 영진해변에 화장실·주차장이 있다는 2차 안내</td><td><span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-6">운영시간·휴무·요금·예약</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">오죽헌·시립박물관 운영시간</th><td>09:00~18:00, 입장은 09:00~17:00까지</td><td>강릉시 오죽헌·시립박물관 관람안내 gn.go.kr/museum</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">오죽헌 휴무</th><td>연중무휴. 1월 1일·설·추석 당일은 오죽헌만 개방하고 실내 전시실은 휴관. 율곡기념관 2026-12-09~15 임시 휴관 공지</td><td>같은 누리집 관람안내와 첫 화면 공지</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">오죽헌 요금</th><td>개인 어른 3,000원, 청소년·군인 2,000원, 어린이 1,000원. 단체(30명 이상) 2,000/1,500/500원. 65세 이상·강릉시민·만 6세 이하 무료</td><td>같은 누리집 관람안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">오죽헌 예약</th><td>개인은 예약 안내를 찾지 못함. 단체 예약 필요 여부 <span class="tag">확인 필요</span></td><td>오죽헌 관리 033-660-3301~3308</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">선교장 운영시간</th><td>09:00~18:00, 매표 마감 17:30</td><td>선교장 누리집 관람안내 knsgj.net/tour</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">선교장 휴무·제한</th><td>정기 휴관일은 누리집에 없음 <span class="tag">확인 필요</span>. 2026-10-20 임시 휴관, 11-04~05 촬영으로 일부 구역 제한 공지가 있었음</td><td>선교장 누리집 공지</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">선교장 요금</th><td>개인 어른 5,000원·할인 3,000원·어린이 2,000원, 단체(30명 이상) 4,000/2,500/1,500원. 강릉시민·한옥스테이 이용객 무료</td><td>선교장 누리집 관람안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">선교장 해설·예약</th><td>문화관광해설사 09~16시 정시(12:00~13:30 제외), 30~40분, 인터넷 예약 kctg.or.kr</td><td>선교장 누리집 관람안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">경포대·경포호</th><td>운영시간·요금 안내를 찾지 못함 <span class="tag">확인 필요</span></td><td>강릉시 관광 누리집 visitgangneung.net</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">허균·허난설헌 기념관</th><td>09:00~18:00, 월요일 휴관, 무료라는 2차 안내 <span class="tag">확인 필요</span></td><td>강릉시 관광 누리집, 현장 전화</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">강릉단오제</th><td>2026년 6월 15~22일 개최, 무료. 2027년 일정 미확인 <span class="tag">확인 필요</span></td><td>강릉단오제위원회 danojefestival.or.kr, 033-651-1593</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">올림픽파크</th><td>개방·관람 여부 확인하지 못함 <span class="tag">확인 필요</span></td><td>강릉시, 강원개발공사</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">KTX-이음</th><td>현재 시간표·요금 <span class="tag">확인 필요</span></td><td>코레일 info.korail.com</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-7"><span class="num">7</span>영어 용어</h2>
+  <p class="col">공식 영문 명칭이 확인된 것은 유네스코와 강릉단오제위원회 영문 누리집의 표기(Gangneung Danoje Festival 등)이고, 나머지는 해설용 풀이입니다.</p>
+  <h3 id="s7-1">장소와 건물</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>오죽헌</td><td>Ojukheon (House of Black Bamboo)</td></tr>
+        <tr><td>몽룡실</td><td>Mongnyongsil (Dragon Dream Room)</td></tr>
+        <tr><td>문성사</td><td>Munseongsa (shrine to Yulgok)</td></tr>
+        <tr><td>어제각</td><td>Eojegak (royal gift pavilion)</td></tr>
+        <tr><td>선교장</td><td>Seongyojang (Gangneung historic noble house)</td></tr>
+        <tr><td>열화당</td><td>Yeolhwadang (main men's quarters)</td></tr>
+        <tr><td>활래정</td><td>Hwallaejeong (lotus pond pavilion)</td></tr>
+        <tr><td>행랑채</td><td>servants' quarters wing</td></tr>
+        <tr><td>사랑채</td><td>men's quarters</td></tr>
+        <tr><td>안채</td><td>women's inner quarters</td></tr>
+        <tr><td>경포대</td><td>Gyeongpodae Pavilion</td></tr>
+        <tr><td>경포호</td><td>Gyeongpo Lake</td></tr>
+        <tr><td>경포해변</td><td>Gyeongpo Beach</td></tr>
+        <tr><td>안목 커피거리</td><td>Anmok Beach Coffee Street</td></tr>
+        <tr><td>강릉 올림픽파크</td><td>Gangneung Olympic Park</td></tr>
+        <tr><td>주문진 영진해변</td><td>Yeongjin Beach, Jumunjin</td></tr>
+        <tr><td>정동진역</td><td>Jeongdongjin Station</td></tr>
+        <tr><td>초당 순두부 마을</td><td>Chodang Sundubu (soft tofu) Village</td></tr>
+        <tr><td>허균·허난설헌 기념공원</td><td>Heo Gyun and Heo Nanseolheon Memorial Park</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-2">인물과 문화유산</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>신사임당</td><td>Shin Saimdang</td></tr>
+        <tr><td>율곡 이이</td><td>Yi I (pen name Yulgok)</td></tr>
+        <tr><td>허난설헌</td><td>Heo Nanseolheon (poet, 1563 to 1589)</td></tr>
+        <tr><td>허균</td><td>Heo Gyun (author of the Hong Gildong story)</td></tr>
+        <tr><td>초충도</td><td>grasses and insects painting</td></tr>
+        <tr><td>격몽요결</td><td>Gyeokmong Yogyeol (Essentials for Beginners)</td></tr>
+        <tr><td>보물</td><td>Treasure</td></tr>
+        <tr><td>국가민속문화유산</td><td>National Folklore Cultural Heritage</td></tr>
+        <tr><td>명승</td><td>Scenic Site</td></tr>
+        <tr><td>석호</td><td>lagoon</td></tr>
+        <tr><td>관동팔경</td><td>Eight Scenic Views of Gwandong</td></tr>
+        <tr><td>서류부가혼</td><td>uxorilocal marriage custom (husband lives with wife's family)</td></tr>
+        <tr><td>익공</td><td>ikgong bracket style</td></tr>
+        <tr><td>한옥</td><td>hanok (traditional Korean house)</td></tr>
+        <tr><td>누각</td><td>pavilion</td></tr>
+        <tr><td>솟을대문</td><td>raised main gate</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-3">단오제와 현대의 강릉</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>강릉단오제</td><td>Gangneung Danoje Festival</td></tr>
+        <tr><td>단오</td><td>Dano (fifth day of the fifth lunar month)</td></tr>
+        <tr><td>관노가면극</td><td>Gwanno Mask Drama (silent mask play)</td></tr>
+        <tr><td>대관령 산신제</td><td>Daegwallyeong Mountain God Rite</td></tr>
+        <tr><td>국사성황제</td><td>Guksa Seonghwang (guardian deity) Rite</td></tr>
+        <tr><td>단오굿</td><td>Danoje shamanic ritual (gut)</td></tr>
+        <tr><td>난장</td><td>nanjang (open-air market)</td></tr>
+        <tr><td>창포 머리감기</td><td>washing hair with iris water</td></tr>
+        <tr><td>수리취떡</td><td>surichwi rice cake</td></tr>
+        <tr><td>씨름</td><td>ssireum (Korean wrestling)</td></tr>
+        <tr><td>인류무형문화유산</td><td>Intangible Cultural Heritage of Humanity</td></tr>
+        <tr><td>2018 평창 동계올림픽</td><td>PyeongChang 2018 Winter Olympics</td></tr>
+        <tr><td>쇼트트랙</td><td>short track speed skating</td></tr>
+        <tr><td>동해선 KTX-이음</td><td>Donghae Line KTX-Eum</td></tr>
+        <tr><td>ITX-마음</td><td>ITX-Maum</td></tr>
+        <tr><td>도깨비 방파제</td><td>Goblin breakwater (Guardian: The Lonely and Great God)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-8"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 봅니다.</p>
+  <details class="col">
+    <summary>1. 오죽헌은 어떤 집이고, 5천원권에는 무엇이 들어 있나요?</summary>
+    <p>신사임당과 율곡 이이가 태어난 집이고 보물입니다. 현용 5천원권(2006년 1월 2일 발행)에는 율곡 이이 초상과 오죽헌 몽룡실, 신사임당의 초충도가 있습니다. (근거: 3절)</p>
+  </details>
+  <details class="col">
+    <summary>2. 오죽헌의 건립 연대는 알려져 있나요?</summary>
+    <p>분명하지 않습니다. 최응현(1428~1507)의 고택으로 불려 적어도 15세기 후반으로 추정하고, 15세기 전반으로 적은 설명도 있습니다. (근거: 3절)</p>
+  </details>
+  <details class="col">
+    <summary>3. 선교장 이름의 유래는 두 가지로 설명됩니다. 무엇인가요?</summary>
+    <p>집 앞 경포호를 배를 이어 만든 다리로 건넜다는 설명과, 집터가 뱃머리를 닮았다는 설명입니다. 열화당은 1815년, 활래정은 1816년에 지어졌다고 전합니다. (근거: 3절)</p>
+  </details>
+  <details class="col">
+    <summary>4. 경포호는 어떻게 생겼고 지금 크기는 얼마인가요?</summary>
+    <p>약 6,000년 전에는 만이었다가 모래톱이 입구를 막아 석호가 되었습니다. 면적 약 0.896㎢, 둘레 약 5.21km이고 위키백과는 1.064㎢로 적어 자료마다 다릅니다. (근거: 3절)</p>
+  </details>
+  <details class="col">
+    <summary>5. 초당두부 유래설은 어디까지 믿을 수 있나요?</summary>
+    <p>허엽의 호 초당에서 이름이 나왔고 바닷물 간수로 만들었다는 이야기는 널리 퍼져 있으나 문헌 근거는 없다고 대백과가 적습니다. 『문종실록』에는 두부 간수로 바닷물이나 소금물을 쓴다는 기사가 있습니다. (근거: 3절)</p>
+  </details>
+  <details class="col">
+    <summary>6. 강릉단오제의 지정과 등재 연도는?</summary>
+    <p>1967년 국가무형문화재 제13호, 2005년 유네스코 걸작 선포이고 이후 인류무형문화유산 대표목록에 올랐습니다. 우리나라에 하나뿐인 무언 가면극 관노가면극이 이 축제에서 공연됩니다. (근거: 2절, 3절)</p>
+  </details>
+  <details class="col">
+    <summary>7. 안목 커피거리의 출발과 커피축제 시작 연도는?</summary>
+    <p>1980년대 해변 자판기 커피에서 시작되었고 1990년대 이후 전문점이 늘었으며, 강릉커피축제는 2009년에 시작되었습니다. (근거: 3절)</p>
+  </details>
+  <details class="col">
+    <summary>8. 부산에서 강릉까지 열차로 얼마나 걸리나요?</summary>
+    <p>2025년 12월 30일부터 동해선 KTX-이음이 평균 3시간 54분, 최단 3시간 50분입니다. 하루 6회, 정차역 11개이고, 2025년 1월 1일부터 운행한 ITX-마음은 약 5시간 4분입니다. 현재 시간표는 코레일에서 확인합니다. (근거: 6절)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-9"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">자료</th><th scope="col">내용</th><th scope="col">URL</th></tr></thead>
+      <tbody>
+        <tr><td>한국민족문화대백과, 강릉 오죽헌</td><td>지정, 건립 추정, 건물 구성, 복원 연혁</td><td><a href="https://encykorea.aks.ac.kr/Article/E0001111">encykorea.aks.ac.kr/Article/E0001111</a></td></tr>
+        <tr><td>한국민족문화대백과, 강릉시립박물관</td><td>시립박물관 연혁, 오죽헌의 이익공식</td><td><a href="https://encykorea.aks.ac.kr/Article/E0001106">encykorea.aks.ac.kr/Article/E0001106</a></td></tr>
+        <tr><td>한국민족문화대백과, 강릉 선교장</td><td>지정, 건물 구성, 열화당·활래정 연혁</td><td><a href="https://encykorea.aks.ac.kr/Article/E0001103">encykorea.aks.ac.kr/Article/E0001103</a></td></tr>
+        <tr><td>한국민족문화대백과, 경포대</td><td>보물 지정일, 연혁, 규모</td><td><a href="https://encykorea.aks.ac.kr/Article/E0002980">encykorea.aks.ac.kr/Article/E0002980</a></td></tr>
+        <tr><td>한국민족문화대백과, 경포호</td><td>면적, 둘레, 형성, 호수 안의 바위섬</td><td><a href="https://encykorea.aks.ac.kr/Article/E0002983">encykorea.aks.ac.kr/Article/E0002983</a></td></tr>
+        <tr><td>한국민족문화대백과, 경포 도립공원</td><td>도립공원·명승 지정, 철새, 가시연습지</td><td><a href="https://encykorea.aks.ac.kr/Article/E0002981">encykorea.aks.ac.kr/Article/E0002981</a></td></tr>
+        <tr><td>한국민족문화대백과, 강릉 초당두부</td><td>초당두부 유래설과 문헌 근거 여부</td><td><a href="https://encykorea.aks.ac.kr/Article/E0079894">encykorea.aks.ac.kr/Article/E0079894</a></td></tr>
+        <tr><td>한국은행, 화폐도감</td><td>5천원권·5만원권 도안과 발행일</td><td><a href="https://bok.or.kr/portal/main/contents.do?menuNo=200377">bok.or.kr (menuNo=200377)</a>, <a href="https://bok.or.kr/portal/main/contents.do?menuNo=200017">bok.or.kr (menuNo=200017)</a></td></tr>
+        <tr><td>강릉시 오죽헌·시립박물관 누리집</td><td>주소, 관람시간, 요금, 휴관, 공지</td><td><a href="https://www.gn.go.kr/museum/contents.do?key=891">gn.go.kr/museum/contents.do?key=891</a></td></tr>
+        <tr><td>강릉선교장 누리집</td><td>역사, 관람 안내, 공지</td><td><a href="http://www.knsgj.net/history">knsgj.net/history</a>, <a href="http://www.knsgj.net/tour">knsgj.net/tour</a></td></tr>
+        <tr><td>강릉단오제위원회(영문 누리집)</td><td>강릉단오제 역사, 관노가면극, 1967년 지정</td><td><a href="https://www.danojefestival.or.kr/eng/info/history.html">danojefestival.or.kr/eng/info/history.html</a></td></tr>
+        <tr><td>한국관광공사 대한민국 구석구석</td><td>2026 강릉단오제 개요</td><td><a href="https://korean.visitkorea.or.kr/kfes/detail/fstvlDetail.do?cmsCntntsId=531391">korean.visitkorea.or.kr (cmsCntntsId=531391)</a></td></tr>
+        <tr><td>코레일 보도자료</td><td>동해선 KTX-이음 첫날 실적, 정차역, 소요시간</td><td><a href="https://info.korail.com/info/selectBbsNttView.do?bbsNo=199&amp;integrDeptCode=&amp;key=911&amp;nttNo=25981&amp;pageIndex=89&amp;searchCnd=all&amp;searchCtgry=&amp;searchKrwd=">info.korail.com (nttNo=25981)</a></td></tr>
+        <tr><td>정책브리핑, KTX-이음 증편 안내</td><td>부전~강릉 6회, 평균 3시간 54분, ITX-마음 5시간 4분</td><td><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148956480">korea.kr (newsId=148956480)</a></td></tr>
+        <tr><td>정책브리핑, 동해선 연결 뒤 직통</td><td>ITX-마음 부산~강릉 하루 왕복 8회</td><td><a href="https://m.korea.kr/news/reporterView.do?newsId=148947658">m.korea.kr (newsId=148947658)</a></td></tr>
+        <tr><td>헤럴드경제 2026-01-10</td><td>도깨비 촬영지 주문진 영진해변 호안 정비</td><td><a href="https://www.heraldk.com/article/2026011016445704034">heraldk.com/article/2026011016445704034</a></td></tr>
+        <tr><td>데일리안 2025-11</td><td>올림픽 경기장 6곳 위탁 관리와 연 관리비</td><td><a href="https://www.dailian.co.kr/news/view/1603682/">dailian.co.kr/news/view/1603682</a></td></tr>
+        <tr><td>위키백과(2차)</td><td>신사임당, 이이, 허난설헌, Gangneung Olympic Park, Gangneung Danoje, 도깨비</td><td><a href="https://ko.wikipedia.org/wiki/신사임당">ko.wikipedia.org (신사임당)</a>, <a href="https://en.wikipedia.org/wiki/Gangneung_Olympic_Park">en.wikipedia.org (Gangneung Olympic Park)</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">운영 정보</h3>
+  <p class="col">운영 정보 확인일: 2026-12-10. 6절의 운영시간·휴무·요금·예약은 공식 누리집에서 열람한 것만 적었고, 확인하지 못한 것은 '확인 필요'로 두었습니다. 방문 전에 각 시설과 코레일의 공식 안내로 다시 확인합니다.</p>
+
+  <h3 id="s9-3">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 작가와 조건을 표시합니다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">작가</th><th scope="col">이용조건</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><td>오죽헌 경내 문성사</td><td>Altostratus</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>오죽헌 한옥의 마루 쪽에서 바라본 정원</td><td>Mobius6</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>선교장 활래정</td><td>Christophe95</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>경포호</td><td>Mobius6</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>강릉단오제 공개행사 가운데 조전제, 단오굿, 송신제 장면</td><td>Korea.net / Korean Culture and Information Service (Jeon Han)</td><td>CC BY-SA 2.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>오죽헌의 붉은 문 안쪽 모습</td><td>Mobius6</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>선교장 전경</td><td>Mobius6</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>경포대</td><td>Christophe95</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>경포해변</td><td>Mobius6</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>초당 순두부 한 상</td><td>Republic of Korea from Seoul, Republic of Korea</td><td>CC BY-SA 2.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>안목해변</td><td>Mobius6</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>강릉 올림픽파크</td><td>Christophe95</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>영진해변</td><td>최광모 (Choe Kwangmo)</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 강릉</footer>
+
+</div>
+</div>
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
+</body>
+</html>

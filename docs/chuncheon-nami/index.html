@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="chuncheon-nami">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgyvf3u">
+<script src="../app/data.js?v=mxgyvf3u" defer></script>
+<script src="../app/app.js?v=mxgyvf3u" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>남이섬 해설 · 출장 전 공부용</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+.toc .toc-title { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; font-weight: 700; }
+h4 { font-family: var(--font-head); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; margin: 0.5rem 0 0; }
+.note h4 { margin: 0; }
+details { border-top: 1px solid var(--line); padding-block: 0.6rem; }
+details summary { cursor: pointer; font-weight: 700; }
+details p { margin-top: 0.5rem; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media print { details { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">남이섬 (춘천)</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="chuncheon-nami">
+  <div class="g-hero"><img src="photos/nami-ferry-flags.jpg" alt=""></div>
+  <h1 class="g-q long">북한강 가의 언덕이던 남이섬은 어떻게 섬이 되었고, 어떻게 여러 나라 깃발을 단 배로 외국인 손님이 줄지어 건너는 곳이 되었을까요?</h1>
+  <p class="g-lede">머리 사진에서 배 지붕에 걸린 여러 나라 깃발과, 그 아래 파란 표지에 적힌 'In Naminara Republic'이라는 영어 문구를 보십시오. 이 배는 손님을 가평 선착장에서 섬으로 실어 나르는 연락선이고, 섬에서는 이 배를 타고 들어오는 일을 '입국'이라는 놀이로 꾸며 놓았습니다. 그런데 배를 타는 곳은 경기도 가평이고, 배가 닿는 섬은 강원도 춘천 땅입니다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>남이섬은 강원도 춘천 땅이지만 배는 경기도 가평에서 탑니다.</span></summary><p>섬의 주소는 춘천시 남산면 방하리이고, 선착장 주소는 가평군 가평읍 북한강변로 1024입니다. 다리는 놓지 않았습니다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>섬 이름은 남이 장군의 묘 전승에서 나왔습니다.</span></summary><p>1468년 역모로 처형된 장군이 섬 북쪽 돌무더기에 묻혔다고 전하는데, 섬의 묘는 가묘이고 실제 묘는 경기도 화성에 있습니다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1944년 청평댐이 구릉을 섬으로 만들었습니다.</span></summary><p>1943년으로 적는 자료도 있습니다. 해방 뒤에는 뽕나무와 땅콩이 자라던 모래땅이었습니다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>1965년 민병도가 섬을 사서 나무를 심기 시작했습니다.</span></summary><p>그가 심은 숲이 지금의 잣나무길, 은행나무길, 메타세쿼이아길의 바탕이고, 같은 해 남이 장군 추모비도 세웠습니다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>2002년 겨울연가와 2006년 나미나라공화국이 지금의 남이섬을 만들었습니다.</span></summary><p>드라마로 아시아 손님이 몰려왔고, 섬을 가상 국가로 꾸민 나미나라공화국을 2006년 3월 1일 선포했습니다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">강원 · 춘천</p>
+  <h1>남이섬</h1>
+  <p class="lede">춘천 땅이지만 배는 가평에서 타는 섬. 남이 장군의 이름, 청평댐이 만든 물, 한 사람의 나무 심기, 겨울연가와 나미나라공화국이 한 섬에 겹쳐 있습니다.</p>
+  <figure>
+    <img src="photos/nami-ferry-flags.jpg" width="1920" height="1533" alt="여러 나라 깃발을 단 연락선의 뒤쪽 승선 경사판. 지붕 아래 파란 표지에 영어로 'In Naminara Republic'과 'all Naminarians'라는 글귀가 보인다">
+    <figcaption>남이섬으로 손님을 실어 나르는 연락선. 지붕 위에 여러 나라 깃발이 걸려 있고 파란 표지에 영어 문구가 적혀 있습니다.
+      <span class="credit">사진: Minseong Kim · CC BY-SA 4.0</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <p class="toc-title">차례</p>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인 필요</span> 표시는 자료마다 다르거나 방문 전에 공식 안내로 다시 확인해야 하는 내용입니다. 근거는 9절에 있습니다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-1"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  
+  <p class="col">이 장을 다 읽으면 행정구역과 나루터가 갈라진 사정, 섬이 생긴 내력, 이름에 얽힌 전설을 한 줄로 이어 답할 수 있습니다. 답은 5절에서 직접 말해 봅니다. 자료가 끝내 밝히지 않는 부분은 밝히지 않는다고 말하는 것도 해설의 일부입니다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">남이섬은 북한강 한가운데, 청평호 물 위에 반달 또는 고구마 모양으로 떠 있는 섬입니다. 행정구역은 강원특별자치도 춘천시 남산면 방하리인데, 섬에는 다리가 없고 손님은 경기도 가평군 가평읍의 선착장에서 연락선으로 약 5분을 건너거나 짚와이어(zip wire)를 타고 들어갑니다. 섬 이름은 조선 전기의 무장 남이 장군이 섬 북쪽 언덕의 돌무더기에 묻혀 있다는 민간전승에서 나왔다고 하는데, 실제 묘는 경기도 화성에 있고 섬의 봉분은 1965년에 쌓은 가묘입니다. 섬이 지금 모습이 된 것은 세 번의 큰 전환 덕분입니다. 1944년 청평댐이 물을 가두어 구릉이 섬이 되었고, 1965년 민병도가 모래땅을 사서 나무를 심기 시작했으며, 2001년 재창업과 2002년 드라마 겨울연가 방영을 거쳐 아시아 손님이 몰려오는 한류 관광지가 되었습니다. 2006년에는 섬을 하나의 가상 국가로 꾸민 나미나라공화국을 선포했습니다. 외국인 손님은 많게는 연 100만 명이 넘는다고 소개되고, 무슬림 기도실과 할랄 식당, 열한 개 언어 안내까지 갖춘 섬이어서 통역안내사에게는 설명할 거리가 많은 곳입니다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>강원특별자치도 춘천시 남산면 방하리(주소 남이섬길 1). 들어가는 선착장은 경기도 가평군 가평읍 북한강변로 1024</td></tr>
+        <tr><th scope="row">이름의 뜻</th><td>남이 장군의 묘가 섬 북쪽 돌무더기에 있다는 전승. 예전에는 '남섬(南島)'으로도 불렸고, 정약용의 글에는 '남이서(南怡嶼)'라는 표기가 있다</td></tr>
+        <tr><th scope="row">섬이 된 때</th><td>청평댐 건설로 북한강 물이 차올라 섬이 됨. 1944년으로 적는 자료가 많고 1943년으로 적는 자료도 있다</td></tr>
+        <tr><th scope="row">규모</th><td>면적 약 43만~46만㎡ <span class="tag">확인 필요</span>, 둘레 약 5km(6km로 적는 자료도 있음). 한 바퀴 걷기보다 서너 시간 둘러보는 크기</td></tr>
+        <tr><th scope="row">성격</th><td>민간 기업(주식회사 남이섬)이 운영하는 관광지. 2024년 7월 31일 '국내 최대 민간정원'으로 선정, 나무 약 3만 그루</td></tr>
+        <tr><th scope="row">들어가는 길</th><td>연락선(약 5분), 모터보트, 짚와이어. 자동차는 들어갈 수 없다</td></tr>
+        <tr><th scope="row">관리·문의</th><td>주식회사 남이섬. 031-580-8114. 입장료에 왕복 선박 탑승료 포함, 연중무휴(6절)</td></tr>
+        <tr><th scope="row">방문객</th><td>자료에 따라 연 약 200만~330만 명. 그중 외국인은 2016년 무렵 약 130만 명, 2019년 보도 약 120만 명 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-2"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">남이섬은 같은 자리에서 서로 다른 얼굴을 네 번 가졌습니다. 전설이 어린 강 가운데 구릉, 댐이 만든 모래섬, 학생 수련회와 회사 행사가 몰리던 유원지, 지금의 정원과 한류 관광지입니다. 먼저 여섯 전환점을 보고 연표와 시대별 이야기로 넘어갑니다. 한 사건을 깊게 다룬 이야기는 3절에 있습니다.</p>
+
+  <h3 id="s2-1">전환점</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">전환점</th><th scope="col">무엇이</th><th scope="col">왜</th><th scope="col">지금 남은 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1468 남이의 옥</th><td>남이 장군이 역모로 처형됨. 훗날 억울한 영웅이라는 이야기가 퍼짐</td><td>예종 즉위 뒤 훈구대신과 부딪혔고, 유자광이 남이의 말을 역모로 고변했다고 전함</td><td>섬 이름 '남이', 북쪽 언덕의 묘(가묘)</td></tr>
+        <tr><th scope="row">1943~1944 청평댐</th><td>북한강 물이 차올라 구릉이 섬이 됨</td><td>댐 건설로 강물 수위가 높아짐</td><td>다리 없이 배로만 들어가는 섬, 호수 같은 강 풍경</td></tr>
+        <tr><th scope="row">1965 민병도</th><td>모래땅을 사서 나무를 심고 남이 장군 추모비를 세움</td><td>황무지에 가까운 땅을 숲으로 가꾸려는 뜻. 후손에게 푸른 숲을 물려준다는 취지로 소개됨</td><td>잣나무길, 튤립나무길, 은행나무길 등 숲의 뼈대, 추모비와 봉분</td></tr>
+        <tr><th scope="row">1966~1990년대 유원지</th><td>경춘관광개발이 관광지로 개발. 학생 수련회와 회사 행사로 붐빔</td><td>수도권 가까운 강 유원지 수요. 뒤에는 바가지요금과 쓰레기로 손님이 끊김</td><td>섬을 더럽혔던 기억, 60억 원 빚이라는 위기 이야기</td></tr>
+        <tr><th scope="row">2001~2002 재창업과 겨울연가</th><td>강우현 대표가 '유원지에서 관광지로' 재창업. 이듬해 겨울연가 방영</td><td>쓰레기를 치우고 문화예술과 자연생태로 방향을 바꿈. 드라마가 아시아 손님을 불러옴</td><td>메타세쿼이아길과 동상, 일본·동남아 손님의 발길</td></tr>
+        <tr><th scope="row">2006 나미나라공화국</th><td>섬을 가상 국가로 꾸밈. 입국 심사, 화폐, 여권, 우표</td><td>관광지에 이야기와 놀이를 입혀 다시 찾을 이유를 만듦</td><td>입국 심사대 콘셉트, 남이통보, 여권, 국기와 나라노래</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-2">연표</h3>
+  <p class="col"><span class="tag">줄기</span>는 해설의 줄기로 삼을 사건입니다. 자료마다 연도가 다른 것은 칸 안에 적었습니다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">남이 장군과 전승</th></tr>
+        <tr><td class="year">1468</td><td>예종 즉위년의 옥사로 남이와 강순 등이 처형됨. 유자광이 남이의 말을 엿듣고 고변함 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">순조 때</td><td>남이의 후손 남공철의 상소로 신원됨</td></tr>
+        <tr><td class="year">조선 후기</td><td>정약용의 기행문에 '남이섬(南怡苫)', '남이서(南怡嶼)'라는 표기가 나옴 (남이섬 공식 안내의 설명)</td></tr>
+        <tr class="era colonial"><th colspan="2" scope="colgroup">댐과 모래섬</th></tr>
+        <tr><td class="year">1943~1944</td><td>청평댐 건설로 섬이 됨. 공식 안내와 한국관광공사는 1944년, 일부 신문은 1943년 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1945 이후</td><td>뽕나무와 땅콩이 자라던 모래섬</td></tr>
+        <tr><td class="year">1965</td><td>민병도가 토지를 사서 나무 심기 시작. 돌무더기 주위에 봉분을 쌓고 추모비를 세움(글 이은상, 글씨 김충현) <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1966</td><td>12월 23일 경춘관광개발주식회사 설립(공식 연혁)</td></tr>
+        <tr><td class="year">1967</td><td>6월 관광지로 지정</td></tr>
+        <tr><td class="year">1977</td><td>3월 강원도지사가 국민관광지로 지정</td></tr>
+        <tr><td class="year">1986</td><td>영화 '겨울나그네' 촬영 (은행나무길, 경향신문 2002)</td></tr>
+        <tr><td class="year">1990년대 후반</td><td>바가지요금 등으로 손님이 끊기고 회사는 60억 원 빚을 짐 (2025년 인터뷰 기사)</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">재창업과 한류</th></tr>
+        <tr><td class="year">2000</td><td>상호를 주식회사 남이섬으로 바꿈</td></tr>
+        <tr><td class="year">2001</td><td>강우현 대표 취임, 재창업 선언. 쓰레기 치우기를 직원·주민·66사단 장병이 3년 동안 함 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2002</td><td>1월 14일~3월 19일 KBS2 겨울연가 방영. 그해 방문객 67만 명 이상 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2005</td><td>방문객 약 167만 명 (한국일보 2006)</td></tr>
+        <tr><td class="year">2006</td><td>3월 1일 나미나라공화국 선포. 송파구와 은행잎 협력 시작 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2008</td><td>일본 손님이 줄고 동남아 손님이 중심. 단풍숲 조성을 2년째 이어 가는 중</td></tr>
+        <tr><td class="year">2010</td><td>11월 짚와이어 개장, 12월 세계 14번째·국내 최초 유니세프 어린이친화공원 선정</td></tr>
+        <tr><td class="year">2011</td><td>이슬람 기도실 마련 (위키백과)</td></tr>
+        <tr><td class="year">2012</td><td>1~10월 외국인 50만 3천 명(105개국), 국내 단일 관광지 최대라고 소개</td></tr>
+        <tr><td class="year">2014</td><td>할랄 인증 음식점 운영 시작</td></tr>
+        <tr><td class="year">2015</td><td>인도 대사관과 인도 문화 축제 시작</td></tr>
+        <tr><td class="year">2016</td><td>외국인 약 130만 명, 122개국 (위키백과)</td></tr>
+        <tr><td class="year">2019</td><td>6월 26일 서울중앙지방법원이 남이섬은 친일재산이 아니라는 판결 (위키백과 서술) <span class="tag">확인 필요</span></td></tr>
+        <tr><td class="year">2024</td><td>7월 31일 국내 최대 민간정원으로 선정</td></tr>
+        <tr><td class="year">2026</td><td>2월 안내 책자에 아랍어가 더해져 11개 언어. 5월 짚와이어 누적 탑승 100만 명 보도. 11월 12일 송파은행나무길에 은행잎 5톤을 깖 <span class="tag">줄기</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-3">시대별 이야기</h3>
+  <h4>조선 전기와 전승: 이름이 먼저 있었던 섬</h4>
+  <p class="col">남이섬이라는 이름은 섬이 관광지가 되기 한참 전에 이미 있었습니다. 남이섬 공식 안내는 정약용이 『천우기행』과 『산수심원기』에서 이 섬을 '남이섬(南怡苫)', '남이서(南怡嶼)'로 적었다고 설명합니다. 이름의 바탕은 1468년 예종 즉위년에 일어난 남이의 옥입니다. 남이는 태종의 외손으로 이시애의 난과 건주야인 정벌에서 공을 세웠고 27세에 공조판서가 되었으나, 예종이 즉위하자 병조판서에서 물러났습니다. 혜성이 나타나자 새 시대의 징조라는 취지로 말한 것을 유자광이 역모라고 고변했고, 남이는 강순 등과 함께 처형되었습니다. 임진왜란 이전에는 난신으로 보았지만, 뒤에는 유자광의 모함으로 억울하게 죽은 영웅이라는 이야기가 야사에서 널리 퍼졌고 순조 때 후손 남공철의 상소로 신원되었습니다. 섬의 돌무더기 전승은 이런 민간의 동정이 쌓여 생긴 이야기로 읽을 수 있습니다. 이 부분은 전설이므로 "전한다"고 말합니다.</p>
+  <h4>댐과 모래섬: 물이 섬을 만들다</h4>
+  <p class="col">남이섬은 원래 섬이 아니라 강가의 구릉이었고, 큰 물이 들 때만 물길이 터지는 땅이었다는 설명이 많습니다. 청평댐이 완성되어 북한강 수위가 높아지면서 영구적인 섬이 되었습니다. 공식 안내와 한국관광공사, 춘천시는 1944년으로 적고, 2002년 경향신문과 세종대왕신문은 1943년으로 적습니다. 해방 뒤 섬은 뽕나무와 땅콩이 자라는 모래땅이었습니다.</p>
+  <h4>민병도의 나무: 황무지를 숲으로</h4>
+  <p class="col">1965년 금융인이자 출판인, 한국은행 제7대 총재를 지낸 민병도가 이 땅을 사들이고 나무를 심기 시작했습니다. 같은 해 그는 돌무더기 주위에 봉분을 쌓고 추모비를 세웠으며 글은 노산 이은상이, 글씨는 일중 김충현이 맡았습니다. 이듬해 경춘관광개발주식회사를 세워 종합 휴양지로 가꾸었고, 1970~80년대에는 수도권 가까운 유원지가 되었습니다. 그러나 행락객이 버린 소주병과 쓰레기가 쌓였고, 1990년대 후반에는 바가지요금 탓에 손님이 줄어 회사는 60억 원 빚을 졌다고 전합니다.</p>
+  <h4>재창업과 한류: 쓰레기에서 정원으로</h4>
+  <p class="col">2001년 강우현 대표가 취임해 '유원지에서 관광지로' 재창업을 선언했고, 직원과 주민, 인근 부대 장병이 3년 동안 섬의 쓰레기를 치웠습니다. 이듬해 1월 KBS2에서 겨울연가가 방영되면서 일본과 동아시아 손님이 몰려왔습니다. 2006년 3월 1일에는 섬 전체를 가상 국가로 꾸민 나미나라공화국을 선포했고, 2008년 무렵 일본 손님이 줄자 단풍나무 숲을 가꿔 동남아 손님을 끌어들였습니다. 이후 무슬림 기도실과 할랄 식당, 여러 언어 안내를 더해 지금은 아시아 전역과 중동 손님까지 맞는 섬이 되었습니다. 겨울연가와 손님의 변화는 3절에서 더 자세히 봅니다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-3"><span class="num">3</span>깊이 읽기</h2>
+  <p class="col">남이섬의 고유한 이야기를 주제별로 나누어 읽습니다. 앞쪽은 1절 질문의 답이 되는 이름과 행정구역, 가운데는 나무와 쓰레기를 다룬 숲의 이야기, 뒤쪽은 나미나라공화국, 겨울연가와 외국인 손님, 춘천 시내와 숫자가 어긋나는 대목입니다.</p>
+
+  <h3 id="s3-1">이름의 전설: 남이 장군은 어디에 있을까</h3>
+  <p class="col">남이섬 공식 안내는 섬 이름이 "북쪽 언덕의 돌무더기에 남이 장군이 묻혀 있다는 오랜 민간전승"에서 자연스럽게 정착했다고 설명합니다. 그런데 이 전승과 실제 묘는 따로 있습니다. 남이 장군의 진묘는 경기도 화성시 비봉면 남전리에 있고, 섬의 묘는 가묘(허묘)입니다. 1965년 민병도가 돌무더기 주위에 봉분을 쌓고 추모비를 세웠고, 추모 글은 노산 이은상, 글씨는 일중 김충현이 맡았습니다. 영어 위키백과는 돌무더기에서 돌을 가져가면 화를 입는다고 믿었다고 적는데, 이는 2차 자료의 서술이므로 "그렇게 전한다"로만 말합니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">구분</th><th scope="col">남이섬의 묘</th><th scope="col">화성의 묘</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">성격</th><td>가묘(허묘). 돌무더기 전승이 바탕</td><td>행정상의 진묘로 소개됨</td></tr>
+        <tr><th scope="row">위치</th><td>섬 북쪽 언덕, 입구 가까이</td><td>경기도 화성시 비봉면 남전리</td></tr>
+        <tr><th scope="row">조성</th><td>1965년 민병도가 봉분과 추모비를 세움</td><td>자료에서 확인하지 못함 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">해설 문장</th><td>"장군은 이 섬에 묻혀 있다고 전하지만, 섬의 묘는 1965년에 쌓은 추모 묘입니다."</td><td>"실제 묘는 경기도 화성에 있다고 안내됩니다."</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">남이 개인의 이야기는 한국민족문화대백과 '남이의 옥' 항목을 기준으로 말합니다. 1468년 예종 즉위년의 옥사로 남이와 강순 등이 처형되었고, 유자광이 남이의 말을 엿듣고 고변한 것이 발단이었습니다. 대백과는 이 사건을 병조판서에서 물러난 남이의 울분에서 비롯된 무인 중심의 반란적 성격으로 보면서, 임진왜란 뒤 일부 야사는 유자광의 모함으로 날조된 옥사로 그렸다고 정리합니다. 관광 해설에서는 "역사 기록은 역모로 처형되었다고 적고, 훗날 억울한 영웅이라는 이야기가 널리 퍼졌다"고 두 층을 구분해 말하면 안전합니다. 사망일을 1468년 10월 27일(음력)로 적는 자료가 있으나 출생 연도는 1441년과 1443년으로 갈려서 숫자로 말하지 않는 편이 좋습니다.</p>
+
+  <h3 id="s3-2">행정구역과 나루터: 춘천 땅, 가평 선착장</h3>
+  <p class="col">외국인 손님이 자주 놀라는 대목입니다. 손님은 "Nami Island is in Gangwon, but we are leaving from Gyeonggi?" 하고 자주 놀랍니다. 확인된 사실만 이어 붙이면 이렇습니다. 섬의 주소는 강원특별자치도 춘천시 남산면 방하리이고, 섬에는 다리가 없습니다. 오마이뉴스는 섬 고유의 매력을 지키려고 다리를 놓지 않았다고 적습니다. 그래서 자동차는 섬에 들어갈 수 없고 손님은 배나 짚와이어를 타야 하는데, 그 탈것을 타는 선착장이 경기도 가평군 가평읍 북한강변로 1024에 있습니다. 춘천시 관광 안내도 "섬은 춘천시 남산면에 속하지만 입구인 선착장은 경기도 가평군에 있다"고 적습니다. 다만 선착장이 가평 쪽에 자리 잡은 까닭을 설명한 자료는 찾지 못했습니다. 그래서 해설에서는 "행정구역은 춘천이고, 배를 타는 나루는 가평입니다. 왜 그런지는 자료가 설명하지 않습니다"까지만 말하고 추측을 덧붙이지 않습니다.</p>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">확인된 답</th><th scope="col">상태</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">섬은 어느 도, 어느 시인가</th><td>강원특별자치도 춘천시 남산면 방하리</td><td>춘천시 안내, 위키백과</td></tr>
+        <tr><th scope="row">배는 어디서 타는가</th><td>경기도 가평군 가평읍 북한강변로 1024</td><td>공식 오시는 길</td></tr>
+        <tr><th scope="row">가평역에서 선착장까지</th><td>약 1.5km, 걸어서 약 20분, 시내버스 10-4번이나 택시로 약 5분</td><td>공식 오시는 길</td></tr>
+        <tr><th scope="row">다리는 왜 없는가</th><td>섬 고유의 매력을 지키려고 놓지 않았다는 서술</td><td>오마이뉴스 2021</td></tr>
+        <tr><th scope="row">선착장이 가평인 이유</th><td>자료에 없음</td><td><span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-3">민병도와 나무의 섬</h3>
+  <p class="col">남이섬 숲의 출발점은 1965년 민병도입니다. 남이섬 공식 안내는 그를 '나무 할아버지'로 소개하며, 한국은행 제7대 총재를 지내고 을유문화사를 창립한 인물로 적습니다. 섬을 사들일 때 이곳은 황무지에 가까운 모래땅이었고, 그는 "푸른 동산 맑은 강은 우리의 재산"이라는 뜻으로 후손을 위한 숲을 가꾸는 데 힘썼다고 합니다. 그가 직접 나무를 심은 길로 공식 안내가 꼽는 곳은 튤립나무길입니다. 잣나무길이나 은행나무길을 그가 직접 심었다고 연결한 자료는 확인하지 못했으므로 "그의 숲 가꾸기 위에 길들이 자랐다"고 말합니다. 공식 안내는 지금 섬에 나무가 약 3만 그루 있다고 하고, 2024년 7월 31일 '국내 최대 민간정원'으로 선정되었다고 알립니다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/nami-metasequoia-snow.jpg" width="1010" height="1515" loading="lazy" alt="눈이 내리는 날, 붉은 갈색 줄기의 키 큰 나무들이 양쪽에 촘촘히 늘어선 길. 가운데 길바닥은 눈으로 덮여 있다">
+      <figcaption>눈 내리는 날의 메타세쿼이아 길. Commons 설명에 'Nami island metasequoia'라고 적혀 있습니다.
+        <span class="credit">사진: Nami Island · CC BY-SA 4.0</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/nami-conifer-lane.jpg" width="1082" height="1920" loading="lazy" alt="곧고 키 큰 침엽수 줄기가 양쪽으로 줄지어 선 흙길. 멀리 사람과 자전거 몇 명이 걸어온다">
+      <figcaption>키 큰 침엽수가 늘어선 길. 섬에는 이런 숲길이 여러 갈래라 사진 속 길 이름은 Commons 설명에 없습니다.
+        <span class="credit">사진: Jocelyndurrey · CC BY-SA 4.0</span></figcaption>
+    </figure>
+  </div>
+  <p class="col">섬의 길은 나무 이름으로 부릅니다. 아래 표는 자료에서 확인한 대표 길입니다. 길이와 나무 수는 자료마다, 해마다 다르니 손님에게는 "대략"이라는 말과 함께 전합니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">길</th><th scope="col">나무</th><th scope="col">알려진 특징</th><th scope="col">근거 자료</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">중앙 잣나무길</th><td>잣나무</td><td>남이나루에서 중앙광장으로 향하는 섬의 중심 길. 박물관, 카페, 식당이 늘어섬. 선착장 옆 잣나무 숲길은 400여m, 수령 50년 안팎(2002년 기사)</td><td>한국관광공사 2019, 경향신문 2002</td></tr>
+        <tr><th scope="row">송파은행나무길</th><td>은행나무</td><td>중앙 십자로에서 직진하는 약 100m 구간. 가을에 바닥을 노란 융단처럼 덮음. 서울 송파구와 2006년부터 협력해 은행잎을 보내 옴</td><td>한국관광공사 2019, The Travel News 2026</td></tr>
+        <tr><th scope="row">메타세쿼이아길</th><td>메타세쿼이아</td><td>겨울연가의 배경. '겨울연가길' 이정표(2002년), 입구에 배우 사진, 옆에 동상</td><td>경향신문 2002, 매일신문 2019</td></tr>
+        <tr><th scope="row">튤립나무길</th><td>튤립나무</td><td>높이 약 30m, 강변을 따라 이어지고 끝에 자작나무. 민병도가 직접 심은 길로 소개됨</td><td>경향신문 2002, 남이섬 공식</td></tr>
+        <tr><th scope="row">강변연인은행나무길</th><td>은행나무</td><td>섬 남쪽 끝 가까이</td><td>한국관광공사 2019, wikitree 2024</td></tr>
+        <tr><th scope="row">단풍 구간</th><td>단풍나무</td><td>백풍밀원, 남이풍원 등 단풍 동산. 2006년 무렵부터 600여 그루를 심어 조성</td><td>한국관광공사 2019, 경향신문 2008</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">은행나무길에는 영화 이야기가 하나 붙습니다. 2002년 경향신문은 길이 100여m의 노란 은행잎 길이 1986년 영화 '겨울나그네'의 촬영지라고 적었습니다. 위키백과는 1960~90년대에 최인호 소설 '겨울 나그네' 촬영지, 강변가요제 개최지로 알려졌다고 소개하는데, 강변가요제는 다른 자료로 확인하지 못해 "위키백과에 따르면"이라고 밝혀 말합니다.</p>
+
+  <h3 id="s3-4">쓰레기에서 정원으로: 재창업의 이야기</h3>
+  <p class="col">1970~80년대 남이섬은 행락객이 버린 소주병과 쓰레기로 몸살을 앓았고, 1990년대 후반에는 바가지요금까지 겹쳐 손님이 끊겼다고 전합니다. 2001년 강우현 대표가 취임해 '유원지에서 관광지로'를 내걸고 쓰레기 치우기를 시작했습니다. 직원과 주민, 가평에 주둔한 66사단 장병이 3년 동안 섬을 치웠다고 오마이뉴스는 적습니다. 이때 생긴 상징이 이슬정원입니다. 옛 원숭이 우리 자리에 행락객이 버린 소주병 약 3,000개와 폐품을 다시 써서 꾸민 정원이고, 병이 대부분 '참이슬'이라 그런 이름이 붙었다고 합니다. 호텔 정관루가 객실마다 예술가가 꾸민 방을 두고 와이파이, TV, 신문을 일부러 없앤 것, 남이장대가 2005년 낙산사 화재와 2006년 수원 화성 서장대 화재에서 나온 폐목재를 기둥으로 쓴 것도 같은 맥락입니다. 이 이야기는 외국인 손님에게 "쓰레기를 치우던 섬이 정원이 되었다"는 한 문장으로 전해도 잘 통합니다.</p>
+
+  <h3 id="s3-5">나미나라공화국: 섬을 하나의 나라로</h3>
+  <p class="col">나미나라공화국은 2006년 3월 1일 선포한 특수 관광지 브랜드입니다. 위키백과는 실제 국가가 된 것은 아니라고 분명히 적습니다. 남이섬 공식 안내는 독립선언문이 북한강 자연 속에 상상과 창조의 자유를 누리는 동화세계를 만든다는 내용이라고 설명하고, "남이섬에서는 모두 나미나라 국민"이라고 선언합니다. 2006년 한국일보는 공식 건국 기념일이 4월 22일이라고 전했습니다. 입국 절차도 놀이입니다. 선착장 매표소가 출입국관리소 콘셉트이고 입장권이 비자 형태이지만, 실제 여권 검사는 없고 우대 요금을 쓸 때만 신분증을 확인할 수 있다고 춘천시 안내는 설명합니다. 손님이 "이 나라는 진짜냐"고 물으면 이 선을 분명히 해 주면 됩니다.</p>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>국기</td><td>섬 위에 뜬 달과 나침반 모양의 별을 담음</td></tr>
+        <tr><td>나라노래</td><td>제목 '하늘의 섬'</td></tr>
+        <tr><td>여권</td><td>기간 안에 입장 횟수 제한 없음. 일반 여권은 1년 유효, 고객센터에서 발급. 국민 여권(평생)은 공로자에게 심사 후 증정</td></tr>
+        <tr><td>화폐 남이통보</td><td>5천 나미, 1천 나미. 원화와 1대 1로 환전</td></tr>
+        <tr><td>나미짜</td><td>중국 운남 지방 상형문자(동파문자 계통)를 바탕으로 한 고유 문자</td></tr>
+        <tr><td>우표</td><td>나미나라 우정국 우체통에 넣으면 세계 어디로든 발송</td></tr>
+        <tr><td>공연·행사</td><td>연 600여 회(공식 소개)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-6">겨울연가와 한류 손님의 변화</h3>
+  <p class="col">겨울연가는 2002년 1월 14일부터 3월 19일까지 KBS2에서 20부작으로 방영되었고, 영어 위키백과에 따르면 촬영 대부분이 남이섬과 서울에서 이뤄졌습니다. 같은 문서는 두 주인공이 처음 입을 맞춘 자리에 동상이 놓였고, 드라마 뒤 섬을 찾는 사람이 약 25만 명에서 65만 명이 넘는 수준으로 늘었다고 적습니다. 한국일보 2006년 기사는 2002년 방문객이 67만 명 이상이었고 2005년에 약 167만 명이었다고 전합니다. 남이섬 공식 소개는 겨울연가 성공 시점을 "2001년 12월"로 적는데 방영 시작은 2002년 1월이어서 연도가 어긋납니다. 본문은 방영 시작인 2002년을 기준으로 씁니다. 일본 방영도 자료에 따라 다릅니다. 영어 위키백과는 NHK가 2004년에 방영했다고 하고, 2008년 경향신문은 "2002년부터 일본에서 방영된" 드라마라고 씁니다.</p>
+  <p class="col">드라마가 불러온 손님은 오래가지 않았다는 점도 같이 알아 둘 대목입니다. 2008년 경향신문에 따르면 3~4년 전에는 일본인이 많았지만 드라마의 인기가 시들면서 줄었고, 그 무렵에는 태국, 말레이시아, 싱가포르, 인도네시아 손님이 대부분이었습니다. 일본인은 메타세쿼이아 숲길을, 동남아 손님은 단풍나무 숲을 주로 찾았다고 합니다. 남이섬은 2년 전부터 단풍나무 600여 그루를 심어 단풍숲을 만들고 문화 행사를 열어 상품을 바꿨습니다. 그 뒤 외국인 수는 가파르게 늘었습니다.</p>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">해</th><th scope="col">외국인 수와 순위</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">2008</th><td>17만 189명</td><td>경향신문 2012</td></tr>
+        <tr><th scope="row">2009</th><td>24만 234명</td><td>경향신문 2012</td></tr>
+        <tr><th scope="row">2010</th><td>33만 2,244명</td><td>경향신문 2012</td></tr>
+        <tr><th scope="row">2011</th><td>41만 9,452명</td><td>경향신문 2012</td></tr>
+        <tr><th scope="row">2012 (1~10월 28일)</th><td>50만 3천 명, 105개국. 태국 16만 4천, 대만 10만 4천, 중국 8만 2천, 말레이시아 4만 4천, 인도네시아 3만 1천, 홍콩 1만 8천, 싱가포르 1만 2천, 일본 1만</td><td>경향신문 2012</td></tr>
+        <tr><th scope="row">2016</th><td>약 130만 명, 122개국. 중국 35만, 대만 18만, 홍콩 15만, 태국 14만, 말레이시아 13만, 베트남 10만, 인도네시아 9만 (2차 자료)</td><td>위키백과, 나무위키 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">2019 무렵</th><td>외국인 약 120만 명 (연 방문객 300만 명 이상)</td><td>매일신문 2019</td></tr>
+        <tr><th scope="row">2025</th><td>국적별 통계 확인 못 함</td><td><span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">2016년 자료에서 말레이시아가 13만 명인데 강원일보 2017은 14만 명이라 적어 1만 명 차이가 납니다. 국적별 순위는 해마다 바뀌고 남이섬이 정기적으로 공개하지 않는 것으로 보여서, 손님에게는 "아시아 전역에서 오고, 해에 따라 1위 나라가 바뀝니다"라고 말합니다.</p>
+
+  <h3 id="s3-7">외국인 응대: 기도실, 할랄, 여러 언어</h3>
+  <p class="col">남이섬은 손님의 출신 나라가 다양한 만큼 응대를 일찍부터 넓혀 왔습니다. 2012년에는 국내 관광지 처음으로 태국어 안내방송을 전담 직원이 하고, 서울 인사동에서 오는 외국인 전용 셔틀버스를 매일 운행한다고 알려졌습니다. 위키백과는 2011년에 이슬람 기도실을 마련했고 2014년부터 할랄 인증 음식점을 운영한다고 적습니다. 2017년 강원일보는 기도실 '무솔라(Musolla)'가 130여 명이 동시에 쓸 수 있고, 안내 책자를 7개 국어로 번역해 두었다고 보도했습니다. 2026년 2월 천지일보는 안내 책자가 한국어를 포함한 11개 언어로 늘었고 새로 아랍어가 더해졌으며, 선착장과 주요 지점에서 여러 언어로 환영 인사를 하고 배에 여러 나라 국기를 건다고 전합니다. 할랄 인증 음식점은 아시안 패밀리 레스토랑 '동문'이고, 방문 안내에는 중앙 그림책놀이터 건물 1층으로 나옵니다. 기도실의 섬 안 위치는 자료에서 찾지 못했습니다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">배려</th><th scope="col">내용</th><th scope="col">시기와 근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">기도실</th><td>무솔라(Musolla). 130여 명 동시 이용</td><td>2011년 마련(위키백과), 2017년 보도(강원일보)</td></tr>
+        <tr><th scope="row">할랄 식당</th><td>아시안 레스토랑 '동문', 공식 할랄 인증. 그림책놀이터 1층</td><td>2014년부터(위키백과), 천지일보 2026</td></tr>
+        <tr><th scope="row">언어</th><td>안내 책자 11개 언어(한국어, 영어, 중국어, 일본어, 베트남어, 말레이·인도네시아어, 태국어, 스페인어, 러시아어, 미얀마어, 아랍어)</td><td>천지일보 2026-02-21</td></tr>
+        <tr><th scope="row">국제 교류</th><td>인도 대사관과 인도 문화 축제, 페루·아랍에미리트·핀란드·말레이시아 대사관의 홍보 행사</td><td>2015년부터(천지일보 2026)</td></tr>
+        <tr><th scope="row">접근성</th><td>경사로, 장애인 화장실, 휠체어·유모차 대여, 수유실, 음성안내, 촉지도</td><td>춘천시 안내</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-8">춘천 시내는 짧게</h3>
+  <p class="col">남이섬 일정에 춘천 시내를 붙이는 손님이 많습니다. 춘천 시내 이야기는 따로 페이지가 생길 수 있어 핵심만 적습니다. 춘천닭갈비는 한국민족문화대백과에 따르면 1960년대 말 선술집에서 닭을 돼지갈비처럼 양념해 숯불에 구워 내던 '닭불고기'에서 시작했다고 전하고, 1970년대에 춘천 명동 뒷골목을 중심으로 휴가 나온 군인과 대학생이 즐겨 찾으며 늘었습니다. 시작 시점은 한국관광공사가 1960년대 초로 보는 등 자료마다 다릅니다. 춘천에서 닭갈비가 발달한 배경으로는 양계업이 성하고 도계장이 많았던 점이 꼽힙니다. 소양강스카이워크는 전체 174m 가운데 156m가 투명 유리길이고 2016년에 열렸다고 소개되지만, 운영 시간과 요금은 비공식 자료뿐이어서 방문 전에 춘천시 안내를 확인해야 합니다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s3-9">자료마다 어긋나는 숫자</h3>
+  <p class="col">남이섬 자료는 숫자가 서로 다른 경우가 많습니다. 해설할 때는 가장 신뢰하는 자료의 숫자 하나를 고르고 "자료에 따라 다릅니다"를 덧붙입니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">자료 A</th><th scope="col">자료 B</th><th scope="col">본문의 선택</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">섬이 된 해</th><td>1944년(공식, 한국관광공사, 춘천시)</td><td>1943년(경향신문 2002, 세종대왕신문)</td><td>1944년, "1943년으로 적는 자료도 있다"</td></tr>
+        <tr><th scope="row">면적</th><td>약 46만㎡(전국매일)</td><td>약 43만㎡(영어 위키백과)</td><td>"약 43만~46만㎡"</td></tr>
+        <tr><th scope="row">둘레</th><td>약 5km(위키백과, 오마이뉴스)</td><td>약 6km(농협 안내 등)</td><td>"약 5km, 6km로 적는 자료도 있다"</td></tr>
+        <tr><th scope="row">겨울연가 성공 시점</th><td>2001년 12월(공식 소개)</td><td>2002년 1~3월 방영(위키백과)</td><td>2002년</td></tr>
+        <tr><th scope="row">일본 방영 시작</th><td>2004년 NHK(영어 위키백과)</td><td>2002년부터(경향신문 2008)</td><td>"자료에 따라"</td></tr>
+        <tr><th scope="row">입장료</th><td>일반 19,000원(공식, 2026)</td><td>일반 16,000원(2024년 기사)</td><td>공식 19,000원</td></tr>
+        <tr><th scope="row">짚와이어 길이</th><td>약 1km 활강(공식)</td><td>남이섬 방향 940m, 자라섬 방향 640m(영어 위키백과, 기사)</td><td>"약 1km"</td></tr>
+        <tr><th scope="row">연 방문객</th><td>연 약 200만 명(공식 소개)</td><td>연 330만 명, 외국인 130만 명(위키백과), 연 300만 명 이상(매일신문)</td><td>"200만~330만 명, 자료에 따라"</td></tr>
+        <tr><th scope="row">남이 출생 연도</th><td>1441년(블로그)</td><td>1443년(위키백과)</td><td>쓰지 않음</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-4"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">손님과 걷는 순서대로 여덟 지점을 잡았습니다. 가평 선착장에서 시작해 배(또는 짚와이어)로 건너고, 섬 북쪽의 남이나루에서 내려 침엽수 길과 남이장군 묘를 보고, 중앙 십자로를 지나 메타세쿼이아길, 이슬정원, 노래박물관으로 이어집니다. 섬 안 배치는 한국관광공사 2019년 기사를 따랐고 시설이 바뀌었을 수 있어 실제 동선은 방문 전에 확인해야 합니다 <span class="tag">확인 필요</span>. 정차 지점마다 보이는 것 하나를 앞 절 이야기에 묶었습니다.</p>
+
+  <h3 id="s4-1">① 가평 선착장 <span class="han">Gapyeong ferry terminal</span></h3>
+  <p class="col">경기도 가평군 가평읍 북한강변로 1024가 남이섬으로 들어가는 나루입니다. 내비게이션에는 '남이섬 매표소'나 '남이섬 선착장'으로 입력합니다. 가평역에서 약 1.5km 떨어져 있어 걸어서 약 20분, 시내버스 10-4번이나 택시로 약 5분 걸립니다. 자동차로 오면 제1~4주차장이 있고 소형 6,000원, 대형 10,000원(12시간)에 이후 한 시간마다 1,000원이며 카드로만 결제합니다. 매표소는 '출입국관리소' 콘셉트로 꾸며져 있고 입장권은 비자 모양이지만 실제 출입국 심사는 없습니다. 입장료에 왕복 선박 탑승료가 들어 있고, 여행사 단체의 가이드는 증빙을 보이면 무료 입장입니다. 20인 이상 일반 입장객은 10% 할인이 됩니다(일반선박 입출도만, 6절).</p>
+  <figure class="portrait">
+    <img src="photos/nami-ferry-landing.jpg" width="1082" height="1920" loading="lazy" alt="뱃머리에 붉은 깃발 여러 개를 단 하얀 배가 돌과 흙이 쌓인 물가 옆에 닿아 있다. 하늘은 파랗고 멀리 낮은 산이 보인다">
+    <figcaption>나루에 닿아 있는 연락선. 지붕 위로 여러 나라 깃발이 보입니다. 어느 쪽 나루인지는 Commons 설명에 없습니다.
+      <span class="credit">사진: Jocelyndurrey · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 선착장에 대어 놓은 배와 그 위의 여러 나라 깃발, 매표소의 입국 심사 콘셉트.</li>
+    <li><strong>이어지는 이야기:</strong> 1절 질문의 답. 주소는 춘천, 나루는 가평(3절 행정구역과 나루터). 입국 심사는 놀이라는 점(3절 나미나라공화국).</li>
+    <li><strong>다음 자리로:</strong> "이제 배를 탑니다. 5분 동안 강 위에서 섬이 어떻게 생겼는지 보세요. 다리가 없는 데에는 이유가 있다고 합니다."</li>
+  </ul>
+
+  <h3 id="s4-2">② 연락선과 하늘길 <span class="han">Ferry and zip wire</span></h3>
+  <p class="col">배는 일반 선박으로 약 5분이 걸립니다. 공식 안내 기준으로 섬에 도착하는 첫 배는 08:00, 막배는 21:00이고 섬에서 나오는 첫 배는 08:05, 막배는 21:05입니다. 08:00~09:00는 30분 간격, 09:00~18:00는 10~20분 간격, 18:00~21:00는 30분 간격입니다. 2026년 가을(9/18~11/22)에는 첫 배가 07:30이고 금·토·일·공휴일 막배가 21:30입니다. 모터보트는 09:00~18:00에 4~11월 시즌제로 2명 이상이면 출발하며 한 척에 최대 5명이 탑니다.</p>
+  <p class="col">또 하나의 길은 짚와이어입니다. 가평 쪽 80m 타워에서 섬을 향해 약 1km를 활강하며 섬으로 들어갈 때만 탈 수 있고, 나올 때는 배를 이용합니다. 패밀리코스(섬 방향) 55,000원, 어드벤처코스(자라섬 방향 활강 뒤 모터보트로 입도) 58,000원이며 나오는 배삯이 포함됩니다. 키 140~200cm, 몸무게 45~120kg 조건이 있고 날씨에 따라 제한됩니다(공식, 6절). 2010년 11월에 열었고 2026년 5월 누적 탑승이 100만 명을 넘었다고 보도되었습니다.</p>
+  <figure>
+    <img src="photos/nami-tower-from-ferry.jpg" width="1920" height="1081" loading="lazy" alt="배 뒤로 흰 물결이 이어진 북한강 위로 푸른 하늘과 구름이 펼쳐지고, 강가 언덕 너머에 가늘고 높은 탑이 하나 서 있다">
+    <figcaption>배 뒤에서 본 북한강. 먼 강가에 높은 탑이 보입니다. Commons 설명은 '배에서 북쪽을 바라본 모습'이고, 짚와이어 타워가 섬 북쪽에 있다는 설명과 같은 방향입니다.
+      <span class="credit">사진: Jocelyndurrey · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 뱃길 양쪽의 산과 강물, 멀리 서 있는 높은 탑.</li>
+    <li><strong>이어지는 이야기:</strong> 1944년 청평댐이 물을 가둬 만든 호수 같은 강(2절 전환점), 다리를 놓지 않은 섬(3절 행정구역과 나루터).</li>
+    <li><strong>다음 자리로:</strong> "내리면 키 큰 나무 길이 시작됩니다. 이 숲은 60년 전만 해도 모래땅이었습니다."</li>
+  </ul>
+
+  <h3 id="s4-3">③ 남이나루와 침엽수 길 <span class="han">Pier and pine lane</span></h3>
+  <p class="col">배에서 내리면 남이나루입니다. 중앙 잣나무길이 남이나루에서 중앙광장으로 향하는 섬의 중심 길로, 섬 가운데를 관통하고 박물관과 카페, 식당이 늘어서 있습니다. 2002년 경향신문은 선착장 옆 잣나무 숲길이 400여m이고 수령 50년 안팎의 잣나무가 일직선으로 서 있다고 적었습니다. 연인이 많이 찾아 '사랑의 오솔길'로도 불렸다고 합니다. 이 숲의 뼈대는 1965년 민병도가 나무를 심기 시작한 데서 출발합니다. 사진 속 길은 이 중심 길의 분위기를 보여 주는 침엽수 길이며, 사진에 보이는 나무의 종류까지는 Commons 설명에 없습니다.</p>
+  <figure class="portrait">
+    <img src="photos/nami-pine-lane.jpg" width="1082" height="1920" loading="lazy" alt="키 큰 침엽수가 양쪽에 늘어선 넓은 흙길. 사람들이 걷고 자전거 한 대가 지나가며, 나무 사이에 흰 둥근 장식이 걸려 있다">
+    <figcaption>키 큰 침엽수가 늘어선 섬의 길. 사람과 자전거가 함께 다닙니다.
+      <span class="credit">사진: Jocelyndurrey · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 하늘을 가릴 만큼 자란 침엽수 줄기와 그 사이를 걷거나 자전거로 다니는 사람들.</li>
+    <li><strong>이어지는 이야기:</strong> 1965년 민병도의 나무 심기와 모래섬의 과거(3절 민병도와 나무의 섬).</li>
+    <li><strong>다음 자리로:</strong> "이 길 북쪽 언덕에 이 섬 이름이 된 장군의 묘가 있습니다. 먼저 그 이야기를 하고 가겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-4">④ 남이장군 묘 <span class="han">General Nami's tomb</span></h3>
+  <p class="col">섬 북쪽, 입구에서 가까운 언덕에 남이장군 묘가 있습니다. 둥근 봉분과 석인, 돌기둥을 갖춘 모습이지만 실제 묘는 경기도 화성시 비봉면 남전리에 있고, 이곳은 1965년 민병도가 돌무더기 주위에 봉분을 쌓고 추모비를 세운 가묘입니다. 추모 글은 노산 이은상이 짓고 글씨는 일중 김충현이 썼습니다. 이 사진의 봉분은 같은 Commons 분류의 'Tomb of General Nam Yi' 사진과 석인상, 담 모양이 같아 같은 묘역으로 판단했습니다. 해설의 핵심은 "이름의 주인은 이 섬에 없지만 그 이름이 섬을 부르는 말이 되었다"는 것입니다. 사건 설명은 3절의 두 층, 곧 "기록은 역모 처형, 훗날 이야기는 억울한 영웅"으로 합니다.</p>
+  <figure>
+    <img src="photos/nami-general-tomb.jpg" width="1920" height="1081" loading="lazy" alt="잔디 마당 가운데에 풀이 덮인 둥근 봉분과 앞쪽 돌 상석이 있고, 왼쪽에는 돌기둥과 사람 모양 석상이 서 있다. 뒤로 기와를 올린 낮은 담과 소나무가 보인다">
+    <figcaption>남이장군 묘. 둥근 봉분과 석인, 돌기둥이 있는 묘역입니다.
+      <span class="credit">사진: Jocelyndurrey · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 봉분, 앞의 돌 상석, 석인과 돌기둥, 기와 올린 담.</li>
+    <li><strong>이어지는 이야기:</strong> 1468년 남이의 옥, 유자광의 고변, 후대의 신원(2절 연표, 3절 이름의 전설). 섬의 묘는 가묘이고 진묘는 화성(3절 표).</li>
+    <li><strong>다음 자리로:</strong> "이제 섬 한가운데 십자로로 갑니다. 여기서부터 길마다 이름과 이야기가 다릅니다."</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 십자로와 송파은행나무길 <span class="han">Crossroads and Songpa ginkgo lane</span></h3>
+  <p class="col">한국관광공사 2019년 기사에 따르면 중앙잣나무길이 끝나는 십자로에서 직진하면 송파은행나무길, 서쪽은 메타세쿼이아길, 동쪽은 산딸나무길입니다. 호텔 정관루를 포함한 주요 시설이 이 주변에 몰려 있다고 합니다. 송파은행나무길은 약 100m로, 가을이면 바닥을 노란 융단처럼 덮습니다. 2006년부터 서울 송파구와 협력해 은행잎을 보내 오고 있고, 2026년 11월 12일에는 송파구가 수거한 은행잎 5톤을 2.5톤 트럭 두 대로 실어 와 구청 환경공무관과 남이섬 직원 20여 명이 길에 깔았다고 The Travel News가 전했습니다. 가을의 노란 길이 송파구가 모아 보낸 은행잎을 사람이 깔아 만든 황금길이라는 점을 알려 주면 외국인 손님도 흥미로워합니다. 섬 전체 은행나무는 약 2,000그루라는 보도도 있습니다(검색 요약).</p>
+  <p class="col">이 지점의 사진은 은행나무길 자체가 아니라, 섬 안 마당 한쪽의 모습입니다. Commons에서 은행나무길 사진은 찾지 못했고(찾아본 곳은 'Category:Namiseom'과 검색어 'Nami Island ginkgo'), 사진 속 마당의 위치도 설명이 없어 이 지점의 대표 사진으로만 둡니다.</p>
+  <figure>
+    <img src="photos/nami-plaza.jpg" width="1920" height="1081" loading="lazy" alt="모래가 깔린 넓은 마당에 붉은 줄기의 큰 소나무가 가지를 펼쳤고, 그 뒤로 사람들과 기와지붕을 올린 가게 건물이 보인다">
+    <figcaption>섬 안의 넓은 마당과 붉은 줄기의 큰 소나무. 위치는 Commons 설명에 없습니다.
+      <span class="credit">사진: Jocelyndurrey · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 마당에 모인 손님들, 가게와 한옥풍 지붕, 붉은 소나무. 가을에는 은행잎 길.</li>
+    <li><strong>이어지는 이야기:</strong> 2006년 송파구 협력과 2026년 은행잎 5톤(2절 연표, 3절 나무의 길 표). 1986년 영화 겨울나그네의 은행나무길(3절).</li>
+    <li><strong>다음 자리로:</strong> "서쪽으로 꺾으면 한류가 시작된 길이 나옵니다. 여기서 사진을 찍는 손님이 가장 많습니다."</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 메타세쿼이아길과 겨울연가 <span class="han">Metasequoia lane and Winter Sonata</span></h3>
+  <p class="col">남이섬에서 가장 상징적인 장소로 꼽히는 길입니다. 키 큰 메타세쿼이아가 양쪽에 촘촘히 서서 위가 거의 맞닿고, 길옆에 겨울연가 주인공 배용준과 최지우의 동상이 있으며, 입구에는 두 배우의 사진이 걸려 있습니다. 2002년 경향신문은 이 길에 '겨울연가길' 이정표가 있고 중화권 손님이 많이 찾는다고 적었습니다. 영어 위키백과는 주인공이 처음 입을 맞춘 자리에 동상이 놓였다고 설명합니다. 사진은 눈이 쌓인 겨울의 같은 숲으로, 소원을 비는 조약돌 팻말과 드라마 사진 액자, 자전거가 걸린 나무 그루터기가 보입니다. 2008년 경향신문은 일본 손님이 이 길을, 동남아 손님은 단풍숲을 주로 찾는다고 보도했습니다.</p>
+  <figure>
+    <img src="photos/nami-winter-sonata.jpg" width="1920" height="1440" loading="lazy" alt="눈 덮인 숲 마당에 '소원의 조약돌'이라고 적힌 팻말과 쌓인 조약돌, 사진 액자, 자전거가 걸린 나무 그루터기가 있고 뒤로 키 큰 나무가 줄지어 서 있다">
+    <figcaption>겨울의 메타세쿼이아 숲 옆 마당. 소원의 조약돌과 자전거가 걸린 그루터기가 보입니다.
+      <span class="credit">사진: Penmerahpenbiru · CC BY 3.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 줄지어 선 키 큰 나무, 소원의 조약돌, 드라마 사진 액자, 자전거. 동상은 이 사진에 보이지 않습니다.</li>
+    <li><strong>이어지는 이야기:</strong> 2002년 방영, 2005년 167만 명, 2008년 일본에서 동남아로 바뀐 손님(2절 연표, 3절 겨울연가와 한류 손님의 변화).</li>
+    <li><strong>다음 자리로:</strong> "한류로 손님이 늘기 전에 이 섬은 쓰레기로 몸살을 앓았습니다. 그 흔적을 정원으로 바꾼 곳이 있습니다."</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 이슬정원과 무슬림 배려 <span class="han">Dew garden and halal service</span></h3>
+  <p class="col">이슬정원은 옛 원숭이 우리 자리에 행락객이 버린 소주병 약 3,000개와 폐품을 다시 써서 만든 정원입니다. 병이 대부분 '참이슬'이라 이슬정원이라 불렀다고 오마이뉴스는 적습니다. 2001년 이후 쓰레기 치우기에서 시작한 재창업의 상징으로 설명합니다. 이슬정원 앞에서는 재창업 이야기를 하고, 이어서 외국인 응대 이야기를 합니다. 할랄 인증 식당 '동문'은 중앙 그림책놀이터 건물 1층에 있다고 안내되고, 무슬림 기도실 무솔라는 130여 명이 동시에 쓸 수 있습니다. 기도실의 섬 안 위치는 자료에서 찾지 못해 안내소에 확인해야 합니다 <span class="tag">확인 필요</span>. 정관루는 예술가들이 객실을 하나씩 꾸미고 와이파이, TV, 신문을 없앤 호텔로, 정관루 리셉션센터(한옥) 주변에 선사시대 움막집과 삼층석탑이 있다는 안내도 있습니다.</p>
+  <figure>
+    <img src="photos/nami-dew-garden.jpg" width="1920" height="1440" loading="lazy" alt="돌담 앞 작은 연못 가에 옹기와 흰 항아리가 놓여 있고 '이슬정원'이라고 쓴 팻말이 보인다. 뒤로 숲 속에서 분수가 솟는다">
+    <figcaption>이슬정원. 물 고인 연못 둘레에 옹기와 항아리가 놓여 있습니다.
+      <span class="credit">사진: Rpipes3002 · CC BY-SA 3.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 이슬정원 팻말, 옹기와 항아리, 연못과 분수.</li>
+    <li><strong>이어지는 이야기:</strong> 소주병과 쓰레기에서 정원으로(3절 쓰레기에서 정원으로), 2011년 기도실과 2014년 할랄 식당, 11개 언어(3절 외국인 응대).</li>
+    <li><strong>다음 자리로:</strong> "섬에는 음악을 모은 건물도 있습니다. 한 곳만 더 보고 돌아가는 배를 타겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-8">⑧ 노래박물관과 나가는 길 <span class="han">Song Island and the way out</span></h3>
+  <p class="col">노래박물관은 섬 안의 여러 문화 공간 가운데 하나입니다. 사진 속 건물 앞 안내판에 'SONG ISLAND'가 보이고 현수막에 '50년'이라는 글자가 읽힙니다. 섬에는 이 밖에 세계민족악기전시관, 평화랑, 나미콩쿠르 갤러리, 공예원, 안데르센 그림책센터가 있고, 연 600여 회의 공연과 행사가 열린다고 공식 소개는 설명합니다. 나가는 배는 섬에서 08:05에 첫 배, 21:05에 막배가 있습니다. 2021년 오마이뉴스는 숙박객이 아니면 해가 지기 전에 섬을 떠나야 한다고 적었지만 지금 공식 막배는 21:05이므로 마지막 배 시간은 방문 전에 확인합니다 <span class="tag">확인 필요</span>. 짚와이어는 나올 때 쓸 수 없고 배만 타야 한다는 점을 손님이 입도할 때 미리 알려 줍니다.</p>
+  <figure>
+    <img src="photos/nami-song-museum.jpg" width="1920" height="1081" loading="lazy" alt="푸른 하늘 아래 검은 외벽의 현대식 건물과 앞쪽 덩굴 시렁이 있고, 입구 안내판에 'SONG ISLAND'라고 적혀 있다. 건물에 큰 현수막이 걸려 있다">
+    <figcaption>노래박물관 건물. 안내판에 'SONG ISLAND'가 적혀 있습니다.
+      <span class="credit">사진: Jocelyndurrey · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 검은 외벽의 박물관 건물, 덩굴 시렁, 'SONG ISLAND' 안내판.</li>
+    <li><strong>이어지는 이야기:</strong> 연 600여 회의 공연·행사, 문화예술의 섬이라는 2001년 재창업의 방향(2절, 3절).</li>
+    <li><strong>마무리 말:</strong> "전설 속 장군의 이름, 댐이 만든 섬, 한 사람이 심은 나무, 드라마 한 편과 한 나라의 상상이 합쳐진 섬이었습니다. 이제 나가는 배를 탑니다. 짚와이어는 들어올 때만 탈 수 있었습니다."</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-5"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 "북한강 가의 언덕이던 남이섬은 어떻게 섬이 되었고, 어떻게 여러 나라 깃발을 단 배로 외국인 손님이 줄지어 건너는 곳이 되었을까요?"에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 봅니다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>1944년(자료에 따라 1943년) 청평댐이 북한강 물을 가두면서 강가의 구릉이 섬이 되었습니다. 1965년 민병도가 섬을 사서 나무를 심기 시작해 지금의 숲길이 생겼고, 2002년 「겨울연가」가 메타세쿼이아길에서 촬영되면서 일본과 동남아 손님이 몰려왔습니다. 2006년에는 섬을 '나미나라공화국'이라는 상상의 나라로 꾸며 매표소는 출입국관리소처럼, 입장권은 비자처럼 꾸몄고 배에는 여러 나라 깃발이 걸렸습니다. 섬에는 다리가 없어서 손님은 경기도 가평의 선착장에서 배나 짚와이어로 건넙니다. 섬의 행정구역은 강원특별자치도 춘천시입니다. (근거: 1절 개요, 2절 전환점, 3절 행정구역과 나루터, 4절 ①·⑥)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>"여러분, 뒤로 보이는 배가 남이섬으로 가는 배입니다. 그런데 이 섬은 강원도 춘천 땅이고, 우리가 배를 타는 곳은 경기도 가평입니다. 섬 이름은 조선 시대 남이 장군에서 따왔다고 하는데, 장군의 진짜 묘는 다른 곳에 있습니다. 이 섬이 어떻게 섬이 되었는지, 한 사람이 어떻게 나무를 심었는지, 그리고 드라마 겨울연가가 이 섬을 어떻게 아시아에 알렸는지 두어 시간 걸으며 들려드리겠습니다. 배에서 내리면 이 나라의 입국 심사를 통과한 것으로 하겠습니다."</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어집니다.</p>
+  <div class="terms-box col">
+    <p>"남이섬은 북한강 한가운데 떠 있는 섬입니다. 행정구역은 춘천이지만 배는 가평에서 탑니다. 섬에는 다리가 없습니다. 1944년 청평댐이 강물을 가두면서 이곳이 섬이 되었다고 전합니다. <span class="tag">줄일 때 생략</span> 1943년으로 적은 자료도 있습니다.</p>
+    <p>이름은 남이 장군에서 나왔습니다. 1468년 역모로 처형된 무장인데, 이 섬 북쪽 돌무더기에 묻혔다는 이야기가 전해집니다. 하지만 장군의 실제 묘는 경기도 화성에 있고 섬의 묘는 1965년에 쌓은 추모 묘입니다. <span class="tag">줄일 때 생략</span> 기록은 역모로 처형되었다고 하고, 훗날 억울한 영웅이라는 이야기가 널리 퍼졌습니다.</p>
+    <p>1965년 민병도라는 분이 모래땅이던 이 섬을 사서 나무를 심기 시작했습니다. 한국은행 총재를 지낸 분입니다. 지금 보시는 키 큰 나무 길의 바탕이 그때 심은 숲입니다. <span class="tag">줄일 때 생략</span> 그 뒤 유원지가 되어 쓰레기로 몸살을 앓기도 했고, 2001년부터 쓰레기를 치우며 정원으로 다시 만들었습니다.</p>
+    <p>2002년 드라마 겨울연가가 이 섬에서 찍혀 일본과 동아시아 손님이 몰려왔습니다. 저 길이 메타세쿼이아길입니다. 지금은 태국, 대만, 중국, 말레이시아, 베트남 같은 동남아와 아시아 전역에서 연간 100만 명이 넘는 외국인이 온다고 소개됩니다. <span class="tag">줄일 때 생략</span> 2006년 3월 1일에는 섬을 하나의 나라처럼 꾸민 나미나라공화국을 선포해서, 화폐도 여권도 우표도 있습니다. 물론 진짜 나라는 아닙니다.</p>
+    <p>무슬림 손님을 위한 기도실과 할랄 식당도 있고, 안내 책자는 열한 개 언어로 나와 있습니다. 이제 이 섬의 길을 하나씩 걸어 보겠습니다."</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답의 뼈대</th><th scope="col">꼬리 질문과 답</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">남이섬은 강원도인가요, 경기도인가요?</th><td>행정구역은 강원특별자치도 춘천시입니다. 배는 경기도 가평에서 탑니다.</td><td>왜 가평에서 타나요? 자료가 이유를 설명하지 않습니다. 다리가 없어 배로 들어간다는 것만 확인됩니다.</td><td>1절, 3절</td></tr>
+        <tr><th scope="row">남이 장군이 이 섬에 묻혔나요?</th><td>묻혔다는 전승이 있지만 섬의 묘는 1965년에 쌓은 가묘입니다. 실제 묘는 경기도 화성에 있다고 안내됩니다.</td><td>장군은 어떤 사람인가요? 1468년 역모로 처형된 조선 전기 무장입니다. 후대에 억울한 죽음이라는 이야기가 퍼졌습니다.</td><td>3절, 4절 ④</td></tr>
+        <tr><th scope="row">이 섬은 원래 섬이었나요?</th><td>아닙니다. 청평댐이 물을 가두며 섬이 되었습니다. 1944년으로 적는 자료가 많습니다.</td><td>해방 뒤에는 어땠나요? 뽕나무와 땅콩이 자라던 모래섬이었습니다.</td><td>2절</td></tr>
+        <tr><th scope="row">나무는 누가 심었나요?</th><td>1965년 민병도가 섬을 사서 심기 시작했습니다. 지금 약 3만 그루가 있습니다.</td><td>민병도는 누구인가요? 한국은행 제7대 총재를 지내고 출판사 을유문화사를 창립한 인물입니다.</td><td>3절</td></tr>
+        <tr><th scope="row">나미나라공화국은 진짜 나라인가요?</th><td>아닙니다. 2006년 3월 1일 선포한 관광 브랜드이고 입국 심사도 놀이입니다.</td><td>돈은 정말 쓰나요? 남이통보는 원화와 1대 1로 환전해 섬 안에서 쓰는 화폐로 소개됩니다.</td><td>3절</td></tr>
+        <tr><th scope="row">겨울연가는 어디서 찍었나요?</th><td>대부분 남이섬과 서울에서 찍었다고 알려져 있습니다. 메타세쿼이아길이 가장 유명합니다.</td><td>언제 방영했나요? 2002년 1~3월 KBS2입니다. 일본 방영 시기는 자료마다 다릅니다.</td><td>3절, 4절 ⑥</td></tr>
+        <tr><th scope="row">입장료에 배삯이 들어 있나요?</th><td>네, 왕복 선박 탑승료가 포함됩니다. 일반 19,000원입니다.</td><td>가이드는 무료인가요? 여행사 단체의 가이드는 증빙을 보이면 무료 입장입니다.</td><td>6절</td></tr>
+        <tr><th scope="row">무슬림 손님은 어디서 식사하나요?</th><td>할랄 인증 식당 '동문'이 중앙 그림책놀이터 1층에 있다고 안내됩니다.</td><td>기도실은요? 무솔라가 있고 130여 명이 쓸 수 있으나 섬 안 위치는 확인이 필요합니다.</td><td>3절, 4절 ⑦</td></tr>
+        <tr><th scope="row">짚와이어로 나올 수도 있나요?</th><td>아닙니다. 들어갈 때만 타고 나올 때는 배를 탑니다.</td><td>얼마인가요? 패밀리코스 55,000원, 어드벤처코스 58,000원이며 나오는 배삯이 포함됩니다.</td><td>4절 ②, 6절</td></tr>
+        <tr><th scope="row">어느 계절이 좋은가요?</th><td>단풍은 10월 말~11월 초 절정이라고 소개됩니다. 겨울에는 눈 덮인 메타세쿼이아길이 사진 명소입니다.</td><td>아침이 좋은가요? 이른 아침에는 강 안개가 끼고 8시쯤이면 걷힙니다. 아침에는 기온이 낮습니다.</td><td>4절, 6절</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">부산 비교는 이 곳과 짝지을 만한 근거 자료를 찾지 못해 넣지 않았습니다. 부산과 견주는 말은 부산 자료에서 따로 확인한 사실만 씁니다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-6"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">부산에서 가는 길과 걸리는 시간</h3>
+  <p class="col">부산에서 직접 가는 시간은 자료로 확인하지 못했습니다. 수도권(서울) 구간만 남이섬 공식 안내에서 확인했습니다. 부산에서 서울(용산 또는 청량리)까지 열차는 코레일에서 조회해야 합니다 <span class="tag">확인 필요</span>. 다음 표의 수치는 모두 공식 안내 기준입니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">구간</th><th scope="col">수단과 시간</th><th scope="col">확인처</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">부산 → 서울(용산·청량리)</th><td>열차 시간과 요금은 이 자료에서 확인하지 못함 <span class="tag">확인 필요</span></td><td>코레일(korail.com)</td></tr>
+        <tr><th scope="row">용산 → 가평역</th><td>ITX-청춘 약 60분</td><td>남이섬 공식 오시는 길</td></tr>
+        <tr><th scope="row">청량리 → 가평역</th><td>ITX-청춘 약 42분</td><td>남이섬 공식 오시는 길</td></tr>
+        <tr><th scope="row">상봉 → 가평역</th><td>경춘선 약 50분</td><td>남이섬 공식 오시는 길</td></tr>
+        <tr><th scope="row">가평역 → 선착장</th><td>약 1.5km. 도보 약 20분, 10-4번 시내버스나 택시 약 5분</td><td>남이섬 공식 오시는 길</td></tr>
+        <tr><th scope="row">서울 직행 셔틀</th><td>홍대입구 9:00, 명동 9:40, 동대문 9:50 출발, 남이섬 출발 16:30 (Ktourstory 운영, 개인 손님용)</td><td>남이섬 공식 오시는 길 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">대형 버스</th><td>주차장 제1~4번, 대형 10,000원(12시간)</td><td>남이섬 공식 오시는 길</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">예정 시간과 20분 단축</h3>
+  <p class="col">섬을 서너 시간에 돌 수 있다는 소개가 있고, 추천 관람 시간을 2~3시간으로 적은 기사도 있습니다. 가평 선착장 도착부터 나가는 배 승선까지 섬 안 150분을 예정 시간으로 가정하고, 일정이 밀려 130분만 남은 경우를 함께 준비합니다. 시간 배분은 가정이며 현장에서 다시 잽니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">예정 150분(가정)</th><th scope="col">20분 단축, 130분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>③ 15분, ④ 15분, ⑤ 15분, ⑥ 30분, ⑦ 20분, ⑧ 20분, 이동 25분, 자유 시간 10분</td><td>③ 10분, ④ 10분, ⑤ 10분, ⑥ 30분, ⑦ 15분, ⑧ 생략하고 배 타러 이동, 이동 25분, 자유 시간 없음</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>① 선착장 대기 줄에서 30초 도입, ③ 남이나루에서 3분 해설</td><td>① 선착장에서 30초 도입, 3분 해설은 '줄일 때 생략'을 뺀 버전</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음) 시간이 남으면 소주병 이슬정원과 외국인 응대 이야기를 더 길게</td><td>남이 장군의 옥사 세부(유자광 고변), 나미나라 화폐·우표, 송파 은행잎 5톤, 정관루 이야기, 노래박물관</td></tr>
+        <tr><th scope="row">반드시 남길 것</th><td>1절 질문의 답, 겨울연가 메타세쿼이아길</td><td>1절 질문의 답, 가묘 이야기, 겨울연가 메타세쿼이아길</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">고를 이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">한류·드라마 팬</th><td>⑥</td><td>2002년 겨울연가, 동상과 입구 사진, 첫 입맞춤 자리 동상, 일본·동남아 손님의 변화</td></tr>
+        <tr><th scope="row">역사·전설</th><td>④</td><td>1468년 남이의 옥, 가묘와 진묘, 기록과 야사의 두 층</td></tr>
+        <tr><th scope="row">자연·사진</th><td>③ ⑤ ⑥</td><td>사계절의 나무 길, 가을 단풍과 송파은행나무길, 겨울 눈 덮인 메타세쿼이아길</td></tr>
+        <tr><th scope="row">환경·재활용</th><td>⑦</td><td>소주병 약 3,000개로 만든 이슬정원, 폐목재로 지은 남이장대, 3년의 쓰레기 치우기</td></tr>
+        <tr><th scope="row">무슬림 손님</th><td>⑦ 근처의 식당과 기도실</td><td>할랄 인증 식당 동문, 무솔라, 아랍어 포함 11개 언어 안내</td></tr>
+        <tr><th scope="row">가족·어린이</th><td>⑧ 근처</td><td>유니세프 어린이친화공원(2010), 그림책놀이터, 국제 어린이 도서관, 동물(공작, 토끼, 다람쥐)</td></tr>
+        <tr><th scope="row">액티비티</th><td>② 선착장 타워</td><td>짚와이어(들어갈 때만), 모험의숲 트리고, 자전거</td></tr>
+        <tr><th scope="row">음악·문화</th><td>⑧</td><td>노래박물관, 세계민족악기전시관, 연 600여 회 공연과 행사</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-4">하차·대기·재집결과 날씨 대안</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">상태</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">단체 버스 하차·주차</th><td>제1~4주차장. 하차 위치는 별도로 안내되지 않음</td><td><span class="tag">확인 필요</span> 남이섬 단체 문의 031-580-8114</td></tr>
+        <tr><th scope="row">대기·재집결</th><td>섬 안 재집결은 노래박물관 앞이나 남이나루처럼 찾기 쉬운 곳을 정해 사진으로 보여 줍니다. 후보일 뿐입니다</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">우천</th><td>실내 대안: 노래박물관, 세계민족악기전시관, 안데르센 그림책센터, 그림책놀이터와 국제 어린이 도서관. 짚와이어와 모터보트는 날씨 제한이 있음</td><td>각 시설 운영은 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">혼잡</th><td>선착장 주변은 낮에 붐비고 상업시설이 많음(2021). 단풍철은 첫 배가 07:30으로 당겨짐</td><td>혼잡 정도는 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">계절</th><td>단풍 절정 10월 말~11월 초(2019). 이른 아침에는 강 안개, 8시쯤 걷힘. 여름 7/17~8/23 금·토·공휴일 전날 막배 21:30</td><td>공식 선박 안내</td></tr>
+        <tr><th scope="row">화장실·식사</th><td>섬 안 식당과 카페(공식 누리집의 레스토랑·카페 메뉴), 할랄 식당 동문. 선착장 주변 식당가와 가평 닭갈비집이 있음(2019). 화장실 위치는 확인하지 못함</td><td><span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">소요 시간</th><td>섬은 서너 시간이면 다 보는 크기(2019). 추천 2~3시간(2026 기사)</td><td>일정 가정은 위 표</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-5">운영시간·휴무·요금·예약</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">운영시간·휴무</th><td>연중무휴 365일 입장. 배는 도착 기준 첫 배 08:00, 막배 21:00, 나오는 배 08:05~21:05. 가을(9/18~11/22) 첫 배 07:30, 금·토·일·공휴일 막배 21:30</td><td>남이섬 공식 이용요금·선박 안내(namisum.com/276, /275)</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">입장료</th><td>일반 19,000원, 우대(중·고생, 70세 이상 등) 16,000원, 특별우대(36개월~초등생) 13,000원. 왕복 선박 포함. 36개월 미만 무료 보호자 동반</td><td>남이섬 공식 이용요금</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">모터보트</th><td>입도 모터보트·출도 일반선박 29,000원 등. 09:00~18:00, 2명 이상, 최대 5명, 4~11월경</td><td>남이섬 공식 이용요금·선박 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">단체 혜택</th><td>20인 이상 일반 입장객 10% 할인, 여행사 단체 가이드 무료(증빙 필요), 초·중·고 단체 인솔자 최초 20인당 1인. 모두 일반선박 입출도에만 적용</td><td>남이섬 공식 이용요금</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">짚와이어</th><td>패밀리 55,000원, 어드벤처 58,000원, 09:00~18:00, 키 140~200cm, 45~120kg, 입도만 가능. 예약은 공식 누리집 링크</td><td>남이섬 공식 공중 액티비티(namisum.com/288), 문의 031-582-8091</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">주차</th><td>소형 6,000원, 대형 10,000원(12시간), 이후 시간당 1,000원, 카드만</td><td>남이섬 공식 오시는 길</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">예약</th><td>입장 자체는 예약 없이 가능한지 공식 문구가 명확하지 않고 온라인 예약 메뉴가 있음. 단체는 MICE 문의 창구가 있음 <span class="tag">확인 필요</span></td><td>남이섬 공식 누리집(namisum.com/51, /54)</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">기상 운휴·제한</th><td>짚와이어·모터보트는 기상에 따라 제한. 일반 연락선 운휴 기준은 확인하지 못함 <span class="tag">확인 필요</span></td><td>남이섬 공식 문의 031-580-8114</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">기도실 위치</th><td>섬 안 위치는 자료에서 확인하지 못함 <span class="tag">확인 필요</span></td><td>남이섬 안내소·공식 문의</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">소양강스카이워크(춘천 시내)</th><td>비공식 자료에는 입장료 2,000원(상품권 환급), 화요일 휴무로 나옴 <span class="tag">확인 필요</span></td><td>춘천시 공식 안내</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-7"><span class="num">7</span>영어 용어</h2>
+  <p class="col">공식 영문 명칭이 있는 것은 그것을 썼습니다(Nami Island, Naminara Republic, UNICEF Child Friendly Park). 나머지는 안내 현장에서 쓰기 쉬운 표현입니다.</p>
+  <h3 id="s7-1">섬과 물길</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>남이섬</td><td>Nami Island</td></tr>
+        <tr><td>나미나라공화국</td><td>Naminara Republic</td></tr>
+        <tr><td>북한강</td><td>North Han River (Bukhangang)</td></tr>
+        <tr><td>청평호</td><td>Cheongpyeong Lake</td></tr>
+        <tr><td>청평댐</td><td>Cheongpyeong Dam</td></tr>
+        <tr><td>내륙의 섬</td><td>inland river island</td></tr>
+        <tr><td>선착장</td><td>ferry terminal</td></tr>
+        <tr><td>연락선</td><td>ferry</td></tr>
+        <tr><td>모터보트</td><td>motorboat</td></tr>
+        <tr><td>짚와이어</td><td>zip wire</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-2">남이 장군과 역사</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>남이 장군</td><td>General Nam Yi</td></tr>
+        <tr><td>역모</td><td>treason</td></tr>
+        <tr><td>가묘</td><td>symbolic tomb (the real tomb is elsewhere)</td></tr>
+        <tr><td>진묘</td><td>actual tomb</td></tr>
+        <tr><td>봉분</td><td>grave mound</td></tr>
+        <tr><td>추모비</td><td>memorial stone</td></tr>
+        <tr><td>민간전승</td><td>folk tradition</td></tr>
+        <tr><td>돌무더기</td><td>stone pile (cairn)</td></tr>
+        <tr><td>예종</td><td>King Yejong</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-3">나무와 정원</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>메타세쿼이아</td><td>metasequoia (dawn redwood)</td></tr>
+        <tr><td>잣나무</td><td>Korean pine</td></tr>
+        <tr><td>은행나무</td><td>ginkgo tree</td></tr>
+        <tr><td>튤립나무</td><td>tulip tree</td></tr>
+        <tr><td>단풍나무</td><td>maple tree</td></tr>
+        <tr><td>자작나무</td><td>birch tree</td></tr>
+        <tr><td>민간정원</td><td>private garden</td></tr>
+        <tr><td>이슬정원</td><td>Dew Garden (made from discarded soju bottles)</td></tr>
+        <tr><td>폐목재</td><td>reclaimed timber</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-4">한류와 나미나라</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>겨울연가</td><td>Winter Sonata</td></tr>
+        <tr><td>한류</td><td>Korean Wave (Hallyu)</td></tr>
+        <tr><td>촬영지</td><td>filming location</td></tr>
+        <tr><td>동상</td><td>statue</td></tr>
+        <tr><td>입국 심사대</td><td>immigration checkpoint (themed)</td></tr>
+        <tr><td>여권</td><td>passport</td></tr>
+        <tr><td>비자(입장권)</td><td>visa (admission ticket)</td></tr>
+        <tr><td>남이통보</td><td>Nami currency (1:1 with the won)</td></tr>
+        <tr><td>우표</td><td>postage stamp</td></tr>
+        <tr><td>유니세프 어린이친화공원</td><td>UNICEF Child Friendly Park</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-5">외국인 응대와 운영</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>무슬림 기도실</td><td>Muslim prayer room (musolla)</td></tr>
+        <tr><td>할랄 인증 음식점</td><td>halal-certified restaurant</td></tr>
+        <tr><td>안내 책자</td><td>multilingual leaflet</td></tr>
+        <tr><td>입장료</td><td>admission fee</td></tr>
+        <tr><td>왕복</td><td>round trip</td></tr>
+        <tr><td>단체 할인</td><td>group discount</td></tr>
+        <tr><td>인솔자</td><td>group leader</td></tr>
+        <tr><td>주차장</td><td>parking lot</td></tr>
+        <tr><td>첫 배, 막배</td><td>first boat, last boat</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-8"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 봅니다.</p>
+  <details class="col">
+    <summary>1. 남이섬의 행정구역과 선착장 주소는?</summary>
+    <p>섬은 강원특별자치도 춘천시 남산면 방하리이고, 선착장은 경기도 가평군 가평읍 북한강변로 1024입니다. 섬에는 다리가 없어 배나 짚와이어로만 들어갑니다. (근거: 1절 개요, 3절 행정구역과 나루터)</p>
+  </details>
+  <details class="col">
+    <summary>2. 섬 이름의 유래와 가묘의 사정은?</summary>
+    <p>섬 북쪽 언덕 돌무더기에 남이 장군이 묻혀 있다는 민간전승에서 나왔습니다. 섬의 묘는 1965년 민병도가 봉분과 추모비를 세운 가묘이고, 실제 묘는 경기도 화성시 비봉면 남전리에 있다고 안내됩니다. (근거: 3절 이름의 전설, 4절 ④)</p>
+  </details>
+  <details class="col">
+    <summary>3. 남이섬은 언제 어떻게 섬이 되었고 자료마다 무엇이 다른가요?</summary>
+    <p>청평댐 건설로 북한강 물이 차올라 섬이 되었습니다. 공식 안내와 한국관광공사, 춘천시는 1944년, 2002년 경향신문과 세종대왕신문은 1943년으로 적습니다. (근거: 2절 연표, 3절 자료마다 어긋나는 숫자)</p>
+  </details>
+  <details class="col">
+    <summary>4. 1965년 민병도가 한 일 세 가지는?</summary>
+    <p>토지를 사들였고, 나무를 심기 시작했으며, 돌무더기 주위에 봉분을 쌓고 추모비를 세웠습니다(글 이은상, 글씨 김충현). 이듬해 경춘관광개발주식회사를 세웠습니다. (근거: 2절 연표, 3절 민병도와 나무의 섬)</p>
+  </details>
+  <details class="col">
+    <summary>5. 2001년 이후 남이섬을 바꾼 일 세 가지는?</summary>
+    <p>2001년 강우현 대표가 재창업을 선언하고 3년 동안 쓰레기를 치웠고, 2002년 겨울연가가 방영되어 손님이 몰려왔으며, 2006년 3월 1일 나미나라공화국을 선포했습니다. (근거: 2절 연표, 3절 쓰레기에서 정원으로, 나미나라공화국)</p>
+  </details>
+  <details class="col">
+    <summary>6. 나미나라공화국의 입국 심사는 진짜인가요? 증거는?</summary>
+    <p>실제 입국 심사가 아닌 관광 콘셉트의 놀이입니다. 선착장 매표소가 출입국관리소 콘셉트이고 입장권이 비자 형태이지만, 실제 출입국 심사나 여권 검사는 없고 우대 요금일 때 신분증 확인이 있을 수 있습니다. (근거: 3절 나미나라공화국, 4절 ①)</p>
+  </details>
+  <details class="col">
+    <summary>7. 2008년 무렵 손님 구성은 어떻게 바뀌었고 남이섬은 어떻게 대응했나요?</summary>
+    <p>드라마 인기가 시들며 일본 손님이 줄었고 태국, 말레이시아, 싱가포르, 인도네시아 같은 동남아 손님이 대부분이 되었습니다. 남이섬은 2년 전부터 단풍나무 600여 그루로 단풍숲을 만들어 대응했습니다. (근거: 3절 겨울연가와 한류 손님의 변화)</p>
+  </details>
+  <details class="col">
+    <summary>8. 무슬림 손님을 위해 섬이 갖춘 것은?</summary>
+    <p>130여 명이 동시에 쓰는 기도실 무솔라, 할랄 인증 식당 동문, 아랍어를 포함한 11개 언어 안내 책자입니다. 기도실의 섬 안 위치는 확인이 필요합니다. (근거: 3절 외국인 응대, 4절 ⑦)</p>
+  </details>
+  <details class="col">
+    <summary>9. 짚와이어로 나올 수 있나요? 배는 몇 시부터 몇 시까지인가요?</summary>
+    <p>짚와이어는 섬으로 들어갈 때만 탈 수 있고 나올 때는 배를 탑니다. 공식 안내로 도착 기준 첫 배 08:00, 막배 21:00이며 나오는 배는 08:05~21:05입니다. (근거: 4절 ②, 6절 운영 정보)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-9"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">조사 방법</h3>
+  <p class="col">본문은 남이섬 공식 누리집(주식회사 남이섬), 춘천시와 한국관광공사 안내, 한국민족문화대백과, 언론 보도로 조사했고 위키백과는 2차 자료로만 썼습니다. 주장마다의 근거와 열람 URL은 research-notes.md에 있습니다. 남이섬 공식 누리집은 운영 회사 자신의 안내이므로 요금과 시간에는 가장 가깝지만 역사 서술은 관광 홍보의 시각이 섞일 수 있어 다른 자료와 대조했습니다.</p>
+
+  <h3 id="s9-2">참고 자료</h3>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">자료</th><th scope="col">내용</th><th scope="col">URL</th></tr></thead>
+      <tbody>
+        <tr><td>남이섬 공식 이용요금</td><td>입장료, 단체 할인, 가이드 무료, 모터보트 요금</td><td><a href="https://www.namisum.com/276">namisum.com/276</a></td></tr>
+        <tr><td>남이섬 공식 선박 안내</td><td>배 시간, 간격, 가을·여름 연장, 모터보트</td><td><a href="https://www.namisum.com/275">namisum.com/275</a></td></tr>
+        <tr><td>남이섬 공식 오시는 길</td><td>선착장 주소, 주차, 열차, 셔틀</td><td><a href="https://www.namisum.com/277">namisum.com/277</a></td></tr>
+        <tr><td>남이섬 공식 공중 액티비티</td><td>짚와이어 요금, 시간, 탑승 조건</td><td><a href="https://www.namisum.com/288">namisum.com/288</a></td></tr>
+        <tr><td>남이섬 공식 나미나라공화국</td><td>선포, 국기, 여권, 화폐, 우표, 수상</td><td><a href="https://www.namisum.com/41">namisum.com/41</a></td></tr>
+        <tr><td>남이섬 공식 자주 묻는 질문</td><td>이름 유래, 1965년 추모비, 민병도</td><td><a href="https://namisum.com/35/?bmode=view&amp;idx=5556122">namisum.com/35 (idx=5556122)</a>, <a href="https://www.namisum.com/35/?bmode=view&amp;idx=5556097">idx=5556097</a></td></tr>
+        <tr><td>남이섬 공식 국내최대민간정원</td><td>2024년 7월 31일 선정, 약 3만 그루</td><td><a href="https://www.namisum.com/325">namisum.com/325</a></td></tr>
+        <tr><td>춘천시 관광 안내 나미나라공화국·남이섬</td><td>입국 절차(테마), 가는 법, 접근성 시설</td><td><a href="https://www.chuncheon.go.kr/tour/destination/all-tour/detail/?tourId=191">chuncheon.go.kr/tour (tourId=191)</a></td></tr>
+        <tr><td>한국관광공사 대한민국 구석구석 남이섬 기사 2건</td><td>1944년 청평댐, 섬 안 길과 시설(2019)</td><td><a href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=8fba2de6-87b3-4dad-9066-471d2e8f520f">8fba2de6</a>, <a href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=a7d3f0bc-a92b-4bfd-9138-8041286ce59a">a7d3f0bc</a></td></tr>
+        <tr><td>한국민족문화대백과 남이의 옥</td><td>1468년 옥사의 경위와 평가</td><td><a href="https://encykorea.aks.ac.kr/Article/E0012102">encykorea.aks.ac.kr/Article/E0012102</a></td></tr>
+        <tr><td>한국민족문화대백과 닭갈비</td><td>춘천닭갈비의 유래</td><td><a href="https://encykorea.aks.ac.kr/Article/E0067943">encykorea.aks.ac.kr/Article/E0067943</a></td></tr>
+        <tr><td>경향신문 2002-10-30 남이섬 숲길</td><td>잣나무길 400여m, 은행나무길 100여m, 겨울연가길, 튤립나무길</td><td><a href="https://www.khan.co.kr/article/200210301619211">khan.co.kr/article/200210301619211</a></td></tr>
+        <tr><td>경향신문 2008-10-27</td><td>일본 손님 감소, 동남아 단풍 관광, 단풍나무 600여 그루</td><td><a href="https://www.khan.co.kr/article/200810271539541">khan.co.kr/article/200810271539541</a></td></tr>
+        <tr><td>경향신문 2012-10-30</td><td>외국인 50만 명 돌파, 국적별 수, 태국어 안내</td><td><a href="https://www.khan.co.kr/article/201210302122075">khan.co.kr/article/201210302122075</a></td></tr>
+        <tr><td>한국일보 2006-03-03</td><td>나미나라공화국 선포, 방문객 수, 재창업</td><td><a href="https://www.hankookilbo.com/news/article/200603030013745211">hankookilbo.com/news/article/200603030013745211</a></td></tr>
+        <tr><td>강원일보 2017-03-14</td><td>무슬림 관광객 유치, 기도실 130여 명, 7개 국어</td><td><a href="https://www.kwnews.co.kr/article/201703141318354">kwnews.co.kr/article/201703141318354</a></td></tr>
+        <tr><td>천지일보 2026-02-21</td><td>11개 언어 안내, 아랍어 추가, 동문, 무솔라</td><td><a href="https://www.newscj.com/news/articleView.html?idxno=3377185">newscj.com/news/articleView.html?idxno=3377185</a></td></tr>
+        <tr><td>오마이뉴스 2021-10-12</td><td>이슬정원, 남이장대, 다리 없음, 쓰레기 치우기</td><td><a href="https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0002779349">ohmynews.com (A0002779349)</a></td></tr>
+        <tr><td>매일신문 2019-10-22</td><td>산책로, 동상, 가묘 위치, 외국인 120만 명</td><td><a href="https://www.imaeil.com/page/view/2019102213080933928">imaeil.com/page/view/2019102213080933928</a></td></tr>
+        <tr><td>The Travel News 2026-11-13</td><td>송파은행나무길 은행잎 5톤, 2006년 협력</td><td><a href="https://thetravelnews.co.kr/2026/11/nami-island-songpa-ginkgo-yellow-carpet-2026/">thetravelnews.co.kr (songpa-ginkgo)</a></td></tr>
+        <tr><td>위키백과 남이섬 (2차)</td><td>위치, 연혁, 외국인 수, 겨울연가, 무슬림 시설</td><td><a href="https://ko.wikipedia.org/wiki/%EB%82%A8%EC%9D%B4%EC%84%AC">ko.wikipedia.org/wiki/남이섬</a></td></tr>
+        <tr><td>영어 위키백과 Namiseom, Winter Sonata (2차)</td><td>면적, 짚와이어, 겨울연가 방영과 일본 방영</td><td><a href="https://en.wikipedia.org/wiki/Namiseom">en.wikipedia.org/wiki/Namiseom</a>, <a href="https://en.wikipedia.org/wiki/Winter_Sonata">Winter_Sonata</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-3">운영 정보</h3>
+  <p class="col">운영 정보 확인일: 2026-12-10. 6절의 입장료, 배 시간, 짚와이어, 주차는 남이섬 공식 누리집에서 이날 확인했습니다. 가을·여름 연장 운항은 2026년 시즌 안내이고 해마다 달라집니다. 확인하지 못한 항목(부산에서 서울까지 열차, 기도실 위치, 단체 버스 하차 위치, 기상 운휴 기준, 소양강스카이워크 공식 정보)은 '확인 필요'로 두었으며, 방문 전에 남이섬 031-580-8114와 코레일, 춘천시에 확인합니다.</p>
+
+  <h3 id="s9-4">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons의 'Category:Namiseom'에서 받았고, 각 사진의 이용 조건에 따라 작가와 조건을 표시합니다. 4절 ⑤ 십자로와 송파은행나무길은 은행나무길 자체의 사진을 찾지 못해 섬 안 마당 사진으로 대신했습니다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">작가</th><th scope="col">이용조건</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><td>남이섬 연락선(머리 사진)</td><td>Minseong Kim</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons, Gapyeong-Nami Island Ferry.jpg</td></tr>
+        <tr><td>눈 내리는 날의 메타세쿼이아 길</td><td>Nami Island</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons, Nami island winter.jpg</td></tr>
+        <tr><td>키 큰 침엽수가 늘어선 길(3절)</td><td>Jocelyndurrey</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons, 남이섬 (51).JPG</td></tr>
+        <tr><td>나루에 닿아 있는 연락선</td><td>Jocelyndurrey</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons, 남이섬 (2).JPG</td></tr>
+        <tr><td>배 뒤에서 본 북한강과 높은 탑</td><td>Jocelyndurrey</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons, 남이섬 (4).JPG</td></tr>
+        <tr><td>침엽수가 늘어선 섬의 길(4절 ③)</td><td>Jocelyndurrey</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons, 남이섬 (38).JPG</td></tr>
+        <tr><td>남이장군 묘</td><td>Jocelyndurrey</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons, 남이섬 (36).JPG</td></tr>
+        <tr><td>섬 안의 마당과 큰 소나무</td><td>Jocelyndurrey</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons, 남이섬 (5).JPG</td></tr>
+        <tr><td>겨울의 메타세쿼이아 숲 옆 마당</td><td>Penmerahpenbiru</td><td>CC BY 3.0</td><td>Wikimedia Commons, Winter Sonata Nami Island.jpg</td></tr>
+        <tr><td>이슬정원</td><td>Rpipes3002</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons, 2010 06 01 South Korea Namiseom Island Soju Sculpture.jpg</td></tr>
+        <tr><td>노래박물관 건물</td><td>Jocelyndurrey</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons, 음악박물관.JPG</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 남이섬</footer>
+
+</div>
+</div>
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
+</body>
+</html>

@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="pyeongchang">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgyvf3u">
+<script src="../app/data.js?v=mxgyvf3u" defer></script>
+<script src="../app/app.js?v=mxgyvf3u" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>평창 해설 · 출장 전 공부용</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+.toc .toc-title { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; font-weight: 700; }
+h4 { font-family: var(--font-head); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; margin: 0.5rem 0 0; }
+.note h4 { margin: 0; }
+details { border-top: 1px solid var(--line); padding-block: 0.6rem; }
+details summary { cursor: pointer; font-weight: 700; }
+details p { margin-top: 0.5rem; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media print { details { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">평창</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="pyeongchang">
+  <div class="g-hero"><img src="photos/wj-pagoda.jpg" alt=""></div>
+  <h1 class="g-q long">고려의 탑이 서 있는 월정사는 왜 조선의 실록을 지킨 절이 되었고, 그 실록은 왜 110년 만에 오대산으로 돌아왔을까요?</h1>
+  <p class="g-lede">머리 사진 오른쪽, 적광전 앞마당에 선 9층 석탑의 꼭대기를 보십시오. 8각의 지붕돌이 아홉 번 겹쳐 올라가 맨 위의 머리장식에서 끝납니다. 이 탑이 서 있는 월정사는 조선 시대에 나라의 기록 조선왕조실록을 지키던 절이기도 했습니다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>월정사는 643년 자장율사가 세웠다고 전하는 오대산의 절입니다.</span></summary><p>한국전쟁 때 10여 동이 불탔고, 지금 건물 대부분은 1960년대 이후에 지었습니다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>월정사의 상징은 8각 9층의 고려 전기 석탑입니다.</span></summary><p>앞에는 탑을 향해 공양하는 석조보살좌상이 앉아 있고, 둘 다 국보입니다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>725년에 만든 상원사 동종은 한국에서 가장 오래된 종으로 평가됩니다.</span></summary><p>원래 안동에 있던 것을 1469년에 옮겨 왔습니다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>오대산사고 실록은 1913년 788책이 일본으로 반출되어 지금은 75책이 돌아와 있습니다.</span></summary><p>2006년 47책이 돌아왔고, 2023년 실록박물관이 열렸습니다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>평창 동계올림픽은 2018년 2월 9일부터 25일까지 열렸습니다.</span></summary><p>대관령의 알펜시아 스키점프대와 개·폐회식장 자리 기념관이 그 흔적입니다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">강원 · 평창</p>
+  <h1>평창(오대산·대관령)</h1>
+  <p class="lede">신라의 종과 조선의 실록을 품은 오대산 절집, 그리고 2018년 올림픽의 고원 대관령</p>
+  <figure>
+  <img src="photos/wj-pagoda.jpg" width="1280" height="960" alt="적광전 앞마당에 선 9층 팔각 석탑. 층마다 지붕돌에 풍경이 달려 있고 맨 위에 금빛 머리장식이 있으며 뒤로 푸른 숲과 적광전 지붕이 보인다">
+  <figcaption>월정사 적광전 앞의 팔각구층석탑. 마당에는 행사용 무대 장비가 놓여 있습니다.
+    <span class="credit">사진: Steve46814 · CC BY-SA 3.0</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <p class="toc-title">차례</p>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인 필요</span> 표시는 자료마다 다르거나 방문 전에 공식 안내로 다시 확인해야 하는 내용입니다. 근거는 9절에 있습니다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-1"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  
+  <p class="col">이 장을 다 읽으면 이 질문에 "산이 지켰고, 빼앗겼고, 되찾았다"는 줄기로 답할 수 있습니다. 답은 5절에서 직접 말해 봅니다. 이 코스는 오대산에서 시작해 대관령에서 끝나므로, 같은 평창군의 두 얼굴인 천 년 절집과 2018년 올림픽 고원을 한 번에 이야기하게 됩니다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">평창군 진부면의 오대산에는 643년 자장율사가 세웠다고 전하는 월정사가 있고, 그 위쪽 깊은 곳에 상원사와 중대 적멸보궁이 있습니다. 월정사는 조선 시대에 오대산사고를 지키는 수호 사찰이었고, 1951년 한국전쟁 때 10여 동이 불탔습니다. 지금은 8각 9층 석탑과 석조보살좌상, 상원사의 725년 동종과 문수동자상, 그리고 2023년 개관한 국립조선왕조실록박물관이 오대산 코스의 중심입니다. 서쪽으로 넘어가면 대관령 고원의 양떼목장이 있고, 2018년 동계올림픽의 알펜시아 스키점프대와 개·폐회식장 자리의 기념관이 이어집니다.</p>
+  <p class="col">이 자료는 해설에 쓸 이야기를 두 갈래로 나눕니다. 오대산 쪽은 "신라에서 조선을 거쳐 현대까지 이어진 절과 기록"이고, 대관령 쪽은 "고원의 풍경과 올림픽의 기억"입니다. 두 이야기를 하루에 잇는 고리는 장소입니다. 평창이라는 한 지역이 문수신앙의 산이면서 고원 스포츠 도시가 된 사연을 손님에게 한 문장으로 전하면 코스 전체가 한 이야기가 됩니다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>강원특별자치도 평창군. 월정사·실록박물관은 진부면 오대산로, 양떼목장·알펜시아·올림픽기념관은 대관령면</td></tr>
+        <tr><th scope="row">월정사</th><td>643년 자장율사 창건 전승. 대한불교조계종 제4교구 본사. 주소 진부면 오대산로 374-8</td></tr>
+        <tr><th scope="row">지정 문화유산</th><td>월정사 팔각구층석탑(국보), 석조보살좌상(국보). 상원사 동종(국보 제36호), 목조 문수동자좌상(국보 제221호). 지정 번호는 자료마다 다르게 적힌 것이 있음 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">거리</th><td>월정사에서 상원사까지 약 8~9km, 상원사에서 중대 적멸보궁까지 약 2km(자료에 따라 다름)</td></tr>
+        <tr><th scope="row">실록박물관</th><td>2023-11-12 정식 개관, 2025-05-01 전관 개관. 오대산본 실록 75책(2017년 기준)</td></tr>
+        <tr><th scope="row">올림픽</th><td>2018-02-09~25. 알펜시아 스키점프센터는 2008년 개장, 점프대 K98·K125</td></tr>
+        <tr><th scope="row">관리 기관</th><td>월정사와 상원사는 사찰, 실록박물관은 국가유산청 소속 국립박물관으로 보도됨. 양떼목장·알펜시아·기념관의 운영 주체는 이번 조사에서 확인하지 못함 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+
+<section id="s2">
+  <h2 id="h2-2"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">평창의 이 코스는 시대가 서로 다른 이야기 네 줄기가 한 자리에 모인 곳입니다. 신라 때 열린 문수신앙의 산(오대산), 조선이 나라의 기록을 보관한 사고, 20세기 전쟁과 반출로 잃었다가 되찾은 것들, 그리고 2018년 올림픽으로 세계에 알려진 대관령입니다. 먼저 전환점 일곱 개를 표로 보고, 연표와 시대별 이야기로 넘어갑니다. 한 사건을 깊게 다룬 이야기는 3절에 있습니다.</p>
+
+  <h3 id="s2-1">전환점</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">전환점</th><th scope="col">무엇이</th><th scope="col">왜</th><th scope="col">지금 남은 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">643 월정사 창건 전승</th><td>자장율사가 오대산에 월정사를 세웠다고 전함</td><td>당나라에서 문수보살의 가르침을 받아 돌아와 오대산을 문수보살이 머무는 산으로 삼았다는 이야기가 바탕</td><td>월정사, 상원사, 중대 적멸보궁으로 이어지는 오대산 불교 성지</td></tr>
+        <tr><th scope="row">725 동종 주성</th><td>신라 성덕왕 때 종이 만들어짐</td><td>종 몸의 명문에 연대가 새겨져 있음</td><td>상원사 동종(국보). 현존 한국 종 가운데 가장 오래된 것으로 평가됨</td></tr>
+        <tr><th scope="row">고려 전기 석탑</th><td>월정사 팔각구층석탑과 석조보살좌상이 만들어짐</td><td>고려 초기 불교 미술의 흐름. 시기는 10~11세기, 12세기 등 자료에 따라 다름</td><td>탑(국보)과 보살상(국보). 보살상 원본은 성보박물관에서 보존한다는 서술이 있음</td></tr>
+        <tr><th scope="row">1464~1469 세조와 상원사</th><td>상원사 중창, 문수동자상 봉안(1466), 안동의 동종을 옮김(1469)</td><td>왕실이 후원한 불교 사업. 세조 이야기는 전승으로 전함</td><td>목조 문수동자좌상(국보), 『상원사중창권선문』(국보)</td></tr>
+        <tr><th scope="row">임진왜란 이후 오대산사고</th><td>월정사가 오대산사고를 지키는 수호 사찰이 됨</td><td>전란으로 실록 보관처를 산속으로 분산한 조선의 사고 제도</td><td>사고 터와 실록박물관. 월정사는 조선 시대 내내 사고를 지켰다고 설명됨</td></tr>
+        <tr><th scope="row">1913~2017 실록의 반출과 환수</th><td>오대산본 실록 788책이 일본 도쿄대로 반출됨. 2006년 47책 환수, 2017년 추가로 합쳐 75책</td><td>일제강점기의 반출, 1923년 간토대지진의 화재</td><td>2023년 국립조선왕조실록박물관 개관, 오대산사고 원 소장처로 귀환</td></tr>
+        <tr><th scope="row">1951~1970 전쟁과 복구</th><td>한국전쟁 때 월정사 10여 동이 불타고, 1964년 적광전을 중창, 1970년 탑을 해체·수리</td><td>1·4후퇴 때의 작전상 소각, 탑의 기울어짐</td><td>지금의 월정사 건물은 대부분 전쟁 뒤 새로 지은 것</td></tr>
+        <tr><th scope="row">2018 평창 동계올림픽</th><td>대관령 일대가 마운틴 클러스터가 됨</td><td>경기장을 지어 2018-02-09~25 개최</td><td>알펜시아 스키점프대 전망대, 올림픽 기념관, 올림픽플라자</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-2">연표</h3>
+  <p class="col"><span class="tag">줄기</span>는 해설의 줄기로 삼을 사건입니다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">신라와 고려</th></tr>
+        <tr><td class="year">643</td><td>자장율사가 월정사를 세웠다고 전함 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">725</td><td>상원사 동종 주성(성덕왕 24). 명문으로 확인됨 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">10~12세기</td><td>월정사 팔각구층석탑과 석조보살좌상이 만들어짐(자료에 따라 10~11세기 또는 12세기)</td></tr>
+        <tr><td class="year">1307</td><td>월정사 화재, 이후 중창(1377년으로 적는 자료도 있음) <span class="tag">확인 필요</span></td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">조선</th></tr>
+        <tr><td class="year">1464</td><td>세조가 권선문을 직접 써서 상원사를 중창(『상원사중창권선문』)</td></tr>
+        <tr><td class="year">1466</td><td>의숙공주 부부가 목조 문수동자상을 봉안했다는 기록 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1469</td><td>안동 루문의 동종을 상원사로 옮김(예종 1)</td></tr>
+        <tr><td class="year">1833~1844</td><td>월정사가 불타 1844년 재건(2차 자료)</td></tr>
+        <tr class="era colonial"><th colspan="2" scope="colgroup">일제강점기와 전쟁</th></tr>
+        <tr><td class="year">1913</td><td>오대산사고본 실록 788책이 주문진항을 거쳐 도쿄대로 반출됨 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1923</td><td>간토대지진으로 도쿄대 소장 실록 대부분이 불탐</td></tr>
+        <tr><td class="year">1932</td><td>남은 27책이 경성제국대학으로 돌아옴</td></tr>
+        <tr><td class="year">1936</td><td>이효석이 『조광』에 「메밀꽃 필 무렵」을 발표</td></tr>
+        <tr><td class="year">1946~1947</td><td>상원사가 불타 이듬해 새로 지음(검색 요약) <span class="tag">확인 필요</span></td></tr>
+        <tr><td class="year">1951</td><td>1·4후퇴 때 월정사 칠불보전 등 10여 동이 불탐 <span class="tag">줄기</span></td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">복구와 환수, 올림픽</th></tr>
+        <tr><td class="year">1962</td><td>월정사 팔각구층석탑과 상원사 동종이 국보로 지정(12월 20일)</td></tr>
+        <tr><td class="year">1964</td><td>탄허가 월정사 적광전을 중창</td></tr>
+        <tr><td class="year">1970</td><td>월정사 팔각구층석탑 해체·수리. 사리구 등 유물 발견</td></tr>
+        <tr><td class="year">1984</td><td>문수동자상 국보 지정. 복장유물 23점 발견(7월)</td></tr>
+        <tr><td class="year">1989~1991</td><td>대관령 양떼목장에 첫 축사(1989), 면양 도입(1991)</td></tr>
+        <tr><td class="year">2006</td><td>오대산본 실록 47책이 도쿄대에서 돌아옴 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2017</td><td>추가 매입으로 오대산본 실록 75책이 됨. 석조보살좌상이 국보로 승격(48-2호)</td></tr>
+        <tr><td class="year">2018</td><td>2월 9일~25일 평창 동계올림픽(패럴림픽 3월 9일~18일) <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2021</td><td>평창올림픽기념관 정식 개관(2020년 12월 임시 개관)</td></tr>
+        <tr><td class="year">2023</td><td>11월 12일 국립조선왕조실록박물관 정식 개관 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2025</td><td>5월 1일 실록박물관 전관 개관</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-3">시대별 이야기</h3>
+  <h4>신라: 문수보살이 머문다는 산</h4>
+  <p class="col">643년 당나라에서 돌아온 자장율사가 이곳에서 문수보살을 만났다는 전승이 월정사 창건 이야기의 바탕입니다. 문수보살은 지혜를 맡은 보살이어서 오대산은 문수신앙의 중심지가 되었습니다. 725년에 만든 상원사 동종은 그 시기의 불교 미술을 몸으로 보여 주는 유물입니다. 종 몸에 새긴 두 비천상이 공후와 생을 연주하는 모습은 지금 봐도 또렷합니다. 창건 연대는 전승이므로 해설할 때 "전합니다"로 맺는 것이 정확합니다.</p>
+  <h4>고려와 조선: 탑 하나, 종 하나, 임금 한 사람</h4>
+  <p class="col">고려 전기에 월정사 앞마당에는 9층 팔각 석탑이 서고, 탑을 향해 공양하는 보살상이 마주 앉았습니다. 조선에 들어와서는 세조가 상원사를 크게 일으켰습니다. 1464년 세조가 직접 쓴 권선문이 남아 있고, 1466년 문수동자상이 만들어졌으며, 1469년에는 안동에 있던 신라 동종이 이곳으로 옮겨졌습니다. 같은 시기에 이야기도 만들어졌습니다. 세조가 계곡에서 문수동자를 만나 병이 나았다는 전승과 고양이 이야기입니다. 문수동자상 안에서 나온 기록에는 왕실 인물이 봉안했다고만 되어 있어서, 이 전승은 이야기와 기록을 나누어 들려주어야 합니다(3절).</p>
+  <p class="col">임진왜란 뒤 조선은 실록을 한곳에 두지 않고 산속 사고에 나누어 보관했습니다. 오대산사고는 그 가운데 하나였고, 월정사가 이를 지켰습니다. 전란으로 재정이 어려웠던 시기에 오대산본에는 정본을 만들지 못해 교정쇄본을 그대로 봉안한 사례도 있습니다.</p>
+  <h4>일제강점기와 전쟁: 빼앗기고 불타다</h4>
+  <p class="col">1913년 오대산사고의 실록 788책이 일본으로 반출되었습니다. 1923년 간토대지진 때 도쿄대에 있던 실록은 대부분 불탔고, 살아남은 27책이 1932년 경성제국대학으로 돌아왔습니다. 한국전쟁 때인 1951년 월정사는 작전상의 이유로 건물 10여 동이 불탔습니다. 영어 자료는 이를 미군과 한국군 장성의 명령으로 서술하고, 한국어 백과는 "작전상의 이유로 아군에 의하여"라고 적습니다. 지금 월정사 건물의 대부분이 1960년대 이후 지은 것인 이유입니다.</p>
+  <h4>복구와 환수, 그리고 올림픽</h4>
+  <p class="col">1964년 적광전을 중창하면서 월정사가 되살아났고, 1970년에는 기울어진 팔각구층석탑을 해체해 다시 세웠습니다. 2006년 오대산본 실록 47책이 도쿄대에서 돌아왔고, 2017년 합쳐 75책이 되었습니다. 이 실록은 서울에서 보관되다가 2023년 오대산의 실록박물관으로 옮겨져 원래 자리로 돌아왔습니다. 한편 대관령은 2018년 평창 동계올림픽의 무대가 되었고, 알펜시아 스키점프대와 개·폐회식장 자리의 기념관이 지금 방문객을 맞습니다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-3"><span class="num">3</span>깊이 읽기</h2>
+  <p class="col">평창 코스의 고유한 주제를 열 가지로 나누어 읽습니다. 앞쪽 다섯은 오대산의 절과 유물, 가운데는 실록의 여정과 숲길, 뒤쪽은 대관령의 목장, 올림픽, 황태와 메밀입니다. 소제목마다 해설에 바로 쓸 수 있는 한두 가지 장면을 골라 두었습니다.</p>
+
+  <h3 id="s3-1">오대산과 문수신앙</h3>
+  <h4>월정사, 상원사, 중대 적멸보궁 <span class="han">月精寺 上院寺 寂滅寶宮</span></h4>
+  <p class="col">오대산 불교의 뼈대는 세 곳입니다. 아랫자리의 월정사, 산 위쪽의 상원사, 그리고 더 올라간 비로봉 중턱의 중대 적멸보궁입니다. 월정사는 대한불교조계종 제4교구 본사이고, 상원사는 문수보살을 모신 원찰입니다. 적멸보궁은 부처의 진신사리를 모신 곳이라 법당 안에 불상이 없고 사리를 모신 자리를 향해 절을 합니다. 자료에 따라 자장율사가 사리를 가져와 봉안했다고 설명합니다. 월정사에서 상원사까지는 약 9km(8km로 적은 자료도 있습니다)이고, 상원사에서 적멸보궁까지는 걸어서 약 2km로 안내됩니다 <span class="tag">확인 필요</span>.</p>
+  <p class="col">해설에서는 이 세 곳을 "아래는 사람의 절, 위는 문수의 절, 가장 높은 곳은 부처의 자리"라는 순서로 말하면 손님이 위치를 잡기 쉽습니다. 단체 일정에서는 적멸보궁까지 걷지 못하는 경우가 대부분이므로 상원사 입구에서 방향만 가리킵니다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">월정사</th><td>평창군 진부면 오대산로 374-8. 643년 자장 창건 전승. 한국전쟁 때 10여 동 소실, 1964년 적광전 중창. 오대산사고를 지킨 절</td></tr>
+        <tr><th scope="row">상원사</th><td>월정사 위쪽 오대산 깊은 곳. 세조가 1464년 중창, 문수동자좌상(국보)과 동종(국보)이 있음</td></tr>
+        <tr><th scope="row">중대 적멸보궁</th><td>비로봉 중턱, 상원사에서 약 2km 오르는 길. 불상 없는 법당. 보물 지정 번호는 이번 조사에서 확인하지 못함 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">선재길</th><td>월정사와 상원사를 잇는 약 9km 숲길. 도로가 나기 전부터 스님과 신도가 오가던 길로 소개됨</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-2">월정사 팔각구층석탑과 석조보살좌상</h3>
+  <h4>8각 9층의 탑 <span class="han">八角九層石塔 Octagonal Nine-story Stone Pagoda</span></h4>
+  <p class="col">월정사 앞마당의 팔각구층석탑은 고려 전기 다각다층석탑을 대표하는 작품으로 꼽힙니다. 8각의 2단 기단 위에 9층 탑신을 올리고, 맨 위에는 돌과 금동으로 된 머리장식을 얹었습니다. 아래 기단에는 눈 모양의 안상을 새겼고, 1층 탑신 네 면에는 부처를 모시는 작은 방인 감실이 있습니다. 지붕돌 모서리마다 청동 풍경이 달려 있습니다. 높이는 약 15m로 소개됩니다. 건립 시기는 자료마다 다릅니다. 한국학중앙연구원 자료는 10~11세기 사이로 추정하고, 영어 위키백과는 12세기로 적습니다. 본문에서는 "고려 전기"라고만 말하는 것이 안전합니다.</p>
+  <p class="col">이 탑은 1962년 국보로 지정되었고, 지정 번호는 자료에 따라 제48호 또는 제48-1호로 적습니다. 기울어졌던 탑을 1970년에 해체해 다시 세웠고, 그때 사리구 등 유물이 나왔습니다. 이 유물 12점은 지금 성보박물관에서 보물로 지정되어 전시됩니다. 한국전쟁 때 탑이 사격 연습의 표적이 되어 흔적이 남았다는 서술도 있습니다.</p>
+    <figure>
+    <img src="photos/wj-bodhisattva.jpg" width="1419" height="1920" loading="lazy" alt="머리에 높은 관을 쓰고 한쪽 무릎을 세워 앉은 돌 보살상. 두 손을 가슴 앞에 모았고 뒤로 눈 덮인 절벽과 숲이 보인다">
+    <figcaption>월정사 석조보살좌상(옛 사진). 한쪽 무릎을 세우고 앉아 탑을 향해 공양하는 자세입니다.
+      <span class="credit">사진: 작가 미상 · 퍼블릭 도메인</span></figcaption>
+  </figure>
+  <h4>탑을 향해 공양하는 보살 <span class="han">石造菩薩坐像 Stone Seated Bodhisattva</span></h4>
+  <p class="col">탑 앞에는 한쪽 무릎을 세우고 두 손을 모아 탑을 바라보는 보살상이 앉아 있습니다. 고려 11세기 작품으로 보고 높이는 약 1.8m로 소개됩니다. 탑과 한 세트로 이해하는 공양보살입니다. 이 상은 처음에 보물 제139호였다가 2017년 국보(제48-2호)로 승격했다고 정리하는 자료가 있고, 옛 자료는 보물로만 적고 있어 번호 표기가 섞여 있습니다. 영어 위키백과는 지금 탑 앞의 상이 2008년에 만든 복제이고 원본은 성보박물관에 있다고 서술하지만, 한국어 안내문에는 이 설명이 없습니다 <span class="tag">확인 필요</span>. 탑 앞에서 손님에게 "탑을 향해 기도하는 모습"을 보여 주고, 원본 여부는 현장 안내를 확인한 뒤에 말합니다.</p>
+
+  <h3 id="s3-3">상원사 동종</h3>
+  <h4>725년의 소리 <span class="han">上院寺銅鐘 Bell of Sangwonsa</span></h4>
+  <p class="col">상원사 동종은 용뉴 좌우에 새긴 명문으로 725년(성덕왕 24)에 만든 것임이 확인됩니다. 현존하는 한국 종 가운데 가장 오래된 것으로 평가되고 1962년 12월 20일 국보 제36호로 지정되었습니다. 크기는 높이 167cm, 입지름 91cm입니다. 종 몸의 마주 보는 두 곳에는 구름 위에서 무릎을 세우고 하늘을 나는 비천상이 있습니다. 한 비천은 공후를, 다른 비천은 생을 연주합니다. 종 꼭대기에는 큰 머리의 용이 앉아 있고, 몸 윗부분과 아랫부분에는 구슬 무늬가 돌려져 있습니다.</p>
+    <div class="pair">
+<figure>
+    <img src="photos/sw-bell.jpg" width="1458" height="1920" loading="lazy" alt="단청을 칠한 나무 전각 안에 매달린 청동 종. 꼭대기에 용 모양 고리가 있고 어깨에 네모난 틀 속 돌기들이 보인다">
+    <figcaption>상원사 동종. 꼭대기의 용뉴와 어깨의 네모난 틀, 몸의 둥근 무늬가 보입니다.
+      <span class="credit">사진: 작가 미상 · 퍼블릭 도메인</span></figcaption>
+  </figure>
+<figure>
+    <img src="photos/sw-relief.jpg" width="1603" height="1920" loading="lazy" alt="구름무늬 위에서 한쪽 무릎을 세우고 악기를 연주하는 비천 두 명을 돋을새김한 청동 종의 몸">
+    <figcaption>상원사 동종의 비천상. 한 명은 공후, 다른 한 명은 생을 연주한다고 설명됩니다.
+      <span class="credit">사진: 작가 미상 · 퍼블릭 도메인</span></figcaption>
+  </figure>
+  </div>
+  <h4>안동에서 온 종 <span class="han">安東 → 上院寺</span></h4>
+  <p class="col">이 종은 처음부터 상원사에 있던 것이 아닙니다. 안동의 『영가지』에 따르면 안동 루문에 걸려 있던 종을 1469년(예종 1) 나라의 명으로 지금 자리로 옮겼습니다. 전설도 붙어 있습니다. 종이 너무 무거워 죽령을 넘기 어렵자 종 몸의 종유 하나를 떼어 안동으로 돌려보냈더니 종이 수월하게 움직였다는 이야기입니다. 이 이야기는 전설로 소개해야 합니다. 종구에 금이 간 뒤로는 종을 치지 않고 복제본을 쓴다는 서술이 있으나, 원본이 지금 어디에 보관되는지는 자료마다 달라 방문 전에 확인합니다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s3-4">문수동자상과 세조 이야기</h3>
+  <h4>전승과 기록을 나누어 말하기 <span class="han">文殊童子 Child Manjusri</span></h4>
+  <p class="col">상원사 목조 문수동자좌상은 1984년 국보 제221호로 지정되었고, 높이는 98cm로 소개됩니다(일부 안내는 198cm로 적고 있어 자료 사이에 차이가 있습니다). 이 상의 안에서 1984년 7월 유물 23점이 나왔고, 그 가운데 기록에 따르면 세조의 둘째 딸 의숙공주 부부가 1466년(세조 12)에 이 동자상을 봉안했습니다. 왕실이 후원했다는 점, 제작 연대와 후원자가 분명하다는 점이 이 상의 학문적 가치입니다. 동자상이지만 자세와 옷차림은 보살상의 형식을 따릅니다.</p>
+    <figure>
+    <img src="photos/sw-munsu.jpg" width="530" height="800" loading="lazy" alt="두 갈래로 묶은 머리에 금빛 옷을 입고 오른손을 들어 앉아 있는 동자 모습의 문수보살상">
+    <figcaption>상원사 목조 문수동자좌상(국보).
+      <span class="credit">사진: 문화재청 · 공공누리 제1유형</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">구분</th><th scope="col">내용</th><th scope="col">근거의 성격</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">세조의 목욕 이야기</th><td>세조가 계곡에서 몸을 씻을 때 문수보살이 동자로 나타나 등을 씻겨 피부병이 나았다고 전함</td><td>이능화 『한국불교통사』(1918)에 실린 전승. 사실로 확인된 것이 아님</td></tr>
+        <tr><th scope="row">고양이 이야기</th><td>법당에 들어가려는 세조의 옷소매를 고양이가 물어 막았고, 좌대 밑에서 자객이 발견되었다고 전함. 이후 상원사에 '고양이의 밭'(묘전)을 내렸다는 이야기가 붙음</td><td>같은 『한국불교통사』 계통의 전승</td></tr>
+        <tr><th scope="row">조성 기록</th><td>의숙공주 부부가 1466년에 문수동자상을 봉안한다는 복장 기록</td><td>상 안에서 나온 유물의 기록(기록으로 확인)</td></tr>
+        <tr><th scope="row">복장유물</th><td>기도문, 불경, 옷가지 등 23점. 한 서술은 속적삼이 세조의 것이라고 믿는 사람도 있으나 확인되지 않았다고 적음</td><td>영어 위키백과(2차). 입증되지 않은 추측</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">이 표대로 말하면 손님에게 이야기와 사실을 섞지 않고 들려줄 수 있습니다. "세조 이야기는 전해 오는 이야기이고, 동자상 안의 기록에는 왕실이 만들어 모셨다고 적혀 있습니다."라는 두 문장이면 됩니다. 세조의 정치적 평가는 해설에서 다루지 않고 날짜와 사실만 전합니다.</p>
+
+  <h3 id="s3-5">오대산사고와 실록의 여정</h3>
+  <h4>왜 산속에 보관했나 <span class="han">五臺山史庫 Odaesan Archive</span></h4>
+  <p class="col">조선왕조실록은 임금이 죽은 뒤 다음 임금 때 편찬하는 공식 기록입니다. 조선은 임진왜란 뒤 실록을 여러 곳의 사고에 나누어 보관했고, 오대산사고는 그 가운데 하나입니다. 월정사는 오대산사고를 지키는 수호 사찰 역할을 했고, 암자인 영감사에서 직접 수호했다고 설명됩니다. 오대산본에는 정본을 만들 재정이 없어 교정쇄본을 그대로 봉안한 사례가 있어, 『성종실록』과 『중종실록』의 교정쇄본이 특히 주목받습니다. 실록박물관 상설전에도 국보 『성종실록』이 나옵니다.</p>
+  <h4>돌아온 책의 숫자 <span class="han">1913, 1923, 1932, 2006, 2017</span></h4>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">연도</th><th scope="col">사건</th><th scope="col">책 수</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1913</th><td>오대산사고본 실록이 주문진항을 거쳐 도쿄대로 반출됨</td><td>788책</td></tr>
+        <tr><th scope="row">1923</th><td>간토대지진 때 도쿄대 소장본 대부분이 불탐</td><td>대부분 소실</td></tr>
+        <tr><th scope="row">1932</th><td>남은 책이 경성제국대학(서울대의 전신)으로 돌아옴</td><td>27책</td></tr>
+        <tr><th scope="row">2006</th><td>민간의 반환 운동과 정부의 노력으로 도쿄대에서 환수</td><td>47책</td></tr>
+        <tr><th scope="row">2017</th><td>추가 매입. 합쳐서 오대산본이 75책이 됨</td><td>총 75책</td></tr>
+        <tr><th scope="row">2023</th><td>국립고궁박물관(서울) 보관에서 원 소장처인 오대산으로 이전, 실록박물관 개관</td><td>상설 실록 9점·의궤 26점 전시(개관 당시)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">숫자는 자료에 따라 다르게 적힙니다. 서울신문 보도는 2006년 47책, 2017년까지 합쳐 75책으로 정리하고, 국가유산청 자료를 요약한 글은 실록을 2006년과 2017년에, 의궤를 2011년에 들여왔다고 하며 현재 실록 75책, 의궤 82책이라고 적습니다. 해설에서는 "1913년에 788책이 나갔고, 지금 돌아온 것은 75책"이라는 두 숫자만 쓰면 충분합니다. 2006년이라는 연도는 손님이 가장 기억하기 좋은 환수의 해입니다.</p>
+    <figure>
+    <img src="photos/sillok.jpg" width="1181" height="789" loading="lazy" alt="표지에 중종대왕실록과 선조소경대왕실록이라고 적힌 전통 실 묶음 책들과 펼쳐 놓은 책 한 권">
+    <figcaption>조선왕조실록 오대산사고본. 중종실록(왼쪽 더미)과 선조실록(오른쪽)의 표지에 한자 제목이 보입니다.
+      <span class="credit">사진: Korea Heritage Service(국가유산청) · 공공누리 제1유형</span></figcaption>
+  </figure>
+
+  <h3 id="s3-6">전나무숲길과 선재길</h3>
+  <h4>일주문에서 금강교까지 <span class="han">Fir tree forest path</span></h4>
+  <p class="col">월정사 일주문에서 금강교까지 약 1km, 전나무 약 1,700그루가 길 양쪽에 늘어선 길입니다. 숲 길이를 1.9km로 적은 자료도 있어 걷는 코스에 따라 숫자가 달라집니다. 이 숲은 산림청의 아름다운 숲 전국대회에서 대상을 받았다고 소개됩니다. 왕복 1시간이면 충분하고 경내 관람까지 합치면 1시간 30분~2시간으로 잡습니다. 숲길은 상시 개방이고 무료입니다. 눈이 쌓이는 겨울에는 풍경이 달라지지만 길이 미끄럽습니다(6절).</p>
+    <figure>
+    <img src="photos/wj-forest.jpg" width="871" height="1310" loading="lazy" alt="단풍이 드는 키 큰 나무 아래 넓은 흙길을 주황색 옷의 사람들이 줄지어 걸어가는 뒷모습">
+    <figcaption>월정사 템플스테이 사진(2008년). 숲길을 줄지어 걷는 모습입니다. 전나무숲길이라는 표기는 없어 숲 분위기만 참고합니다.
+      <span class="credit">사진: 한국불교문화사업단 · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <p class="col">전나무숲길 끝의 금강교를 지나면 월정사 경내입니다. 이 구조 덕분에 "숲을 걸으며 속세를 벗어나 절의 마당에 닿는다"는 순서로 해설이 저절로 이어집니다. 선재길은 월정사에서 상원사까지 약 9km를 잇는 숲길이어서, 일정이 길면 일부만 걷고 버스로 이어 가는 방식을 씁니다.</p>
+
+  <h3 id="s3-7">대관령 양떼목장</h3>
+  <h4>고원의 초지 <span class="han">Daegwallyeong Sheep Farm</span></h4>
+  <p class="col">양떼목장은 평창군 대관령면 대관령마루길 483-32에 있습니다. 첫 축사는 1989년에 지었고 면양은 1991년에 들여왔다고 하는 자료가 있고, 1988년 개장으로 소개한 자료도 있습니다. 약 20만 5,000㎡(약 6만 평) 규모의 초지를 1.2km 안팎의 산책로가 돌고, 한 바퀴에 40분쯤 걸립니다. 해발은 자료에 따라 920m 또는 950m입니다. 양은 5월 중순부터 10월 말까지 풀밭에서 풀을 뜯고, 겨울에는 축사에서 지냅니다. 겨울철에는 눈 덮인 언덕과 먹이주기 체험(축사 안의 양에게 건초를 줌)이 중심입니다.</p>
+  <p class="col">외국인 손님에게는 "대관령의 높은 고원 기후가 한국에서는 드물게 목장 풍경을 만든다"는 설명이 잘 통합니다. 한국의 풍경이 유럽의 초원을 닮아 '한국의 알프스'라고 불린다는 표현도 있습니다.</p>
+    <figure>
+    <img src="photos/sheep.jpg" width="1920" height="1440" loading="lazy" alt="울타리 너머로 펼쳐진 푸른 초지와 파란 지붕의 긴 축사, 울타리를 따라 걷는 관람객들, 뒤로 완만한 언덕">
+    <figcaption>대관령 양떼목장의 초지와 축사. 흐린 날 울타리를 따라 관람객이 걷고 있습니다.
+      <span class="credit">사진: Ken Eckert · CC BY-SA 4.0</span></figcaption>
+  </figure>
+
+  <h3 id="s3-8">2018 평창 동계올림픽과 그 뒤</h3>
+  <h4>무엇이 어디서 열렸나 <span class="han">PyeongChang 2018</span></h4>
+  <p class="col">2018년 2월 9일부터 25일까지 평창, 강릉, 정선 일대에서 올림픽이 열렸습니다. 패럴림픽은 3월 9일부터 18일까지였습니다. 평창의 산악 지역(마운틴 클러스터)에는 개·폐회식을 연 올림픽스타디움, 알펜시아의 스키점프·슬라이딩·바이애슬론·크로스컨트리 경기장, 용평 알파인센터, 봉평면의 휘닉스 스노 파크가 있었습니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">시설</th><th scope="col">경기</th><th scope="col">지금</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">올림픽스타디움</th><td>개회식·폐회식</td><td>같은 자리에 올림픽기념관이 있음. 스타디움 철거 여부는 확인 필요</td></tr>
+        <tr><th scope="row">알펜시아 스키점프센터</th><td>스키점프, 노르딕 복합, 스노보드 빅에어</td><td>스키점프 전망대로 운영(모노레일, 4층 원형 전망대)</td></tr>
+        <tr><th scope="row">알펜시아 슬라이딩센터</th><td>루지, 봅슬레이, 스켈레톤</td><td>운영 정보는 확인 필요</td></tr>
+        <tr><th scope="row">용평 알파인센터</th><td>알파인스키(회전, 대회전)</td><td>스키 리조트 안</td></tr>
+        <tr><th scope="row">휘닉스 스노 파크</th><td>프리스타일 스키, 스노보드</td><td>봉평면. 스키 리조트</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">알펜시아 스키점프센터는 2008년에 문을 열었고, 노멀힐은 K점 98m(HS109), 라지힐은 K점 125m(HS142)입니다. 2018년 노멀힐 남자 개인 금메달은 안드레아스 벨링거(독일), 여자는 마렌 룬드뷔(노르웨이), 라지힐 남자 개인은 카밀 스토흐(폴란드), 남자 단체는 노르웨이였습니다. 관중석은 올림픽 때 8,500석으로 줄었다고 하는 서술이 있고, 최대 13,500석으로 적은 자료도 있습니다.</p>
+  <p class="col">올림픽 이후에 손님이 볼 곳은 두 가지입니다. 스키점프 전망대는 모노레일로 점프대 위에 올라가 평창 일대를 내려다보는 곳이고, 2018 평창동계올림픽대회 및 동계패럴림픽대회 기념관은 옛 개·폐회식장 본관동을 고쳐 2020년 12월 임시 개관, 2021년 2월 정식 개관한 곳입니다. 전시 주제는 '올림픽의 순간들'이고 성화대와 VR 체험이 있으며 입장은 무료입니다.</p>
+    <div class="pair">
+<figure>
+    <img src="photos/ski-jump.jpg" width="1920" height="1160" loading="lazy" alt="눈 덮인 두 갈래 점프 슬로프와 꼭대기의 원통형 전망탑, 양옆 관중석과 조명탑, 푸른 하늘">
+    <figcaption>눈 덮인 알펜시아 스키점프 경기장. 정면 꼭대기에 전망탑이 보입니다.
+      <span class="credit">사진: Republic of Korea(대한민국 정부) · CC BY-SA 2.0</span></figcaption>
+  </figure>
+<figure>
+    <img src="photos/olympic-stadium.jpg" width="1920" height="933" loading="lazy" alt="밤에 조명을 받은 대형 경기장 외관. 왼쪽은 주황빛 패널 벽, 오른쪽은 유리창이 이어진 건물, 광장에 모인 사람들">
+    <figcaption>2018 올림픽 개회식 날 밤의 평창올림픽스타디움 외부.
+      <span class="credit">사진: Steven Williams · CC BY-SA 3.0</span></figcaption>
+  </figure>
+  </div>
+
+  <h3 id="s3-9">황태덕장</h3>
+  <h4>얼고 녹기를 반복하는 겨울 <span class="han">Hwangtae drying racks</span></h4>
+  <p class="col">황태는 명태를 겨울 바람에 얼리고 녹이기를 되풀이해 말린 생선입니다. 대관령 횡계 일대는 남한에서 황태덕장이 처음 자리 잡은 곳으로 설명되고, 고도가 높고 기온 차가 크며 바람이 많아 건조에 알맞다고 합니다. 인제 용대리 황태마을도 대표적인 덕장입니다. 12월에 덕장을 세우고 1월 초부터 본격적으로 말립니다. 한 주쯤 말리면 코다리, 한 달쯤이면 북어, 석 달쯤 말려야 비로소 황태가 된다는 설명이 전합니다. 용대리에서는 11월부터 이듬해 4~5월까지 한 철에 3천만 마리 가량이 황태가 된다는 추정이 있습니다.</p>
+  <p class="col">요즘 덕장에 거는 명태는 대부분 러시아와 오호츠크해에서 잡아 온 원양태라는 점도 손님이 묻는 단골 질문입니다. 전쟁 뒤 피란민이 덕장을 세워 강원도 음식이 되었다는 설명은 개인 칼럼의 해석이어서 사실로 단정하지 않습니다. 덕장은 겨울 한 철 풍경이므로 12월 초 이후가 아니면 걸린 황태를 볼 수 없습니다(6절).</p>
+
+  <h3 id="s3-10">메밀과 이효석</h3>
+  <h4>「메밀꽃 필 무렵」의 봉평 <span class="han">Buckwheat and Lee Hyo-seok</span></h4>
+  <p class="col">이효석의 단편 「메밀꽃 필 무렵」은 1936년 『조광』 10월호에 발표된 작품입니다. 장돌뱅이 허생원이 젊은 장돌뱅이 동이와 봉평장과 대화장 사이의 밤길을 함께 걸으며, 메밀꽃이 핀 달밤에 젊은 시절의 하룻밤을 떠올리는 이야기입니다. 무대인 봉평은 작가의 고향입니다. 평창에서는 매년 9월 초 봉평 효석문화마을 일원에서 평창효석문화제가 열리고, 이때 메밀꽃밭이 절정입니다. 봉평장은 이효석문학관에 디오라마로 재현되어 있습니다.</p>
+  <p class="col">평창IC에서 효석문화마을까지는 약 7km로 보도되었습니다. 대관령과 월정사 코스와는 방향이 달라 이번 코스에는 넣지 않고, 9월 방문 때만 손님의 관심에 따라 추가합니다. 메밀은 평창의 향토 음식(메밀국수, 막국수)과 이어 말할 수 있으나 구체적인 음식점은 확인이 필요합니다 <span class="tag">확인 필요</span>.</p>
+    <figure>
+    <img src="photos/memil.jpg" width="1920" height="1440" loading="lazy" alt="흰 메밀꽃이 가득 핀 들판과 초가지붕 정자, 뒤로 숲 덮인 산과 흐린 하늘">
+    <figcaption>봉평의 메밀밭. 흰 꽃이 들을 덮고 초가 지붕의 쉼터가 서 있습니다.
+      <span class="credit">사진: Cho's · CC BY-SA 3.0</span></figcaption>
+  </figure>
+</section>
+
+<section id="s4">
+  <h2 id="h2-4"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">단체가 실제로 도는 순서로 짰습니다. 월정사 전나무숲길에서 시작해 월정사 경내, 실록박물관, 상원사까지 오대산 쪽을 먼저 보고, 대관령으로 넘어가 양떼목장, 알펜시아 스키점프 전망대, 올림픽기념관 순으로 마칩니다. 정차 지점은 일곱 곳이고, 지점마다 보이는 것 하나를 앞 절 이야기에 묶었습니다. 지점 사이의 이동 시간은 이번 조사에서 공식 구간 시간을 찾지 못해 거리에서 짐작한 가정치입니다. 방문 전에 반드시 지도 앱으로 다시 재야 합니다 <span class="tag">확인 필요</span>.</p>
+
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">순서</th><th scope="col">지점</th><th scope="col">머무는 시간(가정)</th><th scope="col">다음 지점까지 이동(가정)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">①</th><td>월정사 전나무숲길</td><td>25분(걸어서 경내까지)</td><td>도보로 바로 이어짐</td></tr>
+        <tr><th scope="row">②</th><td>월정사 경내(탑, 보살상, 적광전)</td><td>35분</td><td>차 또는 도보 몇 분 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">③</th><td>국립조선왕조실록박물관</td><td>40분</td><td>월정사에서 상원사까지 약 8~9km, 차로 15분 안팎 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">④</th><td>상원사(동종, 문수전)</td><td>35분</td><td>대관령까지 차로 약 1시간 안팎 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">⑤</th><td>대관령 양떼목장</td><td>50분</td><td>알펜시아까지 차로 15분 안팎 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">⑥</th><td>알펜시아 스키점프 전망대</td><td>40분</td><td>올림픽기념관까지 차로 10분 안팎 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">⑦</th><td>평창올림픽기념관과 올림픽플라자</td><td>40분</td><td>(여기서 마침)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s4-1">① 월정사 전나무숲길 <span class="han">Woljeongsa Fir Tree Forest Path</span></h3>
+  <p class="col">월정사 입구 주차장에서 일주문을 지나 금강교까지 이어지는 약 1km의 숲길입니다. 전나무 약 1,700그루가 길 양쪽에 서 있고, 상시 개방에 무료입니다. 손님을 길 시작에서 모아 놓고 "이 숲이 절의 입구입니다"라는 한 문장으로 시작합니다. 손님에게는 걷는 속도를 천천히 하라고 안내하고, 숲길 끝의 금강교에서 다시 모이도록 정합니다.</p>
+    <figure>
+    <img src="photos/wj-lanterns.jpg" width="1280" height="960" loading="lazy" alt="색색의 연등과 깃발을 터널처럼 매단 넓은 흙길을 방문객들이 걸어가는 모습">
+    <figcaption>연등으로 꾸민 월정사 입구 길(2007년). 평소에는 연등이 없습니다.
+      <span class="credit">사진: Steve46814 · CC BY-SA 3.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 길 양옆으로 높이 솟은 나무와 월정사로 이어지는 넓은 흙길. 위 사진은 연등을 단 계절의 입구 길입니다(전나무를 찍은 사진이 아닐 수 있어 숲 풍경은 현장에서 확인).</li>
+    <li><strong>이어지는 이야기:</strong> 월정사는 조선 시대 내내 오대산사고를 지키던 절이어서 이 숲길이 그 입구였다는 점(3절 전나무숲길). 숲 대상 수상, 1,700그루, 약 1km.</li>
+    <li><strong>다음 자리로:</strong> "숲이 끝나는 곳에 다리가 있습니다. 다리를 건너면 오대산 불교의 아랫자리, 월정사 마당입니다. 마당 한가운데 9층 탑을 먼저 찾아보세요."</li>
+  </ul>
+
+  <h3 id="s4-2">② 월정사 경내와 팔각구층석탑 <span class="han">Woljeongsa, Octagonal Nine-story Stone Pagoda</span></h3>
+  <p class="col">경내에서는 세 가지를 순서대로 봅니다. 마당의 팔각구층석탑, 탑 앞의 석조보살좌상, 적광전입니다. 적광전은 한국전쟁 뒤 1964년 탄허가 중창한 법당이고, 석굴암 본존을 본뜬 큰 불상을 모셨다고 소개됩니다. 경내 건물 대부분이 전쟁 뒤에 새로 지은 것이라서, 오래된 것은 탑과 보살상뿐이라는 점을 짚어 줍니다. 성보박물관은 월·휴관일을 확인한 뒤 일정에 넣을지 정합니다(6절).</p>
+    <figure>
+    <img src="photos/wj-pagoda-field.jpg" width="960" height="1280" loading="lazy" alt="푸른 하늘 아래 높이 솟은 9층 석탑과 그 뒤 적광전 정면. 탑 꼭대기에 금빛 머리장식이 보인다">
+    <figcaption>팔각구층석탑을 앞에서 본 모습. 8각 지붕돌이 아홉 층 겹치고 맨 위에 금빛 상륜부가 올라갑니다.
+      <span class="credit">사진: Steve46814 · CC BY-SA 3.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 8각의 지붕돌이 아홉 층 겹쳐 오르고 층마다 풍경이 달린 탑, 맨 위 금빛 머리장식, 뒤쪽 적광전의 현판. 탑 앞의 보살상은 이 사진 밖에 있으니 마당에서 손님을 탑 앞으로 한 걸음 나오게 합니다.</li>
+    <li><strong>이어지는 이야기:</strong> 1970년 해체·수리와 사리구 발견, 한국전쟁 때의 소실(2절 전환점), 번호가 엇갈리는 국보 지정(3절 탑과 보살상).</li>
+    <li><strong>다음 자리로:</strong> "이 절이 지키던 것이 하나 더 있습니다. 나라의 기록, 조선왕조실록입니다. 그 책들이 100년 넘게 걸어온 길을 박물관에서 보겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-3">③ 국립조선왕조실록박물관 <span class="han">National Royal Records Museum of the Joseon Dynasty</span></h3>
+  <p class="col">2023년 11월 12일 정식 개관한 박물관으로, 2025년 5월 1일 전관을 열었습니다. 옛 월정사 성보박물관 쪽에서 운영하던 왕조·실록의궤박물관을 새로 단장한 곳입니다. 개관 당시 상설전에는 국보 『성종실록』 등 실록 9점과 의궤 26점이 나왔고, 앞으로 오대산본 실록 75책과 의궤 82책을 교체해 전시할 계획이라고 합니다. 어린이박물관과 체험 공간도 갖추었습니다. 관람은 무료이며 월요일은 휴관합니다 <span class="tag">확인 필요</span>.</p>
+    <figure>
+    <img src="photos/sago.jpg" width="960" height="613" loading="lazy" alt="안개 낀 숲 앞 풀밭 위에 선 붉은 기둥의 2층 전각과 오른쪽의 낮은 전각, 기와지붕과 단청 처마">
+    <figcaption>오대산사고 건물. 붉은 기둥의 2층 전각과 옆 전각이 숲 앞에 서 있습니다.
+      <span class="credit">사진: 한국학중앙연구원 · 공공누리 제1유형</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 실록 원본과 오대산사고 관련 전시. 위 사진은 오대산에 복원한 사고 건물이며 박물관 내부는 현장에서 확인합니다.</li>
+    <li><strong>이어지는 이야기:</strong> 1913년 788책 반출, 1923년 대지진 화재, 1932년 27책, 2006년 47책 환수, 2017년 75책(2절, 3절 실록의 여정). 이 박물관은 실록의 원본을 상시 전시할 수 있는 기관으로 소개됩니다.</li>
+    <li><strong>다음 자리로:</strong> "기록을 지킨 절이 있다면, 그 위에는 임금과 인연이 깊은 절이 하나 더 있습니다. 문수보살의 이야기가 남은 상원사로 올라갑니다."</li>
+  </ul>
+
+  <h3 id="s4-4">④ 상원사 동종과 문수전 <span class="han">Sangwonsa, Bell of Sangwonsa</span></h3>
+  <p class="col">상원사는 월정사에서 길을 따라 약 8~9km 올라간 곳에 있습니다. 보여 줄 것은 두 가지입니다. 725년에 만든 국보 동종(또는 그 자리에 놓인 복제 모형)과 문수전의 목조 문수동자좌상(국보)입니다. 동종 원본의 현재 위치와 문수동자상 공개 여부는 방문 전에 확인합니다 <span class="tag">확인 필요</span>. 사찰 입구에서 중대 적멸보궁 방향의 안내판을 가리키며 "여기서 산길로 약 2km를 더 올라가면 부처님 진신사리를 모신 자리가 있습니다"라고 한 줄만 전합니다.</p>
+    <div class="pair">
+<figure>
+    <img src="photos/sw-gate.jpg" width="1920" height="1440" loading="lazy" alt="아래에서 올려다본 상원사 전각 정면. 상원사 현판과 알록달록한 단청, 입구 천장의 그림이 보인다">
+    <figcaption>상원사 현판이 걸린 전각의 정면. 처마의 단청이 화려합니다.
+      <span class="credit">사진: 배윤석 · CC BY-SA 4.0</span></figcaption>
+  </figure>
+<figure>
+    <img src="photos/jeokmyeol.jpg" width="1920" height="1440" loading="lazy" alt="금색 글씨의 적멸보궁 현판과 아래의 세존진신탑묘 현판, 초록과 붉은 단청이 칠해진 처마">
+    <figcaption>중대 적멸보궁의 현판. 아래 현판에는 세존진신탑묘라고 적혀 있습니다.
+      <span class="credit">사진: 배윤석 · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  </div>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 상원사 현판이 걸린 전각의 화려한 단청, 종 몸의 비천상, 문수전의 동자상. 위 두 사진은 상원사 전각 정면과 중대 적멸보궁의 현판입니다.</li>
+    <li><strong>이어지는 이야기:</strong> 725년 명문, 1469년 안동에서 온 종, 죽령 전설, 1466년 의숙공주 부부 봉안 기록, 세조 이야기는 전승(3절 상원사 동종, 문수동자상과 세조 이야기).</li>
+    <li><strong>다음 자리로:</strong> "이제 산을 내려가 고원으로 갑니다. 같은 강원도 평창인데 풍경이 전혀 다릅니다. 눈이 오는 계절에는 대관령 고갯길 상황을 확인하며 이동하겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 대관령 양떼목장 <span class="han">Daegwallyeong Sheep Farm</span></h3>
+  <p class="col">대관령마루길 483-32의 고원 목장입니다. 개인 입장료는 성인 9,000원, 소인 7,000원, 우대 6,000원이고 30인 이상 단체는 성인 7,000원, 소인 5,000원, 우대 6,000원입니다(공식 누리집). 산책로 1.2km를 한 바퀴 도는 데 40분쯤 걸리며, 겨울에는 양이 축사에 있어 방목하는 모습은 볼 수 없습니다. 먹이주기 체험(유료)이 중심입니다. 울타리와 초지 사이로 난 길 끝에서 손님을 다시 모읍니다.</p>
+    <figure>
+    <img src="photos/sheep-stop.jpg" width="1920" height="1440" loading="lazy" alt="풀이 돋은 언덕 비탈에서 풀을 뜯는 하얀 양떼, 언덕 위의 소나무와 잎 진 나무">
+    <figcaption>양떼목장 언덕에서 풀을 뜯는 양들. 나무에 잎이 없는 시기입니다.
+      <span class="credit">사진: Twchoi1 · CC BY-SA 3.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 언덕 비탈에서 풀을 뜯는 양떼와 초지를 가른 울타리. 위 사진은 잎이 진 시기의 비탈입니다.</li>
+    <li><strong>이어지는 이야기:</strong> 1989년 첫 축사, 1991년 면양 도입(3절 대관령 양떼목장), 대관령의 높고 바람 많은 환경이 황태덕장에도 알맞았다는 연결(3절 황태덕장).</li>
+    <li><strong>다음 자리로:</strong> "이 고원이 2018년에는 세계의 눈이 쏠린 곳이었습니다. 바로 옆 알펜시아로 가서 올림픽 점프대를 올려다보겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 알펜시아 스키점프 전망대 <span class="han">Alpensia Ski Jumping Centre</span></h3>
+  <p class="col">모노레일로 점프대 위에 올라가는 전망대입니다. 4층에 원형 전망대와 카페가 있고, 2·3층은 K98과 K125 점프대의 경기 구역입니다. 운영은 09:20~17:40, 모노레일 마지막 출발이 16:55이며 화요일은 쉽니다(관광안내 사이트 기준). 성인 4,000원, 청소년 3,000원, 어린이 2,000원입니다. 눈이나 바람이 심한 날은 모노레일 운행이 달라질 수 있으니 방문 당일 확인합니다 <span class="tag">확인 필요</span>.</p>
+    <figure>
+    <img src="photos/ski-jump2.jpg" width="1920" height="1357" loading="lazy" alt="숲 언덕을 따라 이어진 여러 점프 슬로프와 원통형 탑, 앞쪽의 청록색 관중석과 유리 외벽 건물">
+    <figcaption>눈이 없는 계절의 알펜시아 스키점프 센터. 슬로프, 전망탑, 관중석이 한눈에 보입니다.
+      <span class="credit">사진: Sharon Hahn Darlington · CC BY 2.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 숲 언덕을 따라 이어진 점프 슬로프와 원통형 전망탑, 앞쪽의 관중석. 위 사진은 눈이 없는 계절의 모습입니다.</li>
+    <li><strong>이어지는 이야기:</strong> 2008년 개장, 노멀힐 K98(HS109)과 라지힐 K125(HS142), 2018년 점프 금메달 선수들(3절 2018 올림픽).</li>
+    <li><strong>다음 자리로:</strong> "점프대에서 내려와 개·폐회식이 열렸던 자리로 가겠습니다. 지금은 기념관이 서 있습니다."</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 평창올림픽기념관과 올림픽플라자 <span class="han">PyeongChang 2018 Commemorative Hall</span></h3>
+  <p class="col">대관령면 올림픽로 220의 기념관은 옛 개·폐회식장 본관동을 고쳐 만들었습니다. 전시 주제는 '올림픽의 순간들'이고 성화대, VR 체험, 올림픽 가치 교육 프로그램이 있으며 입장은 무료입니다. 운영은 10:00~18:00(입장 마감 17:30), 월요일과 1월 1일, 설·추석 당일에는 쉽니다. 주차도 무료입니다.</p>
+    <figure>
+    <img src="photos/olympic-plaza.jpg" width="1280" height="960" loading="lazy" alt="안개 낀 광장 뒤로 흰 외벽에 PyeongChang 2018이라고 적힌 경기장, 오른쪽에 마스코트가 그려진 푸른 부스와 대기 줄, 주황 패딩을 입은 아이">
+    <figcaption>올림픽 기간(2018년)의 올림픽플라자. 흰 외벽에 대회 로고가 보입니다. 올림픽기념관 사진은 아닙니다.
+      <span class="credit">사진: Kim Youngjoon / Garam · CC BY 2.0 KR</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 기념관 안팎의 전시와 야외 광장. 위 사진은 기념관이 아니라 대회 기간(2018년)의 올림픽플라자로, 흰 외벽에 대회 로고가 붙은 경기장이 보입니다. 기념관 건물은 현장에서 확인합니다.</li>
+    <li><strong>이어지는 이야기:</strong> 2018-02-09 개회식, 2월 25일 폐회, 마운틴 클러스터의 경기장들(3절).</li>
+    <li><strong>마무리 말:</strong> "신라의 종, 조선의 실록, 한국전쟁의 불, 그리고 올림픽까지. 평창은 천 년이 넘는 시간이 한 지도에 모여 있는 곳입니다."</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-5"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 봅니다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>월정사는 643년 자장율사가 세웠다고 전하는 오대산 문수신앙의 절이고, 조선은 임진왜란 뒤 실록을 여러 사고에 나누어 보관했는데 오대산사고도 그 하나였습니다. 월정사는 이 사고를 지키는 수호 사찰 역할을 했습니다. 그러나 1913년 오대산본 실록 788책이 일제강점기에 도쿄대로 반출되었고, 1923년 간토대지진으로 도쿄대에 있던 실록 대부분이 불탔습니다. 살아남은 27책은 1932년 경성제국대학으로 돌아왔고, 2006년 47책이 환수되었으며 2017년 추가 매입으로 75책이 되었습니다. 이 책들은 서울에서 보관되다가 2023년 11월 오대산의 국립조선왕조실록박물관 개관과 함께 원래 고향으로 돌아왔습니다. 1913년부터 2023년까지가 110년입니다. (근거: 2절 연표, 3절 오대산사고와 실록의 여정)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>"뒤로 보이는 9층 석탑이 월정사의 상징입니다. 이 절은 643년 신라의 자장율사가 세웠다고 전하는 오대산의 절이고, 조선 시대에는 나라의 기록 조선왕조실록을 지키던 절이기도 했습니다. 그 실록은 1913년 일본으로 반출되었다가 110년 만에 이 산으로 돌아왔습니다. 오늘은 이 절과 위쪽 상원사의 725년 종, 그리고 2018년 올림픽이 열린 대관령까지 한 번에 돌아보겠습니다."</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어집니다.</p>
+  <div class="terms-box col">
+    <p>"평창은 두 얼굴을 가진 곳입니다. 아래쪽 오대산 골짜기에는 천 년이 넘는 절과 유물이 있고, 위쪽 대관령 고원에는 2018년 올림픽의 경기장이 있습니다. 오늘 이 두 곳을 한 번에 돕니다.</p>
+    <p>월정사는 643년 신라의 자장율사가 세웠다고 전하는 절입니다. 마당에 선 8각 9층 석탑은 고려 전기의 국보이고, 탑 앞에서 탑을 향해 공양하는 보살상이 마주 앉아 있습니다. <span class="tag">줄일 때 생략</span> 탑의 지정 번호와 건립 시기는 자료마다 조금씩 다릅니다.</p>
+    <p>이 절은 조선 시대에 나라의 기록 조선왕조실록을 지키던 절이기도 했습니다. 오대산사고의 실록은 1913년 일제강점기에 788책이 일본으로 반출되었습니다. 1923년 관동대지진으로 대부분 불탔고, 살아남은 책들이 1932년, 2006년, 2017년에 걸쳐 돌아와 지금은 75책입니다. 2023년에는 그 책들이 원래 고향인 오대산의 실록박물관으로 돌아왔습니다.</p>
+    <p>산을 더 올라가면 상원사가 있습니다. 725년에 만든 동종이 있고, 이 종은 한국에 남은 종 가운데 가장 오래된 것으로 평가됩니다. 원래는 안동에 있었는데 1469년에 이곳으로 옮겨 왔습니다. <span class="tag">줄일 때 생략</span> 종이 무거워 죽령을 넘기 어렵자 종 몸의 종유 하나를 떼어 안동으로 돌려보냈다는 전설도 있습니다. 문수전의 동자상은 세조와 얽힌 이야기로 유명하지만, 동자상 안의 기록에는 왕실 인물이 1466년에 봉안했다고 적혀 있습니다. 이야기와 기록을 나누어 기억해 주십시오.</p>
+    <p>이제 대관령으로 넘어갑니다. 양떼목장은 5월부터 10월 사이에는 양이 풀밭에서 풀을 뜯고, 겨울에는 축사에서 지냅니다. 그리고 알펜시아의 스키점프대는 2018년 2월 올림픽의 경기장이었습니다. <span class="tag">줄일 때 생략</span> 같은 대회에서 개·폐회식이 열린 자리에는 지금 기념관이 있습니다. 신라, 조선, 전쟁, 올림픽이 한 지도 위에 있는 곳이 평창입니다."</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">월정사는 언제 세워졌나요?</th><td>643년 자장율사가 세웠다고 전합니다. 건물은 한국전쟁 때 10여 동이 불타 대부분 1960년대 이후에 지었습니다.</td><td>그럼 지금 건물은 몇 년 된 건가요? → 1964년 적광전 중창이 출발점입니다.</td><td>2절 전환점, 3절 월정사</td></tr>
+        <tr><th scope="row">저 탑은 몇 년 된 건가요?</th><td>고려 전기 작품입니다. 한국어 자료는 10~11세기, 영어 위키백과는 12세기로 적어 자료에 따라 다릅니다.</td><td>왜 9층인가요? → 이번 조사에서 9층의 의미를 설명한 자료는 찾지 못했습니다. 모른다고 답합니다.</td><td>3절 탑</td></tr>
+        <tr><th scope="row">탑 앞 보살상은 무엇을 하는 건가요?</th><td>탑을 향해 공양하는 모습입니다. 탑과 한 세트로 이해합니다.</td><td>진짜 그 자리의 유물인가요? → 복제이고 원본은 성보박물관이라는 서술이 있어 확인이 필요합니다.</td><td>3절 보살좌상</td></tr>
+        <tr><th scope="row">실록은 왜 산속에 있었나요?</th><td>임진왜란을 겪은 조선이 실록을 여러 사고에 나누어 보관했고, 오대산사고가 그 하나였습니다. 월정사가 지켰습니다.</td><td>지금 돌아온 책은 몇 권인가요? → 1913년 788책이 반출되었고, 지금 오대산본은 75책입니다.</td><td>3절 실록의 여정</td></tr>
+        <tr><th scope="row">누가 일본으로 가져갔나요?</th><td>1913년 일제강점기에 주문진항을 거쳐 도쿄대로 반출되었다는 기록입니다. 평가를 붙이지 말고 연도와 사실만 전합니다.</td><td>대부분 불타 버렸나요? → 1923년 관동대지진 때 도쿄대 소장분이 대부분 불탔고, 27책이 1932년에 돌아왔습니다.</td><td>2절 연표, 3절 실록의 여정</td></tr>
+        <tr><th scope="row">상원사 종은 왜 유명한가요?</th><td>725년 명문이 있어 연대가 확실하고, 현존하는 한국 종 가운데 가장 오래된 것으로 평가됩니다.</td><td>왜 안동에서 왔나요? → 1469년 나라의 명으로 옮겼다는 기록이 있습니다.</td><td>3절 동종</td></tr>
+        <tr><th scope="row">세조 이야기는 사실인가요?</th><td>이야기는 전승입니다. 동자상 안의 기록에는 의숙공주 부부가 1466년에 봉안했다고 적혀 있습니다.</td><td>고양이 이야기는요? → 같은 전승 계통이며 사실로 확인되지 않았습니다.</td><td>3절 문수동자상과 세조 이야기</td></tr>
+        <tr><th scope="row">양떼목장은 언제 가야 하나요?</th><td>양이 풀밭에 나오는 5월 중순~10월 말이 좋습니다. 겨울에는 축사에서 지내 먹이주기 체험 중심입니다.</td><td>겨울에도 입장하나요? → 공식 누리집에 겨울 운영 시간표가 없어 매표소(033-335-1966)에 확인합니다.</td><td>3절 양떼목장, 6절</td></tr>
+        <tr><th scope="row">올림픽은 언제, 어디서 열렸나요?</th><td>2018년 2월 9일~25일 평창, 강릉, 정선에서 열렸습니다. 평창은 설상 경기와 개·폐회식 지역이었습니다.</td><td>점프대는 지금 쓰나요? → 전망대로 운영되고 모노레일로 올라갑니다.</td><td>3절 올림픽</td></tr>
+        <tr><th scope="row">황태는 어떻게 만드나요?</th><td>명태를 겨울 바람에 얼렸다 녹이기를 되풀이해 말립니다. 한 달이면 북어, 석 달 가량 말려야 황태라고 설명합니다.</td><td>우리 바다 명태인가요? → 요즘은 대부분 러시아·오호츠크해산 원양태입니다.</td><td>3절 황태덕장</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">부산과의 비교는 이번 조사에서 근거 자료를 확보하지 못해 넣지 않았습니다. 손님이 "부산의 절과 비슷한가요"라고 물으면 비교보다 평창 쪽 설명을 먼저 하고 부산 자료(범어사 등)를 찾아 보충합니다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-6"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">가는 길과 걸리는 시간</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">출발</th><th scope="col">방법</th><th scope="col">걸리는 시간</th><th scope="col">확인처</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">서울</th><td>경강선 KTX-이음, 진부(오대산)역 하차. 하루 12회 안팎, 일반실 21,900원으로 조회됨(특정일 기준)</td><td><span class="tag">확인 필요</span></td><td>코레일 열차 시간표</td></tr>
+        <tr><th scope="row">진부(오대산)역 → 오대산</th><td>오대산국립공원까지 버스로 약 20분이라는 설명</td><td>약 20분 <span class="tag">확인 필요</span></td><td>평창군 버스 안내, 월정사 문의 033-339-6800</td></tr>
+        <tr><th scope="row">부산</th><td>직행 편을 이번 조사에서 확인하지 못함. 서울이나 강릉 방면 환승, 또는 전세버스</td><td><span class="tag">확인 필요</span></td><td>코레일, 고속버스 예약처, 전세버스 업체</td></tr>
+        <tr><th scope="row">월정사 → 상원사</th><td>약 8~9km(선재길은 약 9km 숲길)</td><td>차로 15분 안팎(가정) <span class="tag">확인 필요</span></td><td>지도 앱, 오대산관리사무소 033-332-6417</td></tr>
+        <tr><th scope="row">월정사 → 대관령</th><td>다른 면 사이 이동. 이번 조사에서 구간 거리·시간을 못 찾음</td><td>1시간 안팎(가정) <span class="tag">확인 필요</span></td><td>지도 앱</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">예정 시간과 20분 단축</h3>
+  <p class="col">예정 시간은 1절~4절의 정차 지점별 머무는 시간을 더한 가정입니다. 하루에 7곳을 모두 돌면 이동을 합쳐 6시간 이상이 걸리므로, 20분이 줄면 어디를 줄일지 미리 정합니다. 시간 배분은 가정이며 현장에서 다시 잽니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">예정(가정)</th><th scope="col">20분 단축</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤→⑥→⑦ 전부. 머무는 시간 합 약 4시간 25분</td><td>③ 실록박물관을 15분으로 줄이고 ⑥ 점프대 전망대는 바깥에서 보기로 5분 단축. 또는 ⑦ 기념관을 생략</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>② 월정사 마당 탑 앞에서 전체</td><td>② 탑 앞에서 '줄일 때 생략'을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음). 시간이 남으면 적멸보궁 이야기, 황태덕장 이야기</td><td>죽령 전설, 탑의 번호 논쟁, 올림픽 메달리스트 이름, 황태와 메밀 이야기</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">고를 이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">불교 문화·템플스테이</th><td>② ④</td><td>자장과 문수신앙, 탑과 보살상, 동종 725년, 동자상과 세조 이야기(전승과 기록 구분)</td></tr>
+        <tr><th scope="row">역사·기록 유산</th><td>③</td><td>실록의 여정(1913, 1923, 1932, 2006, 2017, 2023), 교정쇄본 이야기</td></tr>
+        <tr><th scope="row">자연·걷기</th><td>① 선재길 일부</td><td>전나무숲 1km, 선재길 9km의 일부, 계절별 풍경</td></tr>
+        <tr><th scope="row">가족·어린이</th><td>⑤ ③(어린이박물관)</td><td>양 먹이주기, 실록박물관 어린이박물관</td></tr>
+        <tr><th scope="row">스포츠·올림픽 팬</th><td>⑥ ⑦</td><td>점프대 K98·K125, 2018 금메달 선수, 기념관의 성화대와 VR</td></tr>
+        <tr><th scope="row">문학·한류 촬영지 관심</th><td>9월에 봉평</td><td>「메밀꽃 필 무렵」, 효석문화제. 촬영지 정보는 이번 조사에서 확인하지 못함 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-4">하차·대기·재집결</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">상태</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">단체 버스 하차·주차</th><td>월정사 주차료는 승용 3,000원, 중형 6,000원, 대형(버스) 9,000원으로 안내되나 자료마다 다름. 양떼목장·기념관은 무료 주차</td><td><span class="tag">확인 필요</span> 월정사 종무소 033-339-6618</td></tr>
+        <tr><th scope="row">대기·재집결</th><td>월정사는 금강교 앞, 실록박물관은 입구 앞, 양떼목장은 산책로 끝의 먹이주기 체험장 앞을 후보로 둡니다. 손님에게 사진으로 보여 줍니다</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">화장실</th><td>월정사 전나무숲 입구에 남녀 구분 화장실이 있다고 안내됨. 양떼목장 화장실 있음</td><td><span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">식사</th><td>월정사 주변 음식점(오대산민속식당 등 안내 사이트 기준). 단체 식사는 예약이 필요합니다</td><td><span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-5">우천·혼잡·계절 대안</h3>
+  <p class="col">이 코스는 해발이 높은 두 곳(오대산, 대관령)을 지나므로 겨울 눈과 도로 통제가 가장 큰 변수입니다. 열람한 자료에서 월정사~상원사 구간의 겨울 눈 통제 공지는 찾지 못했습니다. 아래 표는 확인된 사실과 가정을 구분해 적었습니다.</p>
+    <figure>
+    <img src="photos/wj-snow.jpg" width="1920" height="1280" loading="lazy" alt="눈 덮인 월정사 적광전과 마당의 9층 석탑, 탑 앞에 눈을 쓴 하얀 보살상, 뒤쪽 눈 쌓인 전나무와 소나무 숲">
+    <figcaption>눈 내린 월정사 마당(2013년 1월). 겨울에는 마당과 숲길이 이렇게 눈에 덮입니다.
+      <span class="credit">사진: Leejiwoong35 · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">상황</th><th scope="col">영향</th><th scope="col">대안</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">겨울 눈, 노면 결빙</th><td>대관령 고갯길과 오대산 안쪽 길은 눈이 오면 통행이 어려워질 수 있습니다. 이 도로들의 통제 여부는 이번 조사에서 확인하지 못했습니다 <span class="tag">확인 필요</span></td><td>출발 전날과 당일 아침에 도로 통제 정보와 오대산관리사무소(033-332-6417)를 확인. 상원사 구간이 막히면 ④를 빼고 월정사 쪽 ①②③만 돌고, 대관령 쪽은 ⑤⑥⑦ 중 실내 위주(⑦ 기념관)로 바꿉니다</td></tr>
+        <tr><th scope="row">눈 쌓인 선재길·전나무숲</th><td>풍경은 좋지만 길이 미끄럽습니다</td><td>손님 신발을 미리 안내하고 숲길은 왕복 대신 편도만 걷고 버스로 이어 갑니다</td></tr>
+        <tr><th scope="row">겨울 양떼목장</th><td>양이 축사에 있어 방목 장면은 없습니다. 눈이 많은 날 입장 가능 여부는 공식 시간표에 없습니다 <span class="tag">확인 필요</span></td><td>매표소 033-335-1966에 당일 확인. 불가하면 ⑥ 전망대와 ⑦ 기념관으로 대체</td></tr>
+        <tr><th scope="row">스키점프 전망대 바람·눈</th><td>모노레일 운행이 달라질 수 있습니다 <span class="tag">확인 필요</span>. 화요일은 휴무입니다</td><td>화요일 방문이면 ⑥ 대신 ⑦ 기념관(월요일 휴관과 겹치지 않게 순서 확인)</td></tr>
+        <tr><th scope="row">비·안개(여름)</th><td>산책로가 젖고 전망이 가려집니다</td><td>실내 대안은 ③ 실록박물관, ② 성보박물관, ⑦ 기념관. 실록박물관과 기념관은 무료</td></tr>
+        <tr><th scope="row">단풍철 주말 혼잡</th><td>월정사 주차장과 전나무숲길이 붐빌 수 있음(가정)</td><td>오전 일찍 월정사부터 시작하고 상원사는 점심 뒤로 미룸</td></tr>
+        <tr><th scope="row">겨울 낮은 짧음</th><td>동절기 성보박물관은 16:30까지, 실록박물관은 17:00까지(안내 기준)</td><td>실내 관람을 오후 4시 전에 끝내도록 순서를 앞당김</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-6">운영시간·휴무·요금·예약</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">월정사·전나무숲길</th><td>상시 개방, 연중무휴, 무료로 안내. 문화재 관람료 폐지 시기와 입장료는 자료마다 다름(2019년 기사는 성인 3,000원) <span class="tag">확인 필요</span></td><td>대한민국 구석구석 안내, 월정사 033-339-6800</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">월정사 주차료</th><td>승용·전기 3,000원, 중형 6,000원, 대형 9,000원(자료에 따라 다름) <span class="tag">확인 필요</span></td><td>월정사 종무소 033-339-6618</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">월정사 성보박물관</th><td>동절기(11~4월) 09:30~16:30(입장 마감 16:00), 하절기(5~10월) 09:30~17:30. 월요일, 1월 1일, 명절 당일 휴관. 별도 요금 없음으로 안내</td><td>대한민국 구석구석, 관리사무실 033-339-7000</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">국립조선왕조실록박물관</th><td>3~10월 09:30~17:30, 11~2월 09:30~17:00(입장 마감 30분 전), 무료, 월요일·1월 1일·설·추석 휴관, 주차 2시간 무료. 관광안내 사이트 한 곳 기준 <span class="tag">확인 필요</span></td><td>실록박물관 033-330-7900, 대한민국 구석구석</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">상원사</th><td>입장료·주차료가 자료마다 다름(무료 / 성인 5,000원, 주차 2,000~6,000원) <span class="tag">확인 필요</span>. 중대 적멸보궁 약 2km, 계절별 탐방로 통제가 있었음(가을 산불 조심 기간)</td><td>월정사, 오대산관리사무소 033-332-6417</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">대관령 양떼목장 요금</th><td>개인 대인 9,000원·소인 7,000원·우대 6,000원. 30인 이상 단체 대인 7,000원·소인 5,000원·우대 6,000원. 36개월 미만과 대관령 주민 무료(증빙)</td><td>양떼목장 공식 누리집 요금 안내, 033-335-1966</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">대관령 양떼목장 시간·휴무</th><td>누리집 표시 매표 09:00~16:00(열람일 기준). 계절별 시간표는 없음. 설·추석 당일 휴무, 주차 무료. 먹이주기 체험 요금은 확인하지 못함 <span class="tag">확인 필요</span></td><td>양떼목장 공식 누리집, 033-335-1966</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">스키점프 전망대</th><td>09:20~17:40(모노레일 마지막 16:55), 화요일 휴무, 성인 4,000원·청소년 3,000원·어린이 2,000원(단체 성인 2,800원) <span class="tag">확인 필요</span></td><td>대한민국 구석구석(2026-02-11 수정), 033-336-7766</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">평창올림픽기념관</th><td>10:00~18:00(입장 마감 17:30), 월요일·1월 1일·설·추석 당일 휴관, 무료, 주차 무료. 초·중·고 단체(30명 이상)는 사전 예약</td><td>대한민국 구석구석(2026-10-06 수정), 033-330-5280</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">월정사 템플스테이</th><td>체험형과 휴식형. 요금은 확인하지 못함 <span class="tag">확인 필요</span></td><td>월정사 템플스테이 033-339-6606</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">황태덕장 개장 시기</th><td>12월 덕장 설치, 1월 초부터 본격 건조. 방문 가능 여부는 덕장마다 다름 <span class="tag">확인 필요</span></td><td>평창군·인제군 관광 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">단체 해설·예약</th><td>단체 해설 신청, 입장 예약 필요 여부는 곳마다 다름 <span class="tag">확인 필요</span></td><td>각 시설 문의처</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-7"><span class="num">7</span>영어 용어</h2>
+  <p class="col">공식 영문 명칭이 확인된 것은 기관 이름과 지정 명칭이고, 나머지는 해설용 풀이입니다. 문화유산의 영어 표기는 출처에 따라 조금씩 달라 손님에게 말할 때는 하나로 통일해 씁니다.</p>
+  <h3 id="s7-1">사찰과 불교</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>월정사</td><td>Woljeongsa Temple</td></tr>
+        <tr><td>상원사</td><td>Sangwonsa Temple</td></tr>
+        <tr><td>적멸보궁</td><td>Jeokmyeolbogung (hall enshrining Buddha's relics)</td></tr>
+        <tr><td>문수보살</td><td>Manjusri Bodhisattva</td></tr>
+        <tr><td>문수동자</td><td>Child Manjusri</td></tr>
+        <tr><td>진신사리</td><td>true relics of the Buddha</td></tr>
+        <tr><td>일주문</td><td>Iljumun (first gate of a temple)</td></tr>
+        <tr><td>템플스테이</td><td>Templestay</td></tr>
+        <tr><td>대한불교조계종</td><td>Jogye Order of Korean Buddhism</td></tr>
+        <tr><td>공양</td><td>offering</td></tr>
+        <tr><td>선재길</td><td>Seonjae-gil Trail</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-2">유물과 건축</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>팔각구층석탑</td><td>Octagonal Nine-story Stone Pagoda</td></tr>
+        <tr><td>석조보살좌상</td><td>Stone Seated Bodhisattva</td></tr>
+        <tr><td>상원사 동종</td><td>Bell of Sangwonsa Temple</td></tr>
+        <tr><td>범종, 동종</td><td>temple bell, bronze bell</td></tr>
+        <tr><td>비천상</td><td>flying celestial being (apsara) relief</td></tr>
+        <tr><td>명문</td><td>inscription</td></tr>
+        <tr><td>복장유물</td><td>relics enshrined inside a statue</td></tr>
+        <tr><td>풍경</td><td>wind bell</td></tr>
+        <tr><td>감실</td><td>small niche for an image</td></tr>
+        <tr><td>기단</td><td>base platform</td></tr>
+        <tr><td>적광전</td><td>Jeokgwangjeon Hall (main hall)</td></tr>
+        <tr><td>국보</td><td>National Treasure</td></tr>
+        <tr><td>보물</td><td>Treasure</td></tr>
+        <tr><td>성보박물관</td><td>Woljeongsa Museum</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-3">기록 유산</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>조선왕조실록</td><td>Annals of the Joseon Dynasty</td></tr>
+        <tr><td>의궤</td><td>Uigwe (royal protocols)</td></tr>
+        <tr><td>사고</td><td>history archive (repository)</td></tr>
+        <tr><td>오대산사고</td><td>Odaesan History Archive</td></tr>
+        <tr><td>국립조선왕조실록박물관</td><td>National Royal Records Museum of the Joseon Dynasty</td></tr>
+        <tr><td>교정쇄본</td><td>proof copy</td></tr>
+        <tr><td>환수</td><td>repatriation</td></tr>
+        <tr><td>반출</td><td>removal (taking out of the country)</td></tr>
+        <tr><td>관동대지진</td><td>Great Kanto Earthquake</td></tr>
+        <tr><td>수호 사찰</td><td>temple guarding the archive</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-4">대관령과 올림픽</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>평창 동계올림픽</td><td>PyeongChang 2018 Winter Olympic Games</td></tr>
+        <tr><td>동계패럴림픽</td><td>Winter Paralympic Games</td></tr>
+        <tr><td>알펜시아 스키점프센터</td><td>Alpensia Ski Jumping Centre</td></tr>
+        <tr><td>노멀힐, 라지힐</td><td>normal hill, large hill</td></tr>
+        <tr><td>올림픽스타디움</td><td>PyeongChang Olympic Stadium</td></tr>
+        <tr><td>올림픽플라자</td><td>Olympic Plaza</td></tr>
+        <tr><td>성화대</td><td>Olympic cauldron</td></tr>
+        <tr><td>모노레일</td><td>monorail</td></tr>
+        <tr><td>양떼목장</td><td>Daegwallyeong Sheep Farm</td></tr>
+        <tr><td>방목</td><td>grazing</td></tr>
+        <tr><td>고원</td><td>highland plateau</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-5">음식과 문학</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>황태</td><td>hwangtae (freeze-dried pollack)</td></tr>
+        <tr><td>덕장</td><td>drying rack yard</td></tr>
+        <tr><td>명태</td><td>Alaska pollock</td></tr>
+        <tr><td>코다리, 북어</td><td>half-dried pollack, dried pollack</td></tr>
+        <tr><td>메밀</td><td>buckwheat</td></tr>
+        <tr><td>메밀꽃 필 무렵</td><td>When the Buckwheat Blooms</td></tr>
+        <tr><td>이효석</td><td>Lee Hyo-seok</td></tr>
+        <tr><td>장돌뱅이</td><td>itinerant peddler</td></tr>
+        <tr><td>효석문화제</td><td>Hyoseok Cultural Festival</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-8"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 봅니다.</p>
+  <details class="col">
+    <summary>1. 월정사는 누가 언제 세웠다고 전하고, 한국전쟁 때 무슨 일이 있었나요?</summary>
+    <p>643년 자장율사가 세웠다고 전합니다. 한국전쟁 중 1·4후퇴 때 작전상의 이유로 칠불보전 등 10여 동이 불탔고, 1964년 적광전 중창으로 복구가 시작되었습니다. (근거: 2절 전환점, 3절)</p>
+  </details>
+  <details class="col">
+    <summary>2. 팔각구층석탑과 앞의 보살상은 각각 어떤 모습이고, 자료 사이에 다른 점은?</summary>
+    <p>8각 2단 기단 위 9층 탑신이고 지붕돌마다 풍경이 달려 있으며, 탑 앞 보살상은 탑을 향해 공양하는 모습입니다. 건립 시기는 10~11세기 또는 12세기, 지정 번호는 국보 제48호 또는 48-1호(탑), 48-2호(보살상)로 자료마다 다릅니다. (근거: 3절 월정사 팔각구층석탑과 석조보살좌상)</p>
+  </details>
+  <details class="col">
+    <summary>3. 상원사 동종이 725년에 만들어졌다는 근거와, 이 종이 안동에서 온 경위는?</summary>
+    <p>용뉴 좌우에 새긴 명문이 근거입니다. 안동의 『영가지』에 따르면 안동 루문에 걸려 있던 종을 1469년(예종 1) 나라의 명으로 상원사로 옮겼습니다. 죽령 전설은 전설로만 말합니다. (근거: 3절 상원사 동종)</p>
+  </details>
+  <details class="col">
+    <summary>4. 세조와 문수동자 이야기에서 전승과 기록은 각각 무엇인가요?</summary>
+    <p>전승은 계곡에서 문수동자가 세조의 등을 씻겨 병이 나았다는 이야기와 고양이 이야기이고, 이능화의 『한국불교통사』(1918)에 실려 있습니다. 기록은 동자상 안에서 나온 복장 기록으로, 의숙공주 부부가 1466년에 봉안했다고 적혀 있습니다. (근거: 3절 문수동자상과 세조 이야기)</p>
+  </details>
+  <details class="col">
+    <summary>5. 오대산사고 실록이 일본으로 간 해와 책 수, 돌아온 해와 책 수를 순서대로 말해 보세요.</summary>
+    <p>1913년 788책 반출, 1923년 간토대지진으로 대부분 소실, 1932년 27책이 경성제국대학으로, 2006년 47책 환수, 2017년까지 합쳐 75책, 2023년 11월 실록박물관 개관입니다. (근거: 2절 연표, 3절 실록의 여정)</p>
+  </details>
+  <details class="col">
+    <summary>6. 알펜시아 스키점프센터의 두 점프대와 2018년 남자 라지힐 금메달 선수는?</summary>
+    <p>노멀힐 K98(HS109)과 라지힐 K125(HS142)입니다. 남자 라지힐 개인 금메달은 카밀 스토흐(폴란드)였습니다. (근거: 3절 2018 평창 동계올림픽)</p>
+  </details>
+  <details class="col">
+    <summary>7. 대관령 양떼목장에서 양이 풀을 뜯는 시기와 겨울에 볼 수 있는 것은?</summary>
+    <p>5월 중순부터 10월 말까지 방목하고, 겨울에는 축사에서 지냅니다. 겨울에는 축사 안의 양에게 건초를 주는 체험이 중심입니다. (근거: 3절 대관령 양떼목장)</p>
+  </details>
+  <details class="col">
+    <summary>8. 겨울에 이 코스를 갈 때 출발 전에 반드시 확인할 세 가지는?</summary>
+    <p>대관령과 오대산 안쪽 길의 눈·통제 상황, 양떼목장의 당일 입장 가능 여부, 스키점프 전망대 모노레일 운행과 화요일 휴무입니다. 통제 여부는 이번 조사에서 확인하지 못해 확인처가 필요합니다. (근거: 6절 우천·혼잡·계절 대안)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-9"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">자료</th><th scope="col">내용</th><th scope="col">URL</th></tr></thead>
+      <tbody>
+        <tr><td>한국민족문화대백과, 평창 월정사</td><td>창건 643, 중창, 한국전쟁 소실, 오대산사고 수호</td><td><a href="https://encykorea.aks.ac.kr/Article/E0041058">encykorea.aks.ac.kr/Article/E0041058</a></td></tr>
+        <tr><td>한국민족문화대백과, 평창 상원사 동종</td><td>725년 명문, 크기, 1469년 이전, 비천상</td><td><a href="https://encykorea.aks.ac.kr/Article/E0027239">encykorea.aks.ac.kr/Article/E0027239</a></td></tr>
+        <tr><td>한국민족문화대백과, 평창 상원사 목조 문수동자좌상</td><td>1466년 조성 기록, 지정, 복장유물</td><td><a href="https://encykorea.aks.ac.kr/Article/E0027240">encykorea.aks.ac.kr/Article/E0027240</a></td></tr>
+        <tr><td>한국학중앙연구원 문화유산 위키, 평창 월정사 팔각 구층석탑</td><td>구조, 1970년 해체·수리, 보살상 지정</td><td><a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/%ED%8F%89%EC%B0%BD_%EC%9B%94%EC%A0%95%EC%82%AC_%ED%8C%94%EA%B0%81_%EA%B5%AC%EC%B8%B5%EC%84%9D%ED%83%91">dh.aks.ac.kr 평창 월정사 팔각 구층석탑</a></td></tr>
+        <tr><td>서울신문, 110년 떠돌다… 조선왕조실록, 오대산 귀향(2023-11-10)</td><td>반출·환수 연도와 책 수, 박물관 개관</td><td><a href="https://m.seoul.co.kr/news/2023/11/10/20231110002006">m.seoul.co.kr/news/2023/11/10/20231110002006</a></td></tr>
+        <tr><td>뉴스서울, 실록박물관 전관 개관 10개월 10만 명(2026-03-10)</td><td>2025-05-01 전관 개관, 관람객</td><td><a href="https://newsseoul.co.kr/news/view/1065584423800703">newsseoul.co.kr/news/view/1065584423800703</a></td></tr>
+        <tr><td>대한민국 구석구석, 월정사 전나무숲</td><td>1km, 1,700그루, 개방·주차</td><td><a href="https://www.ktriptips.com/kor/tourspot/125772">ktriptips.com/kor/tourspot/125772</a></td></tr>
+        <tr><td>대한민국 구석구석, 월정사 성보박물관</td><td>운영시간, 소장 유물</td><td><a href="https://www.ktriptips.com/kor/culture/2563078">ktriptips.com/kor/culture/2563078</a></td></tr>
+        <tr><td>대한민국 구석구석, 실록박물관</td><td>운영 정보(검색 요약)</td><td><a href="https://www.ktriptips.com/kor/culture/3072658">ktriptips.com/kor/culture/3072658</a></td></tr>
+        <tr><td>대관령양떼목장 공식 누리집, 요금 안내</td><td>요금, 매표 시간</td><td><a href="https://www.yangtte.co.kr/fareinformation">yangtte.co.kr/fareinformation</a></td></tr>
+        <tr><td>대한민국 구석구석, 대관령양떼목장</td><td>주소, 방목 시기, 요금</td><td><a href="https://www.ktriptips.com/kor/tourspot/129263">ktriptips.com/kor/tourspot/129263</a></td></tr>
+        <tr><td>대한민국 구석구석, 평창 스키점프 전망대</td><td>모노레일, 운영, 요금</td><td><a href="https://www.ktriptips.com/kor/tourspot/2603462">ktriptips.com/kor/tourspot/2603462</a></td></tr>
+        <tr><td>대한민국 구석구석, 평창올림픽 기념관</td><td>주소, 운영, 전시</td><td><a href="https://www.ktriptips.com/kor/culture/2733036">ktriptips.com/kor/culture/2733036</a></td></tr>
+        <tr><td>Wikipedia(2차), Woljeongsa · Bell of Sangwonsa · Alpensia Ski Jumping Centre</td><td>영문 보충 정보</td><td><a href="https://en.wikipedia.org/wiki/Woljeongsa">en.wikipedia.org/wiki/Woljeongsa</a></td></tr>
+        <tr><td>Wikipedia(2차), Venues of the 2018 Winter Olympics and Paralympics</td><td>평창 경기장 구성</td><td><a href="https://en.wikipedia.org/wiki/Venues_of_the_2018_Winter_Olympics_and_Paralympics">en.wikipedia.org/wiki/Venues_of_the_2018_Winter_Olympics_and_Paralympics</a></td></tr>
+        <tr><td>서울신문, 대관령·진부령의 황태(2005-03-07)</td><td>황태덕장 입지</td><td><a href="https://m.seoul.co.kr/news/2005/03/07/20050307023001">m.seoul.co.kr/news/2005/03/07/20050307023001</a></td></tr>
+        <tr><td>서울신문, 황태, 그 이름을 얻다(2019-01-11)</td><td>용대리, 건조 기간, 원양태</td><td><a href="https://seoul.co.kr/news/life/2019/01/11/20190111035002">seoul.co.kr/news/life/2019/01/11/20190111035002</a></td></tr>
+        <tr><td>위키문헌, 메밀꽃 필 무렵</td><td>작품 원문</td><td><a href="https://ko.wikisource.org/wiki/%EB%A9%94%EB%B0%80%EA%BD%83_%ED%95%84_%EB%AC%B4%EB%A0%B5">ko.wikisource.org 메밀꽃 필 무렵</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">운영 정보</h3>
+  <p class="col">운영 정보 확인일: 2026-12-10. 6절의 운영시간·휴무·요금·예약은 위 자료에서 확인한 것만 적었고, 자주 바뀌거나 확인하지 못한 것은 '확인 필요'로 두었습니다. 방문 전에 각 시설의 공식 안내와 전화로 다시 확인합니다.</p>
+
+  <h3 id="s9-3">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 작가와 조건을 표시합니다. 공공누리 제1유형(KOGL Type 1) 사진은 출처를 밝히면 쓸 수 있는 조건입니다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">작가</th><th scope="col">이용조건</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><td>월정사 적광전 앞의 팔각구층석탑. 마당에는 행사용 무대 장비가 놓여 있습니다.</td><td>Steve46814</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>월정사 석조보살좌상(옛 사진). 한쪽 무릎을 세우고 앉아 탑을 향해 공양하는 자세입니다.</td><td>작가 미상</td><td>퍼블릭 도메인</td><td>Wikimedia Commons</td></tr>
+        <tr><td>상원사 목조 문수동자좌상(국보).</td><td>문화재청</td><td>공공누리 제1유형</td><td>Wikimedia Commons</td></tr>
+        <tr><td>조선왕조실록 오대산사고본. 중종실록(왼쪽 더미)과 선조실록(오른쪽)의 표지에 한자 제목이 보입니다.</td><td>Korea Heritage Service(국가유산청)</td><td>공공누리 제1유형</td><td>Wikimedia Commons</td></tr>
+        <tr><td>월정사 템플스테이 사진(2008년). 숲길을 줄지어 걷는 모습입니다. 전나무숲길이라는 표기는 없어 숲 분위기만 참고합니다.</td><td>한국불교문화사업단</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>대관령 양떼목장의 초지와 축사. 흐린 날 울타리를 따라 관람객이 걷고 있습니다.</td><td>Ken Eckert</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>봉평의 메밀밭. 흰 꽃이 들을 덮고 초가 지붕의 쉼터가 서 있습니다.</td><td>Cho's</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>연등으로 꾸민 월정사 입구 길(2007년). 평소에는 연등이 없습니다.</td><td>Steve46814</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>팔각구층석탑을 앞에서 본 모습. 8각 지붕돌이 아홉 층 겹치고 맨 위에 금빛 상륜부가 올라갑니다.</td><td>Steve46814</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>오대산사고 건물. 붉은 기둥의 2층 전각과 옆 전각이 숲 앞에 서 있습니다.</td><td>한국학중앙연구원</td><td>공공누리 제1유형</td><td>Wikimedia Commons</td></tr>
+        <tr><td>양떼목장 언덕에서 풀을 뜯는 양들. 나무에 잎이 없는 시기입니다.</td><td>Twchoi1</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>눈이 없는 계절의 알펜시아 스키점프 센터. 슬로프, 전망탑, 관중석이 한눈에 보입니다.</td><td>Sharon Hahn Darlington</td><td>CC BY 2.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>올림픽 기간(2018년)의 올림픽플라자. 흰 외벽에 대회 로고가 보입니다. 올림픽기념관 사진은 아닙니다.</td><td>Kim Youngjoon / Garam</td><td>CC BY 2.0 KR</td><td>Wikimedia Commons</td></tr>
+        <tr><td>눈 내린 월정사 마당(2013년 1월). 겨울에는 마당과 숲길이 이렇게 눈에 덮입니다.</td><td>Leejiwoong35</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>상원사 동종. 꼭대기의 용뉴와 어깨의 네모난 틀, 몸의 둥근 무늬가 보입니다.</td><td>작가 미상</td><td>퍼블릭 도메인</td><td>Wikimedia Commons</td></tr>
+        <tr><td>상원사 동종의 비천상. 한 명은 공후, 다른 한 명은 생을 연주한다고 설명됩니다.</td><td>작가 미상</td><td>퍼블릭 도메인</td><td>Wikimedia Commons</td></tr>
+        <tr><td>눈 덮인 알펜시아 스키점프 경기장. 정면 꼭대기에 전망탑이 보입니다.</td><td>Republic of Korea(대한민국 정부)</td><td>CC BY-SA 2.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>2018 올림픽 개회식 날 밤의 평창올림픽스타디움 외부.</td><td>Steven Williams</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>상원사 현판이 걸린 전각의 정면. 처마의 단청이 화려합니다.</td><td>배윤석</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>중대 적멸보궁의 현판. 아래 현판에는 세존진신탑묘라고 적혀 있습니다.</td><td>배윤석</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 평창(오대산·대관령)</footer>
+
+</div>
+</div>
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
+</body>
+</html>
