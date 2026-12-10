@@ -152,6 +152,7 @@ button { font: inherit; color: inherit; }
 .g-links a::after { content: "›"; margin-left: auto; font-size: 1.6rem; color: var(--g-muted); line-height: 1; }
 .g-chip { background: var(--g-amber); color: #fff; border-radius: 999px; padding: 2px 12px; font-size: 0.8125rem; font-weight: 600; margin-left: auto; }
 .g-chip + ::after { margin-left: 0; }
+.g-stale { display: inline-block; margin: 4px 0 0; background: #b3261e; white-space: nowrap; }
 
 /* ---------- 복습 ---------- */
 .g-flash { margin-top: 14px; min-height: 19rem; padding: 22px 22px 18px; display: flex; flex-direction: column; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }

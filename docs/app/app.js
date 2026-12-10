@@ -230,9 +230,28 @@
   }
 
   // ---------- 자료 페이지: 읽은 절·이어 읽기·책갈피 ----------
+  // 표의 '확인일' 열이 STALE_DAYS일 넘게 지난 줄에 '다시 확인 필요'를 붙인다(식사 노트 규칙 3번).
+  const STALE_DAYS = 30;
+  function markStale(now = Date.now()) {
+    let n = 0;
+    for (const t of document.querySelectorAll('table')) {
+      const ci = [...t.querySelectorAll('thead th')].findIndex((th) => th.textContent.trim() === '확인일');
+      if (ci < 0) continue;
+      for (const tr of t.querySelectorAll('tbody tr')) {
+        const td = tr.children[ci];
+        const m = td && td.textContent.match(/(\d{4})-(\d{2})-(\d{2})/);
+        if (!m || td.querySelector('.g-stale')) continue;
+        if ((now - new Date(+m[1], m[2] - 1, +m[3])) / 864e5 > STALE_DAYS) { td.insertAdjacentHTML('beforeend', ' <span class="g-chip g-stale">다시 확인 필요</span>'); n++; }
+      }
+    }
+    return n;
+  }
+  window.gMarkStale = markStale;
+
   function initDoc() {
     const slug = document.querySelector('meta[name="g-doc"]')?.content;
     const mine = D.places.filter((p) => p.doc === slug);
+    markStale();
     if (!mine.length) return;
     // 절 시작 요소 목록(문서 순서)
     const secs = [];
