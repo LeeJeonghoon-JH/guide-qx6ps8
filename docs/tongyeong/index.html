@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="tongyeong">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgz36ez">
+<script src="../app/data.js?v=mxgz36ez" defer></script>
+<script src="../app/app.js?v=mxgz36ez" defer></script>
+<title>통영 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 통영 자료는 오륙도·DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">통영</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="tongyeong">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">임진왜란 바다의 승리를 이끈 한산도의 군영은 어떻게 통영이라는 도시가 되었을까?</h1>
+  <p class="g-lede">머리 사진 한가운데 걸린 ‘세병관’ 현판과 그 아래 벽 없이 기둥만 선 마루다. 바다를 지키던 군영의 객사로는 너무 시원하고 큼직해 보인다. 이 건물이 1592년 한산도 앞바다의 승리에서 시작된 이야기의 한 끝이다. 건물의 크기와 벽 없는 구조를 눈으로 훑은 뒤, 이 군영이 왜 한산도가 아니라 이곳에 지어졌는지 생각하며 읽는다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>1592년: 음력 7월 8일 한산도대첩.</span></summary><p>이순신이 견내량의 일본 수군을 한산섬 앞바다로 끌어내 학익진으로 이겼다. 진주성·행주와 함께 임진왜란 3대첩이다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1593년: 삼도수군통제사 직제가 생기고 한산도에 최초의 통제영이 섰다.</span></summary><p>초대 통제사는 이순신이다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1603~1604년: 제6대 통제사 이경준이 통제영을 두룡포(지금의 통영)로 옮겼다.</span></summary><p>1605년 세병관이 섰다. 통제영은 1895년까지 이어졌다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>세병관: 통제영의 객사로 지금 남은 유일한 큰 건물이다.</span></summary><p>정면 9칸·측면 5칸, 이름은 ‘은하수를 끌어와 병기를 씻는다’는 뜻이다. 2002년 국보로 지정(옛 제305호)되었다 [확인] .</p></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 통영은 이순신이 세운 삼도수군 군영을 이어받은 도시로, 통제영 공방의 전통 위에 예술가와 바다의 풍경이 더해진 항구다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 경남 통영</p>
+  <h1>통영(統營)<small>삼도수군통제영의 도시, 한산대첩의 바다와 예술가의 항구</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1920" height="1280" alt="세병관 정면. 지붕 아래 ‘세병관’ 현판이 걸리고 벽 없이 기둥만 선 마루가 보인다">
+    <figcaption>세병관 정면. 현판과 벽 없이 기둥만 선 마루. 통제영 건물 가운데 지금까지 남은 건물이다.
+      <span class="credit">사진: 국가유산청 · 공공누리 제1유형 · 2015</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 설명이 달라 현장에서 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보나 공식 원문으로 확정하지 못한 항목이다. 2026년 12월 10일 기준으로 썼다. 문화유산의 옛 지정번호(국보 제○호 등)는 2021년 이후 쓰지 않는 번호이며, 이 자료에서는 이해를 돕기 위해 ‘옛 번호’로만 덧붙였다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 한산대첩, 통제영의 이전, 지명 변천, 예술과 공예의 도시가 된 까닭으로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">통영은 경상남도 남쪽 끝, 고성반도의 끝과 크고 작은 섬들이 이루는 한려수도의 중심에 있는 항구 도시다. 조선 시대에는 경상·전라·충청 세 도의 수군을 거느린 삼도수군통제영이 있던 곳이어서, 도시 이름 자체가 군영 ‘통제영(統制營)’의 줄임 말에서 왔다. 임진왜란 한가운데 이순신이 한산도에 처음 통제영을 세웠고(1593), 훗날 이곳 두룡포로 옮겨 왔다. 이 편은 하루 코스로 세병관, 충렬사, 강구안·중앙시장과 동피랑, 한산도 제승당, 미륵산 케이블카를 차례로 다룬다. 예술가와 음식, 공예는 배경과 선택 지점으로 둔다. 같은 임진왜란 이야기를 옥포해전·거가대교 중심으로 다룬 곳은 <strong>거제 편</strong>이므로 그쪽에서 이어 말하고, 이 편에서는 한산대첩과 통제영만 깊게 다룬다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>경상남도 통영시. 부산에서 승용차로 약 1시간 10분, 시외버스로 약 1시간 30분~2시간 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">핵심 유산</th><td>삼도수군통제영(사적), 세병관(국보), 충렬사(사적, 옛 제236호), 한산도 이충무공 유적(사적, 옛 제113호)</td></tr>
+        <tr><th scope="row">도시 이름</th><td>통영군(1914) → 충무시(1955, 이순신의 시호) → 1995년 1월 1일 충무시와 통영군을 합쳐 통영시 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">이 편의 정차</th><td>세병관(통제영) → 충렬사 → 강구안·중앙시장 → 동피랑 → 한산도 제승당(배) → 통영케이블카(미륵산)</td></tr>
+        <tr><th scope="row">거제 편과 겹치는 것</th><td>임진왜란 초기 해전(옥포해전)과 거가대교는 거제 편이 본격적으로 다룬다. 여기서는 한두 줄만 언급한다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/gangguan.jpg" width="1600" height="1066" loading="lazy" alt="밤의 강구안. 물 위에 떠 있는 조형 등과 건너편 다리의 조명이 물에 비친다">
+    <figcaption>밤의 강구안. 작은 항구를 둘러싼 도심이 통영 여행의 한가운데다.
+      <span class="credit">사진: Intkorea · CC BY-SA 4.0</span></figcaption>
+  </figure>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">임진왜란과 통제영의 탄생</th></tr>
+        <tr><td class="year">1592. 7. 8.(음력)</td><td>한산도대첩. 견내량에서 유인한 일본 수군 73척 가운데 47척을 깨뜨리고 12척을 나포</td></tr>
+        <tr><td class="year">1593</td><td>삼도수군통제사 직제 신설, 초대 이순신. 한산도 한산 진영(운주당)이 최초의 통제영</td></tr>
+        <tr><td class="year">1597</td><td>정유재란. 한산 진영이 폐허가 되고 운주당 소실. 통제영은 거제 오아포 등을 옮겨 다님</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">통영의 통제영 시대</th></tr>
+        <tr><td class="year">1603~1604</td><td>제6대 통제사 이경준이 두룡포(지금의 통영 문화동)로 통제영을 옮기고 건설 시작 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1605. 7. 14.</td><td>객사 세병관, 백화당, 정해정 등 건립 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1606 전후</td><td>이순신을 모신 충렬사 창건. 1663년 사액 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1678</td><td>통제사 윤천뢰가 평산성을 쌓음. 19세기 중엽에는 4대문·3포루와 관아 100여 개</td></tr>
+        <tr><td class="year">1739~1740</td><td>한산도 운주당 터에 통제사 조경이 건물을 다시 지어 ‘제승당’이라 함 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1895</td><td>병영·수영 폐지로 통제영 해체</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">근현대: 항구 도시와 문화유산</th></tr>
+        <tr><td class="year">1910 이후</td><td>세병관을 뺀 통제영 관아 100여 동이 헐리고 학교·법원 등이 들어섬</td></tr>
+        <tr><td class="year">1955 / 1995</td><td>통영군 지역이 충무시가 됨(이순신의 시호). 1995년 충무시와 통영군을 합쳐 통영시 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1963 / 1973 / 1976</td><td>한산도 이충무공 유적 사적 지정(1963) / 충렬사 사적 지정(1973) / 한산도 성역화(1975~76)</td></tr>
+        <tr><td class="year">1998. 2. 20.</td><td>삼도수군통제영 사적 지정</td></tr>
+        <tr><td class="year">2002. 10. 14.</td><td>세병관 국보 지정(옛 제305호) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2007. 10.</td><td>동피랑 벽화 공모전(푸른통영21). 철거 대신 벽화마을이 됨 <span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">1592~1597 한산도에서 시작된 군영</h3>
+  <p class="col"><strong>무엇이:</strong> 한산대첩으로 남해 제해권을 잡은 조선은 1593년 삼도수군통제사 직제를 세우고 한산도를 본영으로 삼았다. <strong>왜:</strong> 일본 수군이 서쪽으로 못 나가게 막는 길목이었기 때문이다. <strong>지금 남은 것:</strong> 한산도 제승당과 충무사, 수루. <strong>해설의 줄기:</strong> 한산도는 통영 이야기의 첫 장이다. 3절 주제 1.</p>
+
+  <h3 id="s2-2">1603~1895 두룡포의 통제영</h3>
+  <p class="col"><strong>무엇이:</strong> 정유재란 뒤 자리를 못 잡던 통제영이 1603~1604년 두룡포로 옮겨 오고 세병관을 비롯한 건물이 섰다. <strong>왜:</strong> 한산도보다 육지에 가깝고 큰 군영을 앉힐 땅이 있었기 때문으로 설명한다(자료에는 이유가 길게 나오지 않는다 <span class="tag">확인</span>). <strong>지금 남은 것:</strong> 세병관과 터를 따라 형성된 도심, ‘통영’이라는 이름. 3절 주제 2.</p>
+
+  <h3 id="s2-3">1895~현재 군영이 도시와 유산으로</h3>
+  <p class="col"><strong>무엇이:</strong> 1895년 통제영이 해체되고 1910년 이후 관아가 헐렸지만, 통제영의 12공방이 키운 공예와 항구 도시의 문화가 남았고, 1990년대 이후 사적과 국보로 보호되며 복원이 이어졌다. <strong>왜:</strong> 군영이 사라진 뒤에도 장인과 시장이 도시를 지탱했고, 20세기에는 이곳 출신 예술가들이 이름을 알렸다. <strong>지금 남은 것:</strong> 공방 전통, 중앙시장, 기념관들, 벽화마을. 3절 주제 2~4.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 임진왜란과 한산대첩</h3>
+  <p class="col">한국민족문화대백과사전에 따르면 1592년 음력 7월 7일 저녁 당포에서 일본 전선 70여 척이 견내량에 있다는 말을 들은 이순신은 8일 한산섬 앞바다에서 이를 확인했다. 일본 수군은 대선 36척, 중선 24척, 소선 13척 등 73척이었고 지휘관은 와키자카였다. 견내량은 좁고 암초가 많아 판옥선이 움직이기 어려웠다. 이순신은 판옥선 5~6척으로 일본 수군을 건드린 뒤 한산도 쪽으로 물러나며 넓은 바다로 끌어냈다. 일본 함대가 따라 나오자 조선 전선들이 학이 날개를 펼친 모양으로 둘러싸고 지자·현자 총통을 쏘며 공격했다. 일본 전선 47척을 깨뜨리고 12척을 나포했으며, 조선은 사상자는 있었으나 전선 손실이 없었다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">보는 점</th><th scope="col">내용</th><th scope="col">말할 때</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">장소</th><td>견내량(좁은 물길) → 한산섬 앞바다(넓은 바다)</td><td>“좁은 곳에서는 싸우지 않았습니다. 넓은 바다로 끌어냈습니다.”</td></tr>
+        <tr><th scope="row">진형</th><td>학익진. 학이 날개를 편 모양으로 적을 둘러싸 한꺼번에 포를 쏨</td><td>손으로 날개 모양을 그려 보여 준다</td></tr>
+        <tr><th scope="row">전과</th><td>47척 격파·12척 나포(대백과). 49척·59척으로 적은 자료도 있다 <span class="tag">확인</span></td><td>“47척이라는 기록이 가장 널리 쓰입니다”</td></tr>
+        <tr><th scope="row">의의</th><td>진주성·행주와 함께 3대첩. 일본 수군의 서해 진출(수륙병진 계획)을 막고 남해 제해권 확보</td><td>육지에서 밀리던 전쟁의 흐름을 바다에서 바꾸었다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/jeseungdang.jpg" width="1920" height="1289" loading="lazy" alt="한산도 제승당의 전통 목조 건물과 소나무">
+    <figcaption>한산도 제승당. 이순신이 삼도수군을 지휘하던 운주당 터에 세운 건물이다.
+      <span class="credit">사진: Asfreeas · CC BY-SA 3.0</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>날짜는 음력이다. 영문 자료는 양력 8월 14일로 적는다. 격파 척수는 47(대백과)·49·59로 자료마다 다르다. 정확한 교전 지점도 한산도 앞바다 어디인지 논란이 있다. 옥포해전 등 전쟁 초기 해전은 거제 편이 다룬다.</p>
+  </div>
+
+  <h3 id="s3-2">주제 2. 삼도수군통제영과 ‘통영’이라는 지명</h3>
+  <p class="col">삼도수군통제영은 경상·전라·충청 세 도의 수군을 한 사람, 통제사가 거느리는 조선 후기 해군 사령부다. 한산도의 최초 통제영이 정유재란 뒤 폐허가 되자 여러 곳을 옮겨 다니다가 1603~1604년 두룡포에 자리 잡았다. 두룡포는 원래 작은 포구였으나 통제영이 들어서며 요충지가 되었다. ‘통영’은 통제영의 약칭이다. 통제영은 1895년까지 이어졌고, 1910년 이후 세병관을 뺀 100여 동이 헐렸다.</p>
+  <p class="col"><strong>세병관</strong>은 통제영의 객사로, 정면 9칸·측면 5칸의 단층 팔작지붕이다. 이름은 은하수를 끌어와 병기를 씻는다(挽河洗兵)는 뜻으로 전쟁이 끝나 평화가 오기를 바라는 마음을 담았다. 마루가 열린 큰 건물이라 사신을 맞거나 의례를 하던 자리로 설명한다. 전국에서 손꼽히게 큰 마루 건물이라는 설명이 많다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">이름</th><th scope="col">뜻</th><th scope="col">시기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">통영(統營)</th><td>삼도수군통제영의 약칭</td><td>통영군 1914 → 충무시 1955 → 통영시 1995 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">충무(忠武)</th><td>이순신의 시호. 1955년 시 이름으로 씀</td><td>1995년 1월 1일 폐지</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>세병관의 지정과 연도</h4>
+    <p>세병관은 국보(2002년 10월 14일 지정, 옛 번호 제305호)로 소개하는 자료가 많지만, 한국민족문화대백과 ‘통영 삼도수군통제영’ 항목은 “2002년 보물로 지정”이라 적어 서로 다르다. 국가유산포털 원문을 열어 확정하지 못했으므로 현장에서 쓰기 전에 확인한다 <span class="tag">확인 필요</span>. 건립 연도도 1604년·1605년으로 갈린다(대백과는 1605년 7월 14일).</p>
+  </div>
+
+  <h4>통제영 12공방과 나전칠기·통영갓</h4>
+  <p class="col">통제영은 군수품을 스스로 마련하려고 전국의 장인을 불러 모아 공방을 세웠고, 전쟁 뒤에는 생활용품도 만들어 12공방 체제를 이루었다고 설명한다. 이 가운데 상하칠방에서 나전칠기를 만들었다는 기록이 있어, 통영은 나전칠기의 고장으로 이름났다. 통영갓, 통영 소반(나주반·해주반과 함께 3대 소반)도 같은 뿌리의 공예다. 나전장(옛 중요무형문화재 제10호)·갓일(옛 제4호)·소반장(옛 제99호) 같은 종목이 통영과 이어진다 <span class="tag">확인 필요</span>. 12공방의 이름 전체와 현재 지정 종목, 보유자는 이번에 확인하지 못했다.</p>
+  <figure>
+    <img src="photos/workshop.jpg" width="1920" height="1069" loading="lazy" alt="복원한 통제영 12공방 일대의 기와 건물들을 언덕에서 내려다본 모습">
+    <figcaption>복원한 통제영 12공방 일대. 통영 공예의 뿌리를 보여 주는 곳이다.
+      <span class="credit">사진: 대한민국(Korea.net, 문화체육관광부) · CC BY-SA 2.0 · 2014</span></figcaption>
+  </figure>
+
+  <h3 id="s3-3">주제 3. 충렬사: 이순신을 모신 사당</h3>
+  <p class="col">충렬사는 통영시 명정동에 있는 이순신의 사당이다. 1606년 전후 통제사 이운룡이 왕명으로 세웠다고 전하며, 1663년(현종 4) 이름을 내려 받았다(사액). 1614년 창건이라고 적는 기록도 같은 항목에 함께 있다 <span class="tag">확인</span>. 1973년 사적(옛 제236호)으로 지정되었고, 통제영이 사라질 때까지 통제사가 봄·가을로 제사를 지냈다. 뒤뜰에는 역대 통제사비 29개가 보존되어 있다.</p>
+  <p class="col">충렬사의 <strong>팔사품</strong>은 명나라가 이순신에게 내렸다는 8종 15점의 유물(영패·귀도·참도·독전기·곡나팔 등)로 보물(1966년 지정, 옛 제440호)이다. 지금은 통영시립박물관이 관리한다. 다만 2014년 연구는 명 황제의 하사가 아니라 진린이 이순신을 기리려고 통제영에 남긴 것이라고 주장해, ‘하사품’이라는 말은 단정하지 않는다.</p>
+  <figure>
+    <img src="photos/chungnyeolsa.jpg" width="1920" height="1093" loading="lazy" alt="통영 충렬사의 전통 건물과 돌계단">
+    <figcaption>충렬사 경내. 이순신의 위패를 모신 사당이다.
+      <span class="credit">사진: 대한민국(Korea.net, 문화체육관광부) · CC BY-SA 2.0 · 2014</span></figcaption>
+  </figure>
+
+  <h3 id="s3-4">주제 4. 예향 통영: 항구가 키운 예술가들</h3>
+  <p class="col">통영은 작곡가 윤이상(1917~1995), 소설가 박경리(1926~2008), 화가 전혁림(1915~2010), 시인 유치환(1908~1967)·김춘수(1922~2004) 같은 예술가와 이어져 ‘예향’이라 불린다(유치환·김춘수의 연도는 대백과 원문 확인 필요). 이 편에서는 하루 일정에 맞게 기념관 한 곳을 고르는 법을 제시한다. 통제영 12공방 이래 장인과 시장, 항구에서 오간 사람들이 문화를 키웠다는 설명이 흔히 쓰인다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">인물</th><th scope="col">분야</th><th scope="col">통영에서 볼 곳(확인 필요)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">윤이상</th><td>작곡가. 통영 출신으로 유럽에서 활동</td><td>윤이상기념공원(기념관, 옆에 베를린 집을 옮겨 지은 건물)</td></tr>
+        <tr><th scope="row">박경리</th><td>소설가. 『토지』</td><td>박경리기념관(산양읍), 묘소</td></tr>
+        <tr><th scope="row">전혁림</th><td>화가. 푸른 색채의 ‘통영 바다’ 그림</td><td>전혁림미술관(봉수골)</td></tr>
+        <tr><th scope="row">유치환</th><td>시인. 청마</td><td>청마문학관(망일봉 기슭)</td></tr>
+        <tr><th scope="row">김춘수</th><td>시인. ‘꽃’</td><td>김춘수유품전시관(2008년 3월 개관, 봉평동)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/yunisang.jpg" width="1920" height="1157" loading="lazy" alt="윤이상기념관 전시실의 유품과 안내 판">
+    <figcaption>윤이상기념관 전시실. 통영 출신 작곡가를 기리는 곳이다.
+      <span class="credit">사진: 대한민국(Korea.net, 문화체육관광부) · CC BY-SA 2.0 · 2014</span></figcaption>
+  </figure>
+
+  <h3 id="s3-5">주제 5. 굴과 다도해, 그리고 먹거리</h3>
+  <p class="col">통영 앞바다는 섬이 많고 잔잔해 굴 양식에 알맞다. 수하식 굴 양식이 남해안에서 퍼진 뒤 통영은 굴의 주산지가 되었고, 남해안 생굴이 전국 생산량의 70% 이상(자료에 따라 80~90%)이며 전국 유일의 굴수하식수협이 통영에 있다고 한다 <span class="tag">확인</span>. 수하식 도입 시기도 1960년경과 1969년 보급으로 엇갈린다. 먹거리는 <strong>충무김밥</strong>(김밥과 반찬을 따로 담는 항구 음식), <strong>굴</strong>, <strong>꿀빵</strong>을 배경으로 소개한다. 충무김밥과 꿀빵의 유래는 이번에 공식 자료로 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+  <figure>
+    <img src="photos/kkulppang.jpg" width="1920" height="1074" loading="lazy" alt="통영의 꿀빵">
+    <figcaption>통영 꿀빵.
+      <span class="credit">사진: 대한민국(Korea.net, 문화체육관광부) · CC BY-SA 2.0 · 2014</span></figcaption>
+  </figure>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">부산을 아침에 출발해 통제영에서 시작하고 한산도와 케이블카로 마무리하는 순서를 기본으로 가정했다. 배편과 케이블카는 기상에 따라 바뀐다. 시간과 순서는 출장 전에 지도로 확인한다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 삼도수군통제영·세병관</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 벽 없이 기둥만 선 큰 마루 건물 세병관과 터를 둘러싼 복원된 통제영 일대.</li>
+    <li><strong>이어지는 이야기:</strong> 통제영의 이전과 ‘통영’이라는 이름(3절 주제 2), 군영이 도시가 된 까닭(2절).</li>
+    <li><strong>다음 자리로:</strong> “이 군영은 이순신이 한산도에서 시작했습니다. 이순신을 모신 사당으로 가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 충렬사</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 사당 건물, 역대 통제사비, 팔사품 이야기.</li>
+    <li><strong>이어지는 이야기:</strong> 충렬사의 창건과 사액, 팔사품의 논란(3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “이제 항구로 내려가 통영 사람들의 생활 쪽으로 가겠습니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/market.jpg" width="1920" height="1153" loading="lazy" alt="통영 중앙시장에서 도미를 들어 보이는 상인과 수산물 좌판">
+    <figcaption>통영 중앙시장. 갓 잡은 생선을 파는 수산 시장이다.
+      <span class="credit">사진: 대한민국(Korea.net, 문화체육관광부) · CC BY-SA 2.0 · 2014</span></figcaption>
+  </figure>
+
+  <h3 id="s4-3">③ 강구안·중앙시장 → 동피랑</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 작은 항구에 늘어선 배, 시장의 수산물, 언덕을 따라 올라가는 벽화 골목.</li>
+    <li><strong>이어지는 이야기:</strong> 굴과 다도해, 먹거리(3절 주제 5), 동피랑의 ‘동쪽 벼랑’이라는 이름과 2007년 벽화 이야기(2절 연표).</li>
+    <li><strong>다음 자리로:</strong> “시장 바로 옆 선착장에서 배를 타고 한산도로 가면, 이 도시의 처음이 있습니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/dongpirang.jpg" width="1920" height="1280" loading="lazy" alt="동피랑 벽화마을의 언덕 골목과 벽화">
+    <figcaption>동피랑 벽화마을. ‘동쪽 벼랑’이라는 뜻의 언덕 마을이다.
+      <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2019</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>동피랑의 사연</h4>
+    <p>통영시가 동포루 복원과 공원 조성을 위해 마을 철거를 계획하자, 시민단체 ‘푸른통영21’이 2007년 10월 ‘동피랑 색칠하기’ 전국 벽화 공모전을 열었고 이후 벽화마을이 되었다는 설명이 많다. 철거 계획의 시기·범위와 이후의 결정은 보도마다 다르다 <span class="tag">확인</span>.</p>
+  </div>
+
+  <h3 id="s4-4">④ 한산도 제승당(배)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 배에서 보는 섬들, 제승당, 충무사, 수루.</li>
+    <li><strong>이어지는 이야기:</strong> 한산대첩과 학익진(3절 주제 1), 최초의 통제영과 운주당(2절).</li>
+    <li><strong>다음 자리로:</strong> “바다에서 이순신의 시선으로 본 뒤, 이제 높은 곳에서 한려수도 전체를 내려다보겠습니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/hansan-shrine.jpg" width="1920" height="1289" loading="lazy" alt="한산도 충무사의 전통 건물과 계단">
+    <figcaption>한산도 충무사. 이순신의 영정을 모신 사당이다.
+      <span class="credit">사진: Asfreeas · CC BY-SA 3.0</span></figcaption>
+  </figure>
+
+  <h3 id="s4-5">⑤ 통영케이블카(미륵산)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 상부 정류장에서 내려다보는 섬들과 통영 앞바다, 한려수도.</li>
+    <li><strong>이어지는 이야기:</strong> 한산도대첩의 바다를 한눈에 보며 해설(3절 주제 1), 굴 양식장과 섬(3절 주제 5).</li>
+    <li><strong>마무리:</strong> “한산도의 군영에서 시작해 통영이라는 도시가 되고, 공예와 예술, 먹거리가 쌓인 바다를 위에서 다시 봅니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/cablecar.jpg" width="1920" height="1280" loading="lazy" alt="미륵산을 오르는 통영케이블카의 곤돌라">
+    <figcaption>통영케이블카. 미륵산 정상 가까이로 오르며 바다와 섬을 내려다본다.
+      <span class="credit">사진: Junho Jung · CC BY-SA 3.0</span></figcaption>
+  </figure>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “임진왜란 바다의 승리를 이끈 한산도의 군영은 어떻게 통영이라는 도시가 되었을까?”에 1분 동안 소리 내어 답한 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>1592년 한산도대첩 뒤 1593년 한산도에 삼도수군통제영이 섰다. 정유재란으로 폐허가 되어 떠돌다가 1603~1604년 두룡포로 옮겼고, 세병관 같은 건물과 12공방이 섰다. 통제영의 줄임말이 ‘통영’이다. 1895년 군영이 사라진 뒤에도 공예와 항구 문화가 남아 예술과 먹거리의 도시가 되었다. (근거: 2절, 3절 주제 1·2)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여러분이 지금 계신 이 도시의 이름 ‘통영’은 ‘통제영’에서 왔습니다. 조선 시대에 세 도의 수군을 거느린 사령부가 이곳에 있었다는 뜻이죠. 이 군영은 임진왜란 때 이순신이 한산도에서 처음 세웠습니다. 오늘은 그 한산도와 이 군영, 그리고 군영이 사라진 뒤 남은 도시의 이야기를 따라가 보겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“1592년 음력 7월 8일, 이순신은 한산도 앞바다에서 일본 수군 73척과 맞섰습니다. 좁고 암초가 많은 견내량에서는 판옥선이 움직이기 어려워서, 몇 척으로 유인한 뒤 넓은 바다로 끌어냈죠. 일본 함대가 따라 나오자 학이 날개를 펼친 모양으로 둘러싸고 총통을 쏘아 47척을 깨뜨렸습니다. 진주성, 행주와 함께 임진왜란 3대첩입니다. <span class="tag">줄일 때 생략</span> 격파 척수는 자료마다 조금씩 다릅니다.</p>
+    <p>이듬해인 1593년 삼도수군통제사 직제가 생겨 이순신이 초대 통제사가 되었고, 한산도에 첫 통제영이 섰습니다. 그런데 정유재란으로 한산도의 군영은 폐허가 되었습니다. 군영은 한동안 자리를 못 잡다가 1603~1604년 이곳 두룡포로 옮겨 왔어요. 두룡포는 작은 포구였는데 군영이 들어서면서 도시가 되었습니다. <span class="tag">줄일 때 생략</span> 세병관은 이때 지은 통제영의 객사로, 이름은 ‘은하수를 끌어와 병기를 씻는다’, 곧 평화를 바라는 뜻입니다.</p>
+    <p>통제영은 1895년까지 이어졌고, 군영이 있던 자리에는 장인들이 모였습니다. 통제영 12공방에서 나전칠기, 통영갓, 소반 같은 공예가 나왔죠. <span class="tag">줄일 때 생략</span> 군영이 사라진 뒤에도 이 도시는 윤이상, 박경리, 전혁림 같은 예술가를 키웠습니다. 지금은 굴과 충무김밥, 동피랑 벽화로 이름난 항구입니다.”</p>
+  </div>
+
+  <h3 id="s5-4">현장에서 한마디</h3>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디</strong></p>
+    <p>“세병관 마루에 서 보세요. 벽이 없죠? ‘병기를 씻는다’는 이름처럼, 전쟁이 끝나고 평화가 오기를 바라는 마음을 지은 집입니다.”</p>
+  </div>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디</strong></p>
+    <p>“저 앞바다가 한산도대첩의 바다입니다. 이순신은 좁은 곳에서 싸우지 않고 넓은 바다로 적을 끌어냈습니다. 학이 날개를 편 모양으로 둘러싸서 이겼죠.”</p>
+  </div>
+
+  <h3 id="s5-5">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>‘통영’은 무슨 뜻인가요?</td><td>삼도수군통제영의 줄임말입니다. 군영이 있던 곳이라 도시 이름이 되었습니다.</td><td>왜 한때 ‘충무’였나? → 1955년 이순신의 시호를 따 충무시가 되었고, 1995년 충무시와 통영군을 합쳐 다시 통영시가 되었다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>한산대첩은 어디서 있었나요?</td><td>한산도 앞바다입니다. 좁은 견내량에서 한산섬 앞의 넓은 바다로 일본 수군을 끌어냈습니다.</td><td>정확한 장소는? → 한산도 앞바다 어디인지 논란이 있다 <span class="tag">확인</span>. 음력 7월 8일이고 양력으로는 8월 14일이라고 영문 자료는 적는다.</td></tr>
+        <tr><td>학익진이 뭔가요?</td><td>학이 날개를 편 모양으로 적을 둘러싸 한꺼번에 포를 쏘는 진형입니다.</td><td>몇 척을 이겼나? → 47척 격파·12척 나포(대백과). 49·59척으로 적은 자료도 있다.</td></tr>
+        <tr><td>세병관은 국보인가요, 보물인가요?</td><td>국보(2002년 지정, 옛 제305호)로 소개하는 자료가 많습니다.</td><td>왜 다르게 적힌 곳이 있나? → 대백과 한 항목은 보물이라 적었다. 국가유산포털에서 확인한다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>충렬사 팔사품은 명나라 황제가 준 건가요?</td><td>전통 설명은 명나라가 이순신에게 내린 8종 15점이라고 합니다.</td><td>다른 설은? → 2014년 연구는 진린이 통제영에 남긴 것이라고 주장한다. 보물(옛 제440호).</td></tr>
+        <tr><td>동피랑은 무슨 뜻인가요?</td><td>‘동쪽 벼랑’이라는 통영 지역 말입니다.</td><td>벽화는 언제부터? → 2007년 10월 벽화 공모전이 계기라는 설명이 많다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>통영 굴이 유명한 이유는?</td><td>섬이 많고 잔잔한 바다에서 수하식 굴 양식이 이뤄집니다.</td><td>생산량은? → 남해안 생굴이 전국의 70% 이상이라는 자료가 있고 80~90%라는 자료도 있다 <span class="tag">확인</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">부산 출발 하루 일정(약 10시간)을 가정하고, 한산도 배편에 약 2시간이 든다고 본다. 지점별 시간은 가정이다. 운영 정보는 아래 표와 같이 확인한다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정(가정)</th><th scope="col">20분 단축</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①세병관(40분) → ②충렬사(30분) → ③시장·강구안·동피랑(90분, 점심 포함) → ④한산도(왕복 약 2시간) → ⑤케이블카(60분)</td><td>충렬사를 20분으로 줄이고 동피랑을 걷기 15분으로 줄임. 시장 점심은 짧게</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>① 세병관 마루 앞, 또는 배 위</td><td>① 세병관에서 ‘줄일 때 생략’ 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>예술가·공예 이야기, 굴 통계, 팔사품 논란, 동피랑 사연 일부</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>역사·이순신</td><td>① 세병관, ② 충렬사, ④ 한산도</td><td>한산대첩과 학익진, 통제영 이전, 팔사품</td></tr>
+        <tr><td>풍경·사진</td><td>⑤ 케이블카, ③ 동피랑</td><td>한려수도, 벽화마을 사연</td></tr>
+        <tr><td>예술·공예</td><td>통제영 12공방, 윤이상기념공원 등 한 곳(선택)</td><td>예향 통영, 나전칠기, 통영갓</td></tr>
+        <tr><td>먹거리</td><td>③ 중앙시장·강구안</td><td>굴, 충무김밥, 꿀빵(유래는 확인 필요)</td></tr>
+        <tr><td>걷기 힘든 손님</td><td>① 세병관, ② 충렬사, ⑤ 케이블카</td><td>동피랑 오르막은 아래에서만 보기</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천</h3>
+  <ul class="col">
+    <li>대형버스 주차·하차 위치는 사전 확인 <span class="tag">확인 필요</span>. 한산도 배는 통영항 여객선터미널(서호동)에서 타며 신분증이 필요하다고 안내된다 <span class="tag">확인 필요</span>.</li>
+    <li>한산도는 배가 끊기지 않게 돌아오는 배 시각에 맞춰 재집결 시간을 정한다(가정).</li>
+    <li>바람이 강한 날은 배와 케이블카가 멈출 수 있다. 대체로 세병관·충렬사·시장 위주로 짠다(가정). 우천 시 동피랑은 미끄러운 오르막이라 줄인다(가정).</li>
+    <li>부산에서의 이동: 승용차 약 1시간 10분, 시외·고속버스 약 1시간 30분~2시간 16분(터미널·시간표마다 다름). 거가대교 통행료는 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+    <li>화장실·식사: 중앙시장·강구안 일대에서 점심(충무김밥·굴 요리 등). 단체 식당은 사전 예약 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <p class="col">확인일은 모두 2026년 12월 10일이다. 대부분 공식 사이트가 아닌 관광 안내 자료 요약이라 방문 전에 공식 번호로 다시 확인한다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">세병관(통제영)</th><td>09:00~18:00(동절기 17:30), 연중무휴로 안내. 성인 3,000원·청소년 2,000원·어린이 1,000원, 단체(20인↑) 2,500원. 문의 055-645-3805, 관리사무소 055-640-5644. 확인처: 한국관광공사 계열 안내, 확인일 2026-12-10 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">충렬사</th><td>운영시간·요금 확인하지 못함 <span class="tag">확인 필요</span>. 주소 통영시 여황로 251(대백과)</td></tr>
+        <tr><th scope="row">통영케이블카</th><td>평일 10:00~18:00, 주말 09:00~18:00(기상에 따라 조기 마감). 둘째·넷째 수요일 휴무. 왕복 대인 17,000원·소인 13,000원. 문의 1544-3303. 확인처: 한국관광공사 정보 인용 자료, 확인일 2026-12-10 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">한산도 배</th><td>통영항 여객선터미널(서호동) 055-644-0364. 편도 약 30분, 제승당은 선착장에서 도보 5분. 시각·요금 확인하지 못함 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">제승당 관람</th><td>관람시간·입장료 확인하지 못함 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">기념관들</th><td>휴관일 예: 전혁림미술관 월·화요일(2012년 기사). 윤이상·박경리·청마·김춘수 기념관의 시간은 확인하지 못함 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>삼도수군통제영</td><td>Samdo Sugun Tongjeyeong (Three-Province Naval Command)</td></tr>
+        <tr><td>세병관</td><td>Sebyeonggwan Hall</td></tr>
+        <tr><td>통제사</td><td>Naval Commander of the Three Provinces (Tongjesa)</td></tr>
+        <tr><td>통영</td><td>Tongyeong (short for Tongjeyeong, the naval command)</td></tr>
+        <tr><td>한산도대첩</td><td>Battle of Hansando</td></tr>
+        <tr><td>학익진</td><td>Crane Wing formation (Hagikjin)</td></tr>
+        <tr><td>판옥선</td><td>Panokseon (Joseon warship)</td></tr>
+        <tr><td>한산도 제승당</td><td>Jeseungdang Hall, Hansando Island</td></tr>
+        <tr><td>충렬사</td><td>Chungnyeolsa Shrine</td></tr>
+        <tr><td>팔사품</td><td>Palsapum (Eight Bestowed Items)</td></tr>
+        <tr><td>동피랑 벽화마을</td><td>Dongpirang Mural Village</td></tr>
+        <tr><td>강구안</td><td>Gangguan (Gangguan Harbor)</td></tr>
+        <tr><td>통영케이블카</td><td>Tongyeong Cable Car (Hallyeo Waterway Observation Cable Car)</td></tr>
+        <tr><td>한려수도</td><td>Hallyeo Waterway</td></tr>
+        <tr><td>통제영 12공방</td><td>Tongjeyeong 12 Workshops</td></tr>
+        <tr><td>나전칠기</td><td>Najeon-chilgi (mother-of-pearl lacquerware)</td></tr>
+        <tr><td>통영갓</td><td>Tongyeong gat (traditional horsehair hat)</td></tr>
+        <tr><td>충무김밥</td><td>Chungmu gimbap</td></tr>
+        <tr><td>꿀빵</td><td>Kkulppang (honey-glazed bun)</td></tr>
+        <tr><td>굴 수하식 양식</td><td>Suspended oyster farming</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">공식 영문 표기(국가유산청·한국관광공사 영문 사이트)로 모두 확인하지는 못했다. 학익진·팔사품 등의 영어 풀이는 해설 설명용이다 <span class="tag">확인 필요</span>.</p>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 한산도대첩은 언제, 어떻게 이겼나?</summary>
+    <p>1592년 음력 7월 8일, 좁은 견내량의 일본 수군을 한산섬 앞바다로 유인한 뒤 학익진으로 둘러싸 47척을 깨뜨리고 12척을 나포했다. 조선 전선 손실은 없었다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>2. 삼도수군통제영은 언제 한산도에서 통영으로 옮겼나?</summary>
+    <p>1593년 한산도에 최초 설치, 정유재란 뒤 떠돌다가 1603~1604년 이경준이 두룡포로 옮겼다. 1895년까지 이어졌다. (근거: 2절)</p>
+  </details>
+  <details class="col">
+    <summary>3. ‘통영’과 ‘충무’는 각각 무슨 뜻이고 언제 바뀌었나?</summary>
+    <p>통영은 통제영의 줄임말, 충무는 이순신의 시호다. 1955년 충무시가 되었고 1995년 충무시와 통영군이 합쳐 통영시가 되었다. (근거: 3절 주제 2, 확인 표시)</p>
+  </details>
+  <details class="col">
+    <summary>4. 세병관의 이름 뜻과 규모는?</summary>
+    <p>‘은하수를 끌어와 병기를 씻는다’는 뜻으로 평화를 바란다. 정면 9칸·측면 5칸 단층 팔작지붕의 객사다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>5. 충렬사 팔사품에 대한 두 설은?</summary>
+    <p>명나라 황제가 이순신에게 내린 8종 15점이라는 전통 설명과, 진린이 통제영에 남긴 것이라는 2014년 연구가 있다. 보물이다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>6. 통제영 12공방이 낳은 공예 두 가지는?</summary>
+    <p>나전칠기(상하칠방)와 통영갓·소반이다. 군수품에서 시작해 생활용품으로 넓어졌다. (근거: 3절 주제 2)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문에 ‘확인’으로 적었다. 국가유산포털(heritage.go.kr)은 이번에 직접 열어 지정 내용을 확정하지 못했다. 6절 운영 정보의 확인처는 그 표의 줄마다 적었다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>통제영 설치·이전·폐지, 세병관 건립, 평산성, 1910년 이후 철거, 사적 지정</td><td><a href="https://encykorea.aks.ac.kr/Article/E0059416">한국민족문화대백과사전 ‘통영 삼도수군통제영’</a></td></tr>
+        <tr><td>한산도대첩의 날짜·병력·학익진·전과·의의</td><td><a href="https://encykorea.aks.ac.kr/Article/E0061676">한국민족문화대백과사전 ‘한산도대첩’</a></td></tr>
+        <tr><td>한산도 이충무공 유적 지정·구성·연혁</td><td><a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/통영_한산도_이충무공_유적">한국학중앙연구원 향토문화 ‘통영 한산도 이충무공 유적’</a></td></tr>
+        <tr><td>충렬사 창건·사액·사적 지정, 팔사품</td><td><a href="https://encykorea.aks.ac.kr/Article/E0058141">대백과 ‘통영 충렬사’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0058142">‘통영 충렬사 팔사품 일괄’</a> · <a href="https://koreascience.kr/article/JAKO201424152644111.page">팔사품 연구(2014)</a></td></tr>
+        <tr><td>충무시·통영시 변천</td><td><a href="https://encykorea.aks.ac.kr/Article/E0058135">대백과(통영 관련 항목)</a> · <a href="https://encykorea.aks.ac.kr/Article/E0059371">대백과(통영 관련 항목)</a></td></tr>
+        <tr><td>세병관 국보(옛 제305호) 소개, 건물 규모</td><td><a href="https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=79447">한국관광공사 영문 ‘Tongyeong Sebyeonggwan Hall’</a></td></tr>
+        <tr><td>통제영 12공방, 나전칠기, 통영갓·소반</td><td>경남신문 ‘바닷길 따라 문화유산 가득’ 등 보도(아래 링크는 열람한 기사) · <a href="https://knnews.co.kr/news/articleView.php?idxno=567903">경남신문</a></td></tr>
+        <tr><td>동피랑 벽화 공모전, 이름 뜻</td><td>경남신문·프레시안 등 보도 요약(공식 자료 확인 필요)</td></tr>
+        <tr><td>굴 양식, 생산 비중</td><td><a href="https://koreascience.kr/article/JAKO202126758014527.pdf">KCI 논문</a> · KNN·매일신문 보도</td></tr>
+        <tr><td>케이블카·세병관·한산도 배 운영 정보</td><td>한국관광공사(대한민국 구석구석) 정보 인용 자료, 통영 한산도 배 시간표 사이트</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. CC BY-SA 사진은 같은 조건으로 공유한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>세병관</td><td>국가유산청</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%ED%86%B5%EC%98%81_%EC%82%BC%EB%8F%84%EC%88%98%EA%B5%B0%ED%86%B5%EC%A0%9C%EC%98%81_%EC%84%B8%EB%B3%91%EA%B4%80_(%EC%B4%AC%EC%98%81%EB%85%84%EB%8F%84_2015%EB%85%84).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>통제영 12공방 일대</td><td>대한민국(Korea.net, 문화체육관광부)</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Tongyeongsi_20141124_08_(15866820305).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>한산도 제승당</td><td>Asfreeas</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Korea-Tongyeong-Hansan_Island-Jeseungdang-01.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>한산도 충무사</td><td>Asfreeas</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Korea-Tongyeong-Hansan_Island-Chungmu_Shrine-01.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>동피랑 벽화마을</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Dongpirang_Village_20190511_02.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>밤의 강구안</td><td>Intkorea</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EA%B0%95%EA%B5%AC%EC%95%88_gangguan_port.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>통영케이블카</td><td>Junho Jung</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Korea-Tongyeong-Hallyeo_Waterway_Observation_Cable_Car-01.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>충렬사</td><td>대한민국(Korea.net, 문화체육관광부)</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Tongyeongsi_20141125_24_(15254431363).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>통영 중앙시장</td><td>대한민국(Korea.net, 문화체육관광부)</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Tongyeongsi_20141124_28_(15254135083).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>윤이상기념관 전시실</td><td>대한민국(Korea.net, 문화체육관광부)</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Tongyeongsi_20141125_02_(15848027626).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>통영 꿀빵</td><td>대한민국(Korea.net, 문화체육관광부)</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Tongyeongsi_20141125_33_Kkulppang.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 경남 통영</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="ami-tombstone">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgz36ez">
+<script src="../app/data.js?v=mxgz36ez" defer></script>
+<script src="../app/app.js?v=mxgz36ez" defer></script>
+<title>아미동 비석마을 — 관광가이드 교육자료 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 범어사 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">아미동 비석마을</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="ami-tombstone">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">일본인 공동묘지였던 천마산 비탈에 피란민은 왜 집을 지었고, 묘에 쓰였던 돌들은 어떻게 지금 이 마을의 축대와 계단이 되었을까?</h1>
+  <p class="g-lede">머리 사진의 축대 모서리를 보자. 거칠게 쌓은 돌 사이에 네모나게 다듬은 돌이 하나 박혀 있고, 그 면에 둥근 무늬가 새겨져 있다. 집이나 담장을 쌓는 돌이라면 굳이 무늬를 새기지 않았을 것이다. 이 마을을 이해하는 첫 단서가 ‘다듬은 돌이 왜 축대에 박혀 있는가’다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>위치와 성격: 아미동 비석마을은 천마산 비탈의 피란민 마을이다.</span></summary><p>일본인 공동묘지였던 터에 집이 들어섰다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>묘지: 일본인 거주민용 공동묘지는 1906년에 조성되었다고 부산시 영문 안내가 쓴다.</span></summary><p>다른 자료는 1905년 이전, 1910년대 초 등으로 달라 단정하지 않는다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>광복과 전쟁: 1945년 광복 뒤 묘지는 방치되었고, 한국전쟁 때 피란민이 묘지 석축과 비석을 이용해 집을 지었다.</span></summary></details></li><li><details><summary><span class="g-num soft">4</span><span>비석의 쓰임: 비석과 상석은 주춧돌, 문 앞 디딤돌, 계단, 축대가 되었다.</span></summary><p>지금은 골목 곳곳에 남아 있다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 아미동 비석마을은 일본인 공동묘지 비탈에 피란민이 삶터를 일군 흔적이 축대와 계단에 그대로 남은 부산시 등록문화재 제1호 마을이다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 부산</p>
+  <h1>아미동 비석마을<small>일본인 공동묘지 비탈에 피란민이 집을 지은 산동네</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1400" height="933" alt="오래된 돌 축대 모서리에 박힌 네모난 돌과 그 면에 새겨진 둥근 무늬">
+    <figcaption>비석문화마을 안내 사진으로 올라 있는 축대 모서리의 돌. 돌 면에 둥근 문장(紋) 같은 무늬가 보인다. 이 돌이 무엇이었는지는 사진만으로는 알 수 없다.
+      <span class="credit">사진: 부산관광공사; 부산관광공사 · 공공누리 제1유형 · 2019</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 내용이 다르거나 한 곳의 소개에만 나와 단정하지 말아야 할 내용, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 ‘묘지 조성, 광복, 한국전쟁 피란, 마을 보존’의 순서로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">아미동 비석마을(비석문화마을)은 부산 서구 아미동 천마산 중턱 비탈에 있는 마을이다. 일본인 거주민의 공동묘지가 있던 자리에 한국전쟁 때 피란민이 판잣집을 지으며 마을이 생겼고, 그 과정에서 묘지의 비석과 상석, 축대가 집의 주춧돌, 문 앞 디딤돌, 계단, 벽으로 쓰였다. 이름은 ‘일본인 공동묘지 위에 지어져 비석이 남아 있어서’ 붙었다고 부산일보(2021)가 설명한다. 같은 기사에서 일부 주민은 ‘비석’이라는 이름이 불편하다고 했다. 해설할 때 이 이름을 쓰는 방식은 3절에서 따로 다룬다.</p>
+  <p class="col">2022년 1월 5일 부산시 제1호 등록문화재로 지정되었다. 등록문화재 대상은 아미동2가 229-2 등 2필지의 토지와 시설물이다(서울신문 2022). 마을 전체가 아니라 일부 구역이 대상이라는 점을 해설에서 구분한다. 바로 이웃에 감천문화마을이 있는데, 두 곳 모두 피란민이 일군 산동네라는 점이 같고 이 자료에서는 연결만 한다.</p>
+  <figure>
+    <img src="photos/village-2024.jpg" width="1920" height="1280" loading="lazy" alt="산비탈에 알록달록한 집들이 빼곡하게 들어선 마을과 뒤쪽 산">
+    <figcaption>산비탈에 집들이 빽빽하게 올라앉은 부산 산동네의 모습(2024). 아미동도 이런 비탈 위에 있다.
+      <span class="credit">사진: xiquinhosilva · CC BY 4.0 · 2024</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>부산 서구 아미동2가, 천마산 중턱 비탈. 주소는 아미로 49 또는 아미로38번길 1 일대로 자료마다 다르다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">성격</th><td>일본인 공동묘지 터에 피란민이 만든 주거지. 지금도 주민이 사는 마을이다(부산시 영문 문화유산 안내)</td></tr>
+        <tr><th scope="row">지정</th><td>2022년 1월 5일 부산시 등록문화재 제1호(부산시 영문 안내, 서울신문)</td></tr>
+        <tr><th scope="row">개방</th><td>상시 개방, 연중무휴, 무료(한국관광공사 계열 안내 ktriptips)</td></tr>
+        <tr><th scope="row">이웃</th><td>감천문화마을과 맞닿은 이웃 동네. 별도 자료에서 다룬다</td></tr>
+        <tr><th scope="row">이름</th><td>‘비석(문화)마을’ — 비석이 남아 있어서. 영문 공식 표기는 Ami-dong Tombstone Village</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">묘지의 시대</th></tr>
+        <tr><td class="year">1876 → 1905</td><td>개항 뒤 복병산에 공동묘지가 있었고 1905년 북항 매축으로 아미산 쪽으로 옮겨졌다는 설명이 있다. 1909년 화장장이 아미동으로 옮겼다고도 한다(뉴스토마토, 출처 미명시) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1906</td><td>일본인 거주민용 공동묘지가 조성되었다(부산시 영문 안내, 서울신문) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">구한말~일제강점기</td><td>일본인 거류민단이 들어온 뒤 화장장과 공동묘지가 조성되었다고 소개된다(ktriptips)</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">피란민의 마을</th></tr>
+        <tr><td class="year">1945</td><td>광복. 일본인이 유골을 챙겨 귀국하고, 비석과 옹벽 등이 방치되었다(부산시 영문 안내). 유골을 버리고 갔다는 회상도 있다(CNN 2022) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1950~1953</td><td>한국전쟁. 피란민이 묘지 석축과 비석을 이용해 판자, 신문지, 원조 물품 포장지 등으로 집을 지었다. 주택 크기는 10~74㎡(서울신문 2022)</td></tr>
+        <tr><td class="year">1960년대 이후</td><td>건설 일로 부산에 와 1965년께 정착한 주민, 1972년께 정착한 주민의 구술이 기사에 있다(부산일보 2021). 이 마을 사람 모두의 정착 시기는 아니다</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">보존과 관광</th></tr>
+        <tr><td class="year">2000~2010년대</td><td>산복도로 르네상스, 행복마을 만들기 사업으로 시설과 공동체 사업이 이어졌다(ktriptips). 사업 연도와 사업비는 확인하지 못했다 <span class="tag">확인 필요</span></td></tr>
+        <tr><td class="year">2018</td><td>마을 첫 빨래방이 생겼다. 공용 재래식 화장실이 수세식으로 바뀐 것은 2021년 기사 기준 약 5년 전이다(부산일보 2021)</td></tr>
+        <tr><td class="year">2022. 1. 5.</td><td>부산시 제1호 등록문화재로 지정. 부산시는 유네스코 세계유산 등재도 추진한다고 소개된다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2025. 12.~2026. 2.</td><td>아미동 외국인 방문객이 18,590명에서 150,117명으로 늘었다(707.4% 증가, 한국관광데이터랩 집계를 인용한 위키트리). 단일 언론 보도 <span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/ami-2018.jpg" width="1920" height="1440" loading="lazy" alt="높은 곳에서 내려다본 도심의 고층 건물과 시가지, 멀리 산">
+    <figcaption>아미동 높은 곳에서 내려다본 도심의 고층 건물과 시가지(2018). 이 마을이 도심 바로 위 비탈에 있음을 보여 준다.
+      <span class="credit">사진: Christophe95 · CC BY-SA 4.0 · 2018</span></figcaption>
+  </figure>
+
+  <h3 id="s2-1">묘지가 생기다: 1900년대</h3>
+  <p class="col">개항 뒤 부산에 일본인 거류민이 늘면서 이들의 묘지가 필요해졌다. 부산시 영문 안내와 서울신문은 1906년 일본인 거주민용 공동묘지가 조성되었다고 쓴다. 그 앞 시기에 복병산 묘지를 아미산으로 옮겼다는 설명도 있어, 아미동 묘지의 시작 연도는 자료마다 다르다. <strong>무엇이 달라졌나:</strong> 도심 가까운 비탈이 묘지와 화장장 터가 되었다. <strong>지금 무엇이 남았나:</strong> 골목의 비석, 상석, 옹벽 같은 석물.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 묘지 조성 시기</h4>
+    <p>부산시 영문 안내와 서울신문은 1906년 조성이라 쓰고 Korea.net 검색 요약도 같다. 뉴스토마토는 1876년 개항 뒤 복병산에 있던 묘지가 1905년 북항 매축으로 아미산으로 옮겨졌다고 쓰지만 출처를 밝히지 않았다. 나무위키는 1910년대 초 조선총독부가 복병산 묘지를 아미동으로 옮겼다고 하나 출처가 없다. 어느 연도가 정설인지 확인하지 못했다. 손님에게는 “20세기 초에 조성된 일본인 공동묘지”로 말하고 연도가 필요하면 “1906년이라는 부산시 안내가 있다”고 밝힌다.</p>
+  </div>
+
+  <h3 id="s2-2">광복과 방치: 1945</h3>
+  <p class="col">1945년 광복으로 일본인이 돌아가면서 묘지는 주인이 사라졌다. 부산시 영문 안내는 많은 일본인이 가족의 유골을 가져가면서 비석과 옹벽 같은 시설은 남겼다고 쓴다. 반면 CNN(2022)에는 일본인이 유골을 버리고 갔다는 피란민의 회상이 실렸다. <strong>해설의 줄기:</strong> 이 마을의 출발은 ‘묘지가 비어 있는 땅’이 아니라 ‘석물이 남은 땅’이다. 유골의 행방은 두 설명이 다르므로 단정하지 않는다(3절 주제 3).</p>
+
+  <h3 id="s2-3">피란민이 집을 짓다: 1950~1953</h3>
+  <p class="col">한국전쟁으로 부산이 피란수도가 되자 전국에서 피란민이 몰려왔다. 평지의 빈터는 이미 차 있었고, 도심 위 비탈의 묘지 터가 남아 있었다. 서울신문(2022)은 피란민이 묘지 석축과 비석을 이용해 판자, 신문지, 원조 물품 포장지, 기름종이로 집을 지었다고 쓴다. <strong>무엇이 왜 달라졌나:</strong> 석축이 집의 벽과 축대가 되고 묘와 묘 사이의 길이 집 사이 골목이 되었다. <strong>해설의 줄기:</strong> 이 마을의 핵심 장면은 “다른 방법이 없어 묘지 위에 집을 지었다”는 것이다. 정착 연도는 기사마다 달라 하나로 말하지 않는다.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 정착 시점</h4>
+    <p>서울신문과 부산일보는 한국전쟁 피란민의 정착을 이야기하지만 정확한 연도를 쓰지 않는다. 뉴스토마토는 “1945년 이후 귀국한 일본인의 묘지 위에 피난민이 짓기 시작했다”고 써 전쟁 이전부터라는 뉘앙스를 풍긴다. 부산일보의 구술은 1965년께, 1972년께 정착한 주민의 이야기다. 해설은 “한국전쟁 때 피란민이 본격적으로 들어와 집을 지었고, 이후에도 사람들이 이어 들어왔다” 정도로 한다.</p>
+  </div>
+
+  <h3 id="s2-4">산동네에서 문화유산으로: 1960년대 이후</h3>
+  <p class="col">전쟁이 끝난 뒤에도 마을은 사라지지 않고 일자리를 찾아 온 사람들이 이어 정착했다. 공용 재래식 화장실, 물 부족, 무허가 건축물 벌금 같은 고단함이 기사에 구술로 남아 있다(부산일보 2021). 2000~2010년대 산복도로 르네상스 사업과 마을공동체 사업을 거쳐 2022년 부산시 제1호 등록문화재가 되었다. <strong>지금 무엇이 남았나:</strong> 비석이 박힌 축대와 계단, 피란민 후손이 사는 집들, 그리고 관광객이 늘면서 생긴 새 긴장. 마을 일부는 천마산 모노레일 공사로 주차장 부지에 포함되어 철거 대상 40세대가 있다고 2021년 기사는 썼다. 2026년 현재 진행 상태는 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 묘지 위의 집: 비석이 축대와 계단이 된 까닭</h3>
+  <p class="col">부산시 영문 안내는 옹벽 등이 거의 그대로 남아 있다고만 쓰지만, 뉴스토마토와 CNN, 부산일보는 비석과 석물이 집의 일부가 된 사례를 구체적으로 소개한다. 자료마다 강조하는 바가 달라 아래 표에서 근거를 나눠 적었다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">모습</th><th scope="col">소개된 내용</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">주춧돌·축대·계단</th><td>비석과 상석이 집의 주춧돌, 집 입구 디딤돌, 계단, 축대 벽으로 쓰였다</td><td>뉴스토마토</td></tr>
+        <tr><th scope="row">골목의 모양</th><td>일본인 봉안당 경계석 위에 판자를 얹어 집을 지어, 묘와 묘 사이가 집 사이 골목이 되었다</td><td>뉴스토마토</td></tr>
+        <tr><th scope="row">비석의 흔적</th><td>비석에 명치·대정 연호가 남아 있고, 글씨를 뒤집거나 시멘트로 지운 흔적이 있다</td><td>뉴스토마토</td></tr>
+        <tr><th scope="row">일상 속 쓰임</th><td>문턱 아래, 벽 모서리, 가스통과 화분 받침으로 쓰인 돌</td><td>CNN 2022</td></tr>
+        <tr><th scope="row">비석집</th><td>비석의 형태가 가장 잘 남은 집을 ‘비석집’이라 부른다</td><td>부산일보 2021</td></tr>
+        <tr><th scope="row">옹벽</th><td>옹벽 등이 거의 그대로 남아 있다(비석 재활용 서술 없음)</td><td>부산시 영문 안내</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">이 표의 내용은 모두 기사와 안내문의 소개다. 어느 돌이 어느 묘의 것이었는지, 비석에 무엇이 적혀 있었는지는 이 자료에서 확인하지 못했다. 사진을 보며 설명할 때도 “이런 식으로 돌이 쓰였다고 소개된다” 수준으로 말하고, 특정 돌을 가리켜 “이것이 비석”이라고 단정하지 않는다.</p>
+  <figure>
+    <img src="photos/stone-wall.jpg" width="500" height="750" loading="lazy" alt="크고 작은 돌을 쌓은 축대와 그 위로 이어진 계단 난간">
+    <figcaption>크고 작은 돌을 쌓은 축대와 그 위 계단 난간. 옹벽과 축대는 마을 곳곳에서 보인다. 어느 돌이 비석이었는지는 사진으로 알 수 없다.
+      <span class="credit">사진: 부산관광공사; 부산관광공사 · 공공누리 제1유형 · 2019</span></figcaption>
+  </figure>
+
+  <h3 id="s3-2">주제 2. 피란민의 삶: 비탈 위의 일상</h3>
+  <p class="col">부산일보(2021) 구술에 따르면 이 마을 사람들은 공용 재래식 화장실의 설움, 귀한 물, 무허가 건축물에 부과된 벌금을 겪었다. 마을 첫 빨래방은 2018년에 생겼고 화장실이 수세식으로 바뀐 것도 비교적 최근이다. 관광지가 되기 전에 이곳은 먼저 생활 공간이었다. 구술에는 “공동묘지라 귀신에 홀려 죽는다는 말이 있었다”는 이야기도 있다(부산일보). 해설에서는 이 말을 그 시절 주민이 느낀 두려움의 증언으로 전한다.</p>
+  <p class="col">부산시 영문 안내는 지금도 피란민 후손이 이 마을에 산다고 소개한다. 그래서 아래 사진 같은 비탈길과 계단은 우리에게는 볼거리이지만 주민에게는 매일 오르내리는 길이다. 산복도로 르네상스, 행복마을 사업으로 계단 난간과 마을 시설이 정비되었다고 소개된다(ktriptips). 주황색 난간과 물탱크, 집들이 이어진 비탈은 이런 정비와 생활이 겹친 모습이다.</p>
+  <figure>
+    <img src="photos/alley-stairs.jpg" width="500" height="750" loading="lazy" alt="비탈길 옆 주황색으로 칠한 계단 난간과 위쪽의 집, 물탱크, 길가 안내판">
+    <figcaption>비탈길 옆 주황색 난간과 위로 보이는 집, 물탱크, 길가 안내판. 주민이 오가는 생활 길이다.
+      <span class="credit">사진: 부산관광공사; 부산관광공사 · 공공누리 제1유형 · 2019</span></figcaption>
+  </figure>
+
+  <h3 id="s3-3">주제 3. 해설의 민감성: 일본인 손님과 한국인 손님에게 말하는 법</h3>
+  <p class="col">이 마을의 이야기는 일본인 묘지, 유골, 귀신 이야기를 모두 품고 있어 말하는 법에 따라 상처가 될 수 있다. 일본 손님을 위한 공식 해설 지침은 확인하지 못했다. 아래는 조사한 근거를 바탕으로 한 말하기의 원칙이다. 근거가 없는 것은 단정하지 않는 것이 첫 원칙이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">주제</th><th scope="col">근거가 있는 말</th><th scope="col">조심할 말</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">유골</th><td>“많은 일본인이 가족 유골을 가져갔다는 부산시 안내가 있고, 버리고 갔다는 피란민의 회상도 있다”</td><td>“유골을 모두 버리고 갔다” 또는 “모두 가져갔다”처럼 한쪽으로 단정하는 말</td></tr>
+        <tr><th scope="row">비석 사용</th><td>“피란민이 살 곳이 없어 남은 석물을 이용했다고 소개된다”</td><td>“주민들이 일부러 일본인 묘를 훼손했다”는 식의 의도 추측</td></tr>
+        <tr><th scope="row">귀신 이야기</th><td>“주민 구술과 소문으로 전해지는 이야기”</td><td>“귀신이 나오는 마을”처럼 사실로 말하는 표현. 확인할 수 없다</td></tr>
+        <tr><th scope="row">마을 이름</th><td>“비석마을은 일부 주민에게 불편한 이름이라는 보도가 있다”</td><td>주민을 가리켜 “묘지 위에 사는 사람들”이라 부르는 표현</td></tr>
+        <tr><th scope="row">위령</th><td>대성사가 해마다 음력 7월 15일 위령제를 지낸다는 개인 글이 있다. 단일 글 근거 <span class="tag">확인 필요</span></td><td>“일본인 위령제가 정기적으로 열린다”처럼 공식 행사로 단정하는 말</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">연구자의 말도 소개된다. 공윤경 부산대 교수는 “묘지가 있었는데도 거기 살아야 했다고 느꼈을 것”이라는 취지로, 김정하 연구자는 이곳이 일본인에게 삶과 죽음의 경계였다는 취지로 CNN(2022)에 말했다. 원문 표현은 재확인이 필요하므로 인용하지 말고 취지만 전한다 <span class="tag">확인 필요</span>.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 유골의 행방</h4>
+    <p>부산시 영문 안내는 많은 일본인이 가족의 유골을 가져가며 비석 등을 남겼다고 쓴다. CNN(2022)에는 일본인이 유골을 버리고 갔다는 피란민의 회상이 실렸다. 앞은 공식 안내이고 뒤는 개인 회상이다. 해설에서는 둘 다 말하고 어느 쪽이 맞는지 판정하지 않는다.</p>
+  </div>
+  <p class="col"><strong>일본인 손님에게는</strong> 이곳이 자국민의 묘지였던 곳임을 정면으로 말하되 책임을 따지는 말투를 피하고, 남은 석물에 대한 예의를 먼저 보인다. 마을 안에서 큰 소리, 묘를 밟는 듯한 행동, 비석을 만지는 사진 연출은 삼가라고 안내한다. <strong>한국인 손님에게는</strong> 피란민의 삶에 초점을 두되 일본인의 묘가 있었다는 사실을 가볍게 소비하지 않도록, 귀신 이야기를 오락처럼 꺼내지 않는다. 일본 손님을 위한 별도 공식 가이드라인은 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s3-4">주제 4. 감천문화마을과 함께 보기</h3>
+  <p class="col">감천문화마을은 아미동과 맞닿은 이웃 동네로, 부산교육역사관, 달동네공방, 기념품숍이 비석마을에서 약 300~400m 거리에 있다고 소개된다(ktriptips). 부산일보도 이웃으로 소개한다. 두 곳 모두 피란민이 일군 산동네라는 점이 같다. 감천은 화려하게 칠한 집과 예술 마을로 알려졌고, 아미동은 묘지 터라는 뿌리가 석물로 남은 곳이다. 이 점을 비교 한 줄로 쓸 수 있다. 감천문화마을의 자세한 이야기는 따로 만든 자료를 쓴다.</p>
+  <p class="col">임시수도기념관도 같은 부산 피란수도 시기의 이야기이므로 한 줄 연결만 한다. “피란수도 부산의 정부 시설 이야기는 임시수도기념관에서, 피란민이 살던 비탈은 이곳에서 본다.” 이 연결 문장은 이 자료의 범위에서 따로 근거를 확인하지는 않았다.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">토성역에서 까치고개길을 올라 비석마을 입구, 축대와 계단, 골목, 전망대를 보고 감천 방향으로 이어지는 순서를 가정했다. 정차 지점의 순서와 시간은 가정이며, 실제 출구와 걷는 시간은 출장 전에 지도로 확인한다 <span class="tag">확인 필요</span>. 이곳은 주민이 사는 생활 공간이므로 걷는 동안 지켜야 할 예절을 지점마다 함께 적었다.</p>
+  <div class="note col">
+    <h4>마을 안 예절(모든 지점 공통)</h4>
+    <p>입구 안내판이 조용히 해 달라고, 예의를 지켜 달라고 요청한다(CNN 2022). 집에 주민이 실제로 산다는 영문 여행 안내도 있다. 단체는 소리를 낮추고, 창문과 문 앞에 서서 사진을 찍지 않고, 주민의 얼굴이 나오게 찍지 않는다. 좁은 골목에서 길을 막고 서서 설명하지 않고 비교적 넓은 자리에서 설명한다.</p>
+  </div>
+
+  <h3 id="s4-1">① 토성역에서 까치고개길 오르막</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 도시철도 1호선 토성역에서 까치고개길을 따라 오르는 길. 아미파출소 앞까지는 평지이고 그 뒤로 계단과 골목이 이어진다(부산일보 2021). 토성역 출구 번호는 자료마다 달라 지도로 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>이어지는 이야기:</strong> ‘까치고개’는 옛 화장터에 까치가 모여서 붙은 이름이라고 부산일보가 소개한다(2절 묘지의 시대).</li>
+    <li><strong>다음 자리로:</strong> “이제 이 비탈이 왜 마을 이름에 ‘비석’을 달았는지, 입구에서부터 보겠습니다.”</li>
+  </ul>
+  <div class="note col">
+    <h4>자료마다 다름: 토성역 출구와 까치고개</h4>
+    <p>감천 방면 마을버스 정류장은 토성역 8번 출구 또는 6번 출구 근처라고 블로그류 자료마다 다르다. 이 점은 공식 자료로 확인하지 못했다. ‘까치고개’ 정류장이라는 이름이 실제로 있는지도 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+  </div>
+
+  <h3 id="s4-2">② 마을 입구 안내소 앞</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 입구의 안내소와 안내판. 비석 주요 지점을 표시한 지도를 준다고 CNN(2022)이 소개한다.</li>
+    <li><strong>이어지는 이야기:</strong> 등록문화재 지정과 마을의 성격, 주민이 사는 마을이라는 점(1절, 2절 2022년 항목). 안내소 운영 시간은 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>다음 자리로:</strong> “여기서부터는 남의 집 앞길을 걷는 것입니다. 목소리는 낮추고, 돌과 축대를 살펴보며 올라가겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 축대와 계단 구간</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 돌을 쌓은 축대 모서리와 계단. 머리 사진의 모서리에 박힌 돌 같은 것이 어디 있는지 찾아본다.</li>
+    <li><strong>이어지는 이야기:</strong> 비석이 주춧돌, 디딤돌, 계단, 축대로 쓰였다는 소개(3절 주제 1), 피란민의 판잣집(2절).</li>
+    <li><strong>다음 자리로:</strong> “축대 위로 올라서면 골목이 좁아지고, 벽에 그림이 보입니다.”</li>
+  </ul>
+  <p class="col">이 구간은 계단이 많고 비탈이 가팔라 체력이 약한 손님에게 부담이다(6절). 계단 한가운데 서서 설명하지 않고, 평평한 모서리나 난간 옆에서 멈춘다.</p>
+
+  <h3 id="s4-4">④ 벽화 골목과 글이 적힌 담장</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 좁은 골목 벽에 그려진 사람 얼굴 벽화와 ‘아미동’ 표지, 위로 올라가는 계단. 흰 담장에 글이 적혀 있고 그 아래 옛 돌을 쌓은 부분이 있다.</li>
+    <li><strong>이어지는 이야기:</strong> 산복도로 르네상스, 행복마을 사업 같은 마을 가꾸기(2절). 묘지 터가 관광지로 바뀌며 주민이 불편해한다는 점(3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “조금 더 올라가면 마을 전체와 부산 시가지가 내려다보이는 곳이 있습니다.”</li>
+  </ul>
+  <div class="pair">
+    <figure>
+      <img src="photos/mural-alley.jpg" width="500" height="750" loading="lazy" alt="좁은 골목 왼쪽 벽에 사람 얼굴 벽화와 아미동 표지, 위로 올라가는 계단">
+      <figcaption>벽화와 ‘아미동’ 표지가 있는 좁은 골목. 집 앞이므로 소리와 사진에 신경 쓴다.
+        <span class="credit">사진: 부산관광공사; 부산관광공사 · 공공누리 제1유형 · 2019</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/poem-wall.jpg" width="1400" height="933" loading="lazy" alt="글이 적힌 흰 담장과 그 아래 쌓은 옛 돌, 사진을 찍는 사람">
+      <figcaption>글이 적힌 흰 담장. 아래쪽에 돌을 쌓은 부분이 있고 한 사람이 사진을 찍고 있다. 사진 찍는 모습은 이 마을이 이미 관광지임을 보여 준다.
+        <span class="credit">사진: 부산관광공사; 부산관광공사 · 공공누리 제1유형 · 2019</span></figcaption>
+    </figure>
+  </div>
+
+  <h3 id="s4-5">⑤ 전망대</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 구름 모양 하얀 조형물과 무지개색 아치, 나무 데크, 아래로 펼쳐진 시가지. 사진 제목은 ‘비석 문화마을 전망대’다. 전망 지점으로 천마산 하늘전망대와 아미문화학습관 3층 전망대도 소개되지만 위키트리 한 곳의 소개라 위치와 운영은 확인이 필요하다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>이어지는 이야기:</strong> 도심 바로 위 비탈에 마을이 있다는 위치(2절 사진), 피란수도 시절 도심에 자리를 못 잡은 사람들이 비탈로 올라갔다는 흐름(2절 피란민이 집을 짓다).</li>
+    <li><strong>다음 자리로:</strong> “이웃 감천문화마을도 이런 피란민 산동네입니다. 거기서는 같은 비탈이 전혀 다른 얼굴을 합니다.”</li>
+  </ul>
+  <div class="pair">
+    <figure>
+      <img src="photos/cloud-viewpoint.jpg" width="1400" height="933" loading="lazy" alt="구름 모양 하얀 조형물과 무지개색 아치, 뒤로 산비탈 시가지">
+      <figcaption>구름 모양 하얀 조형물과 무지개색 아치, 뒤로 산비탈의 시가지(2017).
+        <span class="credit">사진: 부산광역시; 부산광역시 · 공공누리 제1유형 · 2017</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/deck-view.jpg" width="1400" height="933" loading="lazy" alt="나무 데크 전망대와 파란 바닥 띠, 구름 조형물, 아래로 펼쳐진 시가지">
+      <figcaption>나무 데크 전망대. 파란 바닥 띠와 구름 조형물 너머로 시가지가 내려다보인다(2017).
+        <span class="credit">사진: 부산광역시; 부산광역시 · 공공누리 제1유형 · 2017</span></figcaption>
+    </figure>
+  </div>
+
+  <h3 id="s4-6">⑥ 감천문화마을 방향</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 이웃 감천문화마을로 이어지는 방향. 마을버스를 이용한다고 소개되는 자료가 있으나 노선과 정류장은 확인이 필요하다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>이어지는 이야기:</strong> 두 마을의 공통점과 차이(3절 주제 4).</li>
+    <li><strong>마무리:</strong> “묘지 위에 집을 지을 수밖에 없었던 사람들의 마을, 그리고 그 마을이 지금은 주민이 사는 문화유산이 되었다는 것. 이 두 가지를 함께 기억해 주세요.”</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “일본인 공동묘지였던 천마산 비탈에 피란민은 왜 집을 지었고, 묘에 쓰였던 돌들은 어떻게 지금 이 마을의 축대와 계단이 되었을까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>이 비탈에는 20세기 초(1906년이라는 부산시 안내가 있다) 일본인 거주민의 공동묘지가 조성되었다. 1945년 광복 뒤 일본인이 돌아가며 비석과 옹벽이 남았고, 한국전쟁 때 부산으로 몰려온 피란민이 도심에 자리를 잡지 못해 이 비탈에 판잣집을 지었다. 석축과 비석을 주춧돌, 디딤돌, 계단, 축대로 쓰면서 마을이 되었고, 그 돌들이 지금도 골목에 남아 2022년 부산시 제1호 등록문화재가 되었다. (근거: 2절, 3절 주제 1)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여기는 아미동 비석마을입니다. 이름이 조금 특이하지요. 이 비탈은 원래 일본인 공동묘지였습니다. 한국전쟁 때 부산으로 피란 온 사람들이 살 곳이 없어서 이 묘지 터에 집을 지었고, 그때 남아 있던 돌들이 집의 주춧돌과 계단, 축대가 되었습니다. 지금도 주민이 사는 마을이니, 조용히 걸으면서 돌 하나하나를 살펴보겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“지금 서 계신 곳은 부산 서구 아미동, 천마산 중턱입니다. 부산 시내가 한눈에 내려다보이죠. 이곳은 20세기 초에 일본인 거주민의 공동묘지로 쓰인 비탈입니다. 부산시 안내는 1906년에 조성되었다고 하는데, 자료마다 연도가 조금씩 다릅니다. <span class="tag">줄일 때 생략</span> 이웃 동네 이름 ‘아미’는 산등성이 곡선이 미인의 눈썹을 닮아서라는 설명이 있습니다.</p>
+    <p>1945년 광복이 되자 일본인들은 돌아갔습니다. 부산시 안내에 따르면 많은 사람이 가족의 유골을 가져갔고, 비석과 옹벽 같은 석물은 그대로 남았습니다. 한편 유골을 두고 갔다는 피란민의 회상도 있어서, 어느 한쪽으로 단정하기는 어렵습니다.</p>
+    <p>곧 한국전쟁이 터지고 부산은 피란수도가 되었습니다. 전국에서 몰려온 피란민들에게 평지는 이미 차 있었고, 비탈의 이 묘지 터가 남아 있었습니다. 사람들은 묘지 석축 위에 판자와 신문지, 구호 물품 포장지로 집을 지었습니다. 그래서 비석과 상석이 집의 주춧돌이나 문 앞 디딤돌, 계단과 축대가 되었다고 소개됩니다. <span class="tag">줄일 때 생략</span> 어떤 돌에는 일본 연호가 남아 있고, 글씨를 지운 흔적이 있다고도 합니다.</p>
+    <p>이 마을은 오랫동안 물이 귀하고 공용 화장실을 쓰는 가난한 산동네였습니다. 2000년대부터 마을 가꾸기 사업이 이어졌고, 2022년 1월 부산시 제1호 등록문화재가 되었습니다. <span class="tag">줄일 때 생략</span> 바로 이웃이 감천문화마을입니다. 같은 피란민 산동네인데 한쪽은 화려한 색으로, 이곳은 돌로 그 역사를 보여 줍니다.</p>
+    <p>마지막으로 한 가지만 부탁드립니다. 여기는 지금도 사람이 사는 마을입니다. 돌 하나하나가 누군가의 묘였고, 누군가의 집입니다. 조용히, 예의를 갖춰 둘러봐 주세요.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>정말 공동묘지였나요?</td><td>일본인 거주민용 공동묘지였고 광복 뒤 방치되었다고 부산시 안내가 설명합니다.</td><td>언제부터인가요? → 1906년이라는 부산시 안내가 있지만 다른 설도 있다. “20세기 초”로 말한다.</td></tr>
+        <tr><td>유골은 어떻게 되었나요?</td><td>많은 일본인이 가져갔다는 부산시 안내와, 버리고 갔다는 피란민 회상이 모두 있습니다.</td><td>어느 쪽이 맞나요? → 확인하지 못했다. 둘 다 전하고 판정하지 않는다.</td></tr>
+        <tr><td>지금도 사람이 사나요?</td><td>예, 피란민 후손이 살고 있습니다. 그래서 조용히 다녀야 합니다.</td><td>집 안을 볼 수 있나요? → 주민 집이다. 외부에서 보는 것으로 한다.</td></tr>
+        <tr><td>귀신이 나온다는 게 사실인가요?</td><td>주민 구술과 소문으로 전해지는 이야기이고 확인할 수는 없습니다.</td><td>직접 본 사람이 있나요? → 기모노를 입은 귀신을 봤다는 주민 증언이 CNN(2022)에 있다. 증언으로만 전한다.</td></tr>
+        <tr><td>일본인이 와서 참배하거나 위령할 수 있나요?</td><td>공식 확인된 절차는 찾지 못했습니다.</td><td>위령제는요? → 대성사가 음력 7월 15일 위령제를 지낸다는 개인 글이 있으나 공식 확인은 못 했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>왜 요즘 붐비나요?</td><td>2025년 12월~2026년 2월 외국인 방문객이 크게 늘었다는 집계가 보도되었습니다.</td><td>이유는? → 유네스코 세계유산위원회 부산 개최 결정과, 마을 이름 ‘아미’가 BTS 팬덤명과 같다는 점이 거론되었다. 단일 언론 소개로 원인을 단정하지 않는다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>얼마나 걸리나요?</td><td>대략 1시간 정도로 안내하는 자료가 있습니다.</td><td>더 걸릴 수 있나요? → 계단과 비탈이 많아 손님 체력에 따라 달라진다(6절).</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">전체 예정 60분 코스를 가정하고, 20분이 줄어 40분만 남은 경우를 함께 준비한다. 지점별 시간은 모두 가정이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 60분(가정)</th><th scope="col">20분 단축, 40분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>②→③→④→⑤. ①은 토성역에서 걸어 올라가는 경우, ⑥은 감천과 이어 가는 경우</td><td>②→③→⑤. 벽화 골목(④)은 지나가며 보기만 한다</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>⑤ 전망대에서 시가지를 내려다보며</td><td>② 입구 안내소 앞에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>아미동 이름 유래, 연호가 남은 비석, 감천 비교, 관광객 증가 이유</td></tr>
+        <tr><th scope="row">안전 여유</th><td>계단 구간(③)에서 숨 돌릴 자리를 한 번 둔다</td><td>계단 구간은 가장 짧은 경로만 쓴다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>일본인 손님</td><td>② 입구 안내소, ③ 축대와 계단</td><td>일본인 묘지였던 사실을 담담히 전한다. 유골 두 설명을 모두 말하고, 귀신담과 위령제는 확인된 만큼만 전한다(3절 주제 3)</td></tr>
+        <tr><td>역사</td><td>③ 축대와 계단, ② 안내소</td><td>묘지 조성에서 피란, 등록문화재 지정까지의 연표(2절), 자료마다 다른 점</td></tr>
+        <tr><td>사진</td><td>⑤ 전망대, ④ 벽화 골목 입구</td><td>도심 위 비탈이라는 위치, 구름 조형물 전망. 주민 얼굴과 집 안이 찍히지 않게 안내한다</td></tr>
+        <tr><td>체력 약한 손님</td><td>⑤ 전망대에 가까운 구간, 입구 주변</td><td>계단 구간을 줄이고 설명을 평지에서 한다. 차량으로 갈 수 있는 위치는 확인이 필요하다 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천·경사 안전</h3>
+  <ul class="col">
+    <li>마을 길이 좁고 가파르다. 대형버스가 들어갈 수 있는지, 하차 위치가 어디인지는 확인하지 못했다. 사전에 지도와 관할 기관에 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>재집결 장소는 가정이다. 마을 입구 안내소 앞처럼 눈에 띄는 평평한 곳을 후보로 두되 실제 지점은 답사에서 정한다 <span class="tag">확인 필요</span>. 마을 안에서 길을 막지 않도록 대기는 입구 쪽에서 한다.</li>
+    <li>화장실 위치는 확인하지 못했다. 출발 전에 토성역 쪽과 마을 입구 주변을 미리 정해 둔다 <span class="tag">확인 필요</span>. 유모차 대여는 없다(ktriptips).</li>
+    <li>비 오는 날 돌계단과 비탈길은 미끄럽다. 우천 땐 계단 구간을 줄이고 입구와 전망 위주로 짧게 보거나 감천 쪽을 길게 잡는다.</li>
+    <li>경사가 있는 길이라 천천히 이동한다. 한 손에 우산을 든 채로 난간을 잡지 못하는 상황을 피한다.</li>
+    <li>주민 생활 공간이므로 단체는 소음, 문 앞 정차, 사진 방향을 지킨다(4절 예절). 혼잡한 주말 오후는 이른 시간으로 옮긴다.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><td>개방·요금</td><td>상시 개방, 연중무휴, 무료</td><td>한국관광공사 계열 안내(ktriptips)</td><td>2026-12-10</td></tr>
+        <tr><td>마을 해설 문의</td><td>서구청 창조도시과 051-240-4235. 해설 프로그램 내용과 일정은 확인하지 못했다 <span class="tag">확인 필요</span></td><td>ktriptips, 서구청</td><td>2026-12-10</td></tr>
+        <tr><td>안내소</td><td>입구에 지도 제공. 운영 시간과 휴무는 <span class="tag">확인 필요</span></td><td>CNN 2022, 서구청</td><td>2026-12-10</td></tr>
+        <tr><td>피란생활박물관·기찻집 예술체험장</td><td>피란민 주택을 고쳐 만든 시설로 소개되나 운영 시간은 <span class="tag">확인 필요</span>. 부산시 영문 안내의 개관 시간 표기는 어느 시설인지 분명하지 않아 이 마을의 것으로 쓰지 않았다</td><td>위키트리, 서구청</td><td>2026-12-10</td></tr>
+        <tr><td>아미문화학습관</td><td>무료, 매일 10:00~18:00, 월요일 휴관이라는 위키트리 소개가 있다. 단일 언론 소개 <span class="tag">확인 필요</span></td><td>위키트리, 서구청</td><td>2026-12-10</td></tr>
+        <tr><td>교통</td><td>도시철도 1호선 토성역에서 까치고개길을 걸어서 오른다. 버스는 일반 61·87·134·190, 마을버스 서구2·서구2-2·서구3·서구3-1·사하1-1이라고 나무위키가 소개한다 <span class="tag">확인 필요</span></td><td>부산일보, 나무위키, 부산 버스 안내</td><td>2026-12-10</td></tr>
+        <tr><td>주차</td><td>주차 가능, 10분당 100원(ktriptips). 대형버스 주차는 <span class="tag">확인 필요</span></td><td>ktriptips, 서구청</td><td>2026-12-10</td></tr>
+        <tr><td>공사</td><td>천마산 모노레일 관련 공사로 마을 일부가 주차장 부지에 포함되었다는 2021년 기사가 있다. 2026년 현재 진행은 <span class="tag">확인 필요</span></td><td>부산일보 2021, 서구청</td><td>2026-12-10</td></tr>
+        <tr><td>소요 시간</td><td>약 1시간이라는 검색 요약이 있다 <span class="tag">확인 필요</span></td><td>검색 요약</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">확인일: 2026년 12월 10일. 서구청, 부산 관광 사이트, 부산역사문화대전 원문은 이번에 직접 읽지 못했다. 방문 전에 서구청 관광 안내(bsseogu.go.kr/tour)에서 다시 확인한다 <span class="tag">확인 필요</span>.</p>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>아미동 비석마을</td><td>Ami-dong Tombstone Village (부산시 영문 표기)</td></tr>
+        <tr><td>비석문화마을</td><td>Tombstone Culture Village (여행 플랫폼 표기)</td></tr>
+        <tr><td>일본인 공동묘지</td><td>Japanese public cemetery</td></tr>
+        <tr><td>비석</td><td>Tombstone</td></tr>
+        <tr><td>상석</td><td>Stone offering table (grave altar stone)</td></tr>
+        <tr><td>유골</td><td>Cremated remains</td></tr>
+        <tr><td>옹벽 · 축대</td><td>Retaining wall</td></tr>
+        <tr><td>피란민</td><td>Wartime refugees</td></tr>
+        <tr><td>피란수도</td><td>Wartime provisional capital</td></tr>
+        <tr><td>한국전쟁</td><td>Korean War</td></tr>
+        <tr><td>등록문화재</td><td>Registered cultural heritage (Busan-designated)</td></tr>
+        <tr><td>천마산</td><td>Mt. Cheonmasan</td></tr>
+        <tr><td>감천문화마을</td><td>Gamcheon Culture Village</td></tr>
+        <tr><td>산복도로</td><td>Hillside road (Sanbok-doro)</td></tr>
+        <tr><td>판잣집</td><td>Shack (makeshift plank house)</td></tr>
+        <tr><td>위령제</td><td>Memorial rite for the dead</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 이 마을은 왜 ‘비석마을’이라 불리는가?</summary>
+    <p>일본인 공동묘지 위에 지어져 비석이 남아 있어서 붙은 이름이라고 부산일보가 설명한다. 일부 주민은 이 이름이 불편하다고 했다. (근거: 1절, 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>2. 일본인 공동묘지는 언제 조성되었다고 하며, 자료마다 어떻게 다른가?</summary>
+    <p>부산시 영문 안내와 서울신문은 1906년이라 쓴다. 뉴스토마토는 1905년 북항 매축 때 복병산에서 아미산으로 옮겨졌다고 하고, 나무위키는 1910년대 초라 해서 연도가 다르다. 정설은 확인하지 못했다. (근거: 2절 자료마다 다름)</p>
+  </details>
+  <details class="col">
+    <summary>3. 피란민은 비석과 석물을 어떻게 썼다고 소개되는가?</summary>
+    <p>주춧돌, 집 입구 디딤돌, 계단, 축대 벽으로 썼고 묘와 묘 사이가 집 사이 골목이 되었다. 비석에 남은 연호와 글씨를 지운 흔적도 소개된다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>4. 유골의 행방에 대해 어떤 두 설명이 있고, 어떻게 말해야 하는가?</summary>
+    <p>부산시 안내는 많은 일본인이 유골을 가져갔다고, CNN에 실린 피란민 회상은 버리고 갔다고 한다. 어느 한쪽으로 단정하지 않고 둘 다 전한다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>5. 마을을 걸을 때 지켜야 할 예절 세 가지는?</summary>
+    <p>소리를 낮추고, 창문과 문 앞에 서서 사진을 찍지 않고, 좁은 골목에서 길을 막고 설명하지 않는다. 이곳은 주민이 실제로 사는 생활 공간이다. (근거: 4절 예절)</p>
+  </details>
+  <details class="col">
+    <summary>6. 이 마을은 언제 어떤 지정을 받았고, 이웃 마을과 어떻게 연결하는가?</summary>
+    <p>2022년 1월 5일 부산시 제1호 등록문화재로 지정되었다. 이웃 감천문화마을과는 둘 다 피란민 산동네라는 점이 같다. 감천은 별도 자료에서 다룬다. (근거: 2절, 3절 주제 4)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용과 한 곳의 소개에만 나온 내용은 본문에 <span class="tag">확인</span> 또는 <span class="tag">확인 필요</span>로 표시했다. 서구청과 부산역사문화대전 원문은 직접 읽지 못해 다음 확인 대상이다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>1906년 묘지 조성, 광복 뒤 방치, 마을 성격, 등록문화재 지정, 영문 표기</td><td><a href="https://www.busan.go.kr/wartime_capital_eng/busanheritage08">부산시 영문 문화유산 안내 ‘Ami-dong Tombstone Village’</a></td></tr>
+        <tr><td>등록문화재 제1호, 대상 필지, 피란민 주택 크기, 주택 9채 매입</td><td><a href="https://m.go.seoul.co.kr/news/2022/01/06/20220106012014">서울신문(2022. 1. 6.)</a></td></tr>
+        <tr><td>이름의 유래, 주민 구술, 까치고개, 비석집, 주민 생활, 모노레일 공사</td><td><a href="https://www.busan.com/story_15/">부산일보(2021. 3. 27.)</a></td></tr>
+        <tr><td>비석의 쓰임, 연호와 지운 흔적, 묘 사이 골목, 복병산 묘지 이전설</td><td><a href="https://www.newstomato.com/RealTime/RealTimeDetail.aspx?no=904555">뉴스토마토</a></td></tr>
+        <tr><td>피란생활박물관, 아미문화학습관, 방문객 증가, 전망, 벚꽃길</td><td><a href="https://www.wikitree.co.kr/articles/1129925">위키트리</a></td></tr>
+        <tr><td>개방, 주차, 해설 문의, 정비 사업, 감천문화마을 거리</td><td><a href="https://www.ktriptips.com/kor/tourspot/2760699">한국관광공사 계열 안내(ktriptips)</a></td></tr>
+        <tr><td>주민 증언, 유골 회상, 연구자 발언, 안내소 지도, 안내판</td><td><a href="https://localnews8.com/life/cnn-style/2022/10/03/the-tombstone-village-built-by-korean-refugees-on-a-japanese-cemetery/">CNN Style 전재(2022. 10. 3.)</a></td></tr>
+        <tr><td>대성사 위령제(개인 글, 단일 근거)</td><td><a href="https://brunch.co.kr/@yeccoofficial/95">브런치 개인 글</a></td></tr>
+        <tr><td>아미동 이름 유래, 교통 노선(재확인 필요)</td><td><a href="https://namu.moe/w/아미동">나무위키 ‘아미동’</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 부산관광아카이브, 부산광역시, Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>축대에 박힌 옛 비석 조각</td><td>부산관광공사; 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?menuCd=36&amp;dataSid=METADATA005135">부산관광아카이브</a></td></tr>
+        <tr><td>산비탈의 아미동 마을</td><td>xiquinhosilva</td><td><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Ami-dong_Tombstone_Culture_Village_-_55502105537.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>아미동에서 본 시가지</td><td>Christophe95</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Ami-dong.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>돌 축대와 계단 난간</td><td>부산관광공사; 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?menuCd=36&amp;dataSid=METADATA005134">부산관광아카이브</a></td></tr>
+        <tr><td>비석마을 골목 계단</td><td>부산관광공사; 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?menuCd=36&amp;dataSid=METADATA005133">부산관광아카이브</a></td></tr>
+        <tr><td>벽화가 있는 좁은 골목</td><td>부산관광공사; 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?menuCd=36&amp;dataSid=METADATA005136">부산관광아카이브</a></td></tr>
+        <tr><td>글이 적힌 담장 아래 옛 돌</td><td>부산관광공사; 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?menuCd=36&amp;dataSid=METADATA005137">부산관광아카이브</a></td></tr>
+        <tr><td>구름 조형물 전망대</td><td>부산광역시; 부산광역시</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?menuCd=36&amp;dataSid=METADATA005978">부산관광아카이브</a></td></tr>
+        <tr><td>전망 데크와 시가지</td><td>부산광역시; 부산광역시</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?menuCd=36&amp;dataSid=METADATA005979">부산관광아카이브</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 부산 아미동 비석마을</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
