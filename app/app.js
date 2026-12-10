@@ -12,7 +12,7 @@
   const placeById = Object.fromEntries(D.places.map((p) => [p.id, p]));
   const placeHref = (p, sec) => url(`${p.doc}/${sec ? `#${sec}` : (p.anchor ? `#${p.anchor}` : '')}`);
   // 지역 탭: 정한 순서대로, 자료가 있는 지역만(새 지역은 뒤에 붙는다).
-  const AREA_ORDER = ['서울', '경기·강원', '충청', '부산', '경남·울산', '경북·대구', '호남'];
+  const AREA_ORDER = ['서울', '경기·강원', '충청', '부산', '경남·울산', '경북·대구', '호남', '제주'];
   // 탭 칸 나누기(12칸 격자): 관광지·장소 담기는 늘 3칸씩 줄을 늘리고, 작은 복습 탭만 7개는 4+3, 8개는 4+4.
   const gridK = (n) => (n === 7 ? ' k43' : n === 8 ? ' k44' : '');
   const AREAS = (() => {

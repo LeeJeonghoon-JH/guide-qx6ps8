@@ -135,7 +135,7 @@ button { font: inherit; color: inherit; }
 .g-place { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.4fr); gap: 14px; padding: 10px; text-decoration: none; color: inherit; }
 .g-place img { width: 100%; aspect-ratio: 1.12; object-fit: cover; border-radius: 10px; display: block; background: var(--g-track); }
 .g-place .b { display: flex; flex-direction: column; min-width: 0; padding: 4px 4px 2px 0; }
-.g-place .t { font-weight: 900; font-size: 1.5rem; line-height: 1.25; }
+.g-place .t { font-weight: 900; font-size: 1.5rem; line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; }
 .g-place .q { font-size: 0.9375rem; line-height: 1.5; margin-top: 8px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 8px; }
 .g-place .p { margin-top: auto; border-top: 1px solid var(--g-line); padding-top: 6px; text-align: right; color: var(--g-teal); font-weight: 700; font-variant-numeric: tabular-nums; }
 .g-place .p.old { color: var(--g-muted); font-weight: 400; font-size: 0.8125rem; }

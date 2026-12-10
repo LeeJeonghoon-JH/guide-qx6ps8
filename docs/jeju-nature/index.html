@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="jeju-nature">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxhciitd">
+<script src="../app/data.js?v=mxhciitd" defer></script>
+<script src="../app/app.js?v=mxhciitd" defer></script>
+<title>제주 세계자연유산 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 제주 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">제주 세계자연유산</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="jeju-nature">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q">바다 위 저 둥근 분화구는 어떻게 생겼을까?</h1>
+  <p class="g-lede">머리 사진 한가운데의 둥근 풀밭이다. 산꼭대기가 뾰족하지 않고 우묵하게 파였고, 바깥쪽은 파도에 깎여 절벽이 되었다. 수평선 쪽의 큰 산(한라산)과 모양을 비교해 본다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>2007년: 제주 화산섬과 용암동굴이 한국의 첫 세계자연유산이 되었다.</span></summary><p>구역은 한라산, 성산일출봉, 거문오름 용암동굴계 셋이다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1,947m: 한라산은 이 높이의 남한 최고봉이다.</span></summary><p>묽은 용암이 겹겹이 쌓인 방패 모양 화산(순상화산)이고 정상에 백록담이 있다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>약 5,000년 전: 성산일출봉은 얕은 바다의 수성화산 폭발로 생겼다.</span></summary><p>화산재가 쌓인 응회구다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>거문오름 용암동굴계: 거문오름에서 나온 용암이 해안까지 흐르며 만든 동굴 무리다.</span></summary><p>상시 관람은 만장굴의 약 1km 구간이다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>2010년: 제주가 국내 첫 세계지질공원이 되었다.</span></summary><p>2026년 11월 네 번째 재검증을 통과했다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 제주 시리즈 1편</p>
+  <h1>제주 세계자연유산<small>한라산, 성산일출봉, 거문오름 용암동굴계</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1920" height="1251" alt="바다로 튀어나온 성산일출봉의 둥근 분화구를 하늘에서 본 모습">
+    <figcaption>하늘에서 본 성산일출봉. 접시처럼 둥근 분화구가 바다에 솟아 있고, 좁은 길목으로 제주 본섬과 이어진다.
+      <span class="credit">사진: Korea.net / 해외문화홍보원 · CC BY-SA 2.0 · 2006</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 설명이 달라 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 읽으면 뜨거운 마그마가 물과 만난 폭발, 용암이 흘러 만든 한라산과 동굴, 이 둘의 차이로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">제주는 화산이 만든 섬이다. 2007년 <strong>‘제주 화산섬과 용암동굴’</strong>이 유네스코 세계자연유산이 되었다. 섬 전체가 아니라 <strong>한라산, 성산일출봉, 거문오름 용암동굴계</strong> 세 구역이다. 섬 가운데의 큰 산, 바닷가의 화산 하나, 땅속의 동굴 길을 차례로 보는 셈이다. 4·3은 2편, 해녀·민속·돌문화는 3편, 원도심과 역사는 4편에서 다룬다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">세계유산</th><td>2007년 6월 27일 등재. 등재기준 (vii) 빼어난 자연 경관, (viii) 지구 역사를 보여 주는 지질</td></tr>
+        <tr><th scope="row">면적</th><td>세 구역 18,846ha(IUCN 안내)</td></tr>
+        <tr><th scope="row">세 구역</th><td>한라산 천연보호구역 · 성산일출봉 · 거문오름 용암동굴계</td></tr>
+        <tr><th scope="row">함께 쓰는 이름</th><td>생물권보전지역(2002), 세계자연유산(2007), 세계지질공원(2010)</td></tr>
+        <tr><th scope="row">핵심 낱말</th><td>순상화산, 응회구, 용암동굴, 오름, 주상절리</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/jeju-satellite.jpg" width="1920" height="1280" loading="lazy" alt="위성에서 본 타원형의 제주도. 가운데에 한라산이 있고 해안으로 완만하게 낮아진다">
+    <figcaption>위성에서 본 제주도(2000). 가운데 갈색 부분이 한라산이고, 점점이 보이는 작은 둥근 무늬들이 오름이다.
+      <span class="credit">사진: Robert Simmon (USGS Landsat 자료) · Public domain · 2000</span></figcaption>
+  </figure>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">땅이 만들어진 시간과 사람이 알아보고 지킨 시간, 두 줄기다. 암석의 나이는 측정 방법에 따라 크게 달라지니 ‘약’을 붙여 말한다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">땅의 시간</th></tr>
+        <tr><td class="year">약 180만 년 전~</td><td>바다에서 화산활동이 시작되어 섬의 바탕이 쌓임</td></tr>
+        <tr><td class="year">약 30만 년 전~</td><td>용암이 겹겹이 흘러 한라산의 순상화산체가 자람</td></tr>
+        <tr><td class="year">약 25만~14만 년 전</td><td>중문·대포 해안의 용암이 식어 주상절리가 됨</td></tr>
+        <tr><td class="year">약 2만 5천 년 전</td><td>한라산 정상 분화구가 생기고 물이 고여 백록담이 됨</td></tr>
+        <tr><td class="year">약 8천 년 전 <span class="tag">확인</span></td><td>거문오름이 분출해 용암동굴계가 생김(최근 연구. 이전 설명은 10만~30만 년 전)</td></tr>
+        <tr><td class="year">약 5천 년 전</td><td>얕은 바다에서 폭발이 일어나 성산일출봉이 생김</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">알아보고 기록한 시간</th></tr>
+        <tr><td class="year">1530</td><td>『신증동국여지승람』이 한라산 이름과 성산의 성 같은 모양을 적음</td></tr>
+        <tr><td class="year">1946</td><td>김녕초등학교 부종휴 교사와 학생들이 만장굴을 탐사함</td></tr>
+        <tr><td class="year">1962</td><td>만장굴·김녕굴 천연기념물 지정</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">지키고 알리는 시간</th></tr>
+        <tr><td class="year">1966. 10.</td><td>한라산 천연보호구역 천연기념물 지정</td></tr>
+        <tr><td class="year">1970</td><td>한라산 국립공원 지정</td></tr>
+        <tr><td class="year">2000. 7.</td><td>성산일출봉 천연기념물 지정</td></tr>
+        <tr><td class="year">2002</td><td>유네스코 생물권보전지역</td></tr>
+        <tr><td class="year">2005</td><td>전신주 공사 중 용천동굴 발견. 중문·대포해안 주상절리대 천연기념물 지정(1월)</td></tr>
+        <tr><td class="year">2007. 6.</td><td>세계자연유산 등재</td></tr>
+        <tr><td class="year">2010</td><td>세계지질공원 인증(국내 첫)</td></tr>
+        <tr><td class="year">2018</td><td>거문오름 용암동굴계 상류 동굴군을 세계유산 구역에 추가</td></tr>
+        <tr><td class="year">2023. 12.</td><td>만장굴 입구 낙석 사고로 폐쇄</td></tr>
+        <tr><td class="year">2026. 5. 30.</td><td>만장굴 재개방</td></tr>
+        <tr><td class="year">2026. 11.~12.</td><td>세계지질공원 4회 연속 재검증 통과(2030년까지), 섭지코지가 14번째 대표 지질명소로 추가</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">바다에서 올라온 섬</h3>
+  <p class="col"><strong>무엇이:</strong> 바닷속 화산활동으로 시작해 용암이 거듭 흘러 섬이 커졌고, 가운데에 한라산이 섰다. <strong>왜:</strong> 유네스코는 제주를 움직임이 적은 대륙 지각 위의 열점에서 자란, 세계에서 드문 큰 순상화산으로 평가한다. <strong>지금 남은 것:</strong> 완만한 산 능선, 360여 개의 오름, 검은 현무암. <strong>해설의 줄기.</strong></p>
+
+  <h3 id="s2-2">마지막 불길이 만든 두 명소</h3>
+  <p class="col"><strong>무엇이:</strong> 땅의 시간으로는 최근에 거문오름의 용암이 동굴 길을 만들었고, 바다에서는 일출봉이 솟았다. <strong>왜:</strong> 하나는 용암이 흘렀고, 하나는 마그마가 물을 만나 터졌다. <strong>지금 남은 것:</strong> 만장굴과 일출봉. <strong>해설의 줄기.</strong></p>
+
+  <h3 id="s2-3">보호에서 세계유산까지</h3>
+  <p class="col"><strong>무엇이:</strong> 천연기념물·국립공원으로 지키던 곳이 세 가지 유네스코 이름을 얻었다. <strong>왜:</strong> 경관과 지질, 생물의 가치가 국제적으로 확인되었다. <strong>지금 남은 것:</strong> 예약제, 정해진 탐방로, 휴식일과 통제. “왜 마음대로 못 들어가나요”의 답이 여기에 있다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 같은 화산, 다른 모양</h3>
+  <p class="col">제주를 볼 때는 “용암이 <em>흘렀나</em>, 물을 만나 <em>터졌나</em>”부터 가른다. 흐르면 완만한 산과 동굴, 기둥이 생기고, 물을 만나 터지면 화산재가 층층이 쌓인 언덕이 생긴다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">모양</th><th scope="col">만들어진 방식</th><th scope="col">보는 곳</th><th scope="col">세계자연유산</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">순상화산</th><td>묽은 현무암질 용암이 겹겹이 쌓임. 방패처럼 완만</td><td>한라산</td><td>포함</td></tr>
+        <tr><th scope="row">응회구</th><td>마그마가 물과 만나 폭발, 화산재가 높게 쌓임</td><td>성산일출봉</td><td>포함</td></tr>
+        <tr><th scope="row">용암동굴</th><td>용암 겉은 굳고 속은 계속 흘러 빠져나간 빈 길</td><td>만장굴</td><td>포함(거문오름 동굴계)</td></tr>
+        <tr><th scope="row">응회환</th><td>같은 수성 폭발이지만 낮고 넓은 고리 모양</td><td>수월봉</td><td>아님(지질공원)</td></tr>
+        <tr><th scope="row">주상절리</th><td>용암이 식으며 줄어들어 기둥 모양으로 갈라짐</td><td>중문·대포 해안</td><td>아님(지질공원)</td></tr>
+        <tr><th scope="row">용암돔</th><td>끈적한 용암이 멀리 못 가고 솟아 굳음</td><td>산방산</td><td>아님(지질공원)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-2">주제 2. 한라산: 섬이 곧 산</h3>
+  <p class="col">높이 1,947m. 남한에서 가장 높다. 『신증동국여지승람』은 ‘은하수(漢)를 잡아당길(拏) 만큼 높다’는 뜻으로 한라(漢拏)를 풀었고, 가마솥 모양의 분화구 때문에 부악(釜嶽), 둥근 모양 때문에 원산(圓山)이라고도 불렀다. 정상의 백록담은 화구에 물이 고인 호수다. 대백과는 분화구 폭 585m, 둘레 1,720m, 최대 깊이 110m로 적는다.</p>
+  <p class="col">높이에 따라 난대·온대·한대 식물이 층을 이루는 것이 또 하나의 가치다. 아래는 늘푸른 난대림, 위로 갈수록 낙엽활엽수, 꼭대기 가까이에는 한국 특산인 구상나무가 자란다. 천연보호구역은 1966년, 국립공원은 1970년에 지정되었다.</p>
+  <figure>
+    <img src="photos/baengnokdam.jpg" width="1920" height="1080" loading="lazy" alt="눈 덮인 한라산 정상의 타원형 분화구 백록담">
+    <figcaption>눈 덮인 백록담. 정상이 뾰족하지 않고 우묵하다.
+      <span class="credit">사진: 제주콘텐츠진흥원 · 공공누리 제1유형 · 2023</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>손님에게 들려줄 설화: 설문대할망</h4>
+    <p>거대한 여신 설문대할망이 치마에 흙을 담아 날라 제주를 만들었다. 치마에서 흘러내린 흙이 360여 개의 오름이 되고, 남은 흙을 부어 한라산을 만들었다. 봉우리가 너무 뾰족해 꺾어 던졌더니 파인 자리는 백록담, 던진 봉우리는 산방산이 되었다. 지질 설명을 먼저 하고 “옛 제주 사람들은 이렇게 이해했다”로 덧붙인다. 설화는 이야기마다 결말이 다르다. 신앙·돌문화 이야기는 3편으로 넘긴다.</p>
+  </div>
+
+  <h3 id="s3-3">주제 3. 성산일출봉: 바다에서 터진 화산</h3>
+  <p class="col">약 5,000년 전 얕은 바다에서 올라온 마그마가 바닷물과 만나 격렬하게 폭발했다. 잘게 부서진 화산재가 분화구 둘레에 쌓여 굳은 것이 <strong>응회구</strong>다. 이후 파도가 바깥을 깎아 지금의 절벽이 드러났고, 이 절벽이 화산이 쌓이고 깎인 과정을 보여 주는 단면이 된다.</p>
+  <p class="col">이름의 ‘성산(城山)’은 산 모양이 성 같다는 데서 왔다. ‘일출봉’은 영주십경의 첫 경치 ‘성산출일(城山出日)’과 이어지는 비교적 뒤에 쓰인 이름이다. 대백과 기준 높이는 179m, 분화구는 동서 450m·남북 350m, 최대 깊이 89m다.</p>
+  <figure>
+    <img src="photos/ilchulbong-crater.jpg" width="1920" height="1440" loading="lazy" alt="뾰족한 바위들이 왕관처럼 둘러선 성산일출봉 정상의 넓은 분화구와 그 너머 바다">
+    <figcaption>정상에서 본 분화구. 가장자리의 바위들이 성벽처럼 둘러섰다.
+      <span class="credit">사진: 螺钉 · CC BY-SA 3.0 · 2012</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>숫자가 갈리는 것</h4>
+    <ul>
+      <li>형성 시기: 국가유산포털의 세계유산 설명에는 12만~5만 년 전이라는 옛 설명이 남아 있다. 대백과와 최근 연구는 약 5,000년 전(연구에 따라 5,000~6,700년 전)이다. 해설에는 “약 5천 년 전”을 쓴다 <span class="tag">확인</span>.</li>
+      <li>높이는 179m와 182m, 분화구 지름은 450m와 600m 표기가 함께 돈다. “약 180m”라고 말하면 안전하다 <span class="tag">확인</span>.</li>
+    </ul>
+  </div>
+  <p class="col">일출봉 해안 절벽의 굴 가운데는 자연동굴이 아니라 태평양전쟁 말기(1945) 일본군이 특공 소형선을 숨기려고 판 것이 있다. 식민지기·전쟁 이야기는 4편에서 다룬다.</p>
+
+  <h3 id="s3-4">주제 4. 거문오름 용암동굴계: 땅속의 강줄기</h3>
+  <p class="col">거문오름에서 여러 차례 나온 용암이 경사를 따라 북동쪽 해안까지 약 14km를 흘렀다. 겉이 먼저 식어 굳고 안쪽의 뜨거운 용암이 빠져나가면 긴 빈 공간이 남는다. 벵뒤굴, 웃산전굴, 북오름굴, 대림굴, 만장굴, 김녕굴, 용천동굴, 당처물동굴이 이 줄기에 든다. 동굴 천장이 무너진 자리는 길이 약 2km, 폭 80~150m, 깊이 15~30m의 골짜기(용암협곡)로 남았다.</p>
+  <figure>
+    <img src="photos/geomunoreum.jpg" width="1920" height="1440" loading="lazy" alt="거문오름 정상에서 내려다본, 숲으로 덮인 분화구와 멀리 이어진 오름들">
+    <figcaption>거문오름 정상에서 본 분화구(2016). 지금은 숲이지만 용암이 이 터진 쪽으로 흘러 나갔다.
+      <span class="credit">사진: Liszt uhm · CC BY-SA 3.0 · 2016</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">동굴</th><th scope="col">한 줄 특징</th><th scope="col">일반 관람</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">만장굴</th><td>총 약 7.4km(주굴 5.3km, 지굴 2.1km), 최대 높이 약 23m, 약 7.6m 용암석주</td><td>제2입구~용암석주 약 1km</td></tr>
+        <tr><th scope="row">벵뒤굴</th><td>약 4.5km의 미로형</td><td rowspan="4">상시 개방하지 않음(행사 때 특별 공개가 있음)</td></tr>
+        <tr><th scope="row">김녕굴</th><td>약 700m, 뱀처럼 구불구불. 원래 만장굴과 이어진 줄기</td></tr>
+        <tr><th scope="row">용천동굴</th><td>2005년 발견. 안에 호수, 석회질 생성물</td></tr>
+        <tr><th scope="row">당처물동굴</th><td>작지만 석회질 종유석·석순이 빼곡함</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-5">용암동굴에 왜 석회동굴 장식이 있나</h3>
+  <p class="col">원래 용암동굴에는 석회 성분이 거의 없다. 그런데 해안의 조개·산호 부스러기 모래가 바람에 날려 동굴 위를 덮고, 빗물이 그 석회 성분을 녹여 틈으로 스며들면 용암동굴 안에 하얀 종유석과 석순이 자란다. 세계유산 평가에서 이 동굴계를 특별하게 만든 대목이다. 만장굴에서는 이 장면이 아니라 용암이 남긴 흔적을 본다.</p>
+  <figure>
+    <img src="photos/dangcheomul.jpg" width="1280" height="1024" loading="lazy" alt="낮은 용암동굴 천장에 가는 석회질 종유석이 빽빽하게 달린 당처물동굴 내부">
+    <figcaption>당처물동굴 내부. 일반 공개를 하지 않는 곳이라 사진으로만 보여 준다.
+      <span class="credit">사진: Korea.net / 해외문화홍보원 · CC BY-SA 2.0 · 2010</span></figcaption>
+  </figure>
+
+  <h3 id="s3-6">만장굴 안에서 읽는 용암의 흔적</h3>
+  <ul class="col">
+    <li><strong>용암유선:</strong> 벽에 그어진 가로줄. 용암이 흐르던 높이의 자국이다.</li>
+    <li><strong>용암선반:</strong> 벽을 따라 선반처럼 튀어나와 굳은 부분.</li>
+    <li><strong>용암종유·석순:</strong> 천장에서 녹아 떨어지거나 바닥에 쌓여 굳은 것. 석회동굴 것과 달리 다시 자라지 않는다.</li>
+    <li><strong>새끼줄용암:</strong> 바닥 겉이 밀리며 새끼줄처럼 주름진 무늬.</li>
+    <li><strong>용암석주:</strong> 위층 굴의 용암이 흘러내려 바닥에서 쌓여 천장과 이어진 기둥. 약 7.6m로 세계 최대급.</li>
+  </ul>
+  <figure>
+    <img src="photos/lava-shelf.jpg" width="1920" height="1282" loading="lazy" alt="용암동굴 벽을 따라 층층이 난 가로줄과 선반 모양의 턱">
+    <figcaption>제주 용암동굴의 벽(2019). 층층이 난 턱이 용암 높이가 내려가며 남긴 자국이다.
+      <span class="credit">사진: SpaceFox · CC BY 4.0 · 2019</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>동굴의 나이를 말할 때</h4>
+    <p>국가유산포털은 거문오름 용암의 나이를 약 10만~30만 년 전으로 설명한다. 이후 용암 밑의 옛 흙을 방사성탄소·광여기루미네선스법으로 잰 연구(2017년 학회지)는 약 8천~1만 2천 년 전을 내놓았고, 대백과도 약 8,000년 전 전후라는 보고를 소개한다. “예전에는 수십만 년 전으로 알았는데, 최근에는 약 8천 년 전이라는 연구가 있습니다”라고 말한다 <span class="tag">확인</span>.</p>
+  </div>
+
+  <h3 id="s3-7">주제 5. 세계지질공원: 섬 전체가 야외 교실</h3>
+  <p class="col">세계유산은 ‘정해진 구역을 보존’하는 데 무게를 두고, 세계지질공원은 지질명소를 보존하면서 교육·관광·지역 살림에 <em>활용</em>한다. 제주는 2010년 섬 전체가 인증받았고 2014·2018·2022·2026년 재검증을 통과해 2030년까지 지위를 잇는다.</p>
+  <p class="col">대표 지질명소는 2026년 12월 3일 고시로 <strong>14곳</strong>이 되었다: 한라산, 성산일출봉, 만장굴, 산방산, 용머리해안, 수월봉, 대포 주상절리대, 서귀포층, 천지연폭포, 우도, 비양도, 선흘곶자왈, 교래 삼다수마을, 섭지코지.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col"></th><th scope="col">생물권보전지역</th><th scope="col">세계자연유산</th><th scope="col">세계지질공원</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">해</th><td>2002</td><td>2007</td><td>2010</td></tr>
+        <tr><th scope="row">보는 것</th><td>생태계와 사람의 공존</td><td>뛰어난 보편적 가치의 보존</td><td>지질유산의 보존과 활용</td></tr>
+        <tr><th scope="row">범위</th><td>한라산 일대가 핵심</td><td>세 구역</td><td>섬 전체, 대표 명소 14곳</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/suwolbong.jpg" width="1920" height="1440" loading="lazy" alt="바닷가 절벽에 화산재 층이 가로로 겹겹이 드러난 수월봉 해안">
+    <figcaption>수월봉 절벽(2026). 폭발 때 날아온 화산재가 층으로 쌓였다. 돌덩이가 떨어져 아래층을 눌러 휘게 한 자국(탄낭)도 이곳의 볼거리다.
+      <span class="credit">사진: Grapesurgeon · CC BY-SA 4.0 · 2026</span></figcaption>
+  </figure>
+
+  <h3 id="s3-8">주제 6. 주상절리: 식으면서 갈라진 기둥</h3>
+  <p class="col">뜨거운 용암이 식으면 부피가 줄면서 틈이 생긴다. 수축하는 중심이 고르게 퍼지면 틈이 육각형 가까운 모양으로 이어져 돌기둥 다발이 된다. 틈은 식는 면에 수직으로 자라서 기둥이 곧게 선다. 중문·대포 해안의 주상절리대는 약 14만~25만 년 전 녹하지악에서 흘러온 조면현무암 용암이 만들었다. 옛 지명을 따라 ‘지삿개바위’라고도 부른다.</p>
+  <figure>
+    <img src="photos/jusangjeolli.jpg" width="1920" height="1278" loading="lazy" alt="파도가 치는 바닷가에 늘어선 검은 육각 돌기둥">
+    <figcaption>중문·대포 해안 주상절리대. 기둥의 윗면은 벌집 같고 옆에서는 병풍 같다.
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>말할 때 주의</h4>
+    <p>기둥 높이와 해안 길이는 자료마다 20~40m, 1~3.5km로 크게 다르다. 숫자 대신 “수십 미터 기둥이 해안을 따라 이어진다”고 말한다 <span class="tag">확인</span>. “주상절리도 세계자연유산인가요?”에는 “세계지질공원 명소이고, 세계자연유산 세 구역에는 들지 않습니다”라고 답한다.</p>
+  </div>
+
+  <h3 id="s3-9">주제 7. 오름: 섬에 돋은 작은 화산들</h3>
+  <p class="col">오름은 산이나 봉우리를 뜻하는 제주말이다. 약 360개가 있고, 대부분 한 번의 분화로 생긴 작은 화산(단성화산)이다. 한라산 해발 600m 이상에만 92개가 있다. 많은 오름이 원뿔 모양에 꼭대기가 우묵하다. 거문오름은 세계유산에 든 동굴계의 출발점이고, 다랑쉬오름은 동쪽의 대표 오름이다(다랑쉬 일대의 4·3 이야기는 2편에서 다룬다).</p>
+  <figure>
+    <img src="photos/darangshi.jpg" width="1920" height="1440" loading="lazy" alt="넓은 들판 위에 솟은 원뿔 모양의 다랑쉬오름 겨울 모습">
+    <figcaption>겨울의 다랑쉬오름(2016).
+      <span class="credit">사진: Commekiss · CC BY-SA 4.0 · 2016</span></figcaption>
+  </figure>
+  <p class="col">부산과 비교하면 이기대의 바위는 약 8천만 년 전 백악기 말 화산활동의 산물이다. 화산 모양은 오래 깎여 거의 남지 않았다. 제주는 지질 시간으로 훨씬 젊어 분화구와 동굴의 모양이 그대로 보인다.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">동쪽 하루 동선(거문오름 → 만장굴 → 성산일출봉)을 가정하고, 남쪽·서쪽·한라산은 선택 지점으로 두었다. 지점 사이 이동 시간은 지도로 확인한다 <span class="tag">확인 필요</span>. 거문오름 예약 시각을 먼저 잡고 나머지를 맞춘다.</p>
+
+  <h3 id="s4-1">① 거문오름(세계자연유산센터에서 출발)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 정상에서 내려다보는 숲 덮인 분화구.</li>
+    <li><strong>이어지는 이야기:</strong> 세 구역 소개, 용암이 북동쪽 바다까지 흐른 길(3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “지금 내려다본 분화구에서 나온 용암이 땅속에 길을 냈습니다. 이제 그 길 안으로 들어가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 만장굴</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 벽의 가로줄(용암유선), 선반, 끝의 용암석주. 2026년 재개방 때 전 구간에 관람 데크를 놓고 어두운 LED 조명으로 바꿨다.</li>
+    <li><strong>이어지는 이야기:</strong> 동굴이 생기는 원리, 1946년의 탐사, 나이 이야기(3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “여기는 용암이 흘러서 생긴 곳입니다. 다음은 같은 화산인데 바닷물을 만나 터진 곳입니다.”</li>
+  </ul>
+  <figure class="portrait">
+    <img src="photos/lava-column.jpg" width="1800" height="2400" loading="lazy" alt="만장굴 끝에서 천장과 바닥을 잇는 거대한 용암 기둥">
+    <figcaption>만장굴의 용암석주(2020, 재개방 정비 전). 약 7.6m.
+      <span class="credit">사진: AhmadElq · CC BY-SA 4.0 · 2020</span></figcaption>
+  </figure>
+
+  <h3 id="s4-3">③ 성산일출봉 아래 들판</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 성처럼 선 절벽과 비스듬한 풀밭 능선.</li>
+    <li><strong>이어지는 이야기:</strong> 이름 ‘성산’, 수성화산과 응회구, 파도 침식(3절 주제 3). 계단을 오르지 않는 손님에게는 여기서 전부 설명한다.</li>
+    <li><strong>다음 자리로:</strong> “저 위가 분화구입니다. 올라가면서 바위를 가까이 보겠습니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/ilchulbong-front.jpg" width="1920" height="1280" loading="lazy" alt="매표소 뒤로 성처럼 솟은 성산일출봉">
+    <figcaption>입구 쪽에서 본 일출봉(2022).
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+  </figure>
+
+  <h3 id="s4-4">④ 오르는 길의 바위기둥</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 탐방로 옆에 솟은 바위, 뒤로 성산 마을과 바다.</li>
+    <li><strong>이어지는 이야기:</strong> 화산재가 쌓여 굳은 바위가 비바람에 깎인 모습. 바위마다 붙은 이름과 설화는 현장 안내판을 확인한다.</li>
+    <li><strong>다음 자리로:</strong> “숨이 차면 뒤를 보세요. 섬과 바다가 이어지는 모습이 보입니다. 이제 꼭대기입니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/ilchulbong-rock.jpg" width="1920" height="1280" loading="lazy" alt="성산일출봉 탐방로 옆의 우뚝한 바위와 아래로 보이는 성산 마을">
+    <figcaption>오르는 길의 바위(2022).
+      <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+  </figure>
+
+  <h3 id="s4-5">⑤ 정상 분화구 전망대</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 우묵한 분화구와 둘레의 뾰족한 바위, 반대쪽의 바다.</li>
+    <li><strong>이어지는 이야기:</strong> 1절 질문의 답. 호수가 있는 백록담과 달리 풀밭이다.</li>
+    <li><strong>다음 자리로:</strong> “바다에서 터진 화산을 봤습니다. 마지막으로, 용암이 바다 앞에서 식으면 어떻게 되는지 남쪽에서 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ (선택·남쪽) 중문·대포 주상절리대</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 전망 데크 아래의 육각 돌기둥과 파도.</li>
+    <li><strong>이어지는 이야기:</strong> 냉각과 수축(3절 주제 6).</li>
+    <li><strong>다음 자리로:</strong> “흘러서 동굴, 터져서 일출봉, 식어서 기둥. 이 셋이면 오늘 제주의 돌을 다 읽으신 겁니다.”</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ (선택·산) 한라산 영실 탐방로</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 나무 데크 길, 낮아지는 숲, 멀리까지 완만하게 내려가는 산 사면.</li>
+    <li><strong>이어지는 이야기:</strong> 순상화산, 높이에 따른 식생, 설문대할망의 오백장군 설화가 영실 바위에 얽혀 있다(3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “산 아래 점점이 솟은 것들이 오름입니다.” 등산 일정이 따로 있는 손님에게만 넣는다.</li>
+  </ul>
+  <figure>
+    <img src="photos/yeongsil.jpg" width="1920" height="1185" loading="lazy" alt="한라산 영실 탐방로의 나무 데크 길과 초록 능선, 구름 낀 하늘">
+    <figcaption>영실 탐방로(2024년 6월).
+      <span class="credit">사진: Basile Morin · CC BY-SA 4.0 · 2024</span></figcaption>
+  </figure>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “바다 위 저 둥근 분화구는 어떻게 생겼을까?”에 1분 동안 소리 내어 답한 뒤 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>약 5,000년 전 얕은 바다에서 마그마가 바닷물을 만나 폭발했고, 부서진 화산재가 분화구 둘레에 높이 쌓여 응회구가 되었다. 파도가 바깥을 깎아 절벽이 드러났다. 용암이 흘러 쌓인 한라산과는 생기는 방식이 다르다. (근거: 3절 주제 1·3)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“제주는 화산이 만든 섬입니다. 2007년 유네스코가 한라산, 성산일출봉, 거문오름 용암동굴계 세 곳을 세계자연유산으로 올렸어요. 오늘은 한 가지만 보시면 됩니다. 이 돌은 흘러서 생겼을까, 터져서 생겼을까.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“섬 한가운데 한라산은 1,947m, 남한에서 가장 높습니다. 그런데 뾰족하지 않고 옆으로 넓지요. 묽은 용암이 얇게 여러 번 흘러 방패를 엎은 모양이 되었기 때문입니다. <span class="tag">줄일 때 생략</span> 옛 제주 사람들은 설문대할망이 치마로 흙을 날라 만들었다고 이야기했습니다.</p>
+    <p>용암은 흐르면서 동굴도 만듭니다. 겉은 먼저 굳고 속은 계속 흘러 빠져나가면 긴 터널이 남습니다. 거문오름에서 나온 용암이 바다까지 그런 길을 냈고, 그중 만장굴의 1km를 걸어 볼 수 있습니다. <span class="tag">줄일 때 생략</span> 1946년 초등학교 선생님과 학생들이 이 굴을 탐사했고, 2026년 새 단장을 마치고 다시 열었습니다.</p>
+    <p>성산일출봉은 다릅니다. 약 5천 년 전 얕은 바다에서 뜨거운 마그마가 물을 만나 폭발했습니다. 화산재가 둥글게 쌓여 굳고, 파도가 바깥을 깎아 지금의 성 같은 모습이 되었습니다. <span class="tag">줄일 때 생략</span> 그래서 이름도 성 같은 산, 성산입니다.</p>
+    <p><span class="tag">줄일 때 생략</span> 남쪽 해안의 돌기둥은 용암이 식으며 줄어들어 갈라진 것입니다.</p>
+    <p>제주는 생물권보전지역, 세계자연유산, 세계지질공원이라는 유네스코 이름을 함께 가진 섬입니다. 그래서 어떤 곳은 예약해야 하고, 길 밖으로는 나가지 않습니다.”</p>
+  </div>
+
+  <h3 id="s5-4">현장에서 한마디</h3>
+  <div class="terms-box col">
+    <p><strong>만장굴 벽 앞에서</strong></p>
+    <p>“이 가로줄은 누가 그은 게 아닙니다. 뜨거운 용암의 강이 여기까지 찼던 높이입니다.”</p>
+  </div>
+  <div class="terms-box col">
+    <p><strong>일출봉 아래에서</strong></p>
+    <p>“저 안은 뾰족할까요, 파였을까요? 올라가 확인해 보겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-5">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답(근거)</th></tr></thead>
+      <tbody>
+        <tr><td>제주섬 전체가 세계유산인가요?</td><td>아닙니다. 세 구역입니다.</td><td>그럼 주상절리·산방산은? → 세계지질공원 명소(3절 주제 1·5).</td></tr>
+        <tr><td>한라산은 또 터지나요?</td><td>앞일은 단정하지 않습니다. 대백과가 소개하는 제주의 가장 최근 분화는 돌오름의 약 2,600년 전 분화입니다.</td><td>그럼 죽은 화산인가? → 그렇게 잘라 말하지 않는다. “수천 년 전까지도 활동한 젊은 화산섬”으로 정리한다(3절, 9절 대백과 ‘한라산’).</td></tr>
+        <tr><td>만장굴은 다 걸을 수 있나요?</td><td>전체 약 7.4km 중 약 1km만 개방합니다.</td><td>왜 닫혔었나? → 2023년 12월 입구 낙석. 2026년 5월 30일 재개방(2절).</td></tr>
+        <tr><td>동굴은 몇 살인가요?</td><td>최근 연구는 약 8천 년 전 전후를 말합니다.</td><td>책에는 수십만 년이라던데? → 예전 측정값이다. 측정법이 달라졌다(3절 주제 4).</td></tr>
+        <tr><td>일출봉에서 꼭 일출을 봐야 하나요?</td><td>낮에도 분화구와 지형을 보기 좋습니다.</td><td>겨울에도 새벽에 오를 수 있나? → 11~2월은 07:30부터다(6절). 개방 시각과 해 뜨는 시각을 맞춰 본다.</td></tr>
+        <tr><td>오름은 몇 개인가요?</td><td>흔히 360여 개라고 합니다.</td><td>다 올라갈 수 있나? → 사유지이거나 훼손 회복을 위해 쉬는(자연휴식년) 오름이 있다. 가기 전에 확인한다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">부산에서 가는 길</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">항공</th><td>김해공항 → 제주공항, 시간표상 약 1시간~1시간 10분(예약 사이트 기준). 편수·시각·요금은 항공사에서 확인한다. 바람·안개·태풍·폭설로 지연·결항이 생긴다. 탑승 신분증(외국인은 여권 등)을 전날 안내한다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">배편</th><td>부산~제주 직항 정기 여객선은 운항을 확인하지 못했다(뉴스타호 2022년 중단, 2026년 재취항설은 공식 확인 못 함). 배로 가야 하면 남해안 항구 경유를 선사에 확인한다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">섬 안 이동</th><td>단체는 전세버스가 기본이다. 거문오름·만장굴·성산일출봉은 동쪽에, 주상절리·수월봉·산방산은 남쪽·서쪽에 있어 하루에 모두 묶지 않는다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">예정 시간과 20분 단축</h3>
+  <p class="col">동쪽 하루, 이동·식사 제외 4시간을 가정했다(지점별 시간은 가정).</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정(가정)</th><th scope="col">20분 단축</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">거문오름</th><td>① 정상코스 70분</td><td>줄이지 않는다. 예약 시각과 탐방 방식이 정해져 있다. 일정에서 아예 뺄지를 미리 정한다</td></tr>
+        <tr><th scope="row">만장굴</th><td>② 60분</td><td>50분. 입구에서 원리를 미리 말하고 안에서는 유선·석주 두 가지만</td></tr>
+        <tr><th scope="row">성산일출봉</th><td>③→④→⑤ 90분</td><td>80분. 바위 설명은 걸으며, 정상 자유시간을 줄인다</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>동굴 나이 논쟁, 탐사 일화, 일본군 진지</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>사진·경치</td><td>일출봉, 주상절리</td><td>모양이 생긴 원리 한 가지씩</td></tr>
+        <tr><td>과학·아이 동반</td><td>만장굴, 수월봉</td><td>흐름·폭발·냉각, 화산재 층</td></tr>
+        <tr><td>걷기·등산</td><td>거문오름, 한라산(별도 하루)</td><td>숲과 분화구, 식생 수직 분포</td></tr>
+        <tr><td>어르신·걷기 어려움</td><td>일출봉 아래 들판, 주상절리</td><td>설문대할망, 이름 풀이</td></tr>
+        <tr><td>유네스코에 관심</td><td>세계자연유산센터</td><td>세 가지 이름의 차이</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-4">하차·대기·재집결·우천·편의</h3>
+  <ul class="col">
+    <li>대형버스 승하차·주차 위치와 요금은 각 매표소에 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>재집결은 각 매표소 앞처럼 한 곳으로 정한다. 일출봉은 오른 손님과 아래에 남은 손님의 합류 시각을 따로 말한다.</li>
+    <li>일출봉은 계단이 가파르고 바람이 세다. 무릎·심장이 불편한 손님은 올라가지 않아도 되게 안내한다.</li>
+    <li>동굴 안은 서늘하고 바닥이 젖어 있을 수 있다. 겉옷과 미끄럽지 않은 신발을 전날 안내한다.</li>
+    <li>거문오름 탐방로에는 화장실이 없다. 슬리퍼·굽 높은 신발, 음식물(비상 간식 제외), 반려동물은 안 된다.</li>
+    <li>비·강풍: 거문오름과 한라산은 통제될 수 있다. 대안은 세계자연유산센터 실내 전시와 만장굴(당일 운영 확인).</li>
+    <li>화장실·단체 식당의 위치는 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+    <li>돌·모래·식물을 가져가지 않도록 안내한다.</li>
+  </ul>
+
+  <h3 id="s6-5">운영 정보</h3>
+  <p class="col">확인일은 모두 2026년 12월 10일이다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">거문오름</th><td>사전 예약제. 전달 1일 09:00부터 전날 17:00까지 예약. 09:00~14:00 30분 간격, 회당 50명·하루 550명. 화요일·설날·추석 휴식. 어른 2,000원, 청소년·어린이 1,000원. 정상 2.1km 약 1시간, 분화구 5.0km 약 2시간 30분, 전체 6.7km 약 3시간 30분. 2026년 1월부터 자율탐방 시범 운영 안내가 있다. 확인처: 제주세계자연유산센터, 064-710-8980~1. 외국어 해설은 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">만장굴</th><td>2026년 5월 30일 재개방(12월 1~4일 임시휴관이 있었다). 09:00~18:00(입장 마감 17:00 또는 17:10), 매월 첫째 수요일 휴관, 어른 4,000원·청소년과 어린이 2,000원으로 보도·안내됨. 공식 공지는 그림 파일이라 시간·요금을 직접 읽지 못했다. 확인처: jeju.go.kr/wnhcenter <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">성산일출봉</th><td>11~2월 07:30~18:00(매표 마감 17:00), 3~4·9~10월 05:00~19:00(마감 18:00), 5~8월 04:30~20:00. 확인처: 제주세계자연유산센터 누리집. 어른 5,000원·청소년과 어린이 2,500원, 매월 첫째 월요일 휴무로 안내됨 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">세계자연유산센터</th><td>09:00~17:50(매표 마감 17:20), 064-710-6985. 휴관일·요금 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">중문·대포 주상절리대</th><td>09:00~17:30 안팎, 어른 2,000원·청소년과 어린이 1,000원으로 안내됨. 파도·날씨에 따라 달라짐 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">한라산</th><td>백록담에 가는 성판악·관음사는 사전 예약(visithalla.jeju.go.kr). 10월 1일~3월 31일 입산 마감: 어리목·영실 12:00, 성판악·관음사 11:30, 돈내코 10:00. 대설·강풍 때 통제. 영실에는 백록담까지 가는 길이 없다(윗세오름 방면). 확인처: 한라산국립공원</td></tr>
+        <tr><th scope="row">수월봉</th><td>해안 탐방로는 낙석·파도로 통제될 수 있다. 당일 확인 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <p class="col">유산 이름 ‘Jeju Volcanic Island and Lava Tubes’는 유네스코 공식 표기다. 나머지는 흔히 쓰는 표기이며 안내판과 대조한다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>제주 화산섬과 용암동굴</td><td>Jeju Volcanic Island and Lava Tubes</td></tr>
+        <tr><td>세계자연유산</td><td>World Natural Heritage</td></tr>
+        <tr><td>세계지질공원</td><td>UNESCO Global Geopark</td></tr>
+        <tr><td>생물권보전지역</td><td>Biosphere Reserve</td></tr>
+        <tr><td>한라산 · 백록담</td><td>Hallasan Mountain · Baengnokdam Crater Lake</td></tr>
+        <tr><td>순상화산</td><td>Shield volcano</td></tr>
+        <tr><td>성산일출봉</td><td>Seongsan Ilchulbong Tuff Cone (Sunrise Peak)</td></tr>
+        <tr><td>수성화산 · 응회구 · 응회환</td><td>Hydrovolcano · Tuff cone · Tuff ring</td></tr>
+        <tr><td>거문오름 용암동굴계</td><td>Geomunoreum Lava Tube System</td></tr>
+        <tr><td>만장굴</td><td>Manjanggul Lava Tube</td></tr>
+        <tr><td>용암석주 · 용암유선 · 용암선반</td><td>Lava column · Lava flow line · Lava shelf</td></tr>
+        <tr><td>종유석 · 석순</td><td>Stalactite · Stalagmite</td></tr>
+        <tr><td>오름 · 분석구</td><td>Oreum (small volcanic cone) · Scoria cone</td></tr>
+        <tr><td>주상절리</td><td>Columnar joints</td></tr>
+        <tr><td>화산재 층</td><td>Volcanic ash layers (pyroclastic deposits)</td></tr>
+        <tr><td>현무암</td><td>Basalt</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 세계자연유산 세 구역과 등재 연도는?</summary>
+    <p>한라산, 성산일출봉, 거문오름 용암동굴계. 2007년. (근거: 1절)</p>
+  </details>
+  <details class="col">
+    <summary>2. 한라산과 성산일출봉은 생긴 방식이 어떻게 다른가?</summary>
+    <p>한라산은 묽은 용암이 겹겹이 흘러 쌓인 순상화산, 일출봉은 마그마가 바닷물과 만나 폭발해 화산재가 쌓인 응회구. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>3. 용암동굴은 어떻게 생기나?</summary>
+    <p>흐르는 용암의 겉이 먼저 굳고, 안쪽의 뜨거운 용암이 빠져나가 빈 길이 남는다. (근거: 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>4. 용천동굴·당처물동굴에 석회질 장식이 있는 까닭은?</summary>
+    <p>위를 덮은 조개 부스러기 모래의 석회 성분이 빗물에 녹아 동굴로 스며들었기 때문이다. (근거: 3절 ‘용암동굴에 왜 석회동굴 장식이 있나’)</p>
+  </details>
+  <details class="col">
+    <summary>5. 주상절리와 산방산은 세계자연유산인가?</summary>
+    <p>아니다. 세계지질공원의 대표 지질명소다. (근거: 3절 주제 1·5)</p>
+  </details>
+  <details class="col">
+    <summary>6. 만장굴의 개방 구간과 대표 볼거리는?</summary>
+    <p>제2입구부터 약 1km. 용암유선·선반과 끝의 약 7.6m 용암석주. 2026년 5월 30일 재개방. (근거: 3절 주제 4, 4절)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 확인했다. 일부는 검색 결과 요약으로 확인했고, 주장별 근거와 한계는 같은 폴더의 research-notes.md에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>등재일·기준·구성, 섬의 나이, 동굴계 길이, 오름 수</td><td><a href="https://heritage.go.kr/heri/html/HtmlPage.do?pg=%2Funesco%2FHeritage%2FHeritage_08.jsp&amp;pageNo=4_2_2_1">국가유산포털 세계유산 ‘제주 화산섬과 용암동굴’</a></td></tr>
+        <tr><td>면적, 2018년 상류 동굴군 추가, 보존 상태, 열점 평가</td><td><a href="https://worldheritageoutlook.iucn.org/node/1146">IUCN World Heritage Outlook</a> · <a href="https://whc.unesco.org/en/decisions/7151">유네스코 2018 결정문</a></td></tr>
+        <tr><td>동굴 목록, 용암협곡</td><td><a href="https://www.jeju.go.kr/jejuwnh/heritage/lavatube/intro.htm">세계자연유산 제주(제주도)</a></td></tr>
+        <tr><td>한라산 높이·이름·백록담·형성·오름</td><td><a href="https://encykorea.aks.ac.kr/Article/E0061563">대백과 ‘한라산’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0061565">‘한라산 천연보호구역’</a></td></tr>
+        <tr><td>성산일출봉 형성·크기·이름·지정</td><td><a href="https://encykorea.aks.ac.kr/Article/E0047331">대백과 ‘성산일출봉’</a> · <a href="https://m.seoul.co.kr/news/2024/10/15/20241015500041">서울신문(2024)</a></td></tr>
+        <tr><td>만장굴 구조·석주·탐사·지정</td><td><a href="https://encykorea.aks.ac.kr/Article/E0017705">대백과 ‘만장굴’</a></td></tr>
+        <tr><td>만장굴 폐쇄·재개방</td><td><a href="https://www.jejusori.net/news/articleView.html?idxno=503303">제주의소리(2026)</a> · <a href="https://www.jeju.go.kr/wnhcenter/index.htm">제주세계자연유산센터</a></td></tr>
+        <tr><td>벵뒤굴·김녕굴 길이와 특징</td><td><a href="https://www.newsis.com/view/NISX20250622_0003222361">뉴시스(2025)</a></td></tr>
+        <tr><td>용천동굴</td><td><a href="https://www.newdaily.co.kr/site/data/html/2011/08/28/2011082800033.html">뉴데일리(2011)</a> · <a href="https://encykorea.aks.ac.kr/Article/E0074963">대백과</a></td></tr>
+        <tr><td>동굴 나이의 새 연구</td><td><a href="https://v.daum.net/v/kJC37NaGlL">헤럴드경제(2021)</a> · <a href="https://encykorea.aks.ac.kr/Article/E0017705">대백과 ‘만장굴’</a></td></tr>
+        <tr><td>설문대할망</td><td><a href="https://encykorea.aks.ac.kr/Article/E0028698">대백과 ‘설문대할망’</a></td></tr>
+        <tr><td>세계지질공원 재검증·대표 명소 14곳</td><td><a href="https://www.fnnews.com/news/202611111334101097">파이낸셜뉴스(2026. 11.)</a> · <a href="https://www.khan.co.kr/en/article/202612031310017">경향신문 영문(2026. 12. 3.)</a></td></tr>
+        <tr><td>주상절리대</td><td><a href="https://encykorea.aks.ac.kr/Article/E0074980">대백과 ‘제주 중문·대포해안 주상절리대’</a></td></tr>
+        <tr><td>일본군 특공기지</td><td><a href="https://seoul.co.kr/news/society/2021/08/13/20210813500021">서울신문(2021)</a></td></tr>
+        <tr><td>거문오름 탐방 안내</td><td><a href="https://www.jeju.go.kr/wnhcenter/black/visit.htm">제주세계자연유산센터</a></td></tr>
+        <tr><td>한라산 입산 시간</td><td><a href="https://www.fnnews.com/news/202609281104039884">파이낸셜뉴스(2026. 9.)</a> · <a href="https://visithalla.jeju.go.kr">한라산탐방예약</a></td></tr>
+        <tr><td>이기대 비교</td><td>이 시리즈의 ‘이기대’ 편(부산국가지질공원 근거)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">Wikimedia Commons에서 받아 크기만 줄였다(자르지 않음). 원본 주소는 photo-sources.json에도 있다.</p>
+  <div class="table-wrap sources">
+<table>
+<thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+<tbody>
+<tr><td>하늘에서 본 성산일출봉</td><td>Korea.net / 해외문화홍보원</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_from_the_air.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>위성에서 본 제주도</td><td>Robert Simmon (USGS Landsat 자료)</td><td><a href="https://commons.wikimedia.org/wiki/File:Jeju_Island.jpg">Public domain</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Jeju_Island.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>겨울 백록담</td><td>제주콘텐츠진흥원</td><td><a href="http://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Winter_Baengnokdam.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>일출봉 분화구</td><td>螺钉</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:The_Volcanic_crater_of_Seongsan_Ilchulbong.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>거문오름 분화구</td><td>Liszt uhm</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EA%B1%B0%EB%AC%B8%EC%98%A4%EB%A6%84.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>당처물동굴</td><td>Korea.net / 해외문화홍보원</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Experience_Jeju%E2%80%99s_lava_tubes_in_3D-_Dangcheomuldonggul_Lava_Tube_(4536951047).jpg">Wikimedia Commons</a></td></tr>
+<tr><td>용암동굴 벽</td><td>SpaceFox</td><td><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Grandins_de_lave,_tunnels_de_lave_de_Jeju.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>수월봉 화산재 층</td><td>Grapesurgeon</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Suwolbong_02.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>주상절리대</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Daepo_Jusangjeolli_Cliff_02.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>다랑쉬오름</td><td>Commekiss</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%8B%A4%EB%9E%91%EC%89%AC%EC%98%A4%EB%A6%84.JPG">Wikimedia Commons</a></td></tr>
+<tr><td>만장굴 용암석주</td><td>AhmadElq</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Manjanggul_lava_column,_largest_in_the_world.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>일출봉 입구 쪽</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_01.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>일출봉 탐방로 바위</td><td>Bernard Gagnon</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_03.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>영실 탐방로</td><td>Basile Morin</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Wooden_staircase_along_Yeongsil_Trail_with_the_mountains_of_Hallasan_Park_Jeju_Island_South_Korea.jpg">Wikimedia Commons</a></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<footer>관광가이드 교육자료 · 제주 세계자연유산</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
