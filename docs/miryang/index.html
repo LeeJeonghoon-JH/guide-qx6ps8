@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="miryang">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxh0hkid">
+<script src="../app/data.js?v=mxh0hkid" defer></script>
+<script src="../app/app.js?v=mxh0hkid" defer></script>
+<title>밀양 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 밀양 자료는 통영·오륙도·DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">밀양</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="miryang">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q">밀양은 어떻게 아랑의 전설과 사명대사의 충절을 함께 품게 되었을까?</h1>
+  <p class="g-lede">머리 사진 한가운데, 강을 향해 언덕 끝에 앉은 영남루의 높은 누마루와 지붕선이다. 누각은 혼자 서 있지 않고 좌우로 날개처럼 딸린 건물(능파각·침류각)과 함께 한 덩어리를 이룬다. 그 아래 대숲에는 이 누각에 얽힌 ‘아랑’의 전설이 있고, 이 고장 동쪽 산자락에는 임진왜란 승병장 사명대사를 모신 절이 있다. 누각의 구조와 강, 대숲을 눈으로 훑은 뒤, 이 고장이 이야기의 두 줄기를 어떻게 한곳에 품게 됐는지 생각하며 읽는다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>영남루: 1365년 김주가 영남사 터에 지었다고 전하며, 지금 건물은 1844년 밀양 부사 이인재가 다시 지었다.</span></summary><p>2023년 12월 28일 보물에서 국보로 승격되었다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>아랑 전설: 영남루 아래 대숲에 아랑사·아랑각이 있다.</span></summary><p>밀양아리랑이 아랑에서 나왔다는 설은 여러 설 가운데 하나다 [확인] .</p></details></li><li><details><summary><span class="g-num soft">3</span><span>사명대사(1544~1610): 1604년 선조의 명으로 일본에 가서 도쿠가와 이에야스를 만나 포로 송환과 강화를 교섭했다.</span></summary><p>송환 인원은 자료마다 다르다 [확인] .</p></details></li><li><details><summary><span class="g-num soft">4</span><span>표충사·표충비: 표충사는 재약산 아래 절 안에 표충서원이 함께 있는 곳이다.</span></summary><p>표충비(무안면)는 나라에 큰일이 있으면 땀을 흘린다고 전한다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 밀양은 강가 누각의 전설과 승병장의 충절, 얼음골·만어산의 돌 지형이 한 고장에 겹친 도시다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 경남 밀양</p>
+  <h1>밀양(密陽)<small>영남루의 누마루와 아랑의 전설, 사명대사의 충절, 돌과 얼음의 신비를 잇는 하루 코스</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="2400" height="1600" alt="가을 숲이 둘러싼 언덕 위에 앉은 영남루 전경. 앞에는 물이 보인다">
+    <figcaption>영남루 원경. 언덕 위 누각이 밀양강 쪽을 내려다본다. 2023년 12월 28일 보물에서 국보로 승격되었다.
+      <span class="credit">사진: 최옥석 · CC BY-SA 4.0 · 2016</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 설명이 달라 현장에서 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보나 공식 원문으로 확정하지 못한 항목이다. 2026년 12월 10일 기준으로 썼다. 문화유산의 옛 지정번호(보물 제○호, 천연기념물 제○호 등)는 2021년 이후 쓰지 않는 번호이며, 이 자료에서는 이해를 돕기 위해 ‘옛 번호’로만 덧붙였다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 영남루와 아랑 전설, 사명대사의 1604년 일본행과 표충사·표충비, 그리고 얼음골·만어산의 기이한 지형까지 한 줄로 이어 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">밀양은 경상남도 동쪽, 밀양강이 도심을 휘감아 흐르는 분지의 도시다. 부산에서 북서쪽으로 가까워 하루 코스가 가능하다. 이 편은 영남루와 밀양읍성, 표충사와 표충비, 얼음골과 케이블카, 만어사, 위양지를 하루 코스로 다룬다. 밀양아리랑과 점필재 김종직 같은 선비 고장 이야기는 배경으로 짧게만 쓴다. 통도사(양산)는 다른 편이므로 여기서는 한 줄만 언급한다. ‘표충사와 사명대사’ 이야기는 영남알프스(재약산·천황산) 산자락으로, ‘영남루와 아랑’ 이야기는 시내 밀양강변으로 갈라지므로 이동 순서를 6절에서 정한다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>경상남도 밀양시. 부산에서 열차(KTX)로 밀양역까지 약 40분대(시간표 기준), 승용차는 시내까지 약 1시간, 표충사·얼음골까지는 더 걸린다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">핵심 유산</th><td>영남루(국보, 2023.12.28 승격), 밀양읍성(경상남도 기념물), 표충사(보물 삼층석탑 등)·표충서원(경상남도 유형문화유산)·표충비(경상남도 유형문화유산), 얼음골(천연기념물, 옛 제224호), 만어산 암괴류(천연기념물, 옛 제528호), 위양지(경상남도 문화유산자료 <span class="tag">확인</span>)</td></tr>
+        <tr><th scope="row">이 편의 정차</th><td>만어사 → 영남루·아랑각·밀양읍성 → 표충비(홍제사, 선택) → 표충사 → 얼음골·케이블카 → 위양지(선택)</td></tr>
+        <tr><th scope="row">다른 편과 겹치는 것</th><td>통도사(양산)는 별도 편. 김종직·밀양아리랑은 3절에서 배경으로만 다룸</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/yeongnamru2.jpg" width="2048" height="1536" loading="lazy" alt="붉은 기둥과 겹처마 지붕의 영남루 부속 건물 한 동. 해 질 녘 하늘이 보인다">
+    <figcaption>영남루 가까이서 본 모습. 겹쳐 보이는 지붕선과 높은 마루, 붉은 기둥이 이 누각의 인상을 만든다.
+      <span class="credit">사진: Maru4u · CC BY-SA 3.0 · 2007</span></figcaption>
+  </figure>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">삼국~고려: 절과 누각의 시작</th></tr>
+        <tr><td class="year">46(전승)</td><td>만어사 창건 전승(가야 수로왕 5년). 역사 기록이 아니라 절의 전승이다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">829(설)</td><td>신라 흥덕왕 때 황면선사가 재약산에서 영정사를 중창했다는 설. 원효의 죽림사(654)에서 시작했다는 설도 있다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1365</td><td>김주가 영남사 옛터에 누각을 세우고 영남루라 함(김주의 직함은 군수·지군사 등으로 다르게 적힘) <span class="tag">확인</span></td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">조선: 읍성·서원·전쟁과 충절</th></tr>
+        <tr><td class="year">1479</td><td>밀양읍성을 처음 돌로 쌓음(둘레 4,670자). 현재는 동문지~영남루 방향 일부만 복원</td></tr>
+        <tr><td class="year">1567</td><td>밀양 부사 이경우가 김종직을 기리는 예림서원 건립(1669 사액, 1680 화재 뒤 이전)</td></tr>
+        <tr><td class="year">1592~1598</td><td>임진·정유재란. 영남루가 불탔다가 다시 세워짐. 사명대사·서산대사·기허당이 승병으로 활약</td></tr>
+        <tr><td class="year">1604</td><td>사명대사가 탐적사로 일본에 건너가 도쿠가와 이에야스와 교섭(파견 시기는 6월·7월로 엇갈림) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1610</td><td>사명대사 입적(1544~1610). 같은 무렵 무안면에 사당이 세워졌다는 설이 있다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1634</td><td>밀주 부사 이유달이 위양지를 다시 쌓았다는 기록</td></tr>
+        <tr><td class="year">1738</td><td>사명대사 5대 법손 남붕이 표충비를 세움(대백과). 비문 사진 설명은 1742로 적어 다름 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1839</td><td>표충서원이 무안면에서 지금의 표충사 경내로 옮겨 오고, 절 이름이 영정사에서 표충사로 바뀜</td></tr>
+        <tr><td class="year">1844</td><td>밀양 부사 이인재가 영남루를 지금 모습으로 다시 지음(1842 화재 뒤 재건이라는 설) <span class="tag">확인</span></td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">근현대: 지정과 승격</th></tr>
+        <tr><td class="year">1900</td><td>위양지에 안동 권씨 문중이 완재정을 지음</td></tr>
+        <tr><td class="year">1926~1927</td><td>표충사 큰 불로 영당 등이 타고, 이듬해 다시 지음</td></tr>
+        <tr><td class="year">1963. 1. 21.</td><td>영남루 보물 지정(옛 제147호). 그 전 1936년 보물·1955년 국보였다는 이력은 자료마다 다르다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1970. 4. 27.</td><td>얼음골 천연기념물 지정(옛 제224호) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1972. 2. 12.</td><td>표충서원·표충비 경상남도 유형문화유산 지정</td></tr>
+        <tr><td class="year">1997</td><td>밀양읍성 경상남도 기념물 지정</td></tr>
+        <tr><td class="year">2011. 1. 13.</td><td>만어산 암괴류 천연기념물 지정(옛 제528호)</td></tr>
+        <tr><td class="year">2023. 12. 28.</td><td>영남루 국보 승격(삼척 죽서루와 같은 날). 2014·2016년 신청은 성공하지 못했다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">고려~조선 전기: 강가의 누각과 읍성</h3>
+  <p class="col"><strong>무엇이:</strong> 옛 영남사 터에 누각이 서고(1365), 읍성이 쌓였다(1479). <strong>왜:</strong> 밀양은 강과 들을 낀 고을이어서 객사와 누각, 읍성을 갖춘 행정 중심지였다. 영남루는 객사에 딸린 누각으로, 오가는 손님을 대접하는 곳이었다. <strong>지금 남은 것:</strong> 영남루와 천진궁, 복원된 읍성 일부. 해설의 줄기: 3절 주제 3.</p>
+
+  <h3 id="s2-2">임진왜란 이후: 승병장의 충절을 기리다</h3>
+  <p class="col"><strong>무엇이:</strong> 전쟁 때 승병을 이끈 사명대사가 1604년 일본에 가서 포로 송환과 강화를 교섭했고, 그 뒤 그의 충절을 기리는 사당·서원·비가 세워졌다. <strong>왜:</strong> 승려들의 공을 기리는 사당이 1839년 절 경내로 옮겨 오면서, 절 안에 유교식 서원이 함께 있는 모습이 되었다. <strong>지금 남은 것:</strong> 표충사, 표충서원, 표충비. 해설의 줄기: 3절 주제 1.</p>
+
+  <h3 id="s2-3">20세기 이후: 지정과 승격으로 가치를 다시 매기다</h3>
+  <p class="col"><strong>무엇이:</strong> 영남루가 보물에서 국보로 올랐고, 얼음골·만어산 암괴류는 천연기념물로 지정되었다. <strong>왜:</strong> 조선 후기 누각 건축의 대표작이라는 평가, 그리고 빙하기 이후 지형을 보여주는 학술적 가치 때문이다. <strong>지금 남은 것:</strong> 관광 자원이 된 문화유산과 지형. 해설의 줄기: 3절 주제 3·4.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 사명대사와 임진왜란 강화 외교</h3>
+  <p class="col">사명대사(유정, 1544~1610)는 서산대사 휴정의 제자로 임진왜란 때 의병을 일으킨 승려다. 표충비 비문에는 선조가 그를 팔도 도총섭에 임명한 일, 가토 기요마사와 담판한 일, 갑진년(1604)에 국서를 가지고 일본에 가서 포로를 데리고 온 일이 적혀 있다고 한다(한국민족문화대백과). 1604년 그는 탐적사로 일본에 건너가 도쿠가와 이에야스와 만나 포로 쇄환과 국교 문제를 논의했다. 이에야스는 자신이 전쟁에 관여하지 않았다는 입장을 밝혔다고 전한다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">보는 점</th><th scope="col">내용</th><th scope="col">말할 때</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">직함</th><td>탐적사(探賊使). 일본의 강화 의도를 살피러 간 사신</td><td>“칼을 든 장수가 아니라 말로 하는 외교였습니다.”</td></tr>
+        <tr><th scope="row">시기</th><td>1604년(선조 37). 파견은 6월 또는 7월, 이에야스와의 대면은 1605년 2~3월 후시미성이라는 기록이 있다 <span class="tag">확인</span></td><td>“1604년에 떠나 이듬해 돌아왔습니다”로만 말한다</td></tr>
+        <tr><th scope="row">송환 인원</th><td>1,390명(1차분이라는 보도)·3,000여 명·3,500명 등 자료마다 다르다 <span class="tag">확인</span></td><td>“수천 명”으로 말하고 숫자는 단정하지 않는다</td></tr>
+        <tr><th scope="row">기념하는 곳</th><td>표충사(경내 표충서원), 표충비(무안면 홍제사), 밀양시 사명대사 탄생지 안내</td><td>“이분을 나라가 사당으로 모셨습니다.”</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="portrait">
+    <img src="photos/samyeongdang.jpg" width="400" height="606" loading="lazy" alt="승복을 입은 사명당의 초상. 어두운 바탕에 앉은 모습">
+    <figcaption>사명당 유정의 초상(진영). 표충비 사진 대신 쓴 그림으로, 현재 이용 가능한 표충비 사진을 구하지 못했다.
+      <span class="credit">작자 미상 · 퍼블릭 도메인(PD-old)</span></figcaption>
+  </figure>
+  <p class="col"><strong>표충사.</strong> 재약산 기슭의 절이다. 신라 흥덕왕 때(829년설) 황면선사가 중창해 영정사라 했고, 1839년 사명대사 사당이 이곳으로 옮겨 오면서 절 이름이 표충사로 바뀌었다. 절 안에 서산·사명·기허(영규) 세 대사를 모신 표충서원이 함께 있어 불교와 유교가 한 공간에 있다. 유물 300여 점이 보존되어 있다고 소개되며 삼층석탑은 보물이다. 창건·사액 연도는 자료마다 엇갈린다 <span class="tag">확인</span>.</p>
+  <figure>
+    <img src="photos/pyochungsa.jpg" width="2400" height="1584" loading="lazy" alt="가을 산자락 아래 낮은 기와 건물이 이어진 표충사. 하늘에 구름이 떠 있다">
+    <figcaption>재약산 기슭의 표충사. 산자락에 기대어 낮은 건물이 이어진다.
+      <span class="credit">사진: Lcarrion88 · CC BY-SA 4.0 · 2012</span></figcaption>
+  </figure>
+  <p class="col"><strong>표충비(땀 흘리는 비석).</strong> 경상남도 유형문화유산이며 대리석 비다. 앞면에 사명대사의 행장, 뒷면에 서산대사의 행장이 새겨져 있다. 국가에 큰 어려움이 있을 때마다 땀을 흘린다는 속설이 있다. 땀을 흘린 때로 1894년(3말 1되), 1910년(4말 6되), 1919년과 1945년(각 5말 7되), 6·25 때(3말 8되), 1961년(5말) 등이 소개되지만 지역 보도 인용이어서 숫자는 단정하지 않는다 <span class="tag">확인</span>. 위치도 대백과 본문은 ‘표충사 동쪽 약 4km’로 적고 사진 설명은 홍제사(무안면)로 적어 다르다. 현재 홍제사 경내에 있다고 안내되므로 방문 전에 확인한다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s3-2">주제 2. 밀양아리랑과 아랑 전설</h3>
+  <p class="col">영남루 아래 대숲에는 아랑을 모신 아랑사와 강변 쪽 아랑각이 있다. 전설의 줄거리는 이렇게 전해진다. 고을 사또의 딸 아랑이 관노의 흉계로 죽어 누각 아래 대밭에 버려지고, 이후 사또가 범인을 밝혀냈다는 줄거리다. 사또의 이름과 시대(명종 무렵 등), 범인의 이름은 이야기마다 다르다 <span class="tag">확인</span>. 한국민족문화대백과는 ‘밀양의 부녀들이 아랑의 정절을 사모해 “아랑, 아랑” 하고 불러 아리랑이 되었다’는 설을 소개하면서, 아리랑의 어원에는 여러 설이 있고 정설이 없다고 덧붙인다. 밀양아리랑은 작곡자가 확인되지 않는 민요다.</p>
+  <figure>
+    <img src="photos/aranggak.jpg" width="2048" height="1536" loading="lazy" alt="대숲과 돌담 사이에 선 단청 입힌 작은 사당 아랑각">
+    <figcaption>아랑각. 영남루 아래 아랑의 전설이 깃든 사당이다.
+      <span class="credit">사진: Visviva · 퍼블릭 도메인(작가가 직접 공개) · 2007</span></figcaption>
+  </figure>
+  <figure class="portrait">
+    <img src="photos/arirang-statue.jpg" width="955" height="1730" loading="lazy" alt="밀양 시내의 아리랑 조형물. 받침돌 위에 조각상이 서 있고 앞에 글이 새겨진 비가 있다">
+    <figcaption>밀양 시내의 ‘밀양 아리랑’ 조형물(파일명 기준 설명).
+      <span class="credit">사진: Visviva · 퍼블릭 도메인(작가가 직접 공개) · 2007</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>말할 때 조심할 것</h4>
+    <p>‘아리랑이 아랑에서 나왔다’고 단정하지 않는다. “밀양에서는 아랑 전설과 이어 설명합니다”라고 말한다. 아랑 이야기는 역사가 아니라 전설이다.</p>
+  </div>
+
+  <h3 id="s3-3">주제 3. 영남루와 ‘3대 누각’ 비교</h3>
+  <p class="col">영남루는 정면 5칸·측면 4칸의 팔작지붕 2층 누각이다. 가운데 큰 누(대루)를 두고 좌우에 능파각·침류각 같은 부속 건물을 복도로 이은 구성이 특징이다. 문화재청은 승격 예고에서 이런 배치를 ‘일반 누각과 다른 건축형식’으로 꼽았다. 누각 안에는 한때 300개에 이르는 시문 현판이 걸려 ‘현판 전시장’으로 불렸다는 설명이 있고, ‘영남제일루’ 현판은 이인재의 어린 두 아들이 썼다고 전해진다 <span class="tag">확인</span>.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">누각</th><th scope="col">위치·지위</th><th scope="col">말할 때</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">영남루(밀양)</th><td>국보(2023.12.28 승격). 현재 건물은 1844년</td><td>“근래에 국보가 된 누각입니다.”</td></tr>
+        <tr><th scope="row">촉석루(진주)</th><td>1241년 창건. 1948년 국보였으나 6·25 때 전소(1950), 1960년 복원. 아직 국가유산으로 재지정되지 않았다</td><td>“같은 3대 누각인데 지금은 국가유산이 아닙니다.”</td></tr>
+        <tr><th scope="row">광한루(남원)</th><td>보물(옛 제281호), 광한루원은 명승(옛 제33호). 호남의 누각</td><td>“영남이 아니라 호남 쪽 누각이라 ‘영남 3대’에는 안 들어갑니다.”</td></tr>
+        <tr><th scope="row">부벽루(평양)·죽서루(삼척)</th><td>부벽루는 북한 지역. 죽서루는 영남루와 같은 날 국보 승격</td><td>목록에 따라 3대 누각에 넣기도 한다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>‘3대 누각’은 목록이 정해져 있지 않다</h4>
+    <p>보도에는 영남루·촉석루·부벽루를 ‘조선 3대 누각’으로 꼽는 경우가 많고, 광한루·죽서루를 넣기도 한다. 공식 지정 목록이 아니므로 “흔히 꼽는다”고 말한다 <span class="tag">확인</span>. 영남루의 국보 이력(1936 보물→1955 국보→1962~63 보물)도 자료에 따라 연도가 달라 단정하지 않는다.</p>
+  </div>
+
+  <h3 id="s3-4">주제 4. 얼음골과 만어산: 기이한 지형</h3>
+  <p class="col"><strong>얼음골</strong>은 밀양시 산내면 재약산(천황산) 북쪽 중턱 600~750m의 너덜지대에 있다. 3월께 바위틈에 얼음이 생겨 여름에도 남아 있다가 처서 무렵 녹는다고 소개한다. 바위틈의 여름 평균 기온이 0.2℃ 안팎이고 계곡물은 4~8℃라는 보도가 있고, 겨울에는 반대로 계곡물이 얼지 않고 더운 김이 오른다고 한다 <span class="tag">확인</span>. 원리는 하나로 정리되지 않았다. 단열팽창설·지하축빙설·기화열설 같은 학설이 있으나 각각 한계가 지적되고, 너덜 속의 찬 공기가 아래로 흘러나오는 ‘풍혈’ 현상이라는 설명이 널리 쓰인다. 기후변화로 결빙 기간이 짧아졌다는 보도도 있다 <span class="tag">확인</span>.</p>
+  <figure>
+    <img src="photos/eoreumgol.jpg" width="2400" height="1600" loading="lazy" alt="돌이 가득 쌓인 얼음골 너덜지대. 양쪽에 숲이 있고 울타리가 보인다">
+    <figcaption>얼음골 너덜지대. 돌 틈에서 여름에도 찬 공기가 나온다고 한다.
+      <span class="credit">사진: 국가유산청 · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/eoreumgol-neodeol.jpg" width="960" height="720" loading="lazy" alt="파란 하늘 아래 무더기로 쌓인 큰 돌과 경사면에 자란 숲">
+    <figcaption>얼음골의 너덜(돌무더기). 큰 돌 사이 틈이 찬 공기의 통로로 설명된다.
+      <span class="credit">사진: Sohyeon Bak · CC BY-SA 3.0 · 2013</span></figcaption>
+  </figure>
+  <p class="col"><strong>만어산 암괴류</strong>는 삼랑진읍 만어산 중턱에 길이 700m 이상, 폭 40~110m로 펼쳐진 ‘돌강’이다(천연기념물, 2011년 1월 13일 지정). 세립질 화강섬록암 덩어리로 평균 지름이 약 1.5m이며, 빙하기에 동결과 융해가 반복되면서 암괴가 토양과 함께 사면을 따라 천천히 흘러내려 만들어졌다. 지금 기후에서는 새로 만들어질 수 없어 ‘화석화된’ 지형으로 본다. 암석 노출 시기는 산 정상부 약 6만 5천 년 전, 주변부 적어도 3만 8천 년 전으로 측정되었다.</p>
+  <figure>
+    <img src="photos/maneosan-rocks.jpg" width="2400" height="1600" loading="lazy" alt="산 중턱 비탈을 따라 흘러내리듯 쌓인 큰 바위 더미">
+    <figcaption>만어산 암괴류. 돌이 강처럼 비탈을 따라 쌓여 ‘돌강’이라 부른다.
+      <span class="credit">사진: 문화재청 · 공공누리 제1유형 · 2015</span></figcaption>
+  </figure>
+  <p class="col"><strong>어산불영 설화.</strong> 『삼국유사』의 ‘어산불영’ 이야기에 따르면, 동해의 물고기와 용이 부처의 가르침에 감동해 이 산에 모였다가 돌이 되었다고 한다. 그래서 돌을 ‘만어석(萬魚石)’이라 하고, 어떤 돌은 두드리면 쇳소리·종소리가 나서 종석(鐘石)·경석이라 부른다. 일부 돌은 가볍게 얹혀 있어 두드리면 맑은 소리가 난다고 한다(대백과). 돌에 무리한 충격을 주지 않도록 손님에게 안내한다. 만어사는 암괴류 위쪽에 앉은 절이며 창건은 가야 수로왕 5년(46년) 전승이다 <span class="tag">확인</span>.</p>
+
+  <h3 id="s3-5">주제 5. 영남 사림과 김종직(배경)</h3>
+  <p class="col">김종직(1431~1492)은 밀양에서 태어난 선산 김씨로, 아버지 김숙자의 학문을 이어 영남 사림의 학맥을 세운 인물로 소개된다. 1567년 밀양 부사 이경우가 그를 기리는 예림서원을 세웠고, 1669년 사액을 받았으나 1680년 불에 타 지금 자리로 옮겨 지었다. 서원에는 『점필재문집』 등을 찍던 목판이 보관되어 있다. 사후 그의 글이 1498년 무오사화의 빌미가 되었다는 설명이 있다. 이 편에서는 ‘밀양이 선비 고장’이라는 한두 문장 배경으로만 쓴다 <span class="tag">확인</span>.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">부산에서 삼랑진 쪽부터 들러 시내와 산내 쪽으로 가는 순서를 기본으로 가정했다. 지점 사이 이동 시간과 도로는 방문 전에 지도로 확인한다 <span class="tag">확인 필요</span>. 표충비·위양지는 선택 지점이다.</p>
+
+  <h3 id="s4-1">① 만어사·만어산 암괴류</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 절 앞에서 비탈 아래로 흘러내리는 돌강, 돌을 두드리면 나는 소리.</li>
+    <li><strong>이어지는 이야기:</strong> 어산불영 설화와 암괴류의 형성(3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “돌에 얽힌 신비한 이야기를 들으셨으니, 이제 강가의 누각과 아랑 이야기로 가 보겠습니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/maneosa-pagoda.jpg" width="2000" height="1273" loading="lazy" alt="짙은 안개 속에 윤곽만 보이는 만어사의 전각과 나무">
+    <figcaption>안개 낀 만어사 경내. 절은 암괴류 위쪽 산 중턱에 있다.
+      <span class="credit">사진: 손묵광 · CC BY-SA 4.0 · 2016</span></figcaption>
+  </figure>
+
+  <h3 id="s4-2">② 영남루·아랑각·밀양읍성</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 영남루의 높은 마루와 좌우 부속 건물, 누각 아래 대숲의 아랑각, 복원된 읍성 일부.</li>
+    <li><strong>이어지는 이야기:</strong> 영남루의 국보 승격과 건축(3절 주제 3), 아랑 전설과 아리랑(3절 주제 2), 읍성과 고을의 성격(2절).</li>
+    <li><strong>다음 자리로:</strong> “누각에서 본 이 고을은 선비와 충신의 고장이기도 합니다. 임진왜란 승병장을 모신 곳으로 가 보겠습니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/eupseong.jpg" width="1200" height="800" loading="lazy" alt="돌 축대 위에 선 붉은 기둥의 정자 건물과 먼 산">
+    <figcaption>밀양읍성 일대의 복원 시설. 영남루 쪽으로 이어지는 성 터에 복원 건물이 섰다.
+      <span class="credit">사진: 경상남도 밀양시 · 공공누리 제1유형 · 2015</span></figcaption>
+  </figure>
+
+  <h3 id="s4-3">③ 표충비(홍제사, 무안면) — 선택</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 비각 안의 큰 비석, 앞면 사명대사·뒷면 서산대사의 행장.</li>
+    <li><strong>이어지는 이야기:</strong> 사명대사의 일본행(3절 주제 1), 땀 흘리는 비석의 속설.</li>
+    <li><strong>다음 자리로:</strong> “이분의 위패와 유물이 모셔진 절로 올라가 보겠습니다.” 이 지점의 사진은 구하지 못했다(3절의 사명대사 초상으로 갈음).</li>
+  </ul>
+
+  <h3 id="s4-4">④ 표충사</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 재약산을 등진 절, 경내의 표충서원, 삼층석탑, 사명대사 유물관.</li>
+    <li><strong>이어지는 이야기:</strong> 표충사의 연혁과 서원(3절 주제 1), 사명대사의 외교(2절).</li>
+    <li><strong>다음 자리로:</strong> “이 산에는 한여름에도 얼음이 어는 골짜기가 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 얼음골·케이블카(재약산 천황산)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 너덜지대와 찬 공기, 케이블카에서 보는 영남알프스 능선.</li>
+    <li><strong>이어지는 이야기:</strong> 얼음골의 결빙 원리 여러 설(3절 주제 4).</li>
+    <li><strong>마무리 또는 다음 자리로:</strong> “찬 공기를 맞으며 돌의 시간을 느끼셨으니, 마지막은 물 위에 비친 정자로 가 보겠습니다.”(위양지 선택) 또는 “오늘은 누각의 전설, 충절의 절, 돌과 얼음의 신비를 한 고장에서 보았습니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/cheonhwangsan.jpg" width="2048" height="1536" loading="lazy" alt="멀리 정상이 보이는 억새와 바위 능선의 천황산">
+    <figcaption>천황산(재약산) 능선. 얼음골 케이블카 상부 승강장에서 오르는 영남알프스의 한 봉우리다.
+      <span class="credit">사진: user:rhythm · CC BY-SA 3.0</span></figcaption>
+  </figure>
+
+  <h3 id="s4-6">⑥ 위양지 — 선택</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 물가의 정자 완재정과 둘레의 나무들. 봄에는 이팝나무 꽃이 핀다(4월 말~5월 초).</li>
+    <li><strong>이어지는 이야기:</strong> 신라 때 만든 저수지라는 전승과 1634년 다시 쌓은 기록, 1900년 완재정.</li>
+    <li><strong>마무리:</strong> “농사를 위한 못이 정자 하나와 어우러진 곳으로 하루를 마칩니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/wiyangji.jpg" width="1460" height="973" loading="lazy" alt="산을 배경으로 연둣빛 나무가 물에 비친 위양지와 먼 곳의 정자">
+    <figcaption>위양지. 못 가운데에 비친 나무와 산, 건너편의 정자가 보인다.
+      <span class="credit">사진: Seong Gyu Eok Men · CC BY-SA 3.0 · 2015</span></figcaption>
+  </figure>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “밀양은 어떻게 아랑의 전설과 사명대사의 충절을 함께 품게 되었을까?”에 1분 동안 소리 내어 답한 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>밀양은 밀양강변의 객사 누각 영남루(1365 창건, 1844 재건, 2023 국보)가 있는 고을이어서, 누각 아래 대숲에 아랑의 전설이 자리 잡았다. 한편 임진왜란 때 승병을 일으킨 사명대사는 1604년 일본에 가서 포로 송환을 교섭했고, 그 충절을 기려 표충사·표충서원·표충비가 세워졌다. 여기에 얼음골과 만어산 암괴류의 기이한 돌 지형이 겹쳐 ‘이야기의 고장’이 되었다. (근거: 2절, 3절 주제 1~4)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“밀양은 강을 낀 고을입니다. 강가 언덕의 영남루는 얼마 전, 2023년 12월에 국보가 되었습니다. 그 아래 대숲에는 억울하게 죽은 아랑의 전설이 있고, 동쪽 산자락에는 임진왜란 때 일본까지 건너가 협상을 한 사명대사를 모신 절이 있습니다. 오늘은 누각의 전설과 승려 외교관의 이야기, 그리고 돌과 얼음의 신비를 따라가 보겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“영남루는 1365년 고려 말에 옛 영남사 터에 세웠다고 전합니다. 지금 건물은 1844년에 다시 지은 것이고, 가운데 큰 누와 좌우 부속 건물을 복도로 이은 모양이 독특해서 2023년 12월 28일에 보물에서 국보로 올랐습니다. <span class="tag">줄일 때 생략</span> 한때 시문 현판이 300개나 걸렸다고 하죠.</p>
+    <p>이 누각 아래 대숲에는 아랑각이 있습니다. 사또의 딸 아랑이 억울하게 죽었다는 전설인데, 밀양아리랑이 여기서 나왔다는 설이 있지만 정설은 아닙니다. 다음은 산 쪽으로 갑니다. 임진왜란 때 승병을 이끈 사명대사는 1604년 선조의 명으로 일본에 건너가 도쿠가와 이에야스를 만나 포로를 데려오는 교섭을 했습니다. 그분의 충절을 기려 세운 곳이 표충사, 그리고 나라에 큰일이 있으면 땀을 흘린다는 표충비입니다. <span class="tag">줄일 때 생략</span> 절 안에 서원이 함께 있는 것도 드문 모습입니다.</p>
+    <p>마지막으로 얼음골과 만어산입니다. 얼음골은 여름에도 바위틈에서 찬 공기가 나오는 곳이고, 만어산의 돌강은 빙하기 때의 지형이 남은 것입니다. <span class="tag">줄일 때 생략</span> 원리에는 여러 설이 있어서 아직 하나로 정리되지 않았습니다.”</p>
+  </div>
+
+  <h3 id="s5-4">현장에서 한마디</h3>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디</strong></p>
+    <p>“누각에 올라가 보면 강이 한눈에 들어오죠. 옛 사람들이 손님을 모시던 자리에서 오늘은 우리가 같은 풍경을 봅니다.”</p>
+  </div>
+  <div class="terms-box col">
+    <p><strong>현장에서 한마디</strong></p>
+    <p>“이 돌들은 물고기가 변했다고 전해집니다. 지금은 학자들이 빙하기 때 산비탈로 흘러내린 돌이라고 설명합니다.”</p>
+  </div>
+
+  <h3 id="s5-5">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>영남루는 국보인가요?</td><td>네, 2023년 12월 28일 보물에서 국보로 승격되었습니다.</td><td>왜 국보가 됐나? → 조선 후기 누각 건축을 대표하고, 대루와 좌우 부속 건물을 복도로 이은 독특한 구성 때문이라고 설명한다. 이전에 두 차례(2014, 2016) 신청이 성공하지 못했다.</td></tr>
+        <tr><td>아랑 이야기는 사실인가요?</td><td>전설입니다. 영남루 아래 아랑각이 그 이야기를 기립니다.</td><td>사또 이름은? → 이야기마다 다르다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>밀양아리랑은 아랑에서 나왔나요?</td><td>그렇게 설명하는 설이 있습니다.</td><td>정설은? → 아리랑 어원에는 여러 설이 있고 정설이 없다. 밀양아리랑의 작곡자는 확인되지 않는다.</td></tr>
+        <tr><td>사명대사는 어떤 분인가요?</td><td>서산대사의 제자로 임진왜란 때 승병을 이끌고, 1604년 일본에 가서 포로 송환을 교섭한 승려입니다.</td><td>몇 명을 데려왔나? → 1,390명·3,000여 명·3,500명 등 자료마다 다르다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>표충사는 왜 절 안에 서원이 있나요?</td><td>사명·서산·기허 세 대사를 기리는 사당(서원)이 1839년 절로 옮겨 왔기 때문입니다.</td><td>이름은? → 1839년에 절 이름이 영정사에서 표충사로 바뀌었다. 사액 연도는 자료마다 다르다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>표충비가 정말 땀을 흘리나요?</td><td>나라에 큰일이 있을 때 흘린다는 전승이 있습니다.</td><td>언제 흘렸나? → 1910·1945·6·25 등이 소개되지만 지역 보도 인용이라 확인이 필요하다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>얼음골은 왜 여름에 얼음이 있나요?</td><td>돌 틈에서 나오는 찬 공기 때문이라고 설명하는데, 원리는 하나로 확정되지 않았습니다.</td><td>단열팽창설은? → 얼음이 얼 만큼 강한 바람이 나오지 않는다는 한계가 지적된다. 기후변화로 결빙 기간이 줄었다는 보도도 있다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>만어사 돌은 정말 종소리가 나나요?</td><td>일부 돌을 두드리면 맑은 쇳소리가 난다고 합니다.</td><td>왜 그렇게 불렸나? → 『삼국유사』 어산불영 설화에서 물고기가 돌이 되었다고 해서 만어석이라 한다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">부산 출발 하루 일정(약 10시간)을 가정한다. 지점별 시간은 가정이며 이동 시간은 포함하지 않았다. 표충비와 위양지는 선택이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정(가정)</th><th scope="col">20분 단축</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①만어사(50분) → ②영남루·아랑각·읍성(90분, 점심 포함) → ③표충비(20분, 선택) → ④표충사(60분) → ⑤얼음골·케이블카(90분) → ⑥위양지(30분, 선택)</td><td>표충비를 빼고, 표충사 50분·읍성 걷기 10분으로 줄임</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>② 영남루 마루 앞, 또는 이동 버스 안</td><td>② 영남루에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>김종직·예림서원, 표충비 땀 기록, 시문 현판 300개, 얼음골 학설 비교</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>역사·전통 건축</td><td>② 영남루, ④ 표충사</td><td>누각의 구성과 국보 승격, 절 안의 서원</td></tr>
+        <tr><td>이순신·임진왜란 이야기</td><td>③ 표충비, ④ 표충사</td><td>사명대사의 승병과 1604년 일본행</td></tr>
+        <tr><td>자연·지형</td><td>① 만어산, ⑤ 얼음골</td><td>빙하기 돌강, 풍혈</td></tr>
+        <tr><td>풍경·사진</td><td>② 영남루, ⑥ 위양지(봄 이팝나무), ⑤ 케이블카</td><td>누각과 강, 물에 비친 정자, 영남알프스</td></tr>
+        <tr><td>걷기 힘든 손님</td><td>② 영남루(계단 있음), ④ 표충사, ⑤ 케이블카</td><td>만어사 돌강은 절 앞에서만 보기</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천</h3>
+  <ul class="col">
+    <li>만어사 진입로가 좁고 급경사라는 오래된 기사가 있어, 대형버스 진입이 가능한지 사전 확인한다 <span class="tag">확인 필요</span>. 18시 이후엔 문을 닫는다는 안내가 있어 일몰 이후 방문은 피한다.</li>
+    <li>케이블카 상부는 바람이 강하다는 안내가 있어 겉옷을 챙기게 한다. 기상에 따라 운행이 바뀐다 <span class="tag">확인 필요</span>.</li>
+    <li>얼음골 결빙은 해마다·시기마다 달라 방문 달에 따라 얼음이 안 보일 수 있다(겨울에는 반대 현상). 방문 전에 시기를 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>우천 시: 영남루 마루와 표충사 건물 처마 밑이 대체 지점. 만어사 돌 위와 얼음골 너덜은 미끄러워 줄이거나 멀리서 본다(가정).</li>
+    <li>부산에서의 이동: KTX 부산역~밀양역 약 40분대(시간표 기준) 후 현지 차량 이용, 또는 승용차. 정확한 도로 시간은 지도로 확인 <span class="tag">확인 필요</span>.</li>
+    <li>화장실·식사: 영남루 주변 시내에서 점심. 밀양의 향토 음식은 이번에 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <p class="col">확인일은 모두 2026년 12월 10일이다. 한국관광공사 계열 안내 자료와 지역 언론 요약이라 공식 사이트나 전화로 방문 전에 다시 확인한다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">영남루</th><td>운영시간·요금 확인하지 못함 <span class="tag">확인 필요</span> (확인처: 밀양시 관광 안내)</td></tr>
+        <tr><th scope="row">표충사</th><td>상시 개방, 입장료 무료, 연중무휴, 주차 가능으로 안내. 문의 055-352-1150. 유물관 관람 시간 확인하지 못함. 확인처: 한국관광공사 정보 인용 자료 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">표충비(홍제사)</th><td>운영시간·관람료·정확한 위치 확인하지 못함 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">얼음골 케이블카</th><td>왕복 성인 17,000원·청소년 15,000원·소인 14,000원(보도). 운영시간은 평일 08:30~17:00·주말 07:30~17:00(안내 페이지)와 평일 09:20~17:00·주말 08:30~17:00(다른 안내)가 엇갈림. 휴무는 설·추석 당일로 안내. 하부~상부 약 1.8km, 상부 승강장 해발 약 1,020m, 약 10분. 확인처: 지역 언론·여행 안내 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">얼음골 관람</th><td>관람료(과거 성인 1,000원)를 폐지한다는 보도가 있으나 시행 연도 확인하지 못함 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">만어사</th><td>08:00~18:00, 연중무휴, 입장료 무료, 주차 가능으로 안내. 문의 055-356-2010. 확인처: 여행 정보 사이트 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">위양지</th><td>운영시간·요금 확인하지 못함 <span class="tag">확인 필요</span>. 이팝나무는 4월 말~5월 초(보도)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>영남루</td><td>Yeongnamnu Pavilion</td></tr>
+        <tr><td>능파각 / 침류각</td><td>Neungpagak / Chimnyugak (annex pavilions of Yeongnamnu)</td></tr>
+        <tr><td>밀양강</td><td>Miryang River</td></tr>
+        <tr><td>아랑 전설</td><td>Legend of Arang (Arang folklore)</td></tr>
+        <tr><td>아랑각 / 아랑사</td><td>Aranggak Shrine / Arangsa Shrine</td></tr>
+        <tr><td>밀양읍성</td><td>Miryang Eupseong (town fortress)</td></tr>
+        <tr><td>밀양아리랑</td><td>Miryang Arirang</td></tr>
+        <tr><td>사명대사(유정)</td><td>Samyeongdang Yujeong (Grand Master Samyeong)</td></tr>
+        <tr><td>표충사</td><td>Pyochungsa Temple</td></tr>
+        <tr><td>표충서원</td><td>Pyochung Seowon (Confucian academy within the temple)</td></tr>
+        <tr><td>표충비</td><td>Pyochungbi Monument (“sweating stele”)</td></tr>
+        <tr><td>탐적사</td><td>Tamjeoksa (envoy sent to probe Japanese intentions)</td></tr>
+        <tr><td>얼음골</td><td>Eoreumgol (Ice Valley)</td></tr>
+        <tr><td>풍혈</td><td>wind hole (cold-air vent)</td></tr>
+        <tr><td>너덜지대</td><td>talus (block field)</td></tr>
+        <tr><td>만어사</td><td>Maneosa Temple</td></tr>
+        <tr><td>만어산 암괴류</td><td>Maneosan Block Stream (“stone river”)</td></tr>
+        <tr><td>경석(종석)</td><td>Gyeongseok / bell stone (stones that ring when struck)</td></tr>
+        <tr><td>어산불영</td><td>Eosan Buryeong (Buddha’s Shadow on Fish Mountain)</td></tr>
+        <tr><td>위양지 / 완재정</td><td>Wiyangji Pond / Wanjaejeong Pavilion</td></tr>
+        <tr><td>영남알프스</td><td>Yeongnam Alps</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">공식 영문 표기(국가유산청·한국관광공사 영문 사이트)로 모두 확인하지는 못했다. 영남루·표충사·얼음골의 영문 표기는 한국관광공사·위키 계열 영문 안내를 기준으로 했고, 나머지는 해설 설명용 풀이다 <span class="tag">확인 필요</span>.</p>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 영남루는 언제 누가 세웠고, 지금 건물은 언제 지었으며 현재 지위는?</summary>
+    <p>1365년 김주가 영남사 터에 지었다고 전하고, 지금 건물은 1844년 부사 이인재가 다시 지었다. 2023년 12월 28일 보물에서 국보로 승격되었다. (근거: 2절, 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>2. 아랑 전설과 밀양아리랑은 어떤 관계로 설명하나?</summary>
+    <p>영남루 아래 아랑각·아랑사에 전설이 있고, 밀양 부녀들이 아랑을 사모해 “아랑, 아랑” 부른 것이 아리랑이 되었다는 설이 있다. 아리랑 어원에는 정설이 없다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>3. 사명대사가 1604년에 한 일은?</summary>
+    <p>선조의 명으로 탐적사가 되어 일본에 건너가 도쿠가와 이에야스와 교섭했고, 포로 송환 문제를 논의했다. 송환 인원은 자료마다 다르다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>4. 표충사에 서원이 함께 있는 까닭은?</summary>
+    <p>사명·서산·기허 세 대사를 기리는 사당이 1839년 절 경내로 옮겨 오면서 절 이름이 영정사에서 표충사로 바뀌었기 때문이다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>5. 표충비의 땀 이야기는 무엇이고 확인할 점은?</summary>
+    <p>나라에 큰일이 있을 때 땀을 흘린다는 속설이다. 1910·1945·6·25 등이 소개되지만 지역 보도 인용이라 단정하지 않는다. 위치도 자료마다 다르다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>6. 얼음골의 결빙 원리를 한 문장으로 말하면?</summary>
+    <p>너덜 속 찬 공기가 바위틈으로 빠져나오는 풍혈 현상이라는 설명이 많지만, 단열팽창설·지하축빙설·기화열설 등이 있고 하나로 확정되지 않았다. (근거: 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>7. 만어산 암괴류는 어떻게 만들어졌고 어떤 설화가 있나?</summary>
+    <p>빙하기에 동결·융해가 반복되며 암괴가 비탈을 따라 흘러내려 쌓인 ‘돌강’이다. 『삼국유사』 어산불영 설화는 물고기와 용이 돌이 되었다고 전한다. (근거: 3절 주제 4)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문에 ‘확인’으로 적었다. 국가유산포털(heritage.go.kr)은 이번에 직접 열어 지정 내용을 확정하지 못했고, 영남루 국보 승격은 여러 언론 보도의 일치로 확인했다. 6절 운영 정보의 확인처는 그 표의 줄마다 적었다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>영남루 승격(2023.12.28), 2014·2016 신청, 지정 사유</td><td><a href="https://www.ajunews.com/view/20231227183142526">아주경제 2023.12.27</a> · <a href="https://www.twig24.com/news/local_gs/kynam_gs/2023/11/03/20231103010012">경남 지역 보도 ‘영남루 국보 승격 예고’</a> · <a href="https://m.go.seoul.co.kr/news/2024/01/05/20240105009011">서울신문(죽서루 승격)</a></td></tr>
+        <tr><td>영남루 연혁·규모·부속 건물·현판</td><td><a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/밀양_영남루">한국학중앙연구원 향토문화 ‘밀양 영남루’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0020424">한국민족문화대백과 ‘밀양 영남루’</a></td></tr>
+        <tr><td>밀양읍성 축조·지정·복원</td><td><a href="https://encykorea.aks.ac.kr/Article/E0020428">한국민족문화대백과 ‘밀양읍성’</a></td></tr>
+        <tr><td>아랑 전설·밀양아리랑</td><td><a href="https://encykorea.aks.ac.kr/Article/E0020423">한국민족문화대백과(밀양아리랑)</a> · 경남신문·매일신문 보도(영남루·아랑사)</td></tr>
+        <tr><td>촉석루 이력</td><td><a href="https://m.go.seoul.co.kr/news/2025/12/12/20251212028001">서울신문 2025.12.12</a></td></tr>
+        <tr><td>광한루 지정</td><td>전북일보·서울신문 등 보도(보물·명승 번호는 옛 번호)</td></tr>
+        <tr><td>사명대사 1604 일본행·송환 인원</td><td><a href="https://encykorea.aks.ac.kr/Article/E0041805">한국민족문화대백과(관련 항목)</a> · <a href="https://www.newsis.com/view/NISX20191016_0000800075">뉴시스 2019.10.16</a> · <a href="https://knnews.co.kr/news/articleView.php?idxno=622774">경남신문</a> · 한국경제 ‘임진왜란으로 끌려간 조선 포로들’</td></tr>
+        <tr><td>표충사·표충서원 연혁·지정</td><td><a href="https://encykorea.aks.ac.kr/Article/E0060286">대백과 ‘밀양 표충서원’</a> · <a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/밀양_표충서원">한국학중앙연구원 향토문화</a> · <a href="https://encykorea.aks.ac.kr/Article/E0060276">대백과(표충사)</a> · <a href="https://dh.aks.ac.kr/sillokwiki/index.php/표충사(表忠寺)">조선왕조실록 위키 ‘표충사’</a></td></tr>
+        <tr><td>표충비 규모·비문·땀 전승·위치</td><td><a href="https://encykorea.aks.ac.kr/Article/E0060274">대백과 ‘밀양 표충비’</a> · 경남신문(표충사)·지역 보도(땀 기록)</td></tr>
+        <tr><td>얼음골 지정·원리·온도·결빙 시기</td><td><a href="https://koreascience.kr/article/JAKO201810748280404.pdf">KCI 논문(얼음골, 검색 요약으로만 확인)</a> · <a href="https://www.ytn.co.kr/_ln/0106_202107250740539040">YTN 2021</a> · <a href="https://en.wikipedia.org/wiki/Eoreumgol">Wikipedia ‘Eoreumgol’</a></td></tr>
+        <tr><td>얼음골 케이블카 요금·운영·구간</td><td><a href="https://knnews.co.kr/news/articleView.php?idxno=1049515">경남신문</a> · <a href="https://www.ktriptips.com/kor/tourspot/2629010">한국관광공사 정보 인용 자료</a></td></tr>
+        <tr><td>만어산 암괴류 지정·규모·형성·어산불영</td><td><a href="https://encykorea.aks.ac.kr/Article/E0075009">한국민족문화대백과 ‘밀양 만어산 암괴류’</a> · <a href="https://encykorea.aks.ac.kr/Article/E0017656">대백과(관련 항목)</a></td></tr>
+        <tr><td>김종직·예림서원</td><td><a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/밀양_예림서원">한국학중앙연구원 향토문화 ‘밀양 예림서원’</a></td></tr>
+        <tr><td>위양지·완재정</td><td>경남신문·매일신문·울산 계열 보도(공식 지정 내용은 확인 필요)</td></tr>
+        <tr><td>영어 표기·부산 출발 열차</td><td><a href="https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=104841">한국관광공사 영문 안내</a> · <a href="https://www.miryang.go.kr/eng/sub/03_02_01_00.php">밀양시 영문 사이트</a> · 코레일 시간표 요약 자료</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. CC BY-SA 사진은 같은 조건으로 공유한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다. 표충비·케이블카 사진은 구하지 못해 사명대사 초상과 천황산 능선으로 대신했다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>아랑각</td><td>Visviva</td><td><a href="https://creativecommons.org/publicdomain/mark/1.0/">퍼블릭 도메인</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Aranggak.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>천황산 능선</td><td>user:rhythm</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Chonhwangsan.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>밀양 아리랑 조형물</td><td>Visviva</td><td><a href="https://creativecommons.org/publicdomain/mark/1.0/">퍼블릭 도메인</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Miryang_arirang_statue.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>표충사</td><td>Lcarrion88</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Pyochungsa.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>위양지</td><td>Seong Gyu Eok Men</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Wieyangji_(107250735).jpeg">Wikimedia Commons</a></td></tr>
+        <tr><td>영남루 근경</td><td>Maru4u</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Yeongnamru_Miryang_Gyeongsangnamdo.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>만어사 경내(안개)</td><td>손묵광</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%A7%8C%EC%96%B4%EC%82%AC%EC%82%BC%EC%B8%B5%EC%84%9D%ED%83%91.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>만어산 암괴류</td><td>문화재청</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%B0%80%EC%96%91_%EB%A7%8C%EC%96%B4%EC%82%B0_%EC%95%94%EA%B4%B4%EB%A5%98_(%EC%B2%9C%EC%97%B0%EA%B8%B0%EB%85%90%EB%AC%BC_%EC%A0%9C528%ED%98%B8).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>밀양읍성 근경</td><td>경상남도 밀양시</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%B0%80%EC%96%91%EC%9D%8D%EC%84%B1_%EA%B7%BC%EA%B2%BD.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>얼음골 너덜</td><td>Sohyeon Bak</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EC%96%BC%EC%9D%8C%EA%B3%A8_%EB%84%88%EB%8D%9C%EC%A7%80%EB%8C%80.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>얼음골 너덜지대</td><td>국가유산청</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EC%96%BC%EC%9D%8C%EA%B3%A8_%ED%92%8D%EA%B2%BD_(2).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>영남루 원경</td><td>최옥석</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EC%98%81%EB%82%A8%EB%A3%A8.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>사명당 초상(진영)</td><td>작자 미상</td><td><a href="https://creativecommons.org/publicdomain/mark/1.0/">퍼블릭 도메인</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EC%82%AC%EB%AA%85%EB%8B%B9%EB%8C%80%EC%84%A0%EC%82%AC.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 경남 밀양</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
