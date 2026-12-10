@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="gangneung-jeongdongjin">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxh1c3td">
+<script src="../app/data.js?v=mxh1c3td" defer></script>
+<script src="../app/app.js?v=mxh1c3td" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>강릉 정동진 해설 · 출장 전 공부용</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+.toc .toc-title { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; font-weight: 700; }
+h4 { font-family: var(--font-head); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; margin: 0.5rem 0 0; }
+.note h4 { margin: 0; }
+details { border-top: 1px solid var(--line); padding-block: 0.6rem; }
+details summary { cursor: pointer; font-weight: 700; }
+details p { margin-top: 0.5rem; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media print { details { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">정동진 (강릉)</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="gangneung-jeongdongjin">
+  <div class="g-hero"><img src="photos/jdj-platform.jpg" alt=""></div>
+  <h1 class="g-q long">1962년에 문을 연 바닷가의 작은 역이 어떻게 해마다 새해 첫 해를 보려는 사람들이 몰리는 곳이 되었을까요?</h1>
+  <p class="g-lede">머리 사진 왼쪽 가장자리를 보십시오. 승강장 난간 바로 너머가 바다입니다. 오른쪽 먼 언덕 위에는 유람선 모양의 하얀 건물, 썬크루즈 리조트가 작게 보입니다. 선로와 바다와 배 모양 건물이 한 장면에 들어오는 이 승강장이 정동진의 첫인상이고, 이 글 전체가 이 장면이 어떻게 만들어졌는지 설명하는 이야기입니다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>정동진은 한양 경복궁에서 정동쪽에 있는 바닷가라는 뜻의 이름입니다.</span></summary><p>마을에 나루가 있어 '진'이 붙었다고 설명하고, 측량으로는 도봉산 동쪽에 해당한다는 영문 자료의 지적도 있습니다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>정동진역은 1962년 11월 6일에 문을 열었습니다.</span></summary><p>영동선의 보통역으로 시작해 인근 탄광의 석탄을 실어 날랐고, 1996년 여객 취급을 잠시 멈췄다가 1997년에 다시 열었습니다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1995년 드라마 「모래시계」가 정동진을 전국에 알렸습니다.</span></summary><p>SBS에서 1995년 1월 9일부터 2월 16일까지 24부작으로 방영되었고, 촬영 중 바닷가 쪽에 3번 승강장이 더해졌습니다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>1997년 2월 해돋이 열차가 시작되어 해돋이 명소가 되었습니다.</span></summary><p>1999년에는 연 200만 명이 찾는 곳이라고 했고, 같은 해 새천년 기념으로 1년 걸리는 큰 모래시계를 세웠습니다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>정동심곡 바다부채길은 천연기념물 해안단구를 따라 걷는 약 3km 길입니다.</span></summary><p>군 경계 구역이던 곳을 2016년 10월 임시 개방, 2017년 6월 1일 정식 개통했고, 심곡 쪽 끝에서는 헌화로로 이어집니다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">강원 · 강릉</p>
+  <h1>강릉 정동진</h1>
+  <p class="lede">바다와 선로가 맞닿은 작은 역. 드라마 한 편과 해돋이 열차가 새해 첫 해를 보는 곳으로 바꾼 동해안 마을</p>
+  <figure>
+    <img src="photos/jdj-platform.jpg" width="1920" height="1280" alt="정동진역 승강장. 왼쪽 난간 너머로 바다가 바로 이어지고, 멀리 해안 언덕 위에 배 모양 건물이 작게 보인다">
+    <figcaption>정동진역 승강장. 왼쪽 난간 너머가 바로 바다이고, 멀리 언덕 위에 썬크루즈 리조트가 보입니다.
+      <span class="credit">사진: Rsa · CC BY-SA 3.0</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <p class="toc-title">차례</p>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인 필요</span> 표시는 자료마다 다르거나 방문 전에 공식 안내로 다시 확인해야 하는 내용입니다. 근거는 9절과 research-notes.md에 있습니다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-1"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  
+  <p class="col">이 장을 다 읽으면 이 질문에 "탄광 마을의 역이 쇠퇴했고, 드라마가 이름을 알렸고, 해돋이 열차가 사람을 실어 날랐고, 공원과 탐방로가 볼거리를 더했다"는 흐름으로 답할 수 있습니다. 답은 5절에서 직접 말해 봅니다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">정동진은 강원도 강릉시 강동면 정동진리 일대의 바닷가 마을입니다. 강릉 시내에서 남쪽으로 약 18km 떨어져 있다는 영문 자료의 설명이 있습니다 <span class="tag">확인 필요</span>. 이름은 조선시대 한양의 궁궐, 곧 경복궁에서 정동쪽에 있는 바닷가라는 뜻에서 왔다고 설명합니다. 마을의 중심은 1962년에 문을 연 정동진역이고, 역 승강장에서 해변까지 걸어서 곧바로 나갈 수 있습니다. 한국철도의 영동선 역으로 바다와 가장 가까운 역으로 소개되어 널리 알려졌습니다.</p>
+  <p class="col">정동진이 지금처럼 유명해진 데에는 세 가지가 겹쳤습니다. 1995년 방영된 SBS 드라마 「모래시계」가 이 작은 역을 전국에 알렸고, 1997년 2월 시작한 해돋이 열차가 서울 쪽 사람들을 새벽 바닷가로 실어 날랐으며, 1999년 새천년을 기념해 세운 큰 모래시계가 "해마다 1월 1일에 모래시계를 돌리는 곳"이라는 연중 행사를 만들었습니다. 그 뒤 2001년 12월 배 모양 썬크루즈 리조트가 해안 언덕에 서고, 2016~2017년에는 군 경계 구역이던 해안단구 길이 정동심곡 바다부채길로 열렸습니다. 이 글은 이 순서를 줄기로 삼습니다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>강원도 강릉시 강동면 정동진리 일대. 정동진역·정동진 해변·모래시계공원은 서로 걸어서 10분 안팎(자료 기준) <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">이름의 뜻</th><td>조선시대 한양 경복궁에서 정동쪽의 바닷가(正東津). 마을에 나루가 있어 '진(津)'이 붙었다고 설명</td></tr>
+        <tr><th scope="row">정동진역</th><td>1962년 11월 6일 보통역으로 영업 시작. 영동선. 기점 영주역에서 176.5km(2차 자료)</td></tr>
+        <tr><th scope="row">정동진 해변</th><td>길이 약 250m, 백사장 면적 약 1만 3천㎡</td></tr>
+        <tr><th scope="row">모래시계공원</th><td>강릉시 강동면 헌화로 990. 지름 8.06m, 무게 40톤(모래 8톤)의 모래시계. 모래가 다 떨어지는 데 1년</td></tr>
+        <tr><th scope="row">지정</th><td>강릉 정동진 해안단구, 천연기념물(2004년 4월 9일 지정). 제437호로 안내하는 곳이 있음 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">바다부채길</th><td>정동항~심곡항 약 3.01km 편도 탐방로. 2016년 10월 임시 개방, 2017년 6월 1일 정식 개통</td></tr>
+        <tr><th scope="row">운영 주체</th><td>역은 한국철도공사(코레일). 모래시계공원과 바다부채길은 강릉관광개발공사 안내</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-2"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">정동진은 같은 자리에서 네 번 얼굴이 바뀌었습니다. 석탄을 싣던 작은 역, 쇠퇴한 어촌, 드라마가 알린 촬영지, 해돋이와 해안 산책의 관광지입니다. 먼저 일곱 전환점을 보고, 연표와 시대별 이야기로 넘어갑니다. 한 사건을 깊게 다룬 이야기는 3절에 있습니다.</p>
+
+  <h3 id="s2-1">전환점</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">전환점</th><th scope="col">무엇이</th><th scope="col">왜</th><th scope="col">지금 남은 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1962 역 개통</th><td>영동선 옥계~경포대 구간과 함께 정동진역이 문을 엶</td><td>인근 탄광의 석탄 수송이 필요했음</td><td>같은 자리의 역 건물과 영동선. 해변 쪽으로 이어진 승강장</td></tr>
+        <tr><th scope="row">1980년대 말~1996 쇠퇴</th><td>열차가 거의 서지 않는 한적한 어촌이 되고, 1996년 여객 취급을 잠시 중지</td><td>정부의 석탄산업 합리화 정책으로 탄광이 줄어 인구가 빠짐</td><td>"고즈넉한 작은 역"이라는 옛 인상이 드라마 장면의 바탕이 됨</td></tr>
+        <tr><th scope="row">1995 드라마 「모래시계」</th><td>작은 역이 전국에 알려지고, 촬영 중 바닷가 쪽 3번 승강장이 추가됨</td><td>60%대 시청률을 기록한 드라마의 주요 장면이 이곳에서 촬영됨</td><td>승강장의 '모래시계 소나무', 기념품 속 모래시계 모양, 3번 승강장</td></tr>
+        <tr><th scope="row">1997 해돋이 열차</th><td>철도청이 해돋이 열차를 운행하고 여객 취급을 재개. 1999년 연 200만 명 방문이라는 기록</td><td>서울 쪽에서 밤차로 새벽 해돋이를 보러 오게 하는 관광 상품이 통함</td><td>새해 첫 해를 보러 가는 관습. 해돋이 열차 자체는 지금 운행하지 않는다는 서술이 있음</td></tr>
+        <tr><th scope="row">1999~2001 새 명소</th><td>1999년 모래시계 조성(2000년 1월 1일 가동), 2001년 12월 썬크루즈 리조트 개장</td><td>몰려드는 관광객을 위한 볼거리·숙박 시설이 필요했음</td><td>모래시계공원, 정동진시간박물관, 배 모양 리조트와 정동항 요트 시설</td></tr>
+        <tr><th scope="row">2016~2017 바다부채길</th><td>군 경계 정찰로이던 해안단구 길이 열림. 2016년 10월 17일 임시 개방, 2017년 6월 1일 정식 개통</td><td>국토교통부 공모 사업(2012년 선정, 70억 원)으로 길을 놓고 군과 협의</td><td>정동~심곡 약 3.01km 탐방로, 천연기념물 해안단구 경관</td></tr>
+        <tr><th scope="row">2019~2025 철도 접근 개선</th><td>2019년 12월 KTX가 동해역까지 연장되어 정동진에 하루 6회 정차, 2025년 12월 30일 동해선 KTX-이음 부전~강릉 운행 시작</td><td>동해안 철도망이 이어지고 고속열차가 투입됨</td><td>부산에서 철도로 3시간 50분대에 강릉까지 가는 길(정동진 정차 시각은 확인 필요)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-2">연표</h3>
+  <p class="col"><span class="tag">줄기</span>는 해설의 줄기로 삼을 사건입니다. 드라마 방영일과 일부 날짜는 자료마다 달라 표시했습니다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">마을과 역의 시작</th></tr>
+        <tr><td class="year">조선시대</td><td>한양 경복궁에서 정동쪽의 바닷가라는 뜻으로 정동진이라 부름</td></tr>
+        <tr><td class="year">1916</td><td>고성동과 등명이가 합쳐져 정동 마을이 생김</td></tr>
+        <tr><td class="year">1962</td><td>11월 6일 정동진역이 보통역으로 영업을 시작, 11일 역사 준공 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1988</td><td>소화물 취급 중지(영문 위키백과, 2차)</td></tr>
+        <tr><td class="year">1996</td><td>여객 취급을 잠시 중지(영문 위키백과는 1월 1일로 적음)</td></tr>
+        <tr class="era colonial"><th colspan="2" scope="colgroup">드라마와 해돋이 열차</th></tr>
+        <tr><td class="year">1995</td><td>SBS 드라마 「모래시계」 1월 9일부터 2월 16일까지 24부작 방영(시작일은 1월 10일로 적은 자료도 있음). 촬영 중 3번 승강장 추가 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1997</td><td>여객 취급 재개(영문 위키백과는 3월 15일). 2월 철도청 해돋이 열차 운행 시작 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1999</td><td>연 200만 명이 찾는 전국 최고의 해돋이 명승지가 되었다는 기록. 새천년 기념 모래시계 조성 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2000</td><td>1월 1일 모래시계 가동 시작(자료에 따라 조성 연도와 가동 시점을 달리 적음)</td></tr>
+        <tr><td class="year">2001</td><td>12월 썬크루즈 리조트 개장(2002년으로 적은 자료도 있음)</td></tr>
+        <tr><td class="year">2002</td><td>7월 새마을호 정차 시작</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">바다부채길과 고속열차</th></tr>
+        <tr><td class="year">2004</td><td>4월 9일 강릉 정동진 해안단구를 천연기념물로 지정 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2007</td><td>바다열차 운행 시작(영문 위키백과, 2차)</td></tr>
+        <tr><td class="year">2012</td><td>5월 바다부채길 조성 사업이 국토교통부 공모에 선정</td></tr>
+        <tr><td class="year">2016</td><td>10월 17일 바다부채길 임시 개방. 모래시계공원이 열린관광지로 선정되었다고 함 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2017</td><td>6월 1일 바다부채길 정식 개통 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2019</td><td>12월 말 KTX가 동해역까지 연장, 정동진에 하루 6회 정차</td></tr>
+        <tr><td class="year">2025</td><td>12월 30일 동해선 KTX-이음 부전~강릉 운행 시작</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-3">시대별 이야기</h3>
+  <h4>탄광 마을의 역: 1962년의 정동진</h4>
+  <p class="col">정동진역은 1962년 11월 6일 영동선 옥계~경포대 구간 32.9km가 개통될 때 함께 문을 열었습니다. 같은 달 11일에 역사가 준공되었습니다. 지금은 관광객이 내리는 역이지만 처음에는 석탄을 실어 나르는 물류 거점이었습니다. 한 소개글에 따르면 인근에 탄광이 모여 있던 시절 이 일대 인구가 5천 명에 이르렀다고 합니다. 이 숫자는 2차 소개글이라 해설에서는 "한때 마을이 꽤 컸다" 정도로 말하는 편이 안전합니다. 정동진이라는 이름의 뜻과 함께 이 출발점을 말해 두면 이후의 반전이 선명해집니다.</p>
+  <h4>쇠퇴: 열차가 서지 않던 작은 역</h4>
+  <p class="col">정부의 석탄산업 합리화 정책으로 탄광이 줄면서 마을은 인구 2천 명도 되지 않는 어촌으로 바뀌었고, 1990년대 초에는 열차가 거의 서지 않을 정도로 한산했다고 합니다. 1996년에는 여객 취급을 잠시 멈췄습니다. 이때의 "고즈넉하고 조용한 시골 바닷가의 작은 철도역"이라는 인상이 오히려 1995년 드라마의 쓸쓸한 장면에 어울리는 바탕이 되었습니다. 여객 중지 시점은 디지털강릉문화대전과 영문 위키백과가 서로 날짜를 달리 적으므로 연도 정도만 말합니다.</p>
+  <h4>드라마와 해돋이 열차: 1995~1999</h4>
+  <p class="col">1995년 SBS 드라마 「모래시계」가 큰 인기를 얻으면서 이 작은 역이 전국에 알려졌습니다. 촬영 과정에서 바닷가 쪽에 3번 승강장이 더해져 승강장에서 백사장으로 바로 나갈 수 있게 되었다고 합니다. 1997년 2월 철도청이 해돋이 열차를 운행하기 시작하자 서울에서 밤새 달려온 사람들이 새벽 바닷가에 서게 되었고, 1999년에는 연 200만 명이 찾는 해돋이 명승지가 되었다고 기록됩니다. 같은 해 새천년을 기념해 1년 걸리는 큰 모래시계를 세웠습니다.</p>
+  <h4>볼거리가 늘어난 시기: 2000년대 이후</h4>
+  <p class="col">2000년대에 정동진은 해변과 역만 있던 곳에서 모래시계공원, 시간박물관, 해시계, 배 모양 리조트와 요트 시설을 갖춘 곳으로 바뀌었습니다. 2004년 4월에는 이 일대 해안단구가 천연기념물로 지정되었습니다. 2016~2017년 바다부채길이 열리면서 "역과 해변을 둘러보고 떠나는 곳"이 "해안 절벽을 한 시간 걷는 곳"으로 체류 시간이 길어졌습니다. 2019년 KTX 연장과 2025년 동해선 KTX-이음 개통으로 부산에서도 철도로 갈 수 있게 되었습니다. 난개발로 옛 모습이 많이 사라졌다는 지적도 함께 전해야 균형이 맞습니다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-3"><span class="num">3</span>깊이 읽기</h2>
+  <p class="col">정동진을 여섯 가지 주제로 나누어 읽습니다. 이름의 뜻과 어긋남, 드라마 「모래시계」, 해돋이 명소가 된 경위, 해안단구 지형, 군 경계 구역에서 탐방로가 된 바다부채길, 헌화로의 설화 순서입니다. 마지막에 자료끼리 어긋나는 숫자를 표로 모았습니다.</p>
+
+  <h3 id="s3-1">정동진이라는 이름: 광화문 정동쪽?</h3>
+  <p class="col">정동진(正東津)은 "정동쪽 나루"입니다. 한국민족문화대백과는 조선시대 한양 경복궁의 정동쪽에 있는 바닷가라는 뜻에서 붙은 이름이라고 설명하고, 디지털강릉문화대전은 하지 무렵 한양 궁궐에서 바라보면 해가 정동쪽에서 뜬다는 점에서 '정동'이, 마을에 나루가 있어 '진'이 붙었다고 풀이합니다. 마을로서의 정동은 1916년 고성동과 등명이가 합쳐지며 생겼습니다. 흔히 "광화문에서 정동쪽"이라고 말하지만 영문 위키백과는 위도를 따져 보면 서울 도봉산 쪽에서 정동쪽에 가깝다고 적고 있습니다. 해설에서는 "한양 궁궐에서 정동쪽이라는 뜻"까지만 말하고, 정확한 위도 이야기는 손님이 물을 때 꺼내는 것이 좋습니다.</p>
+  <p class="col">경복궁 광화문이라는 기준점은 서울 일정과 이어 말하기에 좋습니다. 같은 팀이 서울 경복궁을 본 손님이라면 "그 궁의 문에서 정동쪽으로 곧장 가면 닿는 바다"라고 하면 이름이 바로 와닿습니다.</p>
+
+  <h3 id="s3-2">드라마 「모래시계」와 정동진역</h3>
+  <p class="col">「모래시계」는 송지나 극본, 김종학 연출의 SBS 드라마로, 1995년 1월 9일부터 2월 16일까지 24부작으로 방영되었습니다. 영문 위키백과의 정보상자는 시작일을 1월 10일로 적고 SBS 다시보기 목록은 1월 9일로 표시해 자료에 따라 하루 차이가 납니다. 서울 기준 최고 시청률은 64.5%(24회)로 기록되고, 전국 최고는 64.7%(21회), 평균은 약 50.8%라는 자료가 있습니다. 숫자 하나하나보다 "60%대 시청률"이라는 크기를 말하는 편이 안전합니다. 연도도 영문 자료 일부는 1994년으로 적고 있으나 방영은 1995년입니다.</p>
+  <p class="col">이 드라마는 1980년 광주 5·18과 그 뒤의 군 진압을 다룬 작품으로, 당시에는 금기에 가까운 소재였습니다. 영문 위키백과는 이 드라마가 이후 영화 「꽃잎」 「박하사탕」에 영향을 주었다고 적습니다. 정동진역은 이 드라마의 주요 장면이 촬영된 곳으로 알려져 있고, 당시 마을은 "고즈넉하고 한적한 시골 바닷가의 작은 철도역"으로 묘사되었습니다. 촬영 과정에서 바닷가 쪽에 3번 승강장이 추가되어 백사장으로 바로 나갈 수 있게 되었다는 기록이 있습니다. 승강장의 소나무는 '모래시계 소나무' 또는 여주인공 배우의 이름을 딴 '고현정 소나무'로 불립니다.</p>
+  <p class="col">한국인 손님과 달리 외국인 손님은 대부분 이 드라마를 모릅니다. 그래서 해설은 "1990년대 한국 사회를 휩쓴 드라마의 촬영지"라는 한 줄과 "그래서 기념품이 모래시계 모양"이라는 눈에 보이는 연결로 충분합니다. 드라마의 정치적 주제는 손님이 묻기 전에는 깊게 들어가지 않고, 묻는다면 날짜와 사실만 전합니다.</p>
+
+  <h3 id="s3-3">해돋이 명소가 된 경위</h3>
+  <p class="col">드라마가 이름을 알렸다면 사람을 실어 온 것은 열차였습니다. 디지털강릉문화대전은 1997년 2월 철도청 해돋이열차가 운행을 시작하면서 관광객이 크게 늘었고, 1999년에는 연 200만 명이 찾는 전국 최고의 해돋이 명승지가 되었다고 적습니다. 영문 위키백과도 1997년 Korail의 서울발 일출 열차가 1999년까지 약 200만 명을 태웠고 지금은 운행하지 않는다고 서술합니다. 1997년은 외환위기가 닥친 해이기도 해서, 이 관광이 어려운 시기의 위안이었다는 풀이도 영문 자료에 있으나 근거가 약해 해설에서는 쓰지 않습니다.</p>
+  <p class="col">모래시계는 이 열기를 해마다 이어 가는 장치입니다. 1999년 새천년 기념으로 조성했고, 2000년 1월 1일부터 가동했다는 자료가 있습니다. 지름 8.06m, 폭 3.2m, 무게 40톤(모래 8톤)이며 모래가 다 떨어지는 데 정확히 1년이 걸립니다. 해마다 1월 1일 0시에 반 바퀴 돌려 위아래를 바꾸는 "모래시계 회전식"이 해맞이 행사의 중심입니다. 디지털강릉문화대전은 일정한 속도를 위해 크기를 고른 특수 모래를 쓰고, 유리면에 12지상이 새겨졌으며, 밑부분이 기차 레일 모양이라고 소개합니다. 둥근 모양은 시간의 무한함과 동해에서 떠오르는 해를 뜻한다는 설명도 있습니다. 2025년 12월 31일부터 2026년 1월 1일에는 강릉시가 경포해변과 정동진 모래시계공원에서 해맞이 행사를 연다고 안내되었습니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">해돋이 명소의 세 단계</th><th scope="col">무엇</th><th scope="col">해설에서 한 줄로</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">알림</th><td>1995년 드라마 「모래시계」</td><td>"작은 역을 전국에 알린 드라마입니다."</td></tr>
+        <tr><th scope="row">운송</th><td>1997년 2월 해돋이 열차, 1999년 연 200만 명</td><td>"밤차로 새벽 바다에 닿는 여행이 유행이 되었습니다."</td></tr>
+        <tr><th scope="row">의례</th><td>1999년 모래시계 조성, 2000년 1월 1일 가동, 해마다 1월 1일 0시 회전</td><td>"1년이 걸려 흐르는 모래를 해마다 한 번 뒤집습니다."</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/jdj-overview.jpg" width="1920" height="1440" loading="lazy" alt="높은 곳에서 내려다본 정동진 시가지. 왼쪽에 돛배 모양 건물과 공원, 가운데에 시가지와 하천, 오른쪽에 긴 모래 해변과 푸른 바다">
+    <figcaption>2006년의 정동진. 왼쪽 공원 위의 돛배 모양 건물과 가운데 시가지, 오른쪽의 긴 모래 해변이 한눈에 들어옵니다.
+      <span class="credit">사진: Masterhatch · CC BY-SA 4.0</span></figcaption>
+  </figure>
+
+  <h3 id="s3-4">해안단구: 바다가 만든 계단</h3>
+  <p class="col">정동진 일대 해안단구는 천연기념물입니다. 해안단구는 해안을 따라 나타나는 계단 모양 지형으로, 평평한 단구면과 그 뒤의 절벽인 단구애로 이루어집니다. 한국민족문화대백과는 금진에서 안인 사이 해발 70~90m에 폭 800m가 넘는 전형적인 해안단구가 있고, 저위면(20m)부터 고고위 I면(140m)까지 5개의 단구면이 확인된다고 설명합니다. 만들어진 과정은 이렇습니다. 따뜻한 간빙기에 바닷물이 높아져 파도가 해안에 평평한 면을 깎고, 추운 빙기에 해수면이 내려가며 그 평평한 면이 육지로 드러나고, 땅이 천천히 솟아오르면서 이 과정이 되풀이되어 계단이 여러 개 쌓입니다. 높은 단구면일수록 오래전에 만들어져 퇴적물의 풍화가 심합니다.</p>
+  <p class="col">나이를 말할 때 자료가 갈립니다. 강릉관광개발공사 안내는 200만~250만 년 전 지각변동의 흔적이라고 하고, 일부 언론은 230만 년 전으로도 적습니다. 학술 자료는 "약 200~250만 년 전 해수면이 지금보다 약 80m 높았다가 땅이 솟아 현재 수준이 되었다"는 정도로 서술합니다. 해설에서는 "200만 년이 넘는 시간"이라고 말하면 어느 자료와도 부딪히지 않습니다. 천연기념물 번호(제437호)는 강릉관광개발공사 안내를 따랐고, 국가유산포털 본문은 열람하지 못했습니다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">한국민족문화대백과</th><th scope="col">향토문화전자대전 계열 위키</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">해발 높이</th><td>70~90m</td><td>75~85m</td></tr>
+        <tr><th scope="row">폭</th><td>800m 이상</td><td>약 1km</td></tr>
+        <tr><th scope="row">길이</th><td>금진~안인 사이</td><td>약 4km</td></tr>
+        <tr><th scope="row">단구면</th><td>5개(20m~140m), 최근 160m 단구면 발견</td><td>(언급 없음)</td></tr>
+        <tr><th scope="row">지정</th><td>2004년 4월 9일</td><td>2004년 4월 9일</td></tr>
+        <tr><th scope="row">면적</th><td>(언급 없음)</td><td>45,426㎡와 107,673㎡가 한 문서에 함께 적혀 있어 본문에서 쓰지 않음</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">한국민족문화대백과는 지금의 정동진에 대한 따끔한 지적도 적었습니다. 난개발로 옛 모습이 많이 사라졌고, 해안단구 위에 위락·숙박시설이 들어서 경관이 훼손되고 있다는 것입니다. 배 모양 리조트가 선 자리도 이 해안 언덕이므로, 손님이 "이 건물은 어떻게 지었나요?"라고 물으면 이 지적을 함께 전하는 것이 공정합니다.</p>
+
+  <h3 id="s3-5">바다부채길: 군 정찰로에서 탐방로로</h3>
+  <p class="col">정동심곡 바다부채길은 정동항에서 심곡항까지 약 3.01km 편도 탐방로입니다. 길이는 2017년 개통 보도의 2.86km, 디지털강릉문화대전의 2.8km처럼 자료마다 조금 다릅니다. 이름의 '정동'은 정동진, '심곡'은 깊은 골짜기 마을(深谷)이고, '바다부채'는 지형이 바다를 향해 부채를 펼친 모양이라는 데서 왔다고 설명합니다. 정동·심곡 일대는 군 해안 경계 정찰로로만 쓰였고 건국 이래 일반에 개방된 적이 없었습니다. 개방 허가를 받는 데만 2년이 걸렸고, 2012년 5월 국토교통부 공모에 선정되어 사업비 70억 원으로 길을 놓았습니다. 2016년 10월 17일 임시 개방 때부터 이듬해 초까지 50만 명 이상이 찾았고 2017년 6월 1일 정식 개통했습니다.</p>
+  <p class="col">길에서 보는 바위는 대부분 평안 누층군의 퇴적암(함백산층)이라고 Commons 사진 설명과 위키백과가 적습니다. 지층이 기울어 있고 투구바위 주변에서는 습곡도 보입니다. 강릉관광개발공사 안내에는 몽돌해변 광장, 투구바위, 부채바위와 전망대, 심곡전망타워가 코스 명소로 올라 있습니다. 투구바위는 투구를 쓴 장수 모습을 닮았다고 하며, 고려 장수 강감찬과 길손을 해치던 육발이 호랑이 이야기가 전합니다. 부채바위 곁에는 세 여신을 모신 서낭당이 있고, 마을 사람이 꿈에서 본 여신의 그림이 바닷가로 떠밀려 왔다는 이야기가 있습니다. 모두 "전해진다"고 말하는 설화입니다.</p>
+
+  <h3 id="s3-6">헌화로와 수로부인 이야기</h3>
+  <p class="col">바다부채길의 심곡 쪽 끝은 헌화로로 이어집니다. 헌화로는 향가 「헌화가」에서 이름을 땄습니다. 신라 순정공이 강릉 태수로 가던 길에 부인 수로부인이 바닷가 절벽 위에 핀 철쭉꽃을 갖고 싶어 했고, 아무도 나서지 못하자 소를 끌고 지나던 노인이 꽃을 꺾어 바치며 노래를 불렀다는 이야기입니다. 『삼국유사』 「수로부인」 조에 실려 있다고 알려져 있습니다. 설화 속 장소를 삼척으로 보는 견해도 있어 해설에서는 "강릉 해안 일대로 전한다"까지만 말합니다.</p>
+  <p class="col">헌화로 구간은 자료마다 다릅니다. 한국관광공사 기사는 옥계면 낙풍리 낙풍사거리에서 정동진역 앞 삼거리까지로, 세계일보 2013년 기사는 금진항과 심곡항 사이 2km 남짓으로 설명합니다. 별도 입장료는 없고 별도 주차 공간도 마련되어 있지 않습니다. 모래시계공원의 주소도 '헌화로 990'이라서, 손님이 "헌화로가 어디까지냐"고 물으면 "정동진역 앞에서 시작해 해안을 따라 남북으로 이어지는 길"이라는 정도로 말하고, 정확한 구간은 확인 필요로 남깁니다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s3-7">자료끼리 어긋나는 사실</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">사실</th><th scope="col">자료 A</th><th scope="col">자료 B</th><th scope="col">본문에서 쓴 방식</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">드라마 방영 시작일</th><td>1995년 1월 9일(SBS 다시보기)</td><td>1995년 1월 10일(영문 위키백과 정보상자)</td><td>"1월 9일부터 2월 16일(자료에 따라 하루 차이)"</td></tr>
+        <tr><th scope="row">여객 재개일</th><td>1997년(디지털강릉문화대전)</td><td>1997년 3월 15일(영문 위키백과)</td><td>연도만 말함</td></tr>
+        <tr><th scope="row">모래시계 조성·가동</th><td>1999년 조성(디지털강릉문화대전)</td><td>2000년 1월 1일 가동(Korea Times 2007)</td><td>"1999년 조성, 2000년 1월 1일 가동"</td></tr>
+        <tr><th scope="row">썬크루즈 개장</th><td>2001년 12월(디지털강릉문화대전)</td><td>2002년(위키백과)</td><td>"2001년 12월, 2002년으로 적은 자료도 있음"</td></tr>
+        <tr><th scope="row">썬크루즈 높이</th><td>해안 약 60m 절벽 위(디지털강릉문화대전)</td><td>앞부분이 바다 위 약 100m(Korea Times 2007)</td><td>숫자 없이 "해안 언덕 위"</td></tr>
+        <tr><th scope="row">바다부채길 길이</th><td>3.01km(강릉관광개발공사)</td><td>2.86km(2017 보도), 2.8km(대문화대전)</td><td>"약 3km"</td></tr>
+        <tr><th scope="row">해안단구 나이</th><td>200만~250만 년(관광개발공사)</td><td>약 230만 년(일부 언론)</td><td>"200만 년이 넘는"</td></tr>
+        <tr><th scope="row">기네스 기록</th><td>"등재되었다"(여러 소개글)</td><td>"등재되어 있다고 주장된다"(영문 위키백과)</td><td>"기네스 기록으로 소개됩니다. 인증서는 직접 확인 못 함"</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-4"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">정동진은 "역에서 바다로, 바다에서 언덕으로, 언덕에서 절벽 길로" 걷는 순서가 자연스럽습니다. 정동진역에서 출발해 해변과 모래시계공원을 거쳐 정동항과 썬크루즈 언덕으로 가고, 바다부채길 정동매표소에서 심곡 쪽으로 걷는 일곱 곳입니다. 정차 지점마다 보이는 것 하나를 앞 절의 이야기에 묶었습니다. 실제 걷는 시간과 개방 구역은 출장 전에 다시 확인해야 합니다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">순서</th><th scope="col">정차 지점</th><th scope="col">대표 이야기</th><th scope="col">이어 갈 자료</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">①</th><td>정동진역 앞</td><td>1962년 개통, 석탄 수송에서 관광역으로</td><td>2절 전환점, 3절 이름</td></tr>
+        <tr><th scope="row">②</th><td>승강장과 소나무</td><td>드라마 「모래시계」와 3번 승강장</td><td>3절 드라마</td></tr>
+        <tr><th scope="row">③</th><td>정동진 해변</td><td>해돋이와 해맞이</td><td>3절 해돋이 명소</td></tr>
+        <tr><th scope="row">④</th><td>모래시계공원</td><td>1년 걸리는 모래시계</td><td>3절 해돋이 명소</td></tr>
+        <tr><th scope="row">⑤</th><td>정동항과 썬크루즈 언덕</td><td>배 모양 리조트와 해안단구 위의 개발</td><td>3절 해안단구</td></tr>
+        <tr><th scope="row">⑥</th><td>바다부채길 정동매표소</td><td>군 정찰로에서 탐방로로</td><td>3절 바다부채길</td></tr>
+        <tr><th scope="row">⑦</th><td>투구바위와 해안단구, 심곡 쪽 끝</td><td>해안단구의 암석과 설화, 헌화로</td><td>3절 해안단구, 헌화로</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s4-1">① 정동진역 앞 <span class="han">正東津驛 Jeongdongjin Station</span></h3>
+  <p class="col">역 건물은 붉은 기와지붕을 얹은 단층 건물이고, 파란 간판에 "정동진역 Jeongdongjin Station 正東津驛"이라고 적혀 있습니다. 역은 1962년 11월 6일 보통역으로 영업을 시작했고 같은 달 11일 역사가 준공되었습니다. 처음에는 인근 탄광의 석탄을 실어 나르는 영동선의 물류 거점이었고, 지금은 바다와 가장 가까운 역이라는 소개로 유명합니다. 기네스 세계 기록에 올랐다는 소개가 널리 퍼져 있지만 영문 위키백과는 "등재되어 있다고 주장된다"고 적습니다. 인증서를 직접 확인하지 못했으므로 "기네스 기록으로 소개됩니다"라고 말하는 것이 안전합니다. 한국어 위키백과는 신 역사 증축 공사가 2022년 2월 착공되어 2027년 완공 예정이라고 적습니다. 방문 시점에는 공사 때문에 건물 앞 모습이 달라져 있을 수 있습니다 <span class="tag">확인 필요</span>.</p>
+  <figure>
+    <img src="photos/jdj-station-front.jpg" width="1920" height="1280" loading="lazy" alt="붉은 기와지붕 위에 파란 정동진역 간판이 붙은 단층 역사. 출입구 왼쪽에 타일 벽화와 역 안내판, 출입구 앞에 맞이방과 셔틀버스 안내 표지가 서 있다">
+    <figcaption>정동진역 앞. 붉은 기와지붕의 단층 역사와 출입구 왼쪽의 타일 벽화입니다.
+      <span class="credit">사진: 최광모 · CC0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 붉은 기와지붕과 파란 역 간판, 출입구 옆 타일 벽화와 역 안내판, 맞이방과 셔틀버스 타는 곳을 알리는 표지.</li>
+    <li><strong>이어지는 이야기:</strong> 1962년 역 개통과 석탄 수송, 1996~1997년의 여객 중지와 재개(2절 연표), 이름의 뜻(3절 정동진이라는 이름).</li>
+    <li><strong>다음 자리로:</strong> "이 건물만 보면 평범한 시골역입니다. 이 문 안쪽 승강장에 서면 왜 이 역이 유명한지 바로 아십니다. 선로 옆이 바다입니다."</li>
+  </ul>
+
+  <h3 id="s4-2">② 승강장과 소나무 <span class="han">Platform</span></h3>
+  <p class="col">승강장은 머리 사진 장면입니다. 승강장 한쪽이 난간을 사이에 두고 바다와 닿아 있습니다. 1995년 드라마 「모래시계」를 촬영하며 바닷가 쪽에 3번 승강장이 추가되어 백사장으로 바로 나갈 수 있게 되었다고 합니다. 드라마에서 여주인공이 기차를 기다리던 승강장의 소나무는 '모래시계 소나무', '고현정 소나무'로 불립니다. 소나무의 정확한 위치와 현재 모습은 자료마다 서술이 달라 현장에서 확인해야 합니다 <span class="tag">확인 필요</span>.</p>
+  <figure class="portrait">
+    <img src="photos/jdj-station-sign.jpg" width="1440" height="1920" loading="lazy" alt="정동진 역명판. 한글 정동진, 영문 Jeongdongjin, 한자 正東津 아래 강릉과 묵호 방향 표시가 있고, 뒤로 파란 바다와 해변의 사람들이 보인다">
+    <figcaption>역명판 너머로 바로 바다와 해변이 이어집니다. 방향 표시는 강릉과 묵호입니다.
+      <span class="credit">사진: Wikiwater2020 · CC BY-SA 3.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 역명판 바로 뒤의 바다, 승강장과 바다 사이의 난간, 해변에서 올라오는 사람들(사진).</li>
+    <li><strong>이어지는 이야기:</strong> 1995년 방영과 3번 승강장 추가, 소나무에 붙은 별명(3절 드라마 「모래시계」). 1절 첫 장면이 여기서 다시 나옵니다.</li>
+    <li><strong>다음 자리로:</strong> "승강장에서 세 걸음이면 모래밭입니다. 이제 이 바다에서 해가 어떻게 올라오는지 보러 가겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-3">③ 정동진 해변 <span class="han">Jeongdongjin Beach</span></h3>
+  <p class="col">해변은 길이 약 250m, 백사장 면적 약 1만 3천㎡로 소개됩니다. 크기만 보면 작은 해변이지만 이 모래밭이 "해를 가장 먼저 맞는 곳"이라는 이름을 얻었습니다. 영문 자료에 따르면 새해 첫 해를 보는 사람이 많은 곳입니다. 2027년 1월 1일 일출 시각은 정동진 7시 39분, 강릉 7시 40분 안팎으로 소개되지만 정확한 값은 한국천문연구원 조회가 필요합니다 <span class="tag">확인 필요</span>. 정동진 해변에서 보면 오른쪽 위로 썬크루즈 리조트가 바다 쪽에 걸쳐 있는 모습이 사진에 자주 담깁니다.</p>
+  <figure>
+    <img src="photos/jdj-beach-sunrise.jpg" width="960" height="960" loading="lazy" alt="수평선 가까이 낮게 걸린 해와 바다에 비친 주황빛. 오른쪽 먼 곶 위에 배 모양 건물이 보이고 앞에는 파도와 모래밭이 있다">
+    <figcaption>수평선에 낮게 걸린 해. 오른쪽 곶 위에 배 모양 건물이 보입니다.
+      <span class="credit">사진: Sda516 · CC BY-SA 3.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 수평선과 바다 위의 빛, 오른쪽 곶 위의 배 모양 건물, 파도가 닿는 모래밭(사진).</li>
+    <li><strong>이어지는 이야기:</strong> 1997년 2월 해돋이 열차 이후 해돋이 명승지가 된 경위, 해마다 1월 1일 행사(2절 연표, 3절 해돋이 명소).</li>
+    <li><strong>다음 자리로:</strong> "바다 쪽에서 눈을 돌려 해변 뒤를 보십시오. 지름 8미터짜리 시계가 있습니다. 모래가 다 떨어지는 데 1년이 걸립니다."</li>
+  </ul>
+
+  <h3 id="s4-4">④ 모래시계공원 <span class="han">Sandglass Park</span></h3>
+  <p class="col">공원 주소는 강릉시 강동면 헌화로 990이며, 한국관광공사 영문 안내는 연중 24시간 개방, 무료로 적습니다 <span class="tag">확인 필요</span>. 강릉관광개발공사는 이곳이 2016년 한국관광공사 등이 선정한 열린관광지이고 밀레니엄 모래시계, 정동진시간박물관, 대형 해시계, 정동진해변, 해돋이축제, 열린바다 포토존으로 이루어져 있다고 소개합니다. 모래시계는 지름 8.06m, 폭 3.2m, 무게 40톤(모래 8톤)입니다. 둥근 몸체의 유리면에 12지상이 새겨져 있고 밑부분은 기차 레일 모양이며, 모래가 다 떨어지는 데 1년이 걸립니다. 매년 1월 1일 0시에 반 바퀴 돌려 위아래를 바꿉니다. 총사업비 12억 8천만 원으로 강릉시와 삼성전자가 조성했다는 보도는 2차 자료라 "알려져 있습니다"로 말합니다.</p>
+  <figure>
+    <img src="photos/jdj-hourglass.jpg" width="1920" height="1280" loading="lazy" alt="잔디밭 가운데 서 있는 큰 원통형 모래시계. 둥근 금속 몸체의 유리창 안에 모래가 모인 모습이 보이고, 뒤로 소나무와 언덕 위 배 모양 건물이 보인다">
+    <figcaption>모래시계공원의 대형 모래시계. 뒤 언덕 위에 썬크루즈 리조트가 보입니다.
+      <span class="credit">사진: 최광모 · CC0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 둥근 몸체의 큰 모래시계와 가운데 유리 속 모래, 뒤의 소나무와 언덕 위 배 모양 건물(사진).</li>
+    <li><strong>이어지는 이야기:</strong> 새천년 기념 조성과 2000년 1월 1일 가동, 해마다 1월 1일 0시의 회전식(3절 해돋이 명소). 드라마 제목과 같은 모래시계가 기념품 모양이 된 까닭(3절 드라마).</li>
+    <li><strong>다음 자리로:</strong> "이제 눈을 들어 저 언덕 위를 보십시오. 바다 위에 올라탄 듯한 하얀 배가 있습니다. 직접 가까이 가 보겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 정동항과 썬크루즈 언덕 <span class="han">Sun Cruise Resort &amp; Yacht</span></h3>
+  <p class="col">썬크루즈 리조트는 해안 언덕 위에 세운 육상 유람선 형태의 숙박 시설입니다. 디지털강릉문화대전은 2001년 12월 개장, 약 60m 절벽 위, 부지 127,273㎡, 연면적 23,471㎡로 적고, 위키백과는 2002년 개장과 길이 165m·높이 45m를 적습니다. 운영사는 처음에 열차를 활용한 카페와 숙박 시설로 시작했고 이후 리조트를 지었다고 합니다. 회전 스카이라운지, 요트클럽하우스, 조각공원 같은 시설이 소개됩니다. 조각공원 입장료는 5,000원이라는 검색 결과가 있으나 확인 전입니다 <span class="tag">확인 필요</span>. 다만 한국민족문화대백과는 해안단구 위에 들어선 숙박·위락시설로 경관이 훼손된다는 지적을 함께 적습니다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/jdj-suncruise.jpg" width="1920" height="1280" loading="lazy" alt="해안 숲 언덕 위에 올라앉은 하얀 유람선 모양의 건물. 아래 바닷가에는 호텔 건물과 모래밭, 물보라를 일으키며 가는 보트가 보인다">
+      <figcaption>바다 쪽에서 본 썬크루즈 리조트. 숲 언덕 위에 유람선 모양의 건물이 얹혀 있습니다.
+        <span class="credit">사진: parhessiastes · CC BY-SA 2.0</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/jdj-port.jpg" width="1920" height="1280" loading="lazy" alt="바다로 뻗은 보도 끝의 유리 건물 위에 돛대 여러 개를 세운 범선 모양 조형. 오른쪽 모래밭 위에 흰 요트 선착장 구조물이 있다">
+      <figcaption>정동항 쪽 요트 시설. 범선 모양 카페 건물과 선착장이 보입니다.
+        <span class="credit">사진: 최광모 · CC0</span></figcaption>
+    </figure>
+  </div>
+  <figure>
+    <img src="photos/jdj-seatrain.jpg" width="1920" height="1185" loading="lazy" alt="하천 다리 위를 지나는 빨간색과 흰색의 바다열차. 뒤로 해변과 시가지, 언덕 위의 유람선 모양 리조트와 왼쪽 바다의 범선 모양 건물이 보인다">
+    <figcaption>다리를 건너는 바다열차와 언덕 위의 리조트. 왼쪽 바다에 범선 모양 건물이 보입니다.
+      <span class="credit">사진: Kabelleger / David Gubler · CC BY-SA 3.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 언덕 위 유람선 모양의 건물, 아래 바닷가의 호텔 건물, 정동항 쪽 범선 모양 카페와 요트 선착장(사진).</li>
+    <li><strong>이어지는 이야기:</strong> 2001년 12월 개장과 드라마 이후의 관광 확장(2절 전환점), 해안단구 위 개발에 대한 지적(3절 해안단구).</li>
+    <li><strong>다음 자리로:</strong> "저 아래 바닷가 길이 바다부채길 입구입니다. 같은 절벽 아래인데 이번에는 파도 바로 옆을 걷습니다. 원래는 군인만 다니던 길입니다."</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 바다부채길 정동매표소 <span class="han">Jeongdongsimgok Badabuchae-gil</span></h3>
+  <p class="col">정동매표소에서 심곡매표소까지 약 3.01km 편도 길이고, 걷는 데 약 1시간이 걸린다고 소개됩니다. 하절기(4~10월)는 09:00~17:30, 동절기(11~3월)는 09:00~16:30이며, 매표는 마감 한 시간 전까지입니다. 개인 요금은 일반 5,000원, 청소년·군인 4,000원, 노인·어린이 3,000원이고 30인 이상 단체는 일반 4,500원입니다. 탐방로 안에는 화장실이 없어 매표소 근처 화장실을 이용해야 하고, 바닥이 철판인 구간이 있어 구두를 삼가라고 안내합니다. 풍랑주의보나 경보가 내리면 전면 통제되고, 일출·일몰 시각이나 군부대 작전 상황에 따라서도 운영이 바뀝니다 <span class="tag">확인 필요</span>.</p>
+  <figure>
+    <img src="photos/jdj-trail-gate.jpg" width="1920" height="1080" loading="lazy" alt="부채꼴 지붕에 정동심곡 바다부채길 환영 문구가 붙은 입구. 왼쪽에 매표소 건물, 오른쪽에 큰 바위벽과 바다부채길 종합안내 지도판, 안쪽으로 내려가는 보행로가 보인다">
+    <figcaption>바다부채길 정동 쪽 입구. 부채꼴 지붕과 오른쪽 종합안내 지도판, 안쪽으로 내려가는 길이 보입니다.
+      <span class="credit">사진: Dittwjfsdgkvkdjg · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 부채꼴 입구 지붕, 종합안내 지도판, 지층이 기운 바위벽(사진).</li>
+    <li><strong>이어지는 이야기:</strong> 정동·심곡 일대가 건국 이래 일반 개방이 없던 군 해안 경계 구역이었다는 점, 허가에 2년 걸린 일, 2016년 10월 임시 개방과 2017년 6월 정식 개통(3절 바다부채길).</li>
+    <li><strong>다음 자리로:</strong> "여기서 약 한 시간 걷습니다. 길 위의 바위는 모두 200만 년이 넘는 바다 지형입니다. 가장 먼저 투구를 쓴 장수 모양의 바위를 찾아보겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 투구바위와 해안단구, 심곡 쪽 끝 <span class="han">Helmet Rock, Coastal Terrace</span></h3>
+  <p class="col">투구바위는 투구를 쓴 장수를 닮았다고 해서 붙은 이름이고, 강릉관광개발공사 안내에는 고려 장수 강감찬과 길손을 해치던 육발이 호랑이 이야기가 함께 소개됩니다. 장군의 경고 편지를 받고 호랑이가 백두산으로 달아났다는 이야기입니다. 부채바위 곁에는 세 여신을 모신 서낭당이 있고, 부채바위 전망대와 심곡전망타워에서 길과 바다를 한눈에 봅니다. 한국민족문화대백과가 설명하는 해안단구는 해발 70~90m의 평평한 땅 위에 있고, 바다부채길은 그 아래 파도가 닿는 절벽 기슭을 지납니다. 그래서 길에서는 단구면이 아니라 단구가 만든 절벽의 암석을 보게 됩니다. 심곡 쪽 끝에서는 헌화로로 올라가고, 정동으로 돌아가려면 순환 시내버스를 타야 합니다(현금 요금 일반 1,700원이라는 안내) <span class="tag">확인 필요</span>.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/jdj-helmet-rock.jpg" width="1920" height="1280" loading="lazy" alt="바다 쪽으로 서 있는 갈색 바위 기둥. 꼭대기에 소나무가 자라고 옆모습이 사람 얼굴 같은 윤곽이다. 왼쪽에는 나무 데크 난간, 오른쪽은 파도가 치는 바다">
+      <figcaption>투구바위. 꼭대기의 소나무와 사람 얼굴 같은 옆모습이 보입니다.
+        <span class="credit">사진: 칼빈500 · CC BY-SA 3.0</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/jdj-terrace.jpg" width="800" height="558" loading="lazy" alt="안개 낀 해안 비탈. 붉은 갈색 암벽과 소나무 덤불 너머로 흐릿한 바다와 암석 해안이 내려다보인다">
+      <figcaption>정동진 해안단구 일대의 해안 비탈(국가유산청 제공 사진, 2015년).
+        <span class="credit">사진: 문화재청(현 국가유산청) · KOGL 제1유형</span></figcaption>
+    </figure>
+  </div>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 투구 쓴 얼굴 모양의 바위와 꼭대기 소나무, 기울어진 지층, 파도가 닿는 암석 해안(사진).</li>
+    <li><strong>이어지는 이야기:</strong> 200만 년이 넘는 해안단구의 형성(3절 해안단구), 투구바위·부채바위 설화(3절 바다부채길), 심곡에서 이어지는 헌화로와 수로부인 이야기(3절 헌화로).</li>
+    <li><strong>마무리 말:</strong> "정동진은 1962년에 석탄을 싣던 작은 역이었고, 드라마와 해돋이 열차가 이름을 알렸고, 군인만 걷던 절벽 길이 2017년에 열렸습니다. 여러분은 지금 그 세 시대를 한 번에 걸어오셨습니다."</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-5"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 "1962년에 문을 연 바닷가의 작은 역이 어떻게 해마다 새해 첫 해를 보려는 사람들이 몰리는 곳이 되었을까요?"에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 봅니다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>정동진역은 1962년 11월 6일 영동선에서 인근 탄광의 석탄을 싣던 역으로 문을 열었습니다. 석탄산업이 줄면서 마을은 쇠퇴했고 1996년 여객 취급이 잠시 멈췄다가 1997년 재개되었습니다. 1995년 드라마 「모래시계」가 큰 인기를 얻어 작은 역이 전국에 알려졌고, 촬영 중 바닷가 쪽 3번 승강장이 추가되었습니다. 1997년 2월 철도청 해돋이 열차가 운행되면서 새벽 해돋이를 보러 오는 사람이 늘어 1999년에는 연 200만 명이 찾는 곳이 되었다고 기록됩니다. 같은 해 새천년 기념으로 1년 걸리는 모래시계를 세워 해마다 1월 1일 0시에 돌리는 행사를 만들었습니다. 이후 해안단구 천연기념물 지정(2004), 썬크루즈 리조트(2001), 바다부채길(2017)이 볼거리를 더했습니다. (근거: 2절 연표, 3절 해돋이 명소가 된 경위)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>"뒤로 보이는 바다가 승강장 바로 앞까지 와 있습니다. 이곳이 정동진역입니다. 1962년에 석탄을 싣던 작은 역으로 문을 열었고, 한때 열차가 거의 서지 않을 만큼 한산했습니다. 그러다 1995년 드라마 한 편이 이 역을 전국에 알렸고, 새벽 해돋이 열차가 사람들을 실어 오면서 새해 첫 해를 보는 대표 장소가 되었습니다. 오늘은 역에서 바다로, 모래시계에서 절벽 길까지 그 이야기를 따라 걷겠습니다."</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어집니다.</p>
+  <div class="terms-box col">
+    <p>"정동진은 이름부터 방향을 말합니다. 한양 궁궐, 경복궁에서 정동쪽에 있는 바닷가라는 뜻입니다. <span class="tag">줄일 때 생략</span> 실제로 측량하면 서울 도봉산 동쪽에 가깝다는 지적도 있습니다.</p>
+    <p>정동진역은 1962년 11월 6일에 문을 열었습니다. 원래는 인근 탄광의 석탄을 싣던 영동선의 역이었습니다. 석탄산업이 줄면서 마을은 쇠퇴했고, 1990년대 초에는 열차가 거의 서지 않을 정도였다고 합니다. <span class="tag">줄일 때 생략</span> 1996년에는 여객 취급을 잠시 멈췄습니다.</p>
+    <p>변화는 1995년에 왔습니다. 드라마 「모래시계」가 60%대의 시청률을 기록했고, 이 작은 역이 주요 장면의 배경으로 알려지면서 전국의 관심이 모였습니다. <span class="tag">줄일 때 생략</span> 촬영 중에 바닷가 쪽 3번 승강장이 더해졌다고 합니다. 1997년 2월에는 해돋이 열차가 운행을 시작했고, 1999년에는 연 200만 명이 찾는 곳이 되었다고 기록됩니다.</p>
+    <p>그해 새천년 기념으로 세운 것이 공원의 큰 모래시계입니다. 모래가 다 떨어지는 데 정확히 1년이 걸리고, 해마다 1월 1일 0시에 반 바퀴 돌립니다. <span class="tag">줄일 때 생략</span> 지름 8미터, 무게 40톤이고 모래만 8톤입니다.</p>
+    <p>마지막으로 언덕 위의 배 모양 건물과 아래 절벽 길을 보십시오. 이 해안은 200만 년이 넘는 시간 동안 땅이 솟아 만들어진 해안단구이고, 천연기념물입니다. 절벽 길인 바다부채길은 오랫동안 군인만 다니던 곳을 2017년에 열었습니다. 개발의 흔적과 자연의 흔적이 함께 있는 곳이라는 점을 기억하며 걸으시기 바랍니다."</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답의 뼈대</th><th scope="col">꼬리 질문</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">정동진은 무슨 뜻인가요?</th><td>한양 경복궁에서 정동쪽 바닷가라는 뜻입니다.</td><td>정말 광화문에서 정동쪽인가요? 영문 자료는 서울 도봉산 동쪽에 가깝다고 지적합니다.</td><td>3절 이름</td></tr>
+        <tr><th scope="row">왜 이 작은 역이 유명한가요?</th><td>바다와 가장 가까운 역으로 소개되고, 1995년 드라마의 배경으로 알려졌습니다.</td><td>기네스 기록이 맞나요? 기록으로 소개되나 영문 위키백과는 "주장된다"고 씁니다. 인증서는 직접 확인하지 못했습니다.</td><td>4절 ①, 3절 표</td></tr>
+        <tr><th scope="row">드라마 「모래시계」는 어떤 내용인가요?</th><td>1995년 SBS 24부작. 1980년 광주 5·18과 이후 시기를 다룬 작품으로 60%대 시청률을 기록했습니다.</td><td>외국인 손님도 아는 드라마인가요? 한국에서 크게 알려진 드라마라 외국인은 모르는 경우가 많으니 "한국에서 유명해진 계기"로만 말합니다.</td><td>3절 드라마</td></tr>
+        <tr><th scope="row">승강장 소나무가 유명한가요?</th><td>'모래시계 소나무', '고현정 소나무'로 불립니다.</td><td>정확히 어느 나무인가요? 자료마다 서술이 달라 현장 확인이 필요합니다.</td><td>4절 ②</td></tr>
+        <tr><th scope="row">해돋이는 몇 시에 보나요?</th><td>1월 1일 기준 7시 39~40분 안팎으로 소개됩니다.</td><td>다른 계절은요? 한국천문연구원에서 날짜와 위치로 조회해야 합니다.</td><td>4절 ③</td></tr>
+        <tr><th scope="row">해돋이 열차는 아직 있나요?</th><td>1997년 2월에 시작했으나 지금은 운행하지 않는다는 서술이 있습니다.</td><td>지금은 어떻게 오나요? 부전~강릉 KTX-이음, 강릉~정동진 열차는 시각을 코레일에서 확인합니다.</td><td>2절, 6절</td></tr>
+        <tr><th scope="row">모래시계는 정말 1년이 걸리나요?</th><td>모래가 다 떨어지는 데 1년입니다. 해마다 1월 1일 0시에 반 바퀴 돌립니다.</td><td>얼마나 큰가요? 지름 8.06m, 무게 40톤, 모래 8톤입니다.</td><td>3절, 4절 ④</td></tr>
+        <tr><th scope="row">배 모양 건물은 무엇인가요?</th><td>썬크루즈 리조트입니다. 육상 유람선 형태의 숙박 시설이고 2001년 12월 개장했습니다.</td><td>정말 배인가요? 배 모양으로 지은 육상 건물입니다. 2002년 개장으로 적은 자료도 있습니다.</td><td>4절 ⑤</td></tr>
+        <tr><th scope="row">바다부채길은 어떤 길인가요?</th><td>정동항~심곡항 약 3km, 천연기념물 해안단구 지대를 걷는 편도 탐방로입니다.</td><td>왜 최근에야 열었나요? 군 해안 경계 구역이라 2017년 6월 1일에 정식 개통했습니다.</td><td>3절, 4절 ⑥</td></tr>
+        <tr><th scope="row">투구바위 이야기는 무엇인가요?</th><td>투구 쓴 장수를 닮은 바위로, 강감찬과 육발이 호랑이 설화가 전합니다.</td><td>역사적 사실인가요? 설화입니다. "전해진다"로 말합니다.</td><td>3절, 4절 ⑦</td></tr>
+        <tr><th scope="row">해안단구란 무엇인가요?</th><td>해안의 계단 모양 땅입니다. 바닷물이 깎은 평평한 면이 땅이 솟으며 드러나 만들어집니다.</td><td>몇 년 되었나요? 자료에 따라 200만~250만 년 전입니다.</td><td>3절 해안단구</td></tr>
+        <tr><th scope="row">헌화로는 무슨 뜻인가요?</th><td>향가 「헌화가」 설화에서 따온 이름입니다. 절벽 위 꽃을 노인이 바쳤다는 이야기입니다.</td><td>그 장소가 확실한가요? 삼척으로 보는 견해도 있어 "강릉 일대로 전한다"로 말합니다.</td><td>3절 헌화로</td></tr>
+        <tr><th scope="row">부산에서 어떻게 가나요?</th><td>2025년 12월 30일부터 동해선 KTX-이음이 부전~강릉을 평균 3시간 54분에 잇습니다.</td><td>정동진에도 서나요? 정차 시각은 코레일에서 확인합니다.</td><td>6절</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-5">부산 손님과 이을 때</h3>
+  <p class="col">부산 출발 손님에게는 이동 경로가 가장 좋은 연결 고리입니다. 2025년 12월 30일부터 동해선 KTX-이음이 부전에서 강릉까지 평균 3시간 54분에 달리고, 같은 동해안 철도의 남쪽 끝(부산)과 북쪽 끝(강릉 방면)이 한 노선으로 이어졌습니다. 지형 비교는 근거가 약하므로 하지 않습니다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-6"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">부산에서 가는 길</h3>
+  <p class="col">철도는 2025년 12월 30일 시작한 동해선 KTX-이음(부전~강릉)이 기준입니다. 세계일보 보도는 평균 3시간 54분, 기존 ITX-마음 5시간 4분과 비교해 약 1시간 10분 단축이라고 적고, 뉴스1은 3시간 50분 시대라고 표현합니다. 정동진 정차 열차와 시각은 자료에서 직접 확인하지 못했습니다. 단체라면 철도와 버스를 모두 비교해야 하고, 시간표와 요금은 코레일 공식 안내로 확인합니다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">수단</th><th scope="col">걸리는 시간</th><th scope="col">확인처</th><th scope="col">메모</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">KTX-이음 부전~강릉</th><td>평균 3시간 54분(2025년 12월 보도)</td><td>세계일보 2025-12-15, 코레일</td><td>운행 시작 2025년 12월 30일. 정동진 정차 여부 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">강릉~정동진 열차</th><td>약 15분으로 표시한 시간표 사이트가 있음</td><td>코레일, 시간표 사이트(2026-07 스냅샷)</td><td><span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">전세버스 부산~정동진</th><td><span class="tag">확인 필요</span></td><td>자료 없음. 운행사 일정</td><td>바다부채길은 편도이므로 버스를 심곡 쪽으로 보낼지 정해야 함</td></tr>
+        <tr><th scope="row">강릉 시내에서 정동진</th><td>시내에서 남쪽 약 18km(영문 자료)</td><td>영문 위키백과(2차)</td><td>시내 일정과 묶는 방법은 아래 별도 항목</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">예정 시간과 20분 단축</h3>
+  <p class="col">정동진 안에서만 쓰는 시간을 200분으로 가정합니다(이동 시간 제외). 일정이 밀려 20분을 줄여야 하는 경우를 함께 준비합니다. 시간 배분은 가정이며 현장에서 다시 잽니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">지점</th><th scope="col">예정 200분(가정)</th><th scope="col">20분 단축, 180분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">① 정동진역 앞, ② 승강장</th><td>30분. 기네스 소개, 개통과 쇠퇴, 드라마와 소나무</td><td>25분. 기네스 이야기와 쇠퇴 설명을 한 문장으로</td></tr>
+        <tr><th scope="row">③ 정동진 해변</th><td>20분. 해돋이 열차와 해맞이 이야기</td><td>15분. 사진 시간만 남김</td></tr>
+        <tr><th scope="row">④ 모래시계공원</th><td>30분. 모래시계 설명, 시간박물관은 밖에서 안내</td><td>25분. 모래시계만 보고 이동</td></tr>
+        <tr><th scope="row">⑤ 정동항과 썬크루즈 언덕</th><td>30분. 정동항 요트 시설과 리조트 외관</td><td>25분. 외관 사진 위주, 조각공원 입장은 하지 않음</td></tr>
+        <tr><th scope="row">⑥~⑦ 바다부채길</th><td>90분. 정동매표소에서 심곡까지 걷기 약 60분, 투구바위와 부채바위 설명, 사진 정차</td><td>90분. 줄이지 않음(편도 길이는 줄일 수 없음)</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>이름의 정동쪽 논란, 시청률 세부 수치, 모래시계 크기 수치, 썬크루즈 개장 연도 차이, 바다부채길 설화 중 하나</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">고를 이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">한국 드라마·대중문화</th><td>① ② ④</td><td>「모래시계」, 3번 승강장과 소나무, 기념품 속 모래시계, 해돋이 열차</td></tr>
+        <tr><th scope="row">자연·지질</th><td>⑥ ⑦</td><td>해안단구 형성, 평안 누층군, 투구바위, 파도가 깎은 절벽</td></tr>
+        <tr><th scope="row">사진·풍경</th><td>② ③ ⑤ ⑦</td><td>바다에 닿은 승강장, 해돋이, 언덕 위 배 모양 건물, 절벽 길</td></tr>
+        <tr><th scope="row">철도·교통</th><td>① ②</td><td>영동선 개통, 석탄 수송, 해돋이 열차, KTX-이음과 바다열차</td></tr>
+        <tr><th scope="row">설화·고전문학</th><td>⑦</td><td>투구바위 설화, 헌화가와 수로부인(『삼국유사』)</td></tr>
+        <tr><th scope="row">가족·어린이</th><td>③ ④ ⑤</td><td>모래시계 1년, 해변, 요트 시설. 바다부채길은 철판 바닥과 파도 때문에 연령과 신발 확인 필요</td></tr>
+        <tr><th scope="row">체력이 약한 손님</th><td>① ② ③ ④</td><td>바다부채길 대신 역과 해변, 모래시계공원 중심. 한 시간 걷기가 부담되면 정동 쪽 일부만 왕복하는 방안 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-4">하차·대기·재집결</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">상태</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">단체 버스 하차·주차</th><td>바다부채길 안내에 정동 제1주차장은 버스 전용 12대, 강동무료주차장은 승용차 115대·버스 15대라고 소개됩니다. 정동진해변 주차장은 승용차 200대</td><td><span class="tag">확인 필요</span> 2026-12-01 보도, 강릉관광개발공사</td></tr>
+        <tr><th scope="row">대기·재집결</th><td>찾기 쉬운 곳을 하나 정해 손님에게 사진으로 보여 줍니다. 후보: 정동진역 앞(사진 ①), 모래시계 앞</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">바다부채길 종점</th><td>걷기는 정동에서 심곡으로 한 방향이라 심곡에서 정동으로 돌아오는 방법(순환 시내버스 또는 버스 이동)을 미리 정해야 합니다</td><td><span class="tag">확인 필요</span> 심곡 쪽 버스 주차 가능 여부</td></tr>
+        <tr><th scope="row">탐방 인원 관리</th><td>매표는 마감 한 시간 전까지이므로 늦은 일정은 앞당겨야 합니다</td><td>강릉관광개발공사 안내</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-5">우천·혼잡·계절 대안</h3>
+  <ul class="col">
+    <li><strong>풍랑주의보·경보:</strong> 바다부채길은 전면 통제됩니다. 대체 일정으로 모래시계공원의 시간박물관, 강릉 시내 일정을 준비합니다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>비·눈:</strong> 철판 바닥이 미끄러울 수 있으므로 신발을 확인하고, 통제가 풀리지 않으면 ③ ④ ⑤ 중심으로 바꿉니다.</li>
+    <li><strong>새해 해맞이 기간:</strong> 12월 31일 밤~1월 1일 아침은 모래시계공원에 사람이 몰리고 회전식이 열립니다. 2026~2027년 행사는 강릉시(033-640-5130) 공지를 확인합니다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>일출 시각:</strong> 1월 1일 기준 7시 39~40분 안팎으로 소개되지만 날짜마다 다르니 한국천문연구원에서 조회합니다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>여름 성수기:</strong> 해변 이용객이 늘어 승강장과 해변 이동이 붐빌 수 있습니다. 자료는 없으니 현장에서 확인합니다.</li>
+  </ul>
+
+  <h3 id="s6-6">화장실·식사</h3>
+  <ul class="col">
+    <li>바다부채길 탐방로 안에는 화장실이 없어 정동·심곡 매표소 근처 화장실을 이용합니다.</li>
+    <li>모래시계공원에는 화장실이 있다고 영문 안내에 나옵니다.</li>
+    <li>역 바로 뒤에 아침 일찍 여는 순두부 식당이 있다고 한 여행 기사가 소개합니다. 단체 식사 가능 여부는 확인 전입니다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-7">강릉 시내와 묶는 일정</h3>
+  <p class="col">강릉 시내(오죽헌, 경포, 안목 커피거리)는 별도 페이지(교육자료 gangneung)에서 다룹니다. 정동진은 시내에서 남쪽 약 18km이므로 오전에 정동진, 오후에 시내를 묶거나 새벽 해돋이를 정동진에서 보고 시내로 올라오는 방식이 가능합니다. 구체적인 이동 시간과 순서는 확인 후 정합니다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s6-8">운영시간·휴무·요금·예약</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">바다부채길 운영시간</th><td>하절기(4~10월) 09:00~17:30, 동절기(11~3월) 09:00~16:30. 매표는 마감 한 시간 전까지. 천재지변, 일출·일몰, 군부대 작전에 따라 변경</td><td>강릉관광개발공사 관람안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">바다부채길 주말 조기 개장</th><td>2026년 11월 1일~12월 31일 주말 08:00 개장이라는 보도</td><td>월드뉴스와이어 계열 여행 기사 2026-12-01. 공식 확인 전 <span class="tag">확인 필요</span></td><td>2026-12-10</td></tr>
+        <tr><th scope="row">바다부채길 요금</th><td>개인 일반 5,000원, 청소년·군인 4,000원, 노인·어린이 3,000원. 30인 이상 단체 4,500·3,500·2,500원. 장애인, 국가유공자, 보호자 동반 영유아 등 무료</td><td>강릉관광개발공사 관람안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">바다부채길 통제</th><td>풍랑주의보·경보 때 전면 통제. 보수공사 등으로 구간이 막힐 수 있음 <span class="tag">확인 필요</span></td><td>강릉관광개발공사, 매표소(정동 033-641-9444, 심곡 033-641-9445)</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">모래시계공원</th><td>연중 24시간 개방, 무료(영문 안내). 관리사무소 033-640-4533 <span class="tag">확인 필요</span></td><td>한국관광공사 영문 안내, 강릉관광개발공사</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">정동진시간박물관</th><td>운영시간·요금 <span class="tag">확인 필요</span></td><td>모래시계공원 관리사무소</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">썬크루즈 조각공원</th><td>입장료 5,000원이라는 검색 결과 <span class="tag">확인 필요</span></td><td>썬크루즈 리조트(033-610-7000)</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">정동진역 열차·KTX-이음 정차</th><td>정차 열차와 시각 <span class="tag">확인 필요</span></td><td>코레일</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">정동진역 레일바이크</th><td>역에서 출발해 모래시계공원을 거치는 코스가 있다고 소개됨. 운행·요금 <span class="tag">확인 필요</span></td><td>해당 운영 업체</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">해맞이 행사</th><td>2025-12-31~2026-01-01은 경포해변과 정동진 모래시계공원. 2026-12-31~2027-01-01 행사 <span class="tag">확인 필요</span></td><td>강릉시 033-640-5130, 한국관광공사 행사 정보</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">헌화로</th><td>연중 상시 개방, 입장료 없음, 별도 주차 공간 없음. 문의 강릉시종합관광안내소 033-640-4531 <span class="tag">확인 필요</span></td><td>월드뉴스와이어 계열 여행 기사 2026-12-02</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">심곡 순환 시내버스</th><td>현금 일반 1,700원이라는 안내 <span class="tag">확인 필요</span></td><td>2026-12-01 보도, 강릉시 버스 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">예약</th><td>단체 입장 사전 예약 필요 여부 <span class="tag">확인 필요</span></td><td>강릉관광개발공사</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-7"><span class="num">7</span>영어 용어</h2>
+  <p class="col">공식 영문 명칭이 확인된 것(한국관광공사 영문 안내의 Sandglass Park, Commons 분류명의 Sun Cruise Resort &amp; Yacht, Jeongdongsimgok Badabuchae 등)은 그대로 썼고, 일반 용어는 설명용 번역입니다.</p>
+  <h3 id="s7-1">정동진 일대</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>정동진</td><td>Jeongdongjin</td></tr>
+        <tr><td>정동진역</td><td>Jeongdongjin Station</td></tr>
+        <tr><td>영동선</td><td>Yeongdong Line</td></tr>
+        <tr><td>승강장</td><td>platform</td></tr>
+        <tr><td>해돋이 열차</td><td>sunrise train</td></tr>
+        <tr><td>바다열차</td><td>Sea Train</td></tr>
+        <tr><td>KTX-이음</td><td>KTX-Eum</td></tr>
+        <tr><td>해돋이</td><td>sunrise</td></tr>
+        <tr><td>해맞이</td><td>New Year's sunrise viewing</td></tr>
+        <tr><td>모래시계공원</td><td>Sandglass Park</td></tr>
+        <tr><td>모래시계</td><td>sandglass (hourglass)</td></tr>
+        <tr><td>시간박물관</td><td>Time Museum <span class="tag">확인 필요</span></td></tr>
+        <tr><td>썬크루즈 리조트</td><td>Sun Cruise Resort &amp; Yacht</td></tr>
+        <tr><td>요트</td><td>yacht</td></tr>
+        <tr><td>정동진 해변</td><td>Jeongdongjin Beach</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-2">지형과 자연</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>해안단구</td><td>coastal terrace</td></tr>
+        <tr><td>단구면</td><td>terrace surface</td></tr>
+        <tr><td>해식애</td><td>sea cliff</td></tr>
+        <tr><td>융기</td><td>uplift</td></tr>
+        <tr><td>간빙기</td><td>interglacial period</td></tr>
+        <tr><td>빙기</td><td>glacial period</td></tr>
+        <tr><td>천연기념물</td><td>Natural Monument</td></tr>
+        <tr><td>평안 누층군</td><td>Pyeongan Supergroup</td></tr>
+        <tr><td>함백산층</td><td>Hambaeksan Formation</td></tr>
+        <tr><td>습곡</td><td>fold</td></tr>
+        <tr><td>몽돌</td><td>rounded pebbles</td></tr>
+        <tr><td>정동심곡 바다부채길</td><td>Jeongdongsimgok Badabuchae-gil (Sea Fan Road)</td></tr>
+        <tr><td>투구바위</td><td>Helmet Rock</td></tr>
+        <tr><td>부채바위</td><td>Fan Rock</td></tr>
+        <tr><td>헌화로</td><td>Heonhwa-ro</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-3">드라마·역사·설화</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>모래시계(드라마)</td><td>Sandglass (TV series)</td></tr>
+        <tr><td>광주 민주화운동</td><td>Gwangju Democratization Movement</td></tr>
+        <tr><td>『삼국유사』</td><td>Samguk Yusa</td></tr>
+        <tr><td>수로부인</td><td>Lady Suro</td></tr>
+        <tr><td>향가</td><td>hyangga (Silla-era vernacular poem)</td></tr>
+        <tr><td>헌화가</td><td>Heonhwaga, song of the flower offering</td></tr>
+        <tr><td>서낭당</td><td>seonangdang (village guardian shrine)</td></tr>
+        <tr><td>강감찬</td><td>Gang Gam-chan</td></tr>
+        <tr><td>석탄</td><td>coal</td></tr>
+        <tr><td>군 경계 구역</td><td>military patrol zone</td></tr>
+        <tr><td>열린관광지</td><td>barrier-free tourist destination</td></tr>
+        <tr><td>공공누리 제1유형</td><td>KOGL Type 1</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-8"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 봅니다.</p>
+  <details class="col">
+    <summary>1. 정동진이라는 이름은 어떤 뜻이며, 자료는 어떤 단서를 붙이나요?</summary>
+    <p>조선시대 한양 경복궁에서 정동쪽에 있는 바닷가라는 뜻이고, 마을에 나루가 있어 '진'이 붙었다고 설명합니다. 영문 위키백과는 측량하면 서울 도봉산 동쪽에 해당한다고 지적합니다. (근거: 3절 정동진이라는 이름)</p>
+  </details>
+  <details class="col">
+    <summary>2. 정동진역의 개통일과 한때의 쇠퇴 과정은?</summary>
+    <p>1962년 11월 6일 영동선 보통역으로 문을 열었고 같은 달 11일 역사가 준공되었습니다. 인근 탄광의 석탄을 실었으나 석탄산업 합리화로 마을이 쇠퇴해 1990년대 초에는 열차가 거의 서지 않았고, 1996년 여객 취급을 잠시 중지했다가 1997년 재개했습니다. (근거: 2절 전환점과 연표)</p>
+  </details>
+  <details class="col">
+    <summary>3. 드라마 「모래시계」의 방영 기간과 정동진역에 남긴 흔적은?</summary>
+    <p>SBS에서 1995년 1월 9일부터 2월 16일까지 24부작으로 방영되었고(시작일을 1월 10일로 적은 자료도 있음), 서울 기준 최고 시청률은 64.5%로 기록됩니다. 촬영 중 바닷가 쪽 3번 승강장이 추가되었고, 승강장의 소나무가 '모래시계 소나무', '고현정 소나무'로 불립니다. (근거: 3절 드라마 「모래시계」, 4절 ②)</p>
+  </details>
+  <details class="col">
+    <summary>4. 정동진이 해돋이 명소가 된 경위를 연도 순으로 말해 보세요.</summary>
+    <p>1995년 드라마로 전국에 알려졌고, 1997년 2월 철도청 해돋이 열차가 운행을 시작했으며, 1999년에는 연 200만 명이 찾는 곳이 되었다고 기록됩니다. 같은 해 새천년 기념 모래시계를 조성했고 2000년 1월 1일 가동했습니다. (근거: 2절 연표, 3절 해돋이 명소가 된 경위)</p>
+  </details>
+  <details class="col">
+    <summary>5. 모래시계공원의 모래시계는 얼마나 크고, 어떻게 쓰이나요?</summary>
+    <p>지름 8.06m, 폭 3.2m, 무게 40톤이고 모래만 8톤입니다. 모래가 다 떨어지는 데 1년이 걸리며 해마다 1월 1일 0시에 반 바퀴 돌립니다. 유리면에 12지상이 새겨지고 밑부분은 기차 레일 모양입니다. (근거: 3절 해돋이 명소가 된 경위, 4절 ④)</p>
+  </details>
+  <details class="col">
+    <summary>6. 정동진 해안단구는 어떻게 만들어졌고 언제 지정되었나요?</summary>
+    <p>간빙기에 파도가 깎은 평평한 면이 빙기에 해수면이 내려가며 드러나고, 땅이 천천히 솟으면서 이 과정이 반복되어 계단이 쌓였습니다. 자료에 따라 약 200만~250만 년 전의 일이라고 하고, 2004년 4월 9일 천연기념물로 지정되었습니다. (근거: 3절 해안단구)</p>
+  </details>
+  <details class="col">
+    <summary>7. 바다부채길이 열리기까지의 경위와 지금의 운영 기준은?</summary>
+    <p>정동·심곡 일대는 군 해안 경계 구역이라 개방된 적이 없었고, 2012년 5월 국토교통부 공모에 선정되어 허가에 2년이 걸렸습니다. 2016년 10월 17일 임시 개방, 2017년 6월 1일 정식 개통했고, 지금은 하절기 09:00~17:30, 동절기 09:00~16:30(매표는 한 시간 전까지)이며 풍랑주의보에는 통제됩니다. (근거: 3절 바다부채길, 6절 운영 정보 표)</p>
+  </details>
+  <details class="col">
+    <summary>8. 헌화로의 이름이 나온 이야기와 그것을 말할 때의 조심점은?</summary>
+    <p>신라 순정공이 강릉 태수로 가던 길에 수로부인이 절벽 위 철쭉을 원하자 소를 끌던 노인이 꽃을 꺾어 바치며 노래했다는 『삼국유사』 이야기입니다. 장소를 삼척으로 보는 견해도 있어 "강릉 해안 일대로 전한다"고 말합니다. (근거: 3절 헌화로와 수로부인 이야기)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-9"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">조사 방법</h3>
+  <p class="col">본문은 2026년 12월 10일에 한국민족문화대백과, 디지털강릉문화대전, 강릉관광개발공사, 한국관광공사, 언론 보도를 열람해 쓴 것입니다. 주장별 근거와 자료끼리 어긋나는 숫자는 같은 폴더의 research-notes.md에 정리했습니다. 위키백과는 2차 자료라 표에 "(2차)"로 적었고, 직접 열람하지 못한 국가유산포털은 확인 필요로 남겼습니다.</p>
+
+  <h3 id="s9-2">참고 자료</h3>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">자료</th><th scope="col">내용</th><th scope="col">URL</th></tr></thead>
+      <tbody>
+        <tr><td>한국민족문화대백과, 정동진</td><td>이름의 뜻, 천연기념물 지정, 해안단구 지형과 형성 과정, 난개발 지적</td><td><a href="https://encykorea.aks.ac.kr/Article/E0068834">encykorea.aks.ac.kr E0068834</a></td></tr>
+        <tr><td>디지털강릉문화대전, 정동진역</td><td>개통, 여객 중지와 재개, 드라마와 3번 승강장, 해돋이 열차, KTX 정차</td><td><a href="https://www.grandculture.net/gangneung/search/GC00303122">grandculture.net GC00303122</a></td></tr>
+        <tr><td>디지털강릉문화대전, 정동진리</td><td>정동·정동진 이름의 풀이, 마을 형성</td><td><a href="https://www.grandculture.net/gangneung/search/GC00303115">grandculture.net GC00303115</a></td></tr>
+        <tr><td>디지털강릉문화대전, 정동진 해변</td><td>해변 규모, 모래시계 소개, 해돋이 열차, 바다부채길</td><td><a href="https://www.grandculture.net/gangneung/search/GC00303125">grandculture.net GC00303125</a></td></tr>
+        <tr><td>디지털강릉문화대전, 썬크루즈 리조트</td><td>2001년 12월 개장, 규모, 시설</td><td><a href="https://www.grandculture.net/gangneung/toc/GC00306080">grandculture.net GC00306080</a></td></tr>
+        <tr><td>강릉관광개발공사, 바다부채길 관람안내</td><td>길이, 운영시간, 요금, 천연기념물 제437호, 유의사항</td><td><a href="https://gtdc.or.kr/searoad/buchae_intro.html">gtdc.or.kr/searoad/buchae_intro.html</a></td></tr>
+        <tr><td>강릉관광개발공사, 바다부채길 코스명소</td><td>몽돌해변, 투구바위, 부채바위, 전망대 설명과 설화</td><td><a href="https://gtdc.or.kr/searoad/buchae_attraction.html">gtdc.or.kr/searoad/buchae_attraction.html</a></td></tr>
+        <tr><td>강릉관광개발공사, 모래시계공원 소개</td><td>열린관광지, 공원 구성, 주소, 문의</td><td><a href="https://gtdc.or.kr/opentour/dzdocument.php?xch=intro&amp;xid=opentour_infor">gtdc.or.kr opentour_infor</a></td></tr>
+        <tr><td>한국관광공사 영문, Sandglass Park</td><td>주소, 24시간 개방, 무료, 편의시설</td><td><a href="https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=75452">english.visitkorea.or.kr 75452</a></td></tr>
+        <tr><td>서울신문 2017-06-01, 강릉 바다부채길 정식 개통</td><td>정식 개통일, 길이 2.86km, 사업비, 허가 2년, 방문객</td><td><a href="https://m.go.seoul.co.kr/news/2017/06/01/20170601014016">m.go.seoul.co.kr 20170601014016</a></td></tr>
+        <tr><td>서울신문 2016-11-07, 바다부채길 개방</td><td>임시 개방(10월 17일), 군 경계 정찰로</td><td><a href="https://m.go.seoul.co.kr/news/2016/11/07/20161107500100">m.go.seoul.co.kr 20161107500100</a></td></tr>
+        <tr><td>향토문화전자대전 계열 위키, 강릉 정동진 해안단구</td><td>지정일, 해발, 폭·길이, 형성 시기</td><td><a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/강릉_정동진_해안단구">dh.aks.ac.kr 정동진 해안단구</a></td></tr>
+        <tr><td>Korea Times 2007-06, Jeongdongjin: Romantic Place on East Coast</td><td>모래시계 가동(2000년 1월 1일), 썬크루즈 소개</td><td><a href="https://koreatimes.co.kr/www/news/art/2007/06/144_4321.html">koreatimes.co.kr 144_4321</a></td></tr>
+        <tr><td>영어 위키백과 Sandglass (TV series) (2차)</td><td>방영 기간, 시청률, 광주 소재, 출연</td><td><a href="https://en.wikipedia.org/wiki/Sandglass_(TV_series)">en.wikipedia.org Sandglass</a></td></tr>
+        <tr><td>영어 위키백과 Jeongdongjin station (2차)</td><td>개통, 여객 중지·재개, 기네스 주장, 일출 열차, 바다열차</td><td><a href="https://en.wikipedia.org/wiki/Jeongdongjin_station">en.wikipedia.org Jeongdongjin_station</a></td></tr>
+        <tr><td>한국어 위키백과 정동진역·정동심곡 바다부채길 (2차)</td><td>승강장 구조, 거리, 증축 계획, 부채길 지형과 이름</td><td><a href="https://ko.wikipedia.org/wiki/정동진역">ko.wikipedia.org 정동진역</a></td></tr>
+        <tr><td>위키트리 2026-05-12, 정동진역 소개</td><td>소나무 별명, 석탄 수송, 부전~강릉 열차 안내</td><td><a href="https://www.wikitree.co.kr/articles/1136174">wikitree.co.kr 1136174</a></td></tr>
+        <tr><td>세계일보 2025-12-15, KTX-이음 부전~강릉</td><td>운행 시작일, 평균 3시간 54분</td><td><a href="https://www.segye.com/newsView/20251215515034">segye.com 20251215515034</a></td></tr>
+        <tr><td>월드뉴스와이어 계열 여행 기사 2026-12-01, 바다부채길</td><td>주말 조기 개장, 주차, 귀환 버스</td><td><a href="https://www.news-wa.com/amp/travel/tour-korea/2026/12/01/20261201500036">news-wa.com 20261201500036</a></td></tr>
+        <tr><td>월드뉴스와이어 계열 여행 기사 2026-12-02, 헌화로</td><td>헌화가 설화, 헌화로 구간, 문의</td><td><a href="https://www.news-wa.com/amp/travel/tour-korea/2026/12/02/20261202500020">news-wa.com 20261202500020</a></td></tr>
+        <tr><td>월드뉴스와이어 계열 여행 기사 2026-11-23, 2027년 일출</td><td>정동진·강릉 일출 시각</td><td><a href="https://www.news-wa.com/amp/travel/tour-info/2026/11/23/20261123500036">news-wa.com 20261123500036</a></td></tr>
+        <tr><td>서울신문 1995-02-24, 모래시계의 사회적 영향 토론회</td><td>드라마 폭력성 논란</td><td><a href="https://www.seoul.co.kr/news/1995/02/24/19950224010002">seoul.co.kr 19950224010002</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-3">운영 정보</h3>
+  <p class="col">운영 정보 확인일: 2026-12-10. 6절의 운영시간·요금·예약은 강릉관광개발공사 안내와 한국관광공사 영문 안내에서 확인한 것만 적었고, 공식 확인을 못 한 것은 '확인 필요'로 두었습니다. 방문 전에 강릉관광개발공사와 코레일의 공식 안내로 다시 확인합니다.</p>
+
+  <h3 id="s9-4">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 작가와 조건을 표시합니다. 파일별 원본 주소와 해시는 photo-sources.json에 있습니다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">작가</th><th scope="col">이용조건</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><td>정동진역 승강장(머리 사진)</td><td>Rsa</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>정동진역 앞</td><td>최광모</td><td>CC0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>정동진 역명판</td><td>Wikiwater2020</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>수평선에 낮게 걸린 해와 정동진 해변</td><td>Sda516</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>모래시계공원의 대형 모래시계</td><td>최광모</td><td>CC0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>썬크루즈 리조트</td><td>parhessiastes</td><td>CC BY-SA 2.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>정동항 요트 시설</td><td>최광모</td><td>CC0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>바다열차와 썬크루즈 리조트</td><td>Kabelleger / David Gubler</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>2006년의 정동진 전경</td><td>Masterhatch</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>바다부채길 정동 쪽 입구</td><td>Dittwjfsdgkvkdjg</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>투구바위</td><td>칼빈500</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>정동진 해안단구 일대 해안 비탈</td><td>문화재청(현 국가유산청)</td><td>KOGL 제1유형</td><td>Wikimedia Commons</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 강릉 정동진</footer>
+
+</div>
+</div>
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
+</body>
+</html>

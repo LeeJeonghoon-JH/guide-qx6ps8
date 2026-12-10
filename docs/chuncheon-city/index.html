@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="chuncheon-city">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxh1c3td">
+<script src="../app/data.js?v=mxh1c3td" defer></script>
+<script src="../app/app.js?v=mxh1c3td" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>춘천 시내 해설 · 출장 전 공부용</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+.toc .toc-title { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; font-weight: 700; }
+h4 { font-family: var(--font-head); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; margin: 0.5rem 0 0; }
+.note h4 { margin: 0; }
+details { border-top: 1px solid var(--line); padding-block: 0.6rem; }
+details summary { cursor: pointer; font-weight: 700; }
+details p { margin-top: 0.5rem; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media print { details { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">춘천 시내</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="chuncheon-city">
+  <div class="g-hero"><img src="photos/soyang-skywalk-c.jpg" alt=""></div>
+  <h1 class="g-q long">춘천의 호수는 대부분 댐이 만든 물인데, 이 도시는 어떻게 &quot;호반의 도시&quot;로 불리게 되었을까요?</h1>
+  <p class="g-lede">머리 사진에서 둥근 유리 바닥 너머, 물 위 받침돌에 서 있는 쏘가리 조각상을 보십시오. 그 뒤로 강 건너 아파트와 낮은 산이 펼쳐집니다. 사진 속 물은 소양강 하류이고, 이 물길은 위쪽의 소양강댐과 아래쪽의 의암호로 이어집니다. 춘천 사람들이 &quot;호반의 도시&quot;라고 부르는 풍경의 한 장면입니다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>춘천의 호수는 모두 댐이 만든 호수입니다.</span></summary><p>춘천댐 1965년, 의암댐 1967년, 소양강댐 1973년에 완공되어 소양호·의암호·춘천호가 생겼습니다. 소양강댐은 높이 123m, 길이 530m의 사력댐입니다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>닭갈비는 1960년대 춘천에서 돼지고기 대신 닭으로 만든 &quot;닭불고기&quot;에서 시작했다고 전합니다.</span></summary><p>처음에는 숯불에 구웠고 뒤에 철판 볶음으로 바뀌었습니다. 이름과 달리 갈비뼈는 쓰지 않습니다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>막국수는 메밀로 만든 춘천의 대표 국수입니다.</span></summary><p>메밀 가루와 밀가루를 섞어 뽑고, 육수를 부으면 물막국수, 양념에 비비면 비빔막국수입니다. 메밀 알레르기 손님은 먹을 수 없습니다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>「소양강 처녀」는 반야월이 노랫말을 쓰고 이호가 곡을 붙인 노래입니다.</span></summary><p>소양강 변에 2005년 처녀상이 섰고, 2016년 7월 1일 소양강 스카이워크가 열렸습니다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>「겨울연가」는 2002년 1월 KBS2에서 방송을 시작했습니다.</span></summary><p>2003년 NHK 위성채널, 2004년 NHK 종합채널에서 방송되며 일본 한류의 큰 계기가 되었고, 춘천이 외국인 관광지로 알려졌습니다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">강원 · 춘천</p>
+  <h1>춘천 시내</h1>
+  <p class="lede">댐이 만든 호수 위에 놓인 도시. 닭갈비와 막국수, 「겨울연가」, 소양강 처녀 이야기로 하루 코스를 엮는 춘천 시내</p>
+  <figure>
+    <img src="photos/soyang-skywalk-c.jpg" width="1920" height="1440" alt="소양강 스카이워크 끝의 둥근 광장. 유리를 깐 원형 바닥 너머 물 위에 물고기 조각상이 서 있고 강 건너 춘천 시가지와 산이 보인다">
+    <figcaption>소양강 스카이워크 끝의 원형 광장과 물 위의 쏘가리 조각상. 둥근 유리 바닥 너머로 강 건너 시가지가 보입니다.
+      <span class="credit">사진: Youngjin · CC BY-SA 4.0</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <p class="toc-title">차례</p>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인 필요</span> 표시는 자료마다 다르거나 방문 전에 공식 안내로 다시 확인해야 하는 내용입니다. 근거는 9절에 있습니다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-1"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  
+  <p class="col">이 장을 다 읽으면 이 질문에 "1960~70년대에 댐 세 개가 차례로 생겼고, 그 물가에 음식과 드라마와 노래가 쌓였다"는 줄기로 답할 수 있습니다. 답은 5절에서 직접 말해 봅니다. 남이섬은 별도 자료가 있으므로 이 장에서는 다루지 않고, 6절에서 묶는 방법만 짧게 적습니다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">춘천은 강원특별자치도의 도청이 있는 도시이고, 서울에서 동쪽으로 기차로 한 시간 남짓 걸리는 가까운 호수 도시입니다. 북한강과 소양강이 만나는 분지에 시가지가 들어앉아 있고, 소양호·의암호·춘천호 세 호수가 도시를 감쌉니다. 외국인 손님이 춘천을 아는 길은 대체로 세 갈래입니다. 하나는 2002년 방송된 드라마 「겨울연가」, 둘째는 닭갈비와 막국수 같은 음식, 셋째는 소양강 스카이워크와 호수 케이블카 같은 호수 전망 시설입니다. 그래서 춘천 시내 해설은 건물 하나하나를 설명하기보다 "물, 음식, 이야기" 세 줄기를 하루 동선에 나눠 심는 방식이 잘 맞습니다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>강원특별자치도 춘천시. 북한강과 소양강이 만나는 분지</td></tr>
+        <tr><th scope="row">성격</th><td>강원특별자치도청 소재지. 소양호·의암호·춘천호가 있어 "호반의 도시"로 불림</td></tr>
+        <tr><th scope="row">면적</th><td>약 1,116㎢. 같은 문서의 행정구역 표 합계는 1,163㎢로 서로 어긋나 자료에 따라 다름 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">인구</th><td>2025년 기준 약 28만 5천 명(위키백과, 2차). 1965년 약 19만 2천 명</td></tr>
+        <tr><th scope="row">시 승격</th><td>1949년 춘천시. 1995년 춘천군과 합쳐 도농복합시</td></tr>
+        <tr><th scope="row">대표 먹거리</th><td>닭갈비, 막국수. 매년 여름 막국수닭갈비축제가 열림</td></tr>
+        <tr><th scope="row">오는 길</th><td>서울 청량리에서 ITX-청춘으로 약 1시간(2차 자료). 부산 출발 시간은 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-2"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">춘천은 천 년이 넘는 고을이지만 지금의 "호수와 음식과 한류의 도시"는 1960년대 이후에 만들어졌습니다. 먼저 여섯 전환점을 보고, 연표와 시대별 이야기로 넘어갑니다. 한 사건을 깊게 다룬 이야기는 3절에 있습니다.</p>
+
+  <h3 id="s2-1">전환점</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">전환점</th><th scope="col">무엇이</th><th scope="col">왜</th><th scope="col">지금 남은 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1413~1415 춘천과 도호부</th><td>이름이 "춘천"으로 정해지고 도호부가 됨</td><td>태종 때 전국 고을 이름과 등급을 정비한 흐름 속에서 바뀐 것으로 전함 <span class="tag">확인 필요</span></td><td>춘천이라는 지명, 봉의산 아래 옛 읍치</td></tr>
+        <tr><th scope="row">1950 춘천전투</th><td>6·25 개전 직후 국군 6사단 7연대가 북한군 2사단을 막아 섬</td><td>북한이 서울을 점령한 뒤 국군 주력을 포위하려던 계획을 늦추기 위해</td><td>소양강변·봉의산 일대의 전적, 시내 곳곳의 기념비</td></tr>
+        <tr><th scope="row">1965~1973 댐</th><td>춘천댐, 의암댐, 소양강댐이 차례로 완공</td><td>발전과 홍수 조절, 수도권 물 공급이 목적</td><td>소양호, 의암호, 춘천호. 지금의 호수 풍경과 유람선</td></tr>
+        <tr><th scope="row">1960~1970년대 닭갈비와 막국수</th><td>닭불고기가 명동 골목의 닭갈비로, 막국수가 일 년 내내 먹는 음식으로 자리 잡음</td><td>값싸고 양이 많아 대학생과 군인이 즐겨 찾았고, 댐과 철도로 관광객이 늘어남</td><td>명동 닭갈비골목, 막국수집, 매년 여름 축제</td></tr>
+        <tr><th scope="row">2002 「겨울연가」</th><td>춘천이 드라마 촬영지로 해외에 알려짐</td><td>2003~2004년 일본 NHK 방영 뒤 일본인 관광객이 몰림</td><td>명동거리와 남이섬 등 촬영지 이야기, 외국인 관광 안내판</td></tr>
+        <tr><th scope="row">2016~2022 호수 관광 시설</th><td>소양강 스카이워크(2016), 삼악산 호수케이블카(2021), 레고랜드(2022)</td><td>호수를 "걸어서, 매달려서, 놀면서" 즐기는 관광으로 확장</td><td>유리 바닥 보행교, 3.61km 케이블카, 하중도 테마파크</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-2">연표</h3>
+  <p class="col"><span class="tag">줄기</span>는 해설의 줄기로 삼을 사건입니다. 지명 변천은 위키백과(2차)를 따랐으므로 연도를 말할 때는 "전해집니다"를 붙입니다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">옛 고을 춘천</th></tr>
+        <tr><td class="year">637</td><td>신라 선덕여왕 6년, 우수주가 됨. 이후 수약주, 삭주, 광해주 등으로 이름이 바뀜</td></tr>
+        <tr><td class="year">940</td><td>고려 태조 23년, 춘주로 불림</td></tr>
+        <tr><td class="year">1413</td><td>태종 13년, 춘천으로 고쳐 군이 됨</td></tr>
+        <tr><td class="year">1415</td><td>춘천도호부가 됨</td></tr>
+        <tr><td class="year">1887</td><td>고종 24년, 춘천유수부가 설치되고 이궁이 새로 지어짐</td></tr>
+        <tr class="era colonial"><th colspan="2" scope="colgroup">근대와 전쟁</th></tr>
+        <tr><td class="year">1895</td><td>춘천부 춘천군이 됨</td></tr>
+        <tr><td class="year">1931</td><td>춘천읍으로 승격</td></tr>
+        <tr><td class="year">1949</td><td>춘천시가 됨</td></tr>
+        <tr><td class="year">1950</td><td>6월 25일 북한군 남침. 6월 25~28일 춘천전투 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1953</td><td>춘천군 전 지역이 수복됨</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">댐과 음식과 한류</th></tr>
+        <tr><td class="year">1960년대</td><td>닭불고기가 나타남(자료마다 1958년 무렵에서 1960년대 말까지) <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1965</td><td>춘천댐 건설 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1967</td><td>의암댐 건설. 소양강댐 착공(4월 15일)</td></tr>
+        <tr><td class="year">1968</td><td>5월 공지천에 에티오피아 참전 기념비가 섬. 명동 닭갈비 골목이 이때 생겼다는 자료도 있음</td></tr>
+        <tr><td class="year">1973</td><td>10월 15일 소양강댐 준공, 11월 1일 운전 시작 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1995</td><td>춘천군과 춘천시를 합친 도농복합 춘천시</td></tr>
+        <tr><td class="year">1996</td><td>이 해부터 매년 막국수닭갈비축제가 열림(영어 위키백과, 2차)</td></tr>
+        <tr><td class="year">2002</td><td>1월 14일~3월 19일 KBS2 「겨울연가」 방송 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2003~2004</td><td>일본 NHK-BS2(2003), NHK 종합(2004) 방영. 일본 한류 열풍</td></tr>
+        <tr><td class="year">2005</td><td>소양강 처녀상 건립</td></tr>
+        <tr><td class="year">2007</td><td>에티오피아한국전참전기념관 개관</td></tr>
+        <tr><td class="year">2016</td><td>7월 1일 소양강 스카이워크 개장 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2021</td><td>10월 삼악산 호수케이블카 운행 시작(2022년 4월 보도)</td></tr>
+        <tr><td class="year">2022</td><td>5월 5일 하중도에 레고랜드 코리아 리조트 개장</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-3">시대별 이야기</h3>
+  <h4>옛 고을: 이름이 여러 번 바뀐 땅</h4>
+  <p class="col">춘천은 고대 부족국가 맥국의 중심지였다는 전승이 있는 고장으로, 신라 때 우수주로 불렀다고 전합니다. 이후 삭주, 광해주를 거쳐 고려 태조 때 춘주가 되었고, 1413년 태종 때 지금의 이름 춘천이 되었습니다. 1415년에는 도호부로 올라 강원 서부의 중심 고을이 되었습니다. 이름은 "봄의 내", 곧 봄내라는 별명으로도 불립니다. 이 별명은 시 소식지 이름에도 쓰이지만 어원 설명은 자료마다 달라 해설에서는 별명으로만 소개합니다 <span class="tag">확인 필요</span>.</p>
+  <h4>근대와 전쟁: 사흘을 막아 낸 도시</h4>
+  <p class="col">1895년 춘천부, 1931년 춘천읍, 1949년 춘천시로 바뀌며 근대 도시가 되었습니다. 1950년 6월 25일 새벽, 북한군 2사단이 춘천으로 내려왔습니다. 국군 6사단 7연대가 소양강변과 봉의산 일대, 이어 금병산과 원창고개에서 28일까지 맞섰고, 6월 26일 옥산포에서는 대전차포중대 소대장 심일 중위가 육탄 공격으로 자주포 두 문을 부쉈다고 국가보훈부 자료에 적혀 있습니다. 이 사흘의 지연 덕분에 국군이 한강 방어선을 갖출 시간을 벌었다는 평가가 있습니다. 전투 기간은 25~28일 또는 25~27일로 적는 자료가 있어 "자료에 따라"로 말합니다.</p>
+  <h4>댐의 시대: 강이 호수가 되다</h4>
+  <p class="col">전쟁 뒤 춘천의 모습을 가장 크게 바꾼 것은 댐입니다. 1965년 춘천댐, 1967년 의암댐, 1973년 소양강댐이 차례로 서면서 북한강과 소양강 일대가 호수로 바뀌었습니다. 소양강댐은 북한강 유역의 유일한 다목적 댐으로 알려져 있고, 호수 전체를 도는 유람선과 청평사로 가는 유람선이 다닙니다. 막국수 설명 자료는 소양강댐이 완공된 1973년 이후 관광이 늘면서 막국수가 춘천의 대표 음식이 되었다고 적습니다.</p>
+  <h4>음식과 한류: 닭갈비 골목에서 「겨울연가」까지</h4>
+  <p class="col">1960~70년대에 값싸고 양 많은 닭갈비가 대학생과 군인에게 인기를 얻어 "서민갈비", "대학생갈비"로 불렸습니다. 2002년 「겨울연가」가 방송되고 일본에서 큰 인기를 얻자 춘천은 일본인 관광객이 찾는 도시가 되었습니다. 2005년 소양강 처녀상, 2016년 스카이워크, 2021년 호수케이블카, 2022년 레고랜드로 이어지며 지금의 호수 관광 도시가 되었습니다. 이 흐름은 3절에서 주제별로 풀어 읽습니다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-3"><span class="num">3</span>깊이 읽기</h2>
+  <p class="col">춘천 시내의 고유한 주제를 여섯 갈래로 나누어 읽습니다. 호수와 댐, 닭갈비, 막국수, 「겨울연가」, 노래와 처녀상, 한국전쟁과 에티오피아 순서입니다. 먹거리 두 갈래에는 알레르기와 채식 손님을 위한 주의를 한 줄씩 넣었습니다.</p>
+
+  <h3 id="s3-1">댐이 만든 호수 <span class="han">Lake city of dams</span></h3>
+  <h4>세 호수와 세 댐</h4>
+  <p class="col">춘천의 호수는 댐으로 강을 막아 생긴 인공 호수입니다. 북쪽 화천 쪽에서 내려오는 북한강에 춘천댐(1965년)과 의암댐(1967년)이 있고, 소양강에는 소양강댐(1973년)이 있습니다. 호수 이름은 각각 춘천호, 의암호, 소양호입니다. 의암호는 북한강과 소양강이 합쳐지는 곳에 생겨 면적이 약 17㎢, 길이 약 8km, 너비 약 5km로 소개됩니다. 호수 한가운데에는 상하중도, 위도, 붕어섬이 있어 유원지가 되었고, 상하중도(하중도)에는 레고랜드가 들어섰습니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">호수</th><th scope="col">댐과 완공</th><th scope="col">알아 둘 점</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">춘천호</th><td>춘천댐, 1965년</td><td>세 댐 중 가장 먼저 지은 댐 <span class="tag">확인 필요</span> 제원은 이 자료에서 확인하지 못함</td></tr>
+        <tr><th scope="row">의암호</th><td>의암댐, 1967년</td><td>시내 가까운 호수. 스카이워크, 붕어섬, 삼악산 호수케이블카가 이 호수 주변</td></tr>
+        <tr><th scope="row">소양호</th><td>소양강댐, 1973년 10월 준공</td><td>높이 123m, 길이 530m 사력댐. 총저수용량 약 29억 톤. 유람선이 청평사 쪽으로 다님</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h4>소양강댐을 말하는 법</h4>
+  <p class="col">소양강댐은 1967년 4월 15일 착공해 1973년 10월 15일 준공했고, 같은 해 11월 1일 운전을 시작했습니다. 흙과 돌로 쌓은 사력댐이어서 겉이 거친 돌 비탈로 보입니다(4절 ⑥ 사진). 시설용량 20만kW, 연간 발전량 353GWh라는 수치가 위키백과에 있고, 한강 수계의 홍수 조절과 용수 공급을 맡습니다. 손님에게는 "춘천 호수의 맏형" 정도로 소개하고, 숫자는 높이 123m 하나만 말해도 충분합니다. 시내 코스에서는 선택 정차 지점으로 둡니다(4절 ⑥).</p>
+
+  <h3 id="s3-2">닭갈비: 갈비가 없는 갈비 <span class="han">Chuncheon dakgalbi</span></h3>
+  <h4>유래는 하나가 아닙니다</h4>
+  <p class="col">닭갈비는 토막 낸 닭고기를 고추장 양념에 재워 양배추, 고구마, 떡, 파 같은 채소와 함께 철판에 볶는 요리입니다. 이름에 "갈비"가 있지만 갈비뼈를 쓰지는 않습니다. 돼지갈비를 닮은 양념 요리라서 붙은 이름으로 설명합니다. 가장 널리 퍼진 이야기는 1960년대 춘천 중앙로에서 장사하던 김영석 씨가 돼지고기를 구하기 어렵자 닭으로 돼지갈비처럼 양념해 숯불에 구워 팔았고, 처음에는 "닭불고기"라 불렀다는 것입니다. 그러나 시작 연도와 장소는 자료마다 다릅니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">쟁점</th><th scope="col">자료 A</th><th scope="col">자료 B</th><th scope="col">해설에서는</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">시작 시기</th><td>1958~1960년 무렵 중앙로의 김영석 씨(경인일보 등 보도 요약)</td><td>한국관광공사는 "1960년대 초 중앙로 뒷골목"의 닭불고기집으로 설명</td><td>"1960년대 초 전후"</td></tr>
+        <tr><th scope="row">왜 닭이었나</th><td>돼지고기를 구하기 어려워서</td><td>4·19 혁명 당시 물가 상승으로 돼지고기가 귀해서라는 설(춘천시 2005년 조사와 함께 소개)</td><td>"돼지고기가 귀해서라고 전합니다"</td></tr>
+        <tr><th scope="row">명동 골목 형성</th><td>1968년 명동 뒷골목 네 업소를 중심으로 형성</td><td>1970~80년대에 가게가 하나둘 문을 열며 형성</td><td>"1960년대 말에서 1980년대 사이"</td></tr>
+        <tr><th scope="row">조리법 변화</th><td>처음에는 숯불 구이</td><td>뒤에 닭고기와 채소를 철판에 볶는 형태로 변함</td><td>"숯불에서 철판으로"</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/dakgalbi-pan.jpg" width="1920" height="1440" loading="lazy" alt="검은 뚝배기형 팬에 담긴 붉은 양념의 닭갈비. 양파와 파, 가래떡이 닭고기와 함께 보인다">
+    <figcaption>1인용 팬에 담긴 닭갈비. 붉은 고추장 양념에 양파, 대파, 떡이 함께 들어갑니다. 큰 철판에 볶는 가게와 달리 그릇째 내는 가게도 있다는 점을 보여 줍니다.
+      <span class="credit">사진: Fumikas Sagisavas · CC0</span></figcaption>
+  </figure>
+  <h4>왜 서민 음식이었나</h4>
+  <p class="col">1970년대 닭갈비 한 대가 100원 안팎이었다고 전하며, 값이 싸고 양이 많아 대학생과 군인이 즐겨 찾아 "서민갈비", "대학생갈비"라는 별명이 붙었습니다. 춘천에 양계업과 도계장이 많았던 점도 발달 배경으로 언급됩니다. 뒷부분은 한 자료의 설명이므로 "그런 배경도 있었다고 합니다" 정도로 말합니다 <span class="tag">확인 필요</span>. 일본 손님에게는 2002년 「겨울연가」 방송 뒤 춘천 음식으로 알려졌다는 점을 덧붙이면 반응이 좋습니다.</p>
+  <div class="note col">
+    <h4>손님 주의: 알레르기와 채식</h4>
+    <p>닭갈비 양념은 고추장, 간장, 마늘, 생강이 기본이라 대두와 밀 알레르기가 있는 손님에게는 맞지 않을 수 있고, 매운맛이 강합니다. 닭고기와 양념에 동물성 재료가 쓰이므로 채식 손님은 먹을 수 없다고 안내하고, 막국수나 다른 메뉴를 권합니다. 재료 목록은 가게마다 다르니 주문 전에 직원에게 확인합니다 <span class="tag">확인 필요</span>.</p>
+  </div>
+
+  <h3 id="s3-3">막국수: 메밀의 도시 <span class="han">Makguksu, buckwheat noodles</span></h3>
+  <h4>이름과 만드는 법</h4>
+  <p class="col">막국수는 메밀로 뽑은 국수입니다. "막 만들어서 막 먹는 국수"라는 풀이가 널리 쓰이지만 어원은 하나로 정해져 있지 않습니다. 메밀은 부러지기 쉬워 보통 메밀 가루와 밀가루를 7대 3 정도로 섞어 뽑고, 찬물에 헹궈 동치미 국물이나 양념장과 함께 냅니다. 국물을 넉넉히 부으면 물막국수, 적게 넣고 양념에 비비면 비빔막국수가 됩니다. 춘천 막국수집에서는 동치미 국물이 먼저 나오는 경우가 많습니다.</p>
+  <h4>유래 이야기 셋</h4>
+  <p class="col">유래는 세 가지로 전합니다. 첫째, 『춘천 백년사』를 근거로 드는 이야기에서는 을미사변 뒤 춘천 의병들이 산으로 들어가 화전을 일구며 메밀, 감자, 콩으로 연명했고 화전에서 메밀을 많이 심었다고 합니다. 둘째, 한국전쟁 뒤 생활고를 풀려고 여기저기서 국수를 만들어 팔면서 널리 퍼졌다는 이야기입니다. 셋째, 조선시대부터 인제, 양구, 화천에서 키운 메밀이 북한강 물길로 춘천에 모여 가루가 되었다는 유통 이야기입니다. 세 이야기 모두 2차 자료이므로 "이렇게 전합니다"로 말합니다 <span class="tag">확인 필요</span>. 막국수라는 말은 1934년 신문 기사에 처음 보인다고 영어 위키백과에 적혀 있고, 원래 겨울밤 음식이던 것이 1970년대부터 일 년 내내 먹는 음식이 되었다고 합니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">손님 유형</th><th scope="col">막국수</th><th scope="col">닭갈비</th><th scope="col">권하는 말</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">메밀 알레르기</th><td>먹을 수 없음. 면 이외의 곁들임도 확인</td><td>양념의 재료를 확인</td><td>메밀을 쓰는 메뉴는 피하고 알레르기 표기를 가게에 직접 확인</td></tr>
+        <tr><th scope="row">밀(글루텐) 민감</th><td>면에 밀가루가 섞임</td><td>간장 양념에 밀이 들어갈 수 있음</td><td>두 메뉴 모두 가게에 재료를 확인 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">채식</th><td>육수와 고명에 고기가 쓰일 수 있음</td><td>닭고기가 주재료</td><td>동치미 국물 중심의 물막국수 가능 여부를 가게에 확인 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">매운맛이 어려운 손님</th><td>물막국수는 비교적 순함</td><td>양념이 맵다</td><td>"덜 맵게" 주문을 가게에 요청</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">막국수는 춘천시가 따로 세운 막국수체험박물관(신북읍)이 있을 만큼 지역을 대표하는 음식입니다. 1층 전시에서 메밀과 막국수의 유래와 종류를 보고, 2층 체험관에서 메밀 반죽을 손으로 치대고 전통 분틀로 면을 눌러 뽑아 맛볼 수 있습니다(4절 ⑤, 막국수 사진도 그곳에 있습니다).</p>
+
+  <h3 id="s3-4">「겨울연가」와 춘천 <span class="han">Winter Sonata, Hallyu</span></h3>
+  <p class="col">「겨울연가」는 2002년 1월 14일부터 3월 19일까지 KBS2에서 20부작으로 방송되었습니다. 일본에서는 2003년 4월~9월 NHK-BS2에서, 2004년 4월 3일~8월 21일 NHK 종합채널에서 방송되어 일본 한류 열풍의 큰 계기가 되었다고 평가합니다. 한국어 강좌 교재 판매가 두 배 이상 늘었다는 기록도 있습니다. 춘천에는 남이섬이 가장 유명한 촬영지이고, 위키백과는 춘천 중도(중도유원지 호수)와 춘천 명동의 떡볶이집, 고등학교 장면도 촬영지로 적습니다. 다만 공지천과 구체적인 학교 이름은 이 자료에서 확인되지 않으므로 손님에게 "여기가 그 장면입니다"라고 단정하지 말고 "근처에서 촬영했다고 소개됩니다"라고 말합니다 <span class="tag">확인 필요</span>.</p>
+  <p class="col">명동거리 중앙의 「겨울연가」 촬영지 기념 조형물과 거리 나무가 드라마 배경으로 쓰였다는 안내가 있으나 2차 자료 한 곳에서만 확인했습니다 <span class="tag">확인 필요</span>. 일본과 중화권 손님이 많은 팀이라면 남이섬과 묶는 일정이 가장 반응이 좋습니다. 남이섬은 별도 자료(chuncheon-nami)를 보고, 이 자료의 6절에서는 묶는 방법만 다룹니다.</p>
+
+  <h3 id="s3-5">「소양강 처녀」와 처녀상 <span class="han">Soyang River Maiden</span></h3>
+  <p class="col">「소양강 처녀」는 반야월이 노랫말을 쓰고 이호가 곡을 붙인 노래로 전합니다. 작사가가 가수협회 사람들과 춘천을 찾았을 때 소양강 풍경과 한 소녀의 모습을 담아 즉흥으로 노랫말을 썼다는 이야기가 있고, 모델은 춘천 출신 윤기순 씨라는 설이 있으나 확인하기 어렵다는 평가가 따라붙습니다. 발표 연도도 1969년 또는 1970년으로 자료마다 다릅니다. 1992년에는 노래방 인기 순위 1위에 올랐다고 합니다.</p>
+  <p class="col">소양강 변의 처녀상은 2005년에 세워졌습니다. 받침돌 5m와 동상 7m를 합쳐 전체 높이 12m, 무게 14톤으로 소개되며 국내 최대 청동상이라는 설명이 있으나 이 수치는 언론·여행 안내 자료 요약이므로 "크기는 12m라고 소개됩니다" 정도로 말합니다 <span class="tag">확인 필요</span>. 처녀상 곁의 소양강 스카이워크는 2016년 7월 1일 개장했고 전체 길이 174m 가운데 156m 구간의 바닥이 투명 강화유리입니다.</p>
+
+  <h3 id="s3-6">한국전쟁과 에티오피아 <span class="han">Korean War, Ethiopian veterans</span></h3>
+  <h4>춘천전투</h4>
+  <p class="col">1950년 6월 25일부터 28일까지 국군 제6사단 제7연대(연대장 임부택 중령)가 북한군 제2군단 제2사단을 소양강변과 봉의산, 금병산, 원창고개에서 막았습니다. 국가보훈부 자료에 따르면 춘천 지구와 인제·홍천 일대 전투에서 북한군 사상자 6,792명, 포로 122명이 났고, 이 지연이 한강 방어선을 짤 시간과 유엔군이 도착할 시간을 벌어 주었다고 평가합니다. 경찰과 학생, 시민이 함께 맞섰다는 보도도 있습니다.</p>
+  <h4>공지천의 에티오피아 참전 기념</h4>
+  <p class="col">에티오피아는 한국전쟁에 유엔군을 보낸 16개국 가운데 하나입니다. 에티오피아 황제 하일레 셀라시에 1세는 파병 부대에 "강뉴(Kagnew)"라는 이름을 지어 주었고, 부대는 1951년부터 1965년까지 6,037명이 253회의 전투를 치렀다고 한국관광공사 기사는 소개합니다. 다른 자료는 파병 기간을 1951년 1월부터 1954년 12월까지로 적어 "자료에 따라" 말해야 합니다. 1968년 5월 공지천에 참전 기념비가 섰고 황제가 제막식에 참석했습니다. 2007년에는 에티오피아 전통 가옥을 본뜬 돔 지붕 세 개의 기념관이 문을 열었습니다.</p>
+  <p class="col">기념관 맞은편 "이디오피아집"은 1968년 말 조용이·김옥희 부부가 사재를 들여 지은 가게로, 황제가 "이디오피아벳(집)"이라는 이름과 황금 사자 문양을 내려 주었고 1974년까지 황실 생두를 보내 왔다고 합니다. 지금은 에티오피아 원두커피를 내는 카페로 소개됩니다. 한국전쟁 이야기에 커피가 더해지는 곳이라 해설이 쉽습니다.</p>
+
+  <h3 id="s3-7">하중도와 레고랜드 <span class="han">Legoland Korea</span></h3>
+  <p class="col">의암호 한가운데 하중도에는 2022년 5월 5일 레고랜드 코리아 리조트가 개장했습니다. 약 28만㎡ 규모이고 세계에서 열 번째 레고랜드로 소개됩니다. 공사 중 선사시대 유적과 고인돌이 나와 유적공원과 박물관 건립을 조건으로 공사가 재개되었고, 2024년 1월 보도까지 그 건립이 늦어지고 있었습니다. 가족 단위 손님이 묻는 경우에 대비해 알아 두는 정도로 충분하고, 시내 코스에서는 정차하지 않습니다.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-4"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">하루 코스는 "물, 음식, 이야기" 순서로 짰습니다. 오전에 소양강에서 물과 노래를 보고, 낮에 명동에서 닭갈비와 막국수와 「겨울연가」를 만나고, 오후에 공지천과 의암호로 옮겨 한국전쟁 이야기와 호수 전망을 봅니다. 앞의 네 곳이 기본 코스이고 ⑤⑥⑦은 손님 관심과 남은 시간에 따라 고르는 선택 정차입니다. 시간과 개방 여부는 출장 전에 다시 확인해야 합니다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">순서</th><th scope="col">정차 지점</th><th scope="col">머무는 시간(가정)</th><th scope="col">줄기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">①</th><td>소양강 처녀상과 스카이워크</td><td>40분</td><td>물과 노래</td></tr>
+        <tr><th scope="row">②</th><td>명동 닭갈비골목과 명동거리</td><td>70분(점심 포함)</td><td>음식과 「겨울연가」</td></tr>
+        <tr><th scope="row">③</th><td>공지천과 에티오피아한국전참전기념관</td><td>40분</td><td>한국전쟁과 커피</td></tr>
+        <tr><th scope="row">④</th><td>삼악산 호수케이블카</td><td>90분</td><td>호수 전망</td></tr>
+        <tr><th scope="row">⑤ 선택</th><td>춘천막국수체험박물관</td><td>50분</td><td>막국수 체험</td></tr>
+        <tr><th scope="row">⑥ 선택</th><td>소양강댐</td><td>40분</td><td>댐과 호수</td></tr>
+        <tr><th scope="row">⑦ 선택</th><td>애니메이션박물관&amp;토이로봇관</td><td>60분</td><td>가족·청소년 손님</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s4-1">① 소양강 처녀상과 스카이워크 <span class="han">Soyanggang Skywalk</span></h3>
+  <p class="col">소양강 스카이워크는 근화동 영서로 2663에 있고 소양2교와 소양강 처녀상 가까이에 있습니다. 투명 강화유리 구간이 156m이고 전체는 174m입니다. 끝에는 둥근 광장과 쏘가리 조각상이 있습니다. 시 안내에 따르면 입장료 2,000원을 내면 같은 금액의 춘천사랑상품권을 돌려받아 시내 가게와 시장에서 쓸 수 있습니다. 높이 있는 유리 바닥이라 고소공포가 있는 손님은 가운데보다 가장자리를 권합니다. 하이힐은 입장할 수 없고 입구에서 덧신을 신습니다. 처녀상과 스카이워크 사이 거리는 자료에 따라 약 50m와 약 150m로 다르니 "가까이 있다"고만 말합니다 <span class="tag">확인 필요</span>.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/soyang-skywalk-a.jpg" width="1920" height="1440" loading="lazy" alt="소양강 스카이워크 입구의 큰 글자 조형물 SKY WALK와 흰 고리 모양 구조물, 그 뒤로 사장교 탑과 산">
+      <figcaption>스카이워크 입구. 'SKY WALK SOYANGGANG Since 2016' 조형물과 흰 고리, 케이블이 걸린 탑이 보입니다.
+        <span class="credit">사진: Youngjin · CC BY-SA 4.0</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/soyang-skywalk-b.jpg" width="1920" height="1440" loading="lazy" alt="강 한가운데 콘크리트 받침 위로 솟은 은빛 쏘가리 조각상과 초록색 띠 조형물, 강 건너 아파트">
+      <figcaption>물 위의 쏘가리 조각상. 은빛 물고기와 초록 띠가 콘크리트 받침 위에 올라 있습니다.
+        <span class="credit">사진: Youngjin · CC BY-SA 4.0</span></figcaption>
+    </figure>
+  </div>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 입구의 "SKY WALK" 조형물과 고리 구조물, 끝 광장의 쏘가리 조각상, 강 건너 시가지(머리 사진과 위 사진).</li>
+    <li><strong>이어지는 이야기:</strong> 소양강 처녀 노래와 2005년 처녀상(3절 노래와 처녀상), 1950년 소양강변 전투(3절 춘천전투), 소양강 물길과 댐(3절 댐이 만든 호수).</li>
+    <li><strong>다음 자리로:</strong> "물가에서 노래와 전쟁 이야기를 들었으니 이제 이 도시 사람들이 가장 자주 먹는 것을 보러 가겠습니다. 시내 한복판에 닭갈비 연기가 나는 골목이 있습니다."</li>
+  </ul>
+
+  <h3 id="s4-2">② 명동 닭갈비골목과 명동거리 <span class="han">Myeongdong Dakgalbi Alley</span></h3>
+  <p class="col">춘천 명동은 서울 명동과 이름이 같은 도심 상업지구입니다. 명동 닭갈비골목은 명동길 2 일대에 닭갈비와 막국수 가게가 모여 있는 골목으로, 춘천시 안내는 "춘천에서 가장 유명한 먹거리인 닭갈비와 막국수를 파는 음식점들이 몰려 있는 골목"이라고 소개하고 가장 먼저 형성된 원조 닭갈비골목이라는 설명도 덧붙입니다. 골목 자체는 상시 개방이고 입장료가 없으며, 영업시간은 가게마다 다릅니다 <span class="tag">확인 필요</span>. 점심은 닭갈비를 기본으로 하고, 메밀 알레르기가 없는 손님에게는 막국수를 곁들이도록 권합니다. 닭갈비에 볶음밥을 더하는 방식도 널리 알려져 있으나 가게별 메뉴는 확인합니다 <span class="tag">확인 필요</span>.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/dakgalbi-2015.jpg" width="1920" height="1440" loading="lazy" alt="둥근 검은 철판 위에서 닭고기와 양배추, 떡을 양념에 볶고 있고 큰 주걱이 놓여 있는 식당 식탁">
+      <figcaption>식탁 위 철판에서 볶는 닭갈비. 닭고기, 양배추, 떡이 붉은 양념에 섞여 있습니다.
+        <span class="credit">사진: Mimmodipalma · CC BY-SA 4.0</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/dakgalbi-alley.jpg" width="940" height="627" loading="lazy" alt="좁은 골목 양쪽에 닭갈비집이 늘어서 있고, 왼쪽 건물에 명동1번지 닭갈비 막국수라고 쓴 세로 간판과 붉은 글씨 간판이 걸려 있다">
+      <figcaption>춘천 명동 닭갈비골목(2026년 3월). 좁은 골목 양쪽에 닭갈비·막국수 가게가 이어집니다.
+        <span class="credit">사진: ⓒ한국관광콘텐츠랩-김지호 · 공공누리 제1유형</span></figcaption>
+    </figure>
+  </div>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 가게 앞의 대형 철판, 식탁 위에서 볶는 닭갈비, 골목 입구의 간판들. 인근에 춘천제일종합시장(약 0.3km)과 춘천향교(약 0.6km)가 있습니다.</li>
+    <li><strong>이어지는 이야기:</strong> 닭불고기에서 닭갈비로(3절 유래 표), 서민갈비 별명, 2002년 「겨울연가」와 명동거리 촬영 이야기(3절), 막국수 먹는 법(3절).</li>
+    <li><strong>다음 자리로:</strong> "배를 채웠으니 이번에는 이 도시가 전쟁 때 어떤 일을 겪었는지, 그리고 그 기억이 커피 한 잔으로 이어진 곳으로 가 보겠습니다. 호숫가 공지천입니다."</li>
+  </ul>
+
+  <h3 id="s4-3">③ 공지천과 에티오피아한국전참전기념관 <span class="han">Memorial Hall for Ethiopian Veterans in the Korean War</span></h3>
+  <p class="col">공지천은 시내를 지나 의암호로 들어가는 하천이고, 하구 일대가 공지천유원지입니다. 이곳으로 가는 길 이름이 이디오피아길입니다. 에티오피아한국전참전기념관은 이디오피아길 1에 있고 입장은 무료로 안내됩니다. 한국관광공사 정보는 이용시간 09:00~18:00, 휴무는 매주 월요일과 1월 1일, 명절 연휴, 법정공휴일 다음 날이라고 적지만, 다른 안내와 달라서 방문 전에 전화(033-240-1649)로 확인합니다 <span class="tag">확인 필요</span>. 1층은 군복, 소총, 훈장과 전투 기록, 전사자 이름을 새긴 동판을 전시하고, 2층은 에티오피아의 커피 도구와 전통 문화를 전시합니다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/ethiopia-hall.jpg" width="1920" height="1440" loading="lazy" alt="세 개의 어두운 돔 지붕이 이어진 에티오피아한국전참전기념관 정면과 출입문, 태극기와 에티오피아 국기">
+      <figcaption>에티오피아한국전참전기념관 정면. 세 개의 돔 지붕이 에티오피아 전통 가옥을 본뜬 모습입니다.
+        <span class="credit">사진: YellowTurtle9 · CC BY 4.0</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/gongji-uiam.jpg" width="1440" height="1920" loading="lazy" alt="가장자리에 얼음이 낀 의암호와 건너편 언덕의 건물, 먼 산">
+      <figcaption>겨울 의암호. 호수 가장자리에 얼음이 얼었고 건너편 언덕 위에 건물이 보입니다.
+        <span class="credit">사진: YellowTurtle9 · CC BY 4.0</span></figcaption>
+    </figure>
+  </div>
+  <figure>
+    <img src="photos/gongji-view.jpg" width="1920" height="1440" loading="lazy" alt="겨울 공지천 변의 포장길과 물길, 건너편에 도심 건물과 교회 첨탑이 보이는 풍경">
+    <figcaption>공지천 변 산책로와 춘천 시내 전경. 하천을 따라 길이 이어지고 건너편에 건물이 늘어서 있습니다.
+      <span class="credit">사진: Twotwo2019 · CC BY 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 돔 세 개의 기념관, 기념비, 맞은편 이디오피아집, 호숫가 산책로.</li>
+    <li><strong>이어지는 이야기:</strong> 1950년 춘천전투와 한국전쟁(3절), 1968년 기념비와 황제의 제막식 참석, 2007년 기념관(3절), 이디오피아집의 황실 생두와 커피 이야기(3절).</li>
+    <li><strong>다음 자리로:</strong> "호수를 걸어서 봤으니 이제 호수 위를 가로질러 산으로 올라가 보겠습니다. 의암호를 지나 삼악산까지 이어지는 케이블카입니다."</li>
+  </ul>
+
+  <h3 id="s4-4">④ 삼악산 호수케이블카 <span class="han">Samaksan Mountain Lake Cable Car</span></h3>
+  <p class="col">삼악산 호수케이블카는 삼천동 스포츠타운길 245의 승강장에서 의암호를 건너 삼악산 쪽으로 오르는 3.61km 노선입니다. 2021년 10월 운행을 시작했다고 2022년 4월 서울신문이 보도했습니다. 일반 캐빈과 바닥이 유리인 크리스탈 캐빈이 있고, 한 기사는 전체 66대 가운데 크리스탈 캐빈이 20대라고 적습니다. 요금은 춘천시 관광 안내가 성인 일반 캐빈 23,000원, 크리스탈 28,000원이라고 하는 반면 기사에는 일반 24,000원으로 나와 있어 <span class="tag">확인 필요</span>입니다. 상부 승강장에서 산책길로 약 10분 걸으면 스카이워크 전망대가 있습니다. 왕복 약 30분이라는 안내가 있으나 2차 자료입니다 <span class="tag">확인 필요</span>.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/samaksan-station.jpg" width="1920" height="1440" loading="lazy" alt="'춘천 삼악산 호수케이블카' 글자와 로고가 붙은 곡선형 승강장 건물과 앞 광장">
+      <figcaption>삼악산 호수케이블카 승강장 건물. 로고 조형물과 매표·편의시설이 있는 입구입니다.
+        <span class="credit">사진: Sadopaul · CC BY 4.0</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/samaksan-cablecar.jpg" width="1920" height="1440" loading="lazy" alt="호수 위 철탑 사이에 걸린 케이블과 매달려 가는 캐빈들, 안개 낀 산">
+      <figcaption>호수 위 철탑과 지나가는 캐빈들. 안개 낀 산 아래로 물이 펼쳐집니다.
+        <span class="credit">사진: Sadopaul · CC BY 4.0</span></figcaption>
+    </figure>
+  </div>
+  <figure>
+    <img src="photos/uiam-from-cablecar.jpg" width="1440" height="1920" loading="lazy" alt="케이블카에서 내려다본 의암호. 두 산자락 사이로 물이 이어지고 위쪽에 케이블 한 줄이 보인다">
+    <figcaption>케이블카에서 본 의암호. 두 산자락 사이로 호수가 길게 이어집니다.
+      <span class="credit">사진: Sadopaul · CC BY 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 호수를 가로지르는 케이블과 철탑, 산 사이로 좁아지는 의암호, 바닥이 유리인 크리스탈 캐빈.</li>
+    <li><strong>이어지는 이야기:</strong> 1967년 의암댐이 만든 호수(3절 댐이 만든 호수), 2021년 케이블카와 2016년 스카이워크로 이어진 호수 관광(2절 전환점), 호수 한가운데 레고랜드(3절).</li>
+    <li><strong>다음 자리로:</strong> (선택 정차가 있을 때) "이제 닭갈비 다음으로 유명한 춘천의 국수를 직접 만들어 보러 가겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 춘천막국수체험박물관 <span class="han">Chuncheon Makguksu Museum</span> (선택)</h3>
+  <p class="col">신북읍 신북로 264에 있는 박물관으로, 춘천시 의회 회의록에 따르면 2006년 8월 개관했습니다. 1층 전시관에서 메밀과 막국수의 유래와 종류를 보고, 2층 체험관에서 메밀 반죽을 손으로 치대고 분틀로 눌러 면을 뽑아 직접 먹어 봅니다. 시 안내 기준 박물관은 성수기 10:00~17:00, 비수기 10:00~16:30이고 체험관은 10:30~16:30이며 매주 월요일과 설·추석 연휴에 쉽니다. 체험료는 개인 5,000원이고 관람료가 포함됩니다. 대형 버스 10대가 설 수 있습니다. 자료마다 시간이 다르니 방문 전에 전화(033-244-8869)로 확인합니다 <span class="tag">확인 필요</span>.</p>
+  <figure>
+    <img src="photos/makguksu.jpg" width="640" height="640" loading="lazy" alt="사발에 담긴 갈색 메밀 면에 양념과 상추, 얇게 썬 무가 올라간 비빔 형태의 막국수">
+    <figcaption>사발에 담긴 막국수. 가는 메밀 면 위에 양념과 채소, 무 조각이 올라 있습니다. 작가는 춘천 막국수라고 설명했습니다.
+      <span class="credit">사진: Db9023 · CC BY-SA 3.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 메밀 낟알과 가루, 분틀(면을 눌러 뽑는 틀), 반죽 체험.</li>
+    <li><strong>이어지는 이야기:</strong> 막국수 이름과 메밀·밀가루 7대 3(3절 막국수), 메밀 알레르기 주의(3절 표).</li>
+    <li><strong>다음 자리로:</strong> "이번에는 이 모든 호수의 맏형, 소양강댐으로 가 보겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 소양강댐 <span class="han">Soyang River Dam</span> (선택)</h3>
+  <p class="col">시내에서 북쪽으로 올라가 소양강댐 전망대에서 소양호를 내려다봅니다. 높이 123m, 길이 530m의 사력댐이고 1973년 10월 15일 준공했습니다. 호수에는 청평사 쪽으로 가는 유람선이 있으나 운항 시간과 요금은 이 자료에서 확인하지 못했습니다 <span class="tag">확인 필요</span>. 댐 전망 시설의 개방 시간도 방문 전에 확인합니다 <span class="tag">확인 필요</span>.</p>
+  <figure>
+    <img src="photos/soyang-dam.jpg" width="1920" height="1440" loading="lazy" alt="산 사이 골짜기에 돌과 흙을 쌓아 올린 소양강댐의 비탈면과 오른쪽 아래 물가">
+    <figcaption>소양강댐. 왼쪽의 거친 돌 비탈이 댐 몸체이고 가운데 길게 뻗은 콘크리트 수로가 물을 흘려 보내는 여수로입니다.
+      <span class="credit">사진: Youngjin · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 사진 속 거친 돌로 쌓은 댐 비탈, 콘크리트 여수로, 호수.</li>
+    <li><strong>이어지는 이야기:</strong> 1965~1973년 세 댐과 세 호수(3절 표), 1973년 이후 관광과 막국수(2절).</li>
+    <li><strong>다음 자리로:</strong> (가족 손님에게) "마지막으로 어린 손님들이 좋아하는 곳입니다."</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 애니메이션박물관&amp;토이로봇관 <span class="han">Animation Museum</span> (선택)</h3>
+  <p class="col">서면 박사로 854에 있으며 애니메이션박물관과 토이로봇관 두 곳으로 이루어집니다. 박물관에서는 애니메이션의 역사와 제작 기법, 1970년대 만화가게 재현 공간, 태권V 조형물과 더빙·음향효과 체험을 볼 수 있고, 토이로봇관에서는 로봇 조종과 AR·드론 체험을 합니다. 운영은 10:00~18:00(입장 마감 17:00), 월요일과 1월 1일, 설·추석 당일에 쉽니다. 통합관람권은 개인 7,000원으로 안내되지만 시 페이지의 요금란에 "무료"로 적힌 곳이 있어 현장 확인이 필요합니다 <span class="tag">확인 필요</span>.</p>
+  <figure>
+    <img src="photos/animation-museum.jpg" width="1920" height="1440" loading="lazy" alt="주황에서 노랑으로 이어지는 큰 아치 문 너머 애니메이션박물관 건물과 양옆의 애벌레 캐릭터 조형물">
+    <figcaption>애니메이션박물관 진입로. 무지개색 아치 너머에 박물관 건물이 있고, 오른쪽에 애벌레 캐릭터 조형물이 서 있습니다.
+      <span class="credit">사진: Twotwo2019 · CC BY 4.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 색색의 아치와 애벌레 캐릭터 조형물, 박물관 건물.</li>
+    <li><strong>이어지는 이야기:</strong> 1970년대 만화가게 재현(전시), 한국 대중문화 이야기. 춘천 시내 이야기와 직접 이어지는 대목은 적어 가족·청소년 손님 쉼터로 둡니다.</li>
+    <li><strong>다음 자리로:</strong> "오늘의 마지막입니다. 시내로 돌아가 저녁 일정에 맞추겠습니다."</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-5"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 "춘천의 호수는 대부분 댐이 만든 물인데, 이 도시는 어떻게 '호반의 도시'로 불리게 되었을까요?"에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 봅니다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>춘천은 북한강과 소양강이 만나는 분지에 있는 고을이었고, 1960~70년대에 댐이 차례로 생기면서 호수가 도시를 감싸게 되었습니다. 1965년 춘천댐, 1967년 의암댐, 1973년 소양강댐이 완공되어 춘천호, 의암호, 소양호가 생겼습니다. 호수가 생기자 소양강댐 이후 관광객이 늘었고, 값싼 닭갈비와 막국수가 이 도시의 음식으로 자리 잡았으며, 2002년 「겨울연가」가 일본에서 인기를 얻으면서 외국인 관광지로도 알려졌습니다. 그 뒤 2005년 소양강 처녀상, 2016년 스카이워크, 2021년 호수케이블카가 더해져 호수를 즐기는 도시가 되었습니다. (근거: 2절 전환점과 연표, 3절 댐이 만든 호수)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>"지금 서 있는 곳은 소양강 위에 놓인 스카이워크입니다. 발밑이 유리이고 앞에는 호수 같은 물이 펼쳐지는데, 사실 춘천의 호수는 모두 1960~70년대에 댐으로 만든 물입니다. 그래서 춘천을 '호반의 도시'라고 부릅니다. 오늘은 이 물을 따라 노래, 닭갈비, 전쟁의 기억, 드라마 이야기를 하나씩 만나겠습니다."</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어집니다.</p>
+  <div class="terms-box col">
+    <p>"춘천은 북한강과 소양강이 만나는 분지에 있는 도시입니다. 옛 이름은 우수주, 삭주, 춘주를 거쳐 1413년에 지금의 춘천이 되었다고 전합니다. <span class="tag">줄일 때 생략</span> 1950년 6월 25일에는 국군 6사단 7연대가 이곳 소양강변에서 북한군을 사흘 가까이 막아 섰습니다.</p>
+    <p>지금의 호수는 그 뒤에 생겼습니다. 1965년 춘천댐, 1967년 의암댐, 1973년 소양강댐이 차례로 완공되면서 강이 호수가 되었습니다. 그래서 춘천의 호수는 모두 댐이 만든 호수입니다. <span class="tag">줄일 때 생략</span> 소양강댐은 높이 123m의 돌과 흙으로 쌓은 댐입니다.</p>
+    <p>호수가 생기자 관광객이 오기 시작했고, 값싸고 양 많은 음식도 함께 퍼졌습니다. 닭갈비는 1960년대에 돼지고기 대신 닭으로 양념 구이를 한 데서 시작했다고 전하고, 대학생과 군인이 즐겨 먹어 '서민갈비'로 불렸습니다. 이름과 달리 갈비뼈는 없습니다. 막국수는 메밀로 뽑은 국수로, 국물을 부으면 물막국수, 양념에 비비면 비빔막국수입니다. <span class="tag">줄일 때 생략</span> 메밀 알레르기가 있으면 드실 수 없으니 미리 말씀해 주십시오.</p>
+    <p>2002년에는 드라마 「겨울연가」가 춘천을 배경으로 방송되었고, 2003~2004년 일본에서 큰 인기를 끌면서 이 도시가 외국인에게 알려졌습니다. 그리고 소양강에는 '소양강 처녀'라는 노래가 있어서 2005년에 처녀상이 세워졌습니다. 2016년에는 이 스카이워크가 문을 열었습니다.</p>
+    <p>이제 점심으로 닭갈비를 먹고, 호숫가에서 한국전쟁과 커피 이야기를 듣고, 케이블카로 의암호를 건너 보겠습니다."</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답의 뼈대</th><th scope="col">꼬리 질문</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">춘천은 왜 호수가 많나요?</th><td>1965년 춘천댐, 1967년 의암댐, 1973년 소양강댐이 강을 막아 만든 호수입니다.</td><td>가장 큰 호수는? 소양호이고, 소양강댐은 총저수용량 약 29억 톤입니다.</td><td>3절 댐이 만든 호수</td></tr>
+        <tr><th scope="row">닭갈비는 어떻게 생겼나요?</th><td>1960년대 춘천에서 돼지고기 대신 닭으로 만든 닭불고기에서 시작했다고 전합니다.</td><td>왜 갈비라고 하나요? 돼지갈비처럼 양념해 구워서 붙은 이름이고 갈비뼈는 쓰지 않습니다.</td><td>3절 닭갈비</td></tr>
+        <tr><th scope="row">닭갈비는 원래 어떻게 먹었나요?</th><td>처음에는 숯불에 구웠고 뒤에 철판에 볶는 방식으로 바뀌었습니다.</td><td>왜 서민 음식인가요? 값이 싸고 양이 많아 대학생과 군인이 즐겨 먹었습니다.</td><td>3절 닭갈비</td></tr>
+        <tr><th scope="row">막국수는 무엇인가요?</th><td>메밀 가루에 밀가루를 섞어 뽑은 국수입니다. 육수를 부으면 물막국수, 양념에 비비면 비빔막국수입니다.</td><td>채식이나 알레르기 손님은? 메밀 알레르기는 불가, 육수와 고명은 가게에 확인합니다.</td><td>3절 막국수, 표</td></tr>
+        <tr><th scope="row">「겨울연가」는 어디서 찍었나요?</th><td>2002년 KBS2 방송. 남이섬이 가장 유명하고 춘천 시내에서도 촬영했다고 소개됩니다.</td><td>정확히 어느 장면이 어디인가요? 자료마다 달라 "근처에서 촬영했다고 소개됩니다"로 답합니다.</td><td>3절 「겨울연가」</td></tr>
+        <tr><th scope="row">소양강 처녀는 실존 인물인가요?</th><td>작사가 반야월이 소양강에서 만난 춘천 출신 소녀가 모델이라는 설이 있으나 확인하기 어렵습니다.</td><td>노래는 언제 나왔나요? 1969년 또는 1970년으로 자료마다 다릅니다.</td><td>3절 노래와 처녀상</td></tr>
+        <tr><th scope="row">왜 에티오피아 기념관이 춘천에 있나요?</th><td>한국전쟁 때 파병한 에티오피아군을 기려 1968년 공지천에 기념비를, 2007년 기념관을 세웠습니다.</td><td>이디오피아집은 무엇인가요? 황제가 이름을 내려 준 커피집으로 지금은 카페입니다.</td><td>3절 한국전쟁과 에티오피아</td></tr>
+        <tr><th scope="row">스카이워크는 무섭지 않나요?</th><td>유리 바닥 구간이 156m입니다. 가장자리로 걸으면 덜 어지럽습니다.</td><td>입장료는? 2,000원이고 같은 금액의 상품권을 돌려받습니다.</td><td>4절 ①</td></tr>
+        <tr><th scope="row">레고랜드는 시내 코스에 넣을 수 있나요?</th><td>의암호 하중도에 2022년 5월 5일 개장한 테마파크로, 시내 코스와 별도 시간이 필요합니다.</td><td>왜 유적 이야기가 나오나요? 공사 중 선사시대 유적과 고인돌이 나와 유적공원·박물관 건립이 조건이었고 2024년 1월까지 늦어졌다고 보도되었습니다.</td><td>3절 하중도와 레고랜드</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-6"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">가는 길과 걸리는 시간</h3>
+  <p class="col">부산에서는 KTX로 서울까지 간 뒤 청량리에서 ITX-청춘을 타는 방법이 일반적입니다. ITX-청춘은 청량리에서 춘천까지 약 1시간이 걸리고 하루 18회 운행한다는 2차 자료가 있으나 시간표는 방문 때마다 바뀝니다 <span class="tag">확인 필요</span>. 전세 버스를 쓰면 이동 시간이 달라지므로 운행 계획에서 확인합니다. 춘천 시내 이동은 버스 또는 택시이고, 정차 지점 사이는 대체로 차량으로 10~20분 안팎으로 가정하되 현장에서 다시 잽니다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s6-2">예정 시간과 20분 단축</h3>
+  <p class="col">하루 일정 가운데 시내 코스에 약 5시간이 배정되었다고 가정합니다. 기본 정차는 ①②③④ 네 곳입니다. 시간 배분은 가정이며 현장에서 다시 잽니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">예정 300분(가정)</th><th scope="col">20분 단축, 280분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>① 40분 → ② 70분 → ③ 40분 → ④ 90분, 이동 60분</td><td>① 30분 → ② 60분 → ③ 30분 → ④ 90분, 이동 70분 안에서 조정</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>① 스카이워크 입구에서 전체 해설</td><td>① 입구에서 '줄일 때 생략'을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음). 시간이 남으면 ⑤ 막국수체험박물관 또는 ⑥ 소양강댐</td><td>소양강처녀상의 노래 상세, 춘천전투 사실 확인 수치, 이디오피아집 커피 이야기, 닭갈비 유래 비교표</td></tr>
+        <tr><th scope="row">선택 정차</th><td>손님 관심에 따라 ⑤ 또는 ⑥ 하나</td><td>선택 정차 없음. 이동 중 차 안에서 막국수·댐 이야기를 짧게</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">고를 이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">한류·드라마</th><td>② 명동거리, 남이섬(별도)</td><td>「겨울연가」 2002년 방송, 일본 NHK 방영, 촬영지는 "근처에서 촬영했다고 소개됩니다"로</td></tr>
+        <tr><th scope="row">음식</th><td>② ⑤</td><td>닭갈비의 유래와 별명, 막국수 만드는 법, 알레르기 주의</td></tr>
+        <tr><th scope="row">풍경·사진</th><td>① ④</td><td>유리 바닥과 쏘가리 조각상, 호수 케이블카와 크리스탈 캐빈</td></tr>
+        <tr><th scope="row">역사·한국전쟁</th><td>③ ⑥</td><td>춘천전투, 에티오피아 참전과 이디오피아집, 댐의 역사</td></tr>
+        <tr><th scope="row">가족·어린이</th><td>⑦ 애니메이션박물관, 레고랜드(별도)</td><td>1970년대 만화가게 재현, 로봇 체험</td></tr>
+        <tr><th scope="row">고소공포가 있는 손님</th><td>③ ⑤ ⑥</td><td>스카이워크와 케이블카는 선택 사항으로 안내하고 대안 정차를 준비</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-4">하차·대기·재집결·우천·식사</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">상태</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">단체 버스 하차·주차</th><td>스카이워크는 도로 건너편 공영주차장(30분 600원, 60분 1,500원). 케이블카는 전용주차장. 막국수박물관은 대형버스 10대</td><td>스카이워크·박물관은 시 안내, 케이블카 주차 요금은 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">대기·재집결</th><td>① 스카이워크 입구 SKY WALK 조형물 앞이 눈에 띕니다(4절 사진). ② 골목 입구의 간판 하나를 정해 손님에게 사진으로 보여 줍니다</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">우천·강풍·한파</th><td>스카이워크와 케이블카는 기상에 따라 중단될 수 있습니다. 실내 대안은 에티오피아한국전참전기념관, 막국수체험박물관, 애니메이션박물관</td><td>운영 여부는 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">혼잡</th><td>점심 닭갈비골목, 주말 케이블카 승강장</td><td>대기 시간은 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">화장실·식사</th><td>점심은 ② 명동. 화장실 위치는 정차마다 확인</td><td><span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">식사 주의</th><td>메밀 알레르기, 밀·대두 알레르기, 채식 손님을 위한 대체 메뉴</td><td>예약 때 가게에 알려 줌 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-5">남이섬과 묶는 일정</h3>
+  <p class="col">남이섬은 춘천시 남산면에 속하지만 선착장은 경기도 가평군에 있어 춘천 시내와 이동 방향이 다릅니다. 하루에 둘을 모두 하려면 아침에 남이섬을 먼저 가고 오후에 시내로 이동하는 방식과, 반대로 시내 오전 코스 뒤에 남이섬으로 가는 방식이 있습니다. 「겨울연가」 손님이 많은 팀은 남이섬 비중을 높이고 이 자료의 ①과 ②만 가볍게 넣습니다. 자세한 동선과 운영 정보는 chuncheon-nami 자료를 따릅니다.</p>
+
+  <h3 id="s6-6">운영시간·휴무·요금·예약</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">소양강 스카이워크</th><td>하절기 10:00~20:30, 동절기 10:00~18:30, 입장은 종료 30분 전까지. 화요일 휴무. 2,000원(상품권 2,000원 환급). 033-240-1695. 일부 언론은 시간을 다르게 적음 <span class="tag">확인 필요</span></td><td>춘천시 관광 포털 tourId=216</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">삼악산 호수케이블카</th><td>동절기 09:00~18:00, 하절기 09:00~20:00, 매월 안전점검일 휴무. 일반 23,000원, 크리스탈 28,000원(기사는 일반 24,000원 <span class="tag">확인 필요</span>). 1588-4888</td><td>춘천시 관광 포털 tourId=212</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">명동 닭갈비골목</th><td>골목은 상시 개방, 입장료 없음. 가게별 영업시간은 <span class="tag">확인 필요</span>. 033-250-3089</td><td>춘천시 관광 포털 tourId=231</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">에티오피아한국전참전기념관</th><td>09:00~18:00, 월요일 등 휴무, 무료로 안내. 자료마다 달라 <span class="tag">확인 필요</span>. 033-240-1649</td><td>한국관광공사 대한민국 구석구석</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">춘천막국수체험박물관</th><td>10:00~17:00(성수기), 10:00~16:30(비수기), 체험관 10:30~16:30. 월요일과 설·추석 연휴 휴관. 관람 1,000원, 체험 5,000원. 033-244-8869</td><td>춘천시 관광 포털 tourId=196</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">소양강댐 전망 시설과 유람선</th><td>개방 시간과 유람선 요금 <span class="tag">확인 필요</span></td><td>한국수자원공사 안내 <span class="tag">확인 필요</span></td><td>2026-12-10</td></tr>
+        <tr><th scope="row">애니메이션박물관&amp;토이로봇관</th><td>10:00~18:00(입장 17:00 마감), 월요일 등 휴관. 통합 개인 7,000원(요금란 "무료" 표기와 어긋남 <span class="tag">확인 필요</span>). 033-245-6470</td><td>춘천시 관광 포털 tourId=218</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">단체 예약</th><td>각 시설의 단체·사전 예약 필요 여부 <span class="tag">확인 필요</span></td><td>각 시설 문의처</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">대안: 강원도립화목원</th><td>3~10월 09:00~18:00, 11~2월 09:00~17:00. 매월 첫째 월요일, 1월 1일, 설·추석 당일 휴원. 개인 1,000원. 033-248-6685</td><td>강원도립화목원 누리집 gwpa.kr</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-7"><span class="num">7</span>영어 용어</h2>
+  <h3 id="s7-1">도시와 호수</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>호반의 도시</td><td>city of lakes</td></tr>
+        <tr><td>의암호</td><td>Lake Uiam</td></tr>
+        <tr><td>소양호</td><td>Lake Soyang</td></tr>
+        <tr><td>소양강</td><td>Soyang River</td></tr>
+        <tr><td>북한강</td><td>North Han River</td></tr>
+        <tr><td>공지천</td><td>Gongjicheon Stream</td></tr>
+        <tr><td>댐</td><td>dam</td></tr>
+        <tr><td>사력댐</td><td>rockfill dam</td></tr>
+        <tr><td>다목적 댐</td><td>multipurpose dam</td></tr>
+        <tr><td>도호부</td><td>county magistrate's office (Joseon administrative unit)</td></tr>
+        <tr><td>도청 소재지</td><td>provincial capital</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-2">음식</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>닭갈비</td><td>dakgalbi (spicy stir-fried chicken)</td></tr>
+        <tr><td>닭불고기</td><td>chicken bulgogi (the early charcoal-grilled form)</td></tr>
+        <tr><td>막국수</td><td>makguksu (buckwheat noodles)</td></tr>
+        <tr><td>물막국수</td><td>mul-makguksu (buckwheat noodles in cold broth)</td></tr>
+        <tr><td>비빔막국수</td><td>bibim-makguksu (buckwheat noodles with spicy sauce)</td></tr>
+        <tr><td>메밀</td><td>buckwheat</td></tr>
+        <tr><td>동치미</td><td>dongchimi (radish water kimchi)</td></tr>
+        <tr><td>고추장</td><td>gochujang (red chili paste)</td></tr>
+        <tr><td>철판</td><td>iron griddle</td></tr>
+        <tr><td>떡</td><td>rice cake</td></tr>
+        <tr><td>분틀</td><td>noodle press</td></tr>
+        <tr><td>알레르기</td><td>allergy</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-3">관광 시설</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>소양강 스카이워크</td><td>Soyanggang Skywalk</td></tr>
+        <tr><td>소양강 처녀상</td><td>statue of the Soyang River Maiden</td></tr>
+        <tr><td>투명 강화유리</td><td>transparent tempered glass</td></tr>
+        <tr><td>삼악산 호수케이블카</td><td>Samaksan Mountain Lake Cable Car</td></tr>
+        <tr><td>크리스탈 캐빈</td><td>crystal cabin (glass-floor cabin)</td></tr>
+        <tr><td>승강장</td><td>cable car station</td></tr>
+        <tr><td>애니메이션박물관</td><td>Animation Museum</td></tr>
+        <tr><td>막국수체험박물관</td><td>Makguksu Museum</td></tr>
+        <tr><td>유람선</td><td>sightseeing cruise boat</td></tr>
+        <tr><td>상품권</td><td>gift certificate (local currency voucher)</td></tr>
+        <tr><td>환급</td><td>refund</td></tr>
+        <tr><td>안전점검일</td><td>maintenance day</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s7-4">역사와 한류</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>한국전쟁</td><td>Korean War</td></tr>
+        <tr><td>춘천전투</td><td>Battle of Chuncheon</td></tr>
+        <tr><td>참전용사</td><td>veteran</td></tr>
+        <tr><td>에티오피아한국전참전기념관</td><td>Memorial Hall for Ethiopian Veterans in the Korean War</td></tr>
+        <tr><td>강뉴부대</td><td>Kagnew Battalion</td></tr>
+        <tr><td>유엔군</td><td>United Nations forces</td></tr>
+        <tr><td>겨울연가</td><td>Winter Sonata</td></tr>
+        <tr><td>한류</td><td>Korean Wave (Hallyu)</td></tr>
+        <tr><td>촬영지</td><td>filming location</td></tr>
+        <tr><td>기념비</td><td>monument</td></tr>
+        <tr><td>선사시대 유적</td><td>prehistoric site</td></tr>
+        <tr><td>고인돌</td><td>dolmen</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-8"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 봅니다.</p>
+  <details class="col">
+    <summary>1. 춘천의 세 호수와 세 댐의 완공 연도는?</summary>
+    <p>춘천호는 춘천댐 1965년, 의암호는 의암댐 1967년, 소양호는 소양강댐 1973년입니다. 모두 댐이 만든 인공 호수입니다. (근거: 2절 연표, 3절 댐이 만든 호수)</p>
+  </details>
+  <details class="col">
+    <summary>2. 소양강댐의 형식과 높이, 준공일은?</summary>
+    <p>흙과 돌로 쌓은 사력댐이고 높이 123m, 길이 530m이며 1973년 10월 15일 준공, 11월 1일 운전을 시작했습니다. (근거: 3절 소양강댐을 말하는 법, 4절 ⑥)</p>
+  </details>
+  <details class="col">
+    <summary>3. 닭갈비의 유래에서 자료마다 다른 것 두 가지는?</summary>
+    <p>시작 시기(1958~1960년 무렵 또는 1960년대 초)와 명동 골목의 형성 시기(1968년 또는 1970~80년대)가 다릅니다. 닭을 쓴 까닭도 돼지고기 부족 또는 4·19 때의 물가 상승으로 갈립니다. (근거: 3절 닭갈비 표)</p>
+  </details>
+  <details class="col">
+    <summary>4. 막국수를 물막국수와 비빔막국수로 가르는 기준과 메밀·밀가루 비율은?</summary>
+    <p>국물을 많이 부으면 물막국수, 적게 넣고 양념에 비비면 비빔막국수입니다. 메밀 가루와 밀가루를 7대 3 정도로 섞어 뽑는다고 소개됩니다(2차 자료). (근거: 3절 막국수)</p>
+  </details>
+  <details class="col">
+    <summary>5. 「겨울연가」의 한국 방송 기간과 일본 방영 연도는?</summary>
+    <p>한국은 2002년 1월 14일~3월 19일 KBS2 20부작이고, 일본은 2003년 NHK-BS2, 2004년 NHK 종합채널입니다. (근거: 2절 연표, 3절 「겨울연가」)</p>
+  </details>
+  <details class="col">
+    <summary>6. 소양강 스카이워크의 개장일과 길이, 유리 구간, 입장료 환급은?</summary>
+    <p>2016년 7월 1일 개장했고, 전체 174m 가운데 156m가 투명 강화유리입니다. 입장료 2,000원을 내면 춘천사랑상품권 2,000원을 돌려받습니다. (근거: 3절 노래와 처녀상, 4절 ①)</p>
+  </details>
+  <details class="col">
+    <summary>7. 춘천전투의 날짜와 지휘 부대, 의의는?</summary>
+    <p>1950년 6월 25~28일 국군 6사단 7연대(연대장 임부택 중령)가 북한군 2사단을 막았고, 이 지연으로 한강 방어선을 짤 시간을 벌었다고 평가합니다. (근거: 2절 근대와 전쟁, 3절 춘천전투)</p>
+  </details>
+  <details class="col">
+    <summary>8. 공지천 에티오피아 참전 기념의 세 단계는?</summary>
+    <p>1968년 5월 기념비(황제 하일레 셀라시에 1세 제막식 참석), 1968년 말 이디오피아집, 2007년 돔 지붕 세 개의 기념관입니다. (근거: 3절 공지천의 에티오피아 참전 기념, 4절 ③)</p>
+  </details>
+  <details class="col">
+    <summary>9. 삼악산 호수케이블카의 노선 길이와 크리스탈 캐빈이란?</summary>
+    <p>삼천동에서 의암호를 건너 삼악산으로 오르는 3.61km 노선이고, 크리스탈 캐빈은 바닥이 유리로 된 캐빈입니다. (근거: 4절 ④)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-9"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">조사 방식</h3>
+  <p class="col">본문은 2026-12-10에 열람한 춘천시 관광 포털, 한국관광공사, 국가보훈부, 강원도립화목원 누리집과 위키백과(2차), 언론 보도를 바탕으로 새로 썼습니다. 숫자나 연도가 자료마다 다른 경우 본문에 "자료에 따라"로 적고, 근거 메모(research-notes.md)에 둘 다 적었습니다.</p>
+
+  <h3 id="s9-2">참고 자료</h3>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">자료</th><th scope="col">내용</th><th scope="col">URL</th></tr></thead>
+      <tbody>
+        <tr><td>춘천시 관광 포털, 소양강스카이워크</td><td>위치, 길이, 운영시간, 요금, 환급, 주차</td><td><a href="https://www.chuncheon.go.kr/tour/destination/all-tour/detail/?tourId=216">chuncheon.go.kr tourId=216</a></td></tr>
+        <tr><td>춘천시 관광 포털, 삼악산 호수케이블카</td><td>노선 길이, 운영시간, 요금, 위치</td><td><a href="https://www.chuncheon.go.kr/tour/destination/all-tour/detail/?tourId=212">chuncheon.go.kr tourId=212</a></td></tr>
+        <tr><td>춘천시 관광 포털, 명동 닭갈비골목</td><td>주소, 이용, 주변 가게</td><td><a href="https://www.chuncheon.go.kr/tour/destination/all-tour/detail/?tourId=231">chuncheon.go.kr tourId=231</a></td></tr>
+        <tr><td>춘천시 관광 포털, 막국수체험박물관</td><td>전시·체험, 운영시간, 요금</td><td><a href="https://www.chuncheon.go.kr/tour/destination/all-tour/detail/?tourId=196">chuncheon.go.kr tourId=196</a></td></tr>
+        <tr><td>춘천시 관광 포털, 애니메이션박물관&amp;토이로봇관</td><td>전시, 운영시간, 요금</td><td><a href="https://www.chuncheon.go.kr/tour/destination/all-tour/detail/?tourId=218">chuncheon.go.kr tourId=218</a></td></tr>
+        <tr><td>춘천시 관광 포털, 강원도립화목원</td><td>이용시간, 요금</td><td><a href="https://www.chuncheon.go.kr/tour/destination/all-tour/detail/?tourId=178">chuncheon.go.kr tourId=178</a></td></tr>
+        <tr><td>강원도립화목원 누리집</td><td>이용안내</td><td><a href="https://gwpa.kr/Home/H20000/H20100/html">gwpa.kr 이용안내</a></td></tr>
+        <tr><td>한국관광공사, 에티오피아 참전기념관 기사</td><td>기념비·기념관·이디오피아집</td><td><a href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=55b89e28-32c7-404b-998d-6b52dcf203a3">korean.visitkorea.or.kr</a></td></tr>
+        <tr><td>국가보훈부, 춘천전투</td><td>1950년 6월 25~28일 전투 개요</td><td><a href="https://mpva.go.kr/mpva/contents.do?key=2147">mpva.go.kr</a></td></tr>
+        <tr><td>위키백과, 춘천시 (2차)</td><td>지명 변천, 인구, 호수</td><td><a href="https://ko.wikipedia.org/wiki/춘천시">ko.wikipedia.org 춘천시</a></td></tr>
+        <tr><td>위키백과, 소양강댐 (2차)</td><td>착공·준공, 제원</td><td><a href="https://ko.wikipedia.org/wiki/소양강댐">ko.wikipedia.org 소양강댐</a></td></tr>
+        <tr><td>위키백과, 의암호 (2차)</td><td>의암댐 1967, 면적, 하중도</td><td><a href="https://ko.wikipedia.org/wiki/의암호">ko.wikipedia.org 의암호</a></td></tr>
+        <tr><td>위키백과, 겨울연가 (2차)</td><td>방송 연도, 촬영지, 일본 방영</td><td><a href="https://ko.wikipedia.org/wiki/겨울연가">ko.wikipedia.org 겨울연가</a></td></tr>
+        <tr><td>위키백과, 소양강 처녀 (2차)</td><td>작사, 처녀상 건립 연도</td><td><a href="https://ko.wikipedia.org/wiki/소양강_처녀">ko.wikipedia.org 소양강 처녀</a></td></tr>
+        <tr><td>위키백과, 춘천 닭갈비 (2차)</td><td>유래, 별명, 확산</td><td><a href="https://ko.wikipedia.org/wiki/춘천_닭갈비">ko.wikipedia.org 춘천 닭갈비</a></td></tr>
+        <tr><td>영어 위키백과, Mak-guksu (2차)</td><td>이름, 7대 3 비율, 1934년 기사</td><td><a href="https://en.wikipedia.org/wiki/Mak-guksu">en.wikipedia.org Mak-guksu</a></td></tr>
+        <tr><td>서울신문 2022-04-15</td><td>호수케이블카 2021년 10월 운행</td><td><a href="https://m.go.seoul.co.kr/news/2022/04/15/20220415012001">go.seoul.co.kr</a></td></tr>
+        <tr><td>서울신문 2022-05-05</td><td>레고랜드 개장</td><td><a href="https://m.seoul.co.kr/news/2022/05/05/20220505800002">seoul.co.kr</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-3">운영 정보</h3>
+  <p class="col">운영 정보 확인일: 2026-12-10. 6절의 운영시간·휴무·요금·예약은 위 공식 안내에서 확인한 것만 적었고, 자료마다 다르거나 확인하지 못한 것은 '확인 필요'로 두었습니다. 방문 전에 각 시설의 공식 안내로 다시 확인합니다.</p>
+
+  <h3 id="s9-4">사진 출처</h3>
+  <p class="col">사진은 명동 닭갈비골목 1장만 한국관광콘텐츠랩(공공누리 제1유형)에서, 나머지는 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 작가와 조건을 표시합니다. 소양강 처녀상 본체, 화목원, 막국수체험박물관 건물 사진은 Commons와 한국관광콘텐츠랩 모두에서 이용조건이 확인되는 것을 찾지 못해, 해당 지점은 같은 지점의 음식·시설 사진으로 대신했습니다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">작가</th><th scope="col">이용조건</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><td>소양강 스카이워크 입구 조형물</td><td>Youngjin</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>스카이워크 끝의 쏘가리 조각상</td><td>Youngjin</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>스카이워크 끝 원형 광장과 쏘가리 조각상(대표 사진)</td><td>Youngjin</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>호수 위 케이블과 철탑, 캐빈</td><td>Sadopaul</td><td>CC BY 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>삼악산 호수케이블카 승강장</td><td>Sadopaul</td><td>CC BY 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>케이블카에서 본 의암호</td><td>Sadopaul</td><td>CC BY 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>1인용 팬에 담긴 닭갈비</td><td>Fumikas Sagisavas</td><td>CC0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>식탁 철판에서 볶는 닭갈비</td><td>Mimmodipalma</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>사발에 담긴 막국수</td><td>Db9023</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>에티오피아한국전참전기념관 정면</td><td>YellowTurtle9</td><td>CC BY 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>공지천 변 산책로와 시내</td><td>Twotwo2019</td><td>CC BY 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>겨울 의암호</td><td>YellowTurtle9</td><td>CC BY 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>애니메이션박물관 진입로</td><td>Twotwo2019</td><td>CC BY 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>소양강댐</td><td>Youngjin</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>춘천 명동 닭갈비골목(2026년 3월)</td><td>김지호(한국관광콘텐츠랩)</td><td>공공누리 제1유형</td><td>한국관광콘텐츠랩 고품질사진</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 춘천 시내</footer>
+
+</div>
+</div>
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
+</body>
+</html>

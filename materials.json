@@ -199,6 +199,13 @@
       "source": "../교육자료/chuncheon-nami/chuncheon-nami-guide.html"
     },
     {
+      "slug": "chuncheon-city",
+      "area": "서울 밖",
+      "title": "춘천 시내",
+      "summary": "댐이 만든 호수로 '호반의 도시'가 된 춘천. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
+      "source": "../교육자료/chuncheon-city/chuncheon-city-guide.html"
+    },
+    {
       "slug": "sokcho-seorak",
       "area": "서울 밖",
       "title": "설악산 외설악 (속초)",
@@ -225,6 +232,13 @@
       "title": "강릉",
       "summary": "율곡과 신사임당의 선비 고장에서 단오제·커피·올림픽의 도시로. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/gangneung/gangneung-guide.html"
+    },
+    {
+      "slug": "gangneung-jeongdongjin",
+      "area": "서울 밖",
+      "title": "정동진 (강릉)",
+      "summary": "1962년 바닷가 작은 역이 해돋이 명소가 되기까지. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
+      "source": "../교육자료/gangneung-jeongdongjin/gangneung-jeongdongjin-guide.html"
     },
     {
       "slug": "pyeongchang",
