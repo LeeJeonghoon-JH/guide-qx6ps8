@@ -12,7 +12,7 @@
   const placeById = Object.fromEntries(D.places.map((p) => [p.id, p]));
   const placeHref = (p, sec) => url(`${p.doc}/${sec ? `#${sec}` : (p.anchor ? `#${p.anchor}` : '')}`);
   // 지역 탭: 정한 순서대로, 자료가 있는 지역만(새 지역은 뒤에 붙는다).
-  const AREA_ORDER = ['서울', '서울 밖', '부산', '부산 근교'];
+  const AREA_ORDER = ['서울', '경기·강원', '부산', '경남·울산', '경북·대구', '호남'];
   const AREAS = (() => {
     const have = [...new Set(D.places.map((p) => p.area))];
     return [...AREA_ORDER.filter((a) => have.includes(a)), ...have.filter((a) => !AREA_ORDER.includes(a))];
@@ -205,12 +205,16 @@
     r.readAsText(file);
   }
 
+  // 지역 탭 묶음(시안 08·09): 3칸씩 줄을 바꿔 놓고, 관광지 화면에서는 장소 수를 붙인다.
+  const areaCount = (a) => D.places.filter((p) => p.area === a).length;
+  const areaTabs = (counts) => `<div class="g-areas" role="group" aria-label="지역">${AREAS.map((a) => `<button type="button" data-a="${esc(a)}"><span class="a">${esc(a)}</span>${counts ? ` <span class="n">${areaCount(a)}</span>` : ''}</button>`).join('')}</div>`;
   let area = sessionStorage.getItem('g:area') || '서울';
+  if (!AREAS.includes(area)) area = AREAS[0]; // 지역 이름이 바뀌기 전에 저장한 값
   let query = '';
   function renderPlaces() {
     main.innerHTML = `${head('관광지')}
       <label class="g-search">${SEARCH_SVG}<input type="search" placeholder="장소·용어 검색" value="${esc(query)}" aria-label="장소·용어 검색"></label>
-      <div class="g-seg" role="group" aria-label="지역">${AREAS.map((a) => `<button type="button" aria-pressed="${!query && a === area}" data-a="${a}">${a}</button>`).join('')}</div>
+      ${areaTabs(true)}
       <div class="g-places"></div>`;
     const list = $('.g-places', main);
     const draw = () => {
@@ -223,9 +227,9 @@
           <span class="b"><span class="t">${esc(p.title)}</span><span class="q">${esc(p.q || p.tag)}</span>
           <span class="p${p.nine ? '' : ' old'}">${p.nine ? progOf(p) : `${progOf(p)} · 9절 정리 전`}</span></span></a>`).join('')
         : '<p class="g-empty">찾는 장소가 없습니다.</p>';
-      $$('.g-seg button', main).forEach((b) => b.setAttribute('aria-pressed', String(!q && b.dataset.a === area)));
+      $$('.g-areas button', main).forEach((b) => b.setAttribute('aria-pressed', String(!q && b.dataset.a === area)));
     };
-    $$('.g-seg button', main).forEach((b) => b.addEventListener('click', () => {
+    $$('.g-areas button', main).forEach((b) => b.addEventListener('click', () => {
       area = b.dataset.a; sessionStorage.setItem('g:area', area); query = ''; $('input', main).value = ''; draw();
     }));
     $('input', main).addEventListener('input', (e) => { query = e.target.value; draw(); });
@@ -440,7 +444,7 @@
     // 장소 담기: 관광지 화면처럼 지역 탭과 이름 검색으로 찾는다. 이미 담은 곳은 '담음'.
     $('.g-add', main).addEventListener('click', () => sheet(`<h2>장소 담기</h2><p>누른 곳이 코스 끝에 붙습니다.</p>
       <label class="g-search">${SEARCH_SVG}<input type="search" placeholder="장소 이름 검색" aria-label="장소 이름 검색"></label>
-      <div class="g-seg" role="group" aria-label="지역">${AREAS.map((a) => `<button type="button" data-a="${esc(a)}">${esc(a)}</button>`).join('')}</div>
+      ${areaTabs(false)}
       <div class="opts"></div>`,
       (el, close) => {
         let a = AREAS.includes(area) ? area : AREAS[0], q = '';
@@ -449,10 +453,10 @@
           const list = D.places.filter((p) => (q ? nameHit(p, q) : p.area === a));
           $('.opts', el).innerHTML = list.length ? list.map((p) => `<button class="opt row" type="button" data-p="${p.id}"><span>${esc(p.title)}${q ? ` <small style="color:var(--g-muted);font-weight:400">${esc(p.area)}</small>` : ''}</span>${inCourse.has(p.id) ? '<span class="g-chip">담음</span>' : ''}</button>`).join('')
             : '<p class="g-empty">찾는 장소가 없습니다.</p>';
-          $$('.g-seg button', el).forEach((b) => b.setAttribute('aria-pressed', String(!q && b.dataset.a === a)));
+          $$('.g-areas button', el).forEach((b) => b.setAttribute('aria-pressed', String(!q && b.dataset.a === a)));
           $$('.opt', el).forEach((b) => b.addEventListener('click', () => { c.items.push({ place: b.dataset.p, min: 60, link: '' }); close(); redraw(); }));
         };
-        $$('.g-seg button', el).forEach((b) => b.addEventListener('click', () => { a = b.dataset.a; q = ''; $('input', el).value = ''; draw(); }));
+        $$('.g-areas button', el).forEach((b) => b.addEventListener('click', () => { a = b.dataset.a; q = ''; $('input', el).value = ''; draw(); }));
         $('input', el).addEventListener('input', (e) => { q = e.target.value.trim().toLowerCase(); draw(); });
         draw();
       }));
@@ -583,7 +587,7 @@
     };
     main.innerHTML = `${head('복습')}
       <div class="g-seg" role="group" aria-label="복습 갈래">${modes.map(([k, l]) => `<button type="button" aria-pressed="${k === mode}" data-mode="${k}">${l}</button>`).join('')}</div>
-      <div class="g-filter" role="group" aria-label="지역">${[['', '전체'], ...areasW.map((a) => [a, a])].map(([a, t]) => `<button type="button" aria-pressed="${a === rarea && (!!a || !only)}" data-rarea="${esc(a)}">${esc(t)}</button>`).join('')}</div>
+      <div class="g-areas rv" role="group" aria-label="지역">${[['', '전체'], ...areasW.map((a) => [a, a])].map(([a, t]) => `<button type="button" aria-pressed="${a === rarea && (!!a || !only)}" data-rarea="${esc(a)}">${esc(t).replace('·', '·<wbr>')}</button>`).join('')}</div>
       <label class="g-search sm">${SEARCH_SVG}<input type="search" value="${esc(rq)}" placeholder="장소 이름으로 좁히기" aria-label="장소 이름으로 좁히기"></label>
       <div class="g-filter" data-places>${placeChips()}</div>
       ${c ? `<div class="g-card g-flash" role="button" tabindex="0" aria-label="눌러서 뒤집기">

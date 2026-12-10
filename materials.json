@@ -186,77 +186,77 @@
     },
     {
       "slug": "dmz",
-      "area": "서울 밖",
+      "area": "경기·강원",
       "title": "DMZ (파주)",
       "summary": "정전 70년이 넘도록 닫힌 폭 4km의 띠. 임진각, 민통선, 제3땅굴, 도라전망대, 도라산역 순서로. 6절은 버스 안 해설 시간을 줄이는 경우. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/seoul-sites/dmz.html"
     },
     {
       "slug": "chuncheon-nami",
-      "area": "서울 밖",
+      "area": "경기·강원",
       "title": "남이섬 (춘천)",
       "summary": "북한강 가의 언덕이 섬이 되고, 외국인 손님이 줄지어 건너는 곳이 되기까지. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/chuncheon-nami/chuncheon-nami-guide.html"
     },
     {
       "slug": "chuncheon-city",
-      "area": "서울 밖",
+      "area": "경기·강원",
       "title": "춘천 시내",
       "summary": "댐이 만든 호수로 '호반의 도시'가 된 춘천. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/chuncheon-city/chuncheon-city-guide.html"
     },
     {
       "slug": "goseong-unification",
-      "area": "서울 밖",
+      "area": "경기·강원",
       "title": "고성 통일전망대",
       "summary": "금강산이 눈앞에 보여도 갈 수 없는 까닭. 출입신고소부터 DMZ 박물관·화진포까지. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/goseong-unification/goseong-unification-guide.html"
     },
     {
       "slug": "sokcho-seorak",
-      "area": "서울 밖",
+      "area": "경기·강원",
       "title": "설악산 외설악 (속초)",
       "summary": "대청봉에서 동해로 뻗은 화강암 절벽. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/sokcho-seorak/sokcho-seorak-guide.html"
     },
     {
       "slug": "sokcho-city",
-      "area": "서울 밖",
+      "area": "경기·강원",
       "title": "속초 시내 (아바이마을)",
       "summary": "함경도 피란민이 눌러앉은 아바이마을과 속초 시내. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/sokcho-city/sokcho-city-guide.html"
     },
     {
       "slug": "yangyang-naksansa",
-      "area": "서울 밖",
+      "area": "경기·강원",
       "title": "낙산사 (양양)",
       "summary": "2005년 산불 뒤 다시 지은 바닷가 절에서 옛것과 새것 가려 보기. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/yangyang-naksansa/yangyang-naksansa-guide.html"
     },
     {
       "slug": "gangneung",
-      "area": "서울 밖",
+      "area": "경기·강원",
       "title": "강릉",
       "summary": "율곡과 신사임당의 선비 고장에서 단오제·커피·올림픽의 도시로. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/gangneung/gangneung-guide.html"
     },
     {
       "slug": "gangneung-jeongdongjin",
-      "area": "서울 밖",
+      "area": "경기·강원",
       "title": "정동진 (강릉)",
       "summary": "1962년 바닷가 작은 역이 해돋이 명소가 되기까지. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/gangneung-jeongdongjin/gangneung-jeongdongjin-guide.html"
     },
     {
       "slug": "pyeongchang",
-      "area": "서울 밖",
+      "area": "경기·강원",
       "title": "평창",
       "summary": "월정사와 오대산 사고, 110년 만에 돌아온 실록. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/pyeongchang/pyeongchang-guide.html"
     },
     {
       "slug": "wonju-museumsan",
-      "area": "서울 밖",
+      "area": "경기·강원",
       "title": "뮤지엄 산 (원주)",
       "summary": "종이 박물관이 산꼭대기에서 돌·물·빛을 걷는 안도 다다오의 미술관이 되기까지. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/wonju-museumsan/wonju-museumsan-guide.html"
@@ -267,7 +267,7 @@
       "title": "서울 주요 관광지 해설 자료",
       "summary": "덕수궁, 종묘, 창경궁, 서대문형무소역사관, 북촌 한옥마을, 서촌, 인사동·익선동, 광화문광장, 청계천, 광장시장·을지로, 낙산·한양도성, 명동·남대문시장, 남산, 국립중앙박물관, 전쟁기념관, 홍대 일대, 한강, 성수동·서울숲, 코엑스와 강남, 롯데월드타워·석촌호수, 북한산, DMZ. 곳마다 개요, 역사, 공간, 현장 요령, 영어 용어.",
       "source": "../교육자료/seoul-sites/index.html",
-      "areas": { "dmz": "서울 밖" },
+      "areas": { "dmz": "경기·강원" },
       "links": {
         "https://claude.ai/artifact/UiwT7Ym57nEdMDTM4CtHJW": "../seoul-notes/"
       }
@@ -540,203 +540,203 @@
     },
     {
       "slug": "tongdosa",
-      "area": "부산 근교",
+      "area": "경남·울산",
       "title": "통도사",
       "summary": "대웅전에 불상이 없는 까닭. 자장율사와 646년 창건, 불보사찰과 금강계단, 상·중·하로전 세 마당, 삼보사찰 비교, 산사 세계유산, 범어사와 견주기, 영어 용어.",
       "source": "../교육자료/tongdosa/tongdosa-guide.html"
     },
     {
       "slug": "gimhae-gaya",
-      "area": "부산 근교",
+      "area": "경남·울산",
       "title": "김해 가야 유적",
       "summary": "신화와 발굴은 같은 말을 하나. 수로왕·허왕후 설화와 학설, 대성동고분군과 2023 가야고분군 세계유산, 철의 가야, 수로왕릉·봉황동·구지봉 걷는 순서, 복천동 비교, 영어 용어.",
       "source": "../교육자료/gimhae-gaya/gimhae-gaya-guide.html"
     },
     {
       "slug": "changwon-jinhae",
-      "area": "부산 근교",
+      "area": "경남·울산",
       "title": "창원 진해(군항과 벚꽃)",
       "summary": "일제가 계획한 군항도시가 벚꽃 축제의 도시가 되기까지. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/changwon-jinhae/changwon-jinhae-guide.html"
     },
     {
       "slug": "geoje",
-      "area": "부산 근교",
+      "area": "경남·울산",
       "title": "거제",
       "summary": "전쟁의 포로와 피란민을 품은 섬이 조선소 도시가 되기까지. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/geoje/geoje-guide.html"
     },
     {
       "slug": "tongyeong",
-      "area": "부산 근교",
+      "area": "경남·울산",
       "title": "통영",
       "summary": "한산도의 삼도수군통제영이 통영이라는 도시가 되기까지. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/tongyeong/tongyeong-guide.html"
     },
     {
       "slug": "goseong-gn",
-      "area": "부산 근교",
+      "area": "경남·울산",
       "title": "경남 고성",
       "summary": "바닷가 바위에 남은 공룡 발자국, 둥근 무덤의 소가야, 당항포의 바다(경상남도 고성군). 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/goseong-gn/goseong-gn-guide.html"
     },
     {
       "slug": "miryang",
-      "area": "부산 근교",
+      "area": "경남·울산",
       "title": "밀양",
       "summary": "아랑의 전설과 사명대사의 충절을 함께 품은 도시. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/miryang/miryang-guide.html"
     },
     {
       "slug": "hapcheon-haeinsa",
-      "area": "부산 근교",
+      "area": "경남·울산",
       "title": "해인사 (합천)",
       "summary": "몽골 침입 때 새긴 팔만대장경이 770년 넘게 온전한 까닭. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/hapcheon-haeinsa/hapcheon-haeinsa-guide.html"
     },
     {
       "slug": "namhae",
-      "area": "부산 근교",
+      "area": "경남·울산",
       "title": "남해",
       "summary": "좁은 물길 노량이 이순신의 마지막 바다가 된 까닭. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/namhae/namhae-guide.html"
     },
     {
       "slug": "jinju",
-      "area": "부산 근교",
+      "area": "경남·울산",
       "title": "진주",
       "summary": "이긴 전투와 진 전투를 모두 겪은 진주성이 임진왜란의 상징이 된 까닭. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/jinju/jinju-guide.html"
     },
     {
       "slug": "hamyang-sancheong",
-      "area": "부산 근교",
+      "area": "경남·울산",
       "title": "함양·산청",
       "summary": "지리산 북동쪽, 정여창을 모신 남계서원과 선비의 고을, 숲과 약초의 고을. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/hamyang-sancheong/hamyang-sancheong-guide.html"
     },
     {
       "slug": "hadong",
-      "area": "부산 근교",
+      "area": "경남·울산",
       "title": "하동",
       "summary": "섬진강을 사이에 둔 경상도와 전라도가 화개에서 만난 까닭. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/hadong/hadong-guide.html"
     },
     {
       "slug": "suncheon",
-      "area": "부산 근교",
+      "area": "호남",
       "title": "순천",
       "summary": "갯벌과 산사가 둘 다 세계유산이 된 도시, 순천만·국가정원·낙안읍성·조계산. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/suncheon/suncheon-guide.html"
     },
     {
       "slug": "yeosu",
-      "area": "부산 근교",
+      "area": "호남",
       "title": "여수",
       "summary": "이순신이 여수 바다에서 거북선을 만들어 출전한 까닭, 진남관. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/yeosu/yeosu-guide.html"
     },
     {
       "slug": "jeonju",
-      "area": "부산 근교",
+      "area": "호남",
       "title": "전주",
       "summary": "한옥마을 지붕 아래 전주가 지켜 온 것, 왕의 초상(어진)과 실록, 순교의 터, 한지·소리·음식. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/jeonju/jeonju-guide.html"
     },
     {
       "slug": "damyang",
-      "area": "부산 근교",
+      "area": "호남",
       "title": "담양",
       "summary": "선비들이 물가에 정원과 정자를 지은 까닭, 양산보의 소쇄원, 송순과 정철의 가사, 대숲의 고을. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/damyang/damyang-guide.html"
     },
     {
       "slug": "gwangju",
-      "area": "부산 근교",
+      "area": "호남",
       "title": "광주",
       "summary": "광주의 5월이 오늘의 민주주의로 이어지는 까닭, 5·18 민주광장과 옛 전남도청, 양림동 언덕, 무등산 주상절리. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/gwangju/gwangju-guide.html"
     },
     {
       "slug": "ulsan-bangucheon",
-      "area": "부산 근교",
+      "area": "경남·울산",
       "title": "울산 반구천 암각화",
       "summary": "고래를 새긴 바위는 왜 1년에 한 달 넘게 물에 잠기나. 2025 세계유산 「반구천의 암각화」, 대곡리 반구대 암각화와 천전리 명문과 암각화, 신석기·청동기 연대 논쟁, 사연댐과 보존, 원명·추명, 암각화박물관, 영어 용어.",
       "source": "../교육자료/ulsan-bangucheon/ulsan-bangucheon-guide.html"
     },
     {
       "slug": "ulsan-coast",
-      "area": "부산 근교",
+      "area": "경남·울산",
       "title": "울산 해안과 태화강",
       "summary": "공업도시의 강은 어떻게 국가정원이 되었나. 대왕암공원과 문무대왕 전설, 울기등대, 태화강 국가정원과 십리대숲, 간절곶 해돋이의 조건, 장생포 고래문화특구, 영어 용어.",
       "source": "../교육자료/ulsan-coast/ulsan-coast-guide.html"
     },
     {
       "slug": "gyeongju-bulguksa",
-      "area": "부산 근교",
+      "area": "경북·대구",
       "title": "경주 불국사·석굴암",
       "summary": "김대성 창건 설화와 751년, 청운교·백운교와 두 구역, 다보탑·석가탑과 무구정광대다라니경, 석굴암의 구조, 일제강점기 보수와 습기 문제, 본존불을 둘러싼 학설, 영어 용어.",
       "source": "../교육자료/gyeongju-bulguksa/gyeongju-bulguksa-guide.html"
     },
     {
       "slug": "gyeongju-wolseong",
-      "area": "부산 근교",
+      "area": "경북·대구",
       "title": "경주 월성 일대",
       "summary": "대릉원과 천마총(돌무지덧널무덤), 첨성대 용도 논쟁, 계림, 월성 왕궁터 발굴, 동궁과 월지의 이름이 바뀐 경위, 월정교, 경주역사유적지구, 영어 용어.",
       "source": "../교육자료/gyeongju-wolseong/gyeongju-wolseong-guide.html"
     },
     {
       "slug": "gyeongju-museum",
-      "area": "부산 근교",
+      "area": "경북·대구",
       "title": "국립경주박물관·황룡사지·분황사",
       "summary": "성덕대왕신종과 에밀레 설화, 신라 금관, 월지관, 황룡사 9층 목탑과 몽골 침입 소실, 분황사 모전석탑과 원효, 통도사 자장과의 연결, 영어 용어.",
       "source": "../교육자료/gyeongju-museum/gyeongju-museum-guide.html"
     },
     {
       "slug": "gyeongju-yangdong",
-      "area": "부산 근교",
+      "area": "경북·대구",
       "title": "경주 양동마을·옥산서원",
       "summary": "두 성씨가 함께 사는 역사마을, 서백당·무첨당·관가정·향단, 하회마을과의 비교, 이언적과 옥산서원, 독락당, 세계유산 두 가지, 영어 용어.",
       "source": "../교육자료/gyeongju-yangdong/gyeongju-yangdong-guide.html"
     },
     {
       "slug": "pohang",
-      "area": "부산 근교",
+      "area": "경북·대구",
       "title": "포항",
       "summary": "포항이 '해를 맞는 곳'이 된 까닭, 연오랑세오녀 설화의 영일, 호미곶 상생의 손, 영일만 제철소. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/pohang/pohang-guide.html"
     },
     {
       "slug": "daegu",
-      "area": "부산 근교",
+      "area": "경북·대구",
       "title": "대구",
       "summary": "1907년 국채보상운동과 1919년 3·1 만세가 함께 남은 대구 근대 골목. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/daegu/daegu-guide.html"
     },
     {
       "slug": "andong-hahoe",
-      "area": "부산 근교",
+      "area": "경북·대구",
       "title": "안동 하회마을·병산서원",
       "summary": "낙동강이 감싸 도는 마을이 『징비록』과 탈놀이를 함께 남긴 까닭. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/andong-hahoe/andong-hahoe-guide.html"
     },
     {
       "slug": "andong-dosan",
-      "area": "부산 근교",
+      "area": "경북·대구",
       "title": "안동 도산서원·봉정사",
       "summary": "퇴계의 서원과 고려 목조건물을 함께 품은 안동. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/andong-dosan/andong-dosan-guide.html"
     },
     {
       "slug": "yeongju",
-      "area": "부산 근교",
+      "area": "경북·대구",
       "title": "영주",
       "summary": "무량수전 부처님이 옆을 보고 앉은 까닭, 부석사·소수서원·무섬마을, 부처와 선비와 물길. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/yeongju/yeongju-guide.html"
     },
     {
       "slug": "mungyeong",
-      "area": "부산 근교",
+      "area": "경북·대구",
       "title": "문경새재",
       "summary": "과거 보러 가던 영남대로 고개에 세운 세 겹의 관문, 임진왜란의 조령, 석탄의 도시 문경. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/mungyeong/mungyeong-guide.html"
