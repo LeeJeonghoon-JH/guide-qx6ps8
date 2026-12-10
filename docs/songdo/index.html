@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="songdo">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgskxfn">
+<script src="../app/data.js?v=mxgskxfn" defer></script>
+<script src="../app/app.js?v=mxgskxfn" defer></script>
+<title>송도해수욕장과 암남공원 — 관광가이드 교육자료 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 범어사 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">송도해수욕장과 암남공원</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="songdo">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">송도해수욕장은 어떻게 ‘우리나라 첫 해수욕장’으로 불리게 되었고, 이 바닷가의 케이블카와 구름다리는 왜 한 번 사라졌다가 다시 놓였을까?</h1>
+  <p class="g-lede">머리 사진에서 모래사장이 물가를 따라 길게 이어지고, 그 바로 뒤에 호텔과 고층 건물이 바짝 붙어 선 점을 본다. 이 해변은 부산 도심에서 가장 가까운 해수욕장이고, 사진 속 모래사장은 지금 우리가 보는 모습이 되기까지 한 번 거의 사라졌다가 다시 만들어진 것이다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>1913년: 송도해수욕장이 1913년 7월 부산 거류 일본인의 송도유원(주)으로 문을 열었다고 서술되고, 흔히 ‘우리나라 첫 해수욕장’이라 불린다.</span></summary><p>문헌 근거는 1916년 『일선통교사』이고, ‘공설’이라는 표현에는 한계가 있다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1964년과 2017년: 1964년 국내 첫 해상 케이블카가 거북섬 쪽에 놓였고 1980년대 말 철거되었다.</span></summary><p>2017년 송림공원~암남공원 1.62km의 새 해상케이블카가 열렸다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1987년·2002년·2003년: 1987년 태풍 셀마가 다이빙대를 쓸어 가고 구름다리를 훼손했다.</span></summary><p>구름다리는 2002년 철거되었고, 2003년 태풍 매미로 해수욕장은 기능을 거의 잃었다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>2013년·2016년·2020년: 2013년 다이빙대 복원, 2016년 구름산책로 전 구간 개통, 2020년 송도용궁구름다리 일반 공개.</span></summary></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 송도는 1913년 해수욕장으로 열린 부산의 바닷가가 케이블카·구름다리·다이빙대로 이름을 얻고, 한 번 쇠퇴한 뒤 연안정비와 새 시설로 되살아난 곳이다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 부산</p>
+  <h1>송도해수욕장과 암남공원<small>1913년 바닷가 휴식소에서 바다 위 케이블카와 구름다리의 해안까지</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1920" height="1440" alt="맑은 날 넓은 모래사장과 물가, 뒤로 해변을 따라 늘어선 호텔과 고층 건물들">
+    <figcaption>송도해수욕장. 넓은 모래사장 뒤로 호텔과 고층 건물이 해변을 따라 서 있다.
+      <span class="credit">사진: Michiel1972 · CC BY-SA 3.0</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 날짜가 달라 단정하지 말아야 할 내용, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 1913년부터 오늘까지 한 해안의 이야기로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">송도는 부산 서구 암남동의 바닷가다. 해수욕장은 도심(중앙동 일대)에서 약 3km 떨어져 부산 도심에서 가장 가까운 해수욕장으로 소개된다. 이름의 ‘송도(松島)’는 해수욕장 앞에 소나무가 자라던 작은 섬에서 왔다는 설명이 부산시보와 부산역사문화대전에서 공통으로 나온다. 이 섬이 훗날 거북섬이 되었고 해안과 이어져 육지가 되었다. 인천 송도와는 별개의 장소다.</p>
+  <p class="col">이 장에서 ‘송도’라고 묶어 부르는 곳은 네 곳이다. 해변의 모래사장(송도해수욕장), 거북섬으로 이어지는 바다 위 산책로(송도구름산책로), 해변과 암남공원 사이를 건너는 케이블카(송도해상케이블카), 암남공원 끝의 구름다리(송도용궁구름다리)다. 서로 걸어서 이어지는 거리이므로 한 코스로 엮어 해설할 수 있다. 바다 건너 영도 쪽에는 흰여울문화마을이 마주 보고 있는데, 이는 별도 자료에서 다룬다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>부산광역시 서구 암남동. 송도해수욕장 주소는 송도해변로 100(visitbusan 영문 안내)</td></tr>
+        <tr><th scope="row">해수욕장</th><td>백사장 길이 약 800m, 폭 약 50m(한국민족문화대백과사전). 자료마다 면적·폭 표기가 다르다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">시작</th><td>1913년 7월 개장으로 서술되는 경우가 많다. 근거와 한계는 3절 주제 1</td></tr>
+        <tr><th scope="row">이름</th><td>해수욕장 앞 소나무 섬 ‘송도’에서 유래. 그 섬이 지금의 거북섬</td></tr>
+        <tr><th scope="row">명물</th><td>케이블카, 구름다리, 해상 다이빙대(1960~70년대 3대 명물), 구름산책로(2010년대 이후)</td></tr>
+        <tr><th scope="row">관리</th><td>해수욕장은 부산 서구청이 개장·운영(문의 051-240-4000). 해변은 06:00~23:00 상시 개방, 무료, 주차장 유료(visitbusan 영문)</td></tr>
+        <tr><th scope="row">지질</th><td>송도반도와 암남공원 모두 부산국가지질공원 지질명소 20곳 목록에 올라 있다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">연도가 자료마다 엇갈리는 항목에는 <span class="tag">확인</span>을 붙였다. 어긋나는 내용은 3절의 ‘자료마다 다름’ 상자에서 자세히 다룬다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">개장과 전성기</th></tr>
+        <tr><td class="year">1913. 7.</td><td>송도해수욕장 개장으로 서술된다. 부산 거류 일본인이 송도유원(주식회사)을 세워 열었다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1916</td><td>부산갑인회 『일선통교사』(1916. 10.)가 1913년 23명의 유지가 휴식소를 설치했다고 기록한다. 지금 확인되는 가장 이른 문헌 근거로 소개된다</td></tr>
+        <tr><td class="year">1920년대</td><td>해수욕장으로 가는 송도 윗길이 부산 첫 신작로가 되었다</td></tr>
+        <tr><td class="year">1925 또는 1927</td><td>해상 다이빙대 설치. 1925년 2기(부산일보)와 1927년 ‘국내 최초·유일’(부산시 영문 보도)로 자료가 엇갈린다 <span class="tag">확인</span>. 1927년에는 송도 남쪽에 여성 전용 해수욕장도 열렸다</td></tr>
+        <tr><td class="year">1931</td><td>연간 이용객이 15만 명을 넘었다(부산일보). 당시 부산 인구에 비춰 조선 최고 피서지였다는 맥락이다</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">3대 명물과 쇠퇴</th></tr>
+        <tr><td class="year">1964. 4.</td><td>국내 첫 해상 케이블카(거북섬~서쪽 산언덕, 약 400~420m) 설치 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1964 또는 1965</td><td>송도구름다리 설치. 부산시보는 1965년, 부산역사문화대전은 1964년 4월 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1960~70년대</td><td>전국 최고 피서지·신혼여행지. 케이블카·구름다리·다이빙대가 3대 명물</td></tr>
+        <tr><td class="year">1987</td><td>태풍 셀마로 다이빙대 유실, 구름다리 훼손</td></tr>
+        <tr><td class="year">1987~1988</td><td>케이블카 철거. 1987년 7월(부산역사문화대전)과 1988년(부산일보 등)으로 엇갈린다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1980~90년대</td><td>거북섬 유원시설 폐쇄, 수질오염과 모래 유실로 해수욕장 쇠퇴</td></tr>
+        <tr><td class="year">2002. 5.</td><td>구름다리 철거</td></tr>
+        <tr><td class="year">2003</td><td>태풍 ‘매미’로 다이빙대 등이 피해를 입고 해수욕장 기능을 거의 잃었다</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">복원과 새 명물</th></tr>
+        <tr><td class="year">2000년경~2015</td><td>연안정비사업. 기간은 2000년부터 약 5년(부산역사문화대전)과 2002~2015년·272억 원(데일리안)으로 엇갈린다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2013. 7.</td><td>해상 다이빙대 복원, 개장 100주년 기념(거북 모양 2기)</td></tr>
+        <tr><td class="year">2015~2016. 6.</td><td>송도구름산책로. 2015년 등대구간 104m 먼저, 2016년 6월 잔교구간 193m를 더해 전 구간(365m) 개통 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2017. 6.</td><td>송도해상케이블카(부산에어크루즈) 개통. 2016년 3월 착공, 사업비 740억 원 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2020. 6.</td><td>송도용궁구름다리 일반 공개(6월 4일 개통식, 5일 공개)</td></tr>
+        <tr><td class="year">2021</td><td>송도해수욕장 연안정비가 해양수산부 연안정비사업 우수사례 대회 최우수상</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/namhang.jpg" width="1920" height="1280" loading="lazy" alt="바다 건너에서 본 송도 쪽 고층 아파트 무리와 바다를 가로지르는 긴 다리">
+    <figcaption>바다 건너에서 본 송도 쪽 해안. 고층 아파트 무리가 보이고 긴 다리가 바다를 가로지른다. 사진 제목은 ‘Songdo Beach Area and Namhang Bridge’(2024).
+      <span class="credit">사진: S h y numis · CC BY 4.0 · 2024</span></figcaption>
+  </figure>
+
+  <h3 id="s2-1">1913~1930년대: 해수욕장이 열리다</h3>
+  <p class="col">송도는 소나무 섬과 하얀 모래가 어우러진 바닷가였고, 1913년 부산에 살던 일본인들이 이곳에 휴식 시설과 해수욕장을 열었다고 서술된다. 해수욕장으로 가는 윗길이 부산 첫 신작로가 되었고, 1920년대 후반에는 바다 위 다이빙대가 놓여 이름이 났다. 1931년에는 한 해 이용객이 15만 명을 넘었다. <strong>지금 남은 것:</strong> ‘송도’라는 이름과, 도심에서 가까운 바닷가라는 입지.</p>
+
+  <h3 id="s2-2">1960~70년대: 바다 위 3대 명물</h3>
+  <p class="col">1964년 국내 첫 해상 케이블카가 거북섬과 서쪽 산언덕 사이를 오갔고, 구름다리와 다이빙대가 더해져 송도는 전국 최고의 피서지이자 신혼여행지로 꼽혔다. <strong>해설의 줄기:</strong> 바다 위에 걸린 시설이 이 해변의 얼굴이었다. 지금 남은 것은 같은 자리를 바꿔 짓겠다는 발상이다. 오늘의 케이블카·구름다리는 이 3대 명물을 다시 세운 것이다.</p>
+
+  <h3 id="s2-3">1987~2003: 태풍과 쇠퇴</h3>
+  <p class="col">1987년 태풍 셀마가 다이빙대를 쓸어 가고 구름다리를 훼손했다. 케이블카는 노후화로 1980년대 말 철거되었고, 구름다리도 2002년 철거되었다. 거북섬 유원시설은 문을 닫았고 수질오염과 모래 유실이 겹쳤다. 2003년 태풍 매미 뒤에는 해수욕장 기능을 거의 잃었다고 한다. <strong>지금 남은 것:</strong> 이 쇠퇴가 있었기에 2000년대 연안정비의 필요가 생겼다.</p>
+
+  <h3 id="s2-4">2013~2020: 복원의 시기</h3>
+  <p class="col">연안정비로 모래사장이 다시 넓어졌고, 2013년 다이빙대가 복원되었으며, 2016년 구름산책로 전 구간이 열렸다. 2017년 새 케이블카가 개통했고, 2020년 송도용궁구름다리가 일반에 공개되었다. 뉴시스는 이로써 ‘4대 명물’의 복원이 완료되었다고 보도했다 <span class="tag">확인</span>. <strong>지금 남은 것:</strong> 해변, 거북섬 산책로, 해상케이블카, 암남공원 구름다리가 한 줄로 이어지는 관광 축.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. ‘첫 해수욕장’이라는 말과 그 근거</h3>
+  <p class="col">송도해수욕장을 소개하는 글에는 “우리나라 최초의 공설 해수욕장”이라는 말이 자주 나온다. 한국민족문화대백과사전은 1913년 부산 거류 일본인이 송도유원(주식회사)을 설립해 해수욕장으로 개장했다고 쓰고, 부산시보는 “1913년 7월 개장한 우리나라 첫 공설해수욕장”이라 쓴다. 부산역사문화대전은 ‘제1호 해수욕장’이라 쓰되 연도 근거는 따로 밝히지 않는다. 이 말을 손님에게 단정해서 전하기 전에 근거를 따져 볼 수 있다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">말</th><th scope="col">근거</th><th scope="col">한계</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1913년 개장</th><td>한국민족문화대백과사전, 부산시보. 가장 이른 문헌은 부산갑인회 『일선통교사』(1916. 10.)로, 1913년 23명의 유지가 휴식소를 설치했다고 기록한다</td><td>1913년의 기록이 3년 뒤 문헌에 실린 것이다. 개장일을 보여 주는 당시 자료는 이 조사에서 확인하지 못했다</td></tr>
+        <tr><th scope="row">‘공설’</th><td>부산시·언론이 ‘최초 공설’로 되풀이한다</td><td>개발 주체가 일본인 사설 회사(송도유원주식회사)였다. 사설 회사가 연 곳을 ‘공설’(공공)이라 부르는 점은 따져 볼 대목이다</td></tr>
+        <tr><th scope="row">‘최초’</th><td>다수 자료가 ‘첫’·‘최초’로 쓴다</td><td>일부 자료는 “알려진다”로만 쓴다. 포항 송도도 1931년 정식 개장을 들어 ‘최초 공설’이라 주장한다는 검색 결과가 있다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">그래서 현장에서는 “1913년에 문을 열어 우리나라에서 가장 먼저 열린 해수욕장으로 소개됩니다”처럼 ‘소개된다’로 말하고, ‘사실상 최초’처럼 더 세게 단정하지 않는다. 송도유원주식회사라는 이름은 한국민족문화대백과사전과 부산역사문화대전에서 확인되지만, 『일선통교사』를 풀이한 부산시보 본문에는 나오지 않는다 <span class="tag">확인</span>.</p>
+
+  <h3 id="s3-2">주제 2. 케이블카 두 번의 역사</h3>
+  <p class="col">송도에는 케이블카가 두 번 놓였다. 첫 번째는 1964년 4월에 개통한 국내 첫 해상 케이블카로, 거북섬과 서쪽 산언덕을 잇는 약 400~420m 노선이었다. 이 케이블카가 구름다리·다이빙대와 함께 1960~70년대 3대 명물이었다. 두 번째는 2017년 6월 개통한 현재의 ‘송도해상케이블카(부산에어크루즈)’다. 송림공원 쪽 송도베이스테이션과 암남공원 쪽 송도스카이파크 사이 1.62km를 잇고, 높이는 바다 위 최고 86m, 상부 정류장은 해발 약 75m다. 8인승 캐빈 39기에는 바닥이 투명한 크리스탈 캐빈이 포함된다.</p>
+  <figure>
+    <img src="photos/cable-car.jpg" width="1920" height="1280" loading="lazy" alt="색칠한 테트라포드 방파제 너머 바다 위를 지나는 케이블카 캐빈들과 정류장 건물, 뒤로 산">
+    <figcaption>방파제의 색칠한 테트라포드 너머로 케이블카 캐빈과 정류장 건물이 보인다(2018).
+      <span class="credit">사진: bryan... · CC BY-SA 2.0 · 2018</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col"></th><th scope="col">1964년 케이블카</th><th scope="col">2017년 케이블카</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">개통</th><td>1964년 4월</td><td>2017년 6월(2016년 3월 착공, 사업비 740억 원, 대원플러스그룹)</td></tr>
+        <tr><th scope="row">구간</th><td>거북섬 ~ 서쪽 산언덕, 약 400~420m</td><td>송림공원 ~ 암남공원, 1.62km</td></tr>
+        <tr><th scope="row">철거·현재</th><td>1980년대 말 철거(연도 자료마다 다름)</td><td>운영 중. 날씨에 따라 운휴</td></tr>
+        <tr><th scope="row">의미</th><td>국내 첫 해상 케이블카, 3대 명물</td><td>옛 명물의 복원이자 암남공원 쪽으로 이어 주는 교통수단</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 케이블카</h4>
+    <p><strong>철거 연도:</strong> 부산역사문화대전은 1987년 7월 철거, 부산일보 등은 1988년 노후화로 철거, 여행 사이트에는 “1988년 폐쇄, 2002년 해체”라는 설명도 있다. 어느 하나로 단정하지 말고 “1980년대 말”로 말한다.<br>
+    <strong>길이·시간:</strong> 현재 케이블카 길이는 부산역사문화대전·부산일보·visitbusan 영문이 1.62km, 한국민족문화대백과사전은 1.67km다. 편도 소요는 부산역사문화대전 8.5분, 부산일보 7분이고, 왕복 약 15~20분이라는 안내도 있다. 1964년 노선 길이도 400m와 420m로 엇갈린다.<br>
+    <strong>요금·운영시간:</strong> 공식 사이트(busanaircruise.co.kr)는 12월 운영 09:00~20:00, 에어크루즈 왕복 대인 19,000원·소인 14,000원, 크리스탈크루즈 왕복 대인 24,000원·소인 18,000원이다. visitbusan 영문은 에어 왕복 17,000원, 크리스탈 22,000원, 운영 09:00~21:00으로 달라 구정보로 보인다(확정하지 못함). 요금은 공식 사이트를 우선한다 <span class="tag">확인 필요</span>.</p>
+  </div>
+  <p class="col">운휴도 알아 둔다. 조사 당일(2026년 12월 10일) 공식 사이트에는 “기상 악화로 운휴”라는 공지가 떠 있었다. 날씨에 따라 조기 마감도 할 수 있으므로, 케이블카를 일정의 중심에 두면 대체 계획이 있어야 한다(6절).</p>
+
+  <h3 id="s3-3">주제 3. 구름산책로와 거북섬</h3>
+  <p class="col">송도구름산책로는 해변에서 거북섬으로 이어지는 바다 위 보행로다. 길이 365m, 폭 2.3m, 높이 9.3m, 사업비 68억 원(서구)으로 소개되고, 바닥 일부는 투명 강화유리와 그레이팅이다. 이 구조물은 ‘젊은 어부와 용왕의 딸 인룡(人龍) 전설’의 거북섬에서 착안해 용이 바다를 누비는 형상으로 설계했다고 서울신문(2016)이 전한다. 전설의 원문 기록은 이 조사에서 확인하지 못했으므로 “그런 전설을 바탕으로 했다고 소개됩니다” 정도로 말한다 <span class="tag">확인 필요</span>.</p>
+  <figure>
+    <img src="photos/skywalk-turtle.jpg" width="1920" height="1280" loading="lazy" alt="바다 위 곡선 산책로 끝의 바위섬과 그 위를 지나는 케이블카, 산책로 위의 사람들">
+    <figcaption>바다 위 곡선 산책로 끝의 바위섬이 거북섬이다. 그 위로 케이블카가 지나가고 산책로에는 사람들이 보인다.
+      <span class="credit">사진: bryan... · CC BY-SA 2.0 · 2018</span></figcaption>
+  </figure>
+  <div class="pair">
+    <figure>
+      <img src="photos/skywalk-glass.jpg" width="1920" height="1280" loading="lazy" alt="바다 위 나무 데크 산책로 가운데의 유리 바닥 구간과 멀리 보이는 케이블카">
+      <figcaption>나무 데크 사이에 유리 바닥 구간이 있다. 멀리 케이블카가 보인다.
+        <span class="credit">사진: bryan... · CC BY-SA 2.0 · 2018</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/skywalk-pier.jpg" width="1920" height="1280" loading="lazy" alt="P1과 P2 표시가 있는 교각 위에 놓인 둥근 산책로 다리">
+      <figcaption>P1·P2 표시가 있는 교각 위로 둥글게 이어진 산책로.
+        <span class="credit">사진: bryan... · CC BY-SA 2.0 · 2018</span></figcaption>
+    </figure>
+  </div>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col"></th><th scope="col">송도구름산책로</th><th scope="col">송도용궁구름다리</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">자리</th><td>해변 쪽, 거북섬으로 이어짐</td><td>암남공원 쪽, 동섬(무인도)으로 이어짐</td></tr>
+        <tr><th scope="row">규모</th><td>길이 365m, 폭 2.3m, 높이 9.3m</td><td>길이 127.1m, 폭 2m, 해수면 위 약 25m</td></tr>
+        <tr><th scope="row">비용·이용</th><td>사업비 68억 원, 무료, 06:00~23:00</td><td>사업비 49억 원, 입장료 1,000원, 09:00~18:00(3~9월)·~17:00(10~2월)</td></tr>
+        <tr><th scope="row">열린 때</th><td>2015~2016년(구간별)</td><td>2020년 6월</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">두 시설은 이름이 비슷해 손님이 자주 혼동한다. 산책로는 해변 쪽 무료, 용궁구름다리는 암남공원 쪽 유료라는 점으로 구별한다. 거북섬은 원래 ‘소나무 섬’ 송도였다가 해안과 이어졌고, 1960년대에는 케이블카와 구름다리의 종점이었다. 구름산책로 쪽에서 암남공원까지는 철제 데크 해안 산책로가 이어지는데 약 800m, 폭 약 1m, 편도 약 20분으로 소개되며 기상에 따라 통제된다 <span class="tag">확인</span>.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 구름산책로 개통 연도, 옛 구름다리 설치 연도</h4>
+    <p><strong>구름산책로:</strong> 서울신문(2016. 5.)은 2015년 등대구간 104m를 먼저 열고 2016년 6월 1일 잔교구간 193m를 더해 전 구간을 연다고 쓴다. 한국민족문화대백과사전은 “2016년 6월 개설”로, 일부 사이트는 “2015년 개장”으로 쓴다. 구간별 개통으로 보면 모두 설명이 된다.<br>
+    <strong>옛 구름다리:</strong> 부산시보는 1965년 설치(150m×1.8m), 부산역사문화대전은 1964년 4월로 쓴다. 옛 다리 길이를 108m×1.8m로 쓴 보도도 있다. “1960년대 중반”으로 말한다.</p>
+  </div>
+
+  <h3 id="s3-4">주제 4. 암남공원, 지층, 국가지질공원</h3>
+  <p class="col">암남공원은 송도반도의 끝자락에 있는 공원이다. 1972년 12월 30일 건설부 고시로 공원이 지정되었고, 군사보호구역에서 풀려 1996년 4월 5일부터 개방되었다고 소개된다. 면적은 56만 2,500㎡로 전하지만 visitkorea 영문은 1.8㎢ 이상으로 쓴다 <span class="tag">확인</span>. 소나무 숲길과 전망대가 있다.</p>
+  <p class="col">부산국가지질공원 지질명소 20곳 목록에는 ‘송도반도(4)’와 ‘암남공원(15)’이 둘 다 올라 있다. 송도반도의 암석은 백악기의 역암·사암·이암·니질석회암·응회질 퇴적암과 화산암 맥으로 소개된다 <span class="tag">확인</span>. 암남공원 사진의 Commons 설명은 이 절벽을 백악기 다대포층으로 적고 있다. 지질공원 인증 연도나 유네스코 후보 진행 상황은 이 조사에서 확인하지 못했으므로 말하지 않는다.</p>
+  <figure>
+    <img src="photos/amnam-cliff.jpg" width="1920" height="1282" loading="lazy" alt="붉은색과 회색 줄무늬가 번갈아 보이는 해안 절벽">
+    <figcaption>붉은색과 회색 줄무늬가 이어지는 해안 절벽. Commons 설명은 백악기 다대포층, 부산국가지질공원 송도반도(암남공원) 지질명소로 적는다.
+      <span class="credit">사진: Dittwjfsdgkvkdjg · CC BY-SA 4.0 · 2025</span></figcaption>
+  </figure>
+  <div class="pair">
+    <figure>
+      <img src="photos/amnam-strata.jpg" width="1920" height="1282" loading="lazy" alt="붉은 지층과 회색 지층이 번갈아 쌓인 절벽 면을 가까이에서 본 모습">
+      <figcaption>붉은 지층과 회색 지층이 번갈아 쌓인 절벽 면. 줄무늬 하나하나가 서로 다른 시기에 쌓인 층이다.
+        <span class="credit">사진: Dittwjfsdgkvkdjg · CC BY-SA 4.0 · 2025</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/amnam-coast.jpg" width="1920" height="1282" loading="lazy" alt="바다로 이어진 숲 덮인 해안 절벽과 멀리 보이는 작은 섬">
+      <figcaption>숲으로 덮인 해안 절벽이 바다로 떨어지고 멀리 작은 섬이 보인다.
+        <span class="credit">사진: Dittwjfsdgkvkdjg · CC BY-SA 4.0 · 2025</span></figcaption>
+    </figure>
+  </div>
+  <p class="col">송도용궁구름다리는 암남공원과 동섬(무인도)을 잇는 현수 보행교다. 길이 127.1m, 폭 2m, 사업비 49억 원(국·시·구비)이며, 개통 5년 만에 누적 220만 명이 다녀갔다고 한다(위키트리 보도). 2020년 6월 일반에 공개되어 옛 구름다리의 자리를 이었다는 의미가 있다.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 용궁구름다리의 휴무·요금</h4>
+    <p>2026년 시점 보도(koreatodo, wikitree)는 운영 09:00~18:00(3~9월)·09:00~17:00(10~2월), 입장은 종료 30분 전까지, 휴무는 매월 첫째·셋째 월요일과 설·추석(koreatodo는 1월 1일 포함), 입장료 1,000원(서구민·7세 미만·중증장애인·국가유공자 무료)으로 쓴다. 반면 개통 당시 뉴시스는 “연중무휴, 오후 6시까지·겨울 5시까지, 성인 2,000원·서구민 1,000원(유료 전환 예정)”으로 썼다. 서구청 공식 공지 원문은 이 조사에서 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+  </div>
+  <figure>
+    <img src="photos/amnam-view.jpg" width="1920" height="1282" loading="lazy" alt="소나무 가지 사이로 본 숲 덮인 해안 절벽과 바다">
+    <figcaption>소나무 가지 사이로 숲 덮인 해안 절벽과 바다가 내려다보인다. 같은 지질명소 구간이다.
+      <span class="credit">사진: Dittwjfsdgkvkdjg · CC BY-SA 4.0 · 2025</span></figcaption>
+  </figure>
+
+  <h3 id="s3-5">주제 5. 연안정비와 다이빙대 복원</h3>
+  <p class="col">쇠퇴한 해변을 되살린 것은 연안정비사업이다. 부산역사문화대전은 2000년부터 약 5년간 수중방파제와 이안제를 설치했다고 쓰고, 데일리안은 2002~2015년에 총 272억 원(국비 142억·지방비 130억)이 들었다고 쓴다. 사업 전 평균 10~15m였던 백사장 폭이 정비 뒤 50~70m가 되었고 추가 모래 공급 없이 유지되고 있다는 설명이다. 이 사업은 2021년 해양수산부 연안정비사업 우수사례 대회에서 최우수상을 받았다.</p>
+  <figure>
+    <img src="photos/beach-shade.jpg" width="1920" height="1280" loading="lazy" alt="모래사장의 그늘막과 벤치, 해변 산책길, 뒤로 고층 건물 두 동">
+    <figcaption>모래사장 위의 그늘막과 벤치, 그 옆으로 이어진 해변 산책길. 뒤로 고층 건물 두 동이 보인다.
+      <span class="credit">사진: bryan... · CC BY-SA 2.0 · 2018</span></figcaption>
+  </figure>
+  <p class="col">2013년 7월 7일 개장식에서는 해상 다이빙대가 복원되었다. 거북 모양 2기(5m ‘어미 거북’, 3m ‘새끼 거북’)로, 해안에서 약 80m 떨어졌고 5억 원이 들었으며 해수욕장 개장 100주년 기념으로 소개된다. 거북 모양은 거북섬을 본뜬 것이다. 2026년 7월 보도에 따르면 다이빙대는 해수욕장 개장 중에만 운영되고 수영이 가능한 사람만 이용할 수 있으며, 7월 1일~19일 방문객이 4,148명이었고 안전상 5m 대는 폐쇄해 3m·2m에서만 입수했다.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 다이빙대와 백사장</h4>
+    <p><strong>다이빙대 설치:</strong> 1925년 2기(부산일보 2024)와 1927년 ‘국내 최초·유일’(부산시 영문 보도)로 엇갈린다. 두 자료가 같은 시설을 가리키는지는 확인하지 못했다. <strong>복원 거리:</strong> 해안에서 약 80m(부산시 영문)와 약 70m(동아일보, 2026년 다음 뉴스의 ‘70m 헤엄’)가 엇갈린다.<br>
+    <strong>백사장 크기:</strong> 한국민족문화대백과사전은 약 800m×50m이고, 부산역사문화대전은 같은 800m×50m를 쓰면서 “백사장 면적 9,900㎡”도 적어 서로 맞지 않는다(800×50은 40,000㎡). 면적 수치는 말하지 않고 “길이 약 800m”만 쓴다.<br>
+    <strong>연안정비 기간과 폭:</strong> 위 본문 참조. 연안정비 뒤 폭은 한국민족문화대백과사전이 50m, 데일리안이 50~70m로 쓴다.</p>
+  </div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">해변에서 시작해 구름산책로·거북섬, 케이블카, 암남공원의 순서로 가정했다. 케이블카를 탈 때는 해변 쪽 송도베이스테이션에서 암남공원 쪽 송도스카이파크로 가는 흐름이다. 걷는 시간은 자료가 없어 정하지 않았으니 출장 전에 지도로 확인한다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 송도해수욕장 모래사장</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 길게 이어진 모래사장과 해변을 따라 선 호텔·고층 건물(머리 사진), 그늘막과 해변 산책길(3절 주제 5 사진).</li>
+    <li><strong>이어지는 이야기:</strong> 1913년 개장과 ‘첫 해수욕장’(3절 주제 1), 쇠퇴와 연안정비(2절, 3절 주제 5). 개장 기간(2026년은 7월 1일~8월 31일) 중에는 거북 모양 다이빙대도 있다.</li>
+    <li><strong>다음 자리로:</strong> “이 해변에서 바다 쪽으로 길게 뻗은 길을 따라가 볼까요. 옛날 소나무 섬이 있던 자리입니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 송도구름산책로 → 거북섬</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 바다 위로 이어진 곡선 산책로, 일부 유리 바닥, 끝의 바위섬 거북섬, 그 위를 지나는 케이블카(3절 주제 3 사진).</li>
+    <li><strong>이어지는 이야기:</strong> 거북섬은 원래 ‘송도’였다는 이름 유래(1절), 인룡 전설과 설계(3절 주제 3), 1964년 케이블카의 종점(3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “머리 위로 지나가는 저 케이블카가 두 번째 케이블카입니다. 첫 번째는 바로 이 섬에서 출발했습니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 송도해상케이블카</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 바다 위를 지나는 캐빈들과 정류장 건물(3절 주제 2 사진). 바닥이 투명한 크리스탈 캐빈.</li>
+    <li><strong>이어지는 이야기:</strong> 1964년 첫 케이블카와 2017년 개통(2절, 3절 주제 2). 길이 1.62km, 편도 7~8.5분(자료마다 다름).</li>
+    <li><strong>다음 자리로:</strong> “서쪽 끝 송도스카이파크에서 내리면 암남공원입니다. 이제 바다 위가 아니라 바위 위를 걷습니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 암남공원 → 송도용궁구름다리</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 붉은 지층과 회색 지층이 번갈아 보이는 해안 절벽, 숲 덮인 해안과 멀리 작은 섬, 소나무 사이로 내려다보는 바다(3절 주제 4 사진 4장).</li>
+    <li><strong>이어지는 이야기:</strong> 백악기 지층과 부산국가지질공원(3절 주제 4), 2020년 개통한 용궁구름다리와 옛 구름다리(2절).</li>
+    <li><strong>마무리:</strong> “1913년 해수욕장에서 시작한 송도는 케이블카와 구름다리를 잃었다가 되찾았습니다. 오늘 걸은 길이 그 복원의 길입니다.”</li>
+  </ul>
+  <p class="col">송도해수욕장에서 암남공원까지 버스(7·30·71번)로 약 4분이다. 다만 7번은 구름산책로·케이블카 정류장에 서지 않고 30·71번은 선다(koreatodo). 노선 목록은 페이지마다 다르므로 방문 전에 확인한다 <span class="tag">확인 필요</span>.</p>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “송도해수욕장은 어떻게 ‘우리나라 첫 해수욕장’으로 불리게 되었고, 이 바닷가의 케이블카와 구름다리는 왜 한 번 사라졌다가 다시 놓였을까?”에 1분 동안 소리 내어 답한 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>1913년 7월 부산 거류 일본인이 송도에 휴식소와 해수욕장을 열었고, 부산시와 백과사전이 이를 ‘우리나라 첫 공설해수욕장’으로 서술한다. 다만 문헌 근거는 1916년 『일선통교사』이고 사설 회사가 열었다는 한계가 있어 ‘소개된다’로 말한다. 1960년대 케이블카와 구름다리, 다이빙대가 3대 명물이 되었으나 1987년 태풍과 노후화로 케이블카·구름다리가 사라지고 해변도 쇠퇴했다. 2000년대 연안정비로 모래사장이 되살아났고, 2013년 다이빙대 복원, 2016년 구름산책로, 2017년 케이블카, 2020년 용궁구름다리가 이어서 열렸다. (근거: 2절, 3절 주제 1·2·5)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여기가 송도해수욕장입니다. 부산 도심에서 가장 가까운 해수욕장이고, 1913년에 문을 열어 우리나라에서 가장 먼저 열린 해수욕장으로 소개됩니다. 한때 바다 위 케이블카와 구름다리, 다이빙대로 전국에서 사람이 몰렸고, 한 번 쇠퇴했다가 다시 살아났습니다. 오늘은 그 되살아난 바닷가를 걸어 보겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“이 해변의 이름 ‘송도’는 소나무 섬이라는 뜻입니다. 해수욕장 앞에 소나무가 자라던 작은 섬이 있었는데, 그 섬이 지금의 거북섬이고 지금은 육지와 이어져 있습니다. <span class="tag">줄일 때 생략</span> 인천의 송도와는 다른 곳입니다.</p>
+    <p>송도해수욕장은 1913년에 문을 열었다고 합니다. 당시 부산에 살던 일본인들이 만든 해수욕장이고, 우리나라에서 가장 먼저 열린 해수욕장으로 소개되지요. <span class="tag">줄일 때 생략</span> 다만 1913년이라는 연도는 1916년에 나온 문헌에서 확인되는 것이어서, ‘소개된다’고 말씀드립니다. 1920년대에는 바다 위에 다이빙대도 놓였고, 1931년에는 한 해에 15만 명이 넘게 찾았다고 합니다.</p>
+    <p>1960년대에는 이 바닷가에 국내 첫 해상 케이블카가 놓였고, 구름다리와 다이빙대까지 더해 전국에서 가장 유명한 피서지이자 신혼여행지가 되었습니다. 그런데 1987년 태풍이 다이빙대를 쓸어 갔고, 케이블카와 구름다리도 차례로 철거되었습니다. 모래도 줄고 바다도 더러워져 해변은 쇠퇴했습니다.</p>
+    <p>이 해변을 되살린 것은 연안정비입니다. 바다 속에 방파제를 놓아 모래를 붙잡았고, 폭이 10~15미터였던 모래사장이 50미터 안팎으로 넓어졌습니다. <span class="tag">줄일 때 생략</span> 이 사업은 2021년에 우수사례 대회에서 최우수상을 받았습니다. 2013년에는 거북 모양 다이빙대가 복원되었고, 2016년 구름산책로, 2017년 새 케이블카, 2020년 용궁구름다리가 차례로 열렸습니다.</p>
+    <p>지금 이 바닷가에서 보시는 케이블카, 구름다리, 다이빙대는 모두 옛 명물을 다시 세운 것입니다. 한 번 잃었다가 되찾은 바닷가, 그것이 송도입니다.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>정말 한국 최초의 해수욕장인가요?</td><td>1913년에 문을 열어 ‘우리나라 첫 해수욕장’으로 소개됩니다.</td><td>근거는? → 1916년 『일선통교사』가 1913년 휴식소 설치를 기록한다. 일본인 사설 회사가 연 곳을 ‘공설’이라 부르는 점은 한계다(3절 주제 1).</td></tr>
+        <tr><td>케이블카는 얼마고, 무슨 차이가 있나요?</td><td>공식 사이트 기준으로 에어크루즈 왕복 대인 19,000원, 바닥이 투명한 크리스탈크루즈는 24,000원입니다.</td><td>날씨가 나쁘면? → 기상 악화로 운휴하거나 조기 마감할 수 있다. 조사 당일에도 운휴 공지가 있었다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>구름산책로와 구름다리는 같은 건가요?</td><td>다릅니다. 산책로는 해변 쪽 365m 무료, 구름다리는 암남공원 쪽 127.1m 유료입니다.</td><td>구름다리 요금은? → 1,000원이라는 2026년 보도가 있으나 서구청 공식 공지는 확인하지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>여기서 수영할 수 있나요? 다이빙대는요?</td><td>2026년 해수욕장 개장은 7월 1일~8월 31일이었습니다. 다이빙대는 개장 중에만, 수영이 가능한 사람만 이용합니다.</td><td>다이빙대까지 거리는? → 해안에서 약 70~80m(자료마다 다름). 2026년 7월 보도에서는 안전상 5m 대가 폐쇄되었다.</td></tr>
+        <tr><td>거북섬 전설이 뭔가요?</td><td>젊은 어부와 용왕의 딸 인룡의 전설을 바탕으로 구름산책로를 설계했다고 소개됩니다.</td><td>전설의 출처는? → 서울신문(2016)이 전하는 설명이고 원문 기록은 확인하지 못했다.</td></tr>
+        <tr><td>이 바위의 줄무늬는 뭔가요?</td><td>암남공원 해안의 퇴적암 지층으로, 백악기 다대포층이라고 소개되며 부산국가지질공원 지질명소입니다.</td><td>얼마나 오래됐나? → 백악기라는 시대 구분만 말한다. 정확한 연대 수치는 자료에서 확인하지 못했다.</td></tr>
+        <tr><td>부산역에서 어떻게 가나요?</td><td>도시철도 1호선 자갈치역 2번 출구에서 버스로 갈아타는 것이 visitbusan 공식 안내입니다.</td><td>직행은? → 부산역 직행 안내가 사이트마다 달라 확정하지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">식사를 뺀 예정 90분 코스를 가정하고, 70분만 남은 경우를 함께 준비한다. 지점별 시간은 모두 가정이다(걷는 시간·대기 시간 자료 없음).</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 90분(가정)</th><th scope="col">20분 단축, 70분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④. 케이블카 편도만 탈지 왕복할지는 손님에 따라 정한다</td><td>①→②→④. 케이블카(③)는 생략하거나 편도만 탄다</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>② 거북섬 앞에서 케이블카를 올려다보며</td><td>① 해변에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>이름 유래 설명, 다이빙대 설치 연도 논쟁, 연안정비 기간 차이, 암남공원 지질의 세부</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>역사</td><td>① 해변, ② 거북섬</td><td>1913년 개장과 한계, 1960년대 3대 명물, 태풍과 쇠퇴</td></tr>
+        <tr><td>풍경·사진</td><td>② 구름산책로 유리 바닥, ④ 용궁구름다리</td><td>거북섬과 케이블카, 해안 절벽</td></tr>
+        <tr><td>모험·체험</td><td>③ 케이블카(크리스탈 캐빈), 개장 중 다이빙대</td><td>1964년 첫 케이블카, 바다 위 높이 86m</td></tr>
+        <tr><td>자연·지질</td><td>④ 암남공원 해안 절벽</td><td>백악기 지층, 부산국가지질공원</td></tr>
+        <tr><td>가족·아이</td><td>① 해변, ③ 케이블카</td><td>소나무 섬이 거북섬이 된 이야기</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천</h3>
+  <ul class="col">
+    <li>하차 위치는 해변 쪽(송도해수욕장 정류장)과 케이블카·암남공원 쪽(암남동주민센터 정류장 등)이 다르다. 대형 차량의 승하차 위치와 주차는 사전에 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>케이블카는 대기 줄이 생길 수 있다. 대기 시간과 단체 예약 가능 여부는 공식 사이트나 전화(051-247-9900)로 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>재집결 시간과 장소는 케이블카 정류장 앞 등으로 미리 정한다. 구체적인 장소는 가정이며 현장 지도로 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>우천·강풍:</strong> 케이블카는 기상에 따라 운휴하거나 조기 마감한다. 구름산책로는 눈·비·강풍 시 이용이 제한된다. 이런 날은 ① 해변 해설을 짧게 하고 ④ 암남공원 숲길과 용궁구름다리로 넘어가는 대안을 쓰되, 구름다리도 강풍·악천후 시 통제될 수 있는지 미리 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>화장실·접근성: 송도해수욕장에는 점자 안내·경사로·장애인 화장실이 있다(visitbusan 영문). 구름다리 주변 화장실은 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><td>해변</td><td>06:00~23:00 상시 개방, 무료, 주차장 유료. 2026년 개장 기간 7월 1일~8월 31일</td><td>visitbusan 영문, 부산시 영문</td><td>2026-12-10</td></tr>
+        <tr><td>해상케이블카</td><td>09:00~20:00(12월), 발권 마감 30분 전, 날씨에 따라 운휴. 요금은 3절 주제 2</td><td>공식 사이트 busanaircruise.co.kr, 051-247-9900</td><td>2026-12-10 <span class="tag">확인 필요</span></td></tr>
+        <tr><td>구름산책로</td><td>06:00~23:00, 무료, 눈·비·강풍·시설 보수 시 제한</td><td>visitbusan 영문, 051-240-4081</td><td>2026-12-10</td></tr>
+        <tr><td>용궁구름다리</td><td>09:00~18:00(3~9월)·~17:00(10~2월), 입장 종료 30분 전, 첫째·셋째 월요일·설·추석 휴무, 1,000원(보도)</td><td>서구청 공식 공지 원문 <span class="tag">확인 필요</span></td><td>2026-12-10</td></tr>
+        <tr><td>교통</td><td>1호선 자갈치역 2번 출구에서 버스. 암남공원은 남포역 8번 출구에서 롯데백화점 앞 정류장, 7·30·71번</td><td>visitbusan 영문, koreatodo</td><td>2026-12-10 <span class="tag">확인 필요</span></td></tr>
+        <tr><td>주차</td><td>해수욕장 주차장(유료), 베이스스테이션 주차장. 암남공원 공영주차장은 주말 대기가 길다는 소개</td><td>visitbusan 영문</td><td>2026-12-10 <span class="tag">확인 필요</span></td></tr>
+        <tr><td>공사·휴장</td><td>케이블카 당일 기상 운휴 공지 외 장기 공사 공지는 확인하지 못했다</td><td>공식 사이트, 서구청</td><td>2026-12-10 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">연중 행사로는 1월 1일 송도 해맞이 축제와 매년 10월경 부산고등어축제(2026년은 10월 30일~11월 1일, 송도해수욕장)가 있다고 소개되며 <span class="tag">확인 필요</span>, 부산바다축제는 송도가 아니라 다대포에서 열린다.</p>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>송도해수욕장</td><td>Songdo Beach</td></tr>
+        <tr><td>송도해상케이블카</td><td>Songdo Sea Cable Car · Busan Air Cruise</td></tr>
+        <tr><td>에어크루즈 · 크리스탈크루즈</td><td>Air Cruise · Crystal Cruise (transparent-floor cabin)</td></tr>
+        <tr><td>송도베이스테이션 · 송도스카이파크</td><td>Songdo Base Station · Songdo Sky Park</td></tr>
+        <tr><td>송도구름산책로</td><td>Songdo Cloud Walk (visitbusan) · Songdo Cloud Trail (부산시·visitkorea)</td></tr>
+        <tr><td>거북섬</td><td>Geobuk Island (Turtle Island)</td></tr>
+        <tr><td>송도용궁구름다리</td><td>Songdo Yonggung Cloud Bridge · Songdo Yonggung Suspension Bridge</td></tr>
+        <tr><td>암남공원</td><td>Amnam Park</td></tr>
+        <tr><td>스카이워크</td><td>Skywalk</td></tr>
+        <tr><td>해상 다이빙대</td><td>Sea diving platform</td></tr>
+        <tr><td>현수교</td><td>Suspension bridge</td></tr>
+        <tr><td>연안정비사업</td><td>Coastal improvement project</td></tr>
+        <tr><td>부산국가지질공원 · 지질명소</td><td>Busan National Geopark · Geosite</td></tr>
+        <tr><td>백악기</td><td>Cretaceous period</td></tr>
+        <tr><td>퇴적암 · 역암 · 사암</td><td>Sedimentary rock · Conglomerate · Sandstone</td></tr>
+        <tr><td>태풍</td><td>Typhoon</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">구름산책로·용궁구름다리의 영문 표기는 기관마다 다르므로 손님의 안내문과 같은 표기를 쓴다. 케이블카 공식 사이트의 전망대 안내에는 ‘Sky Harbor’의 철자 오류로 보이는 표기가 있다.</p>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 송도해수욕장이 ‘우리나라 첫 해수욕장’으로 불리는 근거와 한계는?</summary>
+    <p>1913년 7월 부산 거류 일본인의 송도유원(주)이 열었다는 서술이 근거이고, 가장 이른 문헌은 1916년 『일선통교사』다. 사설 회사가 열었는데 ‘공설’이라 부르고, 포항 송도도 최초 공설을 주장한다는 한계가 있어 ‘소개된다’로 말한다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>2. 송도의 3대 명물은 무엇이고 왜 사라졌나?</summary>
+    <p>케이블카(1964), 구름다리, 해상 다이빙대다. 1987년 태풍 셀마가 다이빙대를 쓸어 가고 구름다리를 훼손했으며, 케이블카는 1980년대 말 노후화로 철거되었고 구름다리는 2002년 철거되었다. (근거: 2절 연표)</p>
+  </details>
+  <details class="col">
+    <summary>3. 해변을 되살린 일과 그 뒤에 새로 생긴 것을 연도순으로 말해 보자.</summary>
+    <p>연안정비사업(2000년경~2015, 기간은 자료마다 다름) → 2013년 거북 모양 다이빙대 복원 → 2016년 구름산책로 전 구간 개통 → 2017년 해상케이블카 개통 → 2020년 용궁구름다리 공개. (근거: 2절 연표, 3절 주제 5)</p>
+  </details>
+  <details class="col">
+    <summary>4. 구름산책로와 용궁구름다리는 무엇이 다른가?</summary>
+    <p>구름산책로는 해변에서 거북섬으로 이어지는 365m 무료 보행로이고, 용궁구름다리는 암남공원과 동섬을 잇는 127.1m 현수 보행교로 입장료가 있다고 보도된다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>5. 송도해상케이블카의 구간·길이와 자료마다 다른 점을 말해 보자.</summary>
+    <p>송림공원(송도베이스테이션)에서 암남공원(송도스카이파크)까지 1.62km다. 한국민족문화대백과사전은 1.67km, 편도 시간은 7분과 8.5분, 요금·운영시간은 공식 사이트와 visitbusan이 달라 공식 사이트를 우선한다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>6. 암남공원 해안의 줄무늬 절벽을 손님에게 어떻게 설명할 것인가?</summary>
+    <p>백악기 퇴적암 지층으로, 송도반도와 암남공원이 모두 부산국가지질공원 지질명소 목록에 올라 있다고 소개한다. 정확한 연대 수치와 인증 연도는 자료에서 확인하지 못했으므로 말하지 않는다. (근거: 3절 주제 4)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문에 <span class="tag">확인</span>으로 표시했다. 서구청 누리집은 직접 확인하지 못해 운영·요금의 서구 공식값은 확인하지 못했다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>해수욕장 개요·이름 유래·역사·연안정비·케이블카</td><td><a href="https://busan.grandculture.net/Contents/Contents?RequestBy=%ED%95%AD%EB%AA%A9%EB%A7%81%ED%81%AC&amp;contents_id=GC04213307&amp;dataType=01&amp;gcode=&amp;isTreeSpread=Y">부산역사문화대전 ‘송도 해수욕장’</a></td></tr>
+        <tr><td>1913년 개장, 백사장 규모, 3대 명물, 태풍</td><td><a href="https://encykorea.aks.ac.kr/Article/E0030773">한국민족문화대백과사전 ‘송도해수욕장’</a></td></tr>
+        <tr><td>소나무 섬 이름 유래, 『일선통교사』(1916), 신작로</td><td><a href="https://www.busan.go.kr/news/specnews/view?dataNo=45209&amp;gugun=Next">부산시보 ‘송도’</a></td></tr>
+        <tr><td>1964년 케이블카·구름다리, 케이블카 길이·캐빈, 구름다리 철거</td><td><a href="https://www.busan.go.kr/news/totalnews01/view?dataNo=64437&amp;gugun=Prev">부산시보(2019)</a></td></tr>
+        <tr><td>다이빙대 1925·1927, 연간 이용객, 여성 전용 해수욕장</td><td><a href="https://www.busan.com/view/busan/view.php?code=2024042306463450728">부산일보(2024. 4. 25.)</a> · <a href="https://www.busan.go.kr/eng/bsnews01/798392">부산시 영문 보도(다이빙대 복원)</a></td></tr>
+        <tr><td>케이블카 착공·개통, 높이, 철거</td><td><a href="https://www.busan.com/view/busan/view.php?code=20170612000353">부산일보(2017. 6.)</a></td></tr>
+        <tr><td>해상케이블카 요금·운영·운휴</td><td><a href="https://www.busanaircruise.co.kr">송도해상케이블카 공식 사이트</a></td></tr>
+        <tr><td>해변·케이블카·구름산책로 운영 안내</td><td><a href="https://www.visitbusan.net/en/index.do?menuCd=DOM_000000301001001000&amp;uc_seq=286&amp;lang_cd=en">visitbusan 영문 ‘Songdo Beach’</a> · <a href="https://www.visitbusan.net/en/index.do?menuCd=DOM_000000301001001000&amp;uc_seq=1422&amp;lang_cd=en">‘Songdo Sea Cable Car’</a> · <a href="https://visitbusan.net/index.do?lang_cd=en&amp;menuCd=DOM_000000302002001000&amp;uc_seq=282">‘Songdo Cloud Walk’</a></td></tr>
+        <tr><td>구름산책로 규모·개통 구간·전설</td><td><a href="https://m.go.seoul.co.kr/news/2016/05/23/20160523500124">서울신문(2016. 5. 23.)</a> · <a href="https://www.wikitree.co.kr/articles/1130188">위키트리 기사</a></td></tr>
+        <tr><td>용궁구름다리 규모·개통</td><td><a href="https://mobile.newsis.com/view/NISX20200531_0001042640">뉴시스(2020. 5. 31.)</a></td></tr>
+        <tr><td>용궁구름다리 운영·휴무·요금, 암남공원 교통</td><td><a href="https://www.wikitree.co.kr/articles/1137051">위키트리 기사</a> · <a href="https://www.koreatodo.com/songdo-yonggung-suspension-bridge">koreatodo</a></td></tr>
+        <tr><td>연안정비 규모·폭 변화·수상</td><td><a href="https://www.dailian.co.kr/news/view/1037613/">데일리안</a></td></tr>
+        <tr><td>다이빙대 2026년 운영 현황</td><td><a href="https://v.daum.net/v/20260727043350188">다음 뉴스(2026. 7. 27.)</a></td></tr>
+        <tr><td>부산국가지질공원 지질명소, 송도반도 암석</td><td><a href="https://www.busan.go.kr/geopark_en/busan-national-geopark">부산국가지질공원</a> · <a href="https://www.busan.go.kr/resource/Page/National_Geopark20_busan.pdf">부산국가지질공원 20곳 안내서</a></td></tr>
+        <tr><td>2026년 해수욕장 개장·행사</td><td><a href="https://www.busan.go.kr/eng/bsnews01/1742466">부산시 영문 보도</a> · <a href="https://www.busan.go.kr/eng/bsevents/1739490">부산바다축제 안내</a></td></tr>
+        <tr><td>이름 유래 보조 설명</td><td><a href="https://en.wikipedia.org/wiki/Songdo_Beach">Wikipedia ‘Songdo Beach’</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>송도해수욕장 백사장</td><td>Michiel1972</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Busan_-_Songdo_beach.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>송도 앞바다와 남항대교</td><td>S h y numis</td><td><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Songdo_Beach_Area_and_Namhang_Bridge_in_Busan.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>방파제와 케이블카</td><td>bryan...</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Songdo_Cloud_Trails_Skywalk_Songdo_Beach_Busan_(30809005967).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>구름산책로와 거북섬</td><td>bryan...</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Songdo_Cloud_Trails_Skywalk_Songdo_Beach_Busan_(45749117341).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>구름산책로 유리 바닥</td><td>bryan...</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Songdo_Cloud_Trails_Skywalk_Songdo_Beach_Busan_(45749115681).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>구름산책로 다리</td><td>bryan...</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Songdo_Cloud_Trails_Skywalk_Songdo_Beach_Busan_(45749114861).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>암남공원 해안 절벽 지층</td><td>Dittwjfsdgkvkdjg</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:AnP-DDf1.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>붉은 지층과 회색 지층</td><td>Dittwjfsdgkvkdjg</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:AnP-DDf5.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>암남공원 해안</td><td>Dittwjfsdgkvkdjg</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:AnP-DDf3.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>암남공원에서 본 해안</td><td>Dittwjfsdgkvkdjg</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:AnP-DDf8.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>백사장 그늘막과 산책길</td><td>bryan...</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Songdo_Cloud_Trails_Skywalk_Songdo_Beach_Busan_(45024034094).jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 부산 송도해수욕장과 암남공원</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

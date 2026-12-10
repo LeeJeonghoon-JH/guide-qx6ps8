@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="huinnyeoul">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxgskxfn">
+<script src="../app/data.js?v=mxgskxfn" defer></script>
+<script src="../app/app.js?v=mxgskxfn" defer></script>
+<title>흰여울문화마을 — 관광가이드 교육자료 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 범어사 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">흰여울문화마을</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="huinnyeoul">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">바다 쪽 절벽에 매달리듯 지은 이 마을은 왜 ‘흰여울’이라 불리고, 피란민이 지은 집들은 어떻게 사람들이 찾아와 걷는 문화마을이 되었을까?</h1>
+  <p class="g-lede">머리 사진 오른쪽의 흰 집들과 왼쪽 아래의 바다 사이에 놓인 좁은 길이다. 길 한쪽은 집의 벽이고 다른 쪽은 바로 바다 쪽 낭떠러지다. 이 좁은 폭이 이 마을이 어떤 땅 위에 있는지 가장 먼저 보여 준다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>흰여울: 봉래산 기슭에서 바다로 흘러내린 물줄기가 흰 눈이 내리는 듯 보여 붙은 이름이라고 안내된다.</span></summary><p>영도문화원·부산관광공사·한국관광공사가 같은 취지로 설명한다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>피란민 마을: 한국전쟁 뒤 피란민이 영도 바닷가 절벽 비탈에 집을 지을 수 있는 곳마다 집을 지어 마을이 되었다.</span></summary><p>구체적인 연도는 자료에 없다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>2011년 12월: 영도구청과 영도문화원이 공·폐가를 리모델링해 문화마을 조성을 시작했다고 안내된다 [확인] .</span></summary><p>위키백과는 2010년으로 쓴다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>2018년 12월: 피아노계단과 파도광장 사이 급경사 계단을 피하는 길이 70m의 흰여울해안터널이 만들어졌다.</span></summary><p>한 한국어 매체는 1930년대라 쓰나 공식 자료 2건과 어긋난다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 흰여울문화마을은 한국전쟁 뒤 피란민이 절벽 비탈에 지은 영도의 바닷가 마을이 2010년대 도시재생과 영화 촬영지로 알려지며 걷는 문화마을이 된 곳으로, 지금도 주민이 사는 마을이다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 부산</p>
+  <h1>흰여울문화마을<small>피란민이 지은 절벽 위 마을에서 바다를 보는 문화마을까지</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="2400" height="1800" alt="바다 쪽 절벽 위로 이어진 좁은 마을길과 오른쪽의 흰 집들, 왼쪽 아래의 바다와 건너편 해안">
+    <figcaption>바다 쪽 절벽 위를 따라 이어진 마을길. 오른쪽에 흰 집들이 붙어 있고, 멀리 건너편 해안의 고층 건물과 바다를 건너는 긴 다리가 보인다(2019년 10월 촬영).
+      <span class="credit">사진: Choi2451 · CC0 · 2019</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 날짜가 달라 단정하지 말아야 하거나 검색 요약·위키백과에서만 본 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 이름의 뜻, 피란민 마을의 시작, 2010년대 문화마을 사업, 지금 이어지는 급경사지 정비 공사로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">흰여울문화마을은 부산 영도구 영선동 바닷가 절벽에 자리 잡은 마을이다. 한국전쟁 뒤 피란민이 비탈에 집을 지어 시작된 마을로 소개되고, 지금은 좁은 골목과 계단, 바다 풍경, 카페·공방·독립서점, 영화 촬영지로 알려져 많은 관광객이 걷는다. 부산관광공사는 흰여울길을 14개 골목길로 이어진 길로 소개하며, 한국관광공사 영문 안내는 마을을 24시간 연중무휴로 열려 있는 곳으로 안내한다. 다만 이곳은 관광 시설이 아니라 사람이 실제로 사는 마을이다. 부산시 소식지는 2019년 기준 약 900명이 산다고 전했다.</p>
+  <p class="col">마을 둘레에는 같은 바닷가를 따라 이어지는 절영해안산책로가 있고, 이 산책로 안쪽에 70m 길이의 흰여울해안터널이 있다. 바다 건너 맞은편은 암남동 송도다. 영도문화원은 이 일대를 ‘제2송도’, 건너편 송도를 ‘제1송도’라 부른다고 적는다(송도는 별도 자료가 생기면 거기서 다룬다).</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>부산광역시 영도구 영선동 일대(주소는 자료마다 다르다, 아래 상자 참고)</td></tr>
+        <tr><th scope="row">길 구성</th><td>흰여울길은 14개 골목길로 이어진다(부산관광공사). 바닷가를 따라 절영해안산책로가 이어진다</td></tr>
+        <tr><th scope="row">이름</th><td>봉래산 기슭에서 흘러내린 여러 물줄기가 바다로 떨어지며 빠른 물살이 흰 눈이 내리는 듯 보여 붙은 이름이라고 안내된다(영도문화원, 부산관광공사, 한국관광공사)</td></tr>
+        <tr><th scope="row">시작</th><td>한국전쟁 뒤 피란민의 정착(마을), 2011년 12월 무렵 공·폐가 리모델링(문화마을)</td></tr>
+        <tr><th scope="row">주민</th><td>약 900명(2019, 부산시 소식지)</td></tr>
+        <tr><th scope="row">입장·개방</th><td>무료, 24시간·연중무휴(한국관광공사 영문 안내). 카페·갤러리 등은 가게마다 시간이 다르다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">지금 달라진 점</th><td>급경사지 붕괴방지 공사가 진행 중이고 일부 구간은 임시 개통 상태다(2026년 7월 보도). 방문 전 통제 구간 확인이 필요하다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/guide-sign.jpg" width="1920" height="1920" loading="lazy" alt="‘흰여울문화마을 Huinnyeoul Culture Village’라고 쓴 물결 모양 안내판과 한국어 소개 글">
+    <figcaption>‘흰여울문화마을 Huinnyeoul Culture Village’라고 쓰인 물결 모양 안내판. 한국어 소개 글이 함께 적혀 있다.
+      <span class="credit">사진: Yeoncong323 · CC BY-SA 4.0 · 2018</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>자료마다 다름: 주소와 마을 길이</h4>
+    <p>주소는 한국관광공사 영문 안내가 “절영로 194(영선동4가)”, 영도구청 도시재생 개요가 “절영로 250일원(영선2동 15통·16통)”, 부산관광공사가 번지 없는 “영도구 흰여울길”로 적는다. 절영로 194는 안내센터 소재와 가까워 보이지만 마을 전체의 주소로 단정하지 않는다. 길이도 다르다. 2014년 보도는 흰여울길을 절영로와 해안산책로 사이의 약 500m 좁은 길이라 썼고, 절영해안산책로는 약 3km, 산책로 전체는 남항동~태종대 입구 10.6km로 소개한 2차 매체도 있다. 마을 자체의 공식 길이는 영도구청·부산관광공사 페이지에서 찾지 못했다. 손님에게는 “길이는 안내마다 다르다”고 말한다.</p>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">이 마을은 정확한 건립 연도가 없다. 한국전쟁 뒤 피란민이 한 집 두 집 짓다 보니 생긴 마을이어서 ‘언제 세워졌다’고 말할 수 없다. 대신 영도의 큰 흐름, 피란민 정착, 문화마을 사업, 급경사지 정비의 네 갈래로 나누어 기억하면 해설이 풀린다. 연도는 출처가 읽은 만큼만 적는다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">절영도에서 피란민 마을로</th></tr>
+        <tr><td class="year">삼국~고려</td><td>『삼국사기』에 ‘절영산’, 『고려사』에 ‘절영도’가 나온다. 절영산은 봉래산을 가리킨 것으로 보인다(부산시 소식지, 2022)</td></tr>
+        <tr><td class="year">1601</td><td>절영도왜관이 설치된다(부산시 소식지, 2022). 조선시대 국마장(나라 말 목장) 세 곳 가운데 하나라는 설명도 있다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1881</td><td>절영도진이 설치된다. 일제강점기 공식 이름은 ‘목도’였다(같은 글)</td></tr>
+        <tr><td class="year">1934</td><td>영도대교 개통. 일엽식 도개교로 소개된다. 1966년 도개가 멈췄다가 2013년 11월 27일 47년 만에 복원되었다. 개통 달은 1934년 3월과 11월로 자료가 엇갈린다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1950년대</td><td>한국전쟁 뒤 피란민이 해안 절벽에 정착해 비탈 마을이 만들어진다. 구체적인 연도는 자료에 없다</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">문화마을 사업</th></tr>
+        <tr><td class="year">2011. 12.</td><td>공·폐가를 리모델링해 문화마을 조성 시작(한국관광공사 영문, 부산관광공사, 영도문화원). 영도구청과 영도문화원이 3채를 고쳤다는 설명은 2차 매체에서만 읽었다 <span class="tag">확인</span>. 위키백과는 2010년이라 적는다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2014</td><td>절영해안산책로가 국토해양부가 뽑은 ‘5대 해안 누리길’에 들었다고 소개된다(검색 요약) <span class="tag">확인</span>. 산책로가 만들어진 연도는 찾지 못했다</td></tr>
+        <tr><td class="year">2015~2020</td><td>영도구 도시재생 사업. 총 37억 5천만 원(국비 18억 7,500만 원, 시비 9억 3,750만 원, 구비 9억 3,750만 원), 8개 사업(영도구청)</td></tr>
+        <tr><td class="year">2015. 8.~2016. 4.</td><td>급경사 계단 정비</td></tr>
+        <tr><td class="year">2016. 11.~2018. 4.</td><td>바다조망전망대 조성</td></tr>
+        <tr><td class="year">2016. 12.~2017. 5.</td><td>공동화장실을 공중화장실로 바꾸는 공사</td></tr>
+        <tr><td class="year">2017. 1.~2019. 7.</td><td>거점센터 조성</td></tr>
+        <tr><td class="year">2018. 12.</td><td>흰여울해안터널 조성(길이 70m). 터널은 2019년 11월 기준 “1년 된 터널”이라 소개되었다</td></tr>
+        <tr><td class="year">2018. 5.~2020. 4.</td><td>커뮤니티 문화광장 조성. 마을쉼터는 2018. 10.~2020. 9.</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">급경사지 정비</th></tr>
+        <tr><td class="year">2021</td><td>급경사지 붕괴위험지역 지정에 따른 붕괴방지 공사가 시작된다(2026년 7월 보도)</td></tr>
+        <tr><td class="year">2025. 3.</td><td>영선2지구 정비 완료(뉴시스 2026. 7. 27.)</td></tr>
+        <tr><td class="year">2025. 7.</td><td>암반선이 예상보다 깊어 영도구가 설계 공법을 다시 검토</td></tr>
+        <tr><td class="year">2026. 7.</td><td>공법 변경으로 준공이 2028년까지 늘어날 수 있고 사업비도 96억 원에서 200억 원을 넘길 전망이라고 보도. 당초 준공 목표는 2025년 5월이었다</td></tr>
+        <tr><td class="year">2027~2028</td><td>영선2-1·3지구 2027년, 2-2지구 2028년 준공 목표</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">절영도라는 섬: 말과 그림자 이야기</h3>
+  <p class="col">영도는 예전에 ‘절영도’였다. 부산시 소식지는 『삼국사기』에 절영산이 처음 나오고 『고려사』에 절영도가 나온다고 정리하며, 영도라는 이름은 1912년 『조선지지자료』의 ‘영도진’에서 확인된다고 쓴다. 이름의 뜻으로는 말을 키우는 목장이라 ‘목도’였고 명마가 너무 빨라 그림자를 볼 수 없다고 ‘절영’이라 했다는 이야기가 전하지만, 이 풀이는 한국민족문화대백과사전 검색 요약에서만 읽었다 <span class="tag">확인</span>. <strong>지금 무엇이 남았나:</strong> 마을 앞 도로 이름 ‘절영로’, 절영해안산책로 같은 이름들. 손님에게는 “이 섬은 오래전부터 절영도로 불렸다” 정도로 말한다.</p>
+
+  <h3 id="s2-2">피란민의 정착: 1950년대</h3>
+  <p class="col">흰여울 마을이 시작된 사정은 부산관광공사가 “피난민들의 삶에서 시작”이라 쓰고, 부산시 소식지가 “피란민이 집을 지을 수 있는 곳마다 지었다”고 쓴다. 위키백과는 원래 작은 어촌이던 곳이 피란민으로 과밀한 빈민촌이 되었다고 설명한다 <span class="tag">확인</span>. 영도대교는 한국전쟁 때 피란민과 이산가족이 만나던 곳이라는 보도가 있다(노컷뉴스 2014). <strong>무엇이 왜 달라졌나:</strong> 평지가 모자란 피란 도시에서 쓸 수 없던 절벽 비탈이 사람이 사는 땅이 되었다. <strong>지금 남은 것:</strong> 좁은 골목, 가파른 계단, 바다에 바로 붙은 집들. 한국전쟁 이후 현재 절영로가 생기기 전까지 이 길이 태종대로 가는 유일한 길이었다는 설명도 있다(부산관광공사).</p>
+  <figure>
+    <img src="photos/village-dusk.jpg" width="1920" height="1278" loading="lazy" alt="해 질 녘 불이 켜진 마을 지붕들과 그 아래로 펼쳐진 넓은 바다, 수평선에 정박한 배들">
+    <figcaption>해 질 녘 불이 켜진 마을의 지붕들. 아래로 바다가 펼쳐지고 수평선 쪽에 배들이 떠 있다(2013년 12월 촬영).
+      <span class="credit">사진: Appleysj · CC BY-SA 4.0 · 2013</span></figcaption>
+  </figure>
+
+  <h3 id="s2-3">문화마을 사업: 2011년과 2010년대</h3>
+  <p class="col">2011년 12월 영도구청과 영도문화원이 공가와 폐가를 고쳐 문화 공간으로 쓰기 시작했다고 한국관광공사 영문 안내와 부산관광공사가 소개한다. 위키백과의 “2010년” 설은 이와 어긋나므로 해설에서는 “2010년대 초”라고 말하는 편이 안전하다. 이어서 2015~2020년 영도구 도시재생 사업으로 계단, 전망대, 화장실, 거점센터, 광장, 쉼터가 차례로 정비되었다. <strong>해설의 줄기:</strong> 사는 사람이 있는 마을에 공공 사업이 들어와 길과 쉼터를 고쳤고, 그 결과로 걷는 길이 생겼다. 이 변화가 좋은 점과 주민의 부담을 함께 가져왔다는 이야기는 5절의 예절 이야기와 이어진다.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 문화마을이 시작된 해</h4>
+    <p>한국관광공사 영문, 부산관광공사, 영도문화원은 “2011년 12월 공·폐가 리모델링”으로 쓰고, 위키백과는 “2010년 주민·예술가 정비”로 쓴다. 이 자료는 영도구청 도시재생(2015~2020)과 별개의 흐름이어서 둘을 섞지 않는다. 손님에게는 “2010년대 초 영도구청과 영도문화원이 빈집을 고치며 시작되었다고 합니다”라고 말한다.</p>
+  </div>
+
+  <h3 id="s2-4">해안터널과 산책로: 2018년</h3>
+  <p class="col">2018년 12월 길이 70m의 흰여울해안터널이 생겼다. 한국관광공사 영문 안내는 피아노계단과 파도광장 사이의 급경사 계단을 피해 가는 용도로 설명한다. 이 시기에 전망대와 거점센터, 광장도 차례로 완성되었다. 절영해안산책로는 공공근로사업으로 조성된 약 3km 길로 과거에는 군사보호구역이었다고 검색 요약에서 읽었으나 조성 연도는 찾지 못했다 <span class="tag">확인</span>.</p>
+
+  <h3 id="s2-5">2020년대: 급경사지 정비</h3>
+  <p class="col">2021년 급경사지 붕괴위험지역 지정에 따라 붕괴방지 공사가 시작되었다. 2025년 3월 영선2지구 정비가 끝났지만 같은 해 7월 암반선이 예상보다 깊어 영도구가 공법을 다시 살폈고, 2026년 7월 보도 기준 준공이 2027~2028년으로 늘었다. <strong>지금 남은 것:</strong> 일부 구간의 임시 개통과 통행 제한. 방문 직전 상황을 확인한다 <span class="tag">확인 필요</span>.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 영도와 피란민의 산복 마을</h3>
+  <p class="col">부산 영도는 본섬 남쪽에 붙은 섬이고, 영도대교(1934)로 육지와 이어진다. 영도대교는 한쪽이 들리는 도개교로, 1966년 도개가 멈췄다가 2013년 11월 27일 복원되어 매일 정오 약 15분 도개한다는 보도가 있다(노컷뉴스 2014). 2026년의 도개 운영은 이 자료에서 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+  <p class="col">흰여울 마을은 이 섬 서남쪽 바닷가 비탈에 있다. 부산시 소식지는 피란민이 집을 지을 수 있는 곳마다 집을 지었다고 썼다. 그 결과 마을은 평지가 아니라 절벽과 계단 위에 자리한다. 이 사정은 지금의 매력과 고민을 한꺼번에 설명한다. 바다가 가까워 풍경이 좋지만, 길이 좁고 가파르며, 낭떠러지에서 흙과 바위가 무너질 위험이 있어 정비 공사가 필요해졌다.</p>
+  <figure>
+    <img src="photos/yeongdo-coast.jpg" width="1920" height="1440" loading="lazy" alt="서구 해안 쪽 바다 건너에서 본 영도 서쪽 해안, 영도의 산과 해안의 조선소 크레인·배들">
+    <figcaption>서구 해안 쪽 바다 건너에서 본 영도 서쪽 해안. 영도의 산과 해안의 조선소 크레인, 배들이 보인다.
+      <span class="credit">사진: Rémi Cormier · CC BY-SA 3.0 · 2007</span></figcaption>
+  </figure>
+  <p class="col">영도 앞바다에는 배가 많이 떠 있다. 한 매체는 영도와 송도 사이 바다가 남항의 대기정박지이며 항해사들이 묘박지라 부른다고 전하고, 취재 때 약 20척이 있었다고 썼다. 다만 흰여울 마을에서 그 배들이 보인다는 직접 근거는 찾지 못했다 <span class="tag">확인 필요</span>. 손님이 “저 배들은 왜 서 있느냐”고 물으면 “남항 대기정박지라고 소개된다” 정도로 답하고, 눈앞의 배가 정확히 그 배라고는 말하지 않는다.</p>
+
+  <h3 id="s3-2">주제 2. ‘흰여울’이라는 이름과 바다</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">자료</th><th scope="col">설명</th><th scope="col">비고</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">영도문화원</th><td>봉래산 기슭에서 여러 물줄기가 바다로 흘러내려, 빠른 물살이 흰 눈이 내리는 듯 보여 ‘흰여울’이라 불렀다</td><td>마을 공식 안내</td></tr>
+        <tr><th scope="row">부산관광공사</th><td>같은 취지로 소개</td><td>한국어</td></tr>
+        <tr><th scope="row">한국관광공사 영문</th><td>meandering stream, white snowfall 같은 표현으로 같은 취지</td><td>영어</td></tr>
+        <tr><th scope="row">위키백과</th><td>‘white rapids’</td><td>직역</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">여울은 물이 얕고 빠르게 흐르는 곳이다. 흰여울은 바다 쪽 절벽을 따라 흘러내리던 물줄기를 가리키는 이름이라고 안내된다. 지금 마을을 걸으면 물줄기보다는 흰 집과 바다가 눈에 들어오지만, 이름에는 이 비탈이 물이 흘러내리던 땅이었다는 기억이 있다.</p>
+  <figure>
+    <img src="photos/cafe-view.jpg" width="1920" height="2560" loading="lazy" alt="카페 테라스에서 내려다본 저녁 바다와 수평선의 섬들, 바다에 뜬 배들">
+    <figcaption>카페 테라스에서 내려다본 저녁 바다. 수평선 쪽에 섬들이 보이고 바다에 배들이 떠 있다.
+      <span class="credit">사진: Choi2451 · CC0 · 2019</span></figcaption>
+  </figure>
+  <p class="col">외신과 일부 매체는 이 마을을 “한국의 산토리니”에 비유한다(노컷뉴스 2014, 위키백과). 흰 집과 바다라는 모습에서 나온 별칭이다. 해설에서는 “외국 매체가 그리스 산토리니에 빗댄다”고 전하되, 실제 모습이 같다고 단정하지 않는다. 또 맞은편 송도를 ‘제1송도’, 이쪽을 ‘제2송도’로 부른다는 영도문화원 설명이 있다. 마주 보는 두 바닷가라는 한 줄 설명으로 충분하다.</p>
+
+  <h3 id="s3-3">주제 3. 문화마을 사업과 영화 촬영지</h3>
+  <p class="col">문화마을 사업은 2011년 12월 공·폐가 리모델링으로 시작되었다고 소개된다. 영도문화원은 이어서 안내센터를 운영하고 ‘흰여울 문화다방’, 마을기록관, 흰여울자료실, ‘길과계단’ 같은 메뉴도 운영한다(자세한 내용은 읽지 못했다 <span class="tag">확인 필요</span>). 부산관광공사는 “주민과 함께하는 문화마을공동체가 운영”한다고 적는다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <thead><tr><th scope="col">사업(영도구 도시재생 2015~2020)</th><th scope="col">기간</th></tr></thead>
+      <tbody>
+        <tr><td>급경사 계단 정비</td><td>2015. 8.~2016. 4.</td></tr>
+        <tr><td>바다조망전망대 조성</td><td>2016. 11.~2018. 4.</td></tr>
+        <tr><td>공동화장실 리모델링·공중화장실 전환</td><td>2016. 12.~2017. 5.</td></tr>
+        <tr><td>거점센터 조성</td><td>2017. 1.~2019. 7.</td></tr>
+        <tr><td>커뮤니티 문화광장</td><td>2018. 5.~2020. 4.</td></tr>
+        <tr><td>마을쉼터</td><td>2018. 10.~2020. 9.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">이 표는 8개 사업 가운데 영도구청 개요에서 기간이 읽힌 여섯 개만 옮겼다. 총사업비는 37억 5천만 원이다. 바다조망전망대가 시설 이름 ‘절영전망대’와 같은 시설인지는 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+  <p class="col">영화 이야기는 손님이 가장 좋아하는 소재다. 부산관광공사는 영화 〈변호인〉의 대사가 적힌 ‘진우네 담벼락’을 소개하고, 한 기사는 ‘흰여울점빵’이 〈변호인〉 변호사 사무실 장면의 촬영지라고 쓴다. 노컷뉴스와 영도문화원은 〈범죄와의 전쟁〉 촬영지로도 소개한다. 촬영 연도와 장면의 상세는 이 자료에서 확인하지 못했다. 또 흰여울점빵은 바다를 보며 라면을 먹는 곳으로 소개된다.</p>
+
+  <h3 id="s3-4">주제 4. 흰여울해안터널과 절영해안산책로</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">터널</th><td>길이 70m. 2018년 12월 조성. 피아노계단~파도광장 사이의 급경사 계단을 피하는 용도(한국관광공사 영문). 부산시 소식지(2019. 11.)가 “1년 된 터널”이라 썼다</td></tr>
+        <tr><th scope="row">이름</th><td>흰여울해안터널(영문 Huin-yeoul Coastal Tunnel). 2026년 노컷뉴스는 ‘절영해안터널’이라 쓴다</td></tr>
+        <tr><th scope="row">산책로</th><td>절영해안산책로(영문 Jeoryeonghaean Coastal Trail). 공공근로사업으로 조성, 약 3km, 과거 군사보호구역(검색 요약) <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">시설</th><td>하트계단·피아노계단·무지개계단 같은 포토존, 출렁다리, 절영전망대(2차 매체)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 해안터널이 만들어진 때</h4>
+    <p>한국관광공사 영문은 2018년 12월, 부산시 소식지(2019. 11.)는 “1년 된 터널”로 같은 시기를 가리킨다. 반면 한 한국어 관광 매체(ktriptips)는 “1930년대 조성”이라 쓴다. 공식 자료 두 건과 어긋나고 신뢰도가 낮아 해설에서는 2018년 12월을 쓴다. 이름도 흰여울해안터널과 절영해안터널이 섞여 쓰이니, 표지판에 적힌 이름을 따른다.</p>
+  </div>
+  <p class="col">산책로는 오래된 군사 지역의 흔적이라는 점에서 영도의 다른 얼굴이다. 2004년에 이 산책로의 이용을 다룬 연구 논문이 있어 그 이전에 산책로가 있었음은 알 수 있으나 정확한 조성 연도는 확인하지 못했다. 파도광장과 피아노계단은 영문 안내에도 이름이 있다.</p>
+
+  <h3 id="s3-5">주제 5. 주민이 사는 마을의 관광 예절</h3>
+  <p class="col">부산관광공사는 “주민들이 실제로 거주하는 마을이므로 기본 에티켓을 지켜야 합니다”라고 적는다. 구체적인 조항은 공식 페이지에 없다. 영도구청이 소음·촬영·관람 시간에 관해 낸 공식 안내문도 이 조사에서 찾지 못했다. 마을을 24시간 개방한다는 한국관광공사 안내와, 주민이 사는 마을이라는 안내를 같이 말해야 한다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">상황</th><th scope="col">손님에게 말할 요령</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">큰 소리·단체 해설</th><td>골목 입구나 넓은 곳에서 설명하고 걸을 때는 낮은 목소리로</td><td>2차 사이트 문구(공식 아님) <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">집 안 들여다보기</th><td>창과 대문 쪽으로 카메라를 향하지 않는다</td><td>2차 사이트 문구</td></tr>
+        <tr><th scope="row">쓰레기</th><td>주택가에 버리지 않고 가져 나온다</td><td>2차 사이트 문구</td></tr>
+        <tr><th scope="row">개방 시간</th><td>야외는 24시간 열려 있지만 밤늦게 큰 소리는 삼간다</td><td>한국관광공사 영문(개방), 가이드 판단</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">표의 ‘근거’ 칸처럼 구체 문구는 공식 자료가 아니라 2차 사이트와 가이드 판단이다. 손님에게는 공식 안내인 것처럼 말하지 않고 “주민이 사는 곳이라 조용히 걸어 달라”고 부탁하는 정도로 쓴다. 주민 불편을 다룬 흰여울 관련 보도는 이 조사에서 찾지 못했다.</p>
+
+  <h3 id="s3-6">주제 6. 급경사지 정비 공사</h3>
+  <p class="col">흰여울 마을이 비탈 위에 있다는 사실은 안전 문제로 이어진다. 2021년 급경사지 붕괴위험지역으로 지정되어 붕괴방지 공사가 시작되었다. 노컷뉴스(2026. 7. 22.)는 미완료 구간이 붕괴위험 E등급이고 주요 산책로 입구와 절영해안터널 인근이 들어 있으며, 영도구가 임시 개통 조치를 했고 통행 제한 민원이 있다고 전한다. 뉴시스(2026. 7. 27.)는 영선2-1·3지구를 2027년, 2-2지구를 2028년 준공 목표라고 쓴다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">지정·시작</th><td>2021년 급경사지 붕괴위험지역 지정, 붕괴방지 공사 시작</td></tr>
+        <tr><th scope="row">영선2지구</th><td>2025년 3월 정비 완료</td></tr>
+        <tr><th scope="row">공법 재검토</th><td>2025년 7월. 암반선이 예상보다 깊음</td></tr>
+        <tr><th scope="row">일정·사업비</th><td>당초 준공 2025년 5월, 지금은 2027~2028년 목표. 사업비 96억 원에서 200억 원 초과 전망(2026. 7.)</td></tr>
+        <tr><th scope="row">지금 통제 구간</th><td>구체 구간·시간·현재 상태는 확인하지 못했다. 영도구청에 문의 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">해설에서는 “아름다운 길이 사실은 무너질 위험을 안은 비탈이어서 지금도 공사가 이어지고 있다”고 말하되, 구체 위험 정도를 단정하지 않는다. 낙석·태풍으로 인한 개별 통제 공지는 찾지 못했다.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">입구에서 골목과 계단을 지나 해안터널, 영화 촬영지, 카페 조망 자리, 산책로 쪽으로 가는 순서를 가정했다. 마을 전체의 정확한 지점 배치와 걷는 시간은 이 자료에서 확인하지 못했다. 출장 전에 지도와 현장 안내판으로 확인한다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 안내소 앞 골목</h3>
+  <figure>
+    <img src="photos/info-bureau.jpg" width="1920" height="1920" loading="lazy" alt="‘흰여울 안내소’ 표지판이 달린 흰 담장 골목">
+    <figcaption>‘흰여울 안내소’라고 쓴 표지판이 달린 흰 담장 골목.
+      <span class="credit">사진: Yeoncong323 · CC BY-SA 4.0 · 2018</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 흰 담장 골목과 ‘흰여울 안내소’ 표지판.</li>
+    <li><strong>이어지는 이야기:</strong> 주민이 사는 마을의 예절(3절 주제 5), 마을을 알리는 문화마을공동체(2절).</li>
+    <li><strong>다음 자리로:</strong> “여기는 관광지이기 전에 사람이 사는 동네입니다. 조용히 계단 쪽으로 내려가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 계단길과 ‘흰여울문화마을’ 기둥</h3>
+  <figure>
+    <img src="photos/stairs-sign.jpg" width="1920" height="1920" loading="lazy" alt="집 사이의 좁은 계단길과 세로로 ‘흰여울문화마을’이라고 쓴 기둥">
+    <figcaption>집 사이로 좁은 계단길이 이어지고, 길가에 세로로 ‘흰여울문화마을’이라 쓴 기둥이 서 있다.
+      <span class="credit">사진: Yeoncong323 · CC BY-SA 4.0 · 2018</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 집과 집 사이 좁은 계단, 세로 글씨 기둥.</li>
+    <li><strong>이어지는 이야기:</strong> 피란민이 집을 지을 수 있는 곳마다 지은 비탈 마을(2절), 급경사 계단 정비(2015~2016, 3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “이 계단이 다 피란민이 낸 길이라고 합니다. 이제 바다 쪽으로 이어진 터널을 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 해안터널과 피아노계단·파도광장 쪽</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 길이 70m의 흰여울해안터널, 터널 앞뒤의 계단과 광장.</li>
+    <li><strong>이어지는 이야기:</strong> 2018년 12월 터널 조성(2절, 3절 주제 4), 터널 인근의 급경사지 정비(3절 주제 6).</li>
+    <li><strong>다음 자리로:</strong> “이 길 근처가 영화에도 나옵니다. 상점과 담벼락을 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 흰여울점빵과 ‘진우네 담벼락’</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 바다를 보며 라면을 먹는 가게, 〈변호인〉 대사가 적힌 담벼락(부산관광공사).</li>
+    <li><strong>이어지는 이야기:</strong> 영화 촬영지와 문화마을 사업(3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “영화 속 장면처럼 바다가 정면으로 보이는 자리로 가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 바다가 보이는 조망 자리</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 수평선과 바다 위의 배들, 건너편 해안.</li>
+    <li><strong>이어지는 이야기:</strong> ‘흰여울’ 이름과 ‘제2송도’(3절 주제 2), 남항 대기정박지 이야기(3절 주제 1, 확인 필요).</li>
+    <li><strong>다음 자리로:</strong> “바닷가를 따라 산책로가 이어지니 마무리하며 걸어 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 절영해안산책로</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 바다와 나란한 산책로, 비탈 쪽의 정비 공사 흔적.</li>
+    <li><strong>이어지는 이야기:</strong> 군사보호구역이었던 해안(3절 주제 4), 급경사지 정비와 임시 개통(3절 주제 6).</li>
+    <li><strong>마무리:</strong> “피란민이 지은 절벽 위 집들이 이제는 사람들이 걷는 마을이 되었습니다. 그래도 이곳은 지금도 주민이 사는 동네입니다.”</li>
+  </ul>
+  <div class="note col">
+    <h4>걷는 순서에 대하여</h4>
+    <p>위 순서는 해설의 흐름을 위한 가정이다. 실제 마을 안 지점의 위치, 구간별 걷는 시간, 공사로 막힌 구간은 이 자료에서 확인하지 못했다. 현장에서는 표지판과 영도구청 안내를 우선한다.</p>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “바다 쪽 절벽에 매달리듯 지은 이 마을은 왜 ‘흰여울’이라 불리고, 피란민이 지은 집들은 어떻게 사람들이 찾아와 걷는 문화마을이 되었을까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>봉래산 기슭에서 바다로 흘러내린 물줄기가 흰 눈처럼 보여 흰여울이라 불렀다고 안내된다. 한국전쟁 뒤 피란민이 영도 바닷가 절벽에 집을 지어 마을이 되었고, 2011년 12월 무렵 공·폐가 리모델링으로 문화마을 사업이 시작되었다. 2015~2020년 도시재생으로 계단·전망대·거점센터가 정비되고 2018년 해안터널이 생겼으며, 영화 촬영지로 알려져 관광객이 늘었다. 지금은 급경사지 붕괴방지 공사가 진행 중이고 주민이 사는 마을이다. (근거: 2절, 3절 주제 2·3·6)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여기가 흰여울문화마을입니다. 하얀 집들과 바다가 한눈에 보이죠. 이름의 ‘흰여울’은 산에서 바다로 흘러내린 물줄기가 흰 눈처럼 보였다는 뜻으로 소개됩니다. 그런데 이 마을은 원래 관광지가 아니라, 한국전쟁 뒤 피란민이 절벽 비탈에 집을 지으며 시작된 동네입니다. 지금도 주민이 사는 곳이니 조용히 걸어 주세요.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“지금 서 계신 곳은 부산 영도의 바닷가 절벽 위입니다. 영도는 오래전에는 절영도라고 불린 섬이었습니다. <span class="tag">줄일 때 생략</span> 옛 기록에 절영산, 절영도라는 이름이 나오고 지금도 앞 도로 이름이 절영로입니다.</p>
+    <p>이 마을의 시작은 한국전쟁입니다. 전쟁 때 부산으로 내려온 피란민이 집을 지을 수 있는 곳마다 지었고, 평지가 없던 이 절벽 비탈에도 집이 들어섰습니다. 그래서 골목이 좁고 계단이 많습니다. 한동안 흰여울길은 태종대로 가는 유일한 길이었다고도 합니다.</p>
+    <p>이름의 흰여울은 산에서 바다로 흘러내린 물줄기가 흰 눈이 내리는 것처럼 보여서 붙었다고 안내됩니다. <span class="tag">줄일 때 생략</span> 바다 건너 맞은편이 송도인데, 그쪽을 제1송도, 이쪽을 제2송도라 부르기도 합니다.</p>
+    <p>2011년 12월 무렵부터 영도구청과 영도문화원이 빈집을 고쳐 문화 공간으로 쓰기 시작했고, 2015년부터 2020년까지 도시재생 사업으로 계단과 전망대, 화장실, 거점센터가 정비되었습니다. 2018년에는 길이 70m의 해안터널이 생겼습니다. <span class="tag">줄일 때 생략</span> 영화 〈변호인〉의 대사가 적힌 담벼락과 촬영지로 알려진 가게가 있어 영화를 보고 찾는 분들이 많습니다.</p>
+    <p>다만 이곳은 지금도 주민이 사는 마을입니다. 큰 소리를 내거나 집 안을 들여다보는 일은 삼가 주세요. 그리고 비탈이라 붕괴를 막는 공사가 지금도 이어지고 있어서, 일부 구간은 임시로 열려 있습니다. 풍경은 아름답지만 이 길은 피란민의 삶 위에 놓여 있다는 점을 기억해 주시면 좋겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>왜 ‘흰여울’이라고 부르나요?</td><td>산에서 바다로 흘러내린 물줄기가 흰 눈처럼 보여서라고 영도문화원이 안내합니다.</td><td>어느 산인가요? → 봉래산 기슭이라고 안내된다.</td></tr>
+        <tr><td>입장료나 시간제한이 있나요?</td><td>무료이고 24시간·연중무휴로 안내됩니다(한국관광공사).</td><td>가게도 24시간인가요? → 카페·갤러리는 가게마다 시간이 다르다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>어떤 영화를 찍었나요?</td><td>〈변호인〉 대사가 적힌 담벼락과 ‘흰여울점빵’이 소개됩니다. 〈범죄와의 전쟁〉 촬영지로도 소개됩니다.</td><td>어떤 장면인가요? → 점빵은 변호사 사무실 장면 촬영지로 소개되나 장면 상세는 확인하지 못했다.</td></tr>
+        <tr><td>산책로를 다 걸을 수 있나요?</td><td>급경사지 정비로 임시 개통 구간이 있습니다(2026년 7월).</td><td>지금 어디가 막혔나요? → 구체 구간은 영도구청에 문의한다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>주민이 실제로 사나요?</td><td>예, 2019년 기준 약 900명이 산다고 합니다.</td><td>최근 수치는? → 확인하지 못했다.</td></tr>
+        <tr><td>감천문화마을과 뭐가 다른가요?</td><td>비교한 공식 근거는 찾지 못했습니다. 둘 다 부산의 비탈 마을이지만 각각의 이야기로 소개합니다.</td><td>어디가 더 좋은가요? → 취향의 문제라고 답하고 우열을 말하지 않는다.</td></tr>
+        <tr><td>‘한국의 산토리니’가 맞나요?</td><td>외신과 일부 매체가 그렇게 비유합니다.</td><td>정말 같나요? → 별칭일 뿐 같은 곳이라 단정하지 않는다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">마을 안에서 60분을 쓰는 코스를 가정하고, 40분만 남은 경우를 함께 준비한다. 지점별 시간과 걷는 시간은 가정이며 확인하지 못했다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 60분(가정)</th><th scope="col">20분 단축, 40분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤→⑥</td><td>①→②→③→⑤. 영화 촬영지(④)와 산책로(⑥)는 생략하거나 손님이 원할 때만</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>⑤ 바다가 보이는 조망 자리에서</td><td>② 계단 앞에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>절영도 이름, 송도 이야기, 영화 이야기, 정비 공사의 세부</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>사진·풍경</td><td>⑤ 바다 조망 자리, ③ 터널 주변</td><td>흰여울 이름, 외신의 산토리니 비유</td></tr>
+        <tr><td>영화</td><td>④ 진우네 담벼락, 흰여울점빵</td><td>〈변호인〉 〈범죄와의 전쟁〉 촬영지 소개</td></tr>
+        <tr><td>역사</td><td>② 계단길, ③ 터널</td><td>피란민 정착, 2018년 해안터널, 급경사지 정비</td></tr>
+        <tr><td>카페·휴식</td><td>카페 테라스(가게마다 다름)</td><td>문화마을 사업과 주민 공동체</td></tr>
+        <tr><td>걷기·산책</td><td>⑥ 절영해안산책로</td><td>군사보호구역이었던 해안, 임시 개통 구간</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천</h3>
+  <ul class="col">
+    <li>하차 위치와 대형 차량 진입은 확인하지 못했다. 마을 안 도로가 좁은 것으로 보이니 대형 차량이 어디에 설 수 있는지 사전에 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>대기와 재집결 장소는 근거 없는 실무 값이다. 가정으로 안내소 앞 골목 같은 넓은 곳을 쓰되, 단체가 좁은 골목을 막지 않게 한다. 정확한 지점은 현장 확인 <span class="tag">확인 필요</span>.</li>
+    <li>비 오는 날은 계단과 비탈이 미끄러울 수 있어 걷는 구간을 줄이고 카페나 실내 위주로 옮긴다(가이드 판단).</li>
+    <li>방문 전 영도구청에서 급경사지 정비로 통제된 구간과 임시 개통 구간을 확인한다. 통제되었다면 ③ 터널과 ⑥ 산책로는 일정에서 뺀다 <span class="tag">확인 필요</span>.</li>
+    <li>화장실은 2016~2017년 공동화장실을 공중화장실로 바꾸었다는 기록이 있으나 현재 위치와 이용 시간은 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><td>개방·요금</td><td>24시간·연중무휴·무료(야외). 카페·갤러리는 각자 시간 <span class="tag">확인 필요</span></td><td>한국관광공사 영문</td><td>2026-12-10</td></tr>
+        <tr><td>안내센터 시간</td><td>09:00~17:00(12~13시 점심 휴무라는 자료와 09:00~17:00만 쓴 자료가 있다) <span class="tag">확인 필요</span></td><td>부산시 소식지(2019), 2차 매체(2026. 3.)</td><td>2026-12-10</td></tr>
+        <tr><td>버스</td><td>정류소 ‘흰여울문화마을’(04217) 경유 노선 7·70·71·508·3003. 영도문화원 목록은 6·9·82·85 포함 <span class="tag">확인 필요</span></td><td>koreacharts, 영도문화원</td><td>2026-12-10</td></tr>
+        <tr><td>주차</td><td>절영해안산책로 앞 공영 122면(영선동4가 186-66), 신선3동 공영 85면, 민영 12면, 부산보건고 부설 35면. 요금 공영 1,000원(경차 500원, 구 정보). 신선3동 5부제 여부 <span class="tag">확인 필요</span></td><td>영도문화원, 부산시 소식지(2019)</td><td>2026-12-10</td></tr>
+        <tr><td>화장실</td><td>위치·시간 <span class="tag">확인 필요</span></td><td>영도구청</td><td>2026-12-10</td></tr>
+        <tr><td>통제 구간</td><td>급경사지 정비로 임시 개통 구간·통행 제한. 구체 구간 <span class="tag">확인 필요</span></td><td>영도구청</td><td>2026-12-10</td></tr>
+        <tr><td>문의</td><td>051-419-4067(부산관광공사·한국관광공사 영문), 051-403-1861(영도문화원), 051-419-5542</td><td>각 기관</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 버스 노선, 안내센터 시간, 전화번호</h4>
+    <p>영도문화원은 남포역 6번 출구나 영도다리 입구에서 6·9·82·85·7·71·508번을 타고 ‘흰여울문화마을’에서 내리라고 안내하지만, 정류소 ‘흰여울문화마을’을 실제로 지나는 노선은 7·70·71·508·3003번으로 겹치지 않는 번호가 있다. 노선 개편 가능성이 있어 방문 전 지도 앱으로 확인한다. 부산관광공사는 남포역 6번 출구에서 7·71·508번을 타고 ‘영선동 백련사’에서 내리라고 하고, 2019년 부산시 소식지는 부산역에서 82번을 타고 부산보건고에서 내리라고 적었다. 안내센터는 09:00~17:00이며 12~13시 점심 휴무라는 자료가 있고 점심 휴무가 없는 자료도 있다. 전화는 051-419-4067, 051-403-1861(터널 문의로도 표기), 051-419-5542가 섞여 있다.</p>
+  </div>
+  <p class="col">확인일: 2026년 12월 10일. 급경사지 정비 일정이 바뀌는 중이라 통제 구간은 방문 직전에 다시 확인한다.</p>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>흰여울문화마을</td><td>Huinnyeoul Culture Village</td></tr>
+        <tr><td>흰여울길</td><td>Huinnyeoul-gil</td></tr>
+        <tr><td>흰여울해안터널</td><td>Huin-yeoul Coastal Tunnel</td></tr>
+        <tr><td>절영해안산책로</td><td>Jeoryeonghaean Coastal Trail</td></tr>
+        <tr><td>피아노계단</td><td>Piano stairs</td></tr>
+        <tr><td>파도광장</td><td>Wave Square</td></tr>
+        <tr><td>영도 · 절영도</td><td>Yeongdo · Jeoryeongdo</td></tr>
+        <tr><td>영선동</td><td>Yeongseon-dong</td></tr>
+        <tr><td>영도대교</td><td>Yeongdo Bridge</td></tr>
+        <tr><td>도개교</td><td>Bascule bridge (drawbridge)</td></tr>
+        <tr><td>피란민</td><td>Korean War refugees</td></tr>
+        <tr><td>급경사지</td><td>Steep slope</td></tr>
+        <tr><td>붕괴방지 공사</td><td>Collapse-prevention work</td></tr>
+        <tr><td>도시재생</td><td>Urban regeneration</td></tr>
+        <tr><td>묘박지(대기정박지)</td><td>Anchorage</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">‘흰여울문화마을’의 영문은 한국관광공사 안내에서도 제목은 Culture Village, 본문은 Cultural Village로 섞여 쓰인다. 손님이 보는 표지판 표기를 따른다. ‘Anchorage’ 등 일부 용어는 이 자료의 표기가 아니라 일반 용어이며 공식 영문 표기는 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. ‘흰여울’이라는 이름은 어디서 왔다고 안내되나?</summary>
+    <p>봉래산 기슭에서 여러 물줄기가 바다로 흘러내려 빠른 물살이 흰 눈이 내리는 듯 보여 붙은 이름이라고 영도문화원·부산관광공사·한국관광공사가 안내한다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>2. 이 마을은 언제 어떻게 시작되었나?</summary>
+    <p>한국전쟁 뒤 피란민이 영도 바닷가 절벽 비탈에 집을 지으며 마을이 되었다. 정확한 연도는 자료에 없다. 문화마을 사업은 2011년 12월 무렵 공·폐가 리모델링으로 시작되었다고 안내된다. 위키백과는 2010년이다. (근거: 2절)</p>
+  </details>
+  <details class="col">
+    <summary>3. 흰여울해안터널은 언제 만들어졌고 왜 만들었나?</summary>
+    <p>2018년 12월에 만들었고 길이는 70m다. 피아노계단과 파도광장 사이의 급경사 계단을 피하기 위한 길이라고 한국관광공사 영문이 설명한다. 1930년대라는 한 매체 설명은 공식 자료와 어긋난다. (근거: 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>4. 2015~2020년 도시재생 사업으로 마을에 무엇이 생겼나?</summary>
+    <p>급경사 계단 정비, 바다조망전망대, 공중화장실, 거점센터, 커뮤니티 문화광장, 마을쉼터. 총사업비 37억 5천만 원, 8개 사업이다. (근거: 2절 연표, 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>5. 주민이 사는 마을이라는 점은 손님에게 어떻게 전하나?</summary>
+    <p>약 900명이 사는 마을(2019)이라고 설명하고, 부산관광공사의 “기본 에티켓” 안내를 전한 뒤, 조용히 걷고 집 안을 들여다보지 않도록 부탁한다. 구체 조항은 공식 자료가 아니라 2차 사이트와 가이드 판단이다. (근거: 1절 개요, 3절 주제 5)</p>
+  </details>
+  <details class="col">
+    <summary>6. 지금 마을에서 진행 중인 공사와 방문 전에 확인할 것은?</summary>
+    <p>2021년 급경사지 붕괴위험지역 지정으로 붕괴방지 공사가 시작되었고, 영선2-1·3지구 2027년, 2-2지구 2028년 준공 목표다. 일부 구간은 임시 개통이며 통행 제한이 있어, 방문 전 영도구청에서 통제 구간을 확인한다. (근거: 3절 주제 6, 6절)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 조사했다. 일부 페이지는 요약으로만 읽었고, 부산역사문화대전과 영도구청 관광 본 페이지는 열지 못했다. 출처끼리 다른 내용은 본문에 별도 상자나 <span class="tag">확인</span>으로 표시했다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">주장</th><th scope="col">출처 링크</th></tr></thead>
+      <tbody>
+        <tr><td>주소(절영로 194), 개방 24시간·무료, 영문 표기, 터널 70m·2018. 12., 문화마을 2011. 12.</td><td><a href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=32037">한국관광공사 영문 ‘Huinnyeoul Culture Village’</a> · <a href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=175708">한국관광공사 영문 ‘Huin-yeoul Coastal Tunnel’</a></td></tr>
+        <tr><td>14개 골목길, 피난민의 삶, 주민 문화마을공동체 운영, 〈변호인〉 담벼락, 에티켓, 절영로 이전의 유일한 길</td><td><a href="https://www.visitbusan.net/index.do?menuCd=DOM_000000201001001000&amp;uc_seq=255&amp;lang_cd=ko">비짓부산 ‘흰여울문화마을’</a></td></tr>
+        <tr><td>이름 유래, 제2송도, 안내센터, 버스·주차</td><td><a href="http://www.ydculture.com/huinnyeoulculturetown/">영도문화원 흰여울문화마을</a> · <a href="http://www.ydculture.com/huinnyeoulculturetown/huinnyeoul_way-to-come/">영도문화원 오시는 길</a></td></tr>
+        <tr><td>주소(절영로 250일원), 도시재생 사업 기간·사업비</td><td><a href="https://www.yeongdo.go.kr/00672/02632/02634.web">영도구청 도시재생 개요</a></td></tr>
+        <tr><td>주민 약 900명, 안내센터 시간, 1년 된 터널, 공영주차 요금</td><td><a href="https://www.busan.go.kr/news/storyreport/view?dataNo=63521&amp;gugun=Prev">부산이라좋다(2019. 11. 23.)</a></td></tr>
+        <tr><td>절영도 이름의 역사</td><td><a href="https://www.busan.go.kr/news/specnews/view?dataNo=66760">부산이라좋다(2022. 5. 27.)</a></td></tr>
+        <tr><td>영도대교 도개, 약 500m 흰여울길, 산토리니 별칭, 〈범죄와의 전쟁〉</td><td><a href="https://www.nocutnews.co.kr/news/1162678">노컷뉴스(2014. 1. 7.)</a></td></tr>
+        <tr><td>급경사지 붕괴방지 공사, 임시 개통, 통행 제한</td><td><a href="https://nocutnews.co.kr/news/6551735">노컷뉴스(2026. 7. 22.)</a></td></tr>
+        <tr><td>영선2지구 정비 완료, 2027~2028 준공 목표</td><td><a href="https://mobile.newsis.com/view/NISX20260727_0003724754">뉴시스(2026. 7. 27.)</a> · <a href="https://www.ytn.co.kr/_ln/0115_202607271416267004">YTN(2026. 7. 27.)</a></td></tr>
+        <tr><td>정류소 경유 버스 노선</td><td><a href="https://info.koreacharts.com/citybus/station/BSB516710000/contents.html">koreacharts 정류소 ‘흰여울문화마을’</a></td></tr>
+        <tr><td>터널 1930년대 설(공식 자료와 충돌)</td><td><a href="https://www.ktriptips.com/kor/tourspot/2606221">ktriptips 한국어</a></td></tr>
+        <tr><td>2010년 시작 설, white rapids, 피란민 빈민촌</td><td><a href="https://en.wikipedia.org/wiki/Huinnyeoul_Culture_Village">Wikipedia ‘Huinnyeoul Culture Village’</a></td></tr>
+        <tr><td>시설 소개(2차 매체), 여행 정보</td><td><a href="https://v.daum.net/v/ZqOoTpQ9OD">다음 뉴스(2026. 3. 12.)</a></td></tr>
+        <tr><td>절영도의 목마장·그림자 유래(검색 요약만, 원문 미열람)</td><td><a href="https://encykorea.aks.ac.kr/Article/E0037296">한국민족문화대백과사전 ‘영도’</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고, 각 사진의 이용 조건에 따라 촬영자와 조건을 표시한다. 원본 크기와 내려받은 주소는 같은 폴더의 photo-sources.json에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>절벽 위 마을길과 바다</td><td>Choi2451</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Huinnyeoul_culture_village,_Busan_on_October_25th,_2019.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>흰여울문화마을 안내판</td><td>Yeoncong323</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Guide_sign_of_Huinnyeoul_Culture_Village.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>해 질 녘 마을 지붕과 바다</td><td>Appleysj</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%ED%9D%B0%EC%97%AC%EC%9A%B8%EB%A7%88%EC%9D%84.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>서구 해안에서 본 영도 서쪽</td><td>Rémi Cormier</td><td><a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Yeongdo-gu_west.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>카페에서 본 바다</td><td>Choi2451</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Cafe_in_Huinnyeoul_Culture_Village.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>흰여울안내소 표지</td><td>Yeoncong323</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Huinnyeoul_information_bureau.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>좁은 계단길과 마을 이름 기둥</td><td>Yeoncong323</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Huinnyeoul_Culture_Village.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 부산 흰여울문화마을</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

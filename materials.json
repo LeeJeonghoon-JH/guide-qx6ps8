@@ -266,6 +266,20 @@
       "source": "../교육자료/unmc/unmc-guide.html"
     },
     {
+      "slug": "huinnyeoul",
+      "area": "부산",
+      "title": "흰여울문화마을",
+      "summary": "영도 바닷가 절벽 위에 선 마을과 그 아래 해안 산책로. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
+      "source": "../교육자료/huinnyeoul/huinnyeoul-guide.html"
+    },
+    {
+      "slug": "songdo",
+      "area": "부산",
+      "title": "송도해수욕장과 암남공원",
+      "summary": "영도와 바다를 사이에 두고 마주 보는 서구 송도의 해수욕장과 암남공원 해안. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
+      "source": "../교육자료/songdo/songdo-guide.html"
+    },
+    {
       "slug": "gijang",
       "area": "부산 근교",
       "title": "기장 해안(해동용궁사·죽성)",
