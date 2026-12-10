@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="mokpo">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxhclpge">
+<script src="../app/data.js?v=mxhclpge" defer></script>
+<script src="../app/app.js?v=mxhclpge" defer></script>
+<title>목포 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 목포 자료는 DDP·오륙도 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">목포</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="mokpo">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q">목포 원도심의 붉은 벽돌집은 누가 왜 지었을까?</h1>
+  <p class="g-lede">머리 사진에서 붉은 벽돌 2층 건물의 흰 현관과 좌우가 똑같은 창문이다. 한옥이 아니라 서양식 모양의 이 관청이 언덕 위에서 항구 쪽 시가지를 내려다보는 자리에 서 있다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>1897년: 10월 1일 목포가 개항장으로 문을 열었다.</span></summary><p>이어 각국 공동 조계가 정해지고 일본영사관이 들어왔다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>1900년: 지금의 목포근대역사관 1관인 옛 일본영사관 건물이 완공됐다.</span></summary><p>1981년 사적이 됐다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>1921년: 지금의 역사관 2관인 동양척식주식회사 목포지점 건물이 세워졌다.</span></summary><p>일제 수탈 기관의 건물이다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>1323년: 중국에서 일본으로 가던 무역선 신안선이 신안 앞바다에 가라앉았다.</span></summary><p>1976~1984년 발굴해 목포에서 전시한다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>2018년: 원도심 거리 일대가 전국 첫 ‘공간 단위’ 근대 문화유산인 목포 근대역사문화공간이 됐다.</span></summary><p>건물 하나가 아니라 거리 전체를 지키는 방식이다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 목포</p>
+  <h1>목포(木浦)<small>개항장의 붉은 벽돌집에서 700년 전 무역선까지</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1920" height="1276" alt="붉은 벽돌 2층 건물과 흰 기둥 현관이 있는 옛 일본영사관">
+    <figcaption>목포근대역사관 1관. 1900년에 지은 옛 일본영사관이다.
+      <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2024</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 설명이 달라 현장에서 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 읽으면 개항, 일본인 거류지, 수탈 기관, 그리고 지금의 역사관으로 이어지는 흐름으로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">목포는 영산강이 바다와 만나는 무안반도 서남쪽 끝의 항구 도시다. 1897년 개항한 뒤 호남의 쌀과 목화가 모여 일본으로 실려 나간 항구로 자랐고, 그 시절의 관청·회사·상가가 유달산 아래 원도심에 남아 있다. 산(유달산), 바다(해상케이블카), 바위(갓바위), 바닷속 유물(신안선)까지 한 도시에서 이어 볼 수 있다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">행정구역</th><td>전남광주통합특별시 목포시. 2026년 7월 1일 광주광역시와 전라남도가 통합해 출범했다. 옛 자료와 일부 안내판의 ‘전라남도 목포시’는 같은 곳이다</td></tr>
+        <tr><th scope="row">원도심</th><td>목포근대역사관 1·2관, 목포 근대역사문화공간, 유달산</td></tr>
+        <tr><th scope="row">바다 쪽</th><td>목포해상케이블카(북항–유달산–고하도)</td></tr>
+        <tr><th scope="row">갓바위 쪽</th><td>갓바위 해상보행교, 국립해양유산연구소 목포해양유물전시관(둘 다 남농로)</td></tr>
+        <tr><th scope="row">꼭 알 것</th><td>근대역사관 1·2관과 해양유물전시관은 월요일에 쉰다(6절)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">개항 전</th></tr>
+        <tr><td class="year">1323</td><td>신안선이 지금의 신안군 증도 앞바다에 침몰</td></tr>
+        <tr><td class="year">조선</td><td>수군 진영 목포진이 서남해를 지킴</td></tr>
+        <tr><td class="year">1597</td><td>이순신이 목포 앞 고하도를 근거지로 사용</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">개항과 일제강점기</th></tr>
+        <tr><td class="year">1897. 10.</td><td>1일 개항, 16일 목포 각국 공동 조계 장정, 26일 일본영사관 설치 <strong>(해설의 줄기)</strong></td></tr>
+        <tr><td class="year">1900. 12.</td><td>일본영사관 건물 완공</td></tr>
+        <tr><td class="year">1905~</td><td>영사관이 이사청이 되고, 병합 뒤에는 목포부청사로 쓰임 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1914</td><td>호남선으로 내륙과 연결</td></tr>
+        <tr><td class="year">1921</td><td>동양척식주식회사 목포지점 건물 <strong>(해설의 줄기)</strong></td></tr>
+        <tr><td class="year">1935</td><td>이난영의 ‘목포의 눈물’ 발매</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">광복 뒤</th></tr>
+        <tr><td class="year">1947~</td><td>옛 영사관 건물이 목포시청, 이어 시립도서관(1974)·목포문화원(1990~2009)</td></tr>
+        <tr><td class="year">1949</td><td>목포시가 됨</td></tr>
+        <tr><td class="year">1976~1984</td><td>신안선 수중 발굴</td></tr>
+        <tr><td class="year">1981. 9. 25.</td><td>옛 일본영사관 사적 지정</td></tr>
+        <tr><td class="year">2009. 4. 27.</td><td>‘목포 갓바위 풍화혈’ 천연기념물 지정</td></tr>
+        <tr><td class="year">2014</td><td>옛 영사관이 목포근대역사관 1관으로 개관</td></tr>
+        <tr><td class="year">2018. 8. 6.</td><td>목포 근대역사문화공간 등록 <strong>(해설의 줄기)</strong></td></tr>
+        <tr><td class="year">2019. 9.</td><td>목포해상케이블카 개장</td></tr>
+        <tr><td class="year">2025. 9. 27.</td><td>목포보성선 개통. 부산(부전)과 철길이 가까워짐</td></tr>
+        <tr><td class="year">2026. 7. 1.</td><td>전남광주통합특별시 출범</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">1897 개항</h3>
+  <p class="col"><strong>무엇이:</strong> 수군 진영이 있던 작은 포구가 외국과 통상하는 항구가 되었다. <strong>왜:</strong> 대한제국이 1897년 목포를 개항장으로 열었고, 여러 나라가 함께 쓰는 조계를 두었다. <strong>지금 남은 것:</strong> 일본영사관 건물과 바둑판처럼 정리된 원도심 거리.</p>
+
+  <h3 id="s2-2">1910년대~1945 일본인 중심의 항구 도시</h3>
+  <p class="col"><strong>무엇이:</strong> 호남의 쌀과 목화가 철도로 모여 일본으로 실려 나갔고, 목포는 큰 상공업 도시가 되었다. <strong>왜:</strong> 식민 지배 아래 항구와 철도가 수탈의 통로가 되었기 때문이다. <strong>지금 남은 것:</strong> 동양척식주식회사 건물, 일본식 상가와 주택, 방공호, 그리고 일본인 마을과 조선인 마을이 갈렸던 도시의 흔적.</p>
+
+  <h3 id="s2-3">광복~2000년대 쓰임이 바뀌다</h3>
+  <p class="col"><strong>무엇이:</strong> 영사관은 시청·도서관·문화원이 되었고, 일본 절은 교회가 되었다. <strong>왜:</strong> 남은 건물을 새 나라의 시설로 다시 썼다. <strong>지금 남은 것:</strong> 건물이 철거되지 않고 남아 오늘의 역사관과 문화센터가 되었다.</p>
+
+  <h3 id="s2-4">2014~ 기억하는 거리, 다시 찾는 항구</h3>
+  <p class="col"><strong>무엇이:</strong> 역사관 개관(2014), 근대역사문화공간 등록(2018), 해상케이블카(2019), 새 철길(2025)이 이어졌다. <strong>왜:</strong> 남은 건물과 풍경을 보존하면서 관광 자원으로 삼으려는 흐름이다. <strong>지금 남은 것:</strong> 걸어서 읽는 원도심과 산·바다를 건너는 케이블카.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 유달산을 사이에 둔 두 도시</h3>
+  <p class="col">개항 때 목포의 조계는 일본 한 나라의 것이 아니라 각국 공동 조계였다. 그러나 시간이 지나며 시가지의 주인은 일본인이 되었다. 학술 논문(Korea Journal, 2008)은 일본인 마을(남촌)과 조선인 마을(북촌)이 유달산을 경계로 갈렸고, 도로·주택·상하수도·가로등·쓰레기 처리·병원 같은 기반 시설에서 일본인 쪽이 훨씬 나았다고 정리한다. 조선인 부의원들이 개선을 거듭 요구했지만 받아들여지지 않았다. 같은 논문은 목포를 식민지의 ‘이중 도시’ 사례로 본다.</p>
+  <p class="col">해설에서는 “근대 도시가 생겼다”에서 멈추지 말고 “누구를 위한 근대였나”까지 한 문장 덧붙인다.</p>
+
+  <h3 id="s3-2">주제 2. 목포근대역사관 1관과 2관</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col"></th><th scope="col">1관</th><th scope="col">2관</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">원래 건물</th><td>일본영사관</td><td>동양척식주식회사 목포지점</td></tr>
+        <tr><th scope="row">지은 해</th><td>1900년 <span class="tag">확인</span></td><td>1921년 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">모양</th><td>붉은 벽돌 2층, 좌우 대칭, 흰색·붉은 벽돌을 섞은 창 아치</td><td>석조 2층, 서양 고전풍. 태양·벚꽃 모양 문양</td></tr>
+        <tr><th scope="row">지정</th><td>사적 ‘구 목포 일본영사관’(1981)</td><td>시·도 기념물 ‘구 동양척식주식회사 목포지점’(1999)</td></tr>
+        <tr><th scope="row">전시</th><td>목포진, 개항, 만세운동, 외래 문화, 대중문화</td><td>1920년대 목포 생활상, 동척의 침탈, 독립운동과 4·8 만세운동</td></tr>
+        <tr><th scope="row">관람료</th><td>유료(6절)</td><td>무료</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">1관은 목포에 남은 가장 오래된 근대 건물로 소개된다. 안에는 나무 바닥, 천장 장식, 벽난로가 남아 있고, 뒤편에는 태평양전쟁 때 판 방공호(약 82m)가 있다. 1관 앞에는 국도 1호선·2호선의 기점 비가 있다. 1번 국도는 신의주를 향해 북쪽으로, 2번 국도는 부산을 향해 동쪽으로 간다. 부산 손님·부산 출발 일정에서 좋은 연결 고리다.</p>
+  <p class="col">동양척식주식회사 자체의 설명은 부산 근현대 편(부산근현대역사관 별관 = 옛 동척 부산지점)을 본다. 부산 별관은 1929년 건물, 목포 2관은 1921년 건물이다.</p>
+  <figure>
+    <img src="photos/museum1-stairs.jpg" width="1920" height="1440" loading="lazy" alt="돌계단 위에 보이는 붉은 벽돌의 옛 일본영사관">
+    <figcaption>1관으로 오르는 돌계단. 건물이 거리보다 높은 곳에 있다.
+      <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2024</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/museum2.jpg" width="1920" height="1322" loading="lazy" alt="길가에 선 회색 석조의 옛 동양척식주식회사 건물">
+    <figcaption>2관. 붉은 벽돌의 1관과 달리 돌로 마감한 회사 건물이다.
+      <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2024</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>일제강점기 해설 주의점</h4>
+    <ul>
+      <li>건물이 예쁘다는 감상으로 끝내지 않는다. 누가 무엇을 하던 곳인지 먼저 말한다.</li>
+      <li>“일본 덕분에 근대화” 같은 표현도, 확인하지 않은 피해 숫자나 일화도 쓰지 않는다. 연도·기관 이름·실려 나간 물자처럼 확인된 사실로 말한다.</li>
+      <li>일본인 손님에게도 사실은 같게 말하되, 개인이나 국민이 아니라 식민 지배의 제도와 기관을 주어로 삼는다.</li>
+      <li>드라마 촬영지로 알고 온 손님이 건물 앞에서 들떠 있어도, 방공호와 동척 전시 앞에서는 목소리를 낮추고 설명을 먼저 한다.</li>
+    </ul>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다른 것</h4>
+    <p>1관: 한국관광공사 영문 안내는 1898년 건립이라 적지만 국가유산포털과 대백과는 1900년 완공이다. 부청사로 쓴 시작 해도 1910년 병합 뒤(대백과)와 1914년(국가유산 설명)으로 다르다. 2관: 국가유산포털은 1921년, 한국관광공사 영문 안내는 1920년 6월이다. 해설은 1900년·1921년으로 한다.</p>
+  </div>
+
+  <h3 id="s3-3">주제 3. 목포 근대역사문화공간: 거리 전체가 유산</h3>
+  <p class="col">2018년 8월 6일 유달동·만호동 일대 약 11만 4천㎡가 근대역사문화공간으로 등록되었다. 건물 하나씩이 아니라 선과 면, 곧 거리를 통째로 등록한 첫 사례다. 그 안에 따로 등록된 건물들이 번화로를 따라 모여 있다. 옛 ‘등록문화재 제718호’ 같은 번호는 지금은 붙여 부르지 않고 ‘국가등록문화유산’이라 한다.</p>
+  <div class="pair">
+    <figure>
+    <img src="photos/street.jpg" width="1920" height="1440" loading="lazy" alt="길모퉁이에 선 일본식 2층 상가주택">
+    <figcaption>번화로의 일본식 상가주택.
+      <span class="credit">사진: Hou4240 · CC BY-SA 4.0 · 2023</span></figcaption>
+  </figure>
+    <figure>
+    <img src="photos/house.jpg" width="1920" height="1440" loading="lazy" alt="기와지붕과 2층 창이 있는 일본식 가옥">
+    <figcaption>번화로의 일본식 가옥. 지금도 가게와 집으로 쓰는 건물이 많다.
+      <span class="credit">사진: Hou4240 · CC BY-SA 4.0 · 2023</span></figcaption>
+  </figure>
+  </div>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">함께 볼 곳</th><th scope="col">이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">옛 동본원사 목포별원</th><td>일본 불교 사원. 1957년부터 교회로 쓰였고 지금은 오거리문화센터다. 2007년 등록. 건물 연대는 1930년대 초(국가유산포털)와 1905년 완공(목포시)으로 다르다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">연희네슈퍼·시화골목</th><td>서산동. 영화 ‘1987’ 촬영지와 주민이 만든 골목. 가게 뒤에는 일제가 주민을 동원해 판 방공호(길이 31m)가 있다. 사람이 사는 골목이라 조용히 걷는다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-4">주제 4. 유달산: 위장 전술의 바위와 ‘목포의 눈물’</h3>
+  <p class="col">유달산은 높이 228.3m로 낮지만 시가지와 다도해가 함께 보인다. 대학루·달성각·유선각·소요정 같은 정자가 있다. 가장 높은 일등바위에는 죽은 사람의 영혼이 이곳에서 심판을 받고 이등바위에서 기다린다는 이야기가 전한다.</p>
+  <p class="col"><strong>노적봉.</strong> 높이 60m의 바위 봉우리다. 이순신이 이 바위를 이엉으로 덮어 군량미 더미처럼 보이게 해 적을 속였다는 설화가 전한다. 기록된 전투 사실이 아니라 설화로 소개한다.</p>
+  <figure>
+    <img src="photos/nojeokbong.jpg" width="1920" height="1080" loading="lazy" alt="주차장 뒤로 솟은 커다란 바위 노적봉과 노란 깃발">
+    <figcaption>노적봉. 짚을 두르면 곡식 더미처럼 보였을 모양을 상상해 보게 한다.
+      <span class="credit">사진: Mar del Este · CC BY-SA 4.0 · 2015</span></figcaption>
+  </figure>
+  <p class="col"><strong>목포의 눈물.</strong> 1935년 조선일보의 향토 노래 공모에서 뽑힌 문일석의 가사에 손목인이 곡을 붙여, 목포 출신 이난영이 불렀다. 일제강점기의 설움을 담은 노래로 널리 여겨졌다. 유달산 중턱에는 1969년에 세운 노래비가 있고, 국내 첫 대중가요 노래비로 소개된다. 가사는 해설에서 길게 읊지 않는다.</p>
+  <figure class="portrait">
+    <img src="photos/record.jpg" width="1760" height="1884" loading="lazy" alt="오케 레코드의 검은 음반과 가운데 상표">
+    <figcaption>1935년 발매된 ‘목포의 눈물’ 음반.
+      <span class="credit">사진: e뮤지엄 · 공공누리 제1유형 · 1935년 음반</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/pavilion.jpg" width="1920" height="1440" loading="lazy" alt="바위 능선 위에 선 정자와 사람들">
+    <figcaption>유달산 능선의 정자. 올라서면 항구가 내려다보인다.
+      <span class="credit">사진: Piotrus · CC BY-SA 3.0 · 2013</span></figcaption>
+  </figure>
+
+  <h3 id="s3-5">주제 5. 목포해상케이블카</h3>
+  <p class="col">북항 승강장에서 출발해 유달산 일등바위 옆을 지나 유달산 승강장에 섰다가, ‘ㄱ’자로 꺾여 바다를 건너 고하도에 닿는다. 2019년 9월에 문을 열었다. 운영사는 길이 3.23km를 국내 최장, 해상 구간의 5번 지주 155m를 대표 수치로 내세운다. 10인승 캐빈 55대 가운데 바닥이 투명한 크리스탈 캐빈이 있다. 휠체어·유모차는 일반 캐빈에만 탈 수 있다.</p>
+  <div class="pair">
+    <figure>
+    <img src="photos/cable-station.jpg" width="1920" height="1280" loading="lazy" alt="산 위의 케이블카 승강장과 오가는 캐빈">
+    <figcaption>유달산 승강장.
+      <span class="credit">사진: 한국관광공사 · 공공누리 제1유형 · 2020</span></figcaption>
+  </figure>
+    <figure>
+    <img src="photos/cable-sea.jpg" width="1920" height="1280" loading="lazy" alt="바다 위에 선 높은 지주와 고하도를 향한 케이블">
+    <figcaption>저녁의 해상 구간. 건너편이 고하도 쪽이다.
+      <span class="credit">사진: 한국관광공사 · 공공누리 제1유형 · 2020</span></figcaption>
+  </figure>
+  </div>
+  <div class="note col">
+    <h4>이름이 같은 전시관에 주의</h4>
+    <p>운영사 공지에 따르면 2026년 9월 14일 고하도 승강장 2층에도 ‘목포해양유물전시관’이라는 전시 공간이 열렸다. 신안선 선체를 보는 본관은 남농로의 국립해양유산연구소 전시관이다. 손님·기사와 약속할 때 “남농로 본관”이라고 못 박는다.</p>
+  </div>
+
+  <h3 id="s3-6">주제 6. 갓바위: 소금바람이 깎은 갓</h3>
+  <p class="col">영산강과 바다가 만나는 용해동 해안의 두 바위다. 큰 것은 약 8m, 작은 것은 약 6m다. 화산재가 굳은 응회암에 소금기 섞인 습기가 스며 알갱이를 떨어뜨리는 풍화로 움푹움푹 파인 풍화혈(타포니)이 생겼다. 국가유산 명칭은 천연기념물 ‘목포 갓바위 풍화혈’(2009)이다.</p>
+  <p class="col">전설은 둘이다. 아버지를 제대로 모시지 못한 아들이 아버지의 관을 바다에 빠뜨리고 자책하며 갓을 쓴 채 숨져 아버지바위·아들바위가 되었다는 이야기, 그리고 부처 일행이 영산강을 건너며 쉬다가 두고 간 삿갓이 바위(중바위)가 되었다는 이야기다. 2008년 놓은 해상보행교(298m)에서 바다 쪽 정면을 본다. 대구 팔공산 ‘갓바위’(석불)와는 다른 곳이라고 먼저 말해 주면 좋다.</p>
+  <figure>
+    <img src="photos/gatbawi.jpg" width="1920" height="1440" loading="lazy" alt="바다 위에 갓을 쓴 듯 서 있는 두 바위의 낮 풍경">
+    <figcaption>낮의 갓바위. 파인 구멍과 처마처럼 튀어나온 윗부분을 본다.
+      <span class="credit">사진: gary4now · CC BY 3.0 · 2011</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/gatbawi-night.jpg" width="1920" height="1280" loading="lazy" alt="파란 조명을 받은 갓바위와 해상보행교">
+    <figcaption>밤의 갓바위와 해상보행교.
+      <span class="credit">사진: 한국관광공사 · 공공누리 제1유형 · 2020</span></figcaption>
+  </figure>
+
+  <h3 id="s3-7">주제 7. 신안선: 바다에 잠긴 1323년의 화물</h3>
+  <p class="col">1975년 어부의 그물에 중국 도자기가 걸려 올라온 것이 시작이었다. 1976년부터 1984년까지 수심 약 20m의 바닷속을 발굴해 선체와 약 2만 7천 점의 유물, 동전 약 28톤을 건졌다. 배는 중국 취안저우 일대에서 만든 것으로 보며, 중국에서 일본으로 가다 1323년 무렵 가라앉았다. 출항지는 저울추의 ‘경원로’ 글자를 근거로 경원(지금의 닝보)으로 본다. 목간에 적힌 연호와 ‘도후쿠지(東福寺, 교토의 절)’ 글자가 연대와 화물 주인을 짐작하게 한다.</p>
+  <figure>
+    <img src="photos/shinan-ship.jpg" width="1920" height="1440" loading="lazy" alt="철골 틀로 형태를 되살린 신안선의 검은 선체 목재">
+    <figcaption>목포의 전시관에 복원한 신안선. 건진 목재를 제자리에 걸고 빠진 부분은 틀로 보여 준다.
+      <span class="credit">사진: garycycles · CC0 · 2011</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/shinan-tags.jpg" width="1920" height="1247" loading="lazy" alt="흰 바탕에 늘어놓은 먹글씨 나무 꼬리표">
+    <figcaption>신안선에서 나온 목간(화물표). 2016년 서울 국립중앙박물관 특별전 때 찍은 사진이다.
+      <span class="credit">사진: Korea.net / Korean Culture and Information Service(전한) · CC BY-SA 2.0 · 2016</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">기관·시설</th><td>국립해양유산연구소(옛 국립해양문화재연구소) 목포해양유물전시관</td></tr>
+        <tr><th scope="row">상설전시</th><td>한국 해양교류실, 아시아 해양교류실(신안선), 한국의 수중발굴실, 한국의 전통배실</td></tr>
+        <tr><th scope="row">배 크기</th><td>길이 약 34m(전시관·대백과). 연구소 발굴 소개는 남은 선체 28.4m, 원래 길이 추정 30.1m로 적는다 <span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">원도심(①~③) → 유달산(④) → 케이블카(⑤) → 갓바위·전시관(⑥~⑦) 순서를 가정했다. 지점 사이 걷는 시간과 버스 승하차 자리는 출장 전에 지도로 확인한다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 목포근대역사관 1관(옛 일본영사관)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 붉은 벽돌 건물, 돌계단, 앞쪽의 국도 1·2호선 기점 비, 뒤편 방공호.</li>
+    <li><strong>이어지는 이야기:</strong> 1897년 개항과 영사관(2절), 건물의 쓰임 변화(3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “정치를 하던 곳을 보셨으니, 이제 땅과 돈을 다루던 곳으로 가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 목포근대역사관 2관(옛 동양척식주식회사)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 돌로 마감한 외벽의 문양, 안의 큰 금고, 1920년대 목포 사진.</li>
+    <li><strong>이어지는 이야기:</strong> 동척의 침탈과 4·8 만세운동(3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “이 회사 앞 거리에서 일본인들은 장사하고 살았습니다. 그 거리를 걸어 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 번화로(근대역사문화공간)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 일본식 2층 상가와 주택, 건물 앞 안내판.</li>
+    <li><strong>이어지는 이야기:</strong> 거리 전체를 지키는 등록 방식(3절 주제 3), 두 도시(3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “이 거리와 산 너머 조선인 마을을 갈라놓은 것이 저 유달산입니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 유달산 노적봉</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 노적봉 바위, 이순신 동상, 시가지와 항구. 더 오르면 오포대·대학루·노래비.</li>
+    <li><strong>이어지는 이야기:</strong> 노적봉 설화, 목포의 눈물(3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “산에서 본 바다를 이번에는 공중에서 건너가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 목포해상케이블카</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 유달산 바위 능선, 원도심 지붕, 목포대교, 고하도.</li>
+    <li><strong>이어지는 이야기:</strong> 1597년 고하도와 이순신(2절), 개항한 항구의 지형. 캐빈이 나뉘므로 해설은 타기 전에 끝낸다.</li>
+    <li><strong>다음 자리로:</strong> “사람이 만든 풍경을 보셨으니, 바람과 소금이 만든 조각을 보러 갑니다.”</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 갓바위 해상보행교</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 갓 모양 두 바위와 파인 구멍들.</li>
+    <li><strong>이어지는 이야기:</strong> 풍화혈의 원리와 두 전설(3절 주제 6).</li>
+    <li><strong>다음 자리로:</strong> “같은 길가에 700년 전 바다에 잠긴 배가 기다립니다.”</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 목포해양유물전시관(남농로)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 복원한 신안선 선체와 도자기·동전·목간.</li>
+    <li><strong>이어지는 이야기:</strong> 1323년의 항해와 1976년의 발굴(3절 주제 7).</li>
+    <li><strong>마무리:</strong> “목포의 바다는 700년 전에는 중국과 일본을 잇는 길이었고, 120여 년 전에는 개항의 문이었습니다.”</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">“목포 원도심의 붉은 벽돌집은 누가 왜 지었을까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>일본이 지은 영사관이다. 1897년 목포가 개항하고 각국 공동 조계가 생기자 그곳에 사는 일본인의 권익을 지킨다며 영사관을 두었고, 1900년 이 건물을 완공했다. 그 뒤 이사청·목포부청사로 식민 통치에 쓰였고, 광복 뒤 시청·도서관·문화원을 거쳐 2014년 근대역사관이 되었다. (근거: 2절, 3절 주제 2)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“이 붉은 벽돌집은 1900년에 지은 일본영사관입니다. 1897년 목포가 개항하면서 일본이 들어왔고, 이 언덕에서 항구를 내려다보았습니다. 120년이 넘은 지금은 그 시절을 기억하는 역사관입니다. 오늘 목포는 이 건물에서 시작해 산과 바다, 그리고 700년 전 침몰선까지 따라가겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“목포는 원래 서남해를 지키던 수군 진영, 목포진이 있던 포구입니다. 1897년 10월 개항하면서 여러 나라가 함께 쓰는 조계가 정해졌고, 곧 일본영사관이 들어왔습니다. 지금 보시는 건물이 1900년에 완공한 그 영사관입니다.</p>
+    <p>그 뒤 철도로 호남의 쌀과 목화가 이 항구에 모였고 일본으로 실려 나갔습니다. 아래 거리의 돌 건물은 동양척식주식회사 목포지점으로, 식민지의 땅과 경제를 장악하던 회사의 건물입니다. <span class="tag">줄일 때 생략</span> 일본인 마을과 조선인 마을은 유달산을 사이에 두고 갈렸고, 길과 수도 같은 시설의 차이가 컸습니다.</p>
+    <p><span class="tag">줄일 때 생략</span> 1935년에 나온 ‘목포의 눈물’은 그 시절 사람들의 설움을 담은 노래로 여겨져 지금도 목포를 대표합니다.</p>
+    <p>광복 뒤 이 건물은 시청, 도서관, 문화원으로 쓰이다가 2014년 근대역사관이 되었습니다. 2018년에는 아래 거리 전체가 근대역사문화공간으로 등록되었습니다. 건물 하나가 아니라 거리를 통째로 남기기로 한 것이죠.</p>
+    <p><span class="tag">줄일 때 생략</span> 참고로 이 앞의 비석은 국도 1호선과 2호선의 출발점입니다. 2번 국도를 따라 동쪽으로 가면 부산입니다.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>일본 건물을 왜 허물지 않았나요?</td><td>광복 뒤 관공서와 문화시설로 계속 썼고, 지금은 역사를 보여 주는 증거로 지정·보존합니다.</td><td>지정은? → 옛 영사관은 사적(1981), 동척 건물은 시·도 기념물(1999). 거리는 2018년 등록.</td></tr>
+        <tr><td>동양척식주식회사가 뭔가요?</td><td>일제가 식민지의 토지와 경제를 장악하려고 둔 국책 회사입니다. 2관 전시에서 설립 배경과 침탈 과정을 다룹니다.</td><td>다른 지점 건물은? → 부산에 옛 동척 부산지점 건물이 남아 지금 부산근현대역사관 별관이다.</td></tr>
+        <tr><td>노적봉 이야기는 실제인가요?</td><td>설화로 전합니다. 이순신이 바위를 이엉으로 덮어 곡식 더미처럼 보이게 했다는 이야기입니다.</td><td>이순신과 목포의 실제 인연은? → 1597년 목포 앞 고하도를 근거지로 삼았다.</td></tr>
+        <tr><td>갓바위는 사람이 깎았나요?</td><td>아닙니다. 소금기와 습기가 응회암을 부스러뜨려 생긴 풍화혈입니다.</td><td>대구 갓바위와 같은 곳? → 아니다. 대구는 팔공산의 석조 불상이다.</td></tr>
+        <tr><td>신안선은 한국 배인가요?</td><td>아닙니다. 중국에서 만든 무역선으로, 중국에서 일본으로 가다 고려 바다에 가라앉았습니다.</td><td>고려 물건도 있었나? → 전시관은 고려청자·청동거울 등도 소개한다.</td></tr>
+        <tr><td>목포는 전라남도 아닌가요?</td><td>2026년 7월 1일부터 전남광주통합특별시 목포시입니다.</td><td>안내판에 옛 이름이 있으면? → 같은 곳이며 바뀌기 전 표기라고 말한다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-5">부산과 견주기</h3>
+  <p class="col">부산은 1876년 강화도조약으로 먼저 열린 항구이고, 목포는 21년 뒤 대한제국이 연 항구다. 두 도시 모두 동척 지점 건물이 남아 역사관으로 쓰인다. 부산 손님에게는 “우리 대청동의 둥근 모서리 건물과 같은 회사”라고 이어 주면 바로 알아듣는다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">부산에서 가는 길</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">시외버스</th><td>부산서부(사상)터미널–목포, 약 4시간 10분. 시간표 모음 사이트의 목포 출발편 기준이며 편수·요금은 예매처에서 확인 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">열차</th><td>2025년 9월 목포보성선 개통으로 부전–목포 새마을호 약 4시간 40분(개통 당시 보도). 현재 시각·편수는 코레일에서 확인 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">전세버스·승용차</th><td>소요 시간은 출발지와 휴게 계획에 따라 길찾기로 확인 <span class="tag">확인 필요</span>. 편도가 길어 당일 왕복보다 1박 2일을 권한다(가정)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">예정 시간과 20분 단축</h3>
+  <p class="col">현지 하루 5시간을 가정한 예시다. 지점별 시간은 가정이므로 실제 이동 시간을 넣어 다시 짠다. 점심은 따로 잡는다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정(가정)</th><th scope="col">20분 단축</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">원도심 ①~③</th><td>90분</td><td>80분. ③ 번화로는 2관 앞에서 바라보며 설명</td></tr>
+        <tr><th scope="row">유달산 ④</th><td>30분(노적봉까지)</td><td>20분. 동상·바위만 보고 노래비까지 오르지 않는다</td></tr>
+        <tr><th scope="row">케이블카 ⑤</th><td>왕복 90분(탑승 약 40분 + 대기·고하도)</td><td>90분 유지 또는 아예 빼고 갓바위로</td></tr>
+        <tr><th scope="row">갓바위·전시관 ⑥~⑦</th><td>90분</td><td>90분(전시관은 신안선실 우선)</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>두 도시 비교, 목포의 눈물, 국도 기점</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>근현대사</td><td>①~③</td><td>개항, 동척, 두 도시, 만세운동</td></tr>
+        <tr><td>드라마·영화</td><td>1관(드라마 ‘호텔 델루나’ 촬영지로 알려짐), 연희네슈퍼</td><td>촬영지 이야기 뒤에 건물의 실제 역사</td></tr>
+        <tr><td>풍경·사진</td><td>⑤ 케이블카, ⑥ 갓바위(해 질 녘)</td><td>다도해, 목포대교, 풍화혈</td></tr>
+        <tr><td>해양·도자기</td><td>⑦ 전시관</td><td>신안선, 동아시아 바닷길</td></tr>
+        <tr><td>걷기 힘든 손님</td><td>2관, ⑦ 전시관</td><td>1관은 계단이 있고 유달산은 오르막이다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-4">운영 정보(확인일 2026년 12월 10일)</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">근대역사관 1관</th><td>09:00~18:00, 월요일 휴관. 성인 2,000원·청소년·군인 1,000원·초등 500원, 20명 이상 단체 성인 1,500원. 주차장 없음. 061-242-0340. 확인처: 목포문화관광. 한국관광공사 영문 안내는 17:30까지로 적는다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">근대역사관 2관</th><td>09:00~18:00, 월요일 휴관, 무료. 061-270-8728. 확인처: 목포문화관광</td></tr>
+        <tr><th scope="row">관광해설</th><td>역사관 문화관광해설 10:30·11:30·13:30·15:00(각 30분, 목포문화관광). 단체 통역 해설과 겹치지 않게 조정 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">유달산</th><td>무료, 주차 가능(목포문화관광). 대형버스 자리 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">케이블카 시간</th><td>동계(2026년 12월 1일 공지) 일~목 09:30~19:00(매표 18:00 마감), 금·토·공휴일 09:30~20:00(19:00 마감). 강풍 등으로 휴장·조기 마감. 061-244-2600</td></tr>
+        <tr><th scope="row">케이블카 요금</th><td>일반 캐빈 왕복 대인 24,000원·소인 18,000원, 편도 19,000원·13,000원. 크리스탈 왕복 29,000원·23,000원. 20명 이상 1,000원 할인. 이용객 주차 3시간 무료. 확인처: 운영사 누리집</td></tr>
+        <tr><th scope="row">갓바위 보행교</th><td>동절기 05:00~23:00, 하절기 05:00~24:00, 무료. 태풍·호우·폭설·안개 때 통제(목포문화관광). 다른 시간을 적은 안내도 있다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">해양유물전시관</th><td>09:00~18:00(입장 17:00까지), 월요일 휴관, 무료. 남농로 136, 061-270-3001. 확인처: 국립해양유산연구소</td></tr>
+        <tr><th scope="row">전시관 해설</th><td>화~금 10:00~16:00, 30명 이하, 사전 예약. <strong>상업 목적의 해설 단체는 이용할 수 없다</strong>고 적혀 있으므로 통역안내사가 직접 해설할 준비를 한다. 전시실 안 단체 해설 규칙은 전화로 확인 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-5">하차·재집결·우천·화장실·식사</h3>
+  <ul class="col">
+    <li><strong>하차·재집결:</strong> 원도심은 골목이 좁으므로 버스 승하차 자리와 대기 장소를 기사와 미리 정한다 <span class="tag">확인 필요</span>. 케이블카는 북항·고하도 중 어느 승강장에서 타고 내릴지 먼저 정한다.</li>
+    <li><strong>편도권 주의:</strong> 편도권은 방향이 정해져 있고, 유달산 하차 조건이 있다. 버스를 건너편에 보낼 계획이면 매표 전에 운영사에 확인한다.</li>
+    <li><strong>우천·강풍:</strong> 케이블카·유달산·보행교를 빼고 근대역사관 1·2관과 해양유물전시관으로 채운다.</li>
+    <li><strong>월요일:</strong> 실내 세 곳이 모두 쉰다. 거리 산책·유달산·케이블카·갓바위로 바꾸거나 날짜를 옮긴다.</li>
+    <li><strong>화장실·식사:</strong> 역사관·전시관·승강장 이용을 기본으로 하되 위치와 단체 식당 예약은 출장 전에 확인한다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <p class="col">전시관 이름은 국립해양유산연구소 영문 누리집, 역사관 이름은 한국관광공사 영문 사이트 표기를 따랐고, 나머지는 해설용 번역이다.</p>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>목포근대역사관 1관·2관</td><td>Mokpo Modern History Museum No. 1 · No. 2</td></tr>
+        <tr><td>목포해양유물전시관</td><td>Mokpo National Maritime Museum</td></tr>
+        <tr><td>옛 일본영사관</td><td>Former Japanese Consulate</td></tr>
+        <tr><td>동양척식주식회사</td><td>Oriental Development Company</td></tr>
+        <tr><td>개항 · 조계</td><td>Port opening · Foreign settlement (concession)</td></tr>
+        <tr><td>일제강점기</td><td>Japanese colonial period (1910–1945)</td></tr>
+        <tr><td>근대역사문화공간</td><td>Modern History and Culture Area</td></tr>
+        <tr><td>방공호</td><td>Air-raid shelter</td></tr>
+        <tr><td>유달산 · 노적봉</td><td>Yudalsan Mountain · Nojeokbong Peak</td></tr>
+        <tr><td>해상케이블카</td><td>Mokpo Marine Cable Car</td></tr>
+        <tr><td>갓바위 · 풍화혈</td><td>Gatbawi Rock · Tafoni (weathering hollows)</td></tr>
+        <tr><td>응회암</td><td>Tuff</td></tr>
+        <tr><td>신안선</td><td>Sinan Shipwreck</td></tr>
+        <tr><td>목간(화물표)</td><td>Wooden cargo tags</td></tr>
+        <tr><td>수중 발굴</td><td>Underwater excavation</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 목포 개항부터 영사관 완공까지를 순서대로 말해 보라.</summary>
+    <p>1897년 10월 1일 개항, 10월 16일 각국 공동 조계 장정, 10월 26일 일본영사관 설치, 1900년 12월 영사관 건물 완공. (근거: 2절)</p>
+  </details>
+  <details class="col">
+    <summary>2. 근대역사관 1관과 2관은 각각 무엇이었나?</summary>
+    <p>1관은 일본영사관(뒤에 이사청·목포부청사), 2관은 동양척식주식회사 목포지점이다. 1관은 붉은 벽돌의 사적, 2관은 석조의 시·도 기념물. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>3. 갓바위의 구멍은 어떻게 생겼나?</summary>
+    <p>응회암에 소금기 섞인 습기가 스며 암석 알갱이를 떨어뜨리는 염풍화가 이어져 풍화혈(타포니)이 생겼다. 그늘진 곳일수록 습해 더 파인다. (근거: 3절 주제 6)</p>
+  </details>
+  <details class="col">
+    <summary>4. 신안선은 어디서 어디로 가던 배이며 언제 발굴했나?</summary>
+    <p>중국(경원, 지금의 닝보)에서 일본으로 가던 무역선으로 1323년 무렵 침몰했다. 1975년 그물에 도자기가 걸린 것을 계기로 1976~1984년 발굴했다. (근거: 3절 주제 7)</p>
+  </details>
+  <details class="col">
+    <summary>5. 월요일에 목포 단체를 맡으면 무엇을 바꾸나?</summary>
+    <p>근대역사관 1·2관과 해양유물전시관이 쉬므로 번화로 산책, 유달산, 케이블카, 갓바위로 구성하거나 날짜를 바꾼다. (근거: 6절)</p>
+  </details>
+</section>
+
+<section id="s9" class="sources">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 확인했다. 지점별 운영 정보의 확인처는 6절 표에 적었다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">주장</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>목포의 연혁(목포진·1597 고하도·개항·호남선·시 승격)</td><td><a href="https://encykorea.aks.ac.kr/Article/E0018735">한국민족문화대백과사전 ‘목포시’</a></td></tr>
+        <tr><td>1897년 10월 1일 개항</td><td><a href="https://encykorea.aks.ac.kr/Article/E0001753">대백과 ‘개항장’</a></td></tr>
+        <tr><td>조계, 영사관 설치·건축·쓰임 변화</td><td><a href="https://encykorea.aks.ac.kr/Article/E0070953">대백과 ‘구 목포 일본영사관’</a></td></tr>
+        <tr><td>영사관 사적 지정·준공</td><td><a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333602890000">국가유산포털 ‘구 목포 일본영사관’</a></td></tr>
+        <tr><td>동척 건물 지정·연대</td><td><a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2333601740000">국가유산포털 ‘구 동양척식주식회사 목포지점’</a></td></tr>
+        <tr><td>역사관 1·2관 전시·시간·요금·방공호</td><td><a href="https://www.mokpo.go.kr/tour/attraction/museum?mode=view&amp;idx=7449">목포문화관광 1관</a> · <a href="https://youth.mokpo.go.kr/tour/attraction/cultural_assets/list?mode=view&amp;idx=7451">2관</a></td></tr>
+        <tr><td>영문 명칭, 다른 건립 연도</td><td><a href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=60768&amp;menuSn=351">VisitKorea 1관</a> · <a href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=75183">2관</a></td></tr>
+        <tr><td>남촌·북촌, 기반 시설 격차, 쌀·면화 반출</td><td><a href="https://www.accesson.kr/kj/v.48/3/104/8186">Korea Journal 48권 3호(2008), 목포 이중 도시 논문</a></td></tr>
+        <tr><td>국도 1·2호선 기점 비</td><td><a href="https://m.seoul.co.kr/news/2012/10/10/20121010021004">서울신문(2012. 10. 10.)</a></td></tr>
+        <tr><td>근대역사문화공간 등록·면적</td><td><a href="https://m.seoul.co.kr/news/2019/01/20/20190120800047">서울신문(2019. 1. 20.)</a> · <a href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=a175508c-1b98-449e-a3e9-029a2378415d">대한민국 구석구석</a></td></tr>
+        <tr><td>동본원사 목포별원, 연희네슈퍼</td><td><a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=4413603400000">국가유산포털</a> · <a href="https://www.mokpo.go.kr/tour/attraction/area?idx=7492&amp;mode=view">목포문화관광 동본원사</a> · <a href="https://www.mokpo.go.kr/tour/attraction/museum?mode=view&amp;idx=74488">연희네슈퍼</a></td></tr>
+        <tr><td>유달산·노적봉·일등바위</td><td><a href="https://www.mokpo.go.kr/tour/attraction/park?mode=view&amp;idx=7428">목포문화관광 유달산</a> · <a href="https://www.mokpo.go.kr/tour/attraction/nineplace/nojeokbong">노적봉</a> · <a href="https://www.mokpo.go.kr/tour/attraction/area?mode=view&amp;idx=7454">일등바위</a></td></tr>
+        <tr><td>목포의 눈물, 1969년 노래비</td><td><a href="https://encykorea.aks.ac.kr/Article/E0018739">대백과 ‘목포의 눈물’</a> · <a href="https://m.seoul.co.kr/news/2025/03/14/20250314033002">서울신문(2025. 3. 14.)</a></td></tr>
+        <tr><td>케이블카 노선·요금·시간·개장·전시 공간</td><td><a href="http://www.mmcablecar.com/">목포해상케이블카 누리집</a>(소개·이용요금·공지)</td></tr>
+        <tr><td>갓바위 크기·형성·전설</td><td><a href="https://encykorea.aks.ac.kr/Article/E0074982">대백과 ‘갓바위’</a> · <a href="https://www.mokpo.go.kr/tour/attraction/island?mode=view&amp;idx=7444">목포문화관광 해상보행교</a></td></tr>
+        <tr><td>신안선 발굴·크기·유물</td><td><a href="https://www.seamuse.go.kr/research/excavation/info/101">국립해양유산연구소 ‘신안선 수중발굴’</a> · <a href="https://seamuse.go.kr/mokpo/exhibition/sinan">아시아 해양교류실</a> · <a href="https://encykorea.aks.ac.kr/Article/E0033172">대백과 ‘신안 해저유물’</a></td></tr>
+        <tr><td>전시관 관람·해설 안내</td><td><a href="https://seamuse.go.kr/eng/exhibition/mokpo_exhibition">연구소 영문 안내</a> · <a href="https://www.seamuse.go.kr/mokpo/preview/commentary_guide">해설 안내</a></td></tr>
+        <tr><td>1관의 드라마 촬영지</td><td><a href="https://www.trvlogue.com/ko/mokpo-history-museum-del-luna">여행 안내 글(비공식)</a></td></tr>
+        <tr><td>부산–목포 이동</td><td><a href="https://www.wikitree.co.kr/articles/1084853">목포보성선 개통 보도(2025)</a> · <a href="https://ko.bustime.co.kr/plans/intercity/mokpo/busanseobu/details.html">버스 시간표 모음(비공식)</a></td></tr>
+        <tr><td>전남광주통합특별시 출범</td><td><a href="https://www.newsis.com/view/NISX20260729_0003728607">뉴시스(2026. 7. 29.)</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 모두 Wikimedia Commons에서 받았고 크기만 줄였다(자르지 않음). 원본 크기와 내려받은 주소는 photo-sources.json에 있다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영·제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>목포근대역사관 1관</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Mokpo_Modern_History_Museum_(Building_1)_20241005_001.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>1관 앞 돌계단</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Mokpo_Modern_History_Museum_(Building_1)_20241005_003.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>목포근대역사관 2관</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Mokpo_Modern_History_Museum_(Building_2)_20241005_001.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>번화로 일본식 상가주택</td><td>Hou4240</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%93%B1%EB%A1%9D%EB%AC%B8%ED%99%94%EC%9E%AC_%EC%A0%9C718-7%ED%98%B8.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>번화로 일본식 가옥</td><td>Hou4240</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%93%B1%EB%A1%9D%EB%AC%B8%ED%99%94%EC%9E%AC_%EC%A0%9C718-3%ED%98%B8.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>유달산 노적봉</td><td>Mar del Este</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Yudalsan_Mokpo_Nojeokbong_peak.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>‘목포의 눈물’ 음반</td><td>e뮤지엄</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EC%9D%B4%EB%82%9C%EC%98%81_-_%EB%AA%A9%ED%8F%AC%EC%9D%98_%EB%88%88%EB%AC%BC_%EB%A0%88%EC%BD%94%EB%93%9C_(1935%EB%85%84)_(crop).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>유달산 능선의 정자</td><td>Piotrus</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Mokpo043.JPG">Wikimedia Commons</a></td></tr>
+        <tr><td>케이블카 유달산 승강장</td><td>한국관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Mokpo_Marine_Cable_Car_in_South_Korea_04.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>케이블카 해상 구간</td><td>한국관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Mokpo_Marine_Cable_Car_in_South_Korea_13.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>갓바위</td><td>gary4now</td><td><a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Gatbawi_rock,_Mokpo_-_panoramio.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>갓바위 야경</td><td>한국관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Tafoni_and_Sandstone,_Gatbawi_Mokpo_South_Korea_03.jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>신안선 선체</td><td>garycycles</td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Reconstructed_ship_(35305628254).jpg">Wikimedia Commons</a></td></tr>
+        <tr><td>신안선 목간</td><td>Korea.net / Korean Culture and Information Service(전한)</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Sinan_Shipwreck_Exhibition_06.jpg">Wikimedia Commons</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
