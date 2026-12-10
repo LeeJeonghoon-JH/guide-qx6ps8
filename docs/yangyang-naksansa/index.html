@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="yangyang-naksansa">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxh0cefh">
+<script src="../app/data.js?v=mxh0cefh" defer></script>
+<script src="../app/app.js?v=mxh0cefh" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>낙산사 해설 · 출장 전 공부용</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+.toc .toc-title { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; font-weight: 700; }
+h4 { font-family: var(--font-head); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; margin: 0.5rem 0 0; }
+.note h4 { margin: 0; }
+details { border-top: 1px solid var(--line); padding-block: 0.6rem; }
+details summary { cursor: pointer; font-weight: 700; }
+details p { margin-top: 0.5rem; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media print { details { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">낙산사 (양양)</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="yangyang-naksansa">
+  <div class="g-hero"><img src="photos/ns-hongnyeonam-sea.jpg" alt=""></div>
+  <h1 class="g-q long">2005년 산불로 대부분 불탄 낙산사에서, 지금 보는 것 가운데 옛것은 무엇이고 다시 지은 것은 무엇일까요?</h1>
+  <p class="g-lede">머리 사진 가운데의 푸른 기와 법당, 홍련암을 보십시오. 의상대사가 관음보살을 만났다고 전하는 바닷가 굴 위에 벼랑을 깎아 세운 암자입니다. 2005년 4월 산불이 낙산사 전각 대부분을 태울 때도 이 법당은 남았다고 전합니다. 사진 속 푸른 기와는 지금도 옛 설화의 자리를 지키고 있고, 경내의 다른 많은 건물은 그 뒤에 다시 지은 것입니다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>낙산사는 671년 의상이 창건했다고 전하는 동해안의 관음 도량입니다.</span></summary><p>이름은 관세음보살이 머무는 보타락가에서 왔고, 의상은 관음굴에서 7일 기도 끝에 관음을 만났다고 합니다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>홍련암 자리는 파랑새와 붉은 연꽃의 설화가 얽힌 곳입니다.</span></summary><p>의상이 파랑새를 따라 석굴 앞에서 7일 기도하자 바다에서 붉은 연꽃이 솟고 관음이 나타났다고 전합니다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>2005년 4월 양양 산불로 낙산사 전각 대부분이 불탔습니다.</span></summary><p>보물 제479호 동종이 녹아내렸고 원통보전이 무너졌으며, 자료에 따라 전각 13채에서 22채가 불탔다고 합니다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>불길을 넘긴 옛것에는 칠층석탑과 건칠관음보살좌상이 있습니다.</span></summary><p>홍련암, 보타전, 사천왕문도 남았다고 전하고, 건칠관음상은 스님과 신도들이 옮겨 지켰습니다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>복원은 김홍도의 「낙산사도」를 밑그림 삼아 이뤄졌습니다.</span></summary><p>2005년부터 2009년까지 90억 9,700만 원이 들었고, 주변 정비를 마친 2012년 12월을 복원의 끝으로 봅니다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">강원 · 양양</p>
+  <h1>낙산사</h1>
+  <p class="lede">동해 벼랑 위의 관음 성지. 2005년 산불로 크게 불탔고, 옛 그림을 밑그림 삼아 다시 세운 절</p>
+  <figure>
+    <img src="photos/ns-hongnyeonam-sea.jpg" width="1920" height="1280" alt="푸른 기와를 얹은 홍련암 법당. 벼랑 끝 석축 위에 흰 난간을 두르고 오른쪽으로 동해가 보인다">
+    <figcaption>벼랑 끝에 앉은 홍련암. 푸른 기와 지붕과 흰 난간 너머로 동해가 펼쳐집니다.
+      <span class="credit">사진: Bernard Gagnon · CC0</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <p class="toc-title">차례</p>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인 필요</span> 표시는 자료마다 다르거나 방문 전에 공식 안내로 다시 확인해야 하는 내용입니다. 근거는 9절에 있습니다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-1"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  
+  <p class="col">이 장을 다 읽으면 이 질문에 "창건 설화, 임진왜란과 한국전쟁의 화재, 2005년 산불, 김홍도 그림을 바탕으로 한 복원"이라는 순서로 답할 수 있습니다. 답은 5절에서 직접 말해 봅니다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">낙산사는 강원특별자치도 양양군 강현면 오봉산(낙산) 자락에서 동해와 맞닿아 있는 절입니다. 한국민족문화대백과는 671년(문무왕 11) 의상이 창건했다고 적고, 대한불교조계종 제3교구 본사 신흥사의 말사라고 설명합니다. 절 이름 낙산(洛山)은 범어 보타락가(Potalaka)에서 왔고, 관세음보살이 늘 머무는 산이라는 뜻입니다. 그래서 이 절은 바다를 마주 보는 관음 신앙의 도량이 되었고, 남해 보리암·강화 보문사와 함께 우리나라 3대 관음 도량으로 꼽힙니다. 다만 홍련암을 강화 보문사, 남해 보리암, 통천 금란굴과 함께 4대 관음 성지로 꼽는 기사도 있어서, 숫자는 자료에 따라 다르게 말한다는 점을 기억해 두십시오.</p>
+  <p class="col">낙산사를 해설할 때 가장 중요한 사실은 이 절이 두 겹의 시간을 갖고 있다는 점입니다. 한 겹은 의상, 원효, 범일, 세조로 이어지는 천 년이 넘는 이야기이고, 다른 한 겹은 2005년 4월의 산불과 그 뒤 복원입니다. 손님이 눈으로 보는 전각 대부분이 2007년과 2009년 사이에 다시 지은 것이라서, 오래된 절이라고만 소개하면 현장의 인상과 맞지 않습니다. 반대로 불탄 절이라고만 소개하면 1,300년이 넘게 이어진 신앙의 자리라는 사실이 빠집니다. 이 두 겹을 한 문장에 담는 것이 이 자료의 목표입니다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>강원특별자치도 양양군 강현면 낙산사로 100. 양양읍에서 북쪽으로 약 7km</td></tr>
+        <tr><th scope="row">창건</th><td>671년(문무왕 11) 의상. 『삼국유사』 기록에 바탕을 둔 연대이고, 창건을 설화로 보는 견해도 있음</td></tr>
+        <tr><th scope="row">성격</th><td>대한불교조계종 신흥사의 말사. 관음 기도 도량. 관동팔경의 하나</td></tr>
+        <tr><th scope="row">지정</th><td>사적 제495호 「양양 낙산사 일원」(2008년 12월 18일). 의상대에서 홍련암까지 해안은 명승 제24호(2007년)</td></tr>
+        <tr><th scope="row">대표 문화유산</th><td>칠층석탑(보물 제499호), 건칠관음보살좌상(보물 제1362호), 해수관음공중사리탑·비 및 사리장엄구(보물 제1723호)</td></tr>
+        <tr><th scope="row">높이·크기</th><td>해수관음상 높이 16m. 원통보전 담장은 높이 4m 안팎으로 적은 자료가 있음 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">문의</th><td>낙산사 종무소 033-672-2447~8 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-2"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">낙산사의 역사는 "세우고, 태우고, 다시 세운다"가 되풀이된 이야기입니다. 신라 때 창건, 고려 때 몇 차례 화재와 몽골 침입, 조선 세조의 중창, 임진왜란과 한국전쟁의 소실, 그리고 2005년 산불까지 모두 여섯 번의 큰 위기가 있었습니다. 먼저 여섯 전환점을 보고 연표와 시대별 이야기로 넘어갑니다. 2005년 산불과 복원은 이 절의 중심 이야기라서 3절에서 따로 깊게 다룹니다.</p>
+
+  <h3 id="s2-1">전환점</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">전환점</th><th scope="col">무엇이</th><th scope="col">왜</th><th scope="col">지금 남은 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">671~672 창건</th><td>의상이 관음굴에서 관음을 만나고 금당을 세움. 홍련암은 이듬해(672) 관음 진신을 본 뒤 지었다고 전함</td><td>동해 바닷가 굴에 관음의 진신이 머문다는 믿음</td><td>관음 도량이라는 성격, 홍련암 자리, 의상대 자리</td></tr>
+        <tr><th scope="row">858 범일의 중창</th><td>범일이 정취보살을 만나 3칸 건물에 불상을 모심</td><td>관음에 더해 정취보살 신앙이 자리 잡음</td><td>정취전(2009년 새로 지음)</td></tr>
+        <tr><th scope="row">13세기 몽골 침입</th><td>절이 불타고 관음상과 정취상은 양주성으로 옮겨졌다는 기록. 이규보 등이 이후 관음상을 보수</td><td>몽골군의 침략으로 동해안까지 전란이 번짐</td><td>여의주와 수정 염주를 땅에 묻어 지켰다는 이야기</td></tr>
+        <tr><th scope="row">1467~1469 세조의 중창</th><td>세조가 낙산사를 찾아 중창을 명함. 칠층석탑을 3층에서 7층으로 고쳐 세우고 1469년 범종 주조</td><td>왕실의 원찰이 됨. 아들 예종의 원당으로 삼았다는 기록</td><td>칠층석탑, 홍예문(세조 방문 때 세웠다고 전함)</td></tr>
+        <tr><th scope="row">1592~1950 되풀이된 소실</th><td>임진왜란 때 관음전과 관음상이 불타고, 1950년 한국전쟁으로 전체가 소실됨</td><td>전란</td><td>1953년 이형근이 원통보전을 다시 지었으나 2005년 다시 불탐</td></tr>
+        <tr><th scope="row">2005 양양 산불과 복원</th><td>원통보전, 동종, 홍예문 누각 등이 불탐. 2005년부터 2009년까지 복원, 2012년 12월 마무리</td><td>강풍을 탄 산불. 낙산사 일대 소나무숲도 큰 피해</td><td>김홍도 「낙산사도」를 바탕으로 한 조선 후기 경관의 재현</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-2">연표</h3>
+  <p class="col"><span class="tag">줄기</span>는 해설의 줄기로 삼을 사건입니다. 연대가 자료마다 다른 곳은 <span class="tag">확인 필요</span>로 표시했습니다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">신라·고려</th></tr>
+        <tr><td class="year">671</td><td>의상이 낙산사를 창건했다고 전함(문무왕 11). 한국민족문화대백과 기준 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">672</td><td>의상이 관음 진신을 만난 자리에 홍련암을 지었다고 전함 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">786</td><td>화재로 대부분 소실(원성왕 2)</td></tr>
+        <tr><td class="year">858</td><td>범일이 불전을 다시 세우고 정취보살상을 모심(헌안왕 2)</td></tr>
+        <tr><td class="year">10세기</td><td>산불로 다시 소실. 관음·정취보살을 모신 불전만 남았다고 전함</td></tr>
+        <tr><td class="year">1185</td><td>병마사 유자량이 굴 앞에서 예배하자 파랑새가 꽃을 물고 왔다는 이야기(명종 15)</td></tr>
+        <tr><td class="year">1254~1258</td><td>몽골 침입. 관음상과 정취상을 양주성으로 옮김(1254). 관음상이 훼손되어 이규보 등이 보수(1258로 적은 자료가 있음) <span class="tag">확인 필요</span></td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">조선</th></tr>
+        <tr><td class="year">1467</td><td>세조가 낙산사에 헌향하고 중건을 명함. 칠층석탑 개축을 1467년 또는 1468년으로 적는 자료가 있음 <span class="tag">줄기</span> <span class="tag">확인 필요</span></td></tr>
+        <tr><td class="year">1469</td><td>범종 조성. 세조를 기려 예종이 만들었다는 설명이 있음(동종, 보물 제479호)</td></tr>
+        <tr><td class="year">1592</td><td>임진왜란으로 관음전, 관음상, 정취전 등이 불탐</td></tr>
+        <tr><td class="year">1631·1643</td><td>인조 9년 승려 36명이 중창하고 1643년 중건</td></tr>
+        <tr><td class="year">1692</td><td>해수관음공중사리탑 조성(숙종 18)</td></tr>
+        <tr><td class="year">1778</td><td>김홍도가 정조의 명으로 「낙산사도」를 그림 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1850</td><td>원통보전, 용선전, 어실각을 중수(철종 원년)</td></tr>
+        <tr class="era colonial"><th colspan="2" scope="colgroup">근대</th></tr>
+        <tr><td class="year">1925</td><td>의상대를 정자로 세움. 의상을 기리는 건립으로 전함</td></tr>
+        <tr><td class="year">1950</td><td>한국전쟁으로 낙산사 전체 소실</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">해방 이후</th></tr>
+        <tr><td class="year">1953</td><td>이형근이 원통보전과 범종각 등을 복구</td></tr>
+        <tr><td class="year">1968</td><td>동종 보물 지정, 칠층석탑도 같은 시기 보물 지정으로 전함</td></tr>
+        <tr><td class="year">1972~1977</td><td>해수관음상 조성. 1977년 11월 점안 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1991~1993</td><td>보타전 불사. 1,500여 위의 관음상을 모심</td></tr>
+        <tr><td class="year">2005</td><td>4월 4일 밤 발화, 5일 낙산사를 덮침. 동종 소실. 6일 오전 불길 진정 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2005~2009</td><td>발굴조사와 복원 공사. 원통보전·홍예문은 2007년까지, 빈일루 등은 2009년에 완성 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2006</td><td>복원 동종을 낙산사에 안치(10월)</td></tr>
+        <tr><td class="year">2008</td><td>12월 18일 사적 제495호로 지정. 6월 20일 해수관음상 둘레 108법륜석 완성</td></tr>
+        <tr><td class="year">2012</td><td>12월 복원 최종 완료로 봄</td></tr>
+        <tr><td class="year">2017</td><td>서울양양고속도로 개통 뒤 방문객 약 41만 명(전년 약 31만 명)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-3">시대별 이야기</h3>
+  <h4>창건기: 바닷가 굴에서 시작한 절</h4>
+  <p class="col">의상은 당나라에서 화엄을 공부하고 돌아온 승려입니다. 『삼국유사』는 그가 동해 바닷가 굴에 관음의 진신이 머문다는 말을 듣고 찾아갔다고 전합니다. 7일 동안 재계한 끝에 관음의 진신을 만났고, 수정 염주를 받았으며, 동해의 용에게서 여의보주를 얻었다고 합니다. 관음은 산꼭대기에 대나무가 솟는 곳에 불전을 지으라고 일러서, 의상이 그 자리에 금당을 세웠다는 것이 낙산사 창건 설화의 줄기입니다. 연대가 뒷받침되는 기록은 아니라서, 해설에서는 "전합니다"를 붙여 말하는 것이 안전합니다.</p>
+  <h4>고려: 불타고 지키고 다시 세우는 시기</h4>
+  <p class="col">신라 말 858년 범일이 정취보살상을 모시는 불전을 지으면서 낙산사는 관음과 정취 두 보살의 도량이 되었습니다. 고려 초에는 산불로 대부분이 불탔으나 관음과 정취를 모신 불전은 남았다고 전합니다. 몽골 침입기에는 절이 다시 불타서 관음상과 정취상을 양주성으로 옮겼고, 이때 여의보주와 수정 염주는 노비가 땅에 묻어 지켰다고 전합니다. 이후 이규보 같은 문인들이 관음상을 보수하고 복장 유물을 새로 모셨다고 합니다.</p>
+  <h4>조선: 왕실의 원찰이 되다</h4>
+  <p class="col">조선에서 낙산사는 왕실과 가장 가까운 동해안 절이었습니다. 『태조실록』은 태조 이성계의 증조부인 익조 이행리가 낙산사 관음굴에서 기도해 아들 도조 이춘을 낳았다고 적고 있습니다. 세조는 1467년 이곳을 찾아 중건을 명했고, 아들 예종의 원찰로 삼았다는 기록이 있습니다. 홍예문과 칠층석탑이 이 시기의 중창과 이어집니다. 임진왜란 뒤 1631년 중창, 1643년 중건, 1850년 중수가 이어졌고, 18세기 화가들이 낙산사의 일출과 바다를 그림으로 남겼습니다. 김홍도의 「낙산사도」(1778)는 훗날 복원의 기준이 되었습니다.</p>
+  <h4>근현대: 전쟁과 산불</h4>
+  <p class="col">1950년 한국전쟁으로 절 전체가 불탔고, 1953년 이형근이 원통보전과 범종각을 먼저 복구했습니다. 1960~1970년대에는 주지 원철의 발원으로 해수관음상이 서고, 1991~1993년 보타전이 지어져 관음 도량의 모습이 완성되었습니다. 2005년 4월의 산불은 이 모습 대부분을 다시 지워 버렸고, 복원은 한국전쟁 직후도 2000년대의 모습도 아닌 조선 후기의 모습을 기준으로 삼았습니다. 이 선택이 3절의 중심 이야기입니다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-3"><span class="num">3</span>깊이 읽기</h2>
+  <p class="col">낙산사의 고유한 이야기를 네 가지로 나누어 읽습니다. 첫째는 창건 설화와 관음 신앙, 둘째는 2005년 산불의 경과, 셋째는 복원의 원칙과 방법, 넷째는 불에 녹은 동종과 건칠관음상, 석탑이 보여 주는 "남은 것과 사라진 것"입니다.</p>
+
+  <h3 id="s3-1">의상 설화와 관음 신앙</h3>
+  <p class="col">낙산사 이야기는 한 사람의 승려와 한 장면의 만남에서 시작합니다. 『삼국유사』 「낙산이대성」 조에 실린 이야기를 요약하면 이렇습니다. 의상이 관음의 진신이 동쪽 바닷가 굴에 산다는 말을 듣고 찾아와 7일 동안 재계한 끝에 관음을 만났고, 수정 염주를 받았습니다. 동해의 용에게서는 여의보주를 얻었습니다. 관음이 일러 준 대로 산꼭대기에 대나무가 솟는 자리에 금당을 지었습니다. 홍련암에 얽힌 별도의 전승은 파랑새와 붉은 연꽃입니다. 의상이 파랑새를 따라 석굴 앞에서 7일 기도를 올리자 바다 위로 붉은 연꽃이 솟고 그 가운데에서 관음이 나타났다고 하여 암자 이름이 홍련암이 되었다고 합니다.</p>
+  <p class="col">여기에 원효가 더해집니다. 같은 『삼국유사』는 원효도 관음을 만나려고 이 바닷가에 왔으나 길에서 만난 여인이 관음인 줄 알아보지 못했고, 풍랑 때문에 굴에 들어가지 못했다고 전합니다. 두 사람을 대비시켜 "마음이 열려 있어야 보인다"는 교훈을 주는 이야기입니다. 또 하나의 이야기는 조신 설화입니다. 승려 조신이 관음상 앞에서 한 여인을 향한 염원을 빌었더니 꿈속에서 평생의 사랑과 가난, 이별을 겪고 깨어나 덧없음을 깨닫습니다. 이광수가 이 이야기를 바탕으로 소설 「꿈」을 썼습니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">이야기</th><th scope="col">줄거리</th><th scope="col">해설에서 쓰는 법</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">의상의 관음 친견</th><td>7일 재계 끝에 관음을 만나 수정 염주, 여의보주를 얻고 대나무 솟은 자리에 금당을 지음</td><td>창건 설화의 줄기. 반드시 "전합니다"로 맺음</td></tr>
+        <tr><th scope="row">파랑새와 붉은 연꽃</th><td>파랑새를 따라 석굴에서 7일 기도, 바다에서 붉은 연꽃이 솟아 관음이 나타남</td><td>홍련암 앞에서 현장 설명. 법당 마루 밑 바닷물과 함께 들려줌</td></tr>
+        <tr><th scope="row">원효의 실패</th><td>관음을 알아보지 못하고 풍랑에 굴에 들어가지 못함</td><td>의상과 대비해 짧게. 시간이 없으면 생략</td></tr>
+        <tr><th scope="row">조신의 꿈</th><td>관음 앞에서 빈 사랑이 꿈에서 이뤄졌다 허무하게 끝남</td><td>이광수 「꿈」과 연결. 호기심이 많은 손님에게</td></tr>
+        <tr><th scope="row">유자량과 파랑새</th><td>1185년 병마사 유자량이 예배하자 파랑새가 꽃을 물고 와 갓 위에 떨어뜨림</td><td>파랑새 설화가 고려 때부터 이어졌다는 근거로 한 줄</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">관음 신앙의 핵심은 『법화경』 「보문품」입니다. 관세음보살은 중생이 고통 속에서 이름을 부르면 그 소리를 듣고 상대에 맞는 모습으로 나타나 구제한다고 합니다. 그래서 보타전에는 일곱 가지 모습으로 변신한 칠관음상과 서른두 가지 모습의 삼십이응신, 그리고 1,500여 위의 관음상이 함께 모셔져 있습니다. 외국인 손님에게는 "한 분의 보살이 사람마다 다른 얼굴로 나타난다는 믿음"이라고 한 문장으로 소개하면 됩니다. 영어 자료에서는 관음을 Gwaneum 또는 Avalokiteshvara(Gwanseeum)로 적고, 이 이름들은 7절에 정리했습니다.</p>
+  <p class="col">낙산사가 해안에 있다는 점도 이 신앙과 이어집니다. 낙산사에서는 해수관음상이 동해를 등지고 서 있고, 홍련암은 법당 마루 밑으로 바닷물이 보이게 지었습니다. 한국민족문화대백과의 홍련암 항목은 이 구조를, 감은사지처럼 용이 되어 바다에서 들어오는 존재가 법을 들을 수 있도록 한 배치라는 설명과 함께 소개합니다. 의상이 동해의 용에게서 여의보주를 받은 설화와 호응하는 설명입니다.</p>
+
+  <h3 id="s3-2">2005년 4월, 무슨 일이 있었나</h3>
+  <p class="col">2005년 4월 4일 밤, 양양읍 쪽 도로변에서 시작한 산불이 낙산사에서 약 4.99km 떨어진 지점에서 번졌다고 보도되었습니다. 강풍을 탄 불길은 이튿날 해안 쪽으로 번졌고, 4월 5일 오후 낙산사를 덮쳤습니다. 불은 6일 오전에 잡혔습니다. 산림청 자료의 표에는 이 산불의 피해 면적이 973ha로 실려 있습니다. 발화 시각과 날짜는 자료마다 4일 밤과 5일 사이에서 조금씩 다르게 적히므로, 해설에서는 "4월 4일 밤에 시작해 5일 낙산사를 덮쳤다"로 말하는 것이 안전합니다. 신문 표제는 이날을 식목일의 대참사라고 불렀습니다.</p>
+  <figure>
+    <img src="photos/ns-fire-2005.jpg" width="1160" height="930" alt="산불 직후 낙산사 경내를 위에서 내려다본 사진. 전각 터에 기와 더미와 불탄 기둥이 쌓여 있고 연기가 오른다. 왼쪽 위에 붉은 글씨 안내문이 겹쳐 있다">
+    <figcaption>산불 직후의 경내를 담은 현장 게시 사진을 촬영한 것입니다. 기와 더미 위로 불에 그을린 기둥 몇 개가 서 있습니다.
+      <span class="credit">사진: Steve46814 · CC BY-SA 3.0</span></figcaption>
+  </figure>
+  <p class="col">피해 규모는 자료에 따라 크게 다릅니다. 2007년 주간지 기사는 전각 37채 가운데 22채가 전소하고, 사찰림 30만 평 가운데 3분의 2가 피해를 입었다고 적었습니다. 학술 논문은 문화재 6점과 원통보전 등 경내 전각 16동(1,337.26㎡)이 소실되었다고 정리했고, 다른 기사는 전각 13채, 2014년 주간지는 15채라고 썼습니다. 세는 기준이 건물 단위인지 문화재 단위인지에 따라 달라지는 숫자입니다. 문화재 피해액도 89억 원으로 보도한 기사와, 전체 피해가 30억 원으로 추산되었으나 보험 보상 한도가 5억 원에 그쳤다고 쓴 기사가 함께 있습니다. 해설에서는 정확한 숫자 대신 "전각 대부분과 보물 동종을 잃었다"고 말하는 편이 안전합니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">대상</th><th scope="col">2005년 이후 상태</th><th scope="col">설명에 쓰는 말</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">원통보전</th><td>전소. 2007년 11월 다시 지음</td><td>본존을 모신 중심 법당. 지금 건물은 복원</td></tr>
+        <tr><th scope="row">동종(보물 제479호)</th><td>녹아 사라짐. 2005년 7월 보물 지정 해제</td><td>1469년 종. 지금 걸린 종은 2006년 복원품</td></tr>
+        <tr><th scope="row">홍예문</th><td>문 위 누각이 소실되어 새로 지음(2006년 12월 또는 2007년)</td><td>세조 때 세웠다는 돌문 위에 다시 올린 누각</td></tr>
+        <tr><th scope="row">칠층석탑(보물 제499호)</th><td>그을음이 남았으나 원래의 탑이 남음</td><td>화재를 견딘 옛 석탑</td></tr>
+        <tr><th scope="row">건칠관음보살좌상(보물 제1362호)</th><td>정념 스님과 신도들이 옮겨 무사</td><td>원통보전의 본존</td></tr>
+        <tr><th scope="row">홍련암·보타전·사천왕문</th><td>불길이 닿지 않거나 남았다고 전함</td><td>"관음의 가피"로 신도들이 해석</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">보타전에 관한 이야기는 신앙의 시각과 사실의 시각을 함께 들려줄 만합니다. 보타전 안내 자료는 2005년 화재 때 불길이 전각에 닿지 않은 것을 관세음보살의 가피로 여긴다고 적습니다. 반대로 불에 탄 원통보전의 대들보를 가지고 공예가가 바이올린과 첼로를 만들어 의상기념관에 두었다는 기사도 있습니다. 어느 쪽이든 이 절을 찾는 사람들에게 화재는 지워지지 않는 기억이라는 점을 손님에게 전하면 충분합니다.</p>
+
+  <h3 id="s3-3">복원의 원칙: 어느 시대로 돌릴 것인가</h3>
+  <p class="col">산불 직후 복원 팀이 부딪힌 질문은 "낙산사의 원래 모습은 언제인가"였습니다. 조선 후기, 한국전쟁 직후, 2000년대의 낙산사는 배치와 건물이 서로 달랐기 때문입니다. 서두르지 않고 발굴과 조사를 거친 뒤, 조선 시대의 모습으로 되돌리기로 했습니다. 밑그림은 1778년 김홍도가 정조의 명으로 그린 「낙산사도」였고, 발굴로 확인된 터와 18세기 유적도를 함께 참고했습니다. 건축 양식은 강릉 문묘 대성전, 오죽헌, 순천 송광사를 참고했다고 전합니다. 2005년부터 약 1년 6개월 동안 이어진 발굴에서는 인화문토기 조각, 고려 막새기와와 고려청자, 조선백자, 글자가 새겨진 기와가 나왔습니다.</p>
+  <figure>
+    <img src="photos/ns-wall.jpg" width="1920" height="1082" alt="원통보전을 둘러싼 담장. 황토 바탕에 검은 기와 조각을 가로로 눌러 쌓고 군데군데 둥근 돌무늬를 박았으며 위에 기와지붕을 얹었다">
+    <figcaption>원통보전을 두른 담장. 황토와 기와 조각을 겹쳐 쌓고 둥근 돌 무늬를 박았습니다.
+      <span class="credit">사진: Ashy Minivet · CC0</span></figcaption>
+  </figure>
+  <p class="col">복원에는 몇 가지 장면이 알려져 있습니다. 김홍도의 그림에서 한국전쟁 때 사라진 것으로 보이는 화강암 돌담이 18세기에도 있었음이 확인되었고, 발굴된 돌의 크기와 간격이 일정해서 모자란 돌만 유구에 맞춰 보충했습니다. 빈일루의 휘어진 장식에 맞는 나무를 찾던 중 공사 현장에서 강풍에 쓰러진 나무가 모양과 정확히 맞아 그 나무를 썼다고 합니다. 또 순천 송광사를 본떠 건물에 거북이 그림을 그려 넣었는데, 바다에서는 불이 나지 않는다는 뜻으로 산불의 재발을 막으려는 염원을 담았다고 합니다. 이런 일화는 "의미와 염원까지 복원의 일부로 본다"는 복원 원칙을 보여 줍니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">기준 후보</th><th scope="col">장점</th><th scope="col">채택 여부</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">한국전쟁 직후(1953) 모습</th><td>가까운 기억, 사진 자료</td><td>채택하지 않음</td></tr>
+        <tr><th scope="row">산불 직전(2000년대) 모습</th><td>신도들에게 익숙</td><td>채택하지 않음</td></tr>
+        <tr><th scope="row">조선 후기 모습</th><td>김홍도 「낙산사도」와 발굴 유구가 맞음</td><td>채택. 문화재청이 이 기준으로 복원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">복원 비용은 2005년부터 2009년까지 90억 9,700만 원이 들었다고 양양군이 밝혔고, 이후 주변 정비와 화재 예방 시설 설치를 거쳐 2012년 12월에 복원이 마무리되었다고 합니다. 한국민족문화대백과는 2015년에 사찰의 모습이 복원되었고 주변 숲은 회복 중이라고 적고 있어서, 손님이 보는 현재의 경내는 "건물은 대부분 복원되었고 숲은 아직 자라는 중"이라는 점도 함께 알아 두면 좋습니다.</p>
+
+  <h3 id="s3-4">불에 녹은 동종과 남은 옛것</h3>
+  <p class="col">보물 제479호였던 낙산사 동종은 1469년 조성한 종입니다. 높이 158cm, 입지름 98cm로 소개되고, 예종이 아버지 세조를 기려 만들었다는 설명이 있습니다. 2005년 산불로 녹아 보물 지정이 풀렸습니다. 복원은 문화재청이 2005년 9월 자문단을 꾸려 시작했고, 주철장 원광식이 맡아 2006년 10월 낙산사에 안치했습니다. 복원 방식은 논쟁이 되었습니다. 종이 커서 전통 흙으로는 완벽한 주조가 어렵다고 보아 세라믹 재료를 쓰고, 밀랍 대신 주물용 왁스를 썼기 때문입니다. 한 교수는 복제종이라면 원래의 종에 가깝게 재현해야 의미가 있다고 지적했습니다. 녹아내린 원래 종의 잔해는 의상기념관에 전시되어 있다는 보도가 있으나, 국립문화재연구소가 보관한다고 적은 자료도 있어 자료에 따라 다릅니다.</p>
+  <p class="col">남은 옛것의 이야기는 해설의 감동 지점입니다. 건칠관음보살좌상은 종이와 옻칠로 만든 건칠 불상으로, 강원도에서는 드문 기법이라고 합니다. 2005년 4월 화재가 닥쳤을 때 당시 주지 정념 스님과 신도들이 안전한 곳으로 옮겨 지켰습니다. 제작 시기는 조선 전기로 보는 자료와 고려 후기 양식이라고 설명하는 자료가 함께 있고, 대구 파계사 건칠관음보살좌상과 닮았다는 평가가 있습니다. 칠층석탑은 3층이던 탑을 세조 때 7층으로 고쳐 세웠다고 하며, 2006년 해수관음공중사리탑 보수 과정에서 나온 진신사리가 봉안되었다는 보도도 있습니다. 이 석탑 뒤쪽에서 원통보전이 사라진 뒤 한동안 홀로 서 있던 모습이 산불의 상징 장면으로 남았습니다.</p>
+
+  <h3 id="s3-5">의상대와 관동팔경</h3>
+  <p class="col">의상대는 의상이 좌선했다고 전하는 벼랑 위에 1925년 세운 정자입니다. 현재의 육각정은 1995년에 복원한 것으로 소개됩니다. 강원도 유형문화재 제48호이고, 관동팔경의 하나인 낙산사 일출을 가장 가까이서 볼 수 있는 자리입니다. 김부의(1079~1136)의 시가 낙산사를 읊은 가장 오래된 시로 영문 자료에 소개되어 있고, 조선 시대에는 안견, 정선, 김홍도 같은 화가들이 낙산의 일출과 바다를 그렸습니다. 외국인 손님에게는 "한국 동해안의 대표 일출 명소이자 옛 화가들이 반복해서 그린 장소"라고 말해 주면 호기심을 끌 수 있습니다.</p>
+
+  <h3 id="s3-6">관음 도량의 부산 비교</h3>
+  <p class="col">부산 손님이라면 바다를 마주한 관음 도량으로 부산 기장의 해동용궁사와 비교해 볼 수 있습니다. 해동용궁사는 사찰 측이 1376년 나옹이 창건했다고 알리지만, 이 연대는 학술적으로 의문이 제기되어 사찰 측 주장으로 구분해서 쓰입니다. 1970년대에 정암 스님이 관음 도량으로 복원하며 이름을 바꾼 것이 지금의 모습을 정했다고 전합니다. 두 절은 모두 "바다에 면한 관음 기도처"라는 점은 같지만, 낙산사는 의상의 설화와 조선 왕실이 두텁게 얽힌 고찰의 이력을 가졌고, 해동용궁사는 20세기에 다시 일으킨 절이라는 점에서 이야기의 결이 다릅니다. 비교는 한두 문장으로 짧게 하고, 이름이 비슷한 절을 혼동하지 않도록 주의하십시오.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-4"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">낙산사는 바다 쪽 벼랑과 산자락 위아래를 오르내리는 길이라서, 손님과 걸을 순서를 미리 정해 두면 시간을 크게 아낄 수 있습니다. 아래 여덟 지점은 정문 쪽에서 들어가 원통보전 구역을 보고, 언덕 위 해수관음상과 보타전을 거쳐, 해안의 의상대와 홍련암으로 내려가는 흐름을 가정했습니다. 현장 안내도의 순환 동선과 방향이 다를 수 있어 <span class="tag">확인 필요</span>, 현장에서는 표지판을 따라 순서를 조정하십시오. 지점마다 "보이는 것", "앞 절과 이어지는 이야기", "다음 자리로 옮기며 할 말"을 적었습니다.</p>
+
+  <h3 id="s4-1">① 홍예문</h3>
+  <figure>
+    <img src="photos/ns-hongyemun.jpg" width="1920" height="1082" alt="소나무 사이로 보이는 홍예문. 큰 돌을 쌓은 축대 가운데에 반원형 아치가 뚫려 있고 그 위에 기둥을 세운 누각이 얹혀 있다">
+    <figcaption>홍예문. 돌로 쌓은 축대 한가운데에 무지개 모양의 아치가 있고, 그 위에 누각을 올렸습니다.
+      <span class="credit">사진: Ashy Minivet · CC0</span></figcaption>
+  </figure>
+  <p class="col"><strong>보이는 것.</strong> 큰 돌을 켜켜이 쌓은 축대와 그 한가운데의 반원형 아치, 그리고 아치 위의 누각입니다. 홍예(虹霓)는 무지개라는 뜻이고, 이 문의 이름도 "무지개 문"입니다. 누각 처마 밑에 편액이 걸려 있습니다. 아치는 화강석 26개를 쌓아 만들었고, 강원도의 26개 고을에서 돌을 하나씩 모았다는 속전이 있습니다.</p>
+  <p class="col"><strong>앞 절과 이어지는 이야기.</strong> 이 문은 세조가 1467년 낙산사를 찾았을 때 세웠다고 전합니다. 그러니 2절의 "조선 왕실의 원찰"이 가장 먼저 눈에 보이는 자리입니다. 2005년 산불로 문 위의 누각이 불탔고, 2006년 12월 또는 2007년에 다시 지었다고 합니다(자료에 따라 다름). 이곳에서 "돌문은 오래된 모습 그대로이지만 누각은 다시 올린 것"이라고 알려 주면 1절의 질문이 시작됩니다.</p>
+  <p class="col"><strong>다음 자리로 옮기며 할 말.</strong> "지금부터는 문을 통과해 사천왕문과 빈일루 쪽으로 올라갑니다. 문을 지날 때 길가의 소나무를 보십시오. 2005년에 사찰 주변 소나무의 90%가 그을렸다는 보도가 있으니, 지금의 숲은 회복 중인 숲입니다."</p>
+
+  <h3 id="s4-2">② 빈일루</h3>
+  <figure>
+    <img src="photos/ns-binillu.jpg" width="1920" height="1082" alt="빈일루의 2층 누각. 처마가 크게 휘어 올라가고 단청이 화려하며 가운데에 賓日樓 편액이 걸려 있다. 아래 기둥 사이로 길이 지난다">
+    <figcaption>빈일루. 처마 끝이 하늘로 크게 휘어 올라간 2층 누각으로, 편액에 賓日樓 세 글자가 보입니다.
+      <span class="credit">사진: Ashy Minivet · CC0</span></figcaption>
+  </figure>
+  <p class="col"><strong>보이는 것.</strong> 2층 누각의 크게 들린 처마와 단청, 가운데 편액입니다. 빈일(賓日)은 "해를 맞이한다"는 뜻으로 풀이됩니다. 동해에서 떠오르는 해를 맞는 누각이라는 이름이 낙산사의 일출 이야기와 잘 어울립니다. 누각 아래를 지나 안쪽 뜰로 들어갑니다.</p>
+  <p class="col"><strong>앞 절과 이어지는 이야기.</strong> 이 건물은 2009년에 복원했다고 합니다. 3절에서 본 일화가 여기에 있습니다. 누각 장식의 휘어진 부재에 맞는 나무를 찾던 중 공사 현장에서 강풍에 쓰러진 나무가 모양과 정확히 맞아 그 나무를 썼다는 이야기입니다. 손님에게 "이 휘어진 선이 바람에 쓰러진 나무에서 나온 것"이라고 알려 주면 건물이 다시 새롭게 보입니다.</p>
+  <p class="col"><strong>다음 자리로 옮기며 할 말.</strong> "이 누각을 지나면 절의 중심 구역입니다. 2005년에 가장 먼저 무너진 건물이 바로 이 안쪽의 원통보전이었습니다. 안쪽에서 작은 탑 하나를 먼저 찾아보십시오."</p>
+
+  <h3 id="s4-3">③ 칠층석탑</h3>
+  <figure>
+    <img src="photos/ns-pagoda.jpg" width="1082" height="1920" alt="원통보전 앞뜰의 칠층석탑. 층마다 지붕돌이 좁아지며 올라가고 꼭대기에 철제 찰주가 솟았으며 뒤로 기와 담장과 문이 보인다">
+    <figcaption>칠층석탑. 일곱 겹의 지붕돌 위에 쇠로 된 찰주가 솟아 있고, 뒤에는 담장 문이 보입니다.
+      <span class="credit">사진: Ashy Minivet · CC0</span></figcaption>
+  </figure>
+  <p class="col"><strong>보이는 것.</strong> 낮은 기단 위에 일곱 층의 지붕돌을 올린 석탑입니다. 아래쪽 지붕돌은 넓고 위로 갈수록 좁아집니다. 원래 3층이던 탑을 세조 때 7층으로 고쳐 세웠다고 하며, 탑 안에 염주와 여의주를 넣었다는 전설이 있습니다. 보물 제499호입니다.</p>
+  <p class="col"><strong>앞 절과 이어지는 이야기.</strong> 이 탑은 2005년 화재를 견딘 "옛것"입니다. 탑 표면에는 그을음이 남았고, 원통보전이 사라진 뒤 한동안 홀로 서 있던 모습이 산불의 상징 장면이 되었습니다. 탑 앞에서 "불에도 타지 않는 돌"이라는 말 대신 "돌이라서 남았고, 나무로 지은 건물은 사라졌다"고 말하면 사실에 맞습니다. 2절 연표의 1467년과 이어서 말하기 좋은 자리입니다.</p>
+  <p class="col"><strong>다음 자리로 옮기며 할 말.</strong> "탑 바로 뒤의 법당이 이 절의 중심, 원통보전입니다. 지금 건물은 2007년에 다시 지은 것이고, 안에 계신 부처님은 불길을 피해 옮겨 두었던 옛 불상입니다."</p>
+
+  <h3 id="s4-4">④ 원통보전</h3>
+  <figure>
+    <img src="photos/ns-wontongbojeon.jpg" width="1920" height="1082" alt="원통보전 정면. 팔작지붕에 단청이 짙고 처마 아래 圓通寶殿 편액이 걸려 있으며 양옆으로 기와 얹은 담장이 이어진다">
+    <figcaption>원통보전 정면. 처마 밑에 圓通寶殿 편액이 걸려 있고 양옆으로 담장이 이어집니다.
+      <span class="credit">사진: Ashy Minivet · CC0</span></figcaption>
+  </figure>
+  <p class="col"><strong>보이는 것.</strong> 지붕 끝이 날렵하게 올라간 팔작지붕과 편액, 그리고 문짝의 꽃살과 격자무늬입니다. 원통(圓通)은 관음보살이 모든 것에 두루 통하는 깨달음을 지녔다는 뜻으로 쓰이는 말이고, 그래서 관음을 모신 전각을 원통보전이라 부릅니다. 법당 안에는 건칠관음보살좌상(보물 제1362호)이 모셔져 있습니다.</p>
+  <p class="col"><strong>앞 절과 이어지는 이야기.</strong> 3절의 "남은 것과 사라진 것"이 이곳에서 만납니다. 건물은 2005년에 전소했고 2007년 11월에 다시 지었지만, 본존 건칠관음상은 당시 주지 정념 스님과 신도들이 옮겨 지켰습니다. 또 원통보전은 의상이 관음굴에서 기도하고 관음을 모신 자리, 곧 낙산사 창건 설화의 중심 자리로 설명됩니다. 손님에게 "지금 서 있는 땅이 1,300여 년 전 이야기의 출발점으로 전하는 자리"라고 알려 주십시오.</p>
+  <p class="col"><strong>다음 자리로 옮기며 할 말.</strong> "법당 둘레의 담장을 눈여겨보십시오. 황토와 기와 조각을 쌓고 둥근 돌을 박은 이 담장도 김홍도의 그림과 발굴 자료를 바탕으로 복원한 것입니다. 이제 언덕으로 올라가면 바다를 등지고 선 큰 관음상을 만납니다."</p>
+
+  <h3 id="s4-5">⑤ 해수관음상</h3>
+  <figure class="portrait">
+    <img src="photos/ns-haesugwaneum.jpg" width="1082" height="1920" alt="흐린 하늘 아래 서 있는 거대한 석조 관음보살 입상. 보관을 쓰고 한 손에 병을 들었으며 연꽃 대좌 위에 서 있다">
+    <figcaption>해수관음상. 화강암으로 깎은 높이 16m의 입상으로, 연꽃 대좌 위에 서 있습니다.
+      <span class="credit">사진: Ashy Minivet · CC0</span></figcaption>
+  </figure>
+  <p class="col"><strong>보이는 것.</strong> 보관을 쓰고 한 손에 병을 든 석조 관음보살 입상입니다. 높이 16m이고, 활짝 핀 연꽃 대좌 위에 서 있습니다. 대좌 앞에는 두 마리 용, 양옆에는 사천왕상이 조각되어 있다고 합니다. 주지 원철의 발원으로 1972년에 시작해 1977년 11월에 점안했고, 상 주변을 둘러싼 108법륜석은 2005년 산불 뒤 2008년 6월에 완성했습니다.</p>
+  <p class="col"><strong>앞 절과 이어지는 이야기.</strong> 이 상은 산불 이전부터 서 있던 "비교적 새로운 상"이지만, 위치가 이야기를 만듭니다. 동해를 등지고 서서 바다를 굽어보는 관음, 그래서 이름이 해수관음입니다. 의상이 동해에서 관음을 만났다는 창건 설화를 한 장면으로 보여 주는 조형물이라고 설명하면 됩니다. 석재는 전북 익산에서 가져온 화강암으로, 700톤(또는 750톤) 정도의 돌을 운반했다는 자료가 있어 수치는 자료에 따라 다릅니다 <span class="tag">확인 필요</span>.</p>
+  <p class="col"><strong>다음 자리로 옮기며 할 말.</strong> "이 관음상 곁에서 한 분의 보살이 여러 모습으로 나타난다는 믿음을 보여 주는 법당이 가깝습니다. 보타전으로 가서 천 개의 손을 가진 관음을 직접 보십시오."</p>
+
+  <h3 id="s4-6">⑥ 보타전</h3>
+  <figure>
+    <img src="photos/ns-botajeon.jpg" width="1100" height="780" alt="보타전 법당 안. 가운데에 천 개의 손을 가진 금빛 천수관음상이 서 있고 좌우로 여러 모습의 관음상이 앉아 있다. 앞마루에 붉은 방석이 놓였다">
+    <figcaption>보타전 안의 천수관음과 칠관음. 한 분의 보살이 여러 모습으로 나타난다는 믿음을 보여 줍니다.
+      <span class="credit">사진: Naksan-sa · CC BY-SA 4.0</span></figcaption>
+  </figure>
+  <p class="col"><strong>보이는 것.</strong> 가운데에 서 있는 금빛 천수관음과 그 좌우에 앉은 일곱 모습의 관음상입니다. 건물은 정면 5칸, 측면 3칸의 팔작지붕이고, 외벽에는 의상의 일대기를 그린 벽화가 있습니다. 보타(補陀)는 관음이 머무는 산 보타락가에서 온 말입니다. 1991년에 불사를 시작해 1993년에 마쳤고, 안에는 칠관음상과 삼십이응신 외에 1,500여 위의 관음상이 모셔져 있습니다.</p>
+  <p class="col"><strong>앞 절과 이어지는 이야기.</strong> 3절에서 말한 「보문품」의 믿음, 곧 상대에 맞게 여러 모습으로 나타난다는 관음의 이야기를 눈으로 확인하는 자리입니다. 또 이 전각은 2005년 화재 때 불길이 닿지 않았다고 전해서, 신도들은 이를 관음의 가피로 이야기합니다. 불탄 곳과 남은 곳이 이웃해 있다는 사실이 이 절 전체의 인상을 만듭니다. 실내 촬영은 제한이 있을 수 있으니 <span class="tag">확인 필요</span> 현장 안내를 따르십시오.</p>
+  <p class="col"><strong>다음 자리로 옮기며 할 말.</strong> "이제 해안 쪽으로 내려갑니다. 의상이 앉아 수행했다고 전하는 자리에 작은 정자가 있고, 거기서 동해 일출을 봅니다."</p>
+
+  <h3 id="s4-7">⑦ 의상대</h3>
+  <figure>
+    <img src="photos/ns-uisangdae.jpg" width="1920" height="1280" alt="바다를 배경으로 선 붉은 기둥의 육각 정자 의상대. 처마 아래 義湘臺 편액이 걸려 있고 사람들이 정자 앞과 난간 쪽에 모여 있다">
+    <figcaption>동해를 배경으로 선 의상대. 편액에 義湘臺라고 쓰여 있고, 정자 앞에서 사람들이 바다를 바라봅니다.
+      <span class="credit">사진: Bernard Gagnon · CC0</span></figcaption>
+  </figure>
+  <p class="col"><strong>보이는 것.</strong> 붉은 기둥에 단청을 입힌 육각 정자와 그 뒤로 펼쳐진 바다, 그리고 가지를 비스듬히 뻗은 소나무입니다. 1925년 의상을 기리며 세운 정자로 전하며, 현재의 육각정은 1995년에 복원했다고 소개됩니다. 강원도 유형문화재 제48호이고, 의상대에서 홍련암까지의 해안은 2007년 명승 제24호로 지정되었습니다.</p>
+  <p class="col"><strong>앞 절과 이어지는 이야기.</strong> 관동팔경의 하나인 낙산사 일출을 가장 잘 보는 자리입니다. 조선 시대 화가들이 즐겨 그린 풍경이기도 하고, 3절에서 본 김홍도의 「낙산사도」도 같은 바다를 그렸습니다. 손님이 해 뜨는 시각에 올 수 없다면 "새벽에 사람들이 모이는 자리"라고 설명해도 충분합니다. 일출 시각은 계절에 따라 달라서 방문일에 확인해야 합니다 <span class="tag">확인 필요</span>.</p>
+  <p class="col"><strong>다음 자리로 옮기며 할 말.</strong> "여기서 해안길로 조금만 걸으면 벼랑 끝에 푸른 기와집이 보입니다. 의상이 파랑새를 따라가 붉은 연꽃과 관음을 만났다는 자리, 홍련암입니다. 이 사진 속 건물이 이 장의 처음에 본 바로 그 건물입니다."</p>
+
+  <h3 id="s4-8">⑧ 홍련암</h3>
+  <figure>
+    <img src="photos/ns-hongnyeonam-far.jpg" width="1920" height="1280" alt="바닷가 바위 벼랑에 앉은 푸른 기와의 홍련암. 대나무가 우거진 산비탈 아래이고 앞에 난간과 석축이 있으며 사람들이 서 있다">
+    <figcaption>바위 벼랑에 기댄 홍련암. 뒤쪽 산비탈에는 대나무가 우거져 있습니다.
+      <span class="credit">사진: Bernard Gagnon · CC0</span></figcaption>
+  </figure>
+  <p class="col"><strong>보이는 것.</strong> 바위 벼랑 위에 석축을 쌓고 그 위에 올린 푸른 기와집, 그리고 뒤쪽의 대나무 숲입니다. 법당 마루 밑에는 틈이 있어 바닷물이 드나드는 모습이 보인다고 하며, 의상이 관음을 만난 관음굴 위에 지은 암자라고 전합니다. 한국민족문화대백과는 홍련암이 의상대에서 북쪽으로 약 300m 떨어져 있다고 설명합니다. 2007년 스포츠경향 기사는 홍련암을 강화 보문사, 남해 보리암, 통천 금란굴과 함께 4대 관음성지로 소개합니다.</p>
+  <p class="col"><strong>앞 절과 이어지는 이야기.</strong> 1절의 질문에 이곳이 가장 직접 답합니다. 홍련암은 672년 의상이 관음 진신을 만난 뒤 지었다고 전하고, 파랑새·붉은 연꽃 설화와 이어집니다. 현재 건물은 조선 후기 이후 여러 차례 중수되었고 1975년 원철이 중건하며 옛 모습을 되살렸다고 합니다. 그러니 "설화의 자리에서 건물은 여러 번 다시 지었지만, 바다 위 자리는 그대로"라는 이야기를 마무리 문장으로 쓸 수 있습니다.</p>
+  <p class="col"><strong>마무리하며 할 말.</strong> "낙산사는 불타고 다시 지어지기를 되풀이한 절입니다. 그런데도 사람들은 같은 자리로 돌아와 기도하고 있습니다. 오늘 본 것 가운데 옛것이 무엇이었는지 기억하십니까?"</p>
+</section>
+
+<section id="s5">
+  <h2 id="h2-5"><span class="num">5</span>내 말로 해설하기</h2>
+  <p class="col">이 절은 본문을 가리고 소리 내어 말해 보는 연습입니다. 먼저 1절의 질문에 스스로 답해 본 뒤 펼쳐서 맞춰 봅니다.</p>
+
+  <h3 id="s5-1">1절 질문에 답해 보기</h3>
+  <details>
+    <summary>2005년 산불로 대부분 불탄 낙산사에서, 지금 보는 것 가운데 옛것은 무엇이고 다시 지은 것은 무엇일까요?</summary>
+    <p>옛것은 돌과 불상입니다. 칠층석탑(보물 제499호)과 건칠관음보살좌상(보물 제1362호)이 남았고, 홍련암, 보타전, 사천왕문도 남았다고 전합니다. 다시 지은 것은 원통보전(2007), 홍예문 누각, 빈일루(2009), 동종(2006 복원품) 등입니다. 복원은 김홍도의 「낙산사도」를 밑그림으로 2005~2009년에 이뤄졌습니다. 해수관음상은 산불 전부터 서 있었고 주변 108법륜석은 산불 뒤에 더해졌습니다(근거: 3절, 4절).</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p><strong>30초</strong></p>
+    <p>"여러분, 이 절의 이름은 낙산사입니다. 1,300여 년 전 의상대사가 동해 바닷가 굴에서 관음보살을 만났다고 전하는 자리에 세운 절입니다. 이 절은 2005년 4월 산불로 전각 대부분이 불탔습니다. 오늘 걸으면서 불탄 것과 남은 것, 그리고 다시 지은 것을 찾아보겠습니다."</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col">줄일 수 있는 문장에는 <span class="tag">줄일 때 생략</span>을 붙였습니다. 소리 내어 읽으면 약 3분입니다.</p>
+  <div class="terms-box col">
+    <p>낙산사는 671년 의상대사가 창건했다고 전하는 동해안의 관음 도량입니다. 의상이 바닷가 굴에서 7일 기도해 관음보살을 만났다는 설화에서 시작합니다. <span class="tag">줄일 때 생략</span> 원효도 이곳에 왔으나 관음을 알아보지 못했다는 이야기가 『삼국유사』에 있습니다.</p>
+    <p>이 절은 고려 때 산불과 몽골 침입으로, 조선 때 임진왜란으로, 1950년 한국전쟁으로 거듭 불탔습니다. 그 가운데서도 조선 세조가 1467년 중창하고 아들 예종의 원찰로 삼아 왕실의 절이 되었습니다. 지금 보시는 칠층석탑이 세조 때 고쳐 세운 탑으로 전합니다.</p>
+    <p>그리고 2005년 4월 4일 밤 시작한 양양 산불이 이튿날 낙산사를 덮쳤습니다. 원통보전이 무너졌고 보물 동종이 녹아 없어졌습니다. <span class="tag">줄일 때 생략</span> 전각이 몇 채 불탔는지는 자료마다 13채에서 22채까지 다릅니다. 그러나 칠층석탑과 건칠관음보살좌상은 남았습니다. 관음상은 스님과 신도들이 불길을 피해 옮겼습니다.</p>
+    <p>복원은 1778년 김홍도가 그린 「낙산사도」를 밑그림으로 삼았습니다. 2005년부터 2009년까지 90억 원이 넘게 들었고 2012년에 마무리되었습니다. <span class="tag">줄일 때 생략</span> 발굴에서 나온 돌담 유구를 살려서 모자란 돌만 채워 넣었습니다. 바다에서는 불이 나지 않는다는 뜻으로 건물에 거북이 그림을 그려 넣었습니다.</p>
+    <p>그러니 오늘 보시는 낙산사는 "다시 지은 절"이면서 "같은 자리로 돌아온 절"입니다. 홍련암 앞에서 바다를 한 번 더 보시면, 이 자리가 왜 천 년 넘게 기도처로 이어졌는지 느끼실 수 있습니다.</p>
+  </div>
+
+  <h3 id="s5-4">손님이 자주 묻는 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">이 절은 언제 지었나요?</th><td>671년 의상이 창건했다고 전합니다. 『삼국유사』 기록에 바탕을 둔 연대입니다.</td><td>지금 건물도 그때 것인가요? 아닙니다. 대부분 2007~2009년에 다시 지었습니다.</td><td>1절, 2절</td></tr>
+        <tr><th scope="row">산불은 왜 났고 얼마나 탔나요?</th><td>2005년 4월 4일 밤 발화한 양양 산불로, 원인은 확정되지 않았다고 보도되었습니다. 낙산사 전각은 자료에 따라 13~22채가 불탔습니다.</td><td>사람은 다치지 않았나요? 이 자료에서는 확인하지 못했습니다 <span class="tag">확인 필요</span>.</td><td>3절</td></tr>
+        <tr><th scope="row">지금 건물은 원래 모습 그대로인가요?</th><td>조선 후기 모습을 김홍도의 그림과 발굴 유구로 복원한 것입니다. 한국전쟁 직후나 산불 직전의 모습이 아닙니다.</td><td>왜 조선 후기인가요? 그림과 발굴 자료가 맞았기 때문입니다.</td><td>3절</td></tr>
+        <tr><th scope="row">종은 진짜인가요?</th><td>1469년 원래 종은 산불로 녹았고, 지금 걸린 종은 2006년 복원품입니다.</td><td>복원 방식 논란이 있었나요? 세라믹과 주물용 왁스를 쓴 점이 논란이 되었습니다.</td><td>3절</td></tr>
+        <tr><th scope="row">관음보살은 누구입니까?</th><td>중생의 고통 소리를 듣고 모습을 바꿔 구제한다는 보살입니다. 한국에서는 관음 신앙이 널리 퍼져 있습니다.</td><td>왜 바다와 관계가 깊은가요? 이 절의 설화가 바닷가 굴에서 시작되기 때문입니다.</td><td>3절</td></tr>
+        <tr><th scope="row">홍련암 마루 밑에 정말 바다가 보이나요?</th><td>법당 마루 밑에 틈이 있어 파도가 보인다고 소개됩니다.</td><td>날씨와 파도에 따라 다른가요? <span class="tag">확인 필요</span> 현장에서 확인하십시오.</td><td>4절</td></tr>
+        <tr><th scope="row">낙산사와 부산의 절은 어떻게 다른가요?</th><td>부산 기장의 해동용궁사도 바닷가 관음 도량입니다. 낙산사는 의상 설화와 조선 왕실이 이어진 고찰이고, 해동용궁사는 창건 연대가 논쟁 중이며 20세기에 다시 일으킨 절입니다.</td><td>두 곳을 같이 간다면? 같은 "바다와 관음"이라는 주제로 묶을 수 있으나 이동 거리가 멀어 한 일정에 넣기 어렵습니다.</td><td>3절, 6절</td></tr>
+        <tr><th scope="row">영화·드라마 촬영지인가요?</th><td>일부 관광 안내에는 의상대가 드라마 촬영지로 소개되지만 교차 확인하지 못했습니다.</td><td>어느 작품인가요? 이 자료에서는 확인하지 못했습니다.</td><td>6절 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">입장료가 있나요?</th><td>양양군 관광 안내에는 성인 4,000원으로 적혀 있습니다. 무료로 적은 여행 안내도 있어 방문 전에 확인해야 합니다.</td><td>주차비는요? 4,000원으로 안내됩니다.</td><td>6절 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-5">부산과 견주기</h3>
+  <p class="col">부산 손님이 많다면 "부산에도 바다를 보며 기도하는 절이 있다"로 시작해 보십시오. 해동용궁사는 사찰 측이 1376년 나옹이 창건했다고 알리지만 학술적으로는 의문이 제기됩니다. 낙산사의 671년 창건도 『삼국유사』에 바탕을 둔 설화적 연대입니다. 두 곳 모두 "창건 연대는 전승"이라는 말을 같이 해 주면, 손님이 절의 나이를 곧이곧대로 받아들이지 않고 사료와 전승을 구분하게 됩니다. 건물 상태는 다릅니다. 낙산사는 2005년 산불 뒤 복원했고, 해동용궁사는 임진왜란 이후 폐허에서 20세기에 다시 일으켰다고 전합니다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-6"><span class="num">6</span>내 일정에 넣기</h2>
+  <p class="col">낙산사는 걸어서 한 시간 안팎에 돌 수 있는 규모이지만, 오르내림과 일출·혼잡 시간대 때문에 계획 시간이 크게 달라집니다. 아래 시간은 이 자료가 세운 계획용 가정이고 현장에서 잰 값은 없습니다. 방문 전에 현장 안내도와 운영 정보를 다시 확인하십시오.</p>
+
+  <h3 id="s6-1">가는 길</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">출발지·수단</th><th scope="col">소요 시간</th><th scope="col">확인처와 비고</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">부산 → 낙산사, 자가용</th><td>약 395km, 약 5시간 20분</td><td>Rome2Rio(2차). 실제 소요는 교통에 따라 달라짐 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">부산 → 양양, 대중교통</th><td>환승해서 6시간 안팎</td><td>Rome2Rio(2차). 부산 출발 직행 시간표는 확인하지 못함 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">양양 시내 → 낙산사</th><td>차로 약 15분(블로그 안내)</td><td>양양종합터미널과 낙산버스터미널 사이 시외버스 약 7분(Rome2Rio) <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">서울 → 양양</th><td>2017년 서울양양고속도로 개통 뒤 접근이 쉬워짐</td><td>영문 위키백과(2차). 소요 시간은 확인 필요 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">부산에서 하루에 다녀오기에는 거리가 너무 멉니다. 출장이라면 강원 동해안 일정(속초, 강릉 등)에 낙산사를 끼워 넣는 구성이 현실적입니다. 부산 출발의 항공·철도 연계는 이 자료에서 확인하지 못했으니 방문 계획 단계에서 별도로 조사하십시오 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s6-2">예정 시간과 20분 줄었을 때</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">지점</th><th scope="col">예정(계획용 가정)</th><th scope="col">20분 줄어든 경우</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">① 홍예문 ② 빈일루</th><td>10분. 건물 복원 이야기 포함</td><td>5분. 홍예문만 정차</td></tr>
+        <tr><th scope="row">③ 칠층석탑 ④ 원통보전</th><td>20분. 건칠관음상 이야기와 담장</td><td>15분. 담장 이야기 생략</td></tr>
+        <tr><th scope="row">⑤ 해수관음상</th><td>10분</td><td>5분. 사진만</td></tr>
+        <tr><th scope="row">⑥ 보타전</th><td>10분</td><td>생략(손님이 원하면 5분)</td></tr>
+        <tr><th scope="row">⑦ 의상대</th><td>10분. 일출·관동팔경 이야기</td><td>5분</td></tr>
+        <tr><th scope="row">⑧ 홍련암</th><td>20분. 파랑새·붉은 연꽃 설화와 마루 밑 바다</td><td>15분. 줄이지 않는 것을 권함</td></tr>
+        <tr><th scope="row">합계</th><td>약 80분</td><td>약 60분</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">20분이 줄면 보타전과 해수관음상의 설명을 줄이고, 홍련암은 그대로 둡니다. 낙산사 이야기의 핵심인 설화가 홍련암 앞에서 가장 생생하게 살아나기 때문입니다.</p>
+
+  <h3 id="s6-3">손님 관심사별로 고르는 법</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">관심사</th><th scope="col">추천 이야기</th><th scope="col">오래 머물 지점</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">불교 신앙에 관심</th><td>관음 신앙, 칠관음과 삼십이응신</td><td>보타전, 원통보전</td></tr>
+        <tr><th scope="row">역사·건축</th><td>세조의 중창, 김홍도 그림과 복원 원칙</td><td>홍예문, 칠층석탑, 담장</td></tr>
+        <tr><th scope="row">풍경·사진</th><td>일출, 관동팔경, 벼랑 위 홍련암</td><td>의상대, 홍련암, 해수관음상</td></tr>
+        <tr><th scope="row">가족·어린이</th><td>파랑새와 붉은 연꽃 설화, 거북이 그림 찾기</td><td>홍련암, 빈일루</td></tr>
+        <tr><th scope="row">재난·복원에 관심</th><td>2005년 산불, 동종 복원 논쟁</td><td>원통보전, 의상기념관</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-4">하차·대기·재집결</h3>
+  <ul class="col">
+    <li>주차장은 낙산주차장과 의상대주차장으로 나뉩니다. 의상대주차장은 의상대와 가깝지만 차가 많아 대기할 수 있고, 낙산주차장은 비교적 한산하며 걸어서 경치를 보며 이동하기 좋다고 안내됩니다. 대형 버스 하차 위치는 확인하지 못했습니다 <span class="tag">확인 필요</span>.</li>
+    <li>입구의 키오스크에서 입장권을 발급받을 수 있다고 안내됩니다. 단체 발권 방식은 사전 확인이 필요합니다 <span class="tag">확인 필요</span>.</li>
+    <li>재집결은 길이 갈라지는 해수관음상 근처나 입구 쪽을 권합니다. 오르내림이 많아 시간이 어긋나기 쉬우니 재집결 시각과 장소를 첫 정차 때 알려 주십시오.</li>
+    <li>의상기념관에는 2005년 산불로 소실된 문화재 관련 전시가 있다고 소개됩니다. 날씨가 나쁠 때 대안 지점으로 쓸 수 있습니다.</li>
+  </ul>
+
+  <h3 id="s6-5">우천·혼잡·계절 대안</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">상황</th><th scope="col">대안</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">비·강풍</th><td>해안 벼랑길(의상대, 홍련암)은 미끄럽고 바람이 셉니다. 경내 법당 위주로 짧게 돌고 의상기념관 전시를 활용합니다. 바람이 심한 날 해안길 안전은 현장 안내를 따릅니다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">성수기·주말 혼잡</th><td>2017년 이후 방문객이 크게 늘었습니다(41만 명대). 의상대 주차장 대기를 피해 낙산주차장을 쓰고, 이른 시간 입장을 권합니다.</td></tr>
+        <tr><th scope="row">겨울</th><td>동절기 폐장이 이르다는 안내가 있어 시간을 앞당깁니다. 해가 일찍 져 홍련암 구간은 서둘러야 합니다.</td></tr>
+        <tr><th scope="row">일출 일정</th><td>일출 시각은 계절별로 다르니 방문일에 확인합니다. 의상대 일출은 하절기 개방 시각(04:00)과 맞물립니다 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-6">화장실·식사</h3>
+  <p class="col">경내 화장실 위치와 식당은 이 자료에서 확인하지 못했습니다 <span class="tag">확인 필요</span>. 절 경내에 식당이 있는지도 확인하지 못했으니, 절 밖의 식당이나 양양 시내에서 식사하는 계획을 세워 두는 편이 안전합니다. 손님이 식사 장소를 묻는다면 일정표에 식사 위치를 미리 정해 두십시오.</p>
+
+  <h3 id="s6-7">묶는 일정</h3>
+  <p class="col">낙산사에서 북쪽으로 하조대와 서피비치가 있습니다. 하조대는 해안 경치와 일출로 알려져 있고, 서피비치는 하조대해수욕장 북쪽에 있는 길이 1km의 서핑 전용 해변입니다. 해변 출입은 자유롭고 시설 이용은 서피패스를 따로 사야 합니다. 서핑 문화를 보고 싶은 손님이라면 "고찰 오전, 서핑 해변 오후"로 묶을 수 있습니다. 한 여행 코스 안내는 낙산사와 하조대전망대를 묶은 코스를 32.2km로 소개합니다.</p>
+
+  <h3 id="s6-8">운영 정보</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">주소</th><td>강원특별자치도 양양군 강현면 낙산사로 100</td><td>양양군 문화관광 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">이용시간</th><td>하절기 04:00~20:00, 동절기 05:30~18:00. 여행 안내에는 06:00~17:30(퇴장 18:30)도 있어 서로 다름 <span class="tag">확인 필요</span></td><td>양양군 문화관광 누리집 / 여행 안내 사이트 비교</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">휴무</th><td>연중 개방</td><td>양양군 문화관광 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">입장료</th><td>성인 4,000원, 청소년 1,500원, 어린이 1,000원. 무료로 적은 안내도 있음 <span class="tag">확인 필요</span></td><td>양양군 문화관광 누리집 / 구석구석 일부 기사 비교</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">주차</th><td>4,000원. 낙산주차장·의상대주차장 두 곳</td><td>양양군 문화관광 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">문의</th><td>종무소 033-672-2447~8, 양양군청 문화관광과 033-670-2176 <span class="tag">확인 필요</span></td><td>양양군 문화관광 누리집, 안내 사이트</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">편의</th><td>휠체어 대여, 입구 키오스크 발권</td><td>양양군 문화관광 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">예약·단체 가이드 규정</th><td>단체 입장·통역 가이드 사전 신고 여부 <span class="tag">확인 필요</span></td><td>낙산사 종무소 문의 필요</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">반려동물·촬영 제한</th><td>반려동물 동반 출입 제한 안내가 있음. 법당 내부 촬영 제한은 확인하지 못함 <span class="tag">확인 필요</span></td><td>구석구석 기사 / 현장 안내</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-7"><span class="num">7</span>영어 용어</h2>
+  <p class="col">영어 표기는 한국관광공사와 국가유산 영문 안내에서 쓰는 이름을 우선했고, 공식 표기를 확인하지 못한 것은 통용되는 표기입니다. 현장 안내판의 영문 표기가 다를 수 있으니 방문 전에 한 번 대조하십시오 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s7-1">절과 인물</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <thead><tr><th scope="col">우리말</th><th scope="col">영어</th></tr></thead>
+      <tbody>
+        <tr><td>낙산사</td><td>Naksansa Temple</td></tr>
+        <tr><td>의상대사</td><td>Master Uisang (Uisang)</td></tr>
+        <tr><td>원효</td><td>Wonhyo</td></tr>
+        <tr><td>범일</td><td>Beomil</td></tr>
+        <tr><td>관음보살</td><td>Gwaneum / Avalokiteshvara (Bodhisattva of Compassion)</td></tr>
+        <tr><td>정취보살</td><td>Jeongchwi Bosal</td></tr>
+        <tr><td>화엄종</td><td>Hwaeom (Avatamsaka) School</td></tr>
+        <tr><td>조계종</td><td>Jogye Order</td></tr>
+        <tr><td>말사</td><td>branch temple</td></tr>
+        <tr><td>관동팔경</td><td>Gwandong Palgyeong (Eight Scenic Views of Gwandong)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s7-2">건물과 문화유산</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <thead><tr><th scope="col">우리말</th><th scope="col">영어</th></tr></thead>
+      <tbody>
+        <tr><td>홍예문</td><td>Hongyemun Gate (Arched Gate)</td></tr>
+        <tr><td>사천왕문</td><td>Sacheonwangmun Gate (Gate of the Four Heavenly Kings)</td></tr>
+        <tr><td>빈일루</td><td>Binillu Pavilion</td></tr>
+        <tr><td>원통보전</td><td>Wontongbojeon Hall</td></tr>
+        <tr><td>칠층석탑</td><td>Seven-story Stone Pagoda</td></tr>
+        <tr><td>보타전</td><td>Bota-jeon Hall</td></tr>
+        <tr><td>해수관음상</td><td>Statue of Haesu Gwaneum (Standing Avalokiteshvara by the sea)</td></tr>
+        <tr><td>의상대</td><td>Uisangdae Pavilion</td></tr>
+        <tr><td>홍련암</td><td>Hongnyeonam Hermitage (Red Lotus Hermitage)</td></tr>
+        <tr><td>낙산사 동종</td><td>Naksansa Bronze Bell</td></tr>
+        <tr><td>건칠관음보살좌상</td><td>Dry-lacquered Seated Gwaneum</td></tr>
+        <tr><td>해수관음공중사리탑</td><td>Stupa of Haesu Gwaneum Gongjung (relic stupa)</td></tr>
+        <tr><td>의상기념관</td><td>Uisang Memorial Hall</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s7-3">설화와 신앙</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <thead><tr><th scope="col">우리말</th><th scope="col">영어</th></tr></thead>
+      <tbody>
+        <tr><td>관음굴</td><td>Gwaneum Cave</td></tr>
+        <tr><td>파랑새</td><td>blue bird</td></tr>
+        <tr><td>붉은 연꽃</td><td>red lotus</td></tr>
+        <tr><td>여의보주</td><td>wish-granting jewel (cintamani)</td></tr>
+        <tr><td>수정 염주</td><td>crystal rosary</td></tr>
+        <tr><td>천수관음</td><td>Thousand-armed Gwaneum</td></tr>
+        <tr><td>칠관음</td><td>Seven forms of Gwaneum</td></tr>
+        <tr><td>삼십이응신</td><td>Thirty-two manifestations</td></tr>
+        <tr><td>법화경</td><td>Lotus Sutra</td></tr>
+        <tr><td>점안</td><td>eye-opening ceremony</td></tr>
+        <tr><td>관음 기도 도량</td><td>Gwaneum prayer site</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s7-4">화재와 복원, 제도</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <thead><tr><th scope="col">우리말</th><th scope="col">영어</th></tr></thead>
+      <tbody>
+        <tr><td>2005년 양양 산불</td><td>2005 Yangyang wildfire</td></tr>
+        <tr><td>복원</td><td>restoration</td></tr>
+        <tr><td>발굴조사</td><td>archaeological excavation</td></tr>
+        <tr><td>낙산사도</td><td>Naksansado (Painting of Naksansa by Kim Hongdo)</td></tr>
+        <tr><td>주철장</td><td>master bell-caster</td></tr>
+        <tr><td>사적</td><td>Historic Site</td></tr>
+        <tr><td>보물</td><td>Treasure</td></tr>
+        <tr><td>명승</td><td>Scenic Site</td></tr>
+        <tr><td>강원도 유형문화재</td><td>Gangwon Provincial Tangible Cultural Heritage</td></tr>
+        <tr><td>템플스테이</td><td>Temple Stay</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-8"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">답을 말해 본 뒤에 눌러서 확인합니다. 답마다 근거가 되는 절이 적혀 있으니, 틀렸으면 그 절로 돌아가 다시 읽습니다.</p>
+  <details>
+    <summary>낙산사는 누가 언제 창건했다고 전하며, 이 연대는 어떤 성격입니까?</summary>
+    <p>671년(문무왕 11) 의상대사가 창건했다고 전합니다. 『삼국유사』 기록에 바탕을 둔 연대이고 창건을 설화로 보는 견해도 있어, 해설에서는 "전합니다"로 맺습니다(근거: 1절, 2절).</p>
+  </details>
+  <details>
+    <summary>홍련암이라는 이름은 어떤 이야기에서 왔습니까?</summary>
+    <p>의상이 파랑새를 따라 석굴 앞에서 7일 기도하자 바다 위에 붉은 연꽃이 솟고 그 가운데 관음보살이 나타났다는 전승에서 왔습니다. 홍련암은 672년 의상이 관음 진신을 만난 뒤 지었다고 전합니다(근거: 3절).</p>
+  </details>
+  <details>
+    <summary>2005년 산불은 언제 시작해 언제 낙산사를 덮쳤고, 피해 숫자는 어떻게 말해야 안전합니까?</summary>
+    <p>4월 4일 밤에 시작해 5일 오후 낙산사를 덮쳤고 6일 오전에 잡혔습니다. 불탄 전각은 13채, 15채, 16동, 22채처럼 자료마다 달라서 "전각 대부분과 보물 동종을 잃었다"로 말합니다(근거: 3절).</p>
+  </details>
+  <details>
+    <summary>산불 뒤에도 남은 옛것을 둘 이상 말해 보십시오.</summary>
+    <p>칠층석탑(보물 제499호)과 건칠관음보살좌상(보물 제1362호)이 남았습니다. 홍련암, 보타전, 사천왕문도 남았다고 전합니다. 건칠관음상은 주지 정념 스님과 신도들이 옮겨 지켰습니다(근거: 3절, 4절).</p>
+  </details>
+  <details>
+    <summary>복원은 어느 시대의 모습을 기준으로 했고, 그 밑그림은 무엇이었습니까?</summary>
+    <p>조선 후기 모습입니다. 1778년 김홍도가 그린 「낙산사도」와 발굴로 확인된 유구, 18세기 유적도를 함께 참고했습니다. 한국전쟁 직후나 산불 직전 모습을 기준으로 삼지 않았습니다(근거: 3절).</p>
+  </details>
+  <details>
+    <summary>낙산사 동종은 어떻게 되었고, 지금 걸린 종은 무엇입니까?</summary>
+    <p>1469년 조성한 보물 제479호 동종은 2005년 산불로 녹아 지정이 해제되었습니다. 지금 걸린 종은 주철장 원광식이 만들어 2006년 10월 안치한 복원품이고, 세라믹 재료와 주물용 왁스를 쓴 점이 논쟁이 되었습니다(근거: 3절).</p>
+  </details>
+  <details>
+    <summary>조선 세조와 낙산사는 어떤 관계였습니까?</summary>
+    <p>세조가 1467년 낙산사를 찾아 중건을 명했고, 아들 예종의 원찰로 삼았다는 기록이 있습니다. 칠층석탑과 홍예문이 이 시기와 이어집니다(근거: 2절, 4절).</p>
+  </details>
+  <details>
+    <summary>20분이 줄어든 일정에서 줄이지 않는 지점은 어디이고, 이유는 무엇입니까?</summary>
+    <p>홍련암입니다. 파랑새와 붉은 연꽃 설화가 그 자리 앞에서 가장 생생하게 살아나기 때문이고, 보타전과 해수관음상 설명을 먼저 줄입니다(근거: 6절).</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-9"><span class="num">9</span>근거와 더 읽기</h2>
+  <p class="col">본문의 사실마다 근거 메모(research-notes.md)에 자료 이름과 열람한 주소를 적어 두었습니다. 자료끼리 숫자가 다른 곳은 본문에 "자료에 따라"로 적었습니다.</p>
+
+  <h3 id="s9-1">참고 자료</h3>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">자료</th><th scope="col">내용</th><th scope="col">URL</th></tr></thead>
+      <tbody>
+        <tr><td>한국민족문화대백과 「낙산사」</td><td>위치, 창건 설화, 연혁, 문화재 지정, 해수관음상</td><td><a href="https://encykorea.aks.ac.kr/Article/E0011589">encykorea.aks.ac.kr/Article/E0011589</a></td></tr>
+        <tr><td>한국민족문화대백과 「낙산사 홍련암」</td><td>홍련암 창건 전승, 마루 밑 바다, 중수 이력</td><td><a href="https://encykorea.aks.ac.kr/Article/E0064043">encykorea.aks.ac.kr/Article/E0064043</a></td></tr>
+        <tr><td>한국민족문화대백과 「양양 낙산사 일원」</td><td>사적 지정, 연혁, 복원 건물, 동종 제원</td><td><a href="https://encykorea.aks.ac.kr/Article/E0070978">encykorea.aks.ac.kr/Article/E0070978</a></td></tr>
+        <tr><td>한국민족문화대백과 「양양 낙산사 건칠 관음보살 좌상」</td><td>건칠관음상 지정과 양식</td><td><a href="https://encykorea.aks.ac.kr/Article/E0067091">encykorea.aks.ac.kr/Article/E0067091</a></td></tr>
+        <tr><td>양양군 문화관광 「낙산사 의상대」</td><td>주소, 이용시간, 요금, 주차, 편의</td><td><a href="https://tour.yangyang.go.kr/pub/yy10view.do?mode=v&amp;seq=169">tour.yangyang.go.kr/pub/yy10view.do?mode=v&amp;seq=169</a></td></tr>
+        <tr><td>한국학중앙연구원 문화유산 위키 「낙산사 보타전」</td><td>보타전 건립 연도, 규모, 봉안상</td><td><a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/낙산사_보타전">dh.aks.ac.kr/~heritage/wiki 낙산사_보타전</a></td></tr>
+        <tr><td>같은 위키 「낙산사 해수관세음보살상」</td><td>해수관음상 높이, 조성 기간, 108법륜석</td><td><a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/%EB%82%99%EC%82%B0%EC%82%AC_%ED%95%B4%EC%88%98%EA%B4%80%EC%84%B8%EC%9D%8C%EB%B3%B4%EC%82%B4%EC%83%81">dh.aks.ac.kr/~heritage/wiki 해수관세음보살상</a></td></tr>
+        <tr><td>같은 위키 「낙산사 원통보전」</td><td>원통보전 연혁, 건칠관음상 이야기</td><td><a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/%EB%82%99%EC%82%B0%EC%82%AC_%EC%9B%90%ED%86%B5%EB%B3%B4%EC%A0%84">dh.aks.ac.kr/~heritage/wiki 낙산사_원통보전</a></td></tr>
+        <tr><td>머니투데이 2025-04-10 보도</td><td>복원 원칙, 김홍도 「낙산사도」, 비용과 기간</td><td><a href="https://www.mt.co.kr/society/2025/04/10/2025040816011284300">mt.co.kr/society/2025/04/10/2025040816011284300</a></td></tr>
+        <tr><td>주간경향 2014-12-16</td><td>설화, 산불 피해 전각, 홍예문, 칠층석탑</td><td><a href="https://weekly.khan.co.kr/article/201412161110031">weekly.khan.co.kr/article/201412161110031</a></td></tr>
+        <tr><td>한교닷컴 2007년 기사 「낙산사는 외롭지 않다」</td><td>전각 37채 중 22채 전소 등 피해 현황</td><td><a href="https://www.hangyo.com/mobile/article.html?no=53965">hangyo.com/mobile/article.html?no=53965</a></td></tr>
+        <tr><td>영문 위키백과 Naksansa (2차)</td><td>화재, 복원, 방문객 수, 칠층석탑</td><td><a href="https://en.wikipedia.org/wiki/Naksansa">en.wikipedia.org/wiki/Naksansa</a></td></tr>
+        <tr><td>영문 위키백과 Naksansa bronze bell (2차)</td><td>동종 조성, 소실, 복원</td><td><a href="https://en.wikipedia.org/wiki/Naksansa_bronze_bell">en.wikipedia.org/wiki/Naksansa_bronze_bell</a></td></tr>
+        <tr><td>영문 위키백과 Haedong Yonggungsa (2차)</td><td>부산 비교용. 창건 연대 논란</td><td><a href="https://en.wikipedia.org/wiki/Haedong_Yonggungsa">en.wikipedia.org/wiki/Haedong_Yonggungsa</a></td></tr>
+        <tr><td>산림청 산불 통계 자료</td><td>2005년 양양 산불 면적 973ha</td><td><a href="https://www.forest.go.kr/kfs/images/data/down/sb_3_09.pdf">forest.go.kr/kfs/images/data/down/sb_3_09.pdf</a></td></tr>
+        <tr><td>서피비치·하조대 관광 안내 (2차)</td><td>서피비치 위치와 서피패스, 낙산사 연계 코스</td><td><a href="https://www.ktriptips.com/kor/course/2700295">ktriptips.com/kor/course/2700295</a></td></tr>
+        <tr><td>Rome2Rio 부산→낙산사 (2차)</td><td>자가용·대중교통 소요 시간 참고</td><td><a href="https://www.rome2rio.com/s/Busan/Naksansa">rome2rio.com/s/Busan/Naksansa</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">운영 정보 확인일: 2026-12-10</p>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">작가</th><th scope="col">이용조건</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><td>홍련암(머리 사진)</td><td>Bernard Gagnon</td><td>CC0</td><td><a href="https://commons.wikimedia.org/wiki/File:Hongryeonam_02.jpg">Wikimedia Commons: Hongryeonam 02.jpg</a></td></tr>
+        <tr><td>홍련암 먼 경치</td><td>Bernard Gagnon</td><td>CC0</td><td><a href="https://commons.wikimedia.org/wiki/File:Hongryeonam_01.jpg">Wikimedia Commons: Hongryeonam 01.jpg</a></td></tr>
+        <tr><td>홍예문</td><td>Ashy Minivet</td><td>CC0</td><td><a href="https://commons.wikimedia.org/wiki/File:Arched_Gate_of_Naksansa_Temple.jpg">Wikimedia Commons: Arched Gate of Naksansa Temple.jpg</a></td></tr>
+        <tr><td>빈일루</td><td>Ashy Minivet</td><td>CC0</td><td><a href="https://commons.wikimedia.org/wiki/File:Binillu_Pavilion_of_Naksansa_Temple.jpg">Wikimedia Commons: Binillu Pavilion of Naksansa Temple.jpg</a></td></tr>
+        <tr><td>원통보전</td><td>Ashy Minivet</td><td>CC0</td><td><a href="https://commons.wikimedia.org/wiki/File:Wontongbojeon_Hall_of_Naksansa_Temple.jpg">Wikimedia Commons: Wontongbojeon Hall of Naksansa Temple.jpg</a></td></tr>
+        <tr><td>원통보전 담장</td><td>Ashy Minivet</td><td>CC0</td><td><a href="https://commons.wikimedia.org/wiki/File:Walls_surrounding_the_Wontongbojeon_Hall_of_Naksansa_Temple.jpg">Wikimedia Commons: Walls surrounding the Wontongbojeon Hall of Naksansa Temple.jpg</a></td></tr>
+        <tr><td>칠층석탑</td><td>Ashy Minivet</td><td>CC0</td><td><a href="https://commons.wikimedia.org/wiki/File:Seven-story_Stone_Pagoda_of_Naksansa_Temple.jpg">Wikimedia Commons: Seven-story Stone Pagoda of Naksansa Temple.jpg</a></td></tr>
+        <tr><td>해수관음상</td><td>Ashy Minivet</td><td>CC0</td><td><a href="https://commons.wikimedia.org/wiki/File:Stone_Standing_Avalokitesvara_Statue_of_Naksansa_Temple.jpg">Wikimedia Commons: Stone Standing Avalokitesvara Statue of Naksansa Temple.jpg</a></td></tr>
+        <tr><td>보타전 내부</td><td>Naksan-sa</td><td>CC BY-SA 4.0</td><td><a href="https://commons.wikimedia.org/wiki/File:Sept_Statues_de_Gwaneum_Botajeon_Naksansa.jpg">Wikimedia Commons: Sept Statues de Gwaneum Botajeon Naksansa.jpg</a></td></tr>
+        <tr><td>의상대</td><td>Bernard Gagnon</td><td>CC0</td><td><a href="https://commons.wikimedia.org/wiki/File:Uisangdae_at_Naksansa.jpg">Wikimedia Commons: Uisangdae at Naksansa.jpg</a></td></tr>
+        <tr><td>2005년 산불 현장 게시 사진</td><td>Steve46814</td><td>CC BY-SA 3.0</td><td><a href="https://commons.wikimedia.org/wiki/File:Korea-Naksansa_2217-07_fire_picture.JPG">Wikimedia Commons: Korea-Naksansa 2217-07 fire picture.JPG</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 낙산사</footer>
+
+</div>
+</div>
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
+</body>
+</html>
