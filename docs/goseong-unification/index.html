@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="goseong-unification">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxh1jlzc">
+<script src="../app/data.js?v=mxh1jlzc" defer></script>
+<script src="../app/app.js?v=mxh1jlzc" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>고성 통일전망대 해설 · 출장 전 공부용</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+.toc .toc-title { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; font-weight: 700; }
+h4 { font-family: var(--font-head); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; margin: 0.5rem 0 0; }
+.note h4 { margin: 0; }
+details { border-top: 1px solid var(--line); padding-block: 0.6rem; }
+details summary { cursor: pointer; font-weight: 700; }
+details p { margin-top: 0.5rem; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media print { details { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">고성 통일전망대</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="goseong-unification">
+  <div class="g-hero"><img src="photos/goseong-tower-front.jpg" alt=""></div>
+  <h1 class="g-q long">금강산이 눈앞에 보이는 이 전망대에 서 있으면서도, 우리는 왜 그 산에 갈 수 없을까요?</h1>
+  <p class="g-lede">머리 사진에서 은빛 지붕처럼 길게 뻗은 맨 위층 전망실과, 그 아래 한쪽 끝이 둥글게 휘어 내려오는 기둥을 보십시오. 이 건물은 DMZ(비무장지대)의 첫 글자 'D'를 본뜬 것이라고 합니다. 저 높은 유리창 너머로 손님이 보게 될 것은 북한의 산과 바다입니다. 바로 그 풍경이 이 장의 질문이 됩니다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>고성 통일전망대는 1984년 2월 9일에 문을 연 최북단 전망대입니다.</span></summary><p>해발 70m 고지에 있고, 지금의 전망타워는 2018년 12월에 지은 높이 34m 건물입니다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>맑은 날에는 외금강, 구선봉, 해금강이 전망대에서 보입니다.</span></summary><p>외금강 봉우리 약 2,000개를 육안으로 볼 수 있다고 공식 안내가 적습니다. 날씨가 흐리면 보이지 않을 수 있습니다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>민통선 안이라서 출입신고소와 검문소를 거쳐야 들어갑니다.</span></summary><p>통일안보공원에서 신고하고 8분 안보 영상을 본 뒤 차를 타고 검문소를 지나며, 도보와 자전거는 안 됩니다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>금강산 관광은 1998년 11월 18일에 시작해 2008년 7월 11일 사건으로 멈췄습니다.</span></summary><p>관광객 누적 약 195만 명이었고, 그 뒤 지금까지 재개되지 않았습니다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>7번 국도는 부산에서 시작해 이 전망대 앞에서 끊깁니다.</span></summary><p>부산 중구 중앙동 옛 시청 교차로가 기점이고, 남쪽 구간은 약 489.8km입니다.</p></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">강원 · 고성</p>
+  <h1>고성 통일전망대</h1>
+  <p class="lede">군사분계선 가까이에서 금강산과 해금강을 마주 보는 우리나라 동해안 최북단 전망대</p>
+  <figure>
+    <img src="photos/goseong-tower-front.jpg" width="1920" height="1280" alt="푸른 하늘 아래 은빛 외장에 ㄷ자처럼 휘어진 모양으로 솟은 고성통일전망타워. 아래층 벽에 '고성통일전망타워'라는 글자가 보인다">
+    <figcaption>2018년 12월에 문을 연 고성통일전망타워. 높이 34m, 지붕 쪽 전망실이 공중에 걸린 모양입니다.
+      <span class="credit">사진: Bernard Gagnon · CC0</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <p class="toc-title">차례</p>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인 필요</span> 표시는 자료마다 다르거나 방문 전에 공식 안내로 다시 확인해야 하는 내용입니다. 근거는 9절에 있습니다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-1"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  
+  <p class="col">이 장을 다 읽으면 "1998년에 열렸다가 2008년에 멈춘 금강산 관광"과 "분단선이 지나는 땅"의 이야기로 이 질문에 답할 수 있습니다. 답은 5절에서 직접 말해 봅니다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">고성 통일전망대는 강원도 고성군 현내면의 해발 70m 고지에 있는 전망대로, 1984년 2월 9일에 문을 열었습니다. 동해안에서 남쪽 사람이 차를 타고 닿을 수 있는 가장 북쪽 관광지입니다. 전망대 북쪽으로는 비무장지대가 놓여 있고, 맑은 날에는 금강산 외금강의 봉우리들, 바다 위의 금강이라 불리는 해금강, 그 끝자락의 구선봉이 보입니다. 이 곳은 민간인 출입을 통제하는 민통선 안쪽이라서, 통일안보공원의 출입신고소에서 신고하고 안보교육 영상을 본 뒤 군 검문소를 지나야 들어갑니다. 한 곳에서 전망대, 6·25전쟁체험전시관, 그리고 길목의 DMZ박물관까지 이어 보면 "전쟁이 끝나지 않은 채 70년이 넘은 땅"을 한나절에 읽을 수 있습니다. 그래서 이 곳을 해설할 때는 경치 설명보다 "왜 갈 수 없는가"를 먼저 세우는 것이 손님에게 가장 오래 남습니다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>강원특별자치도 고성군 현내면 금강산로 481 일대(법인 주소). 전망타워는 통일전망대로 457, 6·25전쟁체험전시관은 통일전망대로 453, DMZ박물관은 통일전망대로 369</td></tr>
+        <tr><th scope="row">개관</th><td>1983년 7월 26일 착공, 1984년 2월 9일 준공·개관. 민통선 이북 최초의 통일안보 관광지라고 소개합니다</td></tr>
+        <tr><th scope="row">높이·좌표</th><td>해발 70m, 북위 38.35도. 현재 전망타워는 높이 34m, 지상 3층, 연면적 1,675㎡(2018년 12월 개관)</td></tr>
+        <tr><th scope="row">조망</th><td>외금강 약 2,000봉우리(맑은 날 육안), 구선봉, 해금강, 감호, 송도, 동해바다. 한국 쪽 829GP와 북측 초소도 보입니다</td></tr>
+        <tr><th scope="row">방문객</th><td>공식 소개는 연간 60만 명 이상, 2015년 누적 관람객 2,800만 명 돌파. 백과사전은 연간 100만 명 이상으로 적습니다(자료에 따라 다름)</td></tr>
+        <tr><th scope="row">운영·관리</th><td>(주)통일전망대(민간 법인). 전망대 관람 문의 033-682-0088. 길목의 DMZ박물관은 강원특별자치도 소속 박물관</td></tr>
+        <tr><th scope="row">접근</th><td>승용차·버스 등 차량만 가능. 도보·자전거·이륜차는 출입 불가(공식 안내)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-2"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">통일전망대는 "갈 수 없는 곳을 바라보기 위해" 세운 시설입니다. 그래서 이 곳의 역사는 건물 역사보다 분단선과 금강산 관광의 역사와 겹쳐 흐릅니다. 먼저 여섯 전환점을 보고, 연표와 시대별 이야기로 넘어갑니다. 금강산 관광, DMZ, 7번 국도처럼 한 줄기를 깊게 다루는 이야기는 3절에 있습니다.</p>
+
+  <h3 id="s2-1">전환점</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">전환점</th><th scope="col">무엇이</th><th scope="col">왜</th><th scope="col">지금 남은 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1953 정전</th><td>1953년 7월 27일 정전협정으로 군사분계선과 비무장지대가 생김</td><td>3년 동안 이어진 6·25전쟁이 평화협정 없이 멈춤으로 마무리됨</td><td>남북 각 2km의 완충지대. 한국 쪽 가장자리가 남방한계선, 그 안쪽 민통선이 관광지의 경계</td></tr>
+        <tr><th scope="row">1984 개관</th><td>민통선 이북 최초의 전망대 개관. 실향민이 북녘을 바라보는 자리가 됨</td><td>분단의 설움과 망향의 아픔을 달래고 통일 의지를 다지려는 뜻이라고 소개함</td><td>통일관, 전쟁 기념비, 통일기원 범종, 망배단</td></tr>
+        <tr><th scope="row">1998~2008 금강산 관광</th><td>바닷길(1998)과 육로(2003)로 남쪽 관광객이 금강산에 감</td><td>1989년 정주영 방북 이후 이어진 남북 경제협력</td><td>누적 약 195만 명의 기억, 중단된 관광. 전망대는 "가던 길이 멈춘 곳"이 됨</td></tr>
+        <tr><th scope="row">2007~2009 체험·박물관</th><td>2007년 6·25전쟁체험전시관, 2009년 8월 DMZ박물관 개관</td><td>전망만 하던 곳에 전쟁과 DMZ를 배우는 기능을 더함</td><td>전시관 두 곳, 야외에 옮겨 놓은 구형 철책과 대북 확성기</td></tr>
+        <tr><th scope="row">2018 전망타워</th><td>기존 통일관을 대신해 고성통일전망타워 개관</td><td>더 높은 곳에서 금강산과 해금강을 보게 하려는 신축</td><td>34m 타워, 3층 전망대와 망원경. 829GP를 내려다보는 시야</td></tr>
+        <tr><th scope="row">2021~2026 열리는 DMZ</th><td>2021년 'DMZ 평화의 길' 고성 구간 운영, 2025년 6월 스마트 앱 출입신고, 2026년 1월 민통선 출입 완화 전망 보도</td><td>평화관광 수요와 접경지 규제 개선 요구</td><td>절차가 계속 바뀌는 중. 방문 전 공식 안내 확인이 필수 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-2">연표</h3>
+  <p class="col"><span class="tag">줄기</span>는 해설의 줄기로 삼을 사건입니다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">분단과 정전</th></tr>
+        <tr><td class="year">1945</td><td>8월 15일 해방. 북위 38도를 경계로 남쪽은 미군, 북쪽은 소련군이 들어옴</td></tr>
+        <tr><td class="year">1950</td><td>6월 25일 6·25전쟁 시작 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1951</td><td>7월 10일 개성 내봉장에서 첫 휴전회담. 포로 송환 문제가 가장 큰 쟁점</td></tr>
+        <tr><td class="year">1953</td><td>7월 27일 정전협정. 군사분계선과 비무장지대 설정. 829GP가 이 무렵 세워졌다고 등록 고시가 적음 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1971</td><td>7번 국도를 '부산~온성선'으로 지정(위키백과, 2차 자료)</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">전망대의 시작과 확장</th></tr>
+        <tr><td class="year">1983~1984</td><td>1983년 7월 26일 착공, 1984년 2월 9일 준공·개관 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">1985</td><td>6월 통일안보공원(출입신고소) 완공</td></tr>
+        <tr><td class="year">1986~1988</td><td>1986년 성모마리아상, 1988년 통일기원 미륵불상 건립(설악산 신흥사)</td></tr>
+        <tr><td class="year">1989</td><td>정주영 명예회장이 방북해 금강산 관광개발 의정서를 체결(위키백과, 2차 자료)</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">금강산 관광의 시대</th></tr>
+        <tr><td class="year">1998</td><td>11월 18일 금강호가 동해항을 떠나 북한 장전항으로 감. 금강산 관광 시작 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2003</td><td>2월 14일 육로 관광 시범 운영, 9월 육로 관광 본격 시작</td></tr>
+        <tr><td class="year">2007</td><td>5월 17일 남북철도 연결구간 시험운행. 6월 22일 6·25전쟁체험전시관 개관. 6월 내금강 개방</td></tr>
+        <tr><td class="year">2008</td><td>3월 자가용 관광 가능. 7월 11일 관광객 사망 사건, 7월 12일 정부가 관광을 잠정 중단 <span class="tag">줄기</span></td></tr>
+        <tr class="era colonial"><th colspan="2" scope="colgroup">중단 이후</th></tr>
+        <tr><td class="year">2009</td><td>8월 14일 DMZ박물관 개관</td></tr>
+        <tr><td class="year">2011</td><td>금강산국제관광특구법 제정, 현대아산의 독점권 취소. 사업이 사실상 중단됨</td></tr>
+        <tr><td class="year">2015</td><td>통일전망대 누적 관람객 2,800만 명 돌파(공식 연혁)</td></tr>
+        <tr><td class="year">2017</td><td>6월 DMZ박물관 무료 관람 시행</td></tr>
+        <tr><td class="year">2018</td><td>8월 실향민 망배단 조성, 12월 고성통일전망타워 개관</td></tr>
+        <tr><td class="year">2019</td><td>6월 5일 829GP를 국가등록문화재 제752호로 등록 고시. 10월 김정은이 금강산 남측 시설 철거를 지시했다고 보도됨</td></tr>
+        <tr><td class="year">2021</td><td>'DMZ 평화의 길' 고성 구간 운영. 코로나19와 ASF 대응으로 DMZ박물관이 250일 잠정 휴관</td></tr>
+        <tr><td class="year">2024</td><td>1월 25일 강원특별자치도가 '통일전망대 생태안보교육 관광지'로 지정 승인, 7월 통일관 리모델링 후 재개장</td></tr>
+        <tr><td class="year">2025</td><td>6월 30일부터 스마트 앱(QR) 출입신고 시행, 8월 DMZ박물관 관람객 300만 명 <span class="tag">줄기</span></td></tr>
+        <tr><td class="year">2026</td><td>1월 고성 통일전망대도 출입 통제 없이 드나들 수 있을 전망이라는 보도. 실제 시행 시점은 보도에 없음 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-3">시대별 이야기</h3>
+  <h4>분단과 정전: 선이 먼저 생기고 전망대가 나중에 생겼다</h4>
+  <p class="col">1945년 일본의 식민 지배에서 벗어난 한반도는 북위 38도를 경계로 남북에 서로 다른 군대가 들어오면서 갈렸습니다. 1950년 6월 25일 새벽 전쟁이 터졌고, 1951년 7월 휴전회담이 시작됐지만 정전협정은 1953년 7월 27일에야 맺어졌습니다. 정전 시점의 전선이 군사분계선이 되기 때문에, 그 직전까지 땅을 조금이라도 더 차지하려는 전투가 곳곳에서 이어졌습니다. 고성 일대는 6·25전쟁 이전에는 북한 땅이었다가 전쟁 뒤 남쪽에 들어온 지역입니다(위키백과 화진포 항목의 설명). 그래서 통일전망대가 있는 자리는 38선 북쪽이면서 지금은 남쪽에 속한 땅입니다.</p>
+  <h4>1984년 개관: 실향민이 바라보던 자리</h4>
+  <p class="col">통일전망대는 1983년 7월 착공해 이듬해 2월에 문을 열었습니다. 공식 소개는 분단의 설움과 망향의 아픔을 달래고 통일의 의지를 다지려는 시설이라고 적습니다. 한국민족문화대백과사전은 금강산 육로 관광이 시작되기 전에 이 곳이 실향민들이 북녘을 바라보던 장소였다고 설명합니다. 이어 1985년 통일안보공원, 1986년 성모마리아상, 1988년 통일기원 미륵불상이 들어서며 전망대는 안보교육과 기원의 공간이 되었습니다.</p>
+  <h4>금강산 관광의 십 년: 바라보던 산에 간 시기</h4>
+  <p class="col">1998년 11월 18일 금강호가 동해항에서 장전항을 향해 출항하면서 금강산 관광이 시작됐습니다. 2003년에는 육로 관광이 시작되어 동해선 길로 군사분계선을 넘었고, 2007년에는 내금강까지 열렸습니다. 이 십 년 동안 관광객은 누적 약 195만 명에 이르렀습니다. DMZ박물관은 2014년 "다시 가자 금강산 3,524일의 기억"이라는 특별전을 열었는데, 3,524일은 관광이 이어진 날 수를 뜻하는 숫자로 보입니다 <span class="tag">확인 필요</span>. 전망대에서 내려다보이는 동해선 도로와 철길이 육로 관광 때 쓰던 길과 같은 축이라고 설명하는 안내가 많지만, 이 자료에서는 직접 확인하지 못했습니다 <span class="tag">확인 필요</span>.</p>
+  <h4>2008년 이후: 중단된 관광, 남은 전망</h4>
+  <p class="col">2008년 7월 11일 금지 구역에 들어간 남측 관광객이 북측 군인의 총격으로 숨졌고, 이튿날 한국 정부가 관광을 잠정 중단했습니다. 이후 관광은 다시 열리지 않았습니다. 북한은 남측 자산을 동결하고, 2011년에는 현대아산의 독점권을 취소했습니다. 2019년 10월 김정은이 금강산 남측 시설을 철거하라고 지시했다는 보도가 나왔고, 철거는 2022년에 이뤄졌다고 보도됩니다. 한편 전망대 쪽에서는 2009년 DMZ박물관이 문을 열고, 2018년 새 전망타워가 서고, 2021년 평화의 길이 열리는 식으로 "가지 못하는 대신 가까이서 보는" 시설이 늘었습니다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-3"><span class="num">3</span>깊이 읽기</h2>
+  <p class="col">이 곳에는 이야기가 세 줄기로 겹쳐 있습니다. 눈앞에 보이는 풍경(금강산과 해금강), 그 풍경을 가로막는 선(DMZ와 민통선), 그리고 한때 그 선을 넘어 다니던 길(금강산 관광과 7번 국도)입니다. 손님의 관심에 따라 줄기 하나를 골라 길게 말하고 나머지는 한두 문장으로 걸치면 됩니다.</p>
+
+  <h3 id="s3-1">왜 이 곳에서 금강산이 보일까</h3>
+  <p class="col">전망대가 있는 곳은 동해안 평지가 끝나는 해발 70m의 고지입니다. 군사분계선은 이 부근에서 바다와 만나고, 그 바로 북쪽에 금강산의 가장 동쪽 자락이 바다까지 내려와 있습니다. 위키백과의 금강산 항목은 금강산을 주분서령 기준으로 서쪽 내금강, 동쪽 외금강으로 나누고 외금강 동쪽의 해안 지역을 해금강이라고 설명합니다. 그러니 동해안에서 가장 북쪽에 서면 가장 먼저 눈에 들어오는 것이 외금강과 해금강일 수밖에 없습니다. 거리는 자료마다 다르게 적습니다. 서울신문 여행 기사는 통일홍보관 설명을 인용해 북한 고성군까지 3.8km라고 소개하고, 전망대에서 금강산 쪽 전망대까지는 약 3.6km라는 기록도 있지만(평화의 길 코스 거리와 섞여 있어) 직접 비교하기는 어렵습니다 <span class="tag">확인 필요</span>.</p>
+  <p class="col">지형 말고 날씨 조건도 해설에 넣어 둡니다. 공식 안내는 "맑은 날에는" 외금강 약 2,000봉우리를 육안으로 볼 수 있다고 적고, 서울신문 기사도 외금강은 맑은 날에만 보인다고 씁니다. 손님이 흐린 날 와서 "안 보인다"고 실망하지 않도록, 출발 전에 미리 이렇게 말해 두면 좋습니다. "가까운 해안 풍경은 대개 보이지만, 안쪽의 큰 산은 안개가 걷혀야 보입니다."</p>
+  <figure>
+    <img src="photos/observatory-hillside.jpg" width="1920" height="900" loading="lazy" alt="소나무와 풀이 덮인 언덕 위에 놓인 흰색 통일전망타워. 왼쪽에는 십자가를 얹은 탑이, 오른쪽에는 흰 기념탑이 보인다">
+    <figcaption>소나무 숲 언덕 위의 전망타워. 왼쪽 십자가 탑은 통일전망대교회의 것으로 보이고, 오른쪽 흰 탑은 기념물입니다.
+      <span class="credit">사진: 칼빈500 · CC BY-SA 4.0</span></figcaption>
+  </figure>
+
+  <h3 id="s3-2">전망대에서 보이는 것 읽는 표</h3>
+  <p class="col">손님과 함께 3층 전망실이나 야외 데크에 서서 북쪽을 보며 짚을 수 있는 것을 정리했습니다. 해설할 때는 "가까운 것에서 먼 것으로" 순서로 말하면 눈이 따라옵니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">보이는 것</th><th scope="col">어디쯤 보이나</th><th scope="col">해설 한 줄</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">829GP</th><td>3층에서 왼쪽 가까운 쪽</td><td>한국 쪽 최동북단 감시초소. 북측 초소와 최단 약 580m였다고 합니다</td><td>공식 타워 안내, 국가등록문화재 고시</td></tr>
+        <tr><th scope="row">북측 초소</th><td>829GP 오른쪽</td><td>같은 해안선에서 마주 서 있는 북측의 초소</td><td>공식 타워 안내</td></tr>
+        <tr><th scope="row">동해선 도로와 철길</th><td>해안 평지를 가로지르는 선</td><td>분단 전 동해안을 따라 이어지던 길의 흔적. 철길은 남북 철도 연결 사업의 구간입니다</td><td>Commons 사진 설명, DMZ박물관 전시 소개</td></tr>
+        <tr><th scope="row">구선봉</th><td>정면의 바위 봉우리</td><td>금강산의 가장 동쪽, 일만이천봉의 마지막 봉우리로 여긴다고 합니다. 아홉 신선이 바둑을 두었다는 전설이 있습니다</td><td>서울신문 2022-10-20, 통일전망대 공식 소개</td></tr>
+        <tr><th scope="row">해금강</th><td>구선봉 뒤로 이어지는 바다 쪽</td><td>바다 위의 금강. 해안 암벽과 바위섬, 호수, 모래사장이 어울린 곳이라고 설명합니다</td><td>위키백과 금강산, 공식 소개</td></tr>
+        <tr><th scope="row">감호와 송도</th><td>구선봉 아래, 해안선 쪽</td><td>나무꾼과 선녀 전설이 깃든 호수 감호, 하얀 포말에 휘감긴 송도</td><td>통일전망대 공식 소개(소개 03)</td></tr>
+        <tr><th scope="row">외금강 봉우리들</th><td>왼쪽 안쪽 산줄기(맑은 날)</td><td>일출봉, 채화봉, 육선봉, 집선봉, 세존봉, 옥녀봉, 신선대 등. 맑은 날 육안으로 약 2,000봉우리</td><td>공식 타워 안내</td></tr>
+        <tr><th scope="row">국지봉</th><td>구선봉 뒤쪽</td><td>북한군 레이더기지가 있다고 소개됩니다</td><td>서울신문 2022-10-20</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-3">DMZ를 읽는 법: 선이 세 겹입니다</h3>
+  <p class="col">손님이 가장 헷갈려 하는 것이 "DMZ가 어디부터인가"입니다. 전쟁은 1953년 7월 27일 정전협정으로 멈췄고, 그 시점의 전선이 군사분계선이 되었습니다. 이 선에서 남쪽과 북쪽으로 각각 2km씩 물러선 땅이 비무장지대입니다. DMZ박물관 전시 설명도 DMZ를 "남으로 2km, 북으로 2km 물러선 평화의 땅"이라고 소개합니다. 한국 쪽 DMZ의 남쪽 가장자리가 남방한계선이고, 그 아래에 따로 그어 민간인의 출입을 통제하는 선이 민통선입니다. 통일전망대는 DMZ 안이 아니라 민통선 안쪽, 남방한계선에 가까운 자리라는 점을 먼저 말해 두십시오.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">선</th><th scope="col">무엇인가</th><th scope="col">손님에게 하는 말</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">군사분계선(MDL)</th><td>정전협정 때의 전선을 이은 선. 남북이 맞닿는 중앙선</td><td>"저 선은 정전협정으로 정한 선이고, 전망대에서 눈으로 구분해 보기는 어렵습니다."</td></tr>
+        <tr><th scope="row">남방한계선</th><td>군사분계선에서 남쪽으로 2km 떨어진 DMZ의 한국 쪽 경계. 평화의 길 고성 구간의 반환점</td><td>"철책이 이어진 선입니다. 이 선 너머는 유엔이 관할하는 비무장지대라 민간인이 더 들어갈 수 없습니다."</td></tr>
+        <tr><th scope="row">민간인출입통제선(민통선)</th><td>남방한계선 아래에 따로 정한 출입 통제 구간의 바깥 경계</td><td>"통일전망대와 DMZ박물관은 이 선 안쪽에 있어서 검문을 받고 들어갑니다."</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">전망대에서 보이는 829GP는 이 설명을 눈으로 확인하게 해 주는 대상입니다. 이 감시초소는 1953년에 세워졌고, 한국전쟁 이후 남쪽에 설치된 감시초소 가운데 처음 만든 것이며, 북측 초소와 직선으로 약 580m까지 가까웠다는 점이 2019년 6월 5일 국가등록문화재 제752호(문화재청 고시 제2019-70호) 등록 사유로 제시되었습니다. 2018년 9·19 군사합의에 따라 일부 최전방 GP를 시범 철수하고 철거할 때 이 초소는 보존이 결정됐고, 2018년 11월 7일을 마지막으로 경계 임무가 공식 종료됐다고 보도되었습니다(경향신문). 다만 이후 정세가 바뀌어 북한이 비무장지대 안 GP를 복구하기 시작했다는 보도도 있습니다(아시아경제, 2023).</p>
+
+  <h3 id="s3-4">출입 절차: 무엇이 바뀌었고 무엇이 아직 비어 있나</h3>
+  <p class="col">이 곳을 해설할 때 손님들이 가장 먼저 묻는 것이 "여권만 있으면 되나요, 사전 신청은 해야 하나요"입니다. 아쉽게도 외국인에 관한 규정은 공식 누리집에서 찾지 못했습니다. 아래 표는 확인한 것만 적고, 확인하지 못한 것은 '확인 필요'로 남겼습니다.</p>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">단계</th><th scope="col">확인한 내용</th><th scope="col">상태·근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1. 통일안보공원 도착</th><td>전망대 남쪽 약 10km, 현내면 마차진리. 출입신고소, 관광안내소, 안보교육관(약 700명 동시 착석), 주차장, 매점이 있습니다</td><td>통일전망대 공식 누리집 연혁·시설 안내</td></tr>
+        <tr><th scope="row">2. 출입 신청</th><td>QR 스캔 후 앱에서 신청서 작성하거나, 출입신고소 실내에서 종이 신청서를 받아 작성·접수. 2025년 6월 30일부터 스마트 앱 방문자 등록 시행. 앱 이름은 '고성군통일전망대 출입신고'</td><td>공식 입장절차 안내, 공식 공지(2025-06-29)</td></tr>
+        <tr><th scope="row">3. 신분증</th><td>"신분증은 타고 오신 차량에 한 분만 있으면 됩니다"(공식 공지). 인정되는 신분증의 종류와 외국인의 여권 제시 여부는 공지에 없음</td><td>외국인 규정 <span class="tag">확인 필요</span> (033-682-0088)</td></tr>
+        <tr><th scope="row">4. 결제와 안보교육</th><td>입장료·주차료 결제 후 약 8분 영상(출입 준수사항). 표시된 시간에 시청해야 하며 시청 뒤 같은 차로 이동. 출발 시각은 30분 단위로 지정한다고 한 안내가 적음</td><td>공식 입장절차, 고성군 관광포털 답사기(2024-12-05)</td></tr>
+        <tr><th scope="row">5. 민통선 검문소</th><td>출발 3~4분 뒤 현내터널 통과 후 검문소. 신청서(또는 QR 전자출입증) 제출, 인원 확인, 차량출입증 발급. 한 블로그는 창문을 모두 열고 신고 인원과 탑승 인원을 대조한다고 설명</td><td>공식 입장절차. 창문 규정은 2차 자료 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">6. 관람과 귀가</th><td>전망대와 DMZ박물관 관람을 포함해 4시간 이내. 나올 때 같은 검문소에서 서류를 내고 차량출입증을 반납</td><td>공식 입장절차</td></tr>
+        <tr><th scope="row">촬영 제한</th><td>공식 안내에서 촬영 금지 구역 안내를 찾지 못함. 검문소와 군 시설 촬영은 현장 군의 지시를 따르는 것이 안전</td><td><span class="tag">확인 필요</span> 방문 전 033-682-0088</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">2026년 1월 19일 YTN은 강원도의 군사 규제 개선 추진으로 군 당국이 민통선 북상을 조건부로 받아들였고, 그 결과 고성 통일전망대도 출입 통제 없이 드나들 수 있을 전망이라고 보도했습니다. 그러나 같은 보도에 실제 시행 시점은 없습니다. 지금 확인되는 공식 절차는 위 표의 앱·신고소 방식이며, 해설할 때는 "제도가 바뀌는 중이라 출발 전에 공식 안내를 다시 보십시오"를 덧붙이는 것이 안전합니다.</p>
+
+  <h3 id="s3-5">금강산 관광 1998~2008: 십 년의 연표를 말로 풀기</h3>
+  <p class="col">금강산 관광은 1989년 정주영 현대 명예회장의 방북과 관광개발 의정서에서 출발해 1998년 11월 18일 동해항에서 금강호가 장전항으로 가면서 시작됐습니다. 처음에는 배로, 2003년부터는 동해선 육로로 갔고, 2005년 6월 현대아산이 관광객 100만 명 돌파를 발표했습니다. 2006년에는 외금강호텔이 문을 열고 농협 지점도 들어섰으며, 2007년 6월 내금강이 열리고, 2008년 3월에는 자가용 승용차 관광도 가능해졌습니다. 그해 7월 11일 사건이 터져 관광이 멈췄고, 누적 관광객은 195만 명을 넘었습니다(자료에 따라 195만~195.6만 명).</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">시기</th><th scope="col">방식</th><th scope="col">남은 기록</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1998.11~2003</th><td>동해항에서 배(금강호, 설봉호 등)로 장전항까지</td><td>금강호 첫 출항 승객 수는 신문·자료마다 달라 이 문서에서는 적지 않습니다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">2003.2 시범, 2003.9 본격</th><td>DMZ를 지나는 육로. 버스로 군사분계선을 통과</td><td>국가기록원 정책 연표, 위키백과</td></tr>
+        <tr><th scope="row">2006~2008</th><td>외금강호텔 개장(2006), 내금강 개방(2007), 자가용 관광(2008.3)</td><td>국가기록원 정책 연표, 위키백과</td></tr>
+        <tr><th scope="row">2008.7.11~12</th><td>금지 구역에 접근한 남측 관광객이 북측 군인의 총격으로 사망. 7월 12일 정부가 관광 잠정 중단</td><td>위키백과 금강산 관광, 국가기록원</td></tr>
+        <tr><th scope="row">2011</th><td>금강산국제관광특구법 제정, 현대아산 독점권 취소, 남측 인력 추방</td><td>국가기록원 정책 연표</td></tr>
+        <tr><th scope="row">2019.10~2022</th><td>김정은 철거 지시 보도(2019.10.23), 코로나19로 연기, 이후 남측 시설 해체. 해금강호텔도 위성사진에서 해체 정황</td><td>서울신문·뉴시스 등 보도. 정확한 일자는 원문 확인 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">사건의 책임이나 평가는 해설에서 다루지 않는 것이 좋습니다. 날짜와 사실만 말하고, 손님이 묻으면 "양쪽의 설명이 다르고, 이 자료에서는 평가하지 않습니다"라고 선을 긋습니다.</p>
+
+  <h3 id="s3-6">7번 국도와 동해선: 부산에서 여기까지</h3>
+  <p class="col">부산 해설을 하는 분에게 가장 좋은 연결 고리가 7번 국도입니다. 7번 국도의 기점은 부산광역시 중구 중앙동의 옛 시청 교차로로, 법적 노선은 '부산~온성선'(1971년 지정)이지만 분단 때문에 남쪽 구간 489.8km가 고성군 현내면 휴전선 근처에서 끝납니다. 고성 구간의 마지막 도로 이름이 '통일전망대로'입니다. 아시안 하이웨이 6호선(AH6)의 일부로도 지정되어 있습니다(위키백과). 철도도 같은 처지입니다. 고성에는 동해북부선의 제진역이 있고(Commons 사진 설명), 2007년 5월 17일 동해선 금강산역과 경의선 문산역에서 남북철도 연결구간 시험운행이 있었다고 DMZ박물관 전시가 소개합니다.</p>
+  <figure>
+    <img src="photos/donghae-line-dmz.jpg" width="1840" height="1232" loading="lazy" alt="산과 숲 사이로 구불구불 이어지는 도로와 나란히 놓인 철길. 멀리 바위산이 보이고 도로 위에 위장무늬 구조물이 서 있다">
+    <figcaption>통일전망대에서 내려다본 동해선 도로와 철길. 위장무늬 시설이 길 위에 세워져 있습니다(2005년 촬영).
+      <span class="credit">사진: Kussy · CC BY-SA 3.0</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">부산에서 보면</th><th scope="col">고성에서 보면</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">7번 국도의 시작점. 부산 중구 중앙동 옛 시청 교차로</th><td>7번 국도의 현재 끝. 통일전망대로가 군사분계선 앞에서 끝남</td></tr>
+        <tr><th scope="row">남측 구간 약 489.8km를 달려 동해안을 오르는 길</th><td>북쪽으로는 고성(북)·통천·원산·함흥·청진을 거쳐 온성까지가 법적 노선</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s3-7">기원과 위로의 조형물들</h3>
+  <p class="col">통일전망대 부지에는 전망 시설 말고도 기원하는 조형물이 많습니다. 공식 시설 안내가 꼽는 것은 평화의 종(안보교육관 앞), 통일기원범종, 통일 기원 미륵대불, 십자가 성모마리아상, 망배단, 통일전망대교회입니다. 기념물로는 351고지전투전적비, 공군 351고지 전투지원작전 기념비, 민족의 웅비, 고성지역전투 충혼탑이 있고, 2023년 6월에는 평화통일기원 돌하르방이 제막됐습니다. 이 가운데 해설에 쓰기 좋은 곳은 실향민 망배단과 통일우체통입니다. 망배단은 2018년 8월에 조성했고, 고향을 지척에 두고도 가지 못하는 실향민이 북쪽을 향해 절을 올리는 자리라는 점을 말해 주면 됩니다. 고성군 관광포털의 답사기는 매년 많은 실향민이 이 곳을 찾는다고 적습니다.</p>
+  <p class="col">통일미륵불의 높이는 자료마다 다릅니다. 고성군 관광포털 답사기는 13.6m라고 적었고, 통일전망대 연혁은 2023년 10월에 설악산 신흥사가 높이 9m의 통일기원 미륵대불을 조성했다고 씁니다. 1988년에 세운 미륵불상과 2023년의 미륵대불이 서로 다른 불상일 수도 있어 어느 것을 가리키는지 확인이 필요합니다 <span class="tag">확인 필요</span>. 그 불상이 북쪽을 향해 두 손바닥을 편 모습은 두려움과 근심을 막아 준다는 시무외인이라고 답사기가 설명합니다.</p>
+  <figure>
+    <img src="photos/tower-jangseung.jpg" width="1920" height="1280" loading="lazy" alt="소나무 숲 언덕 위에 나란히 선 나무 장승 두 기둥. 왼쪽 기둥에는 '高城金剛山大將', 오른쪽 기둥에는 '靑陽七甲山女將'이라는 글자가 있고, 뒤쪽 위에 전망타워가 보인다">
+    <figcaption>고성 금강산 대장군과 청양 칠갑산 여장군 장승. 뒤쪽 높은 곳에 전망타워가 보입니다.
+      <span class="credit">사진: Bernard Gagnon · CC0</span></figcaption>
+  </figure>
+  <p class="col">이 장승 한 쌍은 2019년 10월 31일 고성문화원이 설치했다고 공식 연혁이 적습니다. 충남 청양의 칠갑산 여장군과 짝을 이룬다는 점이 재미있는 소재입니다. 남북 분단뿐 아니라 남쪽 안의 지역 교류도 이 곳에 새겨져 있다는 이야기로 이어 갈 수 있습니다.</p>
+
+  <h3 id="s3-8">6·25전쟁체험전시관과 DMZ박물관: 같은 길목의 다른 시선</h3>
+  <p class="col">두 시설은 이름이 비슷해서 손님이 자주 헷갈립니다. 전쟁체험전시관은 전망대 부지 안에 있는 민간 법인의 시설이고, DMZ박물관은 강원특별자치도 소속의 박물관입니다. 전자는 "전쟁이 얼마나 참혹했나"를, 후자는 "전쟁이 만든 DMZ가 무엇이 되었나"를 묻는다고 구분해 두면 해설 순서가 자연스럽습니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">구분</th><th scope="col">6·25전쟁체험전시관</th><th scope="col">DMZ박물관</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">개관</th><td>2007년 6월 22일</td><td>2009년 8월 14일(2008년 8월 개관으로 적은 신문도 있어 자료에 따라 다름)</td></tr>
+        <tr><th scope="row">운영</th><td>(주)통일전망대. 통일전망대 입장료에 포함</td><td>강원특별자치도 DMZ박물관. 2017년 6월부터 무료 관람</td></tr>
+        <tr><th scope="row">구성</th><td>영상체험실, 6·25전쟁자료실, 국군비젼실, 전사자 유해 발굴실, 병영생활 전시관, 기념품샵</td><td>상설전시 5개 구역 '축복받지 못한 탄생', '냉전의 유산은 이어지다', '공감, 분단과 통일의 역사', '그러나 DMZ는 살아있다', '다시 꿈꾸는 땅 DMZ', 야외전시</td></tr>
+        <tr><th scope="row">볼만한 것</th><td>전사자 유해 발굴실(고성군 답사기가 가장 인상 깊은 공간으로 소개)</td><td>야외에 옮겨 놓은 구형 철책(약 250m), 대북 확성기, 베를린 장벽·독일 경계 철책, 해상 탈북 목선</td></tr>
+        <tr><th scope="row">시간</th><td>자료에 없음 <span class="tag">확인 필요</span></td><td>40분~1시간 30분</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">DMZ박물관의 구형 철책 이야기는 손님에게 잘 통합니다. 1960년대 말부터 동부전선 남방한계선에 실제로 쳤던 철책을 2010년에 신형으로 바꾸면서 2009년에 철거한 구형을 가져다 박물관 야외에 설치했고, 그 사이를 직접 걸을 수 있습니다. 박물관은 독일 통일 뒤 베를린 장벽이 대표 유산이 되었듯 이 철책도 그런 날을 기다린다고 설명합니다. 독일 분단 통일 전시는 2018년 10월에 상설전시장으로 조성했습니다.</p>
+
+  <h3 id="s3-9">화진포의 세 별장: 같은 호수가의 세 사람</h3>
+  <p class="col">고성 통일전망대 코스에 흔히 묶이는 곳이 화진포입니다. 화진포는 호수와 바다 사이에 백사장과 솔숲이 있는 석호(담염호)이고, 호수 둘레는 약 16km, 강원도 기념물 제10호입니다(위키백과, 2차). 호숫가 언덕에 김일성, 이승만, 이기붕의 별장이 한 곳에 모여 있는데, 세 별장을 합쳐 화진포역사안보전시관으로 운영합니다. 이 곳을 보여 주는 이유는 분단 이야기를 "한 호수에 세 사람이 같은 휴양지를 썼다"는 인물로 풀 수 있기 때문입니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">별장</th><th scope="col">알려진 내용</th><th scope="col">자료의 차이</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">김일성 별장(화진포의 성)</th><td>1938년 독일인 베버가 설계·시공했다고 전하고, 해방 뒤 북한 간부의 휴양지로 쓰였으며 1948~1950년 김일성 일가가 머물렀다는 설이 있습니다. 1964년 육군이 철거해 재건축했고 1995년 보수해 지하 1층, 지상 3층입니다. 1999년부터 역사안보전시관</td><td>건축 시기와 사용 시기는 출처 미비 표시가 붙은 설입니다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">이승만 별장</th><td>1954년 건립되어 부부가 자주 찾았고, 폐허로 남았다가 1999년 군과 고성군이 복원했다는 설명이 있습니다</td><td>현재 기념관 건물 자리가 실제 별장 위치라는 자료도 있습니다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">이기붕 별장</th><td>1920년대 외국인 선교사가 지은 건물을 휴전 뒤 이기붕의 부인 박마리아가 개인 별장으로 썼다는 설명이 있습니다</td><td>건립 시기가 자료마다 다름 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">화진포를 넣으면 시간이 한 시간 반 이상 더 듭니다. 6절에서 20분 단축할 때 가장 먼저 빼는 곳이 여기입니다.</p>
+
+  <h3 id="s3-10">외국인 손님은 이 곳을 어떻게 알고 오나</h3>
+  <p class="col">DMZ를 처음 접한 외국인 손님은 대부분 판문점이나 임진각에서 DMZ를 알게 됩니다. 한국경제 2026년 12월 1일자 기사의 검색 요약은 2026년 1~10월 DMZ 평화관광 이용객 가운데 외국인 비중이 80.3%라고 전했습니다. 원문을 직접 열어 확인하지는 못했습니다 <span class="tag">확인 필요</span>. 고성 통일전망대는 그중 동쪽 끝으로, "산과 바다로 이어지는 분단선"이라는 이미지가 강점입니다. 영화나 드라마 촬영지와의 연결은 이번 조사에서 근거를 찾지 못해 적지 않았습니다.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-4"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">이 곳은 "차로 이동하며 문턱을 하나씩 넘는 곳"이라 걷는 길은 짧습니다. 순서는 통일안보공원의 출입신고소, 현내터널과 제진 검문소, 전망타워, 3층 전망실, 829GP, 6·25전쟁체험전시관, 길목의 DMZ박물관이고, 시간이 있으면 화진포를 덧붙입니다. DMZ박물관은 전망대로 가는 길목에 있어 오는 길에 먼저 들르는 일정도 있습니다. 어느 쪽이든 4시간 이내 관람 규정(공식 안내)이 걸립니다. 정차 지점마다 보이는 것 하나를 앞 절 이야기에 묶었습니다. 사진이 없는 지점은 공공누리 제1유형과 Commons에서 찾지 못한 곳입니다.</p>
+
+  <h3 id="s4-1">① 통일안보공원 출입신고소 <span class="han">統一安保公園 Unification Security Park</span></h3>
+  <p class="col">전망대 남쪽 약 10km, 현내면 마차진리에 있는 첫 문턱입니다. 1985년 6월에 완공했고, 출입신고소와 관광안내소, 약 700명이 동시에 앉을 수 있는 안보교육관이 있습니다. 교육관 앞에는 평화통일의 염원을 담은 평화의 종이 있고, 관광휴게소에서는 특산품과 기념품, 커피와 간식을 팝니다. 여기서 앱(QR)이나 종이 신청서로 출입신고를 하고, 입장료와 주차료를 내고, 정해진 시간에 약 8분짜리 안보 영상을 봅니다. 사진이 없는 지점입니다(Commons와 공공누리 1유형에서 찾지 못함).</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 출입신고소 창구, 안보교육관, 평화의 종, 차량 대기 줄.</li>
+    <li><strong>이어지는 이야기:</strong> 1984년 개관과 1985년 통일안보공원 완공(2절 전환점), 2025년 6월 30일 스마트 앱 신고 시행(3절 출입 절차). 고성군 관광포털 답사기는 "공항 입국심사 때처럼 어렵게 생각할 필요는 없다"고 적었으니, 손님의 긴장을 풀어 줄 때 인용할 만합니다. 차량 대표 한 사람의 신분증으로 신고한다는 공식 공지도 함께 전합니다(외국인 규정은 확인 필요).</li>
+    <li><strong>다음 자리로:</strong> "8분 영상이 끝나면 같은 차로 출발합니다. 3~4분 뒤 터널을 지나면 군 검문소입니다. 거기서부터는 차 안에서 창밖을 보는 시간이 중요합니다."</li>
+  </ul>
+
+  <h3 id="s4-2">② 현내터널과 제진 검문소 <span class="han">Jejin Checkpoint</span></h3>
+  <p class="col">출발 3~4분쯤 현내터널을 지나면 민통선 검문소가 나옵니다. 여기서 신청서(또는 QR 전자출입증)를 내고 인원을 확인받고 차량출입증을 받습니다. 돌아올 때는 같은 검문소에 서류를 내고 출입증을 반납해야 절차가 끝납니다. 검문소에서 전망대까지는 공식 통일관 안내가 2~3분, 서울신문 여행 기사가 약 5분으로 적습니다. 이 일대는 동해북부선의 제진역과 같은 이름의 지명(현내면 제진리)이어서, 이 곳을 7번 국도와 철도가 끝나는 자리로 소개하기 좋습니다. 사진은 동해선철도남북출입사무소 간판이 걸린 제진역 건물입니다.</p>
+  <figure>
+    <img src="photos/jejin-station.jpg" width="1280" height="960" loading="lazy" alt="넓은 벽돌 광장 앞에 선 유리와 흰 철골 지붕의 큰 건물. 입구 위에 '동해선철도남북출입사무소'와 영문 'Donghae Railway Transit Office' 글자가 있다">
+    <figcaption>동해선철도남북출입사무소 간판이 걸린 제진역 건물(2006년 촬영). 검문소와는 별개의 시설입니다.
+      <span class="credit">사진: のりまき at Japanese Wikipedia · CC BY-SA 3.0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 검문소의 군인과 인원 확인 절차. 사진에서는 큰 철도 역사 건물과 빈 광장.</li>
+    <li><strong>이어지는 이야기:</strong> 7번 국도가 부산에서 여기서 끝난다는 점(3절 7번 국도와 동해선), 2007년 남북철도 시험운행과 금강산 육로 관광(2절 연표). "금강산 관광객은 이 근처를 지나 북쪽으로 갔습니다"라는 설명은 자료에서 직접 확인하지 못했으니 "동해선 육로로 갔다"까지만 말합니다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>다음 자리로:</strong> "이제 언덕 위로 은빛 건물이 보입니다. 저 건물 안에서 우리는 지도에 없던 산을 눈으로 확인하게 됩니다."</li>
+  </ul>
+
+  <h3 id="s4-3">③ 통일전망타워와 전망대 부지 <span class="han">統一展望타워 Goseong Unification Observation Tower</span></h3>
+  <p class="col">2018년 12월에 문을 연 타워는 DMZ의 'D'를 본뜬 모양이고, 해발 70m 고지에 34m 높이로 서 있습니다. 1층은 안내데스크와 야외 전망대, 무인 카페와 특산물 홍보관, 라운지입니다. 2층은 통일홍보관과 전망교육실(132석), 3층은 전망실과 포토존이며 망원경과 디지털 망원경이 있습니다. 옛 통일관은 지금 1층 북한음식점, 2층 갤러리카페로 쓰고, 그 야외에는 통일기원범종, 민족의 웅비 기념탑, 351고지전투전적비, 통일우체통이 있습니다. 통일관은 2024년 7월 리모델링 후 재개장했습니다.</p>
+  <figure>
+    <img src="photos/goseong-tower-side.jpg" width="1920" height="1280" loading="lazy" alt="계단과 난간이 이어진 광장 앞에 선 고성통일전망타워. 왼쪽에는 십자가 탑과 작은 매점이, 오른쪽에는 정자 지붕이 보인다">
+    <figcaption>광장에서 올려다본 전망타워. 1층 벽면에 '고성통일전망타워'라는 이름이 걸려 있고, 왼쪽에 십자가 탑이 서 있습니다.
+      <span class="credit">사진: Bernard Gagnon · CC0</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 휘어 내려오는 곡면 기둥, 지붕 높이의 3층 전망실, 광장의 안내판.</li>
+    <li><strong>이어지는 이야기:</strong> 1984년에 개관한 옛 전망대에서 2018년 타워로(2절 전환점), D자 모양의 뜻(1절 여는 장면), 기원 조형물들(3절).</li>
+    <li><strong>다음 자리로:</strong> "3층으로 올라가 북쪽 유리창 앞에 서겠습니다. 오른쪽에서 왼쪽으로, 가까운 것에서 먼 것으로 짚어 드리겠습니다."</li>
+  </ul>
+
+  <h3 id="s4-4">④ 3층 전망실: 해금강과 외금강 <span class="han">海金剛 Haegumgang</span></h3>
+  <p class="col">이 곳이 코스의 핵심입니다. 해설은 가까운 것에서 먼 것으로 합니다. 먼저 바로 아래 해안 평지의 도로와 철길과 철책, 그 너머 모래해변의 작은 섬, 이어 정면의 구선봉과 해금강, 맨 안쪽의 외금강입니다. 아래 사진 네 장은 서로 다른 날, 다른 사람이 같은 방향을 찍은 것이라 날씨와 빛에 따라 보이는 정도가 달라지는 것을 함께 보여 줍니다.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/view-from-tower.jpg" width="1920" height="1280" loading="lazy" alt="전망대 난간 앞에 선 아이의 뒷모습 너머로 풀밭 계곡, 모래해변과 파도치는 동해, 구름 낀 바위산이 보인다">
+      <figcaption>흐린 날 전망대 난간에서 본 북쪽. 초록의 완충지대와 모래해변, 바위산이 이어집니다.
+        <span class="credit">사진: Pierre Boureau · CC BY-SA 2.0</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/haegumgang-coast.jpg" width="1920" height="887" loading="lazy" alt="왼쪽에 가로등이 줄지어 선 도로와 철길, 한가운데 모래해변과 작은 숲 섬, 뒤쪽으로 바위가 드러난 산봉우리가 이어진 해안">
+      <figcaption>해안 도로와 철길 너머로 바위 봉우리가 이어진 해금강 쪽 풍경.
+        <span class="credit">사진: 칼빈500 · CC BY-SA 3.0</span></figcaption>
+    </figure>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/dmz-turtle-rock.jpg" width="800" height="600" loading="lazy" alt="옅은 안개 낀 푸른 바다와 모래사장 위의 작은 둥근 섬, 그 뒤로 바위 봉우리가 이어진 해안">
+      <figcaption>Commons 설명에 따르면 중앙 왼쪽의 거북 모양 바위가 남쪽 관할의 끝입니다(2008년 11월 촬영).
+        <span class="credit">사진: Rachel from Los Angeles, California, USA · CC BY-SA 2.0</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/kumgang-ridges.jpg" width="800" height="600" loading="lazy" alt="붉은 숲으로 덮인 낮은 언덕 너머로 푸른 안개에 싸인 먼 산줄기, 하늘에 희미한 달이 보인다">
+      <figcaption>옅은 안개 속에 멀리 겹쳐 보이는 산줄기와 낮달. 작가는 이 풍경을 금강산의 봉우리들로 소개했습니다.
+        <span class="credit">사진: Rachel from Los Angeles, California, USA · CC BY-SA 2.0</span></figcaption>
+    </figure>
+  </div>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 해안 모래사장, 작은 섬, 구선봉, 해금강, 먼 산줄기. 3층에는 망원경과 디지털 망원경이 있습니다.</li>
+    <li><strong>이어지는 이야기:</strong> 금강산 십 년의 관광(3절), 2008년 7월 11일의 중단(2절 전환점), 구선봉과 감호의 전설(3절 보이는 것 표). 1절의 질문 "왜 갈 수 없을까요?"의 핵심이 여기서 말하는 이야기입니다.</li>
+    <li><strong>다음 자리로:</strong> "왼쪽 해안 쪽에 한국 쪽 감시초소가 하나 있습니다. 저 초소는 반대쪽 초소와 580m까지 가까웠다고 합니다."</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 829GP와 남방한계선 <span class="han">829 GP Guard Post</span></h3>
+  <p class="col">829GP는 고성 최동북단 감시초소로, 국가등록문화재 제752호입니다. 한국전쟁 이후 남쪽에 설치된 감시초소 가운데 처음 만든 것이고 1953년에 세웠다고 등록 고시가 적습니다. 북측 초소와 최단 약 580m 거리라는 상징성도 등록 사유입니다. 아래 사진은 문화재청이 제공한 사진으로, 철문과 철조망 너머에 위장 무늬 초소가 서 있습니다. 관람객은 타워 3층에서 이 초소를 바라봅니다(공식 타워 안내). 'DMZ 평화의 길' 고성 구간은 전망대에서 해안전망대와 통전터널을 지나 남방한계선까지 왕복 약 3.6km를 걷는 별도 신청 프로그램입니다(2024년 기준, 신청 방식·요금 확인 필요).</p>
+  <figure>
+    <img src="photos/gp829-gate.jpg" width="1353" height="903" loading="lazy" alt="철조망이 겹겹이 쳐진 철문 앞에서 군인 두 명이 문을 살피고, 문 뒤로 위장무늬를 칠한 초소 건물이 있다. 문 위에 '경계'라는 글자가 보인다">
+    <figcaption>829GP 철문 앞의 장병(문화재청 제공). 초소는 위장 무늬를 칠한 콘크리트 건물입니다.
+      <span class="credit">사진: 문화재청 · 공공누리 제1유형</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 해안 쪽 감시초소와 철책, 그 건너 북측 초소(타워 3층 망원경).</li>
+    <li><strong>이어지는 이야기:</strong> 1953년 정전협정과 남방한계선(3절 DMZ 읽는 법), 2018년 9·19 군사합의와 GP 철수(3절). 평가 없이 사실만 말합니다.</li>
+    <li><strong>다음 자리로:</strong> "전망대에서 본 땅이 어떻게 이렇게 갈라졌는지는 내려가서 박물관 두 곳에서 보겠습니다. 한 곳은 전쟁의 참혹함을, 다른 한 곳은 DMZ가 지금 무엇인지를 보여 줍니다."</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 6·25전쟁체험전시관 <span class="han">Korean War Experience Hall</span></h3>
+  <p class="col">전망대 주차장 쪽에 있는 전시관으로, 2007년 6월 22일에 개관했고 통일전망대 입장료에 포함됩니다. 영상체험실, 6·25전쟁자료실, 국군비젼실, 전사자 유해 발굴실, 병영생활 전시관, 기념품샵이 있습니다. 고성군 관광포털 답사기는 미로처럼 굽이진 전시관이며 전사자 유해 발굴실이 가장 인상 깊었다고 적었습니다. 전시관 개관 시간이나 별도 휴관은 자료에서 찾지 못했습니다 <span class="tag">확인 필요</span>. 사진은 찾지 못했습니다.</p>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 영상체험실의 화면, 유해 발굴 현장을 재현한 공간, 병영생활 재현 전시.</li>
+    <li><strong>이어지는 이야기:</strong> 1950년 6월 25일, 1951년 휴전회담 시작, 1953년 정전(2절 연표). 정전 직전 마지막까지 이어진 고지전의 이야기는 351고지전투전적비로 연결됩니다.</li>
+    <li><strong>다음 자리로:</strong> "전쟁이 만든 땅이 지금은 어떤 땅이 되었는지, 오는 길에 있는 박물관에서 봅니다."</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ DMZ박물관 <span class="han">DMZ Museum</span></h3>
+  <p class="col">전망대로 가는 길목, 통일전망대로 369번지에 있습니다. 2009년 8월 14일에 개관했고 상설전시는 5개 구역입니다. 야외에는 구형 철책 걷기 체험장, 대북 심리전 확성기, 베를린 장벽 조각과 경계 철책, 해상 탈북 목선, '평화의 날개' 조형물이 있습니다. 관람 시간은 3~10월 09:00~18:00, 11~2월 09:00~17:00이고, 입장 마감은 폐관 1시간 전, 월요일과 1월 1일이 휴관입니다. 박물관 누리집에는 이 곳에 가려면 통일전망대 출입신고소에서 신고와 안보교육을 받고 전망대 입장료와 주차료를 내야 한다고 적혀 있어, 박물관만 보려는 손님에게는 확인이 필요합니다 <span class="tag">확인 필요</span>.</p>
+  <figure>
+    <img src="photos/dmz-museum.jpg" width="720" height="480" loading="lazy" alt="갈색 외벽에 DMZ박물관 글자가 붙은 건물과 유리 전시동. 앞쪽 억새 사이로 나무 데크 길이 건물 계단까지 이어지고 길가에 색색의 바람개비가 꽂혀 있다">
+    <figcaption>DMZ박물관(2020년 10월). 억새 사이 데크 길이 본관으로 이어집니다.
+      <span class="credit">사진: ⓒ한국관광콘텐츠랩-강원지사 모먼트스튜디오 · 공공누리 제1유형</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 약 250m 구형 철책 사이로 난 길, 대북 확성기와 대형 전광판 소개, 독일 경계 표지판.</li>
+    <li><strong>이어지는 이야기:</strong> DMZ의 2km씩 물러선 폭(3절), 철새와 두루미가 사는 DMZ 생태(5구역 중 3구역), 2018년 독일 분단·통일 전시.</li>
+    <li><strong>다음 자리로:</strong> "시간이 있으면 같은 고성군의 호수 마을 화진포로 내려가겠습니다."(화진포를 넣을 때)</li>
+  </ul>
+
+  <h3 id="s4-8">⑧ (선택) 화진포 호수와 해변 <span class="han">Hwajinpo Lake</span></h3>
+  <p class="col">전망대에서 남쪽으로 내려오면 화진포입니다. 호수는 둘레 약 16km의 석호이고, 호수와 바다 사이에 해변과 솔숲이 있습니다. 호수 주변 언덕에 김일성·이승만·이기붕의 별장이 있어 3절에서 말한 세 사람의 이야기를 현장에서 이을 수 있습니다. 세 별장의 운영 시간은 자료마다 달라 방문 전 확인이 필요합니다 <span class="tag">확인 필요</span>.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/hwajinpo-lake.jpg" width="1898" height="901" loading="lazy" alt="잔잔한 호수 건너 소나무 숲이 덮인 낮은 산이 물에 비치고, 앞쪽에는 갈대와 주황색 나리꽃이 피어 있다">
+      <figcaption>화진포 호수. 잔잔한 물에 산 그림자가 비칩니다.
+        <span class="credit">사진: Heather Carreiro · CC BY-SA 4.0</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/hwajinpo-beach.jpg" width="1920" height="1080" loading="lazy" alt="황금빛 모래사장이 굽이치는 해변. 오른쪽에 소나무 숲 곶이 바다로 뻗어 있고, 왼쪽 바다에는 튜브를 탄 사람이 있다">
+      <figcaption>화진포 해변. 오른쪽 소나무 숲 곶이 바다로 뻗어 있습니다.
+        <span class="credit">사진: 칼빈500 · CC BY-SA 3.0</span></figcaption>
+    </figure>
+  </div>
+  <figure>
+    <img src="photos/hwajinpo-castle.jpg" width="720" height="480" loading="lazy" alt="해 질 녘 소나무 사이로 돌을 쌓아 지은 성 모양의 건물과 나무 계단이 보이고, 오른쪽 아래로 호수와 바다가 만나는 화진포가 펼쳐진다">
+    <figcaption>화진포의 성(김일성 별장)과 화진포(2019년 5월). 돌로 쌓은 성 모양 건물 앞으로 호수와 바다가 보입니다.
+      <span class="credit">사진: ⓒ한국관광콘텐츠랩-테마상품팀 IR 스튜디오 · 공공누리 제1유형</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 호수와 바다 사이의 모래 해변과 솔숲, 언덕 위 돌로 지은 화진포의 성(김일성 별장).</li>
+    <li><strong>이어지는 이야기:</strong> 김일성 별장의 1938년 건축 설, 1964년 육군 재건축(3절 화진포의 세 별장).</li>
+    <li><strong>다음 자리로:</strong> "이제 속초 쪽으로 돌아가 오늘의 점심을 먹겠습니다."</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-5"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 "금강산이 눈앞에 보이는 이 전망대에 서 있으면서도, 우리는 왜 그 산에 갈 수 없을까요?"에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 봅니다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>1953년 7월 27일 정전협정으로 군사분계선과 남북 각 2km의 비무장지대가 생겼고, 그 아래 민통선이 따로 그어졌습니다. 고성 통일전망대는 그 선에 가장 가까운 동해안 고지에 있어서 금강산 외금강과 해금강이 보입니다. 금강산에는 한때 갈 수 있었습니다. 1998년 11월 18일 배로, 2003년 9월부터 육로로 갔고 누적 관광객이 약 195만 명이었습니다. 그러나 2008년 7월 11일 금지 구역에 들어간 남측 관광객이 북측 군인의 총격으로 숨졌고, 7월 12일 정부가 관광을 잠정 중단했습니다. 2011년 북한이 현대아산의 독점권을 취소했고, 2019년에는 남측 시설 철거 지시가 보도되었으며, 지금까지 관광은 재개되지 않았습니다. 그래서 전망대에 서면 가던 길이 멈춘 자리에서 산을 바라보게 됩니다. (근거: 2절 연표, 3절 DMZ를 읽는 법, 3절 금강산 관광)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>"지금 올라온 이 은빛 건물이 고성통일전망타워입니다. DMZ의 'D'자를 본뜬 모양입니다. 이 전망대는 1984년에 문을 열었고, 우리나라 동해안에서 차로 올 수 있는 가장 북쪽 전망대입니다. 맑은 날에는 북쪽 바다 위로 해금강, 그 뒤로 금강산이 보입니다. 그런데 보이기만 하고 갈 수는 없습니다. 왜 그런지, 이 곳에서 한 시간 반 동안 이야기해 드리겠습니다."</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어집니다.</p>
+  <div class="terms-box col">
+    <p>"먼저 선 이야기부터 하겠습니다. 6·25전쟁은 1953년 7월 27일에 정전협정으로 멈췄습니다. 그날의 전선이 군사분계선이 되었고, 그 선에서 남북으로 각각 2km씩 물러선 땅이 비무장지대, DMZ입니다. 우리가 오늘 들어온 곳은 DMZ 안이 아니라 그 남쪽 가장자리에 가까운 민통선 안쪽입니다. 그래서 통일안보공원에서 출입신고를 하고 군 검문소를 지나왔습니다.</p>
+    <p>이 전망대는 1984년 2월에 문을 열었습니다. 북쪽에 고향을 두고 내려온 실향민들이 북녘을 바라보던 곳이라고 설명합니다. <span class="tag">줄일 때 생략</span> 지금 보시는 타워는 2018년 12월에 새로 지은 것이고, 3층에서 맑은 날 외금강 봉우리 2,000여 개를 육안으로 볼 수 있다고 안내합니다.</p>
+    <p>정면의 바위 봉우리가 구선봉입니다. 금강산의 가장 동쪽 끝이라고 여깁니다. 그 뒤로 이어지는 바다 쪽 풍경이 해금강, 바다 위의 금강입니다. <span class="tag">줄일 때 생략</span> 그 아래 호수가 감호인데 나무꾼과 선녀 전설이 깃든 곳이라고 합니다.</p>
+    <p>이 산에는 한때 갈 수 있었습니다. 1998년 11월 18일 금강호가 동해항에서 장전항으로 출항하면서 금강산 관광이 시작됐고, 2003년부터는 육로로도 갔습니다. 십 년 동안 누적 관광객이 약 195만 명이었습니다. 그러나 2008년 7월 11일 한 관광객이 금지 구역에 들어갔다가 북측 군인의 총격으로 숨졌고, 한국 정부는 이튿날 관광을 잠정 중단했습니다. 그 뒤로 지금까지 관광은 열리지 않았습니다.</p>
+    <p><span class="tag">줄일 때 생략</span> 부산에서 오신 분들께는 이런 이야기가 있습니다. 부산 중구에서 시작하는 7번 국도가 동해안을 따라 올라와 바로 이 앞에서 끝납니다. 남쪽 구간만 약 490km입니다. 우리는 오늘 그 길의 맨 끝에 서 있습니다.</p>
+    <p>이제 안쪽으로 내려가 6·25전쟁체험전시관과 DMZ박물관을 보겠습니다. 한 곳은 전쟁의 참혹함을, 다른 한 곳은 전쟁이 남긴 DMZ가 지금은 어떤 땅인지를 보여 줍니다."</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">질문</th><th scope="col">답의 뼈대</th><th scope="col">꼬리 질문</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">북한이 보이나요?</th><td>맑은 날 해금강과 외금강, 구선봉이 보이고, 북측 초소도 3층 전망실에서 보입니다.</td><td>사람도 보이나요? 가까운 해안 초소는 보이지만 사람 보인다는 자료는 찾지 못했습니다.</td><td>3절 보이는 것 표</td></tr>
+        <tr><th scope="row">금강산에 갈 수 있나요?</th><td>2008년 7월부터 관광이 중단되어 지금은 갈 수 없습니다.</td><td>다시 열릴 가능성은? 정부 입장은 이 자료에서 확인하지 못했습니다 <span class="tag">확인 필요</span></td><td>2절 연표, 3절 금강산 관광</td></tr>
+        <tr><th scope="row">왜 관광이 중단됐나요?</th><td>2008년 7월 11일 관광객 한 명이 금지 구역에서 총격으로 숨졌고 정부가 7월 12일 잠정 중단했습니다.</td><td>책임은 누구에게? 양쪽 설명이 다르며 이 자료에서는 평가하지 않습니다.</td><td>3절 금강산 관광</td></tr>
+        <tr><th scope="row">DMZ와 군사분계선은 같은 말인가요?</th><td>다릅니다. 군사분계선은 중앙선이고 DMZ는 그 선에서 남북 2km씩의 구역입니다.</td><td>남방한계선은? DMZ의 한국 쪽 경계 철책입니다.</td><td>3절 DMZ를 읽는 법</td></tr>
+        <tr><th scope="row">여기가 최북단인가요?</th><td>공식 소개와 대백과는 우리나라 최북단 전망대라고 적습니다. 차량으로 갈 수 있는 동해안 가장 북쪽입니다.</td><td>다른 최북단 시설은? 이 자료에서는 비교하지 않았습니다.</td><td>1절 개요, 2절</td></tr>
+        <tr><th scope="row">외국인은 여권만 있으면 되나요?</th><td>공식 공지는 차량 대표 한 명의 신분증을 말하지만, 외국인 규정은 찾지 못했습니다.</td><td>사전 예약은? 공식 앱 등록 방식과 현장 접수 방식이 안내돼 있습니다.</td><td>3절 출입 절차, 6절 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">사진을 찍어도 되나요?</th><td>전망과 시설 사진은 대부분의 방문객이 찍지만, 촬영 금지 구역 안내는 공식 자료에서 찾지 못했습니다.</td><td>검문소는? 군의 지시를 따릅니다.</td><td>3절 출입 절차 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">왜 차로만 가나요?</th><td>민통선 안쪽 관광지는 차량만 허용하고 도보·자전거·이륜차는 출입 불가라고 공식 안내가 적습니다.</td><td>버스로는요? 단체 버스는 가능합니다. 시내버스는 확인 필요.</td><td>1절 facts, 6절</td></tr>
+        <tr><th scope="row">6·25전쟁체험전시관과 DMZ박물관은 어떻게 다른가요?</th><td>전자는 전쟁의 참상 중심의 민간 법인 시설, 후자는 DMZ의 탄생과 생태, 독일 통일까지 다루는 강원특별자치도 박물관입니다.</td><td>둘 다 봐야 하나요? 시간이 없으면 DMZ박물관을 먼저 고릅니다.</td><td>3절 두 시설 비교표</td></tr>
+        <tr><th scope="row">통일미륵불은 얼마나 큰가요?</th><td>자료마다 다릅니다. 13.6m라는 답사기와 9m 미륵대불을 적은 연혁이 있습니다.</td><td>어느 것이 맞나요? 서로 다른 불상일 수 있어 현장 안내판으로 확인합니다.</td><td>3절 기원과 위로의 조형물 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">7번 국도가 부산과 이어진다고요?</th><td>기점은 부산 중구 중앙동 옛 시청 교차로이고 남쪽 구간 약 489.8km가 고성에서 끝납니다.</td><td>북쪽은요? 법적으로는 온성까지이지만 갈 수 없습니다.</td><td>3절 7번 국도와 동해선</td></tr>
+        <tr><th scope="row">화진포에는 왜 별장이 세 개나 있나요?</th><td>호숫가 휴양지로 김일성 일가, 이승만 부부, 이기붕의 가족이 각각 썼다는 이야기가 전합니다. 건축 시기는 자료마다 다릅니다.</td><td>다 같은 시기에 지었나요? 같은 시기라고 확정할 근거는 없습니다.</td><td>3절 화진포의 세 별장</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-6"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">부산에서 가는 길과 속초와 묶는 일정</h3>
+  <p class="col">부산에서 고성 통일전망대까지는 7번 국도가 이어집니다. 남쪽 구간 길이가 약 489.8km라는 점은 확인했지만, 실제 소요 시간은 출발지와 도로 상황에 따라 달라 이 자료에서 확정하지 못했습니다 <span class="tag">확인 필요</span>. 외부 안내(속초 기준 약 44km, 약 1시간)가 있어 속초에서 묶는 일정이 현실적입니다. 속초 시내와 설악산은 이미 정리한 교육자료(속초 시내, 설악산)가 있으니 그 쪽을 보십시오. 이 페이지에서는 "속초와 묶는 일정"만 짧게 적습니다. 속초에서 오전에 출발해 통일전망대(출입신고부터 귀가까지 4시간 이내)를 먼저 보고, 오후에 속초 시내나 설악산으로 돌아가는 순서를 권합니다. 최종 출발 시각이 겨울 15:50, 봄·가을 16:50이어서 오후에 가면 시간이 빠듯하기 때문입니다.</p>
+
+  <h3 id="s6-2">예정 시간과 20분 단축</h3>
+  <p class="col">전망대 공식 관람 소요 시간은 1시간~1시간 30분이고, DMZ박물관은 40분~1시간 30분입니다. 아래는 통일안보공원 도착부터 귀가 검문소까지 예정 3시간 코스(가정)와, 일정이 밀려 2시간 40분만 남은 경우를 비교한 것입니다. 시간 배분은 가정이며 현장에서 다시 잽니다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">예정 3시간(가정)</th><th scope="col">20분 단축, 2시간 40분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>① 40분(신청·결제·8분 영상 대기) → ② 10분 → ③④⑤ 50분 → ⑥ 20분 → ⑦ 40분</td><td>① 35분 → ② 10분 → ③④⑤ 45분 → ⑥ 건너뜀(입구에서 안내만) → ⑦ 40분 + 이동 10분</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>④ 3층 전망실 북쪽 유리창 앞에서 전체 해설</td><td>④ 3층에서 '줄일 때 생략'을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음). 시간이 남으면 장승과 기원 조형물 설명</td><td>6·25전쟁체험전시관(전시 소개만), 기원 조형물, 7번 국도 이야기, 화진포</td></tr>
+        <tr><th scope="row">시간 한계</th><td>4시간 이내(전망대와 DMZ박물관 포함)</td><td>같음. 출발 시각이 최종 출발 시각 직전이면 이 단축안도 빠듯함</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">고를 이야기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">남북 관계·분단</th><td>④ ⑤ ⑦</td><td>DMZ 세 겹의 선, 829GP와 580m, 금강산 관광 십 년, 2008년 7월의 중단</td></tr>
+        <tr><th scope="row">한국전쟁 역사</th><td>⑥ ⑦</td><td>1951년 휴전회담, 1953년 정전, 전사자 유해 발굴실</td></tr>
+        <tr><th scope="row">경치·사진</th><td>③ ④ ⑧</td><td>구선봉과 해금강, 화진포 호수와 해변</td></tr>
+        <tr><th scope="row">자연·생태</th><td>⑦ ⑧</td><td>DMZ박물관의 철새와 두루미 구역, 화진포 호수</td></tr>
+        <tr><th scope="row">실향민·가족사</th><td>③ 망배단</td><td>이산가족, 통일우체통, 실향민이 해마다 찾는다는 설명</td></tr>
+        <tr><th scope="row">부산에서 온 손님</th><td>② ③</td><td>7번 국도 기점이 부산이라는 이야기</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-4">하차·대기·재집결, 우천·혼잡·계절, 화장실·식사</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">상태</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">하차·주차</th><td>통일전망대에 입장할 때는 타고 온 차량으로 그대로 입장합니다. 통일안보공원과 전망대에 각각 주차장이 있습니다</td><td>공식 주차장 안내. 단체버스 하차 위치는 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">대기·재집결</th><td>안보교육 영상이 끝나면 개별 출발은 금지되고 정해진 시간에 먼저 온 순서대로 차량이 출발한다고 합니다(서울신문). 재집결 장소는 전망타워 앞 광장을 후보로 삼습니다</td><td><span class="tag">확인 필요</span> 현장 답사</td></tr>
+        <tr><th scope="row">성수기 혼잡</th><td>성수기에는 대기 시간이 길어질 수 있고 이른 아침 방문을 권하는 안내가 있습니다(2차 자료). 출발 시각은 30분 단위로 지정된다고 합니다</td><td><span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">우천·안개</th><td>외금강은 맑은 날에만 보이므로 흐린 날에는 실내인 6·25전쟁체험전시관과 DMZ박물관 전시에 더 시간을 씁니다</td><td>전시관 운영은 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">계절</th><td>최종 출발 시각이 겨울 15:50, 봄·가을 16:50, 여름(7월 15일~8월 20일) 17:50입니다. 겨울에는 오후에 가면 늦습니다</td><td>공식 관람안내</td></tr>
+        <tr><th scope="row">화장실</th><td>통일안보공원, 전망대, DMZ박물관(야외 화장실 안내가 있음)에 있다고 추정합니다. 위치는 현장에서 확인</td><td><span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">식사</th><td>통일안보공원 쇼핑몰(편의점·커피·간식 코너), 통일관 2층 갤러리카페, 금강산휴게소, 금강산 열차식당&amp;카페, 해금강식당이 공식 누리집에 소개됩니다. 영업시간과 단체 식사 가능 여부는 별도 확인</td><td><span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-5">운영시간·휴무·요금·예약</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">통일전망대 운영</th><td>첫 출발 09:00. 최종 출발 시각(통일안보공원 출발): 3/1~7/14, 8/21~10/31 16:50, 7/15~8/20 17:50, 11/1~2/28 15:50. 입장 마감 후 1시간까지 관람 가능</td><td>통일전망대 공식 누리집 관람안내(tongiltour.co.kr)</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">통일전망대 휴무</th><td>연중무휴. 2026년 6월 3일 지방선거일도 정상 운영한다는 공지가 있음</td><td>통일전망대 공식 누리집 공지</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">통일전망대 입장료</th><td>개인: 성인 3,000원, 경로(65세 이상)·학생 1,500원. 단체(30인 이상): 성인 2,000원, 경로 1,000원, 학생 1,200원. 6·25전쟁체험전시관 포함. 고성군민 50% 할인, 국가유공자·1~3급 장애인 면제(고성군 관광포털)</td><td>통일전망대 공식 누리집, 고성군 관광포털</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">주차료</th><td>공식 누리집: 9인승 이하 5,000원, 10인승 이상 6,000원, 단체버스 6,000원. 고성군 관광포털(2024-12-05 수정)은 11인승 미만 5,000원, 11인승 이상 6,000원으로 적어 기준이 다릅니다</td><td>통일전망대 공식 누리집, 고성군 관광포털</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">출입신고·예약</th><td>QR 앱('고성군통일전망대 출입신고') 방문자 등록(2025-06-30 시행) 또는 출입신고소 종이 신청서. 사전 예약 필수 여부는 안내가 엇갈립니다(공식은 앱 등록·당일 접수, 한 안내는 예약번호 방식 설명)</td><td>통일전망대 공식 공지, 공식 입장절차</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">신분증·외국인 여권</th><td>차량 대표 한 명의 신분증(공식 공지). 외국인 여권 제시 규정은 찾지 못함 <span class="tag">확인 필요</span></td><td>통일전망대 관람 문의 033-682-0088</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">촬영 제한</th><td>공식 안내에서 찾지 못함 <span class="tag">확인 필요</span></td><td>통일전망대 관람 문의 033-682-0088</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">DMZ박물관</th><td>3/1~10/31 09:00~18:00, 11/1~2/28 09:00~17:00(입장 마감 폐관 1시간 전). 월요일과 1월 1일 휴관(월요일이 공휴일이면 다음 평일). 무료, 주차 무료. 관람 40분~1시간 30분. 안내견 외 반려동물 불가. 예약 불필요. 문의 033-681-0625</td><td>DMZ박물관 공식 누리집 관람안내(dmzmuseum.com)</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">DMZ박물관 단체해설</th><td>단체 해설 예약 문의 033-634-8553(페이지 연결 번호가 다르게 표시되어 확인 필요), 단체 체험 033-634-8454</td><td>DMZ박물관 공식 누리집</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">화진포역사안보전시관</th><td>연중무휴, 입장료 일반 3,000원, 어린이·청소년 2,300원(통합권)이라는 안내가 있으나 계절별 시간 표기가 자료마다 반대여서 <span class="tag">확인 필요</span>. 문의 033-680-3677</td><td>한국관광공사 계열 안내 사이트(2차), 고성군</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">대중교통</th><td>한국민족문화대백과는 속초에서 통일안보공원까지 시내버스가 있고 셔틀로 전망대까지 15분이라고 적지만, 공식 안내는 차량만 허용한다고 합니다. 두 설명이 달라 <span class="tag">확인 필요</span></td><td>한국민족문화대백과, 통일전망대 공식 누리집</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-7"><span class="num">7</span>영어 용어</h2>
+  <p class="col">공식 영문 명칭이 확인된 것은 '통일전망대(Goseong Unification Observatory, 고성군 영문 소개와 위키백과 표기)', 'DMZ박물관(DMZ Museum, 공식 영문 누리집)', 'DMZ 평화의 길(DMZ Peace Trail 계열 표기)' 정도이고, 나머지는 통용 표현입니다. 안내 영문명은 현장 안내판과 맞는지 확인하십시오 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s7-1">시설과 장소</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>고성 통일전망대</td><td>Goseong Unification Observatory</td></tr>
+        <tr><td>고성통일전망타워</td><td>Goseong Unification Observation Tower</td></tr>
+        <tr><td>통일안보공원</td><td>Unification Security Park (Tongil Security Park)</td></tr>
+        <tr><td>출입신고소</td><td>entry reporting office</td></tr>
+        <tr><td>안보교육관</td><td>security briefing hall</td></tr>
+        <tr><td>통일관</td><td>Unification Hall</td></tr>
+        <tr><td>6·25전쟁체험전시관</td><td>Korean War Experience Exhibition Hall</td></tr>
+        <tr><td>DMZ박물관</td><td>DMZ Museum</td></tr>
+        <tr><td>통일우체통</td><td>Unification mailbox</td></tr>
+        <tr><td>망배단</td><td>altar for bowing toward the hometown in the North</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s7-2">분단과 DMZ</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>정전협정</td><td>Korean Armistice Agreement</td></tr>
+        <tr><td>비무장지대</td><td>Demilitarized Zone (DMZ)</td></tr>
+        <tr><td>군사분계선</td><td>Military Demarcation Line (MDL)</td></tr>
+        <tr><td>남방한계선</td><td>Southern Limit Line</td></tr>
+        <tr><td>민간인출입통제선(민통선)</td><td>Civilian Control Line (CCL)</td></tr>
+        <tr><td>검문소</td><td>checkpoint</td></tr>
+        <tr><td>감시초소(GP)</td><td>guard post (GP)</td></tr>
+        <tr><td>철책</td><td>barbed-wire fence</td></tr>
+        <tr><td>실향민</td><td>North Korean-born displaced person</td></tr>
+        <tr><td>이산가족</td><td>separated families</td></tr>
+        <tr><td>휴전회담</td><td>armistice talks</td></tr>
+        <tr><td>유해 발굴</td><td>excavation of remains</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s7-3">금강산과 풍경</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>금강산</td><td>Mount Kumgang (Geumgangsan)</td></tr>
+        <tr><td>외금강</td><td>Outer Kumgang</td></tr>
+        <tr><td>내금강</td><td>Inner Kumgang</td></tr>
+        <tr><td>해금강</td><td>Sea Kumgang (Haegumgang)</td></tr>
+        <tr><td>구선봉</td><td>Gusonbong Peak</td></tr>
+        <tr><td>감호</td><td>Lake Gamho</td></tr>
+        <tr><td>일만이천봉</td><td>Twelve Thousand Peaks</td></tr>
+        <tr><td>석호</td><td>lagoon</td></tr>
+        <tr><td>화진포</td><td>Hwajinpo Lake</td></tr>
+        <tr><td>맑은 날에만 보임</td><td>visible only on clear days</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s7-4">관광·절차·교통</h3>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>금강산 관광</td><td>Mount Kumgang tourism</td></tr>
+        <tr><td>해로 관광</td><td>sea route tour</td></tr>
+        <tr><td>육로 관광</td><td>overland tour</td></tr>
+        <tr><td>현대아산</td><td>Hyundai Asan</td></tr>
+        <tr><td>장전항</td><td>Jangjeon Port</td></tr>
+        <tr><td>7번 국도</td><td>National Route 7</td></tr>
+        <tr><td>동해선</td><td>Donghae Line</td></tr>
+        <tr><td>제진역</td><td>Jejin Station</td></tr>
+        <tr><td>차량출입증</td><td>vehicle pass</td></tr>
+        <tr><td>전자출입증(QR)</td><td>electronic entry pass (QR code)</td></tr>
+        <tr><td>입장 마감</td><td>last entry</td></tr>
+        <tr><td>단체 / 경로 / 학생 요금</td><td>group / senior / student rate</td></tr>
+        <tr><td>DMZ 평화의 길</td><td>DMZ Peace Trail</td></tr>
+        <tr><td>별장</td><td>villa</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-8"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 봅니다.</p>
+  <details class="col">
+    <summary>1. 고성 통일전망대는 언제, 어떤 높이의 땅에 문을 열었고 지금의 전망타워는 언제 지었나요?</summary>
+    <p>1983년 7월 26일 착공해 1984년 2월 9일 개관했고, 해발 70m 고지에 있습니다. 지금의 고성통일전망타워는 2018년 12월에 개관한 높이 34m, 지상 3층 건물입니다. (근거: 1절 개요, 2절 연표, 4절 ③)</p>
+  </details>
+  <details class="col">
+    <summary>2. 군사분계선, 남방한계선, 민통선은 각각 무엇이고 통일전망대는 어디에 있나요?</summary>
+    <p>군사분계선은 정전 때의 전선을 이은 중앙선입니다. DMZ는 그 선에서 남북 각각 2km의 구역이고 한국 쪽 경계가 남방한계선입니다. 민통선은 그 아래 따로 둔 민간인 출입 통제선입니다. 통일전망대는 DMZ 안이 아니라 민통선 안쪽, 남방한계선에 가까운 고지에 있습니다. (근거: 3절 DMZ를 읽는 법)</p>
+  </details>
+  <details class="col">
+    <summary>3. 통일전망대에 들어가는 절차를 순서대로 말해 보십시오.</summary>
+    <p>통일안보공원 출입신고소에서 QR 앱이나 종이 신청서로 신고하고, 입장료와 주차료를 결제하고, 약 8분 안보교육 영상을 본 뒤, 같은 차로 이동해 현내터널을 지나 민통선 검문소에서 신청서를 내고 차량출입증을 받습니다. 관람은 DMZ박물관을 포함해 4시간 이내이고, 나올 때 출입증을 반납합니다. 도보·자전거·이륜차는 안 됩니다. (근거: 3절 출입 절차, 4절 ①②)</p>
+  </details>
+  <details class="col">
+    <summary>4. 금강산 관광의 시작과 중단 날짜, 누적 관광객 수는?</summary>
+    <p>1998년 11월 18일 금강호 출항으로 시작했고, 2003년 9월부터 육로 관광이 이어졌습니다. 2008년 7월 11일 관광객이 사망하는 사건이 있었고 7월 12일 정부가 관광을 잠정 중단했습니다. 누적 관광객은 약 195만 명입니다. (근거: 2절 연표, 3절 금강산 관광)</p>
+  </details>
+  <details class="col">
+    <summary>5. 829GP는 왜 문화재가 됐나요?</summary>
+    <p>1953년에 세워진 감시초소로 한국전쟁 이후 남쪽에 설치된 감시초소 가운데 처음 만든 것이고, 북측 초소와 최단 약 580m였다는 상징성이 있어 2019년 6월 5일 국가등록문화재 제752호로 등록됐습니다. (근거: 3절 DMZ를 읽는 법, 4절 ⑤)</p>
+  </details>
+  <details class="col">
+    <summary>6. 6·25전쟁체험전시관과 DMZ박물관의 개관 연도와 운영 주체는?</summary>
+    <p>6·25전쟁체험전시관은 2007년 6월 22일 개관했고 (주)통일전망대가 운영하며 전망대 입장료에 포함됩니다. DMZ박물관은 2009년 8월 14일 개관한 강원특별자치도 소속 박물관으로 2017년 6월부터 무료입니다. (근거: 3절 두 시설 비교표)</p>
+  </details>
+  <details class="col">
+    <summary>7. 7번 국도는 부산과 어떻게 연결되나요?</summary>
+    <p>기점은 부산 중구 중앙동의 옛 시청 교차로이고, 남쪽 구간 약 489.8km가 고성 현내면의 통일전망대로 부근에서 끝납니다. 법적 노선은 '부산~온성선'입니다. (근거: 3절 7번 국도와 동해선)</p>
+  </details>
+  <details class="col">
+    <summary>8. 구선봉, 해금강, 감호는 각각 어떤 이야기를 가진 곳인가요?</summary>
+    <p>구선봉은 금강산의 가장 동쪽 봉우리로, 아홉 신선이 바둑을 두었다는 전설이 있습니다. 해금강은 바다 위의 금강이라 불리는 해안 경승지이고, 감호는 나무꾼과 선녀 전설이 깃든 호수입니다. (근거: 3절 보이는 것 읽는 표)</p>
+  </details>
+  <details class="col">
+    <summary>9. 이 곳의 확인 필요 항목 세 가지를 말해 보십시오.</summary>
+    <p>외국인 손님의 여권 제시 규정, 촬영 제한, 6·25전쟁체험전시관 개관 시간 같은 시설 운영 정보가 대표적입니다. 이 밖에 통일미륵불 높이, 대중교통, 화진포 운영 시간도 자료가 엇갈립니다. (근거: 3절, 6절 운영 정보 표)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-9"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">자료</th><th scope="col">내용</th><th scope="col">URL</th></tr></thead>
+      <tbody>
+        <tr><td>통일전망대 공식 누리집(관람안내, 입장절차 및 규칙)</td><td>운영시간, 요금, 출입 절차, 시설 현황, 연혁</td><td><a href="http://www.tongiltour.co.kr/tongil/company/3-1">tongiltour.co.kr 관람안내</a>, <a href="http://www.tongiltour.co.kr/tongil/company/3-2">입장절차</a>, <a href="http://www.tongiltour.co.kr/tongil/company/1-3">연혁 및 현황</a></td></tr>
+        <tr><td>통일전망대 공식 공지</td><td>2025-06-30 스마트 앱 출입신고, 신분증 안내</td><td><a href="http://www.tongiltour.co.kr/notice/273">tongiltour.co.kr/notice/273</a></td></tr>
+        <tr><td>통일전망대 공식 소개, 타워 안내</td><td>1984년 개관, 외금강·구선봉·해금강, 타워 규모와 조망</td><td><a href="http://www.tongiltour.co.kr/tongil/company/1-2">소개</a>, <a href="http://www.tongiltour.co.kr/tongil/company/2-4">통일전망타워</a></td></tr>
+        <tr><td>고성군 관광포털, 통일전망대 답사기</td><td>관람료, 출입신고서, 6·25전쟁체험전시관과 DMZ박물관 안내</td><td><a href="https://www.gwgs.go.kr/tour/sub01_0504.do">gwgs.go.kr/tour/sub01_0504.do</a></td></tr>
+        <tr><td>DMZ박물관 공식 누리집</td><td>관람안내, 인사말, 연혁, 상설전시, 야외전시</td><td><a href="https://www.dmzmuseum.com/museum/information/visitors">관람안내</a>, <a href="https://www.dmzmuseum.com/museum/introduce/history">연혁</a>, <a href="https://www.dmzmuseum.com/museum/exhibitions/openair">야외전시</a></td></tr>
+        <tr><td>한국민족문화대백과, 통일전망대</td><td>위치, 시설, 방문객, 실향민</td><td><a href="https://encykorea.aks.ac.kr/Article/E0059407">encykorea.aks.ac.kr/Article/E0059407</a></td></tr>
+        <tr><td>서울신문 여행 기사(2022-10-20)</td><td>출입 절차, 타워 조망 지형, 통일홍보관</td><td><a href="https://m.seoul.co.kr/news/2022/10/20/20221020014001">m.seoul.co.kr</a></td></tr>
+        <tr><td>뉴시스(2024-05-24), DMZ 평화의 길 고성 구간</td><td>코스, 남방한계선, 신청 방법(2024년 기준)</td><td><a href="https://mobile.newsis.com/view/NISX20240524_0002747882">mobile.newsis.com</a></td></tr>
+        <tr><td>YTN(2026-01-19)</td><td>고성 통일전망대 출입 통제 완화 전망</td><td><a href="https://www.ytn.co.kr/_ln/0115_202601190226187877">ytn.co.kr</a></td></tr>
+        <tr><td>국가기록원, 금강산관광사업</td><td>1998~2011 연표</td><td><a href="https://theme.archives.go.kr/next/govpo/detail.do?policySeq=609">theme.archives.go.kr</a></td></tr>
+        <tr><td>위키백과, 금강산 관광·금강산(2차)</td><td>정주영 방북, 2003 육로, 2008 사건, 금강산 구분</td><td><a href="https://ko.wikipedia.org/wiki/금강산_관광">금강산 관광</a>, <a href="https://ko.wikipedia.org/wiki/금강산">금강산</a></td></tr>
+        <tr><td>위키백과, 7번 국도(2차)</td><td>기점, 총연장, 고성 구간</td><td><a href="https://ko.wikipedia.org/wiki/7번_국도">ko.wikipedia.org/wiki/7번_국도</a></td></tr>
+        <tr><td>위키백과, 화진포·화진포의 성(2차)</td><td>호수 규모, 별장 이야기</td><td><a href="https://ko.wikipedia.org/wiki/화진포">화진포</a>, <a href="https://ko.wikipedia.org/wiki/화진포의_성">화진포의 성</a></td></tr>
+        <tr><td>문화재청 고시 제2019-70호(검색 요약)</td><td>829GP 국가등록문화재 제752호</td><td><a href="https://www.newsis.com/view/NISX20190408_0000612977">뉴시스 2019-04-08 보도</a></td></tr>
+        <tr><td>서울신문(2019-10-23) 등</td><td>2019년 금강산 남측 시설 철거 지시 보도</td><td><a href="https://m.seoul.co.kr/news/2019/10/23/20191023500057">m.seoul.co.kr</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">운영 정보</h3>
+  <p class="col">운영 정보 확인일: 2026-12-10. 6절의 운영시간·휴무·요금·예약은 통일전망대와 DMZ박물관 공식 누리집에서 확인한 것만 적었고, 외국인 여권 규정과 촬영 제한처럼 확인하지 못한 것은 '확인 필요'로 두었습니다. 방문 전에 통일전망대 관람 문의 033-682-0088, DMZ박물관 033-681-0625로 다시 확인합니다.</p>
+
+  <h3 id="s9-3">사진 출처</h3>
+  <p class="col">사진은 Wikimedia Commons에서 받았고, 829GP 사진은 Commons에 올라 있는 문화재청 공공누리 제1유형 사진입니다. DMZ박물관과 화진포의 성(김일성 별장) 사진은 한국관광콘텐츠랩의 공공누리 제1유형 사진입니다. 6·25전쟁체험전시관과 통일안보공원 출입신고소는 Commons와 한국관광콘텐츠랩에서 이용 조건이 분명한 사진을 찾지 못해 넣지 않았습니다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">작가</th><th scope="col">이용조건</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><td>고성통일전망타워 정면(머리 사진)</td><td>Bernard Gagnon</td><td>CC0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>소나무 숲 언덕 위의 전망타워</td><td>칼빈500</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>동해선 도로와 철길</td><td>Kussy</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>고성 금강산 대장군·청양 칠갑산 여장군 장승</td><td>Bernard Gagnon</td><td>CC0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>제진역(동해선철도남북출입사무소)</td><td>のりまき at Japanese Wikipedia</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>광장에서 올려다본 전망타워</td><td>Bernard Gagnon</td><td>CC0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>흐린 날 전망대 난간에서 본 북쪽</td><td>Pierre Boureau</td><td>CC BY-SA 2.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>해안 도로와 철길 너머의 해금강 쪽 풍경</td><td>칼빈500</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>안개 낀 해안과 작은 섬</td><td>Rachel from Los Angeles, California, USA</td><td>CC BY-SA 2.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>멀리 겹쳐 보이는 산줄기와 낮달</td><td>Rachel from Los Angeles, California, USA</td><td>CC BY-SA 2.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>829GP 철문(고성 최동북단 감시초소)</td><td>문화재청</td><td>공공누리 제1유형</td><td>Wikimedia Commons</td></tr>
+        <tr><td>화진포 호수</td><td>Heather Carreiro</td><td>CC BY-SA 4.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>화진포 해변</td><td>칼빈500</td><td>CC BY-SA 3.0</td><td>Wikimedia Commons</td></tr>
+        <tr><td>DMZ박물관(2020년 10월)</td><td>강원지사 모먼트스튜디오(한국관광콘텐츠랩)</td><td>공공누리 제1유형</td><td>한국관광콘텐츠랩 고품질사진</td></tr>
+        <tr><td>화진포의 성(김일성 별장)(2019년 5월)</td><td>테마상품팀 IR 스튜디오(한국관광콘텐츠랩)</td><td>공공누리 제1유형</td><td>한국관광콘텐츠랩 고품질사진</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 고성 통일전망대</footer>
+
+</div>
+</div>
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
+</body>
+</html>
