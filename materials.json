@@ -238,6 +238,13 @@
       "source": "../교육자료/haeundae/haeundae-guide.html"
     },
     {
+      "slug": "gijang",
+      "area": "부산",
+      "title": "기장 해안(해동용궁사·죽성)",
+      "summary": "바닷가 절은 정말 600년 되었나. 해동용궁사 창건 전승과 1930·1974 중창, 드라마 세트로 지은 죽성성당, 임진왜란 죽성리 왜성, 대변항 멸치, 반나절 일정, 영어 용어.",
+      "source": "../교육자료/gijang/gijang-guide.html"
+    },
+    {
       "slug": "gamcheon",
       "area": "부산",
       "title": "감천문화마을",
@@ -320,13 +327,6 @@
       "title": "부산시민공원",
       "summary": "서면(부산진구)의 부산시민공원. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/citizen-park/citizen-park-guide.html"
-    },
-    {
-      "slug": "gijang",
-      "area": "부산 근교",
-      "title": "기장 해안(해동용궁사·죽성)",
-      "summary": "바닷가 절은 정말 600년 되었나. 해동용궁사 창건 전승과 1930·1974 중창, 드라마 세트로 지은 죽성성당, 임진왜란 죽성리 왜성, 대변항 멸치, 반나절 일정, 영어 용어.",
-      "source": "../교육자료/gijang/gijang-guide.html"
     },
     {
       "slug": "tongdosa",
