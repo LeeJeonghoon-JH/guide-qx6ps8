@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="ahopsan-forest">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxh0ewmv">
+<script src="../app/data.js?v=mxh0ewmv" defer></script>
+<script src="../app/app.js?v=mxh0ewmv" defer></script>
+<title>아홉산숲 — 관광가이드 교육자료 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 범어사 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">아홉산숲</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="ahopsan-forest">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">남평 문씨 일가가 9대에 걸쳐 가꾼 이 사유림은, 어떻게 팔리지 않고 닫혔다가 다시 열리며 지금의 대숲과 금강송 숲이 되었을까?</h1>
+  <p class="g-lede">머리 사진에서 사람들이 걷는 넓은 흙길과 길 양쪽의 키 큰 대나무, 그 사이로 들어오는 햇빛을 보자. 사람 키의 몇 배가 되는 대나무가 길을 감싸고 있는데, 길은 잘 다져져 있어 걷기에 어렵지 않아 보인다. 이 숲을 이야기할 때는 ‘자연 그대로의 숲’이라는 말보다 ‘누가 오래 돌보아 온 숲’이라는 말이 더 정확하다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>아홉산숲: 남평 문씨 일가가 9대에 걸쳐 가꾼 부산 기장군의 사유림이다.</span></summary><p>약 52만㎡ 가운데 30만㎡만 개방한다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>입향: 임진왜란 때 문씨 일가가 부산에서 철마면 미동마을로 옮겨 와 숲을 키웠다고 전해진다.</span></summary><p>연도는 1592년과 1600년대로 자료마다 다르다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>폐쇄와 개방: 1990년대 훼손으로 숲을 닫고, 2003년 부분 개방, 2015년 일반 공개로 이어졌다.</span></summary></details></li><li><details><summary><span class="g-num soft">4</span><span>숲의 얼굴: 맹종죽 대숲과 수령 400년이 넘는 금강송 군락이다.</span></summary><p>맹종죽은 중국에서 들여온 종이다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 아홉산숲은 한 집안이 팔지 않고 지켜 온 사유림을 보전을 위해 입장 인원을 제한하며 여는 곳이다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 부산</p>
+  <h1>아홉산숲<small>한 집안이 닫았다가 열어 온 대숲과 금강송 숲</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1400" height="933" alt="키 큰 대나무 사이로 난 넓은 흙길을 걷는 사람들과 위에서 들어오는 햇빛">
+    <figcaption>대나무 사이 흙길을 걷는 사람들. 위에서 햇빛이 내려온다.
+      <span class="credit">사진: 제작 부산광역시 시민사진기자 권기학; 발행 부산광역시 · 공공누리 제1유형 · 2019</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 날짜가 달라 단정하지 말아야 할 내용, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보다. 2026년 12월 10일 기준으로 썼다. 숲의 공식 누리집은 이번 조사에서 열리지 않아, 운영 정보는 기사와 관광 정보 사이트에 의존했다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <figure>
+    <img src="photos/entrance.jpg" width="1400" height="933" loading="lazy" alt="‘아홉산숲’ 글자를 새긴 돌과 돌계단, 나무 대문 쪽으로 이어지는 오르막">
+    <figcaption>‘아홉산숲’이라고 새긴 돌과 돌계단. 계단 위쪽에 나무 대문이 보인다. 이 숲은 공원이 아니라 개인 소유의 숲이어서 문이 있고, 들어가려면 입장 절차를 거친다.
+      <span class="credit">사진: 제작 (주)써머트리; 발행 부산광역시, 부산관광공사 · 공공누리 제1유형 · 2022</span></figcaption>
+  </figure>
+  <p class="col">이 장을 다 읽으면 임진왜란 때의 이주부터 2015년 일반 공개까지의 이야기로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">아홉산숲은 부산 기장군 철마면 미동마을 뒤편에 있는 사유림이다. 남평 문씨 일가가 9대에 걸쳐 가꾼 약 52만㎡(15만 7천여 평)의 숲으로, 이름은 골짜기 아홉 개를 품은 산이라는 뜻의 ‘아홉산’에서 왔다. 숲 안에는 지름이 20cm 가까이 되는 맹종죽 대숲, 수령 400년이 넘는다는 금강송 군락, 해방 뒤에 심은 편백 오솔길과 잣나무 군락이 이어진다. 1990년대에 행락객의 훼손으로 문을 닫았다가 2003년에 학술 탐방 중심으로 부분 개방했고, 2015년에 일반 공개했다.</p>
+  <p class="col">‘관광지’이기 전에 ‘개인 소유의 숲’이라는 점이 이 장소를 설명하는 첫 줄이다. 입장료와 예약, 하루 입장객 제한이 모두 여기서 나온다. 해설도 ‘예쁜 대숲’에서 멈추지 않고 “왜 이 숲이 개발되지 않고 남았나”로 이어 가는 편이 이 장소에 어울린다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>부산 기장군 철마면 미동길 37-1(미동마을, 웅천 일대)</td></tr>
+        <tr><th scope="row">성격</th><td>남평 문씨 일가가 9대에 걸쳐 가꾼 사유림. 약 52만㎡(15만 7천여 평)</td></tr>
+        <tr><th scope="row">개방 면적</th><td>전체 중 약 30만㎡만 개방하고 나머지는 출입을 통제한다</td></tr>
+        <tr><th scope="row">탐방로</th><td>약 3.2km, 약 1시간 30분. 종점은 문씨 종택이던 관미헌</td></tr>
+        <tr><th scope="row">숲 구성</th><td>맹종죽 대숲(만평대숲, 약 1만 평), 금강송 군락, 편백 오솔길, 잣나무 군락</td></tr>
+        <tr><th scope="row">이름</th><td>골짜기 아홉 개를 품은 아홉산</td></tr>
+        <tr><th scope="row">방문객</th><td>연간 약 10만 명(2026년 부산일보 기행)</td></tr>
+        <tr><th scope="row">문의</th><td>051-721-9183, 누리집 www.ahopsan.com(이번 조사에서 열리지 않음)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">이 숲의 역사는 왕조나 건물의 연표가 아니라 ‘누가 숲을 닫고 열었나’의 연표다. 전환점은 네 번이다. 문씨 일가의 입향, 개발제한·상수원보호로 묶인 시기, 1990년대의 훼손과 폐쇄, 2003~2015년의 개방이다. 연도가 자료마다 다른 곳이 여럿이라 표에서 충돌을 표시했다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">입향과 육림</th></tr>
+        <tr><td class="year">1592 또는 1600년대</td><td>남평 문씨 일가가 임진왜란을 피해 부산에서 철마면 웅천 미동마을로 옮겨 오고, 산 주변에서 육림을 시작했다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">일제강점기</td><td>문중이 놋그릇을 내주거나 숨겨 금강송 벌채와 송진 채취를 피했다는 일화가 전해진다. 일화이며 사실 검증은 하지 못했다</td></tr>
+        <tr><td class="year">해방 후</td><td>기존 숲에 편백과 잣나무를 집단으로 심고 임도를 냈다</td></tr>
+        <tr><td class="year">1960~70년대</td><td>맹종죽 평지대밭을 동래 식당의 잔반과 분뇨를 거름으로 키웠다는 증언(단일 출처)</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">묶인 숲, 닫힌 숲</th></tr>
+        <tr><td class="year">1971</td><td>개발제한구역으로 지정되고, 이후 상수원보호구역이 되어 출입이 통제되며 생태가 보전되었다</td></tr>
+        <tr><td class="year">1990년대</td><td>‘테마가 있는 임도’ 정책 뒤 행락객이 대나무·야생난·희귀식물을 훼손하자 문씨 일가가 숲을 닫았다</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">조사와 개방</th></tr>
+        <tr><td class="year">2002 또는 2003</td><td>식생조사에서 식물 529종(멸종위기종 대흥란 포함), 동물 86종을 확인했다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2003</td><td>학술 탐방 중심의 부분 개방 시작</td></tr>
+        <tr><td class="year">2002 또는 2004</td><td>산림청 ‘22세기를 위해 보존해야 할 아름다운 숲’ 선정 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2015. 3.</td><td>일반 공개. 일부 자료는 2016년이라 적는다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2020</td><td>드라마 ‘더 킹: 영원의 군주’ 촬영. 세트로 세운 돌기둥이 남았다</td></tr>
+        <tr><td class="year">2022</td><td>일일 입장객 제한 시작(단일 출처)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note col">
+    <h4>자료마다 다름: 입향 연도와 햇수</h4>
+    <p>부산일보(2026-04-09)는 임진왜란이던 1592년에 부산에서 미동마을로 이주했다고 쓴다. 울산신문은 ‘1600년대’에 정착해 육림을 시작했다고 쓰고, 중소기업뉴스(kbiznews)는 ‘임진왜란 이후’라고 쓴다. 가꿔 온 햇수도 ‘400년 가까이’와 ‘300년 이상’이 함께 보인다. 입향이 1592~1600년대라면 2026년 기준 약 400년이라는 계산은 나오지만 이는 추정이다. 손님에게는 “임진왜란 무렵부터 400년 가까이”라고 말하고 연도는 단정하지 않는다.</p>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 개방 시기와 선정 연도</h4>
+    <p>일반 공개는 2015년 3월이라는 서술이 다수(부산일보, 다음 전재 기행, 경북매일)이고 위키트리만 2016년으로 쓴다. 산림청 선정은 2002년(울산신문)과 2004년(부산일보, kbiznews)으로 갈린다. 식생조사도 2003년(울산신문)과 2002년(다른 기사)으로 다르다. 해설에서는 “2000년대 초”로 묶어 말하는 편이 안전하다.</p>
+  </div>
+
+  <h3 id="s2-1">입향과 육림: 전쟁을 피해 온 집안</h3>
+  <p class="col">남평 문씨 일가는 임진왜란을 피해 부산에서 철마면 웅천의 미동마을로 옮겨 왔고, 마을 뒤 산에 나무를 가꾸기 시작했다. 이후 문중은 이 산을 땅이 아니라 ‘가꾸어 물려줄 숲’으로 다루었다. <strong>무엇이 남았나:</strong> 수령 400년이 넘는 금강송 군락과 종택이던 관미헌. 입향 연도는 자료마다 다르다(위 note).</p>
+
+  <h3 id="s2-2">묶여서 남은 숲: 개발제한과 상수원보호</h3>
+  <p class="col">1971년 개발제한구역으로 지정되고 뒤이어 상수원보호구역이 되면서 이 일대는 개발과 출입이 모두 묶였다. 불편한 규제였지만 결과적으로 숲이 보전되는 데 도움이 되었다고 울산신문은 정리한다. 이 지점이 ‘왜 개발되지 않았나’라는 질문의 절반이다. 나머지 절반은 문중이 땅을 팔지 않았다는 사실이다. <strong>무엇이 남았나:</strong> 개방 면적을 제한하고 나머지를 출입 통제로 두는 지금의 운영 방식.</p>
+
+  <h3 id="s2-3">닫은 숲: 1990년대의 훼손</h3>
+  <p class="col">1990년대에 ‘테마가 있는 임도’ 정책이 나오자 행락객이 몰려와 대나무를 꺾고 야생난과 희귀식물을 캐 갔다. 문씨 일가는 숲을 닫았다. 지금 입장 규칙(식물 훼손과 곤충 채집 금지, 반려동물 불가)은 이때의 경험과 이어서 설명하면 손님이 이해하기 쉽다. <strong>해설의 줄기:</strong> 이 숲은 “지키려고 닫았다가, 관리하며 다시 열었다”는 흐름이다.</p>
+
+  <h3 id="s2-4">다시 연 숲: 부분 개방에서 일반 공개까지</h3>
+  <p class="col">숲은 2003년에 학술 탐방용으로 부분 개방했고 2015년 3월에 일반에 공개했다. 다만 문을 연 뒤에도 전체가 열린 것은 아니다. 개방 면적은 30만㎡로 한정되고, 2022년부터 일일 입장객을 제한한다(경북매일 2025-07, 단일 출처). <strong>지금 무엇이 남았나:</strong> 예약제와 입장료, 입구 한 곳에만 있는 화장실처럼 ‘관광지로서는 불편하지만 숲으로서는 의도된’ 운영.</p>
+
+  <h3 id="s2-5">촬영지가 되다: 2020년 전후</h3>
+  <p class="col">대숲 한가운데의 빈터와 평지대밭은 영화와 드라마 촬영지가 되었다. 2020년 드라마 ‘더 킹: 영원의 군주’에서 맹종죽숲의 돌기둥이 ‘차원의 문’으로 쓰였고, 이 돌기둥은 촬영용 세트로 지금도 남아 포토존이 되었다. 이 이야기는 3절 주제 3에서 자세히 다룬다.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 한 집안이 지킨 숲</h3>
+  <p class="col">사유림이 400년 가까이 한 집안의 손에 남아 있다는 것은 흔한 일이 아니다. 이 숲은 문중이 땅을 팔지 않고 후손에게 물려주는 방식으로 이어졌다. 해설에서는 숲을 지킨 힘을 세 층으로 나누어 말하면 이해가 쉽다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">층</th><th scope="col">내용</th><th scope="col">근거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">집안의 선택</th><td>9대에 걸쳐 땅을 팔지 않고 가꿈. 일제강점기에는 놋그릇을 내주거나 숨겨 금강송을 지켰다는 일화, 한국전쟁과 땔감 채취기에도 피해를 비켜 갔다는 이야기가 전해진다</td><td>울산신문, 부산일보(일화로 읽는다)</td></tr>
+        <tr><th scope="row">제도의 보호</th><td>1971년 개발제한구역, 이후 상수원보호구역. 개발과 출입이 묶여 생태가 남았다</td><td>울산신문</td></tr>
+        <tr><th scope="row">운영의 선택</th><td>1990년대 훼손 뒤 폐쇄, 2003년 부분 개방, 2015년 일반 공개. 개방은 30만㎡로 제한하고 입장 인원을 줄인다</td><td>부산일보, 울산신문, 경북매일</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">관리 원칙은 “최대한 원형 유지”라고 문백섭 아홉산숲 생명공동체 대표가 밝혔다(울산신문). 이 한마디는 손님이 “왜 이렇게 불편하냐”고 물을 때 쓰기 좋다. 화장실이 입구 한 곳뿐이고 벤치와 음수대가 거의 없는 것은 시설을 못 지어서가 아니라 숲에 손을 대지 않으려는 쪽의 선택으로 설명할 수 있다. 다만 이것은 운영 원칙을 해설에 옮긴 말이므로 “그렇게 설명하는 편”이라고 낮추어 말한다.</p>
+  <div class="note col">
+    <h4>문화재가 아니다: 말하지 말아야 할 표현</h4>
+    <p>이 숲을 ‘국가산림문화자산’이나 국가 지정 문화재라고 소개하는 글은 근거를 찾지 못했다. 확인된 것은 산림청의 ‘22세기를 위해 보존해야 할 아름다운 숲’ 선정(2002년 또는 2004년)과, 금강송이 기장군 지정 보호수라는 사실이다. 지정 여부를 묻는 손님에게는 이 두 가지만 말한다.</p>
+  </div>
+
+  <h3 id="s3-2">주제 2. 맹종죽·금강송 숲의 생태</h3>
+  <p class="col">이 숲에서는 서로 다른 세 가지 나무가 서로 다른 시간대를 보여 준다. 400년 넘은 금강송, 100~200년 전에 들어온 맹종죽, 해방 뒤에 심은 편백과 잣나무다. 그래서 같은 길을 걸어도 구간마다 숲의 느낌이 달라진다.</p>
+  <figure>
+    <img src="photos/looking-up.jpg" width="1400" height="933" loading="lazy" alt="아래에서 올려다본, 하늘로 곧게 뻗은 대나무 줄기">
+    <figcaption>숲 바닥에서 올려다본 대나무 줄기. 줄기가 곧게 하늘로 이어진다.
+      <span class="credit">사진: 제작 (주)써머트리; 발행 부산광역시, 부산관광공사 · 공공누리 제1유형 · 2022</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">구성</th><th scope="col">알려진 것</th><th scope="col">주의할 점</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">맹종죽</th><td>키 10~20m, 지름 약 20cm로 대나무 가운데 가장 굵다. 한여름에도 시원한 그늘이 있다고 소개된다 <span class="tag">확인</span></td><td>중국에서 도입한 종이다. 도입 시기는 ‘100여 년 전’과 ‘200년 전’으로 갈린다</td></tr>
+        <tr><th scope="row">구갑죽</th><td>1950년대 말 중국과 일본을 거쳐 들여와 관미헌 정원에 심었다</td><td>울산신문 단일 출처</td></tr>
+        <tr><th scope="row">금강송</th><td>수령 400년이 넘는 군락이며 영남에서는 드물다. 기장군이 지정한 보호수다. 소나무 아래에 누운 주목도 보인다</td><td>보호수 수가 자료마다 다르다(아래 note)</td></tr>
+        <tr><th scope="row">편백·잣나무</th><td>해방 후 조림. 편백 오솔길에서는 피톤치드를 이야기할 수 있다</td><td>피톤치드 효과는 일반 소개 수준으로만 말한다</td></tr>
+        <tr><th scope="row">생물 다양성</th><td>식물 529종(멸종위기종 대흥란 포함), 동물 86종(천연기념물 새홀리기 등)</td><td>조사 연도는 2002년과 2003년으로 다르다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 금강송 보호수와 맹종죽 도입 시기</h4>
+    <p>금강송 보호수는 116그루(kbiznews), 119그루(울산신문), ‘100여 그루’(부산일보)로 갈린다. 손님에게는 “100그루가 넘는 금강송이 보호수로 지정되어 있다”까지만 말한다. 맹종죽은 100여 년 전 중국에서 들여왔다는 소개(브런치, 여행 매체)와 200년 전이라는 소개(부산일보 2026)가 있다. 도입 시기는 단정하지 않고 “중국에서 들여온 대나무”로 말한다.</p>
+  </div>
+  <p class="col">‘맹종 단일 품종 대숲으로 전국 최대급’이라는 소개도 있지만 울산신문 한 곳의 서술이어서 비교 자료가 없다. “전국에서 손꼽히는 큰 대숲이라고 소개된다” 정도로만 쓴다 <span class="tag">확인</span>.</p>
+  <figure>
+    <img src="photos/canopy.jpg" width="1400" height="933" loading="lazy" alt="바로 위로 올려다본 대나무 잎과 줄기, 가운데로 보이는 하늘">
+    <figcaption>바로 위를 올려다본 모습. 대나무 잎과 줄기 사이로 가운데에 하늘이 보인다.
+      <span class="credit">사진: 제작 부산광역시 시민사진기자 권기학; 발행 부산광역시 · 공공누리 제1유형 · 2019</span></figcaption>
+  </figure>
+  <p class="col">대숲 한가운데에는 대가 자라지 않는 둥근 빈터가 있다. 마을에서 굿과 치성을 드리던 굿터로 알려져 있고(울산신문, 부산일보), 영화 촬영도 이 일대에서 이루어졌다. 대나무가 빽빽한 숲 속에 둥글게 비어 있는 자리라는 점이 손님의 눈에도 먼저 들어오는 지점이다. 해설에서는 굿이 이루어지던 마을의 장소라는 사실만 전하고, 빈터가 생긴 이유는 자료에 없으므로 추측하지 않는다.</p>
+  <figure>
+    <img src="photos/pine-bamboo.jpg" width="1400" height="939" loading="lazy" alt="굵은 소나무 줄기들 사이로 난 흙길과 뒤쪽의 대나무, 길을 걷는 사람">
+    <figcaption>굵은 소나무 줄기 사이로 난 흙길과 뒤쪽의 대나무. 소나무 숲과 대숲이 한 길 위에서 만난다. 촬영 연도는 표기되어 있지 않다.
+      <span class="credit">사진: 제작 부산관광 시민사진기자 정해진; 발행 부산광역시 · 공공누리 제1유형</span></figcaption>
+  </figure>
+
+  <h3 id="s3-3">주제 3. 촬영지와 관광의 균형</h3>
+  <p class="col">아홉산숲은 영화와 드라마 촬영지로 자주 소개된다. 손님이 ‘그 장면’을 찾아 걷는 일이 많으므로, 어느 작품이 어디서 찍혔는지를 정리해 두면 해설이 쉽다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">작품</th><th scope="col">알려진 촬영 장면</th><th scope="col">표시</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">드라마 ‘더 킹: 영원의 군주’(2020)</th><td>맹종죽숲의 돌기둥(당간지주)이 ‘차원의 문’으로 쓰였고, 평지대밭에서 말을 달리는 장면을 찍었다. 돌기둥은 드라마 세트다</td><td>kbiznews, 부산일보</td></tr>
+        <tr><th scope="row">영화 ‘군도: 민란의 시대’</th><td>굿터 일대 촬영</td><td>kbiznews, 부산일보</td></tr>
+        <tr><th scope="row">영화 ‘협녀, 칼의 기억’</th><td>굿터 일대 촬영</td><td>kbiznews, 부산일보</td></tr>
+        <tr><th scope="row">영화 ‘대호’</th><td>굿터 일대 촬영. 바람의 길 끝 서낭당은 이 촬영 때 지은 것</td><td>kbiznews, 부산일보</td></tr>
+        <tr><th scope="row">드라마 ‘달의 연인-보보경심 려’</th><td>촬영했다는 소개가 있으나 한 곳(브런치)뿐이다 <span class="tag">확인</span></td><td>블로그 단일 출처</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">여기서 해설이 갈릴 수 있다. 한류 드라마 촬영지로 찾아온 손님에게 ‘포토존이 된 돌기둥은 세트’라는 점을 먼저 알리면 기대와 실제가 맞는다. 서낭당도 오래된 마을 신앙물이 아니라 촬영 때 지은 것이므로 “마을 서낭당”이라고 소개하지 않는다. 반대로 대숲 안의 빈터는 촬영과 상관없이 마을의 굿터였다. ‘진짜’와 ‘세트’를 구분해 말하는 것이 이 곳의 해설에서 신뢰를 얻는 지점이다.</p>
+  <p class="col">균형의 문제도 있다. 주말에는 주차장이 가득 찰 만큼 붐빈다는 소개가 있고(kbiznews 계열), 이는 1990년대에 행락객이 몰려 훼손된 이력과 겹친다. 그래서 지금의 예약제와 입장 제한은 “관광객을 막으려는 제한”이 아니라 “숲이 감당할 수 있는 인원을 지키는 장치”로 설명한다. 연 방문객 약 10만 명이라는 숫자(부산일보 2026)를 함께 쓰면 규모감이 전해진다.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">입구에서 시작해 대숲과 금강송 숲을 지나 종점인 관미헌으로 걷는 순서를 가정했다. 탐방로는 약 3.2km이고 1시간 30분이 걸린다고 소개된다. 구간별 시간과 갈림길, 실제 코스 방향은 현장 안내에 따라 달라질 수 있어 방문 전에 숲에 확인한다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 입구의 돌과 대문</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> ‘아홉산숲’ 글자를 새긴 돌, 돌계단, 계단 위의 나무 대문.</li>
+    <li><strong>이어지는 이야기:</strong> 사유림이어서 입장료와 예약이 있다는 점, 개방 30만㎡에 일일 입장 제한(1절, 2절 ‘다시 연 숲’).</li>
+    <li><strong>다음 자리로:</strong> “이 문은 숲을 막는 문이 아니라 숲을 지키려고 만든 문입니다. 안으로 들어가면 대나무 숲이 바로 시작됩니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 대나무 사이 흙길</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 키 큰 맹종죽 사이로 난 넓은 흙길, 위에서 쏟아지는 햇빛, 올려다본 줄기.</li>
+    <li><strong>이어지는 이야기:</strong> 맹종죽은 중국에서 들여온 대나무이며 지름이 약 20cm에 이른다(3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “이 길 한가운데에 대나무가 자라지 않는 둥근 자리가 있다고 합니다. 마을 사람들이 굿을 하던 곳입니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/path.jpg" width="1400" height="933" loading="lazy" alt="오른쪽의 대나무와 왼쪽의 굵은 나무 사이로 이어지는 내리막 흙길과 걷는 사람">
+    <figcaption>오른쪽 대나무와 왼쪽 굵은 나무 사이로 내려가는 흙길. 길 위에 걷는 사람이 보인다.
+      <span class="credit">사진: 제작 부산광역시 시민사진기자 권기학; 발행 부산광역시 · 공공누리 제1유형 · 2019</span></figcaption>
+  </figure>
+
+  <h3 id="s4-3">③ 굿터와 촬영 자리</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 대숲 가운데의 둥근 빈터, 드라마 세트인 돌기둥(포토존).</li>
+    <li><strong>이어지는 이야기:</strong> 마을 굿터와 영화 촬영, ‘더 킹’의 차원의 문(3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “대숲을 지나면 이번에는 소나무가 서 있는 숲으로 길이 바뀝니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 금강송 군락</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 굵은 소나무 줄기들, 소나무 아래에 누운 주목, 길 뒤로 보이는 대나무.</li>
+    <li><strong>이어지는 이야기:</strong> 수령 400년이 넘는 금강송과 기장군 보호수, 일제강점기 놋그릇 일화(2절, 3절 주제 1·2).</li>
+    <li><strong>다음 자리로:</strong> “소나무 숲 옆으로는 해방 뒤에 심은 편백과 잣나무 숲이 이어집니다. 지금까지는 오래된 숲, 이쪽은 사람이 계획해 심은 숲입니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 편백 오솔길과 평지대밭</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 편백 오솔길과 평지의 대밭(현장에서 확인).</li>
+    <li><strong>이어지는 이야기:</strong> 해방 후의 조림과 임도, 평지대밭을 키운 거름 이야기(2절 연표).</li>
+    <li><strong>다음 자리로:</strong> “길의 끝에 이 집안이 오래 살던 집이 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 관미헌</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 문씨 종택이던 관미헌과 정원의 구갑죽.</li>
+    <li><strong>이어지는 이야기:</strong> 입향부터 9대, 숲을 닫았다가 연 이유(2절).</li>
+    <li><strong>마무리:</strong> “이 숲은 풍경이기 전에 한 집안의 살림이었습니다. 지키려고 닫았고, 관리하며 열었습니다.”</li>
+  </ul>
+  <div class="note col">
+    <h4>장안사로 이어 말하기</h4>
+    <p>같은 기장군에 있는 장안사는 따로 자료가 있다. 아홉산숲에서 장안사로 이어 간다면 “같은 기장군의 산에서 한쪽은 한 집안이 가꾼 숲, 다른 쪽은 절이 지켜 온 가람”이라고 한 줄로 잇는다. 두 곳 사이의 이동 시간과 동선은 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “남평 문씨 일가가 9대에 걸쳐 가꾼 이 사유림은, 어떻게 팔리지 않고 닫혔다가 다시 열리며 지금의 대숲과 금강송 숲이 되었을까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>문씨 일가가 임진왜란 무렵 미동마을로 옮겨 와 숲을 가꾸었고, 땅을 팔지 않고 9대를 이었다. 1971년 개발제한구역과 상수원보호구역으로 묶여 개발이 막혔다. 1990년대에 행락객이 대나무와 희귀식물을 훼손하자 숲을 닫았고, 2003년 부분 개방, 2015년 일반 공개로 다시 열었다. 지금도 30만㎡만 열고 입장 인원을 제한한다. (근거: 2절, 3절 주제 1)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여기는 아홉산숲입니다. 이름은 골짜기 아홉 개를 품은 산이라는 뜻입니다. 공원이 아니라 한 집안의 숲이라는 점이 이곳의 가장 큰 특징입니다. 남평 문씨 일가가 임진왜란 무렵부터 9대에 걸쳐 팔지 않고 가꾸어 왔습니다. 그래서 문이 있고, 입장 인원도 정해져 있습니다. 이 문 안에서 대나무 숲과 400년 넘은 소나무 숲, 그리고 이 숲이 닫혔다 열린 이야기를 들려 드리겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“지금 걷고 계신 이 길은 대나무 숲입니다. 이 대나무는 맹종죽이라고 하는데, 중국에서 들여온 종입니다. 키는 10미터에서 20미터까지 자라고 지름이 20센티미터쯤 되어, 대나무 가운데 가장 굵다고 합니다. 여름에도 이 그늘 아래는 시원하다고 소개됩니다. <span class="tag">줄일 때 생략</span> 언제 들여왔는지는 100여 년 전이라는 이야기와 200년 전이라는 이야기가 함께 있습니다.</p>
+    <p>이 숲은 한 집안의 숲입니다. 남평 문씨 일가가 임진왜란 때 부산에서 이 마을로 옮겨 와 숲을 가꾸기 시작했다고 전해집니다. 9대에 걸쳐 땅을 팔지 않았습니다. <span class="tag">줄일 때 생략</span> 일제강점기에는 놋그릇을 내주거나 숨겨서 소나무 벌채를 피했다는 이야기도 내려옵니다. 이 이야기는 집안에서 전해 온 일화입니다.</p>
+    <p>1971년에 이곳이 개발제한구역이 되고 상수원보호구역도 되면서, 개발과 출입이 묶였습니다. 그 덕분에 숲이 남았다는 평가가 있습니다. 그런데 1990년대에 행락객이 몰려와 대나무를 꺾고 희귀한 식물을 캐 가자 문씨 일가는 숲의 문을 닫았습니다. 2003년에 학술 탐방용으로 먼저 조금 열었고, 2015년에야 일반에 공개했습니다.</p>
+    <p>그래서 지금도 개방하는 면적은 전체의 일부인 30만 제곱미터뿐입니다. <span class="tag">줄일 때 생략</span> 이 숲에서는 식물 529종과 동물 86종이 확인되었고, 멸종위기종인 대흥란도 포함되어 있다고 합니다.</p>
+    <p>대나무 숲을 지나면 소나무 숲이 나옵니다. 수령이 400년을 넘는 금강소나무로, 기장군이 보호수로 지정했습니다. 이 숲의 나무들은 풍경이기 전에 이 집안이 지켜 온 살림이었습니다. 그것을 기억하며 걸어 주세요.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>문화재인가요? 국가가 지정한 곳인가요?</td><td>문화재 지정 근거는 찾지 못했습니다. 산림청이 ‘22세기를 위해 보존해야 할 아름다운 숲’으로 선정했고, 금강송은 기장군 보호수입니다.</td><td>언제 선정됐나요? → 2002년과 2004년으로 자료가 갈린다. “2000년대 초”라고 말한다.</td></tr>
+        <tr><td>왜 입장료를 받고 예약을 받나요?</td><td>개인 소유의 숲이고, 보전을 위해 입장 인원을 제한하기 때문입니다.</td><td>얼마인가요? → 자료마다 5,000원과 8,000원으로 다르다. 6절 note 참고, 방문 전에 확인한다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>어느 드라마와 영화를 찍었나요?</td><td>드라마 ‘더 킹: 영원의 군주’, 영화 ‘군도’, ‘협녀, 칼의 기억’, ‘대호’가 알려져 있습니다.</td><td>그 돌기둥은 진짜 유적인가요? → 드라마 세트로 세운 것이다.</td></tr>
+        <tr><td>대나무는 한국에서 자란 건가요?</td><td>맹종죽은 중국에서 들여온 종입니다.</td><td>언제 들여왔나요? → 100여 년 전과 200년 전이라는 소개가 함께 있어 단정하지 않는다.</td></tr>
+        <tr><td>얼마나 걷나요?</td><td>탐방로는 약 3.2km이고 약 1시간 30분이 걸린다고 소개됩니다.</td><td>가파른가요? → 비교적 평탄하다는 서술이 있으나 구간별 경사는 확인하지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>반려견이나 유모차는요?</td><td>반려동물은 동반할 수 없습니다. 유모차는 반입이 제한된다는 오래된 기사가 있습니다.</td><td>지금도 그런가요? → 현재 규정은 확인하지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>이름은 무슨 뜻인가요?</td><td>골짜기 아홉 개를 품은 산이라는 뜻입니다.</td><td>정말 아홉 개 골짜기를 다 볼 수 있나요? → 개방 면적이 30만㎡로 제한되어 있어 전부를 볼 수는 없다.</td></tr>
+        <tr><td>대숲 가운데 비어 있는 곳은 뭔가요?</td><td>대가 자라지 않는 둥근 빈터로, 마을에서 굿과 치성을 드리던 굿터로 알려져 있습니다.</td><td>왜 비어 있나요? → 이유는 자료에 없다. 모른다고 답한다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">탐방로 전체는 약 1시간 30분이 걸린다고 소개된다. 이를 기준으로 90분 코스를 가정하고, 20분이 줄어 70분만 쓸 수 있는 경우를 함께 준비한다. 지점별 시간은 가정이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 90분(가정)</th><th scope="col">20분 단축, 70분(가정)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤→⑥</td><td>①→②→③→④. 편백 오솔길(⑤)과 관미헌(⑥)은 생략하거나 입구 쪽에서 되돌아온다</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>② 대나무 사이 흙길에서, 이어 ④ 금강송 앞에서</td><td>② 흙길에서 ‘줄일 때 생략’을 뺀 해설을 끝낸다</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>맹종죽 도입 시기, 일제강점기 놋그릇 일화, 식물·동물 종 수, 구갑죽</td></tr>
+        <tr><th scope="row">반드시 남길 이야기</th><td>사유림, 폐쇄와 개방, 금강송</td><td>사유림, 폐쇄와 개방</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">탐방로가 한 방향인지 되돌아올 수 있는지는 확인하지 못했다. 단축 코스가 가능한지 방문 전에 숲에 물어본다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>자연·사진</td><td>② 대나무 사이 흙길, ④ 금강송 군락</td><td>맹종죽의 크기, 올려다본 대나무 줄기, 400년 넘은 소나무와 보호수. 햇빛이 드는 시간대를 고르면 좋다</td></tr>
+        <tr><td>가족</td><td>① 입구, ② 흙길까지</td><td>이름의 뜻(골짜기 아홉 개), 대숲 가운데의 빈터. 아이와 오기엔 3.2km가 길 수 있어 구간을 줄인다. 유모차 규정은 확인한다 <span class="tag">확인 필요</span></td></tr>
+        <tr><td>한류 촬영지 관심</td><td>③ 돌기둥과 굿터 일대</td><td>‘더 킹: 영원의 군주’의 차원의 문, 영화 ‘대호’의 서낭당이 촬영 때 지은 것이라는 점. 세트와 원래 있던 곳을 구분한다</td></tr>
+        <tr><td>체력 약한 손님</td><td>① 입구, ② 흙길</td><td>길이 평탄하다는 서술은 있으나 벤치와 음수대가 거의 없고 화장실이 입구 한 곳뿐이다. 입구 근처만 걷고 돌아오는 방법을 권한다. 구간별 경사는 확인한다 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결</h3>
+  <ul class="col">
+    <li>화장실은 입구 쪽 한 곳뿐이라는 안내가 있다(경북매일). 단체는 입장 전에 화장실을 다녀오도록 안내한다.</li>
+    <li>벤치와 음수대가 거의 없다. 물은 미리 챙기게 하되 주류와 음식물은 반입이 금지된다는 소개가 있어 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>재집결은 입구의 ‘아홉산숲’ 돌 앞을 가정한다. 실제 집결 장소는 숲과 정한다 <span class="tag">확인 필요</span>.</li>
+    <li>단체 숲 해설은 사전 예약제라고 한다(경북매일). 해설사 동반과 가이드 단독 해설이 모두 가능한지는 숲에 문의한다 <span class="tag">확인 필요</span>.</li>
+    <li>우천 시 흙길이 미끄러울 수 있다는 추정은 가능하지만 우천 시 운영 방침은 확인하지 못했다. 비가 예보되면 숲에 전화로 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>대형버스 주차 가능 여부와 규모는 확인하지 못했다. 단체는 사전에 숲에 문의한다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <div class="note col">
+    <h4>자료마다 다름: 입장료·휴무·입장 마감</h4>
+    <p>입장료는 성인 8,000원(경로와 30인 이상 단체 7,000원, 청소년·어린이 5,000원)이라는 안내와 5,000원이라는 안내(경북매일 2025-07, 울산신문 2020)가 함께 있다. 최근 후기는 8,000원이 많다. 휴무는 연중무휴(한국관광공사 정보 전재)와 월요일 휴무(울산신문 2020, 다수 블로그)로 갈린다. 입장 마감은 17:00(관광 정보 사이트, 위키트리)과 16:30(울산신문 2020, 여행 안내 사이트)이다. 2026년 현재 값은 확정하지 못했다. 방문 전에 전화(051-721-9183)나 예약 페이지로 확인한다.</p>
+  </div>
+  <div class="table-wrap col">
+    <table class="facts">
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">관람 시간</th><td>09:00~18:00이 다수. 입장 마감은 16:30 또는 17:00 <span class="tag">확인 필요</span></td><td>숲(051-721-9183)</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">휴무</th><td>연중무휴와 월요일 휴무가 충돌 <span class="tag">확인 필요</span></td><td>숲, 예약 페이지</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">입장료</th><td>성인 8,000원 또는 5,000원으로 충돌 <span class="tag">확인 필요</span></td><td>숲, 예약 페이지</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">예약</th><td>사전 예약된 제한 인원만 입장한다는 소개가 있다. 일일 입장객 제한은 2022년부터라고 한다 <span class="tag">확인 필요</span></td><td>숲, 예약 페이지</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">결제</th><td>신용카드를 쓸 수 없다는 안내(연도 불명) <span class="tag">확인 필요</span></td><td>숲</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">소요 시간</th><td>탐방로 약 3.2km, 약 1시간 30분(1~2시간이라는 안내도 있다)</td><td>부산일보, 위키트리</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">반려동물·반입</th><td>반려동물 동반 불가(경북매일). 유모차·자전거·등산 스틱 반입 제한은 2016년 이후 기사라 현재 유효성을 확인하지 못했다 <span class="tag">확인 필요</span></td><td>숲</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">대중교통</th><td>지하철 1호선 노포역(부산종합버스터미널)에서 기장군 2-3번 마을버스로 환승. 하차 정류장은 ‘웅천’(도보 약 400m)과 ‘미동마을’(도보 5분)로 갈린다. 마을버스 배차 확인 필요 <span class="tag">확인 필요</span></td><td>기장군·마을버스 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">택시·차량</th><td>중앙버스터미널에서 택시 약 20분·1만 원 안팎, 해운대에서 차로 약 30분이라는 소개 <span class="tag">확인 필요</span></td><td>택시 앱, 지도</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">주차</th><td>무료(관광 정보 사이트). 대형버스 주차는 확인 필요 <span class="tag">확인 필요</span></td><td>숲</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">시설</th><td>화장실은 입구 쪽 1곳, 벤치와 음수대 거의 없음(경북매일)</td><td>경북매일</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">문의</th><td>051-721-9183. 누리집 www.ahopsan.com은 이번 조사에서 열리지 않았다 <span class="tag">확인 필요</span></td><td>—</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">확인일 2026-12-10은 자료를 읽은 날이다. 숲 공식 공지를 직접 읽지 못했으므로 위 값은 모두 방문 전에 전화로 다시 확인한다. 장안사 등 다른 일정과 묶을 때는 이동 시간을 지도로 따로 계산한다 <span class="tag">확인 필요</span>.</p>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>아홉산숲</td><td>Ahopsan Forest (Ahopsan-sup = forest)</td></tr>
+        <tr><td>아홉산(골짜기 아홉 개를 품은 산)</td><td>Ahopsan, “mountain of nine valleys” (explanatory gloss)</td></tr>
+        <tr><td>남평 문씨</td><td>Nampyeong Mun clan (Moon 표기도 쓰임)</td></tr>
+        <tr><td>사유림</td><td>Privately owned forest</td></tr>
+        <tr><td>맹종죽</td><td>Moso bamboo (Phyllostachys edulis)</td></tr>
+        <tr><td>금강송</td><td>Geumgang pine · Korean red pine</td></tr>
+        <tr><td>보호수</td><td>Protected tree</td></tr>
+        <tr><td>편백 · 잣나무</td><td>Hinoki cypress · Korean pine</td></tr>
+        <tr><td>굿터</td><td>Gut-teo (shaman ritual site)</td></tr>
+        <tr><td>관미헌</td><td>Gwanmiheon (the Mun family’s former head house)</td></tr>
+        <tr><td>개발제한구역</td><td>Greenbelt (development restriction zone)</td></tr>
+        <tr><td>상수원보호구역</td><td>Water source protection area</td></tr>
+        <tr><td>산림청</td><td>Korea Forest Service</td></tr>
+        <tr><td>입장 제한 · 사전 예약</td><td>Limited admission · Advance reservation</td></tr>
+        <tr><td>촬영지</td><td>Filming location</td></tr>
+        <tr><td>피톤치드</td><td>Phytoncide</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">‘아홉산숲’의 영어 표기는 한국관광공사 영문 안내의 Ahopsan Forest를 따른다. 같은 사이트에 Ahopsansup Forest라는 표기도 있고, 예약 플랫폼에는 다른 표기가 섞여 있다. 맹종죽·금강송·굿터의 영어 표현은 일반 지식이나 설명용 번역으로, 공식 표기를 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 아홉산숲은 어떤 곳이고 왜 입장료와 예약이 있나?</summary>
+    <p>남평 문씨 일가가 9대에 걸쳐 가꾼 약 52만㎡의 사유림이다. 개인 소유이고 보전을 위해 개방 면적(30만㎡)과 입장 인원을 제한하기 때문에 입장료와 예약이 있다. (근거: 1절, 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>2. 이 숲이 개발되지 않고 남은 까닭을 두 가지로 말해 보자.</summary>
+    <p>문중이 땅을 팔지 않고 가꾸었고, 1971년 개발제한구역과 이후 상수원보호구역으로 묶여 개발과 출입이 막혔기 때문이다. (근거: 2절, 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>3. 숲을 닫았다가 연 과정의 연도를 말해 보자.</summary>
+    <p>1990년대 행락객의 훼손으로 폐쇄 → 2003년 학술 탐방용 부분 개방 → 2015년 3월 일반 공개. 일반 공개를 2016년으로 쓴 자료가 하나 있다. (근거: 2절 연표와 note)</p>
+  </details>
+  <details class="col">
+    <summary>4. ‘국가산림문화자산’이냐고 물으면 어떻게 답하나?</summary>
+    <p>지정 근거를 찾지 못했다고 답한다. 확인된 것은 산림청의 ‘22세기를 위해 보존해야 할 아름다운 숲’ 선정(2002년 또는 2004년)과 기장군 지정 금강송 보호수다. (근거: 3절 note, 5절 표)</p>
+  </details>
+  <details class="col">
+    <summary>5. 드라마 속 돌기둥은 원래 있던 유적인가?</summary>
+    <p>아니다. ‘더 킹: 영원의 군주’(2020) 촬영을 위해 세운 세트이며, 지금도 남아 포토존이 되었다. 영화 ‘대호’의 서낭당도 촬영 때 지은 것이다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>6. 맹종죽과 금강송에 대해 자료가 엇갈리는 점은 무엇인가?</summary>
+    <p>맹종죽은 중국에서 들여왔다는 점은 같지만 도입 시기가 100여 년 전과 200년 전으로 갈린다. 금강송 보호수는 116그루, 119그루, 100여 그루로 다르다. 그래서 정확한 숫자는 단정하지 않는다. (근거: 3절 주제 2 note)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문에 <span class="tag">확인</span>으로 표시했다. 숲의 공식 누리집은 인증서 오류로 열리지 않았고, 기장군청·산림청·비짓부산의 직접 페이지는 검색에서 찾지 못했다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>위치, 입장료, 예약, 주차, 문의, 카드 결제 불가</td><td><a href="https://www.ktriptips.com/kor/tourspot/2385686">한국관광공사 정보 전재(ktriptips)</a></td></tr>
+        <tr><td>1592년 이주, 약 52만㎡, 개방·방문객 수, 1990년대 폐쇄, 2003 부분 개방, 2015 일반 공개, 금강송 수령, 촬영지</td><td><a href="https://www.busan.com/view/busan/view.php?code=2026040917162884681">부산일보 기행(2026. 4. 9.)</a> · <a href="https://v.daum.net/v/20260409171942505?f=p">다음 전재</a></td></tr>
+        <tr><td>1600년대 정착, 1971 개발제한구역, 식물 529종·동물 86종, 관미헌, 개방 30만㎡, 맹종죽·구갑죽, 굿터, 관리 원칙</td><td><a href="https://www.ulsanpress.net/news/articleView.html?idxno=361002">울산신문</a></td></tr>
+        <tr><td>이름의 뜻, 금강송 보호수 116그루, 촬영지, 산림청 선정 2004</td><td><a href="http://www.kbiznews.co.kr/news/articleView.html?idxno=70988">중소기업뉴스(kbiznews)</a></td></tr>
+        <tr><td>9대·400년, 개방 시기(2016), 관람 규칙, 입장 마감 17:00</td><td><a href="https://www.wikitree.co.kr/articles/1130862">위키트리</a></td></tr>
+        <tr><td>일일 입장객 제한(2022), 반려동물·화장실, 단체 해설 예약, 3백 년 이상 서술</td><td><a href="https://www.kbmaeil.com/article/20250713500238">경북매일(2025. 7. 13.)</a></td></tr>
+        <tr><td>맹종죽 도입 시기(100여 년 전), 편백·피톤치드, 달의 연인 촬영</td><td><a href="https://brunch.co.kr/@ksd7302/386">브런치 블로그</a></td></tr>
+        <tr><td>영어 표기</td><td><a href="https://www.ktriptips.com/eng/tourspot/2947858">한국관광공사 영문(ktriptips)</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 모두 부산관광아카이브에서 받았고, 공공누리 제1유형(출처 표시) 조건으로 이용한다. 각 사진의 제목과 촬영 연도, 제공처는 아래 표에 표시한다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>대나무숲 길</td><td>제작 부산광역시 시민사진기자 권기학; 발행 부산광역시</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA004926&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>아홉산숲 입구</td><td>제작 (주)써머트리; 발행 부산광역시, 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA002952&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>올려다본 대나무</td><td>제작 (주)써머트리; 발행 부산광역시, 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA002953&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>대나무 숲 지붕</td><td>제작 부산광역시 시민사진기자 권기학; 발행 부산광역시</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA004925&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>소나무와 대나무</td><td>제작 부산관광 시민사진기자 정해진; 발행 부산광역시</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA006519&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>숲길</td><td>제작 부산광역시 시민사진기자 권기학; 발행 부산광역시</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA004890&amp;menuCd=36">부산관광아카이브</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 부산 아홉산숲</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

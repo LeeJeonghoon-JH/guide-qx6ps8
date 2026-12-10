@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="jangansa">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxh0ewmv">
+<script src="../app/data.js?v=mxh0ewmv" defer></script>
+<script src="../app/app.js?v=mxh0ewmv" defer></script>
+<title>장안사 — 관광가이드 교육자료 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 범어사 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">장안사</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="jangansa">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">원효가 673년에 세웠다고 전해지는 장안사에서, 지금 우리가 보는 보물 건물은 정확히 언제의 것이라고 말해야 할까?</h1>
+  <p class="g-lede">머리 사진에서 나무 문틀 너머 팔작지붕의 전각과 그 앞에 선 석탑을 먼저 보자. 이 절을 이야기할 때는 “673년 원효가 세웠다”는 말과 “지금 보이는 건물은 17세기에 다시 지은 것”이라는 말을 따로 떼어 놓는 것이 출발점이다. 사진에서 어느 건물이 보물 대웅전인지는 사진만으로 알 수 없으므로 전각이라고만 부른다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>창건 전승: 673년 원효가 쌍계사로 세웠다고 전한다.</span></summary><p>809년 애장왕 때 장안사로 이름을 바꿨다는 말도 같은 전승이다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>기록의 가장 오래된 층: 대웅전 천장의 17세기 묵서명이다.</span></summary><p>임진왜란(1592) 뒤 기장을 복구한 노력이 적혀 있다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>보물 두 점: 대웅전은 제1771호, 대웅전 안 석조석가여래삼불좌상은 제1824호다.</span></summary><p>응진전 삼존상은 보물이 아니라 부산 유형문화재다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>대웅전 설명은 “17세기 중엽 재건”: 건립 연도는 자료마다 1654·1657·1658로 갈리므로 이렇게 말하면 모두와 맞는다.</span></summary></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 장안사는 원효 창건 전승을 지닌 불광산 계곡의 사찰로, 17세기 중엽 재건된 보물 대웅전과 보물 삼불좌상을 간직한 곳이다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 부산</p>
+  <h1>장안사<small>원효 창건 전승을 품은 불광산 계곡의 보물 사찰</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1400" height="962" alt="나무 문틀 너머로 보이는 팔작지붕 전각과 그 앞의 석탑, 마당에 놓인 국화 화분">
+    <figcaption>나무 문틀 너머로 본 장안사의 전각과 석탑. 마당에는 국화와 화분이 놓여 있다.
+      <span class="credit">사진: 제작 (주)써머트리; 발행 부산광역시, 부산관광공사 · 공공누리 제1유형 · 2020</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 날짜가 달라 단정하지 말아야 할 내용, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 창건 전승과 기록으로 확인되는 사실을 나누어 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">장안사는 부산 기장군 장안읍 불광산(659m) 자락, 장안천이 흐르는 계곡가에 있는 대한불교조계종 사찰이다. 바다를 낀 해동용궁사와 달리 내륙의 산과 계곡을 낀 절이다. 법보신문(2025)에 따르면 경내에는 국가유산 15점이 있고, 그중 보물이 둘이다. 하나는 대웅전(보물 제1771호)이고, 다른 하나는 대웅전 안에 모신 석조석가여래삼불좌상(보물 제1824호)이다. 범어사의 말사로 알려져 있으므로 범어사 자료와 이어서 말할 수 있다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>부산 기장군 장안읍 불광산 자락, 장안천 계곡변. 주소 장안로 482(비짓부산·국가유산포털) <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">소속</th><td>대한불교조계종. 범어사의 말사</td></tr>
+        <tr><th scope="row">창건 전승</th><td>673년(문무왕 13) 원효가 쌍계사로 창건, 809년(애장왕 때) 장안사로 개칭. 둘 다 후대 전승이다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">국가유산</th><td>15점. 보물 2(대웅전 제1771호, 석조석가여래삼불좌상 제1824호), 부산 유형 10, 민속 3</td></tr>
+        <tr><th scope="row">경내 배치</th><td>대웅전 중심, 왼쪽 응진전·오른쪽 명부전, 대웅전 뒤 산신각(대숲), 앞마당 3층석탑</td></tr>
+        <tr><th scope="row">개방</th><td>상시 개방, 무료(비짓부산)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">연표의 연도 가운데 창건과 개칭은 모두 후대에 정리된 전승이고, 사료로 확인되는 가장 오래된 것은 대웅전 천장 묵서명(17세기)이다. 중창 연도는 자료마다 달라 해당 줄에 표시했다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">창건 전승</th></tr>
+        <tr><td class="year">673</td><td>원효가 쌍계사로 창건(문무왕 13). 사료가 아닌 전승이다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">809</td><td>애장왕 때 장안사로 개칭. 보도자료는 “애장왕 대(809)”, 부산관광 안내는 “약 809”라고 쓴다 <span class="tag">확인</span></td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">전란과 재건</th></tr>
+        <tr><td class="year">1592</td><td>임진왜란으로 전소</td></tr>
+        <tr><td class="year">1630·1631·1638</td><td>의월대사 중창(1630 또는 1631), 태의대사 중건(1638). 자료마다 다르다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1654~1658</td><td>대웅전 재건 시기. 1654(대백과), 1657(보도자료·현지 안내문), 1658 복구(논문)로 갈린다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1659</td><td>조각승 녹원이 석조석가여래삼불좌상을 조성. 1703년 금문이 중수·개금</td></tr>
+        <tr><td class="year">1744</td><td>논문은 1592년에 소실된 건물이 1658년 복구, 1744년 재건되었다고 본다</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">근현대와 문화유산 지정</th></tr>
+        <tr><td class="year">1948</td><td>각현이 중수</td></tr>
+        <tr><td class="year">1974 → 1995</td><td>대웅전이 경남 유형문화재 118호로 지정되었다가 부산 기념물 37호로 변경</td></tr>
+        <tr><td class="year">2008</td><td>대웅전 영산회상도 등 부산 유형문화재 지정</td></tr>
+        <tr><td class="year">2012. 8.</td><td>대웅전 보물 제1771호. 정확한 날짜는 자료마다 다르다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2014. 5. 8.</td><td>석조석가여래삼불좌상 보물 제1824호</td></tr>
+        <tr><td class="year">2025. 3.</td><td>울주 산불이 직선 2km까지 접근해 이송 조치가 있었다는 법보신문 보도</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">전환점 1. 창건 전승과 개칭: 673년과 809년</h3>
+  <p class="col">원효가 673년에 쌍계사라는 이름으로 절을 열었고 809년 애장왕 때 장안사로 바뀌었다는 서술은 여러 소개문에 반복된다. 그러나 동시대 사료를 인용한 곳은 확인하지 못했다. <strong>왜 중요한가:</strong> 손님이 “얼마나 오래된 절이냐”고 물을 때 “1300년 넘는 절”이라고만 답하면 전승과 사실이 섞인다. <strong>지금 남은 것:</strong> 이름 ‘쌍계사’가 영어 표기(Ssanggyesa)와 설명에 살아 있고, 원효 이야기는 절 옆 원효이야기숲의 이름으로 이어진다.</p>
+
+  <h3 id="s2-2">전환점 2. 임진왜란의 전소</h3>
+  <p class="col">1592년 임진왜란 때 절이 모두 불탔다는 서술은 부산관광 안내와 한국민족문화대백과에 함께 나온다. 이어 17세기에 중창과 중건이 이어졌다. <strong>무엇이 달라졌나:</strong> 옛 건물은 사라지고 지금 보는 건물은 모두 전쟁 뒤에 새로 올린 것이다. <strong>지금 남은 것:</strong> 대웅전 천장 묵서명이 전쟁 뒤 기장의 복구 노력을 기록하고 있다. 해설의 줄기는 “전란으로 사라진 절을 17세기에 다시 세운 이야기”다.</p>
+
+  <figure>
+    <img src="photos/aerial.jpg" width="1400" height="787" loading="lazy" alt="산에 둘러싸인 골짜기 속에 기와 전각들이 모여 있고 숲이 가을빛으로 물든 모습">
+    <figcaption>산에 둘러싸인 골짜기 안에 기와 전각이 모여 있다. 숲은 가을빛이다. 불광산 자락의 계곡 절이라는 입지를 한눈에 보여 준다.
+      <span class="credit">사진: 제작 (주)써머트리, 이음미디어(주); 발행 부산광역시, 부산관광공사 · 공공누리 제1유형 · 2019</span></figcaption>
+  </figure>
+
+  <h3 id="s2-3">전환점 3. 대웅전 재건과 삼불좌상 조성(1650년대)</h3>
+  <p class="col">대웅전은 17세기 중엽에 재건되었고, 1659년에는 조각승 녹원이 석조석가여래삼불좌상을 만들었다. 건물과 불상이 거의 같은 시기에 다시 갖추어진 셈이다. <strong>지금 남은 것:</strong> 이 두 점이 각각 보물로 지정되어 경내의 중심을 이룬다. 대웅전 건립 연도가 자료마다 다른 점은 3절에서 따로 정리한다.</p>
+
+  <h3 id="s2-4">전환점 4. 보물 지정(2012, 2014)</h3>
+  <p class="col">대웅전은 1974년 경남 유형문화재로 지정된 뒤 1995년 부산 기념물로 바뀌었고, 2012년 8월에 보물 제1771호가 되었다. 석조석가여래삼불좌상은 2014년 5월 8일 보물 제1824호가 되었다. <strong>지금 남은 것:</strong> 경내에 보물이 둘 있다는 사실이 장안사 해설의 가장 확실한 근거다.</p>
+
+  <div class="note col">
+    <h4>자료마다 다름: 창건·중창 연도</h4>
+    <p>창건은 673년(문무왕 13)이 다수이나, 한국민족문화대백과 장안사 항목의 본문에는 “문무왕 16”으로 적혀 673년과 맞지 않는다(원문 오기일 가능성은 추정). 중창은 의월대사가 1630년(보도자료) 또는 1631년(부산관광 안내 등), 태의대사 중건이 1638년으로 서술되는 등 갈린다. 손님에게는 연도를 하나로 박지 말고 “17세기 전반부터 중창과 중건이 이어졌다”고 말한다.</p>
+  </div>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 전각과 문화유산 읽기</h3>
+  <p class="col">대웅전은 정면 3칸·측면 3칸의 팔작지붕 다포식 건물이다. 부산에서 연대가 명확히 규명된 가장 오래된 다포식 건물로 평가된다(문화재청 보도자료, 한국민족문화대백과). 눈여겨볼 곳은 세 가지다. 기둥 위뿐 아니라 기둥 사이까지 놓인 공포, 깊게 나온 처마, 그리고 천연 광물로 입힌 단청이 잘 보존되었다는 점이다. 이 단청은 범어사·통도사·운문사와 견줄 만하다고 평가된다.</p>
+  <figure>
+    <img src="photos/hall-blossom.jpg" width="1400" height="933" loading="lazy" alt="벚꽃 사이로 나무 기둥과 창살이 보이는 전각 한 채">
+    <figcaption>벚꽃 사이에 선 전각 한 채. 나무 기둥과 창살이 보인다. 어느 건물인지는 사진만으로 알 수 없다.
+      <span class="credit">사진: 제작 부산관광공사; 발행 부산관광공사 · 공공누리 제1유형 · 2019</span></figcaption>
+  </figure>
+  <p class="col">대웅전 안에는 본존 석가여래와 약사여래, 아미타여래가 모셔져 있다. 한국민족문화대백과는 오른쪽에 아미타, 왼쪽에 약사라고 쓰는데 이는 바라보는 방향 기준의 차이일 수 있다. 손님에게는 “석가여래를 가운데로 약사·아미타가 양옆에 있다”까지만 말한다.</p>
+
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">자료</th><th scope="col">대웅전 건립·재건 연도</th><th scope="col">성격</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">한국민족문화대백과</th><td>1654년 원종·학능·충묵이 중수하며 대웅전 중건</td><td>백과사전 서술</td></tr>
+        <tr><th scope="row">문화재청 보도자료·현지 안내문</th><td>1657년 새로 지음. 천장 묵서명 4건을 2009년 부산대 조사에서 확인</td><td>묵서명 근거</td></tr>
+        <tr><th scope="row">대웅전 논문 초록</th><td>1658년 복구, 1744년 재건. 공포가 조선 후기 양식이라 후대 변개를 지적</td><td>학술 견해</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 대웅전 건립 연도와 지정일</h4>
+    <p>건립 연도는 1654·1657·1658(복구)+1744(재건)로 갈린다. 손님에게는 “17세기 중엽에 재건했고 이후 수리를 거쳤다”고 말하면 세 자료와 모두 맞는다. 보물 지정일도 2012년 8월 6일(보도자료·한국민족문화대백과), 8월 1일(위키 장안사 항목), 7월 30일(나무위키)로 엇갈린다. 교육자료에서는 “2012년 8월 보물 지정”으로 쓰는 것이 안전하다.</p>
+  </div>
+
+  <h3 id="s3-2">주제 2. 보물과 부산 유형문화재 구분하기</h3>
+  <p class="col">장안사에 오면 ‘석조석가여래삼불좌상’과 ‘석조석가여래삼존상’을 혼동하기 쉽다. 이름이 비슷하지만 서로 다른 문화재다. 보물로 지정된 것은 대웅전 안의 삼불좌상이다. 응진전의 삼존상은 부산 유형문화재다.</p>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">문화재</th><th scope="col">위치</th><th scope="col">지정</th></tr></thead>
+      <tbody>
+        <tr><td>대웅전</td><td>경내 중심</td><td>보물 제1771호</td></tr>
+        <tr><td>석조석가여래삼불좌상</td><td>대웅전 안</td><td>보물 제1824호</td></tr>
+        <tr><td>석조석가여래삼존상(복장물 일괄 제172호)</td><td>응진전</td><td>부산 유형문화재 <span class="tag">확인</span></td></tr>
+        <tr><td>삼존십육나한상(제85호)</td><td>응진전</td><td>부산 유형문화재 <span class="tag">확인</span></td></tr>
+        <tr><td>석조지장시왕상(제86호)</td><td>명부전</td><td>부산 유형문화재 <span class="tag">확인</span></td></tr>
+        <tr><td>영산회상도(제87호), 지장보살도(제89호), 예수시왕생칠재의찬요(제171호)</td><td>—</td><td>부산 유형문화재 <span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">삼불좌상은 석가여래 125cm, 아미타여래 103.5cm, 약사여래 99.3cm로 알려져 있고 항마촉지인을 한 불석(沸石) 불상이다. 1659년 조각승 녹원이 만들었다. 국가유산포털은 불상 3점과 함께 발원문 2점, 중수문 1점, 후령통 1점을 지정 범위로 적는다.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 삼불좌상의 보물 번호</h4>
+    <p>부산 내비게이션 영문 안내(busannavi)는 이 불상을 “보물 제1606호”로 적었으나 법보신문·국가유산포털과 맞지 않는다. 이 자료는 제1824호를 따른다. 같은 안내가 “국보(보물)”처럼 두 용어를 섞어 쓰므로 영어로는 Treasure로 쓰고 National Treasure와 구분한다.</p>
+  </div>
+
+  <h3 id="s3-3">주제 3. 원효 창건 전승과 기록의 차이</h3>
+  <p class="col">창건 전승(673년 원효, 쌍계사)과 개칭(809년)은 여러 소개문에서 같은 말로 되풀이된다. 반면 동시대 사료를 직접 인용한 곳은 확인하지 못했다. 가장 오래된 기록의 층은 대웅전 천장 묵서명이며, 시기는 17세기다. 해설에서는 말투를 나눈다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">내용</th><th scope="col">말하는 방식</th><th scope="col">근거의 성격</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">673년 원효 창건</th><td>“원효가 세웠다고 전해집니다”</td><td>전승, 사료 인용 확인 못 함</td></tr>
+        <tr><th scope="row">809년 장안사로 개칭</th><td>“애장왕 때 지금 이름이 되었다고 합니다”</td><td>전승</td></tr>
+        <tr><th scope="row">임진왜란 전소와 17세기 재건</th><td>“전쟁 뒤에 다시 지었습니다”</td><td>묵서명과 대백과가 뒷받침</td></tr>
+        <tr><th scope="row">보물 지정</th><td>“2012년 대웅전, 2014년 삼불좌상이 보물이 되었습니다”</td><td>국가유산 지정 기록</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">앞마당 3층석탑에 진신사리 7과가 모셔져 있다는 이야기도 전승으로 소개된다. 손님에게는 “그렇게 전해집니다” 형태로만 말한다 <span class="tag">확인</span>.</p>
+
+  <h3 id="s3-4">주제 4. 계곡 절의 사계절</h3>
+  <p class="col">장안사는 장안천이 흐르는 계곡을 끼고 있어 철마다 모습이 다르다. 부산관광 안내가 밝힌 계절 정보는 다음과 같다.</p>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">계절</th><th scope="col">볼 것</th><th scope="col">근거 범위</th></tr></thead>
+      <tbody>
+        <tr><td>봄</td><td>벚꽃. 부산관광 아카이브 키워드에 봄·벚꽃이 있다</td><td>개화 시기와 벚나무 위치는 확인하지 못함 <span class="tag">확인 필요</span></td></tr>
+        <tr><td>여름</td><td>비 온 뒤 수량이 늘어난 계곡에서 물놀이</td><td>비짓부산 계곡 안내</td></tr>
+        <tr><td>가을</td><td>산과 경내의 단풍. 법당 앞에는 높이 2.5m 단풍나무 분재를 옮겨 심었다</td><td>비짓부산, 한국민족문화대백과</td></tr>
+        <tr><td>연중</td><td>절 옆 대나무 숲과 원효이야기숲 길, 나무 데크 산책로</td><td>비짓부산</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/blossom-road.jpg" width="1400" height="933" loading="lazy" alt="벚꽃이 터널처럼 늘어선 길과 난간, 가로등">
+      <figcaption>벚꽃이 터널처럼 늘어선 길. 난간과 가로등이 보인다.
+        <span class="credit">사진: 제작 부산관광공사; 발행 부산관광공사 · 공공누리 제1유형 · 2019</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/blossom-wall.jpg" width="1400" height="933" loading="lazy" alt="벚꽃 아래로 나무 난간이 이어진 길">
+      <figcaption>벚꽃 아래 나무 난간이 이어진 길.
+        <span class="credit">사진: 제작 부산관광공사; 발행 부산관광공사 · 공공누리 제1유형 · 2019</span></figcaption>
+    </figure>
+  </div>
+  <figure>
+    <img src="photos/hillside.jpg" width="1400" height="933" loading="lazy" alt="전각의 지붕 끝 너머로 보이는 봄 산비탈과 벚꽃">
+    <figcaption>전각 지붕 끝 너머로 봄 산비탈과 벚꽃이 보인다.
+      <span class="credit">사진: 제작 부산관광공사; 발행 부산관광공사 · 공공누리 제1유형 · 2019</span></figcaption>
+  </figure>
+  <p class="col">사진 속 벚꽃길이 절 안인지 계곡 진입로인지는 사진 제목만으로 알 수 없다. 손님에게 위치를 안내하기 전에 확인한다 <span class="tag">확인 필요</span>. 같은 계곡 안내 페이지에는 벚꽃 언급이 없어, 벚꽃은 부산관광 아카이브의 사진·키워드 근거로만 말한다. 경내 행사의 한 장면으로는 연등과 탑 둘레를 도는 빛 줄기를 긴 노출로 찍은 사진이 있다.</p>
+  <figure>
+    <img src="photos/lantern-walk.jpg" width="1400" height="1099" loading="lazy" alt="경내 마당의 연등과 탑 둘레를 도는 빛 줄기, 둘러싼 전각">
+    <figcaption>사진 제목은 ‘장안사 연등 탑돌이’다. 마당의 연등과 탑 둘레를 도는 빛 줄기가 긴 노출로 찍혔다.
+      <span class="credit">사진: 제작 입선 김상덕; 발행 부산광역시 · 공공누리 제1유형 · 2019</span></figcaption>
+  </figure>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">동해선 좌천역에서 마을버스로 들어가 계곡 길과 경내를 차례로 보는 순서를 가정했다. 정차 지점의 순서와 시간은 가정이고, 경내 건물 안으로 들어가 볼 수 있는지와 동선은 출장 전에 확인한다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 상장안 정류장 → 절 입구</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 장안천이 흐르는 계곡과 그 곁의 산자락.</li>
+    <li><strong>이어지는 이야기:</strong> 불광산 자락의 계곡 절이라는 입지(1절, 3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “이 계곡을 따라 올라가면 1300년 넘는 이야기를 간직했다는 절이 나옵니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 계곡 데크 산책로와 숲길</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 장안천 곁의 나무 데크 산책로, 절 옆 원효이야기숲의 대나무 길.</li>
+    <li><strong>이어지는 이야기:</strong> 원효 창건 전승(2절 전환점 1, 3절 주제 3). 숲 이름에 원효가 들어간 이유를 전승과 함께 말한다.</li>
+    <li><strong>다음 자리로:</strong> “원효가 세웠다고 전해지는 절이 바로 이 길 끝에 있습니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/forest-path.jpg" width="1400" height="934" loading="lazy" alt="숲 사이로 넓은 흙길이 나 있는 모습">
+    <figcaption>숲 사이로 난 넓은 흙길. 사진 제목은 ‘장안사’이며 길의 정확한 위치는 사진만으로 알 수 없다.
+      <span class="credit">사진: 제작 (주)써머트리; 발행 부산광역시, 부산관광공사 · 공공누리 제1유형 · 2020</span></figcaption>
+  </figure>
+
+  <h3 id="s4-3">③ 경내 앞마당: 석탑과 전각들</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 앞마당의 3층석탑, 정면의 전각, 처마 아래 단청.</li>
+    <li><strong>이어지는 이야기:</strong> 진신사리 봉안 전승(3절 주제 3), 임진왜란 뒤 재건(2절 전환점 2).</li>
+    <li><strong>다음 자리로:</strong> “이 가운데 가장 중심 건물이 보물 대웅전입니다. 지붕과 처마를 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 대웅전 바깥: 공포와 처마, 단청</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 기둥 사이까지 놓인 공포, 깊은 처마, 천연 광물 단청.</li>
+    <li><strong>이어지는 이야기:</strong> 다포식, 17세기 중엽 재건, 연도가 갈리는 이유(3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “안에는 1659년에 만든 석불 세 분이 계십니다.” 내부 관람 가능 여부는 먼저 확인한다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 석조석가여래삼불좌상(대웅전 안)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 석가여래를 가운데로 약사여래와 아미타여래, 항마촉지인.</li>
+    <li><strong>이어지는 이야기:</strong> 1659년 녹원 조성, 보물 제1824호(3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “뒤쪽으로 돌아가면 대숲 아래 산신각이 있고, 양옆에는 응진전과 명부전이 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 응진전·명부전과 산신각(대숲)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 왼쪽 응진전, 오른쪽 명부전, 대웅전 뒤 대숲과 산신각.</li>
+    <li><strong>이어지는 이야기:</strong> 보물이 아닌 부산 유형문화재 구분(3절 주제 2). 응진전 삼존상은 보물이 아니라고 짚는다.</li>
+    <li><strong>마무리:</strong> “원효 이야기는 전해 오는 말이고, 지금 보시는 건물과 불상은 17세기 중엽의 기록이 뒷받침합니다. 이 둘을 구분해서 보시면 이 절이 더 입체적으로 보입니다.”</li>
+  </ul>
+  <div class="note col">
+    <h4>자료마다 다름: 응진전의 영어 표기</h4>
+    <p>비짓부산은 응진전을 Eungjinjeon으로 쓰기도 하고 Ungjinjeon으로도 표기해 서로 다르다. 손님에게 표기를 보여 줄 때는 한 가지로 통일하고, 한글 이름을 함께 말한다.</p>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “원효가 673년에 세웠다고 전해지는 장안사에서, 지금 우리가 보는 보물 건물은 정확히 언제의 것이라고 말해야 할까?”에 1분 동안 소리 내어 답한 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>673년 원효 창건과 809년 개칭은 후대에 정리된 전승이고, 기록으로 확인되는 가장 오래된 층은 대웅전 천장의 17세기 묵서명이다. 임진왜란(1592)에 전소한 뒤 17세기 중엽에 대웅전을 다시 지었으며, 연도는 1654·1657·1658로 자료마다 다르므로 “17세기 중엽 재건, 이후 수리”라고 말한다. 이 대웅전은 2012년 8월 보물 제1771호가 되었고, 안의 석조석가여래삼불좌상은 1659년에 만들어져 2014년 보물 제1824호가 되었다. (근거: 2절, 3절 주제 1·3)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여기가 장안사입니다. 673년 원효 스님이 세웠다고 전해지는 절이에요. 그런데 ‘전해진다’는 말에 주의해 주세요. 지금 보시는 건물과 불상은 임진왜란으로 절이 불탄 뒤 17세기 중엽에 다시 만든 것입니다. 그 건물과 불상이 각각 보물이 되었습니다. 전해 오는 이야기와 기록으로 확인되는 이야기를 나누어 들으시면 이 절이 훨씬 잘 보입니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“장안사는 부산 기장의 불광산 자락, 장안천이 흐르는 계곡에 있는 절입니다. 바닷가의 해동용궁사와는 달리 산과 물을 낀 내륙의 절이죠. <span class="tag">줄일 때 생략</span> 범어사의 말사로 알려져 있습니다.</p>
+    <p>이 절은 673년 원효 스님이 쌍계사라는 이름으로 세웠고, 809년 애장왕 때 장안사로 이름이 바뀌었다고 전해집니다. 다만 이 두 연도는 후대에 정리된 전승이고, 당시 기록을 직접 확인한 곳은 찾지 못했습니다.</p>
+    <p>기록으로 확인되는 가장 오래된 흔적은 대웅전 천장에 남은 17세기의 먹글씨입니다. 임진왜란 때 절이 모두 불탄 뒤, 사람들이 다시 절을 세운 노력이 적혀 있습니다. <span class="tag">줄일 때 생략</span> 대웅전을 언제 지었는지는 자료마다 1654년, 1657년, 1658년으로 조금씩 달라서, 저는 ‘17세기 중엽에 다시 세웠다’고 말씀드립니다.</p>
+    <p>이 대웅전은 2012년 보물 제1771호가 되었습니다. 부산에서 연대가 분명한 다포식 건물로는 가장 오래된 것으로 평가됩니다. 처마 아래 기둥 사이까지 놓인 공포와 천연 광물 단청을 보세요. <span class="tag">줄일 때 생략</span> 범어사, 통도사, 운문사의 단청과 견줄 만하다고 합니다.</p>
+    <p>안에는 1659년에 조각승 녹원이 만든 석조석가여래삼불좌상이 있습니다. 석가여래를 가운데로 약사여래와 아미타여래가 있고, 2014년 보물 제1824호가 되었습니다. 응진전의 삼존상은 보물은 아니고 부산 유형문화재입니다. 전해 오는 이야기와 기록이 확인되는 사실을 나누어 보시면 이 절이 더 입체적으로 보입니다.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>얼마나 오래된 절인가요?</td><td>673년 원효 창건 전승으로 1300년 이상이라고 소개됩니다. 다만 전승입니다.</td><td>그럼 지금 건물도 1300년 된 건가요? → 아니다. 대웅전은 17세기 중엽 재건이다.</td></tr>
+        <tr><td>지금 건물은 언제 것인가요?</td><td>대웅전은 17세기 중엽에 재건되었고 보물입니다.</td><td>정확히 몇 년인가요? → 1654·1657·1658로 자료마다 달라 “17세기 중엽”으로 말한다(3절).</td></tr>
+        <tr><td>입장료가 있나요?</td><td>무료입니다(비짓부산).</td><td>템플스테이는? → 운영 여부를 확인하지 못했다. 템플스테이 누리집에서 직접 조회한다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>해동용궁사와 무엇이 다른가요?</td><td>용궁사는 바닷가 사찰, 장안사는 산과 계곡을 낀 내륙 사찰입니다.</td><td>둘 중 하나만 간다면? → 6절의 관심사별 표로 고른다.</td></tr>
+        <tr><td>같이 갈 만한 곳은?</td><td>절 옆 원효이야기숲 대나무 길이 있고, 아홉산숲은 따로 자료가 있다.</td><td>아홉산숲은 얼마나 먼가요? → 이동 시간은 확인하지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>‘보물’은 영어로 무엇인가요?</td><td>Treasure입니다. National Treasure(국보)와 다릅니다.</td><td>응진전 삼존상도 보물인가요? → 아니다, 부산 유형문화재(3절 주제 2).</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">경내와 계곡을 함께 보는 예정 60분 코스를 가정하고, 40분만 남은 경우를 함께 준비한다. 지점별 시간은 가정이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 60분(가정)</th><th scope="col">20분 단축, 40분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤→⑥</td><td>③→④→⑤. 계곡 데크와 숲길(①②), 응진전·명부전(⑥)은 생략하거나 이동하며 한 마디로 처리</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>③ 앞마당에서 전각을 마주 보고</td><td>③ 앞마당에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>범어사 말사 관계, 건립 연도가 갈리는 이유, 단청 비교, 진신사리 전승, 계절 이야기</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>불교·사찰</td><td>③ 앞마당, ④ 대웅전, ⑤ 삼불좌상</td><td>원효 창건 전승과 기록의 차이, 보물 두 점, 응진전 삼존상과의 구분</td></tr>
+        <tr><td>꽃·단풍 사진</td><td>경내 단풍(가을), 벚꽃(봄, 위치 <span class="tag">확인 필요</span>), 대숲</td><td>계곡 절의 사계절(3절 주제 4). 꽃 시기는 방문 전 확인</td></tr>
+        <tr><td>일본·중화권 손님</td><td>③ 앞마당과 ④ 대웅전 처마·단청</td><td>임진왜란에 전소했다가 재건된 이야기, 건물 이름의 영어·한자 표기를 보여 주며 말한다</td></tr>
+        <tr><td>짧은 일정</td><td>③→④→⑤ 하나로 묶기</td><td>30초 도입과 ‘줄일 때 생략’을 뺀 3분 해설</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천</h3>
+  <ul class="col">
+    <li>대형버스가 들어갈 수 있는지와 주차 요금은 확인하지 못했다. 사전에 절에 전화로 묻는다 <span class="tag">확인 필요</span>.</li>
+    <li>재집결은 경내 앞마당 또는 주차장을 가정으로 두고, 방문 전 현장 구조를 확인해 정한다 <span class="tag">확인 필요</span>.</li>
+    <li>사찰 예절은 공식 안내를 확인하지 못했다. 근거 없는 예절을 이 자료의 사실로 쓰지 않고, 안내문이나 절 측 요청에 따른다 <span class="tag">확인 필요</span>.</li>
+    <li>우천 때 계곡 구간 이용 가능 여부는 확인하지 못했다. 대안은 경내의 건물 처마와 삼불좌상 설명 위주로 줄이는 것이다(가정).</li>
+    <li>손님 중 거동이 불편한 이가 있으면 장애인 화장실·주차·경사로·점자 안내가 있다는 비짓부산 안내를 근거로 문의한다.</li>
+    <li>점심은 인근 식당 Mansujang Garden(장안로 336, 11:00~20:30, 둘째·넷째 화요일 휴무) 같은 곳을 후보로 둔다.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><td>개방·입장료</td><td>상시 개방, 무료</td><td>비짓부산 장안사</td><td>2026-12-10</td></tr>
+        <tr><td>문의</td><td>051-727-2393</td><td>비짓부산 장안사</td><td>2026-12-10</td></tr>
+        <tr><td>교통</td><td>동해선 좌천역 1번 출구 → 기장군 마을버스 9 → 상장안 정류장 → 도보 17~20분(자료마다 17분·20분)</td><td>비짓부산 장안사·계곡 안내</td><td>2026-12-10</td></tr>
+        <tr><td>주차</td><td>장안사 주차장 있음. 소형 약 200대라는 검색 요약이 있으나 원문 확인 못 함. 요금·규모 <span class="tag">확인 필요</span></td><td>비짓부산(있음), 절에 전화</td><td>2026-12-10</td></tr>
+        <tr><td>대형버스 가능 여부</td><td><span class="tag">확인 필요</span></td><td>절에 전화</td><td>2026-12-10</td></tr>
+        <tr><td>장애인 편의</td><td>장애인 화장실·주차·경사로·점자 안내 있음</td><td>비짓부산 장안사</td><td>2026-12-10</td></tr>
+        <tr><td>일반 화장실 위치</td><td><span class="tag">확인 필요</span></td><td>현장 안내판</td><td>2026-12-10</td></tr>
+        <tr><td>템플스테이</td><td>장안사 프로그램과 운영 여부 <span class="tag">확인 필요</span></td><td>템플스테이 누리집</td><td>2026-12-10</td></tr>
+        <tr><td>건물 내부 관람</td><td>시간·가능 여부 <span class="tag">확인 필요</span></td><td>절에 전화</td><td>2026-12-10</td></tr>
+        <tr><td>공식 누리집</td><td>jangansa.kr은 인증서 오류로 열리지 않았다. 최신 공지는 전화로 확인한다 <span class="tag">확인 필요</span></td><td>—</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">2025년 3월 울주 산불이 직선 2km까지 접근해 이송 조치가 있었다는 보도(법보신문)가 있다. 개방 상황은 방문 직전 전화로 확인한다 <span class="tag">확인 필요</span>.</p>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>장안사</td><td>Jangansa Temple</td></tr>
+        <tr><td>대웅전</td><td>Daeungjeon Hall (main Buddha hall)</td></tr>
+        <tr><td>응진전</td><td>Eungjinjeon (Ungjinjeon으로도 표기)</td></tr>
+        <tr><td>명부전</td><td>Myeongbujeon Hall</td></tr>
+        <tr><td>산신각</td><td>Sansingak (mountain spirit shrine)</td></tr>
+        <tr><td>쌍계사(옛 이름)</td><td>Ssanggyesa</td></tr>
+        <tr><td>불광산</td><td>Mt. Bulgwangsan</td></tr>
+        <tr><td>보물 제1771호</td><td>Treasure No. 1771</td></tr>
+        <tr><td>보물 · 국보</td><td>Treasure · National Treasure</td></tr>
+        <tr><td>원효</td><td>Wonhyo</td></tr>
+        <tr><td>석조석가여래삼불좌상</td><td>Stone seated Triad of Buddhas (Sakyamuni, Amitabha, Bhaisajyaguru)</td></tr>
+        <tr><td>부산 유형문화재</td><td>Busan Tangible Cultural Heritage</td></tr>
+        <tr><td>대한불교조계종 · 말사</td><td>Jogye Order of Korean Buddhism · Branch temple</td></tr>
+        <tr><td>템플스테이</td><td>Templestay</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 장안사의 창건 연도와 개칭 연도는 몇 년이고, 왜 단정하지 않는가?</summary>
+    <p>673년 원효가 쌍계사로 창건했고 809년 애장왕 때 장안사로 바뀌었다고 전해진다. 둘 다 후대 전승이며 동시대 사료는 확인하지 못했다. 기록으로 확인되는 가장 오래된 층은 17세기 대웅전 묵서명이다. (근거: 2절, 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>2. 장안사의 보물 두 점은 무엇인가?</summary>
+    <p>대웅전(보물 제1771호)과 대웅전 안의 석조석가여래삼불좌상(보물 제1824호)이다. 응진전 석조석가여래삼존상은 보물이 아니라 부산 유형문화재다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>3. 대웅전은 언제 지어졌다고 말하면 안전한가?</summary>
+    <p>“17세기 중엽에 재건했고 이후 수리를 거쳤다.” 자료는 1654년(대백과), 1657년(보도자료), 1658년 복구와 1744년 재건(논문)으로 갈리지만 이 말이면 모두와 맞는다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>4. 대웅전에서 눈여겨볼 세 가지는?</summary>
+    <p>기둥 사이까지 놓인 공포, 깊은 처마, 잘 보존된 천연 광물 단청이다. 다포식 팔작지붕이며, 부산에서 연대가 분명한 가장 오래된 다포식 건물로 평가된다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>5. 임진왜란 이후 장안사에는 무슨 일이 있었나?</summary>
+    <p>1592년 전소했고 17세기에 중창·중건이 이어졌다. 1659년에는 조각승 녹원이 삼불좌상을 만들었다. 대웅전 천장 묵서명이 전쟁 뒤 복구 노력을 기록한다. (근거: 2절)</p>
+  </details>
+  <details class="col">
+    <summary>6. 해동용궁사와 장안사의 위치 차이를 한 문장으로 말해 보자.</summary>
+    <p>용궁사는 바닷가에 있고, 장안사는 불광산 자락의 장안천 계곡을 낀 내륙 사찰이다. 가을 단풍과 여름 계곡, 대숲이 장안사의 특징이다. (근거: 1절, 3절 주제 4)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문에 <span class="tag">확인</span>으로 표시했다. 위키백과의 ‘장안사’(영문 Jangansa)는 금강산의 다른 절이므로 기장 장안사는 ‘장안사 (기장군)’ 항목을 본다. 공식 누리집 jangansa.kr은 인증서 오류로 열리지 않았고, 국가유산포털의 대웅전 상세 화면은 비어 있었다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">주장</th><th scope="col">출처 링크</th></tr></thead>
+      <tbody>
+        <tr><td>절 개요, 배치, 중수, 법당 앞 단풍 분재, 2008년 지정</td><td><a href="https://encykorea.aks.ac.kr/Article/E0048650">한국민족문화대백과사전 ‘장안사’</a></td></tr>
+        <tr><td>대웅전 구조, 지정일, 내부 불상 배치, 단청</td><td><a href="https://encykorea.aks.ac.kr/Article/E0048653">한국민족문화대백과사전 ‘장안사 대웅전’</a></td></tr>
+        <tr><td>삼불좌상의 크기와 조성(1659 녹원, 1703 중수)</td><td><a href="https://encykorea.aks.ac.kr/Article/E0075365">한국민족문화대백과사전 ‘장안사 석조석가여래삼불좌상’</a></td></tr>
+        <tr><td>삼불좌상 지정 정보(2014. 5. 8.), 발원문·중수문·후령통</td><td><a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?pageNo=1_1_2_0&amp;ccbaCpno=1122118240000">국가유산포털</a></td></tr>
+        <tr><td>창건·개칭 전승, 묵서명 4건, 대웅전 보물 지정 보도(2012. 8. 6.)</td><td><a href="https://www.newswire.co.kr/newsRead.php?no=642569">문화재청 보도자료(뉴스와이어)</a></td></tr>
+        <tr><td>대웅전 건립 시기 논문(1658 복구, 1744 재건)</td><td><a href="https://koreascience.kr/article/JAKO201020733088075.do">KoreaScience 논문 초록</a></td></tr>
+        <tr><td>위치, 상시 개방·무료, 주차, 장애인 편의, 대숲, 문의 전화</td><td><a href="https://www.visitbusan.net/index.do?menuCd=DOM_000000301001001000&amp;uc_seq=425&amp;lang_cd=en">비짓부산 ‘Jangansa Temple’</a></td></tr>
+        <tr><td>계곡, 원효이야기숲, 교통, 여름 물놀이, 인근 식당</td><td><a href="https://visitbusan.net/index.do?lang_cd=en&amp;menuCd=DOM_000000302003001000&amp;uc_seq=1651">비짓부산 ‘장안사계곡’</a></td></tr>
+        <tr><td>봄·벚꽃 키워드</td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA005218">부산관광 아카이브</a></td></tr>
+        <tr><td>국가유산 15점, 보물 번호, 주지, 2025년 산불 대응</td><td><a href="https://www.beopbo.com/news/articleView.html?idxno=328132">법보신문(2025. 3. 26.)</a></td></tr>
+        <tr><td>불광산 659m, 영문 용어(보조 자료, 번호 오류 있음)</td><td><a href="https://www.busannavi.net/en/?p=7171">부산 내비게이션 영문 안내</a></td></tr>
+        <tr><td>지정 번호와 응진전·명부전 문화재(보조 자료)</td><td><a href="https://ko.wikipedia.org/wiki/장안사_(기장군)">위키백과 ‘장안사 (기장군)’</a></td></tr>
+        <tr><td>범어사 말사 소개</td><td><a href="https://xn--ok0b236bp0a.com/place/26251">장소 소개 페이지</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 모두 부산관광아카이브에서 받았고, 공공누리 제1유형으로 제공된 것이다. 각 사진의 제공처와 이용 조건을 아래에 표시한다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>대웅전 앞마당</td><td>제작 (주)써머트리; 발행 부산광역시, 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA003678&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>하늘에서 본 장안사</td><td>제작 (주)써머트리, 이음미디어(주); 발행 부산광역시, 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA004250&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>벚꽃 속 전각</td><td>제작 부산관광공사; 발행 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA005216&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>벚꽃 길</td><td>제작 부산관광공사; 발행 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA005214&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>벚꽃과 담장길</td><td>제작 부산관광공사; 발행 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA005215&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>전각과 산비탈</td><td>제작 부산관광공사; 발행 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA005218&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>연등 탑돌이</td><td>제작 입선 김상덕; 발행 부산광역시</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA004610&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>숲길</td><td>제작 (주)써머트리; 발행 부산광역시, 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA003676&amp;menuCd=36">부산관광아카이브</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 부산 장안사</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

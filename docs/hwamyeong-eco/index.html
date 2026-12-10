@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="hwamyeong-eco">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxh0ewmv">
+<script src="../app/data.js?v=mxh0ewmv" defer></script>
+<script src="../app/app.js?v=mxh0ewmv" defer></script>
+<title>화명생태공원 — 관광가이드 교육자료 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 범어사 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">화명생태공원</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="hwamyeong-eco">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">비닐하우스 약 2,800채가 늘어서 있던 낙동강 둔치는 어떻게 7.7km 수변공원이 되었고, 이 공원에서 ‘생태’라는 이름은 어디까지 맞는 말일까?</h1>
+  <p class="g-lede">머리 사진에서 길 양쪽으로 늘어선 나무의 줄을 먼저 본다. 이 나무길은 공원 안 메타세쿼이아길(동원진교 건너편 1.2km)로 소개되는 곳과 같은 종류의 풍경이다. 다만 사진 제목은 ‘화명생태공원 전경(낮) 1, 가을 공원’이어서 정확히 어느 구간인지는 사진만으로 알 수 없다. 낙동강 둔치에 이런 길이 생겼다는 것 자체가 이 공원 이야기의 출발점이다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>위치와 길이: 낙동강 왼쪽 둔치를 따라 7.74km 이어진 북구의 강변 공원.</span></summary><p>제2낙동강대교에서 대동화명대교까지다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>정비 전 모습: 국가하천 둔치를 비닐하우스 농사가 차지하고 있었다.</span></summary><p>정비 때 약 2,800채를 철거했다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>2007년 착공, 2010년 준공: 4대강 살리기 선도사업으로 총사업비 400억 원 규모.</span></summary><p>2010년 9월 화명지구 둔치 사업이 준공됐다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>2019년 7월: 야외수영장·눈썰매장 운영 중단이 시작됐고 지금도 이어진다.</span></summary><p>자전거 대여도 2026년 5월 1일부터 멈췄다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 화명생태공원은 비닐하우스 농지였던 낙동강 둔치를 정비해 만든, 습지와 꽃길과 체육·레저 시설이 섞인 7.7km 수변공원이다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 부산</p>
+  <h1>화명생태공원<small>비닐하우스 둔치에서 7.7km 수변공원으로</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1400" height="933" alt="단풍이 든 키 큰 나무가 양쪽에 늘어선 공원 길">
+    <figcaption>가을의 화명생태공원. 단풍 든 메타세쿼이아로 보이는 나무가 늘어선 길이다.
+      <span class="credit">사진: 제작 써머트리, 임성환; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2021</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 날짜가 달라 단정하지 말아야 할 내용, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 둔치 정비 과정과 공원의 실제 구성으로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">화명생태공원은 부산 북구 낙동강 왼쪽 둔치를 따라 길게 이어진 강변 공원이다. 구포동 제2낙동강대교에서 금곡동 대동화명대교까지 이어지고, 길이는 7.74km로 안내된다. 부산시 낙동강관리본부가 관리하며, 산책로·습지·꽃밭·체육시설·캠핑장·수상레포츠 시설이 한 선을 따라 놓여 있다. 부산시와 한국관광공사는 이 공원을 ‘낙동강 하구’ 쪽 공원으로 분류하고, 삼락·대저·맥도·을숙도와 함께 ‘낙동강 하구 5개 생태공원’ 가운데 면적이 가장 작은 곳으로 소개한다.</p>
+  <p class="col">이름 때문에 흔히 두 가지가 섞인다. 하나는 <strong>화명수목원</strong>이다. 수목원은 금정산 자락 북구 산성로에 있는 별개 시설이고, 생태공원은 강변 둔치다. 다른 하나는 철새 탐조 장소로서의 이미지인데, 본격적인 탐조는 을숙도 자료에서 다루고 이 공원은 보조적으로만 언급한다(3절 주제 2).</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>낙동강 왼쪽 둔치, 북구 구포동 제2낙동강대교 ~ 금곡동 대동화명대교. 길이 7.74km</td></tr>
+        <tr><th scope="row">관리</th><td>부산시 낙동강관리본부. 관리사무소 051-364-4127</td></tr>
+        <tr><th scope="row">조성</th><td>2007년 7월 착공, 2010년 9월 준공. 개장 시점은 자료마다 다름 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">면적</th><td>관리면적 약 1.4㎢로 안내하는 것이 안전하다. 자료마다 숫자가 다름 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">이용</th><td>공원 입장·주차는 무료로 소개된다 <span class="tag">확인</span>. 체육시설은 일출~일몰. 수영장·캠핑 등 일부는 유료</td></tr>
+        <tr><th scope="row">지금 못 하는 것</th><td>야외수영장·눈썰매장 2019년 7월부터 중단, 자전거 대여 2026년 5월 1일부터 일시 중단(6절)</td></tr>
+        <tr><th scope="row">교통</th><td>도시철도 2호선 화명역·수정역, 3호선 구포역(리버워크 이용). 버스 15, 59, 111, 121</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">강변 둔치 시절</th></tr>
+        <tr><td class="year">조선시대</td><td>감동진 나루터(낙동강 3대 나루터의 하나)가 있었다. 지금은 터만 남았다</td></tr>
+        <tr><td class="year">오랜 기간</td><td>국가하천 둔치에 비닐하우스 농사가 이어짐(관청이 묵인)</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">공원 조성</th></tr>
+        <tr><td class="year">2003. 12.</td><td>부산시가 낙동강 하구 양안 둔치를 4개 지구로 나눠 정비를 시작, 화명지구(약 141만㎡)가 포함됨 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2007. 7.</td><td>착공</td></tr>
+        <tr><td class="year">2009. 6. 4.</td><td>4대강 살리기 선도사업으로 선정. 총사업비 400억 원으로 소개됨 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2009</td><td>비닐하우스 철거, 화명2지구 습지 조성</td></tr>
+        <tr><td class="year">2010. 9. 9.</td><td>화명지구 둔치 사업 준공. 비닐하우스 약 2,800채 철거, 공사 38개월</td></tr>
+        <tr><td class="year">2010. 9. vs 2011</td><td>개장 시점이 엇갈림. 2010년 9월이라는 자료와, 2011년 개장·‘화명강변공원’에서 ‘화명생태공원’으로 명칭 변경이라는 자료가 있음 <span class="tag">확인</span></td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">시설이 덧붙는 시기</th></tr>
+        <tr><td class="year">2012. 7. 9.</td><td>대동화명대교 개통(1.54km, 4차로 사장교)</td></tr>
+        <tr><td class="year">2013</td><td>파크골프장 18홀 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2017. 3. 16.</td><td>자전거 무료 대여가 유료로 전환(삼락·화명·대저·맥도) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2019. 7.</td><td>야외수영장·눈썰매장 임시 휴장 시작. 지금도 중단</td></tr>
+        <tr><td class="year">2022. 5.</td><td>금빛노을브릿지 준공(보행 전용, 약 382~383m) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2026. 5. 1.</td><td>자전거 대여 일시 중단(시설 개선·행정 절차)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">나루터와 비닐하우스: 정비 전의 둔치</h3>
+  <p class="col">북구청 관광코스 자료에 따르면 이 일대에는 조선시대 낙동강 3대 나루터의 하나로 꼽힌 감동진이 있었다. 지금은 터만 남았다. 이후 오랜 기간 국가하천 둔치에는 관청이 묵인한 비닐하우스 농사가 자리 잡았다. <strong>무엇이 남았나:</strong> 나루터 이름은 금빛노을브릿지와 함께 걷는 ‘감동나룻길’ 리버워크의 이름으로 이어진다.</p>
+
+  <h3 id="s2-2">2007~2010: 둔치 정비와 준공</h3>
+  <p class="col">2003년 부산시가 낙동강 하구 양안 둔치를 4개 지구로 나누어 정비하기 시작했고, 화명지구는 2007년 7월 착공했다. 2009년 6월 4대강 살리기 선도사업에 들어가면서 총사업비는 400억 원으로 소개되며, 같은 해 비닐하우스 철거와 습지 조성이 이어졌다. 2010년 9월 9일 화명지구 둔치 사업이 준공되었고 당시 언론은 이를 4대강 사업 첫 준공 사례로 전했다. 철거된 비닐하우스는 약 2,800채, 공사 기간은 38개월이었다. <strong>지금 무엇이 남았나:</strong> 제2낙동강대교 아래 화명2지구 습지, 강변 산책로, 야구·축구·테니스장 같은 체육시설.</p>
+  <p class="col">4대강 사업은 정치적 논쟁이 있었던 사업이다. 해설에서는 평가를 하지 않고 ‘비닐하우스 둔치를 정비해 공원으로 만들었다’는 사실만 말한다.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 개장 시점과 사업비</h4>
+    <p>준공은 2010년 9월로 일치하지만 개장은 2010년 9월(위키·서울신문 보도)과 2011년(부산역사문화대전, 이때 ‘화명강변공원’이 ‘화명생태공원’으로 바뀌었다고 함)으로 갈린다. 사업비도 400억 원(부산역사문화대전)과 착공 전후 보도의 383억 원이 있다. 손님에게는 “2007년에 착공해 2010년에 준공했다”까지만 말하고 개장 연도는 단정하지 않는다.</p>
+  </div>
+
+  <h3 id="s2-3">2012~2022: 다리와 시설이 덧붙다</h3>
+  <p class="col">공원이 문을 연 뒤에도 모양은 계속 바뀌었다. 2012년 7월 대동화명대교가 개통해 공원 북쪽 끝과 김해 대동면이 이어졌고, 파크골프장은 2013년 18홀에서 시작해 늘어났다. 2017년에는 자전거 무료 대여가 유료로 바뀌었고, 2022년에는 구포 쪽에서 공원으로 건너오는 보행 전용 다리 금빛노을브릿지가 준공되었다. <strong>해설의 줄기:</strong> 화명생태공원은 한 번에 완성된 공원이 아니라 준공 뒤에도 시설이 더해지고 빠지는 공원이다.</p>
+
+  <h3 id="s2-4">지금의 전환점: 중단된 시설</h3>
+  <p class="col">2019년 7월부터 야외수영장과 눈썰매장이 임시 휴장에 들어갔고 지금도 재개되지 않았다. 2026년 5월 1일부터는 자전거 대여도 시설 개선과 행정 절차를 이유로 일시 중단되었다. 부산시 영문 안내 페이지처럼 수영장을 시설로 계속 소개하는 자료가 있으므로, 손님이 인터넷에서 본 내용과 다를 수 있다. 안내서에는 ‘운영 중단 중’이라고 쓴다(6절).</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 강변 둔치가 공원이 되기까지</h3>
+  <p class="col">이 공원의 가장 큰 이야기는 ‘농지가 공원이 되었다’는 점이다. 2010년 9월 보도에 따르면 정비 전 둔치에는 비닐하우스 약 2,800채가 늘어서 있었다. 정비는 습지·산책로·데크 같은 친수 공간을 만드는 방식으로 이루어졌고, 2010년 기준 주요 시설로 야구장 2, 테니스장 10, 농구장 10, 축구장 3, 인라인장 1, 선착장 데크 2, 수생식물 관찰 데크 3이 보도되었다. 현재 안내는 11종 38면으로 소개된다 <span class="tag">확인</span>.</p>
+  <figure>
+    <img src="photos/bridge-night.jpg" width="1400" height="934" loading="lazy" alt="밤하늘 아래 불을 밝힌 다리와 원형으로 휘감긴 접근 도로">
+    <figcaption>대동화명대교의 밤 모습. 불을 밝힌 다리와 원형 램프 도로가 저녁 하늘 아래 보인다. 이 사진은 연도가 표기되어 있지 않다.
+      <span class="credit">사진: 제작 입선 조상규; 발행 부산광역시 · 공공누리 제1유형</span></figcaption>
+  </figure>
+  <p class="col">대동화명대교는 화명동과 김해 대동면을 잇는 길이 1.54km의 4차로 사장교로, 2012년 7월 9일 개통했다. 총사업비 1,806억 원이 들었고, 화명과 대동 사이 이동 시간을 약 30분 줄였다는 소개가 있다 <span class="tag">확인</span>. 공원 입장에서는 북쪽 끝의 경계이자 야경 볼거리다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">구분</th><th scope="col">정비 전</th><th scope="col">정비 뒤</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">땅의 쓰임</th><td>국가하천 둔치의 비닐하우스 농사</td><td>수변공원: 산책로·습지·꽃밭·체육시설</td></tr>
+        <tr><th scope="row">대표 공간</th><td>감동진 나루터 터(조선시대)</td><td>화명2지구 습지, 수생식물원, 메타세쿼이아길</td></tr>
+        <tr><th scope="row">관리 주체</th><td>관청이 묵인하던 농사</td><td>부산시 낙동강관리본부</td></tr>
+        <tr><th scope="row">이야기의 성격</th><td>생계형 농사와 철거</td><td>친수 공간과 체육·레저</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">‘이 공원이 자연 생태공원인가’라는 질문에는 솔직하게 답한다. 체육시설 비중이 크고, 생태 성격이 강한 구간은 화명2지구 습지(제2낙동강대교 하단부, 37,544㎡)와 수생식물원(P3 주차장 뒤, 29,871㎡) 같은 일부다. 현재 과제로 생태 보전과 체육시설(파크골프장 확충 등)의 균형이 거론된다 <span class="tag">확인</span>.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 면적과 주소</h4>
+    <p><strong>면적</strong>은 낙동강관리본부·부산역사문화대전·부산시 영문이 관리면적 1.41㎢(약 43만 평)로 쓴다. 2010년 준공 보도의 사업구역은 141만 9천㎡로 비슷하다. 반면 2024년 세계일보는 3.03㎢, 한국관광공사 기사는 약 91만 평으로 쓰는데 집계 기준은 확인하지 못했다. <strong>주소</strong>도 금곡동 1511-3(낙동강관리본부·부산시 영문), 화명동 1718-17 일원(북구청), 화명동 1718번지 일대(부산역사문화대전)로 나뉜다. 공원이 두 동에 걸쳐 길기 때문으로 보이나 근거는 못 찾았다. 안내할 때는 “관리면적 약 1.4㎢, 길이 약 7.7km”로 말한다.</p>
+  </div>
+
+  <h3 id="s3-2">주제 2. 계절 꽃과 억새, 습지의 풍경</h3>
+  <p class="col">이 공원은 계절마다 다른 풍경으로 알려져 있어 사진 안내와 계절 선택이 곧 해설 포인트다. 부산시 영문 안내와 세계일보에 따르면 봄에는 P1 주차장 맞은편 꽃단지에 튤립 약 6.5만~7만 송이(4월 초중순), 여름에는 메타세쿼이아길의 수국, 가을에는 약 3.4만㎡ 규모의 노랑코스모스가 대표 볼거리로 소개된다.</p>
+  <figure>
+    <img src="photos/tulips.jpg" width="1400" height="933" loading="lazy" alt="고가 다리 아래에 흰색과 붉은색 꽃이 한데 모여 핀 꽃밭">
+    <figcaption>고가 다리 아래 흰색과 빨간색 꽃이 모여 핀 꽃밭. 사진 제목은 ‘화명생태공원’이고 꽃 이름은 적혀 있지 않다. 봄꽃 구간의 분위기를 보여 주는 사진으로 쓴다.
+      <span class="credit">사진: 제작 (주)써머트리; 발행 부산광역시, 부산관광공사 · 공공누리 제1유형 · 2022</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">계절</th><th scope="col">볼 것</th><th scope="col">메모</th></tr></thead>
+      <tbody>
+        <tr><td>봄</td><td>튤립 약 6.5만~7만 송이(P1 주차장 맞은편 꽃단지)</td><td>4월 초중순. 개화는 해마다 달라 방문 직전 확인 <span class="tag">확인 필요</span></td></tr>
+        <tr><td>여름</td><td>메타세쿼이아길 수국, 수생식물원의 연꽃단지, 갯버들·갈대</td><td>멸종위기 가시연꽃이 서식한다고 소개됨(한국관광공사 2022년 11월 기준)</td></tr>
+        <tr><td>가을</td><td>노랑코스모스 약 3.4만㎡, 억새, 단풍 든 나무길</td><td>사진 속 댑싸리·억새는 아래 사진 참고</td></tr>
+        <tr><td>겨울</td><td>메타세쿼이아길의 잎 진 풍경, 강변 산책</td><td>공원 자체의 공식 철새 정보는 없음. 본격 탐조는 을숙도</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/kochia.jpg" width="1400" height="933" loading="lazy" alt="붉게 물든 둥근 덤불 여러 포기와 뒤쪽의 버드나무">
+      <figcaption>붉게 물든 댑싸리 덤불(2025년 가을). 뒤로 버드나무가 보인다.
+        <span class="credit">사진: 제작 써머트리, 신경민; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2025</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/reeds.jpg" width="1400" height="934" loading="lazy" alt="해 질 녘 억새 사이로 난 오솔길과 길가의 나무">
+      <figcaption>석양 속 억새밭 사이의 오솔길(2025년). 사진 제목은 수상레포츠타운 억새밭이다.
+        <span class="credit">사진: 제작 써머트리, 신경민; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2025</span></figcaption>
+    </figure>
+  </div>
+  <p class="col">습지와 식물 쪽 이야기는 더 있다. 화명2지구 습지는 2009년 비닐하우스를 철거한 자리에 조성되었고, 수생식물원은 P3 주차장 뒤에 있다. 공원에서는 가시박·단풍잎돼지풀 같은 생태교란종을 제거하는 체험이 6~11월 주말에 열린다고 소개된 적이 있다(2022년 11월 기준) <span class="tag">확인 필요</span>. 철새는 보리·밀밭 13만 5천㎡를 겨울 조류 먹이터로 만들었다는 기사가 있고 여름 개개비, 겨울 고니가 소개되지만 <span class="tag">확인</span>, 낙동강관리본부의 공원 안내에는 화명 철새 정보가 없다. 그러므로 손님이 철새를 물으면 “가능성은 있지만 본격 탐조는 을숙도 쪽이 중심”이라고 을숙도 자료로 이어 준다.</p>
+
+  <h3 id="s3-3">주제 3. 수상레포츠와 캠핑, 보행교</h3>
+  <figure>
+    <img src="photos/water-sports.jpg" width="1400" height="934" loading="lazy" alt="노을 속 강 위에 떠 있는 부잔교와 몇 척의 배">
+    <figcaption>노을 속의 수상레포츠타운 쪽 강. 부잔교와 배가 보인다(2025년).
+      <span class="credit">사진: 제작 써머트리, 신경민; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2025</span></figcaption>
+  </figure>
+  <p class="col">레저 시설은 이 공원의 또 다른 얼굴이다. 수상레포츠타운(강변대로 1629)에서는 수상스키·웨이크보드 강습을 받을 수 있고, 카누 습지 체험도 소개된다. 요트 계류장도 있다. 야영은 화명오토캠핑장이 맡는다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">화명오토캠핑장</th><td>북구 낙동강자전거길 1425, 051-337-2262. 약 30면, 샤워·취사·매점·주차장. 100% 사전예약제</td></tr>
+        <tr><th scope="row">캠핑 요금</th><td>A~E 구역(8m×10m, 6명, 차 1대, 전기 600W) 평일(일~목) 30,000원, 주말(금·토·공휴일 전날) 35,000원, 카라반 1박 +10,000원. 입실 14:00 ~ 다음 날 12:00</td></tr>
+        <tr><th scope="row">캠핑 예약</th><td>매월 5일 오전 9시 이후 다음 달 말일까지 선착순. 운영·휴장 기간 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">수상레포츠</th><td>수상스키·웨이크보드 강습 각 70,000원, 1회 라이딩 27,000원(북구청 소개, 업체 사정에 따라 변동) <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">탐방코스</th><td>1코스 희망숲길 2.9km(도보 약 40분), 2코스 선착장 6km(약 1시간 30분), 3코스 화명2지구 습지 1.9km(약 30분). 자전거 통합 코스 11km</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">보행교는 구포 쪽과 공원을 잇는 연결 고리다. 금빛노을브릿지는 보행 전용 다리로 거북 형상이며 야간 조명이 있고, 한국관광공사 소개로는 무료·연중무휴다. 구포역에서는 감동나룻길 리버워크(320m, 폭 3m, 구포역 쪽 출입 05:00~00:30)를 걸어 다리에 닿는다. 다리 길이는 북구청이 382m, 부산시 보도 일부가 383m로 쓰므로 “약 380m”로 말한다. 구포시장은 별도 자료에서 다루며, 이 공원과는 구포 쪽 보행교로 이어진다고 한 줄만 연결한다.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">구포 쪽에서 보행교로 들어와 습지, 꽃길, 수상레포츠 쪽 강변을 지나 대동화명대교 야경까지 보는 순서를 가정했다. 실제 걷는 시간과 구간 간 거리는 근거를 찾지 못했으므로 출장 전에 지도로 확인한다(<span class="tag">확인 필요</span>). 공원이 7.7km로 길어 전체를 걷는 일정은 현실적이지 않다. 차량으로 구간을 건너뛰거나 한두 구간만 고르는 것을 전제로 했다.</p>
+
+  <h3 id="s4-1">① 구포역 → 감동나룻길 리버워크 → 금빛노을브릿지</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 구포역에서 강 쪽으로 이어지는 보행 전용 통로와 거북 형상의 다리, 야간 조명 장치.</li>
+    <li><strong>이어지는 이야기:</strong> 감동진 나루터와 2022년 금빛노을브릿지 준공(2절), 구포 쪽 연결(3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “다리 건너 구포시장은 다른 시간에 따로 이야기하겠습니다. 오늘은 강변 쪽으로 걸어 내려가 보겠습니다.” 구포시장은 별도 자료를 참고한다.</li>
+  </ul>
+
+  <h3 id="s4-2">② 화명2지구 습지(제2낙동강대교 아래)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 갈대·갯버들 같은 습지 식물과 수변 데크.</li>
+    <li><strong>이어지는 이야기:</strong> 2009년 비닐하우스를 철거한 자리에 만든 37,544㎡ 습지(2절, 3절 주제 1·2). 철새는 보조적으로만 말하고 을숙도로 이어 준다.</li>
+    <li><strong>다음 자리로:</strong> “이 땅은 불과 십수 년 전까지 비닐하우스가 가득했습니다. 이제 꽃이 있는 구간으로 가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 계절 꽃길과 메타세쿼이아길</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 봄에는 꽃단지, 가을에는 코스모스·억새와 단풍 든 나무길. 머리 사진과 같은 풍경이다.</li>
+    <li><strong>이어지는 이야기:</strong> 계절별 볼거리와 사진(3절 주제 2).</li>
+    <li><strong>다음 자리로:</strong> “꽃과 나무가 이 공원의 낮 얼굴이라면, 강 쪽에는 활동적인 얼굴이 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 수상레포츠타운·선착장</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 강 위의 부잔교와 배, 억새밭 사이로 난 오솔길.</li>
+    <li><strong>이어지는 이야기:</strong> 수상스키·웨이크보드·카누, 화명오토캠핑장(3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “해가 질 무렵에는 북쪽 끝의 다리를 보러 가시면 좋습니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 대동화명대교 조망</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 사장교 형태의 다리와 접근 도로, 해질녘 조명.</li>
+    <li><strong>이어지는 이야기:</strong> 2012년 7월 개통, 길이 1.54km(2절, 3절 주제 1).</li>
+    <li><strong>마무리:</strong> “비닐하우스 둔치가 습지와 꽃길, 레저와 야경이 있는 7.7km 공원이 되었습니다. 꽃 구경과 걷기, 물놀이까지 하루로 고를 수 있는 곳이 이 공원입니다. 다만 수영장과 자전거 대여는 지금 하지 못합니다.”</li>
+  </ul>
+  <div class="note col">
+    <h4>공원 접근과 출구 안내</h4>
+    <p>도시철도 2호선 화명역에서 운동장·놀이터 쪽은 대천천길로 도보 약 10분, 수정역에서 야외수영장 쪽은 방송대 옆 지하차도로 도보 약 10분으로 낙동강관리본부가 안내한다. 화명역 출구는 1번 출구 도보 10분, 5번 출구 도보 약 20분(부산시 영문 보도), 6번 출구 등 자료마다 다르다. 어디로 들어가는지에 따라 달라지므로 출구 번호는 단정하지 않고 방문 직전 지도로 확인한다 <span class="tag">확인 필요</span>.</p>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “비닐하우스 약 2,800채가 늘어서 있던 낙동강 둔치는 어떻게 7.7km 수변공원이 되었고, 이 공원에서 ‘생태’라는 이름은 어디까지 맞는 말일까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>낙동강 왼쪽 둔치는 오랫동안 국가하천 위의 비닐하우스 농지였다. 2007년 7월 착공해 2009년 4대강 살리기 선도사업에 들어갔고, 비닐하우스 약 2,800채를 철거하며 2010년 9월 준공했다. 제2낙동강대교 아래 습지(화명2지구)와 수생식물원 같은 생태 구간이 있지만 체육·레저 시설 비중이 커서 ‘전부가 자연 생태’는 아니다. 철새 탐조는 이 공원보다 을숙도가 중심이다. (근거: 2절, 3절 주제 1·2)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여기는 화명생태공원입니다. 낙동강 둔치를 따라 7.7km나 이어진 공원인데요. 지금은 꽃길과 습지, 캠핑장이 있지만 십수 년 전까지 이 땅은 온통 비닐하우스였습니다. 농사짓던 강변이 어떻게 공원이 되었는지, 그리고 ‘생태공원’이라는 이름이 어디까지 맞는 말인지 걸으면서 같이 보겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“이 공원은 낙동강 왼쪽 둔치를 따라 제2낙동강대교에서 대동화명대교까지 약 7.7km 이어집니다. 지금은 산책하는 분과 자전거 타는 분이 많지만, 정비되기 전에는 강가 땅에 비닐하우스 약 2,800채가 늘어서 있었습니다. <span class="tag">줄일 때 생략</span> 조선시대에는 감동진이라는 나루터가 있었다고 하지만 지금은 터만 남았습니다.</p>
+    <p>2007년에 공사를 시작해 2010년 9월에 준공했습니다. 4대강 사업의 하나였고 당시 첫 준공 사례로 보도되었습니다. 비닐하우스를 걷어낸 자리에 습지와 산책로, 꽃밭과 운동장이 들어섰습니다. 그래서 ‘생태공원’이라는 이름이 붙어 있지만, 실제로는 습지 같은 생태 구간과 체육·레저 시설이 함께 있는 공원이라고 보시면 정확합니다.</p>
+    <p>봄이면 튤립 약 6만~7만 송이가 피는 꽃단지가 있고, 가을에는 코스모스와 억새가 풍경을 만듭니다. <span class="tag">줄일 때 생략</span> 강 쪽에는 수상스키와 웨이크보드를 배울 수 있는 수상레포츠타운과 오토캠핑장이 있습니다.</p>
+    <p>한 가지 알려 드릴 점은, 예전에 있던 야외수영장과 눈썰매장이 2019년 7월부터 문을 닫은 상태이고, 자전거 대여도 올해 5월부터 멈췄다는 것입니다. 대신 걷기와 꽃, 강 풍경이 이 공원의 중심입니다. 철새를 보고 싶으시면 다른 날 을숙도로 가시길 권합니다.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>입장료나 주차비가 있나요?</td><td>공원 입장과 주차는 무료로 소개됩니다. 수영장·눈썰매·캠핑 등 일부 시설은 유료입니다.</td><td>지금 수영장은 되나요? → 아니요. 2019년 7월부터 중단 중입니다.</td></tr>
+        <tr><td>자전거를 빌릴 수 있나요?</td><td>2026년 5월 1일부터 대여가 일시 중단되었습니다.</td><td>언제 재개되나요? → 재개 여부는 확인하지 못했다. 낙동강관리본부에 문의 <span class="tag">확인 필요</span></td></tr>
+        <tr><td>철새를 볼 수 있나요?</td><td>겨울 고니 등이 소개된 적은 있지만 공원 자체의 공식 철새 정보는 없습니다. 본격 탐조는 을숙도입니다.</td><td>그럼 이 공원은 뭐가 생태인가요? → 화명2지구 습지와 수생식물원 같은 일부 구간이다.</td></tr>
+        <tr><td>화명수목원과 같은 곳인가요?</td><td>아니요. 수목원은 금정산 자락 북구 산성로의 별개 시설입니다.</td><td>수목원 휴무는? → 월요일 휴원으로 소개되나 이 자료에서 확인하지 못했다 <span class="tag">확인 필요</span></td></tr>
+        <tr><td>언제 가면 꽃이 있나요?</td><td>튤립은 4월 초중순, 수국은 여름, 노랑코스모스는 가을입니다.</td><td>정확한 개화 시기는? → 해마다 다르다. 방문 직전 확인 <span class="tag">확인 필요</span></td></tr>
+        <tr><td>얼마나 크고 얼마나 걷나요?</td><td>길이 7.74km입니다. 탐방코스 1~3코스는 각각 약 30분~1시간 30분 걸립니다.</td><td>전부 걸어야 하나요? → 구간을 골라 걷는다(4절).</td></tr>
+        <tr><td>구포시장과 가깝나요?</td><td>구포 쪽 리버워크와 금빛노을브릿지로 이어집니다. 구포시장은 별도 자료를 참고합니다.</td><td>시장까지 얼마나 걸리나요? → 거리·시간은 확인하지 못했다 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <div class="note col">
+    <h4>먼저 알아둘 것: 지금 운영하지 않는 시설</h4>
+    <p><strong>야외수영장·눈썰매장은 2019년 7월부터 운영 중단 중이다.</strong> 낙동강관리본부 공원이용안내에는 재개 시 요금(수영장 성인 4,000원, 눈썰매장 성인 5,000원 등)이 남아 있지만 실제로는 문을 열지 않는다. 부산시 영문 안내는 수영장을 시설로 계속 소개하므로 손님이 보고 올 수 있다. <strong>자전거 대여도 2026년 5월 1일부터 일시 중단</strong>이다. 일정에 넣지 않고, 손님에게 미리 알린다.</p>
+  </div>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">차량 이동을 뺀 현장 90분을 가정하고, 20분이 줄어 70분이 남은 경우를 함께 준비한다. 지점별 시간은 가정이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 90분(가정)</th><th scope="col">20분 단축, 70분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤</td><td>②→③→④. 구포 쪽 보행교(①)와 야경 조망(⑤)은 생략</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>② 습지 데크에서, 또는 ③ 꽃길에서</td><td>② 습지에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>감동진 나루터, 대동화명대교 상세, 수상레포츠 요금, 구포 연결</td></tr>
+        <tr><th scope="row">대신 남길 것</th><td>계절 꽃 사진 촬영 시간</td><td>비닐하우스에서 공원이 된 한 문장 이야기</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>산책·사진</td><td>③ 계절 꽃길·메타세쿼이아길, ④ 억새 오솔길, 해 질 녘 강변</td><td>계절별 꽃, 단풍 든 나무길, 노을 속 강 풍경</td></tr>
+        <tr><td>가족</td><td>수생식물원, 꽃단지, 습지 데크. 야외수영장·눈썰매장·자전거는 중단</td><td>비닐하우스였던 땅이 공원이 된 이야기, 강변 놀이터·운동장(화명역에서 도보 약 10분) <span class="tag">확인 필요</span></td></tr>
+        <tr><td>레저</td><td>④ 수상레포츠타운, 화명오토캠핑장</td><td>수상스키·웨이크보드 강습, 예약제 캠핑(요금은 3절)</td></tr>
+        <tr><td>짧은 일정</td><td>② 습지 → ③ 꽃길 중 한 곳</td><td>“비닐하우스에서 공원으로” 한 줄. 철새는 을숙도로 연결</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천</h3>
+  <ul class="col">
+    <li>공원이 7.7km로 길어서 하차 지점과 승차 지점을 다르게 잡는 경우가 많다. 대형버스 주차 가능 여부와 주차면 수는 찾지 못했다. 낙동강관리본부(051-310-6011)에 문의한다 <span class="tag">확인 필요</span>.</li>
+    <li>재집결 장소와 시간은 가정이다. 공원 안내판이나 주차장 입구 같은 눈에 띄는 지점을 정하고 방문 전에 현장에서 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>야외 공원이라 비가 오면 걷기가 불편하다. 우천 시에는 짧게 하나만 보거나, 근처 다른 일정으로 바꾼다. 우천 시설 대안은 이 자료에서 확인하지 못했다.</li>
+    <li>화장실은 있는 것으로 소개되지만 위치별 목록은 확인하지 못했다 <span class="tag">확인 필요</span>. 식사는 공원 안 매점·캠핑장 매점 외에는 확인하지 못했다.</li>
+    <li>주의: ‘화명수목원’을 찾는 손님은 별개 시설이므로 위치부터 확인한다.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><td>이용 시간</td><td>체육시설 일출~일몰. 공원 자체는 일출~일몰로 소개됨</td><td>낙동강관리본부 공원이용안내</td><td>2026-12-10</td></tr>
+        <tr><td>입장·주차</td><td>무료로 소개됨. 일부 체육시설(축구장 등)은 사이트 사전예약</td><td>낙동강관리본부 공원이용안내</td><td>2026-12-10</td></tr>
+        <tr><td>야외수영장</td><td><strong>2019년 7월부터 중단.</strong> 재개 시 7~8월 10:00~17:30, 성인 4,000원</td><td>낙동강관리본부 공원이용안내</td><td>2026-12-10</td></tr>
+        <tr><td>눈썰매장</td><td><strong>중단.</strong> 재개 시 12~2월 10:00~17:00, 성인 5,000원</td><td>낙동강관리본부 공원이용안내</td><td>2026-12-10</td></tr>
+        <tr><td>자전거 대여</td><td><strong>2026년 5월 1일부터 일시 중단.</strong> 재개 여부 <span class="tag">확인 필요</span></td><td>낙동강관리본부 공원이용안내</td><td>2026-12-10</td></tr>
+        <tr><td>오토캠핑장</td><td>평일 30,000원, 주말 35,000원, 사전예약 필수. 운영·휴장 기간 <span class="tag">확인 필요</span></td><td>캠핑장 공식 요금 페이지, 북구청</td><td>2026-12-10</td></tr>
+        <tr><td>수상레포츠</td><td>강습·1회 라이딩 요금은 북구청 소개 기준. 업체 사정에 따라 변동 <span class="tag">확인 필요</span></td><td>북구청 관광코스</td><td>2026-12-10</td></tr>
+        <tr><td>대형버스 주차</td><td>가능 여부·주차면 수 <span class="tag">확인 필요</span></td><td>낙동강관리본부 051-310-6011 문의</td><td>2026-12-10</td></tr>
+        <tr><td>교통</td><td>2호선 화명역·수정역 도보 약 10분(구간별), 버스 15·59·111·121. 승용차는 공영주차장</td><td>낙동강관리본부, 한국관광공사</td><td>2026-12-10</td></tr>
+        <tr><td>문의</td><td>관리사무소 051-364-4127, 공원관리팀 051-310-6029</td><td>낙동강관리본부, 북구청</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>화명생태공원</td><td>Hwamyeong Ecological Park (낙동강관리본부 사이트는 Hwamyung 표기도 씀)</td></tr>
+        <tr><td>낙동강</td><td>Nakdong River (Nakdonggang)</td></tr>
+        <tr><td>둔치 · 하천 부지</td><td>Riverside floodplain · River bank land</td></tr>
+        <tr><td>습지</td><td>Wetland</td></tr>
+        <tr><td>수생식물원</td><td>Aquatic plant garden</td></tr>
+        <tr><td>생태교란종</td><td>Invasive species</td></tr>
+        <tr><td>메타세쿼이아길</td><td>Metasequoia road</td></tr>
+        <tr><td>대동화명대교</td><td>Daedong Hwamyeongdaegyo Bridge</td></tr>
+        <tr><td>금빛노을브릿지(보행교)</td><td>Geumbit Noeul Bridge (공식 영문명 확인 필요) · Pedestrian bridge</td></tr>
+        <tr><td>오토캠핑장</td><td>Auto camping site (공식 영문명 확인 필요)</td></tr>
+        <tr><td>수상레포츠 · 웨이크보드</td><td>Water sports · Wakeboarding</td></tr>
+        <tr><td>파크골프장</td><td>Park golf course</td></tr>
+        <tr><td>4대강 살리기 사업</td><td>Four Major Rivers Restoration Project</td></tr>
+        <tr><td>화명수목원(별개 시설)</td><td>Hwamyeong Arboretum</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 화명생태공원은 어디에 있고 길이는 얼마인가?</summary>
+    <p>낙동강 왼쪽 둔치, 북구 구포동 제2낙동강대교에서 금곡동 대동화명대교까지 약 7.74km다. 낙동강관리본부가 관리한다. (근거: 1절)</p>
+  </details>
+  <details class="col">
+    <summary>2. 정비 전 이 둔치는 어떤 모습이었고, 언제 착공·준공했나?</summary>
+    <p>국가하천 둔치에 비닐하우스 약 2,800채가 있었다. 2007년 7월 착공해 2010년 9월 준공했다. 개장 시점은 자료마다 달라 단정하지 않는다. (근거: 2절)</p>
+  </details>
+  <details class="col">
+    <summary>3. ‘생태공원’이라는 이름은 어디까지 맞는 말인가?</summary>
+    <p>화명2지구 습지(37,544㎡)와 수생식물원(29,871㎡) 같은 구간은 생태 성격이 강하다. 그러나 야구·축구·테니스장 같은 체육시설과 캠핑·수상레포츠 비중이 커서 공원 전체가 자연 생태 지역은 아니다. (근거: 3절 주제 1·3)</p>
+  </details>
+  <details class="col">
+    <summary>4. 지금 이용할 수 없는 시설 두 가지와 시기는?</summary>
+    <p>야외수영장과 눈썰매장은 2019년 7월부터 운영 중단이고, 자전거 대여는 2026년 5월 1일부터 일시 중단이다. (근거: 2절, 6절)</p>
+  </details>
+  <details class="col">
+    <summary>5. 철새를 물으면 어떻게 답하나? 화명수목원과는 어떻게 구분하나?</summary>
+    <p>겨울 고니 등이 소개된 적은 있어도 공원의 공식 철새 정보는 없어서 본격 탐조는 을숙도로 연결한다. 화명수목원은 금정산 자락 북구 산성로에 있는 별개 시설이고, 생태공원은 강변 둔치다. (근거: 1절, 3절 주제 2, 5절)</p>
+  </details>
+  <details class="col">
+    <summary>6. 구포 쪽에서 공원으로 들어오는 보행 시설 두 가지는?</summary>
+    <p>구포역에서 이어지는 감동나룻길 리버워크(320m)와 금빛노을브릿지(약 380m, 보행 전용)다. 구포시장은 별도 자료를 참고한다. (근거: 3절 주제 3)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문에 <span class="tag">확인</span>으로 표시했다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>공원 위치·길이·면적, 습지(화명2지구)</td><td><a href="https://www.busan.go.kr/nakdong/hwamyungpark01">낙동강관리본부 화명생태공원 안내</a></td></tr>
+        <tr><td>이용 안내, 운영 중단(수영장·눈썰매장·자전거 대여), 교통, 문의</td><td><a href="https://www.busan.go.kr/nakdong/hwamyungpark02">낙동강관리본부 공원이용안내</a></td></tr>
+        <tr><td>수생식물원, 탐방코스</td><td><a href="https://www.busan.go.kr/nakdong/hwamyungpark03">낙동강관리본부 즐기기</a></td></tr>
+        <tr><td>착공·사업 선정·사업비, 명칭 변경, 주소</td><td><a href="https://busan.grandculture.net/Contents/Contents?dataType=01&amp;contents_id=GC04213588">부산역사문화대전</a></td></tr>
+        <tr><td>비닐하우스 약 2,800채 철거, 2010년 9월 준공, 시설 수</td><td><a href="https://m.go.seoul.co.kr/news/2010/09/10/20100910008007">서울신문(2010. 9. 10.)</a></td></tr>
+        <tr><td>하구 5개 공원 중 가장 작음, 면적 3.03㎢, 메타세쿼이아길</td><td><a href="https://www.segye.com/newsView/20241106525068">세계일보(2024. 11. 6.)</a></td></tr>
+        <tr><td>식물·생태교란종·철새, 수상레포츠 체험, 금빛노을브릿지</td><td><a href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=38227466-e9a0-486c-8564-85e43a480449">한국관광공사 화명생태공원(2022. 11. 기준)</a></td></tr>
+        <tr><td>영문 명칭, 꽃단지, 대동화명대교, 화장실</td><td><a href="https://www.busan.go.kr/eng/park07">부산시 영문 화명생태공원</a> · <a href="https://www.busan.go.kr/eng/bsnews01/799015">대동화명대교 개통</a> · <a href="https://www.busan.go.kr/eng/bsnews01/1677065">화명역 출구 안내 보도</a></td></tr>
+        <tr><td>감동진 나루터, 리버워크, 금빛노을브릿지 제원, 캠핑장 예약, 수상레포츠 요금</td><td><a href="https://www.bsbukgu.go.kr/tour/index.bsbukgu?menuCd=DOM_000000403003000000">북구청 화명생태공원 관광코스</a> · <a href="https://www.bsbukgu.go.kr/tour/index.bsbukgu?menuCd=DOM_000000404001000000">북구청 화명오토캠핑장</a></td></tr>
+        <tr><td>캠핑장 요금·입퇴실</td><td><a href="https://hwamyungcamping.com/reservation/rates">화명오토캠핑장 공식 요금</a></td></tr>
+        <tr><td>낙동강하구 겨울철새 일반</td><td><a href="https://www.busan.go.kr/wetland/ndebirds">부산시 낙동강하구 철새 안내</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 모두 부산관광아카이브에서 받았고, 공공누리 제1유형(출처 표시) 조건으로 이용한다. 각 사진의 작가와 조건을 아래에 표시한다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>가을 화명생태공원</td><td>제작 써머트리, 임성환; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA007640&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>화명대교 야경</td><td>제작 입선 조상규; 발행 부산광역시</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA003515&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>꽃밭과 다리</td><td>제작 (주)써머트리; 발행 부산광역시, 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA002881&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>댑싸리 밭</td><td>제작 써머트리, 신경민; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA018218&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>억새밭</td><td>제작 써머트리, 신경민; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA018237&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>수상레포츠타운</td><td>제작 써머트리, 신경민; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA018235&amp;menuCd=36">부산관광아카이브</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 부산 화명생태공원</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="cheongsapo">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxh0ewmv">
+<script src="../app/data.js?v=mxh0ewmv" defer></script>
+<script src="../app/app.js?v=mxh0ewmv" defer></script>
+<title>청사포 — 관광가이드 교육자료 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 범어사 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">청사포</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="cheongsapo">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">작은 어항 마을의 이름에는 왜 ‘푸른 뱀’이 숨어 있고, 바다에서 들어오는 배는 방파제 끝의 빨간 등대와 흰 등대를 어떻게 읽을까?</h1>
+  <p class="g-lede">머리 사진 한가운데, 앞바다에 마주 선 빨간 등대와 흰 등대다. 두 등대의 색이 다르다는 것, 그리고 사진 뒤쪽으로 이어지는 방파제 길 끝에 이 작은 마을의 모든 이야기가 모여 있다는 것을 먼저 눈에 담는다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>청사포: 본래 ‘푸른 뱀의 포구’(靑蛇浦)였다.</span></summary><p>지금은 푸른 모래의 포구(靑沙浦)로 적는다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>망부송 전설: 돌아오지 않는 남편을 기다린 아내를 용왕이 보낸 푸른 뱀이 이끌었다는 이야기다.</span></summary><p>포구 바로 옆에 소나무와 사당이 남아 있다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>쌍둥이 등대: 붉은 등대와 흰 등대가 마주 선다.</span></summary><p>뭍에서 보면 흰 등대가 오른쪽, 붉은 등대가 왼쪽이다.</p></details></li><li><details><summary><span class="g-num soft">4</span><span>1972년 청사포항이 지방 어항으로 지정되었다.</span></summary><p>1970년대부터 횟집이 늘었다.</p></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 청사포는 푸른 뱀 전설과 쌍둥이 등대, 해녀와 횟집이 한 화면에 들어오는 해운대·송정 사이의 작은 어항 마을이다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 부산</p>
+  <h1>청사포<small>푸른 뱀의 전설과 쌍둥이 등대가 있는 작은 어항 마을</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1400" height="933" alt="방파제 길을 걷는 두 사람과 앞바다에 선 빨간 등대, 흰 등대">
+    <figcaption>방파제 길을 걷는 사람들 앞바다에 빨간 등대와 흰 등대가 서 있다. 사진 제목은 ‘해운대해변열차’이지만 사진 속에 해변열차는 보이지 않는다.
+      <span class="credit">사진: 제작 (주)써머트리; 발행 부산광역시, 부산관광공사 · 공공누리 제1유형 · 2020</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 날짜가 달라 단정하지 말아야 할 내용, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <figure>
+    <img src="photos/red-lighthouse.jpg" width="561" height="750" loading="lazy" alt="노을빛 하늘 아래 방파제 끝에 선 빨간 등대">
+    <figcaption>노을빛 하늘 아래 방파제 끝의 빨간 등대. 사진 제목은 ‘청사포등대’이고 2023년 관광사진 콘테스트 입선작이다.
+      <span class="credit">사진: 제작 모바일 부문 입선 배지원; 발행 부산광역시, 부산관광공사 · 공공누리 제1유형 · 2023</span></figcaption>
+  </figure>
+  <p class="col">이 장을 다 읽으면 전설과 항로표지 두 가지로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">청사포는 부산 해운대구 중동에 있는 작은 포구다. 부산시 누리집은 “해운대와 송정 사이에 있는 포구”로 소개하고, 갯바위 해안과 모래, 뒤편 소나무 숲, 앞바다 생선이 맛있어 횟집이 많다는 점을 든다. 한국관광공사 자료에 따르면 해운대와 송정 사이의 포구는 미포·청사포·구덕포 세 곳이다. 이 가운데 청사포는 지금도 어선이 드나드는 지방 어항(1972년 지정)이고, 마을 앞에는 쌍둥이 등대로 불리는 두 방파제 등대가 서 있다.</p>
+  <p class="col">이 자료의 무게중심은 ‘마을 이야기’에 둔다. 해변열차·스카이캡슐을 아우르는 블루라인파크와 다릿돌전망대의 개장 경위는 해운대 자료에서 이미 다루었으므로 여기서는 청사포 쪽에서 본 모습만 짧게 잇는다. 인접한 송정 해변은 별도 자료가 있다. 청사포는 두 곳 사이에서 어촌의 얼굴을 지키고 있는 마을로 읽으면 된다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>부산 해운대구 중동. 해운대(미포)와 송정 사이의 포구. 해변열차 청사포 정거장 주소는 청사포로 116</td></tr>
+        <tr><th scope="row">성격</th><td>지방 어항(1972년 지정). 선착장에 어선이 정박하고 횟집·조개구이집이 모인 도심형 어촌</td></tr>
+        <tr><th scope="row">이름</th><td>본래 靑蛇浦(푸른 뱀의 포구), 지금은 청사포(靑沙浦 또는 靑砂浦) <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">볼거리</th><td>쌍둥이 등대(청사포어항 남·북 방파제등대), 망부송과 전설, 다릿돌전망대, 해변 철길</td></tr>
+        <tr><th scope="row">이용</th><td>한국관광공사 안내에 따르면 상시 개방·연중무휴·무료. 다릿돌전망대 운영시간은 자료마다 다르다 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">마을의 바탕</th></tr>
+        <tr><td class="year">약 1만 5천 년 전</td><td>청사포 구석기 유적. 1980년대 말 부산박물관 지표조사에서 석기를 수습해 후기 구석기로 확인했고, 2021년 한국문물연구원 발굴에서 100여 점이 나왔다. 부산에서 처음 확인된 구석기 유적이다</td></tr>
+        <tr><td class="year">연대 미상</td><td>본래 이름 靑蛇浦. 푸른 뱀(구렁이) 전설에서 유래했다</td></tr>
+        <tr><td class="year">1920년경</td><td>표기가 靑蛇에서 靑沙로 바뀌었다고 한다. 연도의 근거는 한 곳뿐이다 <span class="tag">확인</span></td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">어항으로 자리 잡다</th></tr>
+        <tr><td class="year">1959</td><td>사라호 태풍. 붉은 등대 쪽 방파제는 이 태풍 뒤에 지었다는 서술이 있다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1970년대</td><td>신선한 횟감 공급이 안정되며 횟집이 늘었다</td></tr>
+        <tr><td class="year">1972</td><td>청사포항 지방 어항 지정</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">관광 마을로</th></tr>
+        <tr><td class="year">2008</td><td>쌍둥이 등대가 세워졌다는 서술이 있다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2013~</td><td>해운대구 ‘도심형 어촌마을 청사포 스토리텔링’ 사업. 주민 창작 지원이 이어졌다</td></tr>
+        <tr><td class="year">2016</td><td>해녀 구술집 ‘청사포 숨비소리’ 발간, 해녀 사진전, 마을축제가 계획되었다(계획 보도 기준)</td></tr>
+        <tr><td class="year">2017. 9.</td><td>청사포 다릿돌전망대 개장. 일자는 자료마다 다르다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2020. 10. 7.</td><td>해운대 해변열차 개통(블루라인파크 개장)이라고 소개된다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2021. 2.</td><td>스카이캡슐 개통이라고 소개된다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2024. 7.</td><td>다릿돌전망대를 191m U자형으로 확장하고 해월전망대(137m)를 새로 열었다. 공사비 207억 원, 준공식은 26일</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">이름이 두 번 바뀌다: 靑蛇에서 靑沙로</h3>
+  <p class="col">부산시 자료는 청사포의 원래 이름이 靑蛇浦, 곧 푸른 뱀의 포구였다고 설명한다. 1920년경 ‘蛇’ 자가 ‘沙’ 자로 바뀌면서 “바닷물이 맑고 모래가 푸르다”는 뜻의 이름이 되었다는 것이다. 한국관광공사는 마을 지명에 뱀이 들어가는 것을 꺼려 바뀌었다고 설명한다. <strong>무엇이 달라졌나:</strong> 뱀의 포구가 모래의 포구가 되었다. <strong>지금 남은 것:</strong> 한글 발음은 같아 이름에서는 뱀이 보이지 않지만, 전설과 마을 이야기 속에는 푸른 뱀이 그대로 남았다.</p>
+
+  <h3 id="s2-2">어항에서 횟집 마을로: 1970년대</h3>
+  <p class="col">부산역사문화대전에 따르면 1970년대에 신선한 횟감 공급이 안정되면서 청사포에 횟집이 늘었고, 1972년에 청사포항이 지방 어항으로 지정되었다. 어촌이 어업만으로 살던 시기에서 ‘고기를 잡아 그 자리에서 파는’ 시기로 넘어간 것이다. <strong>지금 남은 것:</strong> 대부분 청사포 토박이가 운영하는 횟집과 조개구이집, 선착장의 어선.</p>
+
+  <h3 id="s2-3">도심형 어촌의 이야기 만들기: 2013년 이후</h3>
+  <p class="col">해운대구는 2013년부터 ‘도심형 어촌마을 청사포 스토리텔링’ 사업을 이어 가며 주민의 창작을 지원했다. 2016년에는 해녀 구술집 ‘청사포 숨비소리’ 발간과 해녀 사진전, 마을축제가 계획되었다(계획 보도 기준이며 실제 발간 여부는 확인하지 못했다). <strong>해설의 줄기:</strong> 청사포는 개발 대신 ‘어촌 이야기’를 자원으로 삼은 마을이다.</p>
+
+  <h3 id="s2-4">철길과 전망대: 2017년 이후</h3>
+  <p class="col">2017년 9월 폐선 구간 위에 다릿돌전망대가 문을 열었고, 2020년 해변열차가 개통하면서 청사포는 해운대와 송정을 잇는 길의 중간 정거장이 되었다. 2024년에는 전망대가 191m로 늘어나고 해월전망대가 더해졌다. 개장 경위와 블루라인파크 전체는 해운대 자료에서 다루므로 여기서는 연도만 쓴다. <strong>지금 남은 것:</strong> 마을 앞 바다 위로 길게 뻗은 전망대와 마을 안 정거장.</p>
+  <div class="note col">
+    <h4>자료마다 다름: 다릿돌전망대 개장일</h4>
+    <p>VisitKorea 영문은 2017년 9월 17일, 한국관광공사 국문은 2017년 8월 17일, 부산시 영문은 2017년 9월로 적는다. 9월 쪽이 두 곳이어서 8월 쪽은 오기일 가능성이 있다는 것은 이 자료의 추정이다. 손님에게는 “2017년 가을 무렵”이 안전하다.</p>
+  </div>
+  <figure>
+    <img src="photos/skywalk-top.jpg" width="589" height="750" loading="lazy" alt="바다 위로 굽어 뻗은 파란 테두리의 다릿돌전망대를 위에서 본 모습">
+    <figcaption>바다 위로 굽어 뻗은 파란 테두리의 전망대를 위에서 본 모습. 사진 제목은 ‘청사포 다릿돌전망대’이고 2017년에 찍었다.
+      <span class="credit">사진: 제작 나금주; 발행 부산광역시 · 공공누리 제1유형 · 2017</span></figcaption>
+  </figure>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 이름과 망부송 전설</h3>
+  <p class="col">청사포 이야기의 중심은 이름 하나다. 공통된 줄거리는 이렇다. 고기잡이를 나간 남편이 돌아오지 않자 아내가 바다를 바라보며 기다렸고, 용왕이 푸른 뱀(靑蛇)을 보내 아내를 용궁으로 이끌어 부부가 만났다. 이 푸른 뱀에서 포구의 이름이 나왔다. 한국관광공사 판은 남편이 바다에서 익사했고 아내가 바위 위에서 기다리다 용궁에서 재회했다고 전한다.</p>
+  <p class="col">전설의 현장은 지금도 있다. 부산시 자료에 따르면 청사포항 바로 옆에 망부송(望夫松)이 있고 곁에 사당이 있으며, 봄과 가을 두 번 제사를 지내고 아이를 바라거나 병이 낫기를 비는 기도가 이어진다. 전설이 책 속 이야기가 아니라 지금도 마을 사람들의 신앙으로 이어지는 점이 해설에서 힘을 가진다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">부산시 누리집</th><th scope="col">부산시 ‘부산이라좋다’</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">아내가 기다린 곳</th><td>큰 소나무와 그 아래 바위(망부송·망부암)</td><td>아내가 심은 소나무 두 그루</td></tr>
+        <tr><th scope="row">망부송 수령</th><td>350년</td><td>300여 년, 높이 약 15m</td></tr>
+        <tr><th scope="row">부부의 성씨</th><td>(밝히지 않음)</td><td>정씨·김씨가 혼용되어 원문 안에서도 일치하지 않음</td></tr>
+        <tr><th scope="row">현재 모습</th><td>청사포항 바로 옆, 곁에 사당</td><td>봄·가을 제사, 기자(祈子)·치병 기도</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 한자 표기와 망부송</h4>
+    <p>현재 한자 표기를 부산시 누리집은 靑砂浦로, 부산시 ‘부산이라좋다’는 靑沙浦로 적는다. 한글 발음은 같다. 망부송은 수령이 350년 또는 300여 년으로, 부부의 성씨도 정씨와 김씨로 갈린다. 인솔할 때는 “수령 300~350년 정도로 전해진다”고 말하고 성씨는 말하지 않는 편이 안전하다. 한편 청사포에는 연일 정씨가 대대로 살았다는 요약이 있으나 원문을 열람하지 못했다 <span class="tag">확인</span>.</p>
+  </div>
+  <div class="note col">
+    <h4>이름을 바꾼 이유는 둘이다</h4>
+    <p>부산시는 1920년경 “바닷물이 맑고 모래가 푸르다”는 뜻으로 沙를 썼다고 서술하고, 한국관광공사는 뱀이 들어가는 지명을 꺼려 바꾸었다고 서술한다. 경관과 기피라는 서로 다른 동기이므로 충돌이 아니라 병기해서 말한다. 영어로 ‘Blue Snake Port’처럼 옮긴 공식 영문 자료는 찾지 못했다.</p>
+  </div>
+  <figure>
+    <img src="photos/village.jpg" width="1400" height="933" loading="lazy" alt="언덕 위 마을과 바다, 흰 등대와 방파제, 앞쪽에 보이는 알록달록한 작은 차량">
+    <figcaption>언덕 위 마을과 바다, 흰 등대와 방파제가 보인다. 앞쪽에 알록달록한 작은 차량이 있다. 사진 제목은 ‘스카이캡슐’이고 2022년에 찍었다.
+      <span class="credit">사진: 제작 (주)써머트리; 발행 부산광역시, 부산관광공사 · 공공누리 제1유형 · 2022</span></figcaption>
+  </figure>
+
+  <h3 id="s3-2">주제 2. 빨강·하양 쌍둥이 등대 읽는 법</h3>
+  <p class="col">정식 명칭은 청사포어항 남·북 방파제등대이고, 흰 등대와 붉은 등대가 마주 서 있어 쌍둥이 등대로 불린다. 부산일보(2013)에 따르면 뭍에서 바라볼 때 오른쪽이 흰 등대, 왼쪽이 붉은 등대이며, 불빛은 흰 등대가 녹색, 붉은 등대가 붉은색으로 5초 간격으로 번갈아 깜빡인다(5초 간격은 KICOX 웹진도 같다).</p>
+  <p class="col">색의 의미는 한국해양재단 해양교육포털의 해설이 알기 쉽다. 흰 등대는 왼쪽에 장애물이 있으니 오른쪽으로 항해하라는 뜻이고, 빨간 등대는 오른쪽에 장애물이 있으니 왼쪽으로 가라는 뜻이며, 노랑·검정은 주의를 뜻한다. 한국은 국제항로표지협회(IALA) B지역이라, 바다에서 항구로 들어갈 때 오른쪽에 빨강, 왼쪽에 초록 표지를 두는 방식이라고 정리된다 <span class="tag">확인</span>. 뭍에서 보면 붉은 등대가 왼쪽이니 바다에서 들어오는 배에게는 오른쪽이고, 이 방향은 위 규칙과 맞는다. 해운대구 관광 안내에는 “두 등대 사이로 지나야 안전하다”는 설명이 있다고 소개된다 <span class="tag">확인</span>.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">보는 사람</th><th scope="col">흰 등대(녹색 불빛)</th><th scope="col">붉은 등대(붉은 불빛)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">뭍에서 바다를 볼 때</th><td>오른쪽</td><td>왼쪽</td></tr>
+        <tr><th scope="row">바다에서 입항하며 볼 때</th><td>왼쪽(좌현)</td><td>오른쪽(우현)</td></tr>
+        <tr><th scope="row">해양재단 해설</th><td>왼쪽에 장애물, 오른쪽으로 항해</td><td>오른쪽에 장애물, 왼쪽으로 항해</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 등대를 언제 세웠나</h4>
+    <p>부산일보(2013)는 붉은 등대가 선 방파제를 1959년 사라호 태풍 뒤에, 흰 등대 방파제를 태풍 매미 뒤에 지은 것으로 서술하고, KICOX 웹진은 “2008년에 세워진 두 등대”라고 적는다. 방파제를 지은 때와 등대를 세운 때를 섞어 쓴 것일 수 있으나 이는 추정이다. 해양수산부 항로표지 공식 제원(설치일·광달거리)은 찾지 못했으므로 “설치 시기는 자료마다 다르다”고 말한다. 또 해양수산부 원문 기준의 ‘빨강·하양 규칙’ 문서는 찾지 못했고, 위 설명은 해양재단과 언론 수준이다.</p>
+  </div>
+
+  <h3 id="s3-3">주제 3. 어촌의 하루와 먹거리</h3>
+  <p class="col">부산역사문화대전은 중동 일대를 횟집이 모인 곳으로 설명한다. 동해와 남해가 만나고 조류가 세서 육질이 단단하다는 평이 있고, 1970년대 이후 횟집이 늘었으며, 자갈치처럼 양식과 수입이 섞인 시장보다 자연산을 찾는 부산 사람들이 찾는다고 한다. 대부분 청사포 토박이가 운영한다는 점도 이 마을의 특징이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">먹거리·산물</th><th scope="col">내용</th><th scope="col">근거 수준</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">회</th><td>중동 횟집 밀집지. 앞바다 생선, 단단한 육질이라는 평</td><td>부산역사문화대전</td></tr>
+        <tr><th scope="row">조개구이</th><td>다양한 조개를 타지보다 싸게 먹을 수 있다고 알려져 늘었고 지금은 횟집보다 많다고 한다</td><td>부산역사문화대전</td></tr>
+        <tr><th scope="row">장어구이</th><td>유명하고 여름 피서철에 외지인이 많이 찾는다</td><td>부산역사문화대전. 시작 연도·유래는 확인하지 못함</td></tr>
+        <tr><th scope="row">고등어·미역</th><td>가을 고등어철, 미역 품질을 한국관광공사가 소개</td><td>한국관광공사</td></tr>
+        <tr><th scope="row">쥐치·도다리·방어·잡어</th><td>부산시 자료에서 어획물로 든다고 요약됨</td><td>검색 요약 수준 <span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">마을에는 해녀도 있다. 서울신문(2016)에 따르면 청사포 어촌계에 등록된 해녀는 45명이고 그 가운데 15명이 전업이다. 현재 인원은 확인하지 못했다. 붉은 등대로 가는 길에 해녀 쉼터가 있고 평상에서 해산물을 판다는 서술이 부산일보(2013)에 있다(요약 기준). 해녀를 만날 수 있는 시간과 장소는 확인하지 못했으므로 손님에게 “만날 수 있다”고 약속하지 않는다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s3-4">주제 4. 철길과 전망대 위에서 본 마을</h3>
+  <p class="col">한국관광공사는 포구 옆 해변 철길도 청사포의 특징으로 든다(‘전국에 두 곳뿐’이라는 서술은 교차 확인하지 못해 쓰지 않는다). 영화 ‘파랑주의보’ 촬영지라는 점, 정거장 앞 횡단보도가 ‘슬램덩크’의 한 장면과 닮아 사진 명소가 되었다는 블루라인파크 안내도 곁들일 수 있다.</p>
+  <p class="col">다릿돌전망대의 ‘다릿돌’은 앞바다에 놓인 암초 5개에서 온 이름이라고 VisitKorea 영문 자료가 설명한다. 위치는 중동 산3-9(청사포로 167), 옛 동해남부선 폐선 구간 위다. 기존 전망대는 72.5m(폭 3m)였고, 2024년 7월 191m 길이의 U자형으로 확장되었다. 확장 전에는 끝에 반원형 투명 바닥이 있었다는 설명이 있으나 확장 후 바닥 구조는 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+  <figure>
+    <img src="photos/skywalk-glass.jpg" width="1400" height="933" loading="lazy" alt="유리 난간과 바닥의 전망대 위를 걷는 사람들과 바다">
+    <figcaption>유리 난간과 바닥의 전망대 위를 걷는 사람들과 바다. 사진 제목은 ‘청사포다릿돌전망대-5’이고 2025년에 찍었다.
+      <span class="credit">사진: 제작 써머트리, 신경민; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2025</span></figcaption>
+  </figure>
+  <figure>
+    <img src="photos/drone.jpg" width="1400" height="1050" loading="lazy" alt="하늘에서 본 해안선과 끝이 둥근 전망대, 산비탈 마을과 방파제">
+    <figcaption>하늘에서 본 해안선과 끝이 둥근 전망대. 산비탈의 마을과 방파제도 보인다. 사진 제목은 ‘청사포다릿돌전망대 드론뷰-4’이고 2025년에 찍었다.
+      <span class="credit">사진: 제작 써머트리, 신경민; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2025</span></figcaption>
+  </figure>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">청사포 정거장에서 시작해 횡단보도와 마을 골목, 포구와 망부송, 방파제 등대, 다릿돌전망대 순서로 걷는 길을 가정했다. 실제 동선과 걷는 시간은 근거를 찾지 못했으므로 출장 전에 지도로 확인한다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 청사포 정거장과 횡단보도</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 정거장 앞 횡단보도와 철길, 언덕 위 마을.</li>
+    <li><strong>이어지는 이야기:</strong> ‘슬램덩크’ 장면과 닮은 사진 명소, 해변열차 개통(2절, 3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “이 철길 아래로 내려가면 이 마을의 본래 모습인 포구가 나옵니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 청사포항과 망부송</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 정박한 어선, 포구 바로 옆의 오래된 소나무와 사당.</li>
+    <li><strong>이어지는 이야기:</strong> 푸른 뱀 전설과 수령 300~350년의 망부송(3절 주제 1), 봄·가을 제사.</li>
+    <li><strong>다음 자리로:</strong> “전설 속 남편을 기다리던 바다를 지키는 것이 방파제 끝의 두 등대입니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 방파제 길과 쌍둥이 등대</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 마주 선 빨간 등대와 흰 등대, 뭍에서 보면 오른쪽 흰 등대, 왼쪽 붉은 등대.</li>
+    <li><strong>이어지는 이야기:</strong> 색으로 입항 방향을 알리는 규칙(3절 주제 2). 건립 시기는 자료마다 다르다.</li>
+    <li><strong>다음 자리로:</strong> “등대 앞 평상에서 해녀 분들이 해산물을 파시기도 합니다. 이 바다가 마을의 밥상입니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 해산물과 횟집 골목</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 횟집과 조개구이집 간판, 선착장의 어선.</li>
+    <li><strong>이어지는 이야기:</strong> 1970년대 횟집 증가, 토박이가 운영하는 가게, 해녀(2절, 3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “이제 이 마을을 바다 위에서 내려다보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 다릿돌전망대</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 바다 위로 굽은 U자형 전망대, 앞바다의 암초, 산비탈의 마을과 방파제.</li>
+    <li><strong>이어지는 이야기:</strong> 폐선 구간 위에 세운 전망대(2017), 2024년 확장(2절). ‘다릿돌’은 암초 5개에서 온 이름.</li>
+    <li><strong>마무리:</strong> “푸른 뱀이 이끌었다는 바다가 저 아래입니다. 뱀은 이름에서 사라졌지만 마을 사람들은 이야기를 지켜 왔습니다.”</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “작은 어항 마을의 이름에는 왜 ‘푸른 뱀’이 숨어 있고, 바다에서 들어오는 배는 방파제 끝의 빨간 등대와 흰 등대를 어떻게 읽을까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>청사포는 본래 푸른 뱀의 포구(靑蛇浦)였다. 고기잡이 나간 남편을 기다리던 아내를 용왕이 보낸 푸른 뱀이 이끌었다는 전설에서 나온 이름이고, 1920년경 지금의 한자(靑沙浦)로 바뀌었다. 방파제 등대는 흰색과 붉은색이 마주 서서 입항하는 배에 방향을 알린다. 한국은 국제 규칙상 입항하며 볼 때 오른쪽에 빨강, 왼쪽에 흰색(녹색 불빛)을 두고, 두 등대 사이로 들어오는 것이 안전하다고 소개된다. (근거: 2절, 3절 주제 1·2)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여기가 청사포입니다. 해운대와 송정 사이에 있는 작은 어항 마을이죠. 이름을 한자로 풀면 본래는 ‘푸른 뱀의 포구’였습니다. 바다 쪽을 보시면 빨간 등대와 흰 등대가 마주 서 있는데, 배들이 이 두 등대를 보고 들어옵니다. 푸른 뱀 이야기와 두 등대, 이 두 가지로 마을을 읽어 드리겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“청사포의 옛 이름은 푸른 뱀의 포구, 청사포였습니다. 옛날 이 마을에 고기잡이를 나간 남편이 돌아오지 않았습니다. 아내는 바닷가 소나무 아래 바위에서 매일 바다를 바라보며 기다렸는데, 용왕이 푸른 뱀을 보내 아내를 용궁으로 이끌어 부부가 다시 만났다고 합니다. 그 소나무가 지금도 포구 바로 옆에 있는데, 나이가 300년에서 350년쯤 된다고 전해집니다. <span class="tag">줄일 때 생략</span> 곁에는 사당이 있고 해마다 봄과 가을에 제사를 지냅니다.</p>
+    <p>이름은 1920년경 한자가 바뀌었습니다. 바닷물이 맑고 모래가 푸르다는 뜻으로 고쳤다는 설명도 있고, 마을 이름에 뱀이 들어가는 것을 꺼려서 바꾸었다는 설명도 있습니다. 발음은 같은 ‘청사포’지만 뱀은 이름에서 사라졌지요.</p>
+    <p>이제 바다를 보시면 빨간 등대와 흰 등대가 보입니다. 이 쌍둥이 등대는 배에게 길을 알려 줍니다. 바다에서 들어오는 배의 오른쪽에 빨간 등대, 왼쪽에 흰 등대가 오고, 그 사이로 들어오는 것이 안전하다고 합니다. 여기서 보면 흰 등대가 오른쪽, 빨간 등대가 왼쪽이지만 바다에서 보면 반대가 됩니다. <span class="tag">줄일 때 생략</span> 언제 세웠는지는 자료마다 달라서, 방파제는 오래전에 쌓았고 지금 모습의 등대는 2008년이라는 이야기도 있다고만 말씀드립니다.</p>
+    <p>마을을 돌아보면 횟집과 조개구이집이 모여 있고, 대부분 이 마을 토박이가 운영합니다. <span class="tag">줄일 때 생략</span> 해녀 분들도 계신데, 2016년 기준으로 어촌계에 등록된 분이 45명이라고 합니다. 그리고 저 앞 바다 위로 뻗은 다릿돌전망대에서는 방금 걸어 온 마을이 한눈에 들어옵니다. 푸른 뱀이 이끈 바다를 내려다보시는 겁니다.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>왜 이름이 청사포인가요?</td><td>푸른 뱀이 부부를 만나게 해 준 전설에서 나온 이름이고, 이후 푸른 모래라는 뜻의 표기로 바뀌었다고 합니다.</td><td>영어로는? → 공식 영문 풀이는 찾지 못했다. Cheongsapo로 부르고 풀이는 “Blue Snake(전설)”로 설명한다.</td></tr>
+        <tr><td>그 전설은 진짜인가요?</td><td>전설입니다. 망부송의 수령 300~350년은 전해지는 숫자입니다.</td><td>부부 이름은? → 자료 안에서도 정씨·김씨가 섞여 말하지 않는다.</td></tr>
+        <tr><td>등대 색은 왜 다른가요?</td><td>입항 방향을 알리는 표지입니다. 바다에서 보면 붉은 등대가 오른쪽, 흰 등대가 왼쪽입니다.</td><td>국제 규칙인가? → 한국이 속한 IALA B지역 방식이라고 정리되나 원문은 확인하지 못했다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>등대는 언제 세웠나요?</td><td>자료마다 다릅니다. 1959년 사라호 태풍 뒤와 태풍 매미 뒤라는 서술, 2008년이라는 서술이 있습니다.</td><td>공식 기록은? → 해양수산부 항로표지 제원은 찾지 못했다.</td></tr>
+        <tr><td>입장료와 시간은요?</td><td>다릿돌전망대는 무료이고 연중무휴입니다.</td><td>몇 시까지? → 자료마다 다르다. 현장 공지를 확인한다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>유리 바닥인가요?</td><td>확장 전 끝에 반원형 투명 바닥이 있었다는 설명이 있습니다.</td><td>지금도? → 확장 후 바닥 구조는 확인하지 못했다.</td></tr>
+        <tr><td>해녀를 볼 수 있나요?</td><td>2016년 기준 등록 해녀 45명, 전업 15명입니다.</td><td>오늘도 일하나? → 시간과 장소, 요즘 활동은 확인하지 못했다.</td></tr>
+        <tr><td>여기서 무엇을 먹나요?</td><td>회, 조개구이, 장어구이가 알려져 있고 토박이가 운영하는 집이 많습니다.</td><td>가격은? → 확인하지 못했다. 들어가기 전에 물어본다 <span class="tag">확인 필요</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">식사를 뺀 예정 60분 코스를 가정하고, 40분만 남은 경우를 함께 준비한다. 지점별 시간은 가정이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 60분(가정)</th><th scope="col">20분 단축, 40분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤</td><td>②→③→⑤. 정거장(①)과 횟집 골목(④)은 지나가며 말로만</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>③ 방파제에서 쌍둥이 등대를 보며</td><td>② 망부송 앞에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>이름 변경의 두 설명, 등대 건립 시기, 해녀 인원, 구석기 유적</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>사진</td><td>③ 방파제와 쌍둥이 등대, ⑤ 다릿돌전망대, ① 정거장 앞 횡단보도</td><td>빨간 등대와 노을, 사진 명소가 된 횡단보도와 철길</td></tr>
+        <tr><td>해산물</td><td>④ 횟집과 조개구이집, 선착장</td><td>1970년대 횟집 증가, 토박이 운영, 조개구이·장어구이</td></tr>
+        <tr><td>걷기·전망</td><td>⑤ 다릿돌전망대, 해변열차·스카이캡슐 구간</td><td>폐선 구간 위 전망대, 2024년 확장, 앞바다 암초 5개</td></tr>
+        <tr><td>짧은 일정(해변열차 연계)</td><td>② 망부송, ③ 방파제 등대</td><td>푸른 뱀 전설과 두 등대 읽는 법 두 가지로 압축</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">해변열차 연계: 해변열차 청사포 정거장에서 내려 마을을 보고 다시 열차나 스카이캡슐로 이어 가는 구성을 생각할 수 있다. 블루라인파크의 구간과 요금·예약은 해운대 자료를 따르고 방문 직전에 운영 공지를 확인한다 <span class="tag">확인 필요</span>. 송정은 별도 자료가 있어 “이어서 송정 해변으로 갑니다” 정도로만 연결한다.</p>
+
+  <h3 id="s6-3">하차·대기·재집결·우천</h3>
+  <ul class="col">
+    <li>대형버스 진입과 주차 가능 여부는 근거를 찾지 못했다. 단체는 관광안내소(051-749-5720)나 해운대구청에 사전 문의한다 <span class="tag">확인 필요</span>.</li>
+    <li>공영주차장이 있고 10분당 300원이라고 한다. 일 최대 요금은 검색 요약 수준이다 <span class="tag">확인 필요</span>.</li>
+    <li>재집결 장소는 가정이다. 방파제 입구나 정거장 앞처럼 눈에 띄는 곳을 미리 정한다 <span class="tag">확인 필요</span>.</li>
+    <li>방파제와 전망대는 바람과 파도의 영향을 받는다. 눈·비·강풍 주의보가 있으면 다릿돌전망대 개방이 제한된다고 안내한다. 우천 시는 망부송과 포구, 실내 횟집 위주로 옮긴다.</li>
+    <li>해변열차 청사포 정거장에는 화장실이 있다(2층 여자화장실에 기저귀 교환대가 안내됨). 마을 안 공중화장실 위치와 수는 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+    <li>식사는 횟집·조개구이집에서 한다. 가격은 가게마다 다르고 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">다릿돌전망대 개방</th><td>상시 개방·연중무휴·무료. 눈·비·강풍 주의보 시 개방 제한</td><td>한국관광공사(ktriptips), VisitKorea 영문</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">전망대 운영시간</th><td>자료마다 다름(아래 박스) <span class="tag">확인 필요</span></td><td>부산시 영문, VisitKorea 영문, 한국관광공사 국문</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">전망대 위치</th><td>해운대구 중동 산3-9(청사포로 167)</td><td>VisitKorea 영문</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">주차</th><td>청사포 공영주차장, 10분당 300원</td><td>VisitKorea·ktriptips</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">해변열차 청사포 정거장</th><td>청사포로 116. 마지막 열차 미포·송정 19:00(공식 홈페이지 기준). 요금은 자료마다 다르다 <span class="tag">확인 필요</span></td><td>블루라인파크 공식(051-701-5548)</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">문의</th><td>한국관광공사 안내 051-749-4000, 전망대 관광안내소 051-749-5720</td><td>한국관광공사</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">대중교통</th><td>도시철도 2호선 장산역에서 마을버스 이용, 청사포 종점 하차 후 송정 방향 약 400m라는 안내. 버스 번호·배차는 <span class="tag">확인 필요</span></td><td>확인 필요</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">대형버스·화장실·걷는 시간</th><td><span class="tag">확인 필요</span></td><td>해운대구청, 관광안내소</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 전망대 운영시간</h4>
+    <p>부산시 영문은 09:00~18:00(날씨에 따라 변경)로 적는다. VisitKorea 영문은 12~2월 09:00~20:00, 3~5월과 9~11월 09:00~21:00, 6~8월 09:00~22:00이다. 한국관광공사 국문은 같은 계절 구분이지만 시작 시각을 07:00으로 적는다(2026년 11월 26일 갱신). 가장 최근 갱신인 07:00 기준을 확정하지는 못했으므로 방문일 현장 공지를 따른다.</p>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>청사포</td><td>Cheongsapo</td></tr>
+        <tr><td>청사포 다릿돌전망대</td><td>Cheongsapo Daritdol Observatory</td></tr>
+        <tr><td>다릿돌(앞바다 암초)</td><td>stepping stones (reefs offshore)</td></tr>
+        <tr><td>쌍둥이 등대</td><td>Twin Lighthouses (관용 번역, 공식 표기는 확인하지 못함)</td></tr>
+        <tr><td>방파제 · 등대</td><td>Breakwater · Lighthouse</td></tr>
+        <tr><td>붉은 등대 · 흰 등대</td><td>Red lighthouse · White lighthouse</td></tr>
+        <tr><td>망부송</td><td>Waiting Pine (wife waiting for her husband)</td></tr>
+        <tr><td>푸른 뱀의 포구</td><td>Blue Snake Port (靑蛇浦, 비공식 직역)</td></tr>
+        <tr><td>푸른 모래의 포구</td><td>Blue Sand Port (靑沙浦, 비공식 직역)</td></tr>
+        <tr><td>해녀</td><td>Haenyeo (female sea divers)</td></tr>
+        <tr><td>어항 · 어촌계</td><td>Fishing port · Fishing village cooperative</td></tr>
+        <tr><td>조개구이 · 장어구이</td><td>Grilled shellfish · Grilled eel</td></tr>
+        <tr><td>해변열차 청사포역</td><td>Haeundae Blueline Park Cheongsapo Station</td></tr>
+        <tr><td>스카이캡슐</td><td>Sky Capsule</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 청사포의 본래 이름과 그 뜻, 바뀐 이유는?</summary>
+    <p>본래 靑蛇浦, 푸른 뱀의 포구다. 부산시는 1920년경 맑은 물과 푸른 모래를 뜻하는 靑沙로 바꿨다고 서술하고, 한국관광공사는 뱀이 들어가는 지명을 꺼려 바꿨다고 서술한다. (근거: 2절, 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>2. 망부송 전설의 줄거리와 현재 모습은?</summary>
+    <p>돌아오지 않는 남편을 기다리는 아내를 용왕이 보낸 푸른 뱀이 용궁으로 이끌어 부부가 만났다는 이야기다. 청사포항 바로 옆에 소나무와 사당이 있고, 봄·가을 제사를 지낸다. 수령은 300~350년으로 전해진다. (근거: 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>3. 뭍에서 볼 때 두 등대의 위치와 불빛 색은?</summary>
+    <p>뭍에서 보면 오른쪽이 흰 등대(녹색 불빛), 왼쪽이 붉은 등대(붉은 불빛)이고 5초 간격으로 깜빡인다. 바다에서 입항하며 보면 좌우가 반대다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>4. 등대 건립 시기를 묻는 손님에게 어떻게 답할까?</summary>
+    <p>자료마다 다르다고 답한다. 부산일보는 1959년 사라호와 태풍 매미 뒤 방파제를, KICOX는 2008년 건립을 적는다. 방파제와 등대를 섞었을 가능성이 있으나 이는 추정이다. (근거: 3절 주제 2 박스)</p>
+  </details>
+  <details class="col">
+    <summary>5. 청사포가 어촌으로서 자리 잡은 연도와 먹거리를 말해 보자.</summary>
+    <p>1970년대 횟집이 늘고 1972년 지방 어항으로 지정되었다. 회, 조개구이, 장어구이가 알려져 있고 대부분 토박이가 운영한다. 2016년 기준 해녀 등록 45명, 전업 15명이다. (근거: 2절, 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>6. 다릿돌전망대의 개장 시기와 규모 변화를 말해 보자.</summary>
+    <p>2017년 9월 무렵(8월 표기는 오기 가능성) 개장했고 기존 72.5m에서 2024년 7월 191m U자형으로 확장되었다. 같은 때 해월전망대(137m)가 신설되었다. (근거: 2절)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문에 <span class="tag">확인</span>으로 표시했다. 일부 자료는 검색 요약만 확인해 원문 재대조가 필요하다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>위치, 포구 소개, 망부송 전설, 한자 표기(靑砂浦), 350년</td><td><a href="https://www.busan.go.kr/cheongsapo">부산시 ‘청사포’</a></td></tr>
+        <tr><td>1920년경 표기 변경, 망부송 현재(사당·제사), 300여 년, 靑沙浦</td><td><a href="https://www.busan.go.kr/news/storyreport/view?dataNo=72676&amp;curPage=6">부산시 ‘부산이라좋다’(2026. 4. 9.)</a></td></tr>
+        <tr><td>어항 지정(1972), 횟집 증가, 조개구이·장어구이, 토박이 운영</td><td><a href="https://busan.grandculture.net/Contents/Contents?dataType=01&amp;contents_id=GC04210204&amp;isTreeSpread=Y&amp;RequestBy=%ED%95%AD%EB%AA%A9%EB%A7%81%ED%81%AC">부산역사문화대전 중동 항목</a></td></tr>
+        <tr><td>해운대~송정 포구 세 곳, 해변 철길, 가을 고등어, 뱀을 꺼려 개칭, 상시 개방</td><td><a href="https://www.ktriptips.com/kor/tourspot/129602">한국관광공사 청사포 국문</a></td></tr>
+        <tr><td>쌍둥이 등대 위치·불빛, 건립 서술(1959·매미)</td><td><a href="https://www.busan.com/view/busan/view.php?code=20130117000045">부산일보(2013. 1. 17.)</a></td></tr>
+        <tr><td>2008년 등대 건립, 5초 간격</td><td><a href="https://kicox.or.kr/cyclb/webzine/data/vol71/15.jsp">KICOX 웹진 vol.71</a></td></tr>
+        <tr><td>등대 색의 의미</td><td><a href="https://www.ilovesea.or.kr/culture/culturemap/detail.do?ca01code=170320103510">한국해양재단 해양교육포털</a></td></tr>
+        <tr><td>IALA B지역 정리(검색 요약)</td><td><a href="https://koreascience.kr/article/CFKO202122372002180.pdf">KoreaScience 논문(원문 미열람)</a></td></tr>
+        <tr><td>해녀 45명·전업 15명, 스토리텔링 사업, 구술집 계획</td><td><a href="https://m.go.seoul.co.kr/news/2016/03/18/20160318025023">서울신문(2016. 3. 18.)</a></td></tr>
+        <tr><td>청사포 구석기 유적</td><td><a href="https://v.daum.net/v/20230118030251273">국제신문(2023. 1. 18.) 기고</a></td></tr>
+        <tr><td>다릿돌전망대 위치·규모·시간·다릿돌 유래</td><td><a href="https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=112698">VisitKorea 영문</a></td></tr>
+        <tr><td>전망대 개장(2017. 9.), 09:00~18:00 안내</td><td><a href="https://www.busan.go.kr/eng/bsnews01/1649478">부산시 영문</a></td></tr>
+        <tr><td>전망대 07:00 시작 안내, 주차, 개방 제한</td><td><a href="https://www.ktriptips.com/kor/tourspot/2607943">한국관광공사 전망대 국문(2026. 11. 26. 갱신)</a></td></tr>
+        <tr><td>전망대 확장(2024. 7.)</td><td><a href="https://mobile.newsis.com/view/NISX20240719_0002817457">뉴시스(2024. 7. 19.)</a></td></tr>
+        <tr><td>해변열차 개통, 스카이캡슐(위키 기준)</td><td><a href="https://ko.wikipedia.org/wiki/%ED%95%B4%EC%9A%B4%EB%8C%80_%EB%B8%94%EB%A3%A8%EB%9D%BC%EC%9D%B8%ED%8C%8C%ED%81%AC">위키백과 ‘해운대 블루라인파크’</a></td></tr>
+        <tr><td>청사포 정거장 주소·화장실·횡단보도, 마지막 열차</td><td><a href="https://www.bluelinepark.com/tourFacilityList.do">블루라인파크 시설</a> · <a href="https://www.bluelinepark.com/">공식 홈페이지</a></td></tr>
+        <tr><td>영문 표기 Haeundae Blueline Park Cheongsapo Station</td><td><a href="https://world.nol.com/en/pois/ef11bb82-5aee-41f6-a01a-73a5c36713a9">NOL 월드(검색 요약)</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 모두 부산관광아카이브에서 받았고 공공누리 제1유형 조건으로 이용한다. 사진마다 제목·연도·출처를 표시한다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>쌍둥이 등대 방파제</td><td>제작 (주)써머트리; 발행 부산광역시, 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA003615&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>빨간 등대</td><td>제작 모바일 부문 입선 배지원; 발행 부산광역시, 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA000927&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>다릿돌전망대</td><td>제작 나금주; 발행 부산광역시</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA005464&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>청사포 마을</td><td>제작 (주)써머트리; 발행 부산광역시, 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA002943&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>다릿돌전망대 유리 바닥</td><td>제작 써머트리, 신경민; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA018662&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>하늘에서 본 청사포</td><td>제작 써머트리, 신경민; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA018656&amp;menuCd=36">부산관광아카이브</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 부산 청사포</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

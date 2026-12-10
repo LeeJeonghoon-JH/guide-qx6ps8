@@ -206,6 +206,13 @@
       "source": "../교육자료/sokcho-seorak/sokcho-seorak-guide.html"
     },
     {
+      "slug": "sokcho-city",
+      "area": "서울 밖",
+      "title": "속초 시내 (아바이마을)",
+      "summary": "함경도 피란민이 눌러앉은 아바이마을과 속초 시내. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
+      "source": "../교육자료/sokcho-city/sokcho-city-guide.html"
+    },
+    {
       "slug": "yangyang-naksansa",
       "area": "서울 밖",
       "title": "낙산사 (양양)",
@@ -301,11 +308,39 @@
       "source": "../교육자료/haeundae/haeundae-guide.html"
     },
     {
+      "slug": "songjeong",
+      "area": "부산",
+      "title": "송정해수욕장",
+      "summary": "서핑의 바다, 옛 송정역과 죽도. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
+      "source": "../교육자료/songjeong/songjeong-guide.html"
+    },
+    {
+      "slug": "cheongsapo",
+      "area": "부산",
+      "title": "청사포",
+      "summary": "이름과 망부송 전설, 쌍둥이 등대, 어촌 이야기. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
+      "source": "../교육자료/cheongsapo/cheongsapo-guide.html"
+    },
+    {
       "slug": "gijang",
       "area": "부산",
       "title": "기장 해안(해동용궁사·죽성)",
       "summary": "바닷가 절은 정말 600년 되었나. 해동용궁사 창건 전승과 1930·1974 중창, 드라마 세트로 지은 죽성성당, 임진왜란 죽성리 왜성, 대변항 멸치, 반나절 일정, 영어 용어.",
       "source": "../교육자료/gijang/gijang-guide.html"
+    },
+    {
+      "slug": "ahopsan-forest",
+      "area": "부산",
+      "title": "아홉산숲",
+      "summary": "기장 철마의 대나무·금강소나무 숲. 입장료·휴무가 자료마다 달라 방문 전 전화 확인. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
+      "source": "../교육자료/ahopsan-forest/ahopsan-forest-guide.html"
+    },
+    {
+      "slug": "jangansa",
+      "area": "부산",
+      "title": "장안사",
+      "summary": "기장 불광산 자락의 절. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
+      "source": "../교육자료/jangansa/jangansa-guide.html"
     },
     {
       "slug": "gamcheon",
@@ -460,6 +495,20 @@
       "title": "부산시민공원",
       "summary": "서면(부산진구)의 부산시민공원. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
       "source": "../교육자료/citizen-park/citizen-park-guide.html"
+    },
+    {
+      "slug": "gupo-market",
+      "area": "부산",
+      "title": "구포시장",
+      "summary": "낙동강 나루의 오일장에서 상설시장으로. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
+      "source": "../교육자료/gupo-market/gupo-market-guide.html"
+    },
+    {
+      "slug": "hwamyeong-eco",
+      "area": "부산",
+      "title": "화명생태공원",
+      "summary": "낙동강 둔치의 생태공원. 야외수영장(2019-07)·자전거 대여(2026-05-01)는 운영 중단. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
+      "source": "../교육자료/hwamyeong-eco/hwamyeong-eco-guide.html"
     },
     {
       "slug": "tongdosa",
