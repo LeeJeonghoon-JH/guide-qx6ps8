@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="minju-park">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxh057gy">
+<script src="../app/data.js?v=mxh057gy" defer></script>
+<script src="../app/app.js?v=mxh057gy" defer></script>
+<title>부산민주공원 — 관광가이드 교육자료 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 범어사 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">부산민주공원</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="minju-park">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">왜 부산은 한국 민주화 운동을 기리는 공원을 도심이 아니라 항구가 내려다보이는 산 위에 두었을까?</h1>
+  <p class="g-lede">머리 사진 한가운데, 숲 속에 자리한 흰 건물군을 먼저 보고, 그 뒤로 눈을 옮겨 항구와 바다, 섬까지 이어지는 시야를 확인한다. 이 공원은 건물보다 ‘어디에 서 있는가’가 먼저 눈에 들어오는 곳이다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>한 문장 정의: 부산민주공원은 4·19혁명, 부마민주항쟁, 6월민주항쟁으로 이어진 부산 시민의 희생정신을 기리는 산 위의 기념 공원이다.</span></summary></details></li><li><details><summary><span class="g-num soft">2</span><span>1999년 10월 16일: 부마민주항쟁 20주년 기념일에 개관했다.</span></summary></details></li><li><details><summary><span class="g-num soft">3</span><span>운영 주체: (사)부산민주항쟁기념사업회가 부산시로부터 수탁해 운영한다.</span></summary></details></li><li><details><summary><span class="g-num soft">4</span><span>민주항쟁기념관: 지상 3층·지하 1층 건물에 1층 〈민주항쟁도〉, 2층 상설전시실 ‘늘펼쳐보임방’이 있다.</span></summary></details></li><li><details><summary><span class="g-num soft">5</span><span>바람마당: 부산항과 시내가 내려다보이는 조망 자리로, 산복도로 조망 9경 중 하나로 꼽힌다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 부산</p>
+  <h1>부산민주공원<small>산 위 공원에서 읽는 부산의 민주화 운동 이야기</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1400" height="1120" alt="하늘에서 내려다본 산 위 숲 속의 흰 건물들과 그 뒤로 펼쳐진 항구, 바다, 섬">
+    <figcaption>하늘에서 본 부산민주공원 전경. 숲 속에 자리한 흰 건물들 뒤로 항구와 바다, 섬이 보인다.
+      <span class="credit">사진: 제작 써머트리, 임성환; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2024</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 이름, 날짜가 달라 단정하지 말아야 할 내용, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 공원의 취지, 건물과 조형의 상징, 그리고 산과 항구가 어우러진 자리 이야기로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+  <figure>
+    <img src="photos/mid-view.jpg" width="1400" height="903" loading="lazy" alt="어안 렌즈로 넓게 찍은 항공 사진. 숲 속의 공원과 그를 둘러싼 시가지, 항구가 보인다">
+    <figcaption>어안 렌즈로 넓게 담은 항공 사진. 숲으로 둘러싸인 공원을 시가지와 항구가 에워싼 모습이 한눈에 들어온다.
+      <span class="credit">사진: 제작 써머트리, 임성환; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2024</span></figcaption>
+  </figure>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">부산민주공원은 부산 중구 영주동 산자락에 있는 공원이자 기념 시설이다. 공식 누리집은 이곳을 “한국 민주화 운동의 상징 공간”으로 소개하며, 4·19혁명, 부마민주항쟁, 6월민주항쟁으로 이어진 부산 시민의 희생정신을 기리고 계승하는 곳이라고 설명한다. 1999년 10월 16일 문을 열었고, 이 날짜는 부마민주항쟁 20주년 기념일이다. 건물은 지상 3층·지하 1층의 민주항쟁기념관이 중심이고, 그 둘레에 여러 이름의 마당과 추모 조형물, 야외극장, 수목원이 있다. 운영은 (사)부산민주항쟁기념사업회가 부산시로부터 맡아 하고 있다.</p>
+  <p class="col">이 자료는 해외 손님에게 한국 현대사의 한 대목을 소개하는 맥락에서 쓰도록 만들었다. 사건의 평가가 아니라 공식 누리집과 기관 자료에 적힌 사실, 공식 명칭, 이름 붙은 시설 위주로 정리한다. 같은 산자락의 중앙공원과 충혼탑은 별도 자료가 있으므로 여기서는 연결만 한 줄 짚는다(3절 주제 3, 4절 ①).</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>부산광역시 중구 민주공원길 19(지번 영주동 산10-7), 우편번호 48901</td></tr>
+        <tr><th scope="row">성격</th><td>한국 민주화 운동의 상징 공간. 4·19혁명, 부마민주항쟁, 6월민주항쟁을 기림</td></tr>
+        <tr><th scope="row">개관</th><td>1999년 10월 16일(부마민주항쟁 20주년 기념일)</td></tr>
+        <tr><th scope="row">규모</th><td>부지 20,338㎡, 건물 지상 3층·지하 1층, 연면적 5,272㎡ <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">사업비</th><td>160억 원(국비 80억 원, 시비 80억 원)</td></tr>
+        <tr><th scope="row">운영</th><td>(사)부산민주항쟁기념사업회가 부산시 수탁 운영. 전화 051-790-7400</td></tr>
+        <tr><th scope="row">주요 시설</th><td>민주항쟁기념관, 야외 마당들, 민주주의기록관(2026년 12월 현재 미개관 <span class="tag">확인 필요</span>)</td></tr>
+        <tr><th scope="row">입장료</th><td>무료. 주차비는 별도</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 공원의 위치 표현</h4>
+    <p>공식 연혁은 1996년의 결정으로 공원을 ‘중앙공원 안’에 두었다고 적는다. 부산근현대역사관 웹진은 ‘보수산 꼭대기’라고 소개한다. 이 자료가 쓰는 사진 가운데에는 제목이 ‘중앙공원 내 민주공원’인 것도 있다. 같은 산자락을 서로 다르게 부르는 표현으로 보이지만, 이는 추정이다. 손님에게는 “중앙공원과 같은 산자락 위, 정류장 이름도 ‘중앙공원·민주공원’”이라고 말하면 어느 쪽과도 어긋나지 않는다.</p>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <figure>
+    <img src="photos/far-view.jpg" width="1400" height="903" loading="lazy" alt="산 아래 빽빽한 시가지 위로 숲과 공원이 보이고 구름 낀 하늘이 펼쳐진 먼 풍경">
+    <figcaption>멀리서 본 공원. 빽빽한 시가지 위로 숲과 공원이 솟아 있다.
+      <span class="credit">사진: 제작 써머트리, 임성환; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2024</span></figcaption>
+  </figure>
+  <p class="col">공원의 역사는 두 층으로 나뉜다. 하나는 공원이 기리는 사건의 흐름이고, 다른 하나는 그 사건을 기리는 공간을 시민 사업으로 세운 과정이다. 아래 표는 두 층을 한 줄로 이어 놓았다. 사건의 세부 경과(일자별 전개)는 이 자료의 조사 범위에서 원문을 확인하지 못했으므로 쓰지 않는다. 공원의 연혁은 공식 누리집이 근거다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">기리는 사건</th></tr>
+        <tr><td class="year">1979. 10. 16.</td><td>부마민주항쟁이 부산에서 일어남. 부산대에서 시작되었다고 보도된다 <span class="tag">확인</span></td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">공원을 세운 과정</th></tr>
+        <tr><td class="year">1995. 8.</td><td>사업회 이사회가 기념탑·기념관·기념공원 건립을 결의. 예상 사업비 200억 원</td></tr>
+        <tr><td class="year">1996. 7.</td><td>부산민주공원 조성 범시민추진위원회 발족. 위원장 문정수 시장, 집행위원장 송기인, 위원 428명</td></tr>
+        <tr><td class="year">1996. 8.</td><td>시민 모금이 법적으로 어려워져 국비 80억 원과 시비 80억 원으로 조정</td></tr>
+        <tr><td class="year">1996. 12.</td><td>아이디어 공모. 약 50점이 모임</td></tr>
+        <tr><td class="year">1997. 4. / 10.</td><td>설계 공모 업체 선정 / 기공식</td></tr>
+        <tr><td class="year">1998. 6.</td><td>『부산 민주 운동사』 2,500부 발간</td></tr>
+        <tr><td class="year">1999. 10. 16.</td><td>개관식. 12월 사업회와 운영 위탁계약</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">개관 이후</th></tr>
+        <tr><td class="year">2000</td><td>부설 민주주의사회연구소 설립, 1월 1일부터 위탁 관리 시작</td></tr>
+        <tr><td class="year">2002. 5. 16.</td><td>관리·운영이 사업회로 일원화</td></tr>
+        <tr><td class="year">2003</td><td>‘부산다운 건축상’ 야간 경관 조명 부문 은상</td></tr>
+        <tr><td class="year">2019. 10. 16.</td><td>부마민주항쟁이 국가기념일로 지정되어 첫 정부 주관 기념식이 열림(창원 경남대) <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2023~2024. 12.</td><td>민주주의기록관 착공(2023), 준공(2024년 12월). 사업비 158억 원이라고 보도된다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2024</td><td>장승터에 현재의 장승(네 번째) 설치</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">공식 연혁에는 별도의 준공일이 없고 사업 기간을 1996년 7월부터 1999년 10월로 적는다. 부산역사문화대전은 ‘준공 1999년’이라고 쓴다.</p>
+
+  <h3 id="s2-1">1995~1996: 기념 사업의 출발과 재원의 조정</h3>
+  <p class="col">1995년 8월 사업회 이사회가 기념탑·기념관·기념공원을 짓기로 결의했고, 이듬해 7월 428명 규모의 범시민추진위원회가 꾸려졌다. 처음에는 시민 모금을 생각했지만 같은 해 8월 모금이 법적으로 막혀 국비와 시비 각 80억 원으로 사업비를 맞췄다. <strong>왜 달라졌나:</strong> 모금이라는 방식이 어려워졌기 때문이다. <strong>지금 무엇이 남았나:</strong> 공원이 국비와 시비로 지어진 공공 시설이라는 점, 그리고 기획 단계에서 시민 위원회를 둔 이력이다.</p>
+
+  <h3 id="s2-2">1997~1999: 설계에서 개관까지</h3>
+  <p class="col">1996년 12월 아이디어 공모에서 약 50점이 모였고, 1997년 4월 설계 업체를 정해 10월 기공식을 열었다. 개관일은 1999년 10월 16일, 곧 부마민주항쟁 20주년 기념일이었다. 12월에는 사업회와 운영 위탁계약을 맺었다. <strong>지금 무엇이 남았나:</strong> 개관일 자체가 기념일과 맞춰져 있어, 해마다 10월 16일 전후에 기념 행사와 전시가 열리는 기관으로 이어진다.</p>
+
+  <h3 id="s2-3">2000~2003: 운영 체계의 정리</h3>
+  <p class="col">2000년 1월 부설 민주주의사회연구소가 생기고 위탁 관리가 시작되었다. 2002년 5월에는 관리와 운영이 사업회로 일원화되었다. 2003년에는 건물의 야간 경관 조명이 ‘부산다운 건축상’ 은상을 받았다. <strong>지금 무엇이 남았나:</strong> 지금도 사업회가 수탁 운영하는 구조이고, 밤에 붉게 빛나는 조형이 이 공원의 대표 야경으로 남아 있다(3절 주제 2).</p>
+
+  <h3 id="s2-4">2019~2024: 국가기념일과 새 시설</h3>
+  <p class="col">2019년 행정안전부가 10월 16일을 부마민주항쟁 국가기념일로 지정했다고 보도되었고, 같은 해 10월 제40주년 기념식이 처음으로 정부 주관으로 열렸다. 기념식은 창원에서 열렸는데, 부마민주항쟁이 부산과 마산이 함께한 항쟁이기 때문이다 <span class="tag">확인</span>. 공원 안에서는 2023년 민주주의기록관 공사가 시작되어 2024년 12월 준공되었다고 전해지지만, 하자보수 때문에 2026년 1월 기사 기준으로 문을 열지 못했고 이후 개관 소식은 찾지 못했다 <span class="tag">확인 필요</span>.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 공원이 잇는 선: 부산의 민주화 운동 흐름</h3>
+  <p class="col">공식 누리집이 밝힌 공원의 취지는 4·19혁명에서 부마민주항쟁, 6월민주항쟁으로 이어지는 선이다. 비짓부산은 여기에 앞서 일제강점기 항일투쟁까지 붙여 소개하고, 기념관 1층의 그림 〈민주항쟁도〉도 항일투쟁부터 6월민주항쟁까지를 한 화면에 담았다고 한다. 즉 공원은 어느 한 사건의 기념관이라기보다 여러 시기를 하나의 선으로 읽게 하는 구성이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">공식 서술</th><th scope="col">공원에서 만나는 곳</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">4·19혁명</th><td>공원이 이어 기리는 흐름의 첫 항목</td><td>4.19 광장</td></tr>
+        <tr><th scope="row">부마민주항쟁</th><td>1979년 10월 16일 부산에서 시작. 2019년 국가기념일 <span class="tag">확인</span></td><td>개관일(1999. 10. 16.), 3층 기획전시실의 10월 기념 전시</td></tr>
+        <tr><th scope="row">6월민주항쟁</th><td>흐름의 마지막 항목. 부산 출신 6월 열사를 추모</td><td>넋기림마당 추모벽 ‘늘빛드레’</td></tr>
+        <tr><th scope="row">항일투쟁</th><td>비짓부산·웹진이 앞부분으로 소개</td><td>1층 〈민주항쟁도〉</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">전시 공간은 층마다 역할이 다르다. 2층 상설전시실 ‘늘펼쳐보임방’에는 민중미술 파사드와 헌법 전문을 새긴 앞마당, 양서협동조합 재현, 감옥 체험 공간이 있다고 소개된다. 3층 기획전시실은 4월·5월·6월·10월 기념일에 맞춘 전시를 연다. 넋기림마당의 추모벽 ‘늘빛드레’에는 부산 출신 6월 열사 이태춘·박종철·황보영국의 얼굴과 글이 담겼다. 이름은 이 순서로 웹진에 적혀 있고, 한 검색 요약에는 ‘이태준’이라는 표기도 있으나 오기로 보인다 <span class="tag">확인</span>. 외국 손님에게는 시기별 사건의 세부를 길게 풀기보다 “시민이 헌법과 민주주의를 요구한 흐름을 한 곳에서 보는 기념 공간”으로 한 문장 정리하고, 각 사건의 세부는 전시 해설에 맡기는 편이 안전하다.</p>
+
+  <h3 id="s3-2">주제 2. 기념관 건물과 조형의 상징</h3>
+  <figure>
+    <img src="photos/in-jungang.jpg" width="1400" height="1050" loading="lazy" alt="숲 속에 자리한 낮은 원형 건물과 그 뒤로 보이는 바다, 다리, 고층 건물">
+    <figcaption>숲 속의 낮은 원형 건물. 뒤로 바다와 다리, 고층 건물이 보인다. 사진 제목은 ‘중앙공원 내 민주공원’이다.
+      <span class="credit">사진: 제작 써머트리, 신경민; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2025</span></figcaption>
+  </figure>
+  <p class="col">공원의 상징은 심벌마크에 담겨 있다. 공식 누리집에 따르면 회색 곡면은 건물의 외형을, ‘민주’의 ‘ㅁ’은 닫힌 세상을, 압박을 뚫고 타오르는 붉은 횃불은 열망을 뜻한다. 이 풀이는 공식 해석이므로 “공식 안내에 따르면”을 붙여 말한다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">민주의 불꽃</th><td>기념관의 상징 조형. 공식 시설 목록의 이름. 반사 재질의 조각으로 이름 없는 민주화 운동가들을 형상화했고, 밤에 붉게 빛난다고 소개된다. 달팽이길 중앙에도 있다</td></tr>
+        <tr><th scope="row">달팽이길</th><td>기념관을 감아 오르는 나선형 경사로</td></tr>
+        <tr><th scope="row">넋기림마당</th><td>추념의 장. 추모 조형물 ‘민주의 이름’(셀프 참배 기기)과 추모벽 ‘늘빛드레’</td></tr>
+        <tr><th scope="row">장승터</th><td>개관 당시 ‘민족통일대장부’·‘민족평화여장부’ 장승. 2024년 현재의 장승(네 번째)을 세움</td></tr>
+        <tr><th scope="row">바람마당</th><td>염원의 장. 부산항과 시내 조망. 산복도로 조망 9경 중 하나</td></tr>
+        <tr><th scope="row">그 밖의 마당</th><td>가리사리마당(인식), 어렵사리마당(고난), 올바른마당(정의), 바깥놀이마당(야외극장), 들꽃나무뜰(수목원), 4.19 광장</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름: 상징 조형의 이름</h4>
+    <p>공식 시설 목록은 기념관의 상징 조형을 ‘민주의 불꽃’이라 적는다. 부산근현대역사관 웹진은 같은 조형을 ‘민주의 횃불(뜻기림횃불)’이라 부른다. 손님에게는 공식 목록의 이름을 먼저 쓰고 “‘횃불’로도 불린다”고 덧붙인다. 또 일부 소개글에 나오는 ‘민주항쟁기념탑’, ‘4월 민주혁명 희생자 위령탑’이라는 이름은 공식 시설 목록에서 찾지 못했으므로 쓰지 않는다. 가장 가까운 시설은 추모 조형물 ‘민주의 이름’과 추모벽 ‘늘빛드레’다. 한글 방 이름의 뜻풀이도 원문에 없으므로 풀이를 지어내지 않는다.</p>
+  </div>
+  <p class="col">조형의 이름을 외우기 어렵다면 세 가지 이미지만 기억한다. 하나는 곡면의 회색 건물, 다른 하나는 밤에 붉게 빛나는 횃불, 마지막은 건물을 감아 오르는 달팽이길이다. 건물 외관과 야간 조명은 2003년 건축상 은상 수상으로 연결된다(2절).</p>
+
+  <h3 id="s3-3">주제 3. 산 위의 자리와 전망</h3>
+  <div class="pair">
+    <figure>
+      <img src="photos/aerial-3.jpg" width="599" height="750" loading="lazy" alt="하늘에서 내려다본 숲 능선과 공원 길, 공원을 둘러싼 시가지">
+      <figcaption>숲 능선과 공원 길을 시가지가 둘러싼다. 세로로 찍은 항공 사진.
+        <span class="credit">사진: 제작 써머트리, 임성환; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2024</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/harbor.jpg" width="600" height="750" loading="lazy" alt="소나무 사이로 보이는 항구와 다리">
+      <figcaption>소나무 사이로 내려다보이는 항구와 다리.
+        <span class="credit">사진: 제작 써머트리, 임성환; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2021</span></figcaption>
+    </figure>
+  </div>
+  <p class="col">공원은 영주동 산10-7, 보수산 정상부에 있다고 웹진은 적는다. 공식 연혁은 같은 자리를 ‘중앙공원 안’이라 쓴다(1절 note). 이 산자락에는 중앙공원과 충혼탑도 있어 같은 정류장 ‘중앙공원·민주공원’과 공영주차장을 함께 쓴다. 충혼탑은 별도 시설이며 이용 시간은 3월~10월 09:00~18:00, 11월~2월 09:00~17:00로 안내된다. 한 가지 더, 이 터가 예전에 대청공원·대신공원이었다가 합쳐져 중앙공원이 되었고 시민광장과 조각동산이 있던 곳이라는 서술을 검색 결과에서 보았으나 원문을 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+  <p class="col">전망 면에서는 바람마당이 핵심이다. 웹진은 이곳을 부산항과 시내가 내려다보이는 곳이자 산복도로 조망 9경 중 하나로 소개한다. 산복도로는 산비탈 중턱을 따라 난 도로를 가리키며, 이 부분은 초량이바구길 자료와 이어서 설명할 수 있다. 4월 중순부터 말까지는 겹벚꽃이 핀다고 비짓부산이 안내한다. 이 자료의 사진 중 ‘민주공원’이라는 제목의 사진에도 분홍 꽃나무 너머로 항구와 다리가 보인다(4절 ⑤).</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">정류장 ‘중앙공원·민주공원’에서 내려 진입로를 오르고, 기념관과 넋기림마당을 거쳐 바람마당 전망까지 보는 순서를 가정했다. 실제 동선과 걷는 시간은 출장 전에 지도와 현장 안내로 확인한다(<span class="tag">확인 필요</span>). 기념관 내부 전시 구성은 안내 자료 기준이며 개편되었을 수 있다.</p>
+
+  <h3 id="s4-1">① 정류장 ‘중앙공원·민주공원’ → 진입로</h3>
+  <figure>
+    <img src="photos/entrance.jpg" width="599" height="750" loading="lazy" alt="숲 사이로 곧게 뻗은 넓은 진입로와 그 위쪽에 보이는 건물">
+    <figcaption>숲 사이로 곧게 뻗은 넓은 진입로. 위쪽에 건물이 보인다.
+      <span class="credit">사진: 제작 써머트리, 임성환; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2021</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 숲 사이로 곧게 뻗은 넓은 진입로, 그 끝에 보이는 건물.</li>
+    <li><strong>이어지는 이야기:</strong> 공원의 위치와 중앙공원 충혼탑과의 관계(1절 note, 3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “이 길 끝에 이 공원의 중심 건물이 있습니다. 올라가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 기념관 앞마당과 달팽이길</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 회색 곡면의 건물 외형, 위로 솟은 붉은 횃불 조형, 건물을 감아 오르는 나선형 경사로.</li>
+    <li><strong>이어지는 이야기:</strong> 심벌마크의 풀이, 민주의 불꽃과 달팽이길, 2003년 야간 조명 수상(3절 주제 2, 2절).</li>
+    <li><strong>다음 자리로:</strong> “건물 안에는 이 공원이 기리는 시간이 층마다 정리되어 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 기념관 내부: 1층 〈민주항쟁도〉와 2층 상설전시실</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 1층의 그림 〈민주항쟁도〉, 2층 ‘늘펼쳐보임방’의 전시.</li>
+    <li><strong>이어지는 이야기:</strong> 항일투쟁에서 6월민주항쟁까지 이어지는 선, 3층 기획전시의 기념일 구성(3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “전시를 보고 나오면 밖에 이 시간을 조용히 기리는 마당이 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 넋기림마당</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 추모 조형물 ‘민주의 이름’, 추모벽 ‘늘빛드레’.</li>
+    <li><strong>이어지는 이야기:</strong> 6월 열사를 기리는 방식, 추념의 장이라는 공간의 성격(3절 주제 1·2). 이 자리는 추념 공간이므로 설명을 짧게 하고 조용히 둘러보게 한다.</li>
+    <li><strong>다음 자리로:</strong> “이제 이 공원이 왜 산 위에 있는지 보여 드리겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 바람마당 전망</h3>
+  <figure>
+    <img src="photos/blossom.jpg" width="1400" height="933" loading="lazy" alt="분홍 꽃나무 너머로 보이는 항구와 다리">
+    <figcaption>분홍 꽃나무 너머로 항구와 다리가 보인다. 사진 제목은 ‘민주공원’이다.
+      <span class="credit">사진: 제작 (주)써머트리; 발행 부산광역시, 부산관광공사 · 공공누리 제1유형 · 2024</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 발아래 시가지와 항구, 멀리 바다와 섬. 4월 중순 이후에는 꽃나무가 더해진다.</li>
+    <li><strong>이어지는 이야기:</strong> 산복도로 조망 9경, 부산항과 산비탈 도시의 관계(3절 주제 3).</li>
+    <li><strong>마무리:</strong> “부산 사람들이 이 이야기를 항구가 내려다보이는 산 위에 둔 이유를 눈으로 확인하신 셈입니다.”</li>
+  </ul>
+  <p class="col">시간이 더 있다면 장승터, 4.19 광장, 들꽃나무뜰을 덧붙일 수 있다. 중앙공원 충혼탑은 같은 산자락의 별도 자료를 이어서 쓴다.</p>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “왜 부산은 한국 민주화 운동을 기리는 공원을 도심이 아니라 항구가 내려다보이는 산 위에 두었을까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다. 이 질문에는 자료가 밝힌 하나의 정답이 없다. 근거가 있는 부분만 사실로 말하고 나머지는 “이런 해석이 가능하다” 정도로 마무리한다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>공원의 취지는 4·19혁명, 부마민주항쟁, 6월민주항쟁으로 이어진 부산 시민의 희생정신을 기리는 것이다. 1990년대에 시민 위원회와 국비·시비로 사업이 추진되어 1999년 10월 16일에 문을 열었다. 자리는 영주동 산자락이고, 바람마당에서는 부산항과 시내가 내려다보이며 산복도로 조망 9경 중 하나로 꼽힌다. 공식 자료에는 ‘왜 이 자리를 골랐는가’에 대한 직접적 설명이 없으므로, 산 위의 조망과 기념 공간이 만난 결과라고 소개하는 데서 그친다. (근거: 1절, 2절, 3절 주제 3)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여기는 부산민주공원입니다. 한국 현대사에서 시민들이 민주주의를 요구했던 흐름을 기리는 공간이에요. 건물 뒤로 보이는 이 풍경, 항구와 바다가 내려다보이는 산 위라는 점도 이곳의 특징입니다. 오늘은 건물과 조형, 그리고 부산 사람들이 이 이야기를 어떻게 기억하는지 짧게 보시겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“이 공원은 1999년 10월 16일에 문을 열었습니다. 이 날짜는 부마민주항쟁 20주년이 되는 날입니다. 공식 안내에 따르면 4·19혁명, 부마민주항쟁, 6월민주항쟁으로 이어진 부산 시민의 희생정신을 기리고 이어 가기 위한 공간입니다. <span class="tag">줄일 때 생략</span> 짓는 데 160억 원이 들었고, 국가와 부산시가 반씩 냈습니다.</p>
+    <p>건물을 보시면 회색 곡면이 둥글게 감싸고 있고, 위에는 붉은 횃불 모양의 조형이 솟아 있습니다. 공원의 심벌마크도 같은 구성입니다. 공식 안내는 곡면을 건물의 외형으로, 붉은 횃불을 압박을 뚫고 오르는 열망으로 풀이합니다. 이 조형은 이름 없는 민주화 운동가들을 형상화했다고 하고, 밤에는 붉게 빛납니다. <span class="tag">줄일 때 생략</span> 건물을 감아 오르는 나선형 길은 ‘달팽이길’이라고 부릅니다.</p>
+    <p>건물 안 1층에는 항일투쟁부터 6월민주항쟁까지를 담은 그림이 있고, 2층 상설전시실에서는 헌법 전문을 새긴 앞마당과 당시 모임을 재현한 공간을 볼 수 있다고 합니다. 밖의 넋기림마당에는 추모벽이 있는데, 부산 출신 6월 열사들의 얼굴과 글이 담겨 있습니다. 이곳에서는 잠시 조용히 보셔도 좋습니다.</p>
+    <p>마지막으로 바람마당에 서면 부산항과 시내가 한눈에 내려다보입니다. 이곳은 산복도로 조망 9경 중 하나로 꼽힙니다. <span class="tag">줄일 때 생략</span> 4월 중순 이후에는 겹벚꽃이 피어 사진을 찍으러 오는 분이 많습니다.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>입장료가 있나요?</td><td>없습니다. 무료이고 주차만 별도입니다.</td><td>주차는 얼마인가요? → 공원 안 주차장과 중앙공원 공영주차장의 요금 안내가 자료마다 달라 확인하지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>부마민주항쟁이 무엇인가요?</td><td>1979년 10월 16일 부산에서 시작된 항쟁으로, 2019년 국가기념일이 되었다고 보도됩니다. 부산과 마산이 함께한 항쟁입니다.</td><td>구체적 경과는? → 일자별 경과는 확인하지 못했다. “세부는 전시 해설을 보시라”고 안내하고 단정하지 않는다.</td></tr>
+        <tr><td>중앙공원과 같은 곳인가요?</td><td>같은 산자락에 있고 정류장 이름도 ‘중앙공원·민주공원’이지만 시설은 별개입니다.</td><td>충혼탑은? → 별도 자료의 중앙공원 항목으로 이어 설명한다.</td></tr>
+        <tr><td>월요일에도 열려 있나요?</td><td>기념관은 월요일 휴관이라는 안내가 다수입니다. 월요일이 공휴일이면 다음 날 쉽니다.</td><td>야외는 열려 있나요? → 근거를 찾지 못했다. 방문 전 전화로 확인한다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>사진 찍기 좋은 곳은요?</td><td>바람마당의 부산항 조망, 4월 중순 이후의 꽃나무 풍경입니다.</td><td>해 질 녘에도 좋은가요? → 야간 조명 수상 이력(2003)은 있으나 야간 개방 여부는 확인하지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>외국어로 설명을 들을 수 있나요?</td><td>1330 관광 핫라인(한·영·일·중)이 안내됩니다.</td><td>전시 번역은? → 현장 외국어 해설과 전시 번역 여부는 확인하지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>안에 식당이 있나요?</td><td>시설 목록에는 있으나 2026년 12월에 임대 입찰 공고가 났습니다.</td><td>지금 운영 중인가요? → 불확실하다. 방문 전 확인한다 <span class="tag">확인 필요</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">진입로 도착부터 전망까지 약 50분 코스를 가정하고, 30분만 남은 경우를 함께 준비한다. 지점별 시간은 모두 가정이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 50분(가정)</th><th scope="col">20분 단축, 30분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤</td><td>②→④→⑤. 기념관 내부(③)는 생략하거나 1층만</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>② 기념관 앞마당에서</td><td>② 앞마당에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>사업비, 달팽이길, 연표의 세부, 공원 위치 표현 차이</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>현대사</td><td>③ 기념관 내부, ④ 넋기림마당</td><td>4·19혁명에서 6월민주항쟁까지 이어지는 흐름, 부마민주항쟁 국가기념일</td></tr>
+        <tr><td>건축·조형</td><td>② 기념관 앞마당, 달팽이길</td><td>심벌마크의 풀이, 민주의 불꽃과 야간 조명, 2003년 건축상 은상</td></tr>
+        <tr><td>전망·사진</td><td>⑤ 바람마당, ① 진입로</td><td>산복도로 조망 9경, 4월 중순 이후의 꽃나무</td></tr>
+        <tr><td>짧은 일정</td><td>② → ⑤</td><td>한 문장 정의와 바람마당 조망만</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결</h3>
+  <ul class="col">
+    <li>대중교통은 비짓부산의 안내를 따른다. 버스 38·43·508·70번이 ‘중앙공원·민주공원’에 선다. 도시철도 1호선 초량역 1번 출구에서 508번을 타고 같은 정류장에서 내려 도보 6분, 동대신역 3번 출구에서 마을버스 중구1을 타고 내려 도보 5분이다.</li>
+    <li>508번은 영도원우APT에서 중앙공원·민주공원이 종점이고, 43번은 회동동에서 중앙공원까지 부산역 인근을 지난다는 노선표가 있다. 부산역·중앙역에서의 구체적 환승과 소요 시간은 확인하지 못했다 <span class="tag">확인 필요</span>.</li>
+    <li>대형 버스의 진입과 주차 가능 여부는 확인하지 못했다. 051-790-7400으로 문의한다 <span class="tag">확인 필요</span>.</li>
+    <li>재집결 장소는 가정으로 기념관 앞마당을 쓴다. 넋기림마당은 추념 공간이므로 집결과 대기 장소로 쓰지 않는다.</li>
+    <li>화장실 정보는 원문에 없었다 <span class="tag">확인 필요</span>. 우천 시에는 기념관 내부 중심으로 짜고 바람마당은 날씨를 보아 짧게 둔다.</li>
+    <li>장애인 주차장과 엘리베이터가 있다고 안내된다. 이동이 어려운 손님과 함께라면 방문 전에 위치를 확인한다.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <div class="note col">
+    <h4>자료마다 다름: 휴관일과 이용 시간</h4>
+    <p>공식 누리집 메인은 휴관일을 1월 1일, 설날·추석 당일, 매주 월요일(월요일이 공휴일이면 다음 날)로 적는다. 비짓부산은 ‘민주공원은 월요일과 공휴일, 기념관은 월요일·1월 1일·설 추석’이라고 구분해 적는다. 한 여행 안내 사이트는 ‘연중무휴’라 하지만 오류로 보인다. 이용 시간은 공식 누리집 09:00~18:00이며 공연장은 별도 운영이다. 위키는 09:00~17:00라고 적는다. 공식 안내를 우선한다.</p>
+  </div>
+  <div class="table-wrap col">
+    <table class="facts">
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처</th><th scope="col">확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">이용 시간</th><td>09:00~18:00, 공연장 별도 운영</td><td>공식 누리집 메인</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">휴관</th><td>1월 1일, 설날·추석 당일, 매주 월요일(공휴일이면 다음 날). 위 note 참고 <span class="tag">확인 필요</span></td><td>공식 누리집 메인, 비짓부산</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">요금</th><td>무료. 주차비 별도 <span class="tag">확인 필요</span></td><td>비짓부산</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">공지</th><td>공식 공지 1쪽(최신 2026년 12월 1일)에 휴관·공사 공지 없음</td><td>공식 누리집 공지</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">민주주의기록관</th><td>2024년 12월 준공 후 하자보수로 미개관, 메인 슬라이더에 ‘개관 예정’. 개관 소식 확인 못 함 <span class="tag">확인 필요</span></td><td>공식 누리집 메인, 오마이뉴스(2026. 1.)</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">해설 프로그램</th><td>스토리투어·전시해설(10세 이상, 회차당 25명, 홈페이지 선착순). 문의 교육문화팀 051-790-7407. 2023년 게시물이라 현재 일정 불명 <span class="tag">확인 필요</span></td><td>부산시 체험프로그램 안내</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">주차</th><td>공영주차장, 장애인 주차장, 엘리베이터. 대형 버스 진입 <span class="tag">확인 필요</span></td><td>비짓부산</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">외국어 안내</th><td>1330 관광 핫라인(한·영·일·중). 현장 외국어 해설 <span class="tag">확인 필요</span></td><td>여행 안내 사이트(검색 요약)</td><td>2026-12-10</td></tr>
+        <tr><th scope="row">시설</th><td>중극장(큰방), 식당·매점 임대 입찰 공고(2026. 12. 1.) <span class="tag">확인 필요</span></td><td>비짓부산, 공식 공지</td><td>2026-12-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <p class="col">공식 영문 누리집을 열지 못해 영문 표기는 여행 안내 사이트와 위키의 표기를 모았다. 사이트마다 다른 것은 아래 표에 병기했고, 손님께 쓰기 전에 확인한다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>부산민주공원</td><td>Busan Democracy Park</td></tr>
+        <tr><td>민주항쟁기념관</td><td>Democracy Memorial Hall (사이트마다 다름)</td></tr>
+        <tr><td>부마민주항쟁</td><td>Busan-Masan Democratic Uprising (Movement과 혼용)</td></tr>
+        <tr><td>4·19혁명</td><td>April Revolution (4.19 Revolution)</td></tr>
+        <tr><td>6월민주항쟁</td><td>June Democratic Struggle (공식 소개 문구는 June Democratic Movement)</td></tr>
+        <tr><td>큰방 · 작은방</td><td>Grand Hall · Cubby Hall</td></tr>
+        <tr><td>상설전시실 · 기획전시실</td><td>Permanent exhibition hall · Planned exhibition hall</td></tr>
+        <tr><td>장승터</td><td>Jangseung site (Jangseung: totem pole)</td></tr>
+        <tr><td>바깥놀이마당</td><td>Outdoor theater</td></tr>
+        <tr><td>추모 조형물 (민주의 이름)</td><td>Memorial sculpture</td></tr>
+        <tr><td>민주의 불꽃 · 횃불</td><td>Democratic torch and lamp (여행 안내 사이트 표기)</td></tr>
+        <tr><td>바람마당 · 전망대</td><td>Observatory (Baram Madang)</td></tr>
+        <tr><td>4.19 광장</td><td>4.19 Plaza</td></tr>
+        <tr><td>산복도로</td><td>Sanbok-doro (hillside road)</td></tr>
+        <tr><td>국가기념일</td><td>National commemoration day</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 부산민주공원이 기리는 세 가지 흐름과 개관일은?</summary>
+    <p>4·19혁명, 부마민주항쟁, 6월민주항쟁으로 이어진 부산 시민의 희생정신이다. 개관은 1999년 10월 16일로, 부마민주항쟁 20주년 기념일이다. (근거: 1절, 2절)</p>
+  </details>
+  <details class="col">
+    <summary>2. 공원은 어떤 재원과 과정으로 지어졌고, 누가 운영하나?</summary>
+    <p>1995년 사업회 결의, 1996년 범시민추진위원회 발족, 시민 모금이 막혀 국비 80억 원과 시비 80억 원으로 조정, 1997년 기공, 1999년 개관이다. 운영은 (사)부산민주항쟁기념사업회가 부산시로부터 수탁해 한다. (근거: 2절)</p>
+  </details>
+  <details class="col">
+    <summary>3. 심벌마크의 세 요소는 각각 무엇을 뜻한다고 안내되나?</summary>
+    <p>회색 곡면은 건물의 외형, ‘민주’의 ‘ㅁ’은 닫힌 세상, 압박을 뚫고 타오르는 붉은 횃불은 열망이다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>4. 기념관 1층과 2층에서 볼 수 있다고 소개되는 것은?</summary>
+    <p>1층에는 항일투쟁부터 6월민주항쟁까지를 담은 그림 〈민주항쟁도〉가 있고, 2층 상설전시실 ‘늘펼쳐보임방’에는 민중미술 파사드, 헌법 전문을 새긴 앞마당, 양서협동조합 재현, 감옥 체험 공간이 있다. (근거: 3절 주제 1, 4절 ③)</p>
+  </details>
+  <details class="col">
+    <summary>5. 바람마당은 어떤 곳인가?</summary>
+    <p>염원의 장으로 불리는 전망 자리다. 부산항과 시내가 내려다보이고 산복도로 조망 9경 중 하나로 꼽힌다. (근거: 3절 주제 2·3)</p>
+  </details>
+  <details class="col">
+    <summary>6. 운영 정보에서 방문 전에 반드시 다시 확인할 것은?</summary>
+    <p>휴관일(월요일 휴관 여부와 야외 공원의 개방), 민주주의기록관 개관 여부, 대형 버스 진입, 식당 운영, 해설 프로그램 일정이다. (근거: 6절 운영 정보)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문에 <span class="tag">확인</span>으로 표시했다. 부마민주항쟁의 일자별 경과, 4·19와 6월항쟁의 부산 세부, 한국민족문화대백과 항목은 이번 조사에서 읽지 못했다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>위치, 연락처</td><td><a href="https://www.demopark.or.kr/page/?pid=location">부산민주공원 ‘위치’</a></td></tr>
+        <tr><td>취지, 연혁, 규모, 사업비, 개관일</td><td><a href="https://www.demopark.or.kr/page/?pid=demopark01">부산민주공원 ‘연혁’</a></td></tr>
+        <tr><td>운영 주체, 시설 목록, 심벌마크</td><td><a href="https://www.demopark.or.kr/page/?pid=demopark02">부산민주공원 ‘시설·상징’</a></td></tr>
+        <tr><td>이용 시간, 휴관일</td><td><a href="https://www.demopark.or.kr">부산민주공원 누리집 메인</a></td></tr>
+        <tr><td>휴관·공사 공지, 임대 입찰</td><td><a href="https://www.demopark.or.kr/bbs/board.php?bo_table=notice">부산민주공원 공지</a></td></tr>
+        <tr><td>기념관 구성, 조형 설명, 바람마당, 산복도로 9경</td><td><a href="https://www.busan.go.kr/mmch/webzine/1696127">부산근현대역사관 웹진</a></td></tr>
+        <tr><td>무료 입장, 교통, 주차, 개화 시기, 충혼탑 시간</td><td><a href="https://www.visitbusan.net/index.do?menuCd=DOM_000000201001001000&amp;uc_seq=370&amp;lang_cd=ko">비짓부산 ‘부산민주공원’</a></td></tr>
+        <tr><td>부지 규모, 운영 변천, 건축상</td><td><a href="https://busan.grandculture.net/Contents/Contents?contents_id=GC04213572">부산역사문화대전 ‘부산민주공원’</a></td></tr>
+        <tr><td>부마민주항쟁 발생과 부산대 발원</td><td><a href="https://www.seoul.co.kr/news/2019/10/21/2019102101600">서울신문(2019. 10. 21.)</a> · <a href="https://www.hankyung.com/amp/201909188197Y">한국경제(2019. 9.)</a></td></tr>
+        <tr><td>국가기념일 지정, 제40주년 기념식</td><td><a href="https://kpinews.kr/newsView/1065594518220560&amp;dt=m">KPI뉴스</a> · <a href="https://m.go.seoul.co.kr/news/2019/10/16/20191016014014">서울신문(2019. 10. 16.)</a></td></tr>
+        <tr><td>민주주의기록관 착공·준공</td><td><a href="https://www.ohmynews.com/NWS_Web/OhmyPhoto/annual/2026_at_pg.aspx?CNTN_CD=A0003197895">오마이뉴스(2026. 1.)</a></td></tr>
+        <tr><td>버스 노선 508·43</td><td><a href="https://info.koreacharts.com/citybus/route/BSB5200508000/contents.html">부산 시내버스 508번</a> · <a href="https://info.koreacharts.com/citybus/route/BSB5200043000/contents.html">43번</a></td></tr>
+        <tr><td>해설 프로그램</td><td><a href="https://www.busan.go.kr/nbnews/1578592">부산시 체험프로그램 안내</a></td></tr>
+        <tr><td>영문 표기, 시설 영문명</td><td><a href="https://en.wikipedia.org/wiki/Democracy_Park">영문 위키 ‘Democracy Park’</a> · <a href="https://ktriptips.com/eng/tourspot/2401018">ktriptips</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 모두 부산관광아카이브의 공공누리 자료다. 각 사진의 제작자와 이용 조건을 표시한다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>부산민주공원 전경</td><td>제작 써머트리, 임성환; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA007517&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>민주공원 중경</td><td>제작 써머트리, 임성환; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA007523&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>민주공원 원경</td><td>제작 써머트리, 임성환; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA007524&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>중앙공원 안의 민주공원</td><td>제작 써머트리, 신경민; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA018211&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>민주공원 전경</td><td>제작 써머트리, 임성환; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA007522&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>민주공원에서 본 항구</td><td>제작 써머트리, 임성환; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA007520&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>민주공원 입구</td><td>제작 써머트리, 임성환; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA007521&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>꽃 너머 항구 풍경</td><td>제작 (주)써머트리; 발행 부산광역시, 부산관광공사</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA000781&amp;menuCd=36">부산관광아카이브</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 부산 부산민주공원</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

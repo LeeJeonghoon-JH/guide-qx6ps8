@@ -364,6 +364,20 @@
       "source": "../교육자료/yongdusan/yongdusan-guide.html"
     },
     {
+      "slug": "jungang-park",
+      "area": "부산",
+      "title": "부산 중앙공원",
+      "summary": "원도심 산복도로 위의 공원과 충혼탑. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
+      "source": "../교육자료/jungang-park/jungang-park-guide.html"
+    },
+    {
+      "slug": "minju-park",
+      "area": "부산",
+      "title": "부산민주공원",
+      "summary": "중앙공원 안의 민주항쟁 기념 공간. 9절 공부 틀: 여는 질문과 외울 것, 전환점, 깊이 읽기, 걸을 길, 3분 해설, 일정 넣기, 영어 용어, 회상 질문, 근거.",
+      "source": "../교육자료/minju-park/minju-park-guide.html"
+    },
+    {
       "slug": "gukje",
       "area": "부산",
       "title": "국제시장·BIFF광장",

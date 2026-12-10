@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="jungang-park">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxh057gy">
+<script src="../app/data.js?v=mxh057gy" defer></script>
+<script src="../app/app.js?v=mxh057gy" defer></script>
+<title>부산 중앙공원 — 관광가이드 교육자료 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 범어사 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">부산 중앙공원</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="jungang-park">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q long">도심 한가운데 산 위의 공원에 왜 70m 높이의 탑이 서 있고, 부산은 이곳에서 누구를 기리고 있을까?</h1>
+  <p class="g-lede">머리 사진에서 잔디 광장 맨 끝에 솟은 흰 탑과, 그 옆에서 바람을 받는 태극기를 먼저 본다. 탑은 높고 곧으며, 광장은 탑을 향해 열려 있다. 이곳은 놀러 오는 공원이면서 동시에 나라가 전몰자를 기리는 자리라는 점이 이 한 장면에 모여 있다.</p>
+  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
+    <ol><li><details><summary><span class="g-num soft">1</span><span>충혼탑: 높이 70m, 건축가 김중업 설계의 위령탑이다.</span></summary><p>부산 출신 국군 장병과 경찰관 등 순직·전몰자를 기린다.</p></details></li><li><details><summary><span class="g-num soft">2</span><span>이전 이력: 1957년 용두산공원에 세운 탑이 1983년 현 위치로 옮겨졌다고 보도된다.</span></summary><p>부산역사문화대전은 “1983년 건립”이라고 쓴다.</p></details></li><li><details><summary><span class="g-num soft">3</span><span>이름: 옛 대청공원과 대신공원이 1986년 12월 2일 합쳐져 중앙공원이 되었다.</span></summary></details></li><li><details><summary><span class="g-num soft">4</span><span>기념 시설: 4·19위령탑, 2000년 광복절에 연 광복기념관, 대한해협전승비, 야외 조각공원이 한 구역에 있다.</span></summary></details></li><li><details><summary><span class="g-num soft">5</span><span>한 문장 정의: 중앙공원은 피난민 판자촌이던 산자락이 시민의 공원이 되었고, 지금은 충혼탑을 중심으로 현충과 현대사를 기억하는 산 위의 공원이다.</span></summary></details></li></ol>
+  </div>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span>사진으로 여는 질문</a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span>지금 모습이 되기까지</a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span>깊이 읽기</a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span>걸을 길을 미리 그리기</a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span>내 말로 해설하기</a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span>내 일정에 넣기</a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span>영어 용어</a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span>스스로 점검</a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span>근거와 더 읽기</a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 부산</p>
+  <h1>부산 중앙공원<small>산 위 잔디 광장의 충혼탑과 원도심 현대사의 기념 공간</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1400" height="933" alt="넓은 잔디 광장 끝에 서 있는 높은 흰 탑과 그 옆 깃대의 태극기">
+    <figcaption>잔디 광장 끝에 선 충혼탑. 탑 옆 깃대에 태극기가 걸려 있다.
+      <span class="credit">사진: 제작 써머트리, 신경민; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2025</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 날짜가 달라 단정하지 말아야 할 내용이거나 검색 결과 요약만 본 내용, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 운영 정보다. 2026년 12월 10일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  
+  <p class="col">이 장을 다 읽으면 충혼탑과 공원 이름의 변화, 공원 안 기념 시설들로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">중앙공원은 부산 원도심의 산 위에 있는 역사테마공원이다. 부산시는 옛 대청공원과 대신공원을 합친 공원으로 소개하며, 충혼탑을 중심으로 한 북쪽 구역과 보수산 정상의 민주공원이 이어진 구성이라고 설명한다. 충혼탑 외에도 4·19민주혁명희생자위령탑과 봉안소, 광복기념관, 대한해협전승비, 야외 조각공원이 이 구역에 모여 있다. 한 곳에서 한국 현대사의 여러 장면을 한꺼번에 만나는 점이 이 공원의 특징이다.</p>
+  <p class="col">이 자료의 범위는 충혼탑 구역의 중앙공원이다. 남쪽 보수산 정상의 민주공원과 민주항쟁기념관은 별도 자료가 있으므로, 여기서는 두 공원이 이웃해 이어져 있다는 연결 정도만 다룬다. 현충 시설이라는 성격상 설명 방식에도 조심할 점이 있어, 그 부분은 3절과 6절에 따로 정리했다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>부산광역시 서구 동대신동 일대. 부산시설공단 누리집의 도로명 주소는 망양로193번길 <span class="tag">확인</span> (아래 ‘자료마다 다름’ 참고)</td></tr>
+        <tr><th scope="row">성격</th><td>옛 대청공원(구봉산 자락)과 옛 대신공원(구덕산·엄광산 자락)을 합친 도심 역사테마공원. 1986년 12월 2일 중앙공원으로 합쳐졌다고 부산시 영문 안내에 나온다</td></tr>
+        <tr><th scope="row">대표 시설</th><td>충혼탑(높이 70m, 건축가 김중업 설계), 4·19민주혁명희생자위령탑과 봉안소, 광복기념관, 대한해협전승비, 야외 조각공원</td></tr>
+        <tr><th scope="row">입장료</th><td>무료(부산시 영문 안내)</td></tr>
+        <tr><th scope="row">관리</th><td>부산시설공단이 공원 누리집을 운영한다. 충혼탑 관리·운영 주체도 공단으로 소개된다 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">이웃</th><td>남쪽 보수산 정상의 민주공원(민주항쟁기념관). 용두산공원·복병산체육공원·자갈치시장도 가까운 권역으로 소개된다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note col">
+    <h4>자료마다 다름 ① 소재지는 서구인가 중구인가</h4>
+    <p>공원의 공식 주소는 서구 동대신동 쪽이다. 부산시 영문 안내도 서구의 동대신동·서대신동 일대로 적는다. 그런데 부산역사문화대전은 충혼탑의 소재를 “중구 영주2동 중앙공원 내”로, 부산지방보훈청 보도를 옮긴 영문 기사도 충혼탑을 중구 영주동으로 적는다. 공원이 여러 구에 걸쳐 있어 시설마다 표기가 달라진 것으로 보이지만(추정) 원자료에서 그 이유를 설명한 곳은 찾지 못했다. 손님에게는 “원도심 산 위의 공원”이라고 말하고, 구 이름을 묻는 경우에만 “자료마다 다르다”고 답한다. 도로명 주소도 같은 공단 누리집 안에서 번지가 서로 다르게 적힌 곳이 있어 방문 전에 내비게이션 입력값을 확인한다 <span class="tag">확인 필요</span>.</p>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름 ② 면적</h4>
+    <p>부산시 영문 안내에 면적 수치가 있으나 공원 규모로 보기에 지나치게 커서 오기일 가능성이 있다(추정). 다른 자료에서 대조할 수치를 찾지 못했으므로 이 자료에서는 면적을 쓰지 않는다.</p>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <figure>
+    <img src="photos/drone-1.jpg" width="1400" height="1050" loading="lazy" alt="산 능선 위로 솟은 흰 탑과 구름 낀 하늘">
+    <figcaption>산 능선 위로 솟은 충혼탑. 탑이 도시 어디서든 올려다보이는 자리에 서 있다는 점이 이 사진에서 드러난다.
+      <span class="credit">사진: 제작 써머트리, 신경민; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2025</span></figcaption>
+  </figure>
+  <p class="col">연표는 근거를 읽은 것만 단정해 적었다. 일제강점기의 공원 지정이나 광복 뒤 이름이 바뀐 과정은 이 자료의 조사 범위에서 근거를 찾지 못해 연표에 넣지 않았다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">산자락이 시민의 공원이 되기까지</th></tr>
+        <tr><td class="year">6·25 전쟁기</td><td>피난민 판자촌이던 대청산 일대를 시민 휴식처로 조성</td></tr>
+        <tr><td class="year">1957. 6.</td><td>충혼탑이 용두산공원에 건립(부산지방보훈청 자료를 옮긴 영문 기사) <span class="tag">확인</span></td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">충혼탑 이전과 공원 통합</th></tr>
+        <tr><td class="year">1983</td><td>충혼탑이 현 위치에 자리 잡음. 부산역사문화대전은 8월 15일 건립, 보훈청 자료는 9월 중앙공원 이전으로 적는다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1986. 12. 2.</td><td>대청공원과 대신공원을 통합해 중앙공원으로 개칭(부산시 영문 안내. 연도 1986은 한국관광공사 자료와 같다)</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">기념 공간으로 채워지다</th></tr>
+        <tr><td class="year">2000</td><td>광복기념관이 광복절에 개관(부산시)</td></tr>
+        <tr><td class="year">2011년 이후</td><td>야외 조각공원의 기존 작품 보수와 새 작품 설치(부산시)</td></tr>
+        <tr><td class="year">2020</td><td>충혼탑에 ‘셀프참배’ 방식이 도입되어 영현실 스피커가 쓰였다고 보도됨 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">2023. 5.~11.</td><td>충혼탑 탑신부 판석 보강·교체, 중륜부 재도장. 12월 정상 개방</td></tr>
+        <tr><td class="year">2025. 1.</td><td>부산지방보훈청 ‘이달의 현충시설’로 선정</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">산자락의 판자촌에서 시민 휴식처로</h3>
+  <p class="col">한국전쟁 때 부산은 임시 수도였고, 대청산 자락에는 피난민의 판자촌이 들어섰다. 부산시는 이 산자락을 정리해 시민의 휴식처로 만든 것이 공원의 출발이라고 소개한다. <strong>무엇이 달라졌나:</strong> 피난의 땅이 시민이 오르는 공원이 되었다. <strong>지금 남은 것:</strong> 산 위에 있어 항구와 시가지가 내려다보이는 자리와, 지금도 원도심 산복도로 주변에 이어지는 산비탈 동네의 분위기. 산복도로 일반 배경은 초량이바구길 자료와 이어서 말할 수 있다.</p>
+
+  <h3 id="s2-2">탑이 용두산에서 이곳으로: 1957과 1983</h3>
+  <p class="col">충혼탑은 1957년 6월 용두산공원에 세워졌다가 1983년 지금 자리로 옮겨진 것으로 부산지방보훈청 자료를 옮긴 영문 기사에 나온다. 반면 부산역사문화대전은 충혼탑을 “1983년 8월 15일 건립”으로 적어, 이전이 아니라 새로 지은 탑처럼 읽힌다. 두 자료는 서로 모순이라고 단정하기 어렵고, 1983년의 사건을 이전으로 보느냐 신축으로 보느냐의 차이일 수 있다(추정). 현재 서 있는 70m 탑의 설계자가 김중업이라는 점은 부산시가 밝힌 사실이다. <strong>해설에서의 처리:</strong> “1957년 용두산에 세운 탑이 1983년 이곳으로 옮겨졌다고 알려져 있다”까지만 말하고 날짜를 못 박지 않는다.</p>
+  <div class="note col">
+    <h4>자료마다 다름 ③ 충혼탑은 1983년에 지었나, 옮겼나</h4>
+    <p>부산역사문화대전: 1983년 8월 15일 건립. 부산지방보훈청 자료를 옮긴 영문 기사(2024. 12. 24.): 1957년 6월 용두산공원 건립, 1983년 9월 중앙공원으로 이전. 월도 8월과 9월로 다르다. 용두산공원에도 충혼탑의 흔적이 있다는 서술이 영문 여행 블로그에 있어, 현재 중앙공원의 탑과 구분해서 설명해야 한다 <span class="tag">확인</span>.</p>
+  </div>
+
+  <h3 id="s2-3">두 공원이 하나로: 1986 중앙공원</h3>
+  <p class="col">구봉산 자락의 대청공원과 구덕산·엄광산 자락의 대신공원이 1986년 12월 2일 합쳐지면서 지금의 이름이 되었다. ‘대청’은 대청동·대청산에서, ‘대신’은 대신동에서 온 이름으로 보이나 그 유래를 설명한 자료는 찾지 못했다(추정). <strong>무엇이 남았나:</strong> 한 공원 안에 구봉산 쪽의 충혼탑·민주공원과 구덕산 쪽의 구덕민속예술관이 함께 있는 구성. 이 장에서는 “1986년 통합”까지만 단정한다.</p>
+
+  <h3 id="s2-4">기념 시설이 채워진 과정</h3>
+  <p class="col">광복기념관은 2000년 광복절에 문을 열었고, 4·19위령탑과 대한해협전승비의 건립 연월은 이번 조사에서 확인하지 못했다. 2011년 이후에는 야외 조각공원의 작품을 보수하고 새로 세웠다. 2023년에는 충혼탑 자체를 보수해 판석을 보강·교체하고 중륜부를 다시 칠한 뒤 그해 12월 정상 개방했다. 2025년 1월에는 부산지방보훈청이 이 탑을 ‘이달의 현충시설’로 골랐다. 다만 이것이 법정 등록 현충시설이라는 뜻인지는 자료에 없어, 현충시설 등록 여부는 확인되지 않은 채 남긴다 <span class="tag">확인 필요</span>.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 충혼탑과 현충의 장소</h3>
+  <figure>
+    <img src="photos/tower-4.jpg" width="500" height="750" loading="lazy" alt="탑 아래에서 군인과 사람의 모습을 한 청동 조각군과 탑 기둥을 올려다본 모습">
+    <figcaption>탑 아래의 조각군. 군인과 사람의 모습이 입체로 표현되어 있다.
+      <span class="credit">사진: 제작 써머트리, 신경민; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2025</span></figcaption>
+  </figure>
+  <p class="col">부산시는 충혼탑을 부산 출신 국군 장병과 경찰관을 기리는 탑으로 소개한다. 보도에는 1948년 정부 수립 이후 순직·전몰한 군인·경찰, 재일학도의용군, 애국단원의 영령을 영현실에 모셨다는 설명이 있다 <span class="tag">확인</span>. 형태는 부산역사문화대전이 “원형 인공 연못 위에 9개의 벽체가 원형 열주를 이루는 수직형 위령탑”으로 설명한다. 이용객 후기에는 엘리베이터로 올라가 꼭대기에서 조망할 수 있다는 말이 있으나 현재 운영 여부는 공식 자료로 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">자료 ①</th><th scope="col">자료 ②</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">건립 시기</th><td>부산역사문화대전: 1983년 8월 15일 건립</td><td>보훈청 자료(영문 기사): 1957년 용두산 건립, 1983년 9월 이전</td></tr>
+        <tr><th scope="row">모신 위패 수</th><td>보훈청 자료를 옮긴 영문 기사: 9,388위</td><td>2020년 언론 보도: 9,380위</td></tr>
+        <tr><th scope="row">소재지</th><td>부산시설공단·부산시: 서구 동대신동 일대</td><td>부산역사문화대전·보훈청 기사: 중구 영주동</td></tr>
+        <tr><th scope="row">높이·설계</th><td>부산시: 70m, 김중업</td><td>부산역사문화대전: 적지 않음</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>자료마다 다름 ④ 위패 수</h4>
+    <p>모신 위패는 9,388위(보훈청 자료 기사)와 9,380위(2020년 보도)로 8위 차이가 난다. 보도 시점이 달라 생긴 차이일 수 있으나(추정) 확인하지 못했다. 해설에서는 숫자를 대면 “약 9천 4백 위”처럼 어림하거나, 그냥 “9천여 위”라고 말한다.</p>
+  </div>
+
+  <h3 id="s3-2">주제 2. 현충 시설에서의 예절과 해외 손님에게 설명하는 법</h3>
+  <p class="col">충혼탑은 놀러 온 공원 한복판에 있는 추모 공간이다. 자료에서 확인한 범위와 그렇지 않은 범위를 나누어 적는다.</p>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">항목</th><th scope="col">근거 있는 내용</th><th scope="col">상태</th></tr></thead>
+      <tbody>
+        <tr><td>참배 방식</td><td>2020년 보도에 따르면 미리 녹음된 안내에 따라 분향·경례·묵념을 하는 ‘셀프참배’ 방식이 도입됨. 현재도 같은지는 확인하지 못함</td><td><span class="tag">확인</span> <span class="tag">확인 필요</span></td></tr>
+        <tr><td>출입 제한</td><td>충혼탑 안은 반려동물 동반이 안 되고 보행자만 출입한다는 안내가 있음(비공식 정보)</td><td><span class="tag">확인</span></td></tr>
+        <tr><td>복장</td><td>공식 규정을 찾지 못함</td><td><span class="tag">확인 필요</span></td></tr>
+        <tr><td>사진 촬영</td><td>공식 규정을 찾지 못함. 영현실 안 촬영 가능 여부는 현장 안내를 따른다</td><td><span class="tag">확인 필요</span></td></tr>
+        <tr><td>소음·단체 행동</td><td>근거 자료 없음. 일반 예의로 목소리를 낮추도록 손님에게 부탁하는 것은 가이드의 재량</td><td>가이드 판단</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">해외 손님에게는 사실 수준에서 설명한다. 충혼탑은 한국 정부 수립 이후 순직하거나 전사한 군인과 경찰 등을 기리는 탑이고, 한국전쟁(1950~1953) 때 부산이 임시 수도였던 사실과 이어서 말할 수 있다. 다만 탑에 모신 영령이 구체적으로 어느 전투·어느 전쟁의 전몰자인지, 외국 참전국과의 직접 관계가 무엇인지는 자료에서 확인하지 못했으므로 “한국전쟁에서 싸운 외국 군인을 기리는 곳”이라고 말하지 않는다. 정치적 해석이 갈릴 수 있는 사안은 연도·이름·시설 용도 같은 사실만 전하고, 평가는 손님에게 맡긴다.</p>
+  <div class="terms-box col">
+    <p>“여기는 놀이공원이 아니라 추모 공간입니다. 한국이 정부를 세운 뒤 순직하거나 전사한 군인과 경찰을 기리는 탑이에요. 잠시 목소리를 낮추고 걸어 주시면 좋겠습니다.”</p>
+  </div>
+
+  <h3 id="s3-3">주제 3. 공원 이름과 공원 안 기념 시설들</h3>
+  <p class="col">중앙공원이라는 이름은 1986년 두 공원을 합친 이름이다. 공원을 걷다 보면 이름이 다른 시설이 이어져 구분이 어렵다. 시설의 성격을 아래처럼 나누어 말하면 손님의 혼란을 줄일 수 있다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">시설</th><th scope="col">성격</th><th scope="col">알려진 사실</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">충혼탑</th><td>순직·전몰자를 기리는 위령탑</td><td>70m, 김중업 설계, 영현실 있음, 1983년 현 위치</td></tr>
+        <tr><th scope="row">4·19민주혁명희생자위령탑과 봉안소</th><td>4·19 민주혁명 희생자 추모탑</td><td>부산시가 매년 위령탑 앞 광장에서 기념식을 연다. 2025년 제65주년은 4월 19일 오전 10시였다고 보도됨 <span class="tag">확인</span>. 건립 시기는 확인하지 못함</td></tr>
+        <tr><th scope="row">광복기념관</th><td>광복과 독립운동 관련 전시 시설</td><td>2000년 광복절에 개관(부산시). 관람 시간·휴관일은 확인하지 못함 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">대한해협전승비</th><td>기념비</td><td>건립 연월을 확인하지 못함</td></tr>
+        <tr><th scope="row">야외 조각공원</th><td>작품 전시</td><td>2011년 이후 보수와 신규 설치(부산시)</td></tr>
+        <tr><th scope="row">민주공원(이웃)</th><td>민주화운동 기념 공간</td><td>보수산 정상. 옥상 전망대 ‘바람마당’과 상징탑 ‘뜻기림횃불’은 부산시가 소개. 별도 자료 참고</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/sculpture.jpg" width="499" height="750" loading="lazy" alt="소나무 앞 받침대 위에 선 인물 동상">
+    <figcaption>조각광장의 조형물. 소나무를 배경으로 받침대 위에 인물상이 서 있다. 사진 제목은 ‘조각광장 조형물’이다.
+      <span class="credit">사진: 제작 써머트리, 신경민; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2025</span></figcaption>
+  </figure>
+  <p class="col">부산시는 공원 안에 장건상 동상과 최천택 기념비 등도 있다고 소개한다. 사진 속 인물상이 누구인지는 사진 제목만으로 알 수 없으므로 이 자료에서는 단정하지 않는다. 현장에서 받침대의 안내문을 읽고 말한다.</p>
+  <div class="note col">
+    <h4>혼동 주의</h4>
+    <p>용두산공원에도 충혼탑의 흔적과 4·19 관련 기념물이 있다는 서술이 영문 여행 블로그에 있다. 중앙공원의 충혼탑·4·19위령탑과 다른 곳이므로, 손님이 용두산공원 이야기를 꺼내면 “탑이 한때 용두산에 있었다고 보도된다”는 이전 이력과 구분해서 답한다.</p>
+  </div>
+
+  <h3 id="s3-4">주제 4. 산 위의 전망</h3>
+  <figure>
+    <img src="photos/tower-9.jpg" width="1400" height="1050" loading="lazy" alt="하늘에서 본 원형 광장 한가운데의 탑과 아래로 펼쳐진 시가지와 항구, 섬">
+    <figcaption>하늘에서 본 원형 광장과 탑. 아래로 시가지와 항구, 섬이 이어진다.
+      <span class="credit">사진: 제작 써머트리, 신경민; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2025</span></figcaption>
+  </figure>
+  <p class="col">부산시는 공원이 초량 산복도로 윗자락에 있어 부산항과 시가지를 내려다볼 수 있다고 소개한다. 위 사진은 하늘에서 찍은 것이라 우리가 걸어서 보는 시야와는 다르다. 충혼탑 꼭대기 조망에 대한 후기는 있으나 전망대로서의 정식 명칭이나 개방 시간, 구체적인 조망 방향과 거리는 확인하지 못했다 <span class="tag">확인 필요</span>. 민주공원 옥상에는 ‘바람마당’이라는 전망대가 따로 있다.</p>
+  <figure>
+    <img src="photos/monorail.jpg" width="1400" height="933" loading="lazy" alt="유리 칸 안에 놓인 둥근 금빛 조형물과 흰 꽃">
+    <figcaption>유리 칸 안의 둥근 금빛 조형물과 흰 꽃. 사진 제목은 ‘모노레일 조형물’로, 모노레일 차량 모양의 전시 공간으로 보이나 정체는 확인하지 못했다.
+      <span class="credit">사진: 제작 써머트리, 신경민; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2025</span></figcaption>
+  </figure>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">부산역 또는 동대신역에서 출발해 공원 입구에서 충혼탑 광장을 거쳐 조각광장과 기념 시설을 돌아보는 순서를 가정했다. 실제 동선·걸음 수·화장실 위치는 이번 조사에서 확인하지 못했으므로 출장 전에 지도와 공원 누리집으로 확인한다 <span class="tag">확인 필요</span>. 부산시 영문 안내에 따르면 대중교통은 1호선 부산역 7번 출구에서 버스 43번, 또는 1호선 동대신역에서 마을버스 중구1번이다.</p>
+
+  <h3 id="s4-1">① 공원 입구 → 충혼탑 광장</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 잔디 광장 끝의 높은 흰 탑과 옆 깃대의 태극기(머리 사진).</li>
+    <li><strong>이어지는 이야기:</strong> 70m 탑, 김중업 설계, 1957년 용두산에서 1983년 현 위치(1절·2절).</li>
+    <li><strong>다음 자리로:</strong> “이 탑 아래에 가면 탑이 누구를 기리는지 조각으로 볼 수 있습니다. 가까이 가 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 충혼탑 아래 조각군과 영현실 입구</h3>
+  <figure>
+    <img src="photos/tower-8.jpg" width="1400" height="1050" loading="lazy" alt="하늘에서 본 숲 능선을 따라 곧게 뻗은 길과 그 끝의 탑, 뒤로 이어지는 산">
+    <figcaption>숲 능선을 따라 곧게 뻗은 길과 그 끝의 탑. 길이 탑으로 향하도록 놓여 있다.
+      <span class="credit">사진: 제작 써머트리, 신경민; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2025</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 군인과 사람의 모습을 한 조각군, 탑 기둥. 참배 안내.</li>
+    <li><strong>이어지는 이야기:</strong> 부산 출신 군경 등 영령, 셀프참배, 참배 예절(3절 주제 1·2).</li>
+    <li><strong>다음 자리로:</strong> “탑에서 발길을 돌려 산책로를 따라 조각 작품이 있는 광장으로 가겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 조각광장과 야외 조각공원</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 소나무 앞 받침대 위의 인물상, 조각 작품들, 모노레일 조형물.</li>
+    <li><strong>이어지는 이야기:</strong> 2011년 이후 조각공원 보수·신설(2절), 공원 이름과 기념 시설(3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “이 가까이에 4·19 때 희생된 분들을 기리는 위령탑과 광복기념관이 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 4·19위령탑·광복기념관·대한해협전승비</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 4·19위령탑과 봉안소, 광복기념관 건물, 대한해협전승비.</li>
+    <li><strong>이어지는 이야기:</strong> 4·19 기념식(매년 4월 19일), 2000년 광복절 광복기념관 개관(2절, 3절 주제 3). 광복기념관 관람 가능 여부는 현장 확인 <span class="tag">확인 필요</span>.</li>
+    <li><strong>다음 자리로:</strong> “이제 산 위의 전망을 보며 이 공원이 어떤 자리인지 정리해 보겠습니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 전망 자리와 마무리</h3>
+  <figure>
+    <img src="photos/drone-2.jpg" width="1400" height="933" loading="lazy" alt="해 질 녘 산 능선 사이에 선 탑과 그 아래 시가지">
+    <figcaption>해 질 녘 산 능선 사이로 보이는 탑과 시가지.
+      <span class="credit">사진: 제작 써머트리, 신경민; 발행 부산광역시 관광정책과 · 공공누리 제1유형 · 2025</span></figcaption>
+  </figure>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 부산항과 시가지 쪽 조망(공원이 초량 산복도로 윗자락에 있다는 부산시 설명). 구체 방향은 현장에서 확인 <span class="tag">확인 필요</span>.</li>
+    <li><strong>이어지는 이야기:</strong> 피난민 판자촌에서 시민의 공원으로(2절), 두 공원이 합쳐진 1986년(2절).</li>
+    <li><strong>마무리:</strong> “피난민의 산자락이 시민의 공원이 되었고, 이제는 부산이 기억하는 현대사의 장면이 한 곳에 모여 있습니다. 남쪽 산 위의 민주공원이 이 이야기를 이어 갑니다.”</li>
+  </ul>
+  <div class="note col">
+    <h4>민주공원과 이어 말하기</h4>
+    <p>보수산 정상의 민주공원과 민주항쟁기념관은 이 공원과 이웃해 이어진다. 중앙공원이 한국전쟁 이후 현충과 해방 이후 기념의 장소라면, 민주공원은 민주화운동을 기억하는 공간으로 소개된다. 구체적인 설명은 별도 자료를 따른다.</p>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “도심 한가운데 산 위의 공원에 왜 70m 높이의 탑이 서 있고, 부산은 이곳에서 누구를 기리고 있을까?”에 1분 동안 소리 내어 답해 본 뒤 펼쳐서 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>충혼탑은 부산 출신 국군 장병과 경찰관 등 순직·전몰자를 기리는 위령탑이다. 1957년 용두산공원에 세운 탑이 1983년 현 위치로 옮겨졌다고 보도되며, 김중업이 설계한 70m 탑이 지금 산 위에 서 있다. 공원은 피난민 판자촌이던 산자락이 시민 휴식처가 되었다가, 1986년 대청공원과 대신공원이 합쳐져 중앙공원이 되었다. 같은 구역에 4·19위령탑, 2000년에 연 광복기념관, 대한해협전승비가 있다. (근거: 2절, 3절 주제 1·3)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“지금 올라온 곳은 부산 원도심 산 위의 중앙공원입니다. 저 높은 흰 탑이 충혼탑인데, 한국 정부가 세워진 뒤 순직하거나 전사한 군인과 경찰을 기리는 탑이에요. 이 공원에는 4·19 희생자를 기리는 탑과 광복기념관도 함께 있어서, 한국 현대사의 여러 장면을 한 번에 만날 수 있습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 시간이 모자라면 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“머리 위로 높이 솟은 이 흰 탑이 충혼탑입니다. 높이가 70미터이고 건축가 김중업이 설계했습니다. 한국 정부가 세워진 뒤 나라를 위해 순직하거나 전사한 부산 출신 군인과 경찰을 기리는 탑입니다. 한국전쟁 때 부산이 임시 수도였다는 사실도 이 도시가 이런 기억을 품은 이유 가운데 하나라고 할 수 있습니다. 오늘 이곳은 참배하는 분들도 오는 자리이니, 조금만 조용히 걸어 주세요.</p>
+    <p><span class="tag">줄일 때 생략</span> 이 탑은 처음부터 이 자리에 있지 않았다고 알려져 있습니다. 1957년 용두산공원에 세운 탑이 1983년 이곳으로 옮겨졌다고 보도됩니다. 다만 자료에 따라 1983년에 새로 지었다고도 적어서, 정확한 경위는 확인이 더 필요합니다.</p>
+    <p>이 산자락은 한국전쟁 때 피난민이 모여 살던 판자촌이었습니다. 그곳을 시민 휴식처로 정리한 것이 공원의 출발이고, 1986년에 옆의 대청공원과 대신공원이 합쳐지면서 중앙공원이라는 이름이 되었습니다. <span class="tag">줄일 때 생략</span> 공원 이름이 ‘중앙’인 것은 이렇게 두 공원이 합쳐진 결과입니다.</p>
+    <p>공원 안에는 4·19 민주혁명 희생자를 기리는 위령탑이 있고, 2000년 광복절에 문을 연 광복기념관이 있습니다. 그래서 이곳을 걷는 것이 한국 현대사의 서로 다른 장면을 한 산 위에서 만나는 일이 됩니다. <span class="tag">줄일 때 생략</span> 남쪽 산 위에는 민주화운동을 기억하는 민주공원이 이어져 있습니다.</p>
+    <p>마지막으로 아래를 한번 내려다보세요. 피난민의 산자락이 항구와 시가지를 내려다보는 시민의 공원이 되었습니다.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답</th></tr></thead>
+      <tbody>
+        <tr><td>충혼탑은 무엇을 기리나요?</td><td>1948년 정부 수립 이후 순직·전몰한 부산 출신 군인과 경찰관 등의 영령을 기립니다.</td><td>한국전쟁 전사자만인가요? → 자료는 1948년 이후 순직·전몰자로만 적어 전쟁 범위를 단정하지 못한다. “한국전쟁 전사자도 포함될 것”이라고 추측하지 않는다.</td></tr>
+        <tr><td>언제 지었나요?</td><td>1957년 용두산공원에 세운 탑이 1983년 이곳으로 옮겨졌다고 보도됩니다.</td><td>왜 옮겼나요? → 이전 이유는 자료에서 찾지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>얼마나 높나요?</td><td>70m이고 김중업이 설계했습니다.</td><td>올라갈 수 있나요? → 엘리베이터로 올라갈 수 있다는 후기가 있으나 현재 운영 여부는 확인하지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>입장료가 있나요?</td><td>없습니다. 무료입니다(부산시 영문 안내).</td><td>주차는요? → 공영 유료 주차장이 있다. 요금과 대형 버스 가능 여부는 확인 필요 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>민주공원과 같은 곳인가요?</td><td>이웃한 별도 공원입니다. 보수산 정상에 있는 민주공원은 남쪽에 있습니다.</td><td>걸어서 갈 수 있나요? → 이동 방법은 확인하지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>중구인가요, 서구인가요?</td><td>공식 주소는 서구 동대신동 쪽이고, 충혼탑은 영주동(중구)으로도 적힙니다.</td><td>왜 다른가요? → 공원이 여러 구에 걸친 것으로 보이나 원자료에서 이유를 확인하지 못했다.</td></tr>
+        <tr><td>탑 앞에서 사진을 찍어도 되나요?</td><td>공식 규정을 찾지 못했습니다. 참배하는 분이 계시면 피하고 현장 안내를 따릅니다.</td><td>복장은요? → 규정을 찾지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">예정 시간과 20분 단축</h3>
+  <p class="col">식사를 뺀 예정 70분 코스를 가정하고, 50분만 남은 경우를 함께 준비한다. 지점별 시간은 가정이며 공원이 산 위라 이동 시간이 더 걸릴 수 있다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정 70분(가정)</th><th scope="col">20분 단축, 50분</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤</td><td>①→②→⑤. 조각광장(③)과 기념 시설(④)은 생략하거나 한 곳만</td></tr>
+        <tr><th scope="row">3분 해설 위치</th><td>① 충혼탑 광장에서 시작해 ⑤ 전망 자리에서 마무리</td><td>① 충혼탑 광장에서 ‘줄일 때 생략’을 뺀 해설</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>1957→1983 이전 이력, 이름 합쳐진 경위, 조각공원, 민주공원 연결</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>한국전쟁·현충</td><td>① 충혼탑 광장, ② 탑 아래 조각군</td><td>한국전쟁 때 임시 수도였던 부산, 충혼탑이 기리는 대상, 참배 예절. 외국 참전용사 이야기는 단정하지 않는다</td></tr>
+        <tr><td>현대사</td><td>④ 4·19위령탑·광복기념관</td><td>4·19 민주혁명, 2000년 광복기념관 개관, 이웃한 민주공원 연결</td></tr>
+        <tr><td>전망·사진</td><td>⑤ 전망 자리, ① 광장 전경</td><td>항구와 시가지 조망, 산 위 광장과 탑의 구도. 촬영 예절 확인</td></tr>
+        <tr><td>짧은 일정</td><td>① 충혼탑 광장</td><td>탑의 의미 한 가지와 1986년 두 공원 통합만. 3분 해설 축약본</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">하차·대기·재집결·우천</h3>
+  <ul class="col">
+    <li>대형 버스 주차 가능 여부와 승하차 위치는 이번 조사에서 확인하지 못했다. 사전 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>재집결 장소는 가정으로 ‘충혼탑 광장’ 입구를 쓰되, 현장에서 다시 정한다 <span class="tag">확인 필요</span>.</li>
+    <li>현충일(6월 6일)과 4·19 기념식(4월 19일) 같은 행사일에는 장소가 통제되거나 붐빌 수 있다. 부산시 현충일 추념식이 이곳 충혼탑에서 열린다고 소개된다 <span class="tag">확인</span>. 2023년에는 보수 공사로 장소를 통제한 적이 있다.</li>
+    <li>비 오는 날은 야외 시설 위주라 우산이 필요하고 바닥이 미끄러울 수 있다. 광복기념관이나 가까운 실내 시설로 대체하는 방안은 운영 시간 확인 뒤 정한다 <span class="tag">확인 필요</span>.</li>
+    <li>화장실 위치는 확인하지 못했다. 편의점은 적고 민주항쟁기념관에 식당·매점, 조각공원에 자판기가 있다는 후기가 있다 <span class="tag">확인</span>.</li>
+  </ul>
+
+  <h3 id="s6-4">운영 정보</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인처 · 확인일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">개방</th><td>충혼탑·광복기념관은 하절기(3~10월) 09:00~18:00, 동절기(11~2월) 09:00~17:00, 연중무휴라는 비공식 안내가 있다 <span class="tag">확인 필요</span></td><td>부산시설공단 중앙공원 누리집, 전화 · 2026-12-10</td></tr>
+        <tr><th scope="row">입장료</th><td>무료</td><td>부산시 영문 공원 안내 · 2026-12-10</td></tr>
+        <tr><th scope="row">문의</th><td>공단 누리집 고객센터 09:00~18:00, 051-860-7800</td><td>부산시설공단 누리집 · 2026-12-10</td></tr>
+        <tr><th scope="row">교통</th><td>1호선 부산역 7번 출구에서 버스 43번, 또는 1호선 동대신역에서 마을버스 중구1번</td><td>부산시 영문 공원 안내 · 2026-12-10</td></tr>
+        <tr><th scope="row">주차</th><td>공영 유료 주차장 있음. 요금은 비공식 정보에 10분 100원, 1일 2,400원. 대형 버스 가능 여부 <span class="tag">확인 필요</span></td><td>부산시 영문 안내(주차장 유무), 비공식 정보(요금) · 2026-12-10</td></tr>
+        <tr><th scope="row">참배·촬영·복장</th><td>공식 규정을 찾지 못함 <span class="tag">확인 필요</span></td><td>공단 누리집 시설 안내 · 확인 필요</td></tr>
+        <tr><th scope="row">광복기념관 관람</th><td>관람 시간·휴관일을 찾지 못함 <span class="tag">확인 필요</span></td><td>공단 누리집 · 확인 필요</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">확인일: 2026년 12월 10일. 개방 시간은 비공식 사이트 정보여서 공식 값이 아니다. 방문 직전에 공단 누리집이나 전화로 다시 확인한다.</p>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>중앙공원</td><td>Jungang Park (Busan Jungang Park)</td></tr>
+        <tr><td>충혼탑</td><td>Chunghontap (Loyal Soul Tower) — 자료마다 Chunghontap Tower, Chung-hon Tower로 표기가 다르다</td></tr>
+        <tr><td>위령탑</td><td>Memorial tower</td></tr>
+        <tr><td>영현실</td><td>Memorial hall for the fallen (spirits)</td></tr>
+        <tr><td>현충시설</td><td>Memorial site honoring the war dead</td></tr>
+        <tr><td>순직·전몰</td><td>Died in the line of duty · Fallen in war</td></tr>
+        <tr><td>광복기념관</td><td>Busan Independence Hall</td></tr>
+        <tr><td>4·19 민주혁명</td><td>April 19 Revolution (April Revolution of 1960)</td></tr>
+        <tr><td>대한해협전승비</td><td>Korea Strait victory monument (공식 영문명은 확인하지 못함)</td></tr>
+        <tr><td>구덕민속예술관</td><td>Gudeok Folk Arts Center</td></tr>
+        <tr><td>민주공원</td><td>Democracy Park</td></tr>
+        <tr><td>한국전쟁 임시 수도</td><td>Wartime provisional capital of the Korean War</td></tr>
+        <tr><td>산복도로</td><td>Mountainside road (ridge-side road)</td></tr>
+        <tr><td>참배</td><td>Paying respects</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 충혼탑은 누구를 기리고, 높이와 설계자는?</summary>
+    <p>부산 출신 국군 장병과 경찰관 등 순직·전몰자를 기린다. 높이 70m, 설계는 김중업이다. (근거: 1절, 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>2. 충혼탑의 건립 이력에서 자료가 엇갈리는 점은?</summary>
+    <p>부산역사문화대전은 1983년 8월 15일 건립이라고 쓰고, 보훈청 자료를 옮긴 영문 기사는 1957년 6월 용두산 건립, 1983년 9월 중앙공원 이전이라고 쓴다. 해설에서는 날짜를 단정하지 않는다. (근거: 2절)</p>
+  </details>
+  <details class="col">
+    <summary>3. 중앙공원이라는 이름은 어떻게 생겼나?</summary>
+    <p>구봉산 쪽의 대청공원과 구덕산·엄광산 쪽의 대신공원이 1986년 12월 2일 합쳐져 중앙공원이 되었다. 해방 전후의 명칭 변화는 근거를 찾지 못했다. (근거: 2절)</p>
+  </details>
+  <details class="col">
+    <summary>4. 공원 안의 기념 시설을 세 가지 말해 보자.</summary>
+    <p>충혼탑, 4·19민주혁명희생자위령탑과 봉안소, 광복기념관(2000년 광복절 개관), 대한해협전승비, 야외 조각공원 가운데 셋을 말하면 된다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>5. 해외 손님에게 충혼탑을 설명할 때 단정하지 않는 것은?</summary>
+    <p>탑이 한국전쟁 전사자만을 기린다거나 외국 참전용사를 기린다는 말은 자료에 근거가 없어 단정하지 않는다. 정부 수립 이후 순직·전몰한 군인·경찰 등을 기리는 탑이라고만 말한다. 복장·촬영 규정도 확인되지 않았다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>6. 이 공원의 소재지가 자료마다 다른 이유는?</summary>
+    <p>공식 주소는 서구 동대신동 쪽이고 충혼탑은 중구 영주동으로도 적힌다. 공원이 여러 구에 걸친 것으로 보이나 이유는 확인하지 못했다. (근거: 1절 자료마다 다름)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 10일에 열람했다. 출처끼리 다른 내용은 본문에 <span class="tag">확인</span>으로 표시했다. 부산시 공원 상세 페이지와 공단 누리집의 하위 메뉴(시설 안내·찾아오시는 길·온라인참배)는 읽지 못했다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>공원 구성, 충혼탑 70m·김중업, 광복기념관 2000, 조각공원, 산복도로 윗자락</td><td><a href="https://www.busan.go.kr/news/storyreport/view?dataNo=49972">부산시 ‘공원 소개’</a></td></tr>
+        <tr><td>1986. 12. 2. 통합, 입장료 무료, 교통, 주소 표기, 주차장</td><td><a href="https://www.busan.go.kr/eng/park11">부산시 영문 공원 안내</a></td></tr>
+        <tr><td>충혼탑 구조, 1983년 건립, 중구 영주동 표기</td><td><a href="https://busan.grandculture.net/Contents/MediaPop?local=busan&amp;localCode=GC042&amp;dataType=04&amp;contents_id=GC04203934&amp;nowNum=2">부산역사문화대전 ‘충혼탑’</a></td></tr>
+        <tr><td>1957 용두산 건립, 1983 이전, 위패 수, 이달의 현충시설(2025. 1.)</td><td><a href="https://www.asiae.co.kr/en/article/2024122416320891257">아시아경제 영문(2024. 12. 24.)</a></td></tr>
+        <tr><td>부산 유일의 사적공원 표현, 2023 충혼탑 보수</td><td><a href="https://www.metroseoul.co.kr/article/20240125500403">메트로신문(2024. 1. 25.)</a></td></tr>
+        <tr><td>대청공원·대신공원의 구성, 주변 시설</td><td><a href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=61b67a3f-1a79-46aa-852e-abc6cab8e3d4">한국관광공사 ‘중앙공원’</a></td></tr>
+        <tr><td>공원 누리집(운영 시간·고객센터)</td><td><a href="https://www.bisco.or.kr/jungangpark">부산시설공단 중앙공원</a></td></tr>
+        <tr><td>셀프참배, 영현실, 위패 수(2020)</td><td><a href="https://www.kukinews.com/article/view/kuk202006050227">쿠키뉴스(2020)</a></td></tr>
+        <tr><td>현충일 추념식</td><td><a href="https://www.busan.go.kr/mayor/news/1732846">부산시 보도</a></td></tr>
+        <tr><td>4·19 기념식(2025)</td><td><a href="https://kpinews.kr/newsView/1065567608332844">KPI뉴스</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">사진은 모두 부산관광아카이브의 공공누리 자료이며, 2025 써머트리가 제작하고 부산광역시가 발행했다. 사진마다 제목과 이용 조건을 아래에 표시한다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+      <tbody>
+        <tr><td>중앙공원 충혼탑</td><td>제작 써머트리, 신경민; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA018202&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>충혼탑과 산</td><td>제작 써머트리, 신경민; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA018208&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>충혼탑 조각</td><td>제작 써머트리, 신경민; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA018196&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>조각광장 조형물</td><td>제작 써머트리, 신경민; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA018217&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>하늘에서 본 충혼탑과 시가지</td><td>제작 써머트리, 신경민; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA018207&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>모노레일 조형물</td><td>제작 써머트리, 신경민; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA018203&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>하늘에서 본 충혼탑 길</td><td>제작 써머트리, 신경민; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA018206&amp;menuCd=36">부산관광아카이브</a></td></tr>
+        <tr><td>충혼탑 너머 산</td><td>제작 써머트리, 신경민; 발행 부산광역시 관광정책과</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA018209&amp;menuCd=36">부산관광아카이브</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>관광가이드 교육자료 · 부산 중앙공원</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
