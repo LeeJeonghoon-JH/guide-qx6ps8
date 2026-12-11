@@ -72,7 +72,8 @@ function parseNine(html) {
     const t = strip(note[1]);
     const qm = t.match(/^(.+?\?)\s*(.*)$/);
     q = qm ? qm[1] : t; lede = qm ? qm[2] : '';
-    blocks.note = note[0];
+    // 질문 뒤 문장은 1절 본문 단락으로 남긴다(첫 장에는 질문만 둔다, 시안 12).
+    blocks.note = lede ? [note[0], `<p class="col">${note[1].replace(/^[\s\S]*?\?\s*/, '')}</p>`] : note[0];
   } else {
     const box = s1.match(/<div class="terms-box[^"]*">([\s\S]*?)<\/div>/);
     if (box) {
@@ -82,17 +83,11 @@ function parseNine(html) {
     const qp = !q && s1.match(/<p class="q\b[^"]*">([\s\S]*?)<\/p>/); // 질문 한 단락(<p class="q">)
     if (qp) q = strip(qp[1]).replace(/^[“"]|[”"]$/g, '');
   }
-  // '먼저 볼 곳'(머리 사진에서 볼 지점)이 있으면 그것이 첫 장 안내문이다.
-  // 여는 질문 상자에 질문 뒤 문장이 있었으면 그 문장은 1절 본문 단락으로 남긴다.
+  // '먼저 볼 곳'(머리 사진에서 볼 지점)은 1절 첫 단락 그대로 둔다. 첫 장은 질문 → 1분 핵심 → 바로가기 → 차례(시안 12).
   const p1 = s1.match(/<p class="col">([\s\S]*?)<\/p>/);
-  if (p1 && /먼저 볼 곳/.test(p1[1])) {
-    if (note && lede) {
-      const after = note[1].replace(/^[\s\S]*?\?\s*/, '');
-      blocks.note = [note[0], `<p class="col">${after}</p>`];
-    }
-    lede = strip(p1[1]).replace(/^먼저 볼 곳[.:]\s*/, '');
-    blocks.lede = p1[0];
-  }
+  if (p1 && /먼저 볼 곳/.test(p1[1])) lede = strip(p1[1]).replace(/^먼저 볼 곳[.:]\s*/, '');
+  // 현장 바로가기 '3분 해설': 5절 안 '…3분 해설' 소제목(없으면 5절 머리)
+  const talk = (sec('s5').match(/<h3 id="([^"]+)"[^>]*>[^<]*3분/) || [, 's5'])[1];
 
   const rem = s1.match(/<div class="note[^"]*">\s*<h4>[^<]*외울 것[^<]*<\/h4>\s*<(ol|ul)[^>]*>([\s\S]*?)<\/\1>\s*<\/div>/)
     || s1.match(/<h[34][^>]*>[^<]*외울 것[^<]*<\/h[34]>\s*<(ol|ul)[^>]*>([\s\S]*?)<\/\1>/);
@@ -106,7 +101,7 @@ function parseNine(html) {
   const recall = [...sec('s8').matchAll(/<details[^>]*>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)]
     .map((m) => ({ q: strip(m[1]).replace(/^\d+\.\s*/, ''), a: strip(m[2]) }));
   const hero = (html.match(/<header class="masthead">[\s\S]*?<img src="([^"]+)"/) || [, ''])[1];
-  return { nine: true, secs, end: 's9', q, lede, remember, recall, terms: termsFrom(sec('s7')), hero, cover: hero, blocks };
+  return { nine: true, secs, end: 's9', talk, q, lede, remember, recall, terms: termsFrom(sec('s7')), hero, cover: hero, blocks };
 }
 
 // 부산 자료 틀(section id="sN" + h2 번호, 9절 이전 구성).
@@ -180,19 +175,21 @@ function toPage(html, m, kind, place) {
   const back = kind === 'notes' ? ['../trip/', '출장 준비'] : ['../places/', '관광지'];
   const top = `<header class="g-top"><a class="back" href="${back[0]}">${back[1]}</a><div class="t" id="g-top-title">${esc(m.title)}</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>\n`;
 
-  // 9절 자료: 시안 01의 첫 장(큰 사진·여는 질문·외울 것·읽음·절 목록)을 원고 머리 대신 놓는다.
+  // 9절 자료: 시안 12(Codex, 2026-12-11 사용자가 고름)의 첫 장 — 큰 사진 · 여는 질문 · 1분 핵심 ·
+  // 현장 바로가기 3개 · 읽음 · 9절 차례(두 칸)를 원고 머리 대신 놓는다. 1분 핵심 줄을 누르면 외울 것 전문이 펼쳐진다.
   let cover = '';
   if (kind === 'nine') {
     const p = place;
+    const jumps = [['s4', '걸을 길'], [p.talk, '3분 해설'], ['s7', '영어 용어']];
     cover = `<div class="g-cover" data-place="${p.id}">
   <div class="g-hero"><img src="${esc(p.hero)}" alt=""></div>
-  <h1 class="g-q${p.q.length > 40 ? ' long' : ''}">${esc(p.q)}</h1>
-  ${p.lede ? `<p class="g-lede">${esc(p.lede)}</p>` : ''}
-  <div class="g-card g-remember"><div class="k"><svg class="g-ribbon" viewBox="0 0 22 28"><path d="M0 0h22v28l-11-7-11 7z"/></svg>이 장에서 외울 것</div>
-    <ol>${p.remember.map((r, i) => `<li><details><summary><span class="g-num soft">${i + 1}</span><span>${esc(r.short)}</span></summary>${r.rest ? `<p>${esc(r.rest)}</p>` : ''}</details></li>`).join('')}</ol>
+  <h1 class="g-q">${esc(p.q)}</h1>
+  <div class="g-card g-remember"><div class="k">1분 핵심</div>
+    <ul>${p.remember.map((r) => `<li><details><summary>${esc(r.short)}</summary>${r.rest ? `<p>${esc(r.rest)}</p>` : ''}</details></li>`).join('')}</ul>
   </div>
+  <nav class="g-jump" aria-label="현장 바로가기">${jumps.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</nav>
   <div class="g-readline"><span>읽음 <b data-g-read>0</b> / ${p.secs.length}</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
-  <ol class="g-secs">${p.secs.map((s, i) => `<li><a href="#${s.id}" data-g-sec="${s.id}"><span class="g-num">${i + 1}</span>${esc(s.t)}</a></li>`).join('')}</ol>
+  <ol class="g-secs">${p.secs.map((s, i) => `<li><a href="#${s.id}" data-g-sec="${s.id}"><span class="g-num">${i + 1}</span><span class="st">${esc(s.t.replace(/:.*$/, ''))}</span></a></li>`).join('')}</ol>
 </div>\n`;
     h = h.replace('<header class="masthead">', '<header class="masthead g-hidden">').replace('<nav class="toc"', '<nav class="toc g-hidden"');
     for (const b of Object.values(p.blocks)) if (b) h = Array.isArray(b) ? h.replace(b[0], b[1]) : h.replace(b, '');

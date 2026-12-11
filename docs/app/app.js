@@ -113,7 +113,8 @@
   // ---------- 화면 그리기 ----------
   const main = $('#g-main');
   const screen = main?.dataset.screen;
-  const head = (title, cls = 'bar') => `<div class="g-head"><h1 class="g-title ${cls}">${title}</h1><span>${user ? `<button class="g-who" type="button">${esc(user)} · 바꾸기</button>` : ''}<button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></span></div>`;
+  // 네 화면 제목은 한 모양: 먹색 굵은 글자 + 왼쪽 청록 세로줄(시안 11·14·16·17)
+  const head = (title) => `<div class="g-head"><h1 class="g-title bar">${title}</h1><span>${user ? `<button class="g-who" type="button">${esc(user)} · 바꾸기</button>` : ''}<button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></span></div>`;
   const progOf = (p) => `${readOf(p).length}/${p.secs.length}`;
 
   function renderHome() {
@@ -132,7 +133,7 @@
       return `<li><a href="${placeHref(p)}"><span class="g-num">${i + 1}</span><span class="n">${esc(short)}</span><span class="g-bar"><i style="width:${(r / p.secs.length) * 100}%"></i></span><span class="c">${r}/${p.secs.length}</span></a></li>`;
     }).join('')}</ol>`;
     const marks = data.marks.slice().reverse();
-    main.innerHTML = `${head('공부방', 'teal')}
+    main.innerHTML = `${head('공부방')}
       <a class="g-card g-resume" href="${placeHref(lp, lsec?.id)}" style="text-decoration:none;color:inherit">
         <img src="${url(lp.cover)}" alt="">
         <div><div class="k">${last ? '이어 읽기' : '처음 읽기'}</div><div class="t">${esc(lp.title)}</div>
@@ -147,7 +148,7 @@
       <div class="g-marks">${marks.length ? marks.map((m) => {
         const p = placeById[m.place];
         if (!p) return '';
-        return `<div class="g-card" style="display:flex"><a class="g-markrow" href="${url(`${p.doc}/#${m.hid}`)}">${RIBBON}<span><span class="t" style="display:block">${esc(p.title)} · ${esc(m.title)}</span>${m.memo ? `<span class="m" style="display:block">— ${esc(m.memo)}</span>` : ''}</span></a><button class="x" type="button" data-del="${esc(m.hid)}" aria-label="표시 지우기">×</button></div>`;
+        return `<div class="g-card g-markcard" style="display:flex"><a class="g-markrow" href="${url(`${p.doc}/#${m.hid}`)}">${RIBBON}<span><span class="t" style="display:block">${esc(p.title)} · ${esc(m.title)}</span>${m.memo ? `<span class="m" style="display:block">— ${esc(m.memo)}</span>` : ''}</span></a><button class="x" type="button" data-del="${esc(m.hid)}" aria-label="표시 지우기">×</button></div>`;
       }).join('') : '<p class="g-empty">자료를 읽다가 소제목 오른쪽 책갈피를 누르면 여기에 모입니다.</p>'}</div>
       <h2 class="g-h2">백업</h2>
       <p class="g-sub">휴대폰을 바꾸기 전에 내 기록(진도·책갈피·메모·코스·복습)을 파일로 저장해 두세요. 파일은 이 휴대폰에만 저장되고 홈페이지에는 올라가지 않습니다.</p>
@@ -227,7 +228,8 @@
       list.innerHTML = hit.length ? hit.map((p) => `<a class="g-card g-place" href="${placeHref(p)}">
           <img src="${url(p.cover)}" alt="" loading="lazy">
           <span class="b"><span class="t">${esc(p.title)}</span><span class="q">${esc(p.q || p.tag)}</span>
-          <span class="p${p.nine ? '' : ' old'}">${p.nine ? progOf(p) : `${progOf(p)} · 9절 정리 전`}</span></span></a>`).join('')
+          ${p.nine ? `<span class="p"><span class="g-bar"><i style="width:${(readOf(p).length / p.secs.length) * 100}%"></i></span>${progOf(p)}</span>`
+            : `<span class="p old">${progOf(p)} · 9절 정리 전</span>`}</span></a>`).join('')
         : '<p class="g-empty">찾는 장소가 없습니다.</p>';
       $$('.g-areas button', main).forEach((b) => b.setAttribute('aria-pressed', String(!q && b.dataset.a === area)));
     };
@@ -278,6 +280,17 @@
   };
   const PLUS = ico('<path d="M12 5v14M5 12h14"/>');
   const FORK = ico('<path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 3c-2 1-3 4-3 8h3v10"/>');
+  const WARN = ico('<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>');
+  const CLOCK = ico('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 3h5"/>');
+  // 빠진 이동시간 모아 넣기(시안 14, Gemini): 비어 있는 구간마다 수단 칩 · 분 칸 · 넣기
+  function gapCard(c) {
+    const gaps = c.items.slice(0, -1).map((it, i) => ({ it, i })).filter(({ it, i }) => !it.mv?.min && placeById[it.place] && placeById[c.items[i + 1].place]);
+    if (!gaps.length) return '';
+    return `<div class="g-gaps"><div class="h">${CLOCK}이동시간 ${gaps.length}곳이 비어 있어요</div>
+      ${gaps.map(({ it, i }) => `<div class="gap" data-gap="${i}"><div class="w">${esc(placeById[it.place].title)} → ${esc(placeById[c.items[i + 1].place].title)}</div>
+        <div class="f"><span class="hs" role="group" aria-label="이동 수단">${Object.entries(MOVES).map(([k, l]) => `<button type="button" data-gh="${k}" aria-pressed="${k === 'walk'}">${l.replace('·택시', '')}</button>`).join('')}</span>
+        <label class="mn"><input type="number" inputmode="numeric" min="1" max="300" placeholder="__" aria-label="몇 분">분</label><button class="g-btn square" type="button" data-gput>${PLUS}넣기</button></div></div>`).join('')}</div>`;
+  }
   const CHECK = '<svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>';
   function plan(c) {
     let t = toMin(c.start), move = 0, lunch = -1;
@@ -374,25 +387,26 @@
     const c = curCourse();
     const pl = plan(c);
     const n = c.items.length;
-    main.innerHTML = `${head('출장 준비', '')}
+    main.innerHTML = `${head('출장 준비')}
       <div class="g-ctabs" role="group" aria-label="코스">${data.courses.map((x, k) => `<button type="button" aria-pressed="${k === data.ci}" data-ci="${k}">${esc(x.name)}</button>`).join('')}<button type="button" data-dup>+ 복제</button></div>
       <h2 class="g-h2">내 코스 · <button class="g-where${c.where ? '' : ' empty'}" type="button" data-where>${esc(c.where || areasOf(c) || '어디로?')}</button></h2>
       ${n ? `<p class="g-csub">${esc(summaryOf(c, pl))}</p>` : ''}
       <label class="g-start"><b>출발</b><input type="time" data-start value="${esc(c.start)}" aria-label="출발 시각"></label>
       ${!c.start && n ? '<p class="g-sub" style="margin:-8px 0 12px">출발 시각을 넣으면 장소마다 도착 시각과 점심 시각이 나옵니다.</p>' : ''}
+      ${gapCard(c)}
       ${n ? `<ol class="g-course">${c.items.map((it, i) => {
         const p = placeById[it.place];
         if (!p) return '';
         const r = pl.rows[i], last = i === n - 1;
-        const tm = r.s != null ? `<span class="tm">${hhmm(r.s)}–${hhmm(r.e)}</span>` : '';
-        const wait = r.s == null && c.start ? '<div><span class="g-wait">이동시간을 넣으면 시각이 나와요</span></div>' : '';
-        const lunch = pl.lunch === i ? `<div><span class="g-lunch">${FORK}점심 ${hhmm(r.e)}</span></div>` : '';
+        // 시각: 계산되면 '09:30–11:00', 앞 구간 이동시간이 비어 계산이 끊기면 '계산할 수 없음'(시안 14)
+        const tm = r.s != null ? `<span class="tm">${hhmm(r.s)}–${hhmm(r.e)}</span>` : c.start ? '<span class="tm no">계산할 수 없음</span>' : '';
+        const lunch = pl.lunch === i ? `<span class="g-lunch">${FORK}점심 ${hhmm(r.e)}</span>` : '';
         const mv = last ? '' : it.mv?.min
           ? `<button class="g-move" type="button" data-mv="${i}">${MOVE_SVG[it.mv.how] || ''}${MOVES[it.mv.how] || '이동'} ${it.mv.min}분</button>`
-          : `<button class="g-move empty" type="button" data-mv="${i}">${PLUS}이동시간 넣기</button>`;
+          : `<button class="g-move empty" type="button" data-mv="${i}">${WARN}이동시간 미입력</button>`;
         return `<li><button class="g-num" type="button" data-edit="${i}" aria-label="${i + 1}번 ${esc(p.title)}: 자료 열기·순서 바꾸기">${i + 1}</button>
-          <div class="row"><button class="nm" type="button" data-edit="${i}">${esc(p.title)}</button><span>·</span><button class="min" type="button" data-min="${i}">${it.min}분</button>${tm}</div>
-          ${wait}${lunch}${last ? '' : `<textarea class="g-bubble" rows="1" data-link="${i}" placeholder="다음 장소로 이어 할 말">${esc(it.link || '')}</textarea>`}${mv}</li>`;
+          <div class="row"><button class="nm" type="button" data-edit="${i}">${esc(p.title)}</button><span>·</span><button class="min" type="button" data-min="${i}">${it.min}분</button>${lunch}${tm}</div>
+          ${last ? '' : `<textarea class="g-bubble" rows="1" data-link="${i}" placeholder="다음 장소로 이어 할 말">${esc(it.link || '')}</textarea>`}${mv}</li>`;
       }).join('')}</ol>
       <div class="g-cut"><b>⌛ 20분 줄면:</b><input data-cut value="${esc(c.cut)}" placeholder="뺄 곳·줄일 이야기를 적어 두기"></div>`
         : '<p class="g-empty">아직 담은 장소가 없습니다. 방문할 곳을 순서대로 담고, 장소 사이에 이어 할 말을 적어 보세요.</p>'}
@@ -499,6 +513,18 @@
         $('[data-clear]', el)?.addEventListener('click', () => { delete it.mv; close(); redraw(); });
       });
     }));
+    $$('[data-gap]', main).forEach((g) => {
+      const hs = $$('[data-gh]', g);
+      hs.forEach((h) => h.addEventListener('click', () => hs.forEach((x) => x.setAttribute('aria-pressed', String(x === h)))));
+      const put = () => {
+        const m = Math.round(+$('input', g).value);
+        if (!(m >= 1 && m <= 300)) { toast('몇 분인지 넣어 주세요'); $('input', g).focus(); return; }
+        c.items[+g.dataset.gap].mv = { how: hs.find((x) => x.getAttribute('aria-pressed') === 'true')?.dataset.gh || 'walk', min: m };
+        redraw();
+      };
+      $('[data-gput]', g).addEventListener('click', put);
+      $('input', g).addEventListener('keydown', (e) => { if (e.key === 'Enter') put(); });
+    });
     const grow = (t) => { t.style.height = 'auto'; t.style.height = `${t.scrollHeight + 3}px`; };
     $$('[data-link]', main).forEach((t) => { grow(t); t.addEventListener('input', () => { c.items[+t.dataset.link].link = t.value; grow(t); save(); }); });
     $('[data-cut]', main)?.addEventListener('input', (e) => { c.cut = e.target.value; save(); });
@@ -517,7 +543,9 @@
       const r = pl.rows[i], last = i === n - 1;
       const chips = (pl.lunch === i ? `<span class="g-chip">점심 ${hhmm(r.e)}</span>` : '')
         + (r.s == null && c.start && i && !c.items[i - 1].mv?.min ? '<span class="g-chip">이동시간 미입력</span>' : '');
-      return `<tr><td class="t">${r.s != null ? hhmm(r.s) : '–'}</td><td class="n"><b>${esc(p.title)}</b>${chips}${!last && it.mv?.min ? `<small>→ ${MOVES[it.mv.how] || '이동'} ${it.mv.min}분</small>` : ''}</td><td class="m">${it.min}분</td></tr>`;
+      // 장소마다 현장 바로가기(시안 15, Gemini): 9절 자료는 3분 해설·걸을 길, 그 밖의 자료는 자료 열기
+      const go = p.nine ? [[p.talk || 's5', '3분 해설'], ['s4', '걸을 길']].map(([s, t]) => `<a href="${placeHref(p, s)}">${t} ›</a>`).join('') : `<a href="${placeHref(p)}">자료 열기 ›</a>`;
+      return `<tr><td class="t">${r.s != null ? hhmm(r.s) : '–'}</td><td class="n"><b>${esc(p.title)}</b>${chips}<span class="go">${go}</span>${!last && it.mv?.min ? `<small>→ ${MOVES[it.mv.how] || '이동'} ${it.mv.min}분</small>` : ''}</td><td class="m">${it.min}분</td></tr>`;
     }).join('');
     const links = c.items.slice(0, -1).map((it, i) => (it.link?.trim() ? `<li><span class="k">${i + 1}→${i + 2}</span><span class="b">${esc(it.link.trim())}</span></li>` : '')).join('');
     const groups = new Map(), regional = [];
@@ -699,9 +727,14 @@
       if (!x || h.closest('.g-cover, .toc')) continue;
       const hid = h.id || h.parentElement.id;
       h.classList.add('g-markable');
-      const b = Object.assign(document.createElement('button'), { type: 'button', className: 'g-mark', innerHTML: MARK });
+      // 소제목(h3)은 글자 붙은 알약, 절 제목(h2)은 네모 단추(시안 13)
+      const b = Object.assign(document.createElement('button'), { type: 'button', className: 'g-mark', innerHTML: `<span class="pill">${MARK}${h.tagName === 'H3' ? '<span class="w">책갈피</span>' : ''}</span>` });
       b.setAttribute('aria-label', '다시 볼 대목으로 표시');
-      const sync = () => b.setAttribute('aria-pressed', String(data.marks.some((m) => m.hid === hid)));
+      const sync = () => {
+        const on = data.marks.some((m) => m.hid === hid);
+        b.setAttribute('aria-pressed', String(on));
+        const w = $('.w', b); if (w) w.textContent = on ? '저장됨' : '책갈피';
+      };
       sync();
       b.addEventListener('click', () => {
         if (!user) return pickUser(false);
