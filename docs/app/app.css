@@ -444,13 +444,13 @@ html.g-doc .g-remember details > summary { font-weight: 600; }
   html.g-doc .sheet { padding-left: 0; padding-right: 0; }
   html.g-doc .g-hero { margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); }
 }
-html.g-doc .sheet > section { gap: 7px; font-family: var(--g-sans); font-size: 0.9375rem; line-height: 1.3; font-weight: 500; color: #211f1c; }
+html.g-doc .sheet > section { gap: 14px; font-family: var(--g-sans); font-size: 0.9375rem; line-height: 1.75; font-weight: 400; color: #211f1c; } /* 13 재검수 X '글자 너무 빽빽'(2026-12-11): 줄 간격 1.3→1.75, 문단 사이 7→14px */
 html.g-doc .sheet > section > h2 { display: flex; align-items: center; gap: 10px; font-family: var(--g-sans); font-weight: 700; font-size: 1.3125rem; line-height: 1.3; border-left-width: 4px; padding: 4px 0 4px 12px; margin: 0 0 28px; }
 html.g-doc .sheet > section > h2 .num { width: 28px; height: 28px; font-size: 0.9375rem; font-family: var(--g-serif); }
-html.g-doc .sheet > section > h3 { font-family: var(--g-sans); font-weight: 700; font-size: 1rem; line-height: 1.3; margin: 0 0 7px; }
-html.g-doc .sheet > section > :not(h2) + h3 { border-top: 1px solid var(--g-line); margin-top: 15px; padding-top: 22px; --mt: 22px; }
+html.g-doc .sheet > section > h3 { font-family: var(--g-sans); font-weight: 700; font-size: 1rem; line-height: 1.4; margin: 0 0 2px; }
+html.g-doc .sheet > section > :not(h2) + h3 { border-top: 1px solid var(--g-line); margin-top: 12px; padding-top: 24px; --mt: 24px; }
 html.g-doc .sheet > section > p { margin: 0; }
-html.g-doc .sheet > section table { font-size: 0.8438rem; line-height: 1.45; }
+html.g-doc .sheet > section table { font-size: 0.8438rem; line-height: 1.6; }
 html.g-doc .sheet > section .table-wrap, html.g-doc .sheet > section figure, html.g-doc .sheet > section .note, html.g-doc .sheet > section details { margin-block: 6px; }
 /* 책갈피: 소제목 옆은 '책갈피'·'저장됨' 알약, 절 제목 옆은 30px 네모. 누르는 칸은 44px. */
 .g-markable { position: relative; padding-right: 76px !important; }
