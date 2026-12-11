@@ -282,6 +282,7 @@
   const FORK = ico('<path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 3c-2 1-3 4-3 8h3v10"/>');
   const WARN = ico('<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>');
   const CLOCK = ico('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 3h5"/>');
+  const HOURGLASS = ico('<path d="M6 3h12M6 21h12M7 3v2c0 3 3 5 5 7-2 2-5 4-5 7v2M17 3v2c0 3-3 5-5 7 2 2 5 4 5 7v2"/>');
   // 빠진 이동시간 모아 넣기(시안 14, Gemini): 비어 있는 구간마다 수단 칩 · 분 칸 · 넣기
   function gapCard(c) {
     const gaps = c.items.slice(0, -1).map((it, i) => ({ it, i })).filter(({ it, i }) => !it.mv?.min && placeById[it.place] && placeById[c.items[i + 1].place]);
@@ -387,7 +388,7 @@
     const c = curCourse();
     const pl = plan(c);
     const n = c.items.length;
-    main.innerHTML = `${head('출장 준비')}
+    main.innerHTML = `<div class="g-trip">${head('출장 준비')}
       <div class="g-ctabs" role="group" aria-label="코스">${data.courses.map((x, k) => `<button type="button" aria-pressed="${k === data.ci}" data-ci="${k}">${esc(x.name)}</button>`).join('')}<button type="button" data-dup>+ 복제</button></div>
       <h2 class="g-h2">내 코스 · <button class="g-where${c.where ? '' : ' empty'}" type="button" data-where>${esc(c.where || areasOf(c) || '어디로?')}</button></h2>
       ${n ? `<p class="g-csub">${esc(summaryOf(c, pl))}</p>` : ''}
@@ -406,9 +407,9 @@
           : `<button class="g-move empty" type="button" data-mv="${i}">${WARN}이동시간 미입력</button>`;
         return `<li><button class="g-num" type="button" data-edit="${i}" aria-label="${i + 1}번 ${esc(p.title)}: 자료 열기·순서 바꾸기">${i + 1}</button>
           <div class="row"><button class="nm" type="button" data-edit="${i}">${esc(p.title)}</button><span>·</span><button class="min" type="button" data-min="${i}">${it.min}분</button>${lunch}${tm}</div>
-          ${last ? '' : `<textarea class="g-bubble" rows="1" data-link="${i}" placeholder="다음 장소로 이어 할 말">${esc(it.link || '')}</textarea>`}${mv}</li>`;
+          ${!last && it.link?.trim() ? `<button class="g-bubble" type="button" data-link="${i}">${esc(it.link.trim())}</button>` : ''}${mv}</li>`;
       }).join('')}</ol>
-      <div class="g-cut"><b>⌛ 20분 줄면:</b><input data-cut value="${esc(c.cut)}" placeholder="뺄 곳·줄일 이야기를 적어 두기"></div>`
+      <div class="g-cut">${HOURGLASS}<b>20분 줄면:</b><input data-cut value="${esc(c.cut)}" placeholder="뺄 곳·줄일 이야기를 적어 두기"></div>`
         : '<p class="g-empty">아직 담은 장소가 없습니다. 방문할 곳을 순서대로 담고, 장소 사이에 이어 할 말을 적어 보세요.</p>'}
       <button class="g-add" type="button">+ 장소 담기</button>
       <div class="g-card g-off"><div class="top"><h3>현장에서 열기</h3>${canSave && n ? `<button class="g-btn square" type="button" data-save>${c.saved ? '다시 저장' : '이 코스 미리 저장'}</button>` : ''}</div>
@@ -417,7 +418,7 @@
       ${departCheck(c)}
       <h2 class="g-h2">실무 노트</h2>
       ${[...new Set(D.notes.map((x) => x.doc))].map((doc) => { const ns = D.notes.filter((x) => x.doc === doc);
-        return `<h3 class="g-h3">${esc(ns[0].dt || '')}</h3><ul class="g-links">${ns.map((x) => `<li><a href="${url(`${x.doc}/#${x.id}`)}">${esc(x.t)}${/휴무/.test(x.t) ? '<span class="g-chip">방문일 확인</span>' : ''}</a></li>`).join('')}</ul>`; }).join('')}`;
+        return `<h3 class="g-h3">${esc(ns[0].dt || '')}</h3><ul class="g-links">${ns.map((x) => `<li><a href="${url(`${x.doc}/#${x.id}`)}">${esc(x.t)}${/휴무/.test(x.t) ? '<span class="g-chip">방문일 확인</span>' : ''}</a></li>`).join('')}</ul>`; }).join('')}</div>`;
     const redraw = () => { save(); renderTrip(); };
     checkOffline(c, $('[data-offok]', main));
 
@@ -486,10 +487,12 @@
       const i = +b.dataset.edit, p = placeById[c.items[i].place];
       sheet(`<h2>${i + 1}. ${esc(p.title)}</h2><div class="opts">
         <a class="opt row" href="${placeHref(p)}">자료 열기 <span style="margin-left:auto">›</span></a>
+        ${i < n - 1 ? `<button class="opt" type="button" data-a="link">${c.items[i].link?.trim() ? '이어 할 말 고치기' : '이어 할 말 쓰기'}</button>` : ''}
         <button class="opt" type="button" data-a="-1"${i ? '' : ' disabled'}>앞으로 옮기기 ↑</button>
         <button class="opt" type="button" data-a="1"${i < n - 1 ? '' : ' disabled'}>뒤로 옮기기 ↓</button>
         <button class="opt" type="button" data-a="rm">코스에서 빼기</button></div>`,
       (el, close) => $$('[data-a]', el).forEach((o) => o.addEventListener('click', () => {
+        if (o.dataset.a === 'link') { close(); linkSheet(i); return; }
         if (o.dataset.a === 'rm') c.items.splice(i, 1);
         else { const [x] = c.items.splice(i, 1); c.items.splice(i + +o.dataset.a, 0, x); }
         close(); redraw();
@@ -525,8 +528,14 @@
       $('[data-gput]', g).addEventListener('click', put);
       $('input', g).addEventListener('keydown', (e) => { if (e.key === 'Enter') put(); });
     });
-    const grow = (t) => { t.style.height = 'auto'; t.style.height = `${t.scrollHeight + 3}px`; };
-    $$('[data-link]', main).forEach((t) => { grow(t); t.addEventListener('input', () => { c.items[+t.dataset.link].link = t.value; grow(t); save(); }); });
+    // 이어 할 말(시안 14): 적힌 것만 말풍선으로 보이고, 누르면 고친다. 빈 곳은 장소 이름을 눌러 '이어 할 말 쓰기'.
+    function linkSheet(i) {
+      const it = c.items[i];
+      sheet(`<h2>${esc(placeById[it.place].title)} → ${esc(placeById[c.items[i + 1].place].title)}</h2><p>다음 장소로 넘어가며 할 말입니다. 하루 한 장에도 나옵니다.</p>
+        <form class="new col"><textarea name="t" rows="3" maxlength="140" placeholder="예: 산복도로 버스로 내려가며 피란민 이야기를 잇는다">${esc(it.link || '')}</textarea><button class="g-btn square" type="submit">저장</button></form>`,
+      (el, close) => $('form', el).addEventListener('submit', (e) => { e.preventDefault(); it.link = e.target.t.value.trim(); close(); redraw(); }));
+    }
+    $$('[data-link]', main).forEach((b) => b.addEventListener('click', () => linkSheet(+b.dataset.link)));
     $('[data-cut]', main)?.addEventListener('input', (e) => { c.cut = e.target.value; save(); });
     $('[data-save]', main)?.addEventListener('click', (e) => saveOffline(c, e.currentTarget));
   }
@@ -541,11 +550,13 @@
       const p = placeById[it.place];
       if (!p) return '';
       const r = pl.rows[i], last = i === n - 1;
-      const chips = (pl.lunch === i ? `<span class="g-chip">점심 ${hhmm(r.e)}</span>` : '')
+      const chips = (pl.lunch === i ? `<span class="g-chip">${FORK}점심 ${hhmm(r.e)}</span>` : '')
         + (r.s == null && c.start && i && !c.items[i - 1].mv?.min ? '<span class="g-chip">이동시간 미입력</span>' : '');
       // 장소마다 현장 바로가기(시안 15, Gemini): 9절 자료는 3분 해설·걸을 길, 그 밖의 자료는 자료 열기
       const go = p.nine ? [[p.talk || 's5', '3분 해설'], ['s4', '걸을 길']].map(([s, t]) => `<a href="${placeHref(p, s)}">${t} ›</a>`).join('') : `<a href="${placeHref(p)}">자료 열기 ›</a>`;
-      return `<tr><td class="t">${r.s != null ? hhmm(r.s) : '–'}</td><td class="n"><b>${esc(p.title)}</b>${chips}<span class="go">${go}</span>${!last && it.mv?.min ? `<small>→ ${MOVES[it.mv.how] || '이동'} ${it.mv.min}분</small>` : ''}</td><td class="m">${it.min}분</td></tr>`;
+      // 시안 15: 이름 옆에 점심·미입력 표, 아랫줄에 바로가기와 오른쪽 끝 이동(→ 그림 수단 분)
+      const mv = !last && it.mv?.min ? `<small class="mv">→ ${MOVE_SVG[it.mv.how] || ''}${(MOVES[it.mv.how] || '이동').replace('·택시', '')} ${it.mv.min}분</small>` : '';
+      return `<tr><td class="t">${r.s != null ? hhmm(r.s) : '–'}</td><td class="n"><div class="nm"><b>${esc(p.title)}</b>${chips}<span class="m">${it.min}분</span></div><div class="go">${go}${mv}</div></td></tr>`;
     }).join('');
     const links = c.items.slice(0, -1).map((it, i) => (it.link?.trim() ? `<li><span class="k">${i + 1}→${i + 2}</span><span class="b">${esc(it.link.trim())}</span></li>` : '')).join('');
     const groups = new Map(), regional = [];
@@ -562,15 +573,15 @@
     const stale = [...groups.keys()].flatMap((g) => F.groups[g].r.filter((x) => daysSince(x.d) > STALE_DAYS))
       .map((x) => `<p class="st"><span class="g-chip g-stale">다시 확인 필요</span>${esc(x.n)} · 확인일 ${x.d ? `${+x.d.slice(5, 7)}월 ${+x.d.slice(8)}일` : '없음'}</p>`).join('');
     const pill = [c.name, c.start ? `${c.start} 출발` : '출발 시각 미정', pl.end != null ? `${hhmm(pl.end)} 끝` : ''].filter(Boolean).join(' · ');
-    main.innerHTML = `<div class="g-daybar"><a href="#">‹ 출장 준비</a><h1>하루 한 장</h1><button class="pr" type="button" data-print>인쇄</button></div>
+    main.innerHTML = `<div class="g-daybar"><a href="#"><span class="ch" aria-hidden="true">‹</span>출장 준비</a><h1>하루 한 장</h1><button class="pr" type="button" data-print>인쇄</button></div>
       <article class="g-paper">
         <h2 class="when"><button type="button" data-date class="${dt ? '' : 'nodate'}">${dt ? `${md(dt)}(${WD[dt.getDay()]})` : '날짜 정하기'}</button> · ${esc(c.where || areasOf(c) || '코스')}</h2>
         <p class="pill">${esc(pill)}</p>
         ${n ? `<table class="g-tt"><tbody>${rows}</tbody></table>` : '<p class="g-empty">코스에 담은 장소가 없습니다.</p>'}
         ${links ? `<h3>이어 할 말</h3><ul class="g-say">${links}</ul>` : ''}
-        ${food ? `<h3>식당·응급실</h3><ul class="g-dfood">${food}</ul>${stale}<p class="er">응급실은 표에 확인일이 없어 출발 전에 운영 여부를 확인하세요.</p>` : ''}
-        ${c.cut?.trim() ? `<div class="g-cut"><b>⌛ 20분 줄면:</b><span>${esc(c.cut.trim())}</span></div>` : ''}
-        <p class="foot">휴대폰에 저장된 ‘${esc(c.name)}’로 만든 한 장 · ${md(new Date())}</p>
+        ${food ? `<h3>식당·응급실</h3><ul class="g-dfood">${food}</ul>${stale}` : ''}
+        ${c.cut?.trim() ? `<div class="g-cut">${HOURGLASS}<b>20분 줄면:</b><span>${esc(c.cut.trim())}</span></div>` : ''}
+        <p class="foot">이 한 장은 휴대폰 안에서 만들었습니다</p>
       </article>`;
     $('[data-print]', main).addEventListener('click', () => print());
     $('[data-date]', main).addEventListener('click', () => sheet(`<h2>투어 날짜</h2><p>하루 한 장 맨 위에 씁니다.</p>
