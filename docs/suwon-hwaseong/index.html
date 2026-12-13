@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="suwon-hwaseong">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxlejvx6">
+<script src="../app/data.js?v=mxlejvx6" defer></script>
+<script src="../app/app.js?v=mxlejvx6" defer></script>
+<title>수원화성 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 수원화성 자료는 DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">수원화성 (수원)</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="suwon-hwaseong">
+  <div class="g-hero"><img src="photos/janganmun.jpg" alt=""></div>
+  <h1 class="g-q">정조는 왜 아버지의 무덤 곁에 새 성을 쌓았을까?</h1>
+  <div class="g-card g-remember"><div class="k">1분 핵심</div>
+    <ul><li><details><summary>1789년: 정조가 아버지 사도세자의 무덤을 화산으로 옮기고 현륭원이라 불렀다.</summary><p>이때 수원에 새 읍치(고을의 중심)와 행궁이 들어섰다.</p></details></li><li><details><summary>1794~1796년: 정조가 수원화성을 쌓았다.</summary><p>『화성성역의궤』는 공사 기간을 1794년 1월부터 1796년 8월까지로 적는다.</p></details></li><li><details><summary>1801년: 『화성성역의궤』가 활자로 간행되었다.</summary><p>공사의 경위와 제도, 동원된 기술자, 쓴 물자, 건물 그림이 담겼다.</p></details></li><li><details><summary>1795년 윤2월: 정조가 어머니 혜경궁 홍씨의 회갑연을 위해 창덕궁에서 화성까지 행차했다.</summary><p>회갑 잔치는 화성행궁 봉수당에서 열렸다.</p></details></li><li><details><summary>1997년 12월: 수원화성이 창덕궁과 함께 유네스코 세계유산이 되었다.</summary><p>한국전쟁 등으로 파괴된 부분은 의궤에 따라 복원했다.</p></details></li></ul>
+  </div>
+  <nav class="g-jump" aria-label="현장 바로가기"><a href="#s4">걸을 길</a><a href="#s5-3">3분 해설</a><a href="#s7">영어 용어</a></nav>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span><span class="st">사진으로 여는 질문</span></a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span><span class="st">지금 모습이 되기까지</span></a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span><span class="st">깊이 읽기</span></a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span><span class="st">걸을 길을 미리 그리기</span></a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span><span class="st">내 말로 해설하기</span></a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span><span class="st">내 일정에 넣기</span></a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span><span class="st">영어 용어</span></a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span><span class="st">스스로 점검</span></a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span><span class="st">근거와 더 읽기</span></a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 경기 수원</p>
+  <h1>수원화성(水原華城)<small>아버지의 무덤 곁에 쌓은 성, 의궤로 되살린 성곽, 화성행궁</small></h1>
+  <figure>
+    <img src="photos/janganmun.jpg" width="2400" height="1600" alt="맑은 하늘 아래 2층 문루와 석축 위로 솟은 수원화성 북문 장안문">
+    <figcaption>수원화성의 북문 장안문. 북문이지만 정조가 이 문으로 수원에 들어와 정문으로 불린다.
+      <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2024</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 설명이 달라 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 정보다. 2026년 12월 13일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  <p class="col">먼저 볼 곳. 머리 사진의 장안문이다. 문루 앞으로 성벽이 반달처럼 휘어 문을 감싼 곳(옹성)을 눈으로 따라가 본다. 이 큰 문이 북문인데도 수원화성의 정문으로 불리는 까닭은, 정조가 한양에서 내려와 이 문으로 들어섰기 때문이다. 왜 그가 이만한 성을 새로 쌓았는지 생각하며 문을 올려다본다.</p>
+  <p class="col">이 장을 읽으면 사도세자의 무덤 이장, 의궤에 남은 축성 기록, 의궤를 따른 복원으로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">수원화성은 경기도 수원 도심을 둘러싼 조선 후기의 성곽이다. 정조가 1794년에 쌓기 시작해 1796년에 마쳤다. 전체 길이는 약 5.4km이고, 동서남북에 큰 문 넷이 있다. 성 안쪽 팔달산 기슭에는 왕이 머물던 임시 궁궐 화성행궁이 있다. 1997년 유네스코 세계유산이 되었고, 지금 모습의 상당 부분은 공사 기록인 『화성성역의궤』를 보고 되살린 것이다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>경기도 수원시. 성곽은 장안구·팔달구에 걸쳐 있고 화성행궁은 팔달구</td></tr>
+        <tr><th scope="row">핵심 장소</th><td>장안문·팔달문·화서문·창룡문, 서북공심돈, 화홍문과 방화수류정(용연), 서장대, 봉돈, 화성행궁(신풍루·봉수당)</td></tr>
+        <tr><th scope="row">핵심 주제</th><td>사도세자 무덤 이장과 새 도시, 『화성성역의궤』와 정약용의 거중기, 성곽 시설, 1795년 을묘년 행차, 훼손과 복원</td></tr>
+        <tr><th scope="row">이웃 편</th><td>정조의 규장각·후원은 「창덕궁」 편, 서울의 성곽은 「낙산·한양도성」 편에서 다룬다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">정조의 새 도시와 성</th></tr>
+        <tr><td class="year">1789</td><td>사도세자의 무덤을 양주에서 수원 화산으로 옮겨 현륭원이라 함. 수원 신읍치와 화성행궁 건립</td></tr>
+        <tr><td class="year">1790</td><td>행궁 정문 누각 완성(처음 이름 진남루. 1795년 신풍루로 바뀜)</td></tr>
+        <tr><td class="year">1794</td><td>화성 축성 시작(1월, 의궤 기록)</td></tr>
+        <tr><td class="year">1795</td><td>윤2월 혜경궁 홍씨 회갑 행차. 봉수당에서 진찬례</td></tr>
+        <tr><td class="year">1796</td><td>성곽 완공. 서북공심돈도 이때 세움</td></tr>
+        <tr><td class="year">1801</td><td>『화성성역의궤』 간행. 순조가 행궁 곁에 화령전을 세워 정조의 어진을 모심</td></tr>
+        <tr class="era colonial"><th colspan="2" scope="colgroup">훼손</th></tr>
+        <tr><td class="year">1923</td><td>조선총독부가 화성행궁을 허물고 그 자리에 자혜의원 등을 세움(국가기록원 서술)</td></tr>
+        <tr><td class="year">1950~53</td><td>한국전쟁으로 성벽과 문루가 파괴됨</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">복원과 세계유산</th></tr>
+        <tr><td class="year">1963. 1. 21.</td><td>수원 화성이 국가 사적으로 지정됨</td></tr>
+        <tr><td class="year">1975~1979</td><td>창룡문 복원(1975), 동북공심돈 복원(1976), 복원 사업 시작(1979)</td></tr>
+        <tr><td class="year">1996~2003</td><td>화성행궁 복원 착수(1996). 2003년 일반 공개</td></tr>
+        <tr><td class="year">1997. 12.</td><td>유네스코 세계유산 등재</td></tr>
+        <tr><td class="year">2012. 6.</td><td>남수문 복원 완료(2004년 발굴조사 뒤)</td></tr>
+        <tr><td class="year">2023</td><td>행궁의 별주·우화관·취병 복원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/janganmun1910s.jpg" width="1299" height="969" loading="lazy" alt="초가집 사이 길 끝에 반달 모양 옹성 문과 2층 문루가 보이는 옛 사진의 장안문">
+    <figcaption>1910년대 초의 장안문. 성문 앞까지 초가가 이어져 있다.
+      <span class="credit">사진: 작자 미상 · 퍼블릭 도메인 · 1910년대 초(Commons 기재)</span></figcaption>
+  </figure>
+
+  <h3 id="s2-1">1789~1796: 무덤을 옮기고 성을 쌓다</h3>
+  <p class="col"><strong>무엇이:</strong> 아버지의 무덤을 수원으로 옮긴 데 이어 새 읍치와 행궁, 이어 성곽이 들어섰다. <strong>왜:</strong> 수원시 안내는 정조의 효심에 더해 당파 정치를 넘어 왕도정치를 펴려는 구상과 수도 남쪽의 국방 요새라는 성격을 함께 든다. <strong>지금 남은 것:</strong> 성곽, 행궁 터와 복원 건물. <strong>해설의 줄기.</strong></p>
+
+  <h3 id="s2-2">1801: 기록이 된 공사</h3>
+  <p class="col"><strong>무엇이:</strong> 공사의 모든 것을 적은 『화성성역의궤』가 나왔다. <strong>왜:</strong> 정조가 편찬을 명했고, 정조가 세상을 떠난 뒤 1801년에야 인쇄되었다. <strong>지금 남은 것:</strong> 규장각 소장 의궤와, 이 책의 그림이 훗날 복원의 설계도가 된 일. <strong>해설의 줄기.</strong></p>
+
+  <h3 id="s2-3">일제강점기~한국전쟁: 훼손</h3>
+  <p class="col"><strong>무엇이:</strong> 행궁은 철거되어 병원 등 다른 건물이 들어섰고 성곽은 전쟁을 거치며 크게 상했다. <strong>왜:</strong> 일제의 철거와 6.25 전쟁 피해. <strong>지금 남은 것:</strong> 일제 철거를 면한 낙남헌과 성벽·문의 일부.</p>
+
+  <h3 id="s2-4">1960년대 이후: 복원과 등재</h3>
+  <p class="col"><strong>무엇이:</strong> 성문과 시설을 하나씩 복원하고 1996년 행궁 복원에 들어갔다. <strong>왜:</strong> 『화성성역의궤』에 시설의 위치·규모·그림이 남아 있었다. <strong>지금 남은 것:</strong> 1997년 세계유산 등재, 복원 건물이 섞인 지금의 성곽과 행궁. <strong>해설의 줄기.</strong></p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 정조가 화성을 쌓은 까닭</h3>
+  <p class="col">정조는 즉위 뒤 아버지 사도세자의 무덤 수은묘를 영우원으로 높이고, 이름도 사도에서 장헌으로 바꿨다. 영우원은 양주에 있었는데 시설이 부족하다는 상소가 나오자, 정조가 수원 화산을 새 터로 정해 1789년 10월에 옮기고 이름을 현륭원이라 고쳤다. 성의 이름 ‘화성(華城)’은 현륭원이 있는 화산에서 땄다. 무덤을 옮긴 뒤 5년 만에 성곽 공사가 시작된다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">읽는 법</th><th scope="col">내용</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">효심</th><td>수원시 안내가 가장 먼저 드는 배경. 아버지 무덤을 지키고 어머니와 함께 오는 곳</td></tr>
+        <tr><th scope="row">정치 구상</th><td>당파 정치를 넘어 왕도정치를 펴려는 뜻이 담겼다는 서술</td></tr>
+        <tr><th scope="row">국방 요새</th><td>수도 남쪽을 지키는 방어 거점. 성문·공심돈·봉돈 같은 시설이 이 성격을 보여 준다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="photos/uigwe-jeondo.jpg" width="2400" height="1764" loading="lazy" alt="산과 성곽, 건물을 붓으로 빽빽이 그린 옛 지도 화성전도">
+    <figcaption>『화성성역의궤』에 실린 군사 지도 「화성전도」(Commons 설명). 성곽과 행궁, 읍치를 한 장에 그렸다.
+      <span class="credit">그림: 작자 미상 · 퍼블릭 도메인 · 1795년(Commons 기재)</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>말할 때</h4>
+    <p>동기는 하나로 못 박지 않는다. “아버지를 향한 효심이 출발점이고, 새 도시와 방어 거점이라는 구상이 함께 있었다”고 말한다. 정조와 규장각 이야기는 창덕궁 편으로 넘긴다.</p>
+  </div>
+
+  <h3 id="s3-2">주제 2. 의궤와 거중기: 기록이 설계도가 되다</h3>
+  <p class="col">축성은 1794년 1월에 시작해 1796년 8월에 끝났다(의궤 기록, 수원시 안내는 1794~1796년). 돌과 벽돌, 쇠, 목재의 양과 값, 일한 기술자의 이름까지 적은 책이 『화성성역의궤』다. 정조가 김종수에게 편찬을 명해 1796년 9월에 시작했고, 11월에 원고가 완성되었으며, 1801년 9월 활자로 인쇄되었다. 권수 1권, 본편 6권, 부편 3권의 10권 10책으로 소개된다 <span class="tag">확인</span>. 권수에는 범례, 일지, 관청 명단과 건물·기계 그림이 실려 있다.</p>
+  <p class="col">수원시 안내는 설계를 정약용이 맡았다고 적고, 거중기·활차·녹로 같은 새 기계를 만들어 썼다고 소개한다. 한국민족문화대백과의 ‘수원 화성’ 항목은 설계자를 따로 적지 않는다 <span class="tag">확인</span>. 거중기는 도르래의 원리로 무거운 돌을 적은 힘으로 들어 올리는 기구다. 정약용의 『기중도설』에 그림과 함께 설명되어 있고, 1627년 테렌츠의 『기기도설』 등 중국에 소개된 서양 기계 책의 영향을 받은 것으로 본다. 국가기록원은 석성과 토성의 장점을 살리고 중국과 일본의 축성술을 참고했으며 벽돌과 거중기를 썼다고 정리한다. 사업비는 87만 3천 5백 17냥 7전 9푼이라고 의궤를 인용해 적는다.</p>
+  <div class="note col">
+    <h4>“거중기가 4만 냥을 아꼈다는 말은 사실인가요?”</h4>
+    <p>정조가 공사 뒤 “기중가를 써서 4만 냥을 줄였다”고 말했다고 전한다 <span class="tag">확인</span>. 우리가 직접 확인한 1차 문헌이 아니므로 “전해진다”고 말한다. 거중기가 공사를 크게 도왔다는 점까지만 단정한다.</p>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/uigwe-gongsimdon.jpg" width="1712" height="600" loading="lazy" alt="서북공심돈의 바깥, 안쪽, 단면을 선으로 그린 세 장의 도면">
+      <figcaption>『화성성역의궤』의 서북공심돈 도설(바깥, 안, 단면). 복원의 근거가 되는 그림이다.
+        <span class="credit">그림: 작자 미상 · 퍼블릭 도메인(Commons 기재)</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/hwaseomun.jpg" width="2400" height="1800" loading="lazy" alt="성벽 위에서 본 화서문 문루와 왼쪽 벽돌 탑 서북공심돈">
+      <figcaption>같은 서북공심돈(왼쪽)과 화서문. 의궤 그림과 비교해 본다.
+        <span class="credit">사진: Jpbarrass · 퍼블릭 도메인 · 2008</span></figcaption>
+    </figure>
+  </div>
+
+  <h3 id="s3-3">주제 3. 성곽 시설의 특징</h3>
+  <p class="col">수원화성은 큰 문 넷, 암문, 수문, 장대(지휘소), 공심돈, 각루, 포루, 봉돈 등을 한 성에 갖췄다. 대부분은 돌로 쌓고 중요한 방어 시설은 벽돌로 쌓았다. 보는 순서대로 외운다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">시설</th><th scope="col">눈으로 볼 것</th><th scope="col">말할 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">장안문(북문)</th><td>반달형 옹성, 2층 문루</td><td>정조가 이 문으로 입성해 정문. 서울 숭례문보다 크다. 복원 사업에서 복구한 문</td></tr>
+        <tr><th scope="row">팔달문(남문)</th><td>옹성과 문루, 도로 한가운데의 문</td><td>보물로 지정</td></tr>
+        <tr><th scope="row">화서문(서문)</th><td>서북공심돈과 나란히 선 서쪽 문</td><td>보물로 지정</td></tr>
+        <tr><th scope="row">창룡문(동문)</th><td>깃발이 선 동쪽 문</td><td>1975년 복원</td></tr>
+        <tr><th scope="row">공심돈</th><td>속이 빈 벽돌 망루, 외벽의 총포 구멍</td><td>조선 성곽 가운데 화성에서만 볼 수 있다. 서북공심돈만 축성 당시 모습</td></tr>
+        <tr><th scope="row">방화수류정</th><td>용연 위 언덕의 동북각루</td><td>네 각루 가운데 하나. 보물로 지정</td></tr>
+        <tr><th scope="row">화홍문</th><td>7칸 홍예 위의 누각</td><td>북수문. 수원천이 성을 지나는 수문. 수원 팔경</td></tr>
+        <tr><th scope="row">서장대</th><td>팔달산 꼭대기 2층 누각, 도심 조망</td><td>서쪽을 맡은 장대. 편액은 ‘화성장대’</td></tr>
+        <tr><th scope="row">봉돈</th><td>벽돌로 쌓은 굴뚝 모양 시설</td><td>성 안의 유일한 봉수대. 행궁을 마주 보게 성벽에 붙여 세웠다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/paldalmun.jpg" width="2400" height="1600" loading="lazy" alt="회색 석벽 옹성 뒤로 2층 문루가 솟은 남문 팔달문">
+      <figcaption>남문 팔달문. 문 앞을 둥글게 감싼 옹성이 보인다.
+        <span class="credit">사진: Mobius6 · CC BY-SA 4.0 · 2024</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/changnyong.jpg" width="2400" height="1600" loading="lazy" alt="붉고 푸른 깃발이 선 계단 위의 동문 창룡문">
+      <figcaption>동문 창룡문. 1975년에 옛 모습대로 복원했다.
+        <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+    </figure>
+  </div>
+  <p class="col"><strong>공심돈</strong>은 ‘속이 빈 돈대’다. 화성에는 세 곳이 있었고, 서북공심돈은 서북쪽 성벽이 꺾이는 곳의 치성 위에 벽돌로 3층을 쌓고 꼭대기에 누각을 얹었다. 외벽에는 총포를 쏘는 구멍이 여럿 나 있다. 1796년에 세워졌고 1934년에 수리되었으며, 보물로 지정되어 있다. 1797년 정월 완성된 성을 둘러본 정조가 이 앞에서 “우리나라 성곽에서 처음 지은 것”이라며 만족했다고 전해진다 <span class="tag">확인</span>.</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/banghwa.jpg" width="2400" height="1600" loading="lazy" alt="연못 한가운데 섬과 언덕 위에 선 방화수류정 누각">
+      <figcaption>용연과 언덕 위 방화수류정. ‘꽃을 찾고 버들을 따라 노닌다’는 이름의 누각이다.
+        <span class="credit">사진: 김병모 · CC0 · 2016</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/hwahongmun.jpg" width="2400" height="1600" loading="lazy" alt="돌다리 모양 홍예 위에 푸른 창살 누각을 얹은 화홍문">
+      <figcaption>북수문 화홍문. 홍예(아치) 위에 누각을 올렸다.
+        <span class="credit">사진: Bernard Gagnon · CC0 · 2022</span></figcaption>
+    </figure>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/seojangdae.jpg" width="2400" height="1352" loading="lazy" alt="팔달산 꼭대기에 선 2층 누각 서장대와 멀리 보이는 시가지">
+      <figcaption>팔달산 정상의 서장대(화성장대). 높아서 수원 도심이 사방으로 보인다.
+        <span class="credit">사진: Jocelyndurrey · CC BY-SA 4.0 · 2015</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/bongdon.jpg" width="2400" height="1800" loading="lazy" alt="성벽 위로 벽돌로 둥글게 쌓은 굴뚝 모양 시설이 줄지어 선 봉돈">
+      <figcaption>벽돌로 쌓은 봉돈의 연기 올리는 구멍들. 성 안의 유일한 봉수대다.
+        <span class="credit">사진: Jpbarrass · 퍼블릭 도메인 · 2008</span></figcaption>
+    </figure>
+  </div>
+  <p class="col"><strong>봉돈</strong>의 봉수는 낮에는 연기, 밤에는 불로 신호를 전한다. 신호는 평상시 1개이고 전투가 시작되면 5개가 올랐다고 수원시 소식지 기사가 소개한다 <span class="tag">확인</span>. 보통의 봉수대는 산꼭대기에 있지만 봉돈은 행궁을 마주 보게 성벽에 맞물려 세워졌다. 화홍문은 일곱 칸 홍예 위에 누각을 올린 수문이고, 방화수류정은 그 곁 용연 가의 동북각루다. 방화수류정은 풍경이 아름다워 수원 팔경의 하나로 꼽힌다. 서장대는 서쪽 지휘소로, 팔달산 정상까지 오르는 데 시간이 든다.</p>
+
+  <h3 id="s3-4">주제 4. 화성행궁과 1795년 을묘년 행차</h3>
+  <p class="col">행궁은 왕이 능원에 참배하러 올 때 머물던 임시 궁궐이다. 평소에는 수원부 관아로 썼다. 1789년 수원 신읍치를 지을 때 팔달산 동쪽 기슭에 세웠고, 국내 행궁 가운데 가장 크다고 소개된다. 칸 수는 수원시 소개 글 안에서도 576칸과 567칸으로 갈린다 <span class="tag">확인</span>.</p>
+  <ul class="col">
+    <li><strong>신풍루:</strong> 행궁의 정문. 1790년 완성 때는 ‘진남루’였고 1795년 정조의 명으로 이름을 바꿨다.</li>
+    <li><strong>봉수당:</strong> 행궁의 정전. 1795년 혜경궁 홍씨의 회갑연(진찬례)이 열렸다. 복원은 1997년.</li>
+    <li><strong>낙남헌:</strong> 일제의 철거를 면한 건물. 1795년 각종 행사와 특별 과거 합격증 수여가 열렸다.</li>
+    <li><strong>화령전:</strong> 1801년 순조가 행궁 곁에 세워 아버지 정조의 어진을 모시고 제사 지낸 곳.</li>
+  </ul>
+  <div class="pair">
+    <figure>
+      <img src="photos/sinpungnu.jpg" width="1800" height="2400" loading="lazy" alt="눈이 쌓인 마당 앞 붉은 기둥의 행궁 정문 신풍루 현판">
+      <figcaption>행궁 정문 신풍루. 현판이 ‘新豊樓’다.
+        <span class="credit">사진: Jpbarrass · 퍼블릭 도메인 · 2009</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/bongsudang.jpg" width="2400" height="1800" loading="lazy" alt="박석 깐 길 끝에 마주 선 행궁 정전 봉수당과 앞마당">
+      <figcaption>행궁의 정전 봉수당. 1795년 회갑연이 열린 건물이다.
+        <span class="credit">사진: G41rn8 · CC BY-SA 4.0 · 2016</span></figcaption>
+    </figure>
+  </div>
+  <p class="col">1795년 윤2월 9일 정조는 어머니의 회갑 잔치를 위해 창덕궁에서 화성까지 약 40km를 8일 동안 행차했다. 이 행차는 『화성원행의궤도』와 『원행을묘정리의궤』에 그림과 글로 남았고, 2017년에는 이 기록을 바탕으로 정조대왕 능행차가 전 구간에서 재현되었다(국가기록원). 행차와 잔치의 주인공은 어머니이고, 무덤에 참배하는 효의 행사였다는 점을 같이 말한다.</p>
+
+  <h3 id="s3-5">주제 5. 훼손과 복원, 세계유산</h3>
+  <p class="col">오늘 수원화성에서 ‘원래 그대로’와 ‘복원’을 가르는 일이 해설의 핵심이다. 서북공심돈은 축성 당시 모습이 이어졌지만, 동북공심돈은 한국전쟁 등으로 절반 이상 무너졌다가 1976년에 복원했다. 행궁은 1923년 일제가 헐고 병원 등으로 바꿨으며, 1996년에 복원을 시작해 2003년에 열었다. 낙남헌만 철거를 면했다.</p>
+  <p class="col">정부 보도는 복원한 유산은 보통 등재가 어렵지만, 수원화성은 의궤에 충실히 복원한 점이 인정되어 예외적으로 1997년에 등재되었다고 설명한다. 등재 기준(criteria)의 번호는 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">2시간(15:30~17:30)에 걸을 수 있는 동선을 가정했다. 해 지기 전에 성곽의 야외 지점을 먼저 보고 행궁을 마지막에 둔다(이유는 6절). 지점 사이의 도보 시간은 지도로 확인한다 <span class="tag">확인 필요</span>. 아래 ⑥~⑨는 시간이 남을 때만 넣는 선택 지점이다.</p>
+
+  <h3 id="s4-1">① 장안문</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 반달형 옹성과 2층 문루. 크기가 서울 숭례문보다 크다는 안내.</li>
+    <li><strong>이어지는 이야기:</strong> 정조의 입성, 새 도시와 방어 거점(3절 주제 1·3).</li>
+    <li><strong>다음 자리로:</strong> “정문에서 성곽을 따라 동쪽으로 가면 수원천이 성벽을 뚫고 지나가는 문이 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-2">② 화홍문</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 일곱 칸 홍예와 그 위의 누각.</li>
+    <li><strong>이어지는 이야기:</strong> 성곽이 강을 어떻게 다뤘는지, 남수문과 함께 하나의 수문 체계(3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “바로 옆 언덕 위에 성에서 가장 아름답다는 누각이 있습니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 방화수류정과 용연</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 연못과 섬, 언덕 위 동북각루.</li>
+    <li><strong>이어지는 이야기:</strong> 방어 시설이면서 풍경을 고려한 각루. 보물(3절 주제 3).</li>
+    <li><strong>다음 자리로:</strong> “이제 이 성을 쌓게 한 사람이 머물던 궁으로 갑니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 화성행궁 신풍루</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 정문 현판 ‘新豊樓’와 넓은 앞마당.</li>
+    <li><strong>이어지는 이야기:</strong> 진남루에서 신풍루로 바뀐 이름, 1996~2003년 복원(3절 주제 4·5).</li>
+    <li><strong>다음 자리로:</strong> “문을 지나면 1795년 회갑 잔치가 열린 건물입니다.”</li>
+  </ul>
+
+  <h3 id="s4-5">⑤ 봉수당</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 정전과 박석을 깐 길, 앞마당.</li>
+    <li><strong>이어지는 이야기:</strong> 1795년 윤2월의 혜경궁 홍씨 회갑연, 『원행을묘정리의궤』(3절 주제 4).</li>
+    <li><strong>마무리:</strong> “아버지의 무덤에서 시작한 이야기가 어머니의 잔치로 끝나는 곳입니다.”</li>
+  </ul>
+
+  <h3 id="s4-6">⑥ 서장대(선택)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 팔달산 정상의 ‘화성장대’ 현판 누각과 수원 도심.</li>
+    <li><strong>이어지는 이야기:</strong> 성 안팎을 내려다보는 군사 지휘소(3절 주제 3). 오르는 시간이 든다.</li>
+  </ul>
+
+  <h3 id="s4-7">⑦ 팔달문(선택)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 도로 한가운데의 남문. 버스 차창에서도 보인다.</li>
+    <li><strong>이어지는 이야기:</strong> 장안문과 짝을 이루는 큰 문, 보물.</li>
+  </ul>
+
+  <h3 id="s4-8">⑧ 화서문과 서북공심돈(선택)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 서쪽 문과 벽돌 망루, 외벽의 총포 구멍.</li>
+    <li><strong>이어지는 이야기:</strong> 의궤 도설과 비교, 축성 당시 모습(3절 주제 2).</li>
+  </ul>
+
+  <h3 id="s4-9">⑨ 창룡문·봉돈(선택)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 동문과 봉돈의 연기 구멍.</li>
+    <li><strong>이어지는 이야기:</strong> 복원한 문(1975)과 성 안의 유일한 봉수대(3절 주제 3). 연무대 주차장 쪽에서 가깝다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+  <p class="col">이웃 편: 정조의 후원과 규장각은 「창덕궁」 편으로, 한양도성의 성벽 이야기는 「낙산·한양도성」 편으로 넘긴다.</p>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “정조는 왜 아버지의 무덤 곁에 새 성을 쌓았을까?”에 1분 동안 소리 내어 답한 뒤 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>정조가 1789년 사도세자의 무덤을 수원 화산으로 옮기고 현륭원이라 했다. 효심이 출발점이었고, 새 읍치와 행궁, 방어 거점으로서의 성곽이 뒤따랐다. 성은 1794~1796년에 쌓았고, 공사 전체를 적은 『화성성역의궤』 덕분에 훼손된 뒤에도 복원할 수 있었다. (근거: 3절 주제 1·2·5)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“여기는 장안문, 수원화성의 정문입니다. 북문인데도 정문이라 부르는 건 정조가 이 문으로 들어왔기 때문이에요. 정조는 아버지 사도세자의 무덤을 이 땅으로 옮기고, 그 곁에 성과 새 도시를 지었습니다. 오늘은 그 성의 문과 누각 몇 곳, 그리고 정조가 어머니와 잔치를 했던 행궁을 보겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“정조는 1789년 아버지 사도세자의 무덤을 수원으로 옮겼습니다. 5년 뒤 1794년에 성을 쌓기 시작해 1796년에 마쳤어요. 성 길이는 5.4km 정도입니다. <span class="tag">줄일 때 생략</span> 성의 이름 ‘화성’은 무덤이 있는 화산에서 따왔습니다.</p>
+    <p>이 공사는 『화성성역의궤』라는 책으로 남았습니다. 어떤 기술자가 어떤 재료를 얼마나 썼는지까지 적혀 있어요. 정약용이 소개한 거중기라는 도르래 기계도 이 책에 그림으로 나옵니다. <span class="tag">줄일 때 생략</span> 책은 1801년에 활자로 찍었습니다.</p>
+    <p>이 책 덕분에 일제강점기와 6.25로 부서진 성곽과 궁을 다시 지을 수 있었습니다. 지금 보시는 문 가운데 창룡문은 1975년에, 행궁은 1996년부터 복원한 것입니다. 1997년에는 유네스코 세계유산이 되었습니다.</p>
+    <p><span class="tag">줄일 때 생략</span> 성곽에는 속이 빈 벽돌 망루 ‘공심돈’이 있는데, 조선 성곽 가운데 수원화성에만 있는 형태입니다.</p>
+    <p>행궁 봉수당은 1795년 정조가 어머니 혜경궁 홍씨의 회갑 잔치를 연 곳입니다. 아버지의 무덤에서 시작한 이야기가 어머니의 잔치로 이어지는 성이라고 기억해 주세요.”</p>
+  </div>
+
+  <h3 id="s5-4">현장에서 한마디</h3>
+  <div class="terms-box col">
+    <p><strong>방화수류정에서</strong></p>
+    <p>“이 누각은 적을 살피는 각루이면서, 연못과 어우러지게 지은 정자입니다. 군사 시설도 아름답게 지을 수 있다는 걸 보여 주죠.”</p>
+  </div>
+  <div class="terms-box col">
+    <p><strong>신풍루에서</strong></p>
+    <p>“문 이름 신풍루는 1795년에 바뀌었습니다. 처음에는 진남루였어요.”</p>
+  </div>
+
+  <h3 id="s5-5">한양도성과 견주어 말하기</h3>
+  <p class="col">서울 손님이나 서울 일정을 마친 손님에게 어울린다. 한양도성은 「낙산·한양도성」 편 기준으로 1396년 처음 쌓은 약 18.6km의 수도 성곽이다. 수원화성은 하나의 계획으로 2년 반 만에 쌓은 약 5.4km의 신도시 성곽이다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col"></th><th scope="col">한양도성</th><th scope="col">수원화성</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">시작</th><td>1396년 처음 쌓음</td><td>1794~1796년</td></tr>
+        <tr><th scope="row">길이</th><td>약 18.6km</td><td>약 5.4km</td></tr>
+        <tr><th scope="row">성격</th><td>조선의 수도를 두른 성</td><td>왕이 새로 계획한 읍치의 성, 방어 거점</td></tr>
+        <tr><th scope="row">기록</th><td>(낙산·한양도성 편 참고)</td><td>『화성성역의궤』로 공사 전체가 남음</td></tr>
+        <tr><th scope="row">세계유산</th><td>등재를 추진 중(낙산 편 서술) <span class="tag">확인 필요</span></td><td>1997년 등재</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s5-6">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답(근거)</th></tr></thead>
+      <tbody>
+        <tr><td>왜 북문이 정문인가요?</td><td>정조가 한양에서 내려오며 이 문으로 입성했기 때문이라고 안내합니다.</td><td>남문 팔달문은? → 남쪽의 큰 문이고 보물입니다(3절 주제 3).</td></tr>
+        <tr><td>성은 얼마나 걸려 쌓았나요?</td><td>1794년에서 1796년까지 약 2년 반입니다.</td><td>왜 그렇게 빨랐나? → 거중기 같은 기계와 벽돌을 썼고, 공사 전체를 의궤에 적으며 관리했습니다(주제 2). 4만 냥 이야기는 전해진다고만 <span class="tag">확인</span>.</td></tr>
+        <tr><td>지금 보는 건 다 원래 건물인가요?</td><td>아닙니다. 한국전쟁과 일제 철거로 상한 부분을 의궤에 따라 복원했습니다.</td><td>원래 모습이 남은 건? → 서북공심돈, 낙남헌(주제 5).</td></tr>
+        <tr><td>정약용이 설계했나요?</td><td>수원시 안내는 정약용이 설계했다고 하고, 정약용이 거중기를 소개했습니다.</td><td>다른 설명은? → 대백과 ‘수원 화성’ 항목은 설계자를 적지 않습니다 <span class="tag">확인</span>(주제 2).</td></tr>
+        <tr><td>왜 세계유산인가요?</td><td>방어 기능과 성벽 안의 여러 시설이 한곳에 모여 있고, 의궤에 충실히 복원한 점이 인정되었다고 설명합니다.</td><td>등재 기준은? → 번호를 확인하지 못했다 <span class="tag">확인 필요</span>.</td></tr>
+        <tr><td>정조와 사도세자 이야기는 어디까지 하나요?</td><td>사도세자의 죽음에 얽힌 사정은 길게 하지 않고, 아버지의 무덤을 옮겨 성을 쌓았다는 사실까지 말합니다.</td><td>더 묻는다면? → 창덕궁 편의 정조 이야기로 잇는다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+  <p class="col">이 건의 일정: 단체 버스, 오전 파주 DMZ 투어 → 13:30 오두산 통일전망대 → <strong>15:30 수원화성 도착, 17:30 수원 출발(약 2시간)</strong> → 22:00 부산 도착. 12월 중순 평일(수요일)이고 관람 도중에 해가 진다.</p>
+
+  <h3 id="s6-1">이동과 버스</h3>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">대형버스 주차</th><td>화성행궁 주차장은 대형차량 주차 불가. 대형버스는 연무대 주차장(팔달구 매향동 3-17, 24시간·카드 결제만, 전체 122면 중 대형 17면)을 쓰도록 안내됨. 25인승 이상 승합차는 기준요금의 300%. 확인처: 수원문화재단 주차안내, 031-290-3635 <span class="tag">확인 필요</span>(대형 면수가 적으니 사전 확인)</td></tr>
+        <tr><th scope="row">하차·승차 자리</th><td>공식 안내에 하차 장소는 적혀 있지 않았다. 장안문 근처 하차와 행궁 근처 승차가 가능한지 여행사·기사와 미리 정한다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">수원 출발 시각</th><td>17:30. 재집결은 17:15로 잡는다. DMZ 일정이 늦으면 도착이 밀리므로 도착 시각을 기사와 수시로 확인한다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">예정 시간과 20분 단축</h3>
+  <p class="col">15:30 하차를 가정한다. 실제 관람은 이동·재집결을 빼 약 100분이다(지점별 시간과 도보 시간은 모두 가정이며, 지도로 확인한다). 화성행궁은 17:00까지 입장해야 하고, 해는 17:15 안팎에 진다(2025년 12월 16일 수원 기준 값으로 확인한 것이며 2026년 값은 확인 필요).</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정(약 100분)</th><th scope="col">20분 단축(약 80분)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">① 장안문</th><td>15분. 외관과 옹성, 정문 이야기</td><td>10분. 사진 위주</td></tr>
+        <tr><th scope="row">②③ 화홍문·방화수류정</th><td>35분. 용연까지 걷기</td><td>25분. 화홍문은 지나며 설명</td></tr>
+        <tr><th scope="row">이동</th><td>15분(행궁까지 도보 가정)</td><td>15분</td></tr>
+        <tr><th scope="row">④⑤ 신풍루·봉수당</th><td>35분. 안마당과 봉수당까지</td><td>30분. 봉수당 앞에서 설명</td></tr>
+        <tr><th scope="row">⑥~⑨ 선택</th><td>없음(차창에서 팔달문, 시간이 남으면 서장대 대신 휴식)</td><td>없음</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>공심돈 비교, 거중기 비용, 한양도성 비교</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>성곽을 먼저, 행궁은 마지막</h4>
+    <p>성곽은 24시간 열려 있지만 방화수류정·용연 같은 야외 풍경은 해가 지기 전에 봐야 사진이 나온다. 행궁은 17:00까지만 입장할 수 있으니, 16:45 안에는 신풍루 앞에 서도록 시간을 맞춘다. 반대 순서로 가면 성곽을 어두운 뒤에 걷게 된다. 장안문 근처 하차와 행궁 근처 승차가 안 되면 연무대 주차장을 기준으로 ⑨(창룡문·봉돈) 쪽부터 걷는 순서를 따로 짠다 <span class="tag">확인 필요</span>.</p>
+  </div>
+
+  <h3 id="s6-3">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>역사·정조</td><td>④⑤ 행궁</td><td>1795년 회갑 행차, 사도세자 무덤 이장</td></tr>
+        <tr><td>건축·기술</td><td>① 장안문, 서북공심돈(⑧)</td><td>옹성, 공심돈, 의궤와 거중기</td></tr>
+        <tr><td>사진</td><td>②③ 방화수류정·용연</td><td>각루의 위치와 풍경, 해 질 무렵의 빛</td></tr>
+        <tr><td>드라마·한류</td><td>③ 방화수류정</td><td>드라마 촬영지로 소개됨(수원시 안내). 곧 성곽의 용도로 연결</td></tr>
+        <tr><td>가족·아이</td><td>화성어차(요청 시)</td><td>성곽을 도는 탈것 소개</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-4">화성어차·화장실·겨울 대안</h3>
+  <ul class="col">
+    <li><strong>화성어차:</strong> 수원시 안내는 연무대 매표소 앞 출발, 09:40~17:00, 눈·비에는 운행이 중단될 수 있다고 적는다. 하차는 화홍문·화서문·매향교이고 내리면 다시 탈 수 없다. 15:30 도착 일정에서는 연무대까지 가는 시간 때문에 권하지 않는다. 손님이 원하면 연무대 주차장 기준 일정으로 따로 짠다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>해가 진 뒤 조명·안전:</strong> 성곽 조명의 점등 시각과 야간 통행 안내는 확인하지 못했다. 성곽길은 계단과 비탈이 있어 해가 진 뒤에는 행궁 쪽 평지 위주로 걷는다. 손전등이 필요한지 현장 안내소에서 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>화장실:</strong> 위치를 확인하지 못했다. 장안문 안내소(031-251-4514)·행궁 매표소(031-5191-4677)에 사전 문의하거나 답사로 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>겨울:</strong> 바람이 차므로 방한을 안내한다. 눈이 오면 어차는 중단될 수 있고 성곽 계단이 미끄럽다. 수원화성박물관은 17:00 입장 마감이라 15:30 도착이면 짧게만 가능하고 월요일은 휴관한다. 날씨가 나쁘면 행궁을 먼저 본다.</li>
+    <li><strong>재집결:</strong> 눈에 띄는 장소로 정한다(행궁 앞마당 등). 버스 승차 위치와 이어지는지 확인한다.</li>
+  </ul>
+
+  <h3 id="s6-5">운영 정보</h3>
+  <p class="col">확인일은 모두 2026년 12월 13일이다. 공식 사이트 본문에서 읽은 것만 적었다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">수원화성 성곽</th><td>연중 상시 관람, 야간 관람 가능, 연중무휴, 무료. 확인처: 수원시 관광(수원화성 소개), 031-290-3600</td></tr>
+        <tr><th scope="row">화성행궁·화령전</th><td>09:00~18:00, 입장 마감 17:00, 연중무휴. 개인 어른 2,000원·군인/청소년 1,500원·어린이 1,000원, 단체(20인 이상) 1,500/1,200/800원. 확인처: 수원문화재단 관람안내, 매표소 031-5191-4677</td></tr>
+        <tr><th scope="row">통합관람권</th><td>화성행궁·수원화성박물관·수원박물관 3곳. 개인 어른 4,000원·군인/청소년 2,500원·어린이 1,000원, 단체 2,500/1,500/800원(수원문화재단)</td></tr>
+        <tr><th scope="row">무료·할인</th><td>매월 마지막 주 수요일 ‘문화가 있는 날’은 무료(12월은 30일). 65세 이상·6세 이하 등 감면은 수원문화재단 안내 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">야간개장</th><td>2026년 5월 1일~11월 1일(금~일·공휴일)이어서 12월 평일에는 해당 없음</td></tr>
+        <tr><th scope="row">화성어차</th><td>09:40~17:00, 어른 6,000원·군인/청소년 3,500원·어린이 2,000원(수원시·수원문화재단 공지). 노선별 요금이 다르다는 자료도 있어 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">수원화성박물관</th><td>09:00~18:00(입장 마감 17:00), 월요일 휴관, 어른 2,000원(수원시 안내) <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">문화관광해설</th><td>무료. 10:00, 11:00, 13:30, 14:30, 15:30. 현장 신청 최소 4인, 온라인 최소 20인(수원시). 단체 일정과 겹치지 않아 쓰기 어려움</td></tr>
+        <tr><th scope="row">연무대 주차장 요금</th><td>대형버스 요금은 소형 기준의 300%라는 안내만 확인. 금액은 현장 확인 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <p class="col">공식 영문 표기를 모두 확인하지는 못했다(유네스코·한국관광공사 영문 사이트에 접속하지 못함). 방문 전 대조한다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>수원화성</td><td>Hwaseong Fortress (Suwon)</td></tr>
+        <tr><td>화성행궁</td><td>Hwaseong Haenggung (Temporary Palace)</td></tr>
+        <tr><td>장안문 · 팔달문 · 화서문 · 창룡문</td><td>Janganmun · Paldalmun · Hwaseomun · Changnyongmun (the four main gates)</td></tr>
+        <tr><td>옹성</td><td>Ongseong (curved outer barbican wall)</td></tr>
+        <tr><td>공심돈</td><td>Gongsimdon (hollow observation tower)</td></tr>
+        <tr><td>방화수류정(동북각루)</td><td>Banghwasuryujeong (northeast pavilion)</td></tr>
+        <tr><td>화홍문(북수문)</td><td>Hwahongmun (north floodgate)</td></tr>
+        <tr><td>서장대</td><td>Seojangdae (west command post)</td></tr>
+        <tr><td>봉돈</td><td>Bongdon (beacon tower)</td></tr>
+        <tr><td>화성성역의궤</td><td>Hwaseong Seongyeok Uigwe (record of the fortress construction)</td></tr>
+        <tr><td>의궤</td><td>Uigwe (royal protocols)</td></tr>
+        <tr><td>거중기</td><td>Geojunggi (hoisting crane)</td></tr>
+        <tr><td>사도세자</td><td>Crown Prince Sado</td></tr>
+        <tr><td>혜경궁 홍씨</td><td>Lady Hyegyeong</td></tr>
+        <tr><td>정조</td><td>King Jeongjo</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 정조가 수원에 성을 쌓게 된 순서를 연도와 함께 말하면?</summary>
+    <p>1789년 사도세자의 무덤을 수원 화산으로 옮기고 현륭원이라 했고, 새 읍치와 행궁을 지었다. 1794년에 성을 쌓기 시작해 1796년에 마쳤다. (근거: 3절 주제 1·2)</p>
+  </details>
+  <details class="col">
+    <summary>2. 『화성성역의궤』에는 무엇이 담겼고 언제 간행되었나?</summary>
+    <p>공사 경위, 제도와 의식, 기술자와 물자, 건물과 거중기 그림이 담겼다. 1796년 원고를 마쳤고 1801년에 활자로 간행했다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>3. 공심돈은 무엇이고 왜 특별한가?</summary>
+    <p>속이 빈 벽돌 망루로, 조선 성곽 가운데 화성에서만 보인다. 서북공심돈은 축성 당시 모습이 남은 곳이다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>4. 봉수당에서 1795년에 있었던 일은?</summary>
+    <p>혜경궁 홍씨의 회갑연(진찬례). 정조는 창덕궁에서 화성까지 약 40km를 8일에 걸쳐 행차했다. (근거: 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>5. 오늘 보는 성곽 중 복원된 것과 원래 모습이 남은 것의 예를 하나씩 말하면?</summary>
+    <p>복원: 창룡문(1975), 동북공심돈(1976), 화성행궁(1996~2003). 원래 모습: 서북공심돈, 낙남헌. (근거: 3절 주제 5)</p>
+  </details>
+  <details class="col">
+    <summary>6. 15:30 도착, 17:30 출발 일정에서 행궁을 마지막에 두는 까닭은?</summary>
+    <p>성곽 야외 지점은 해 지기 전에 보고, 행궁은 17:00까지만 입장이 가능하므로 시간에 맞춰 마지막에 둔다. 해가 지는 시각은 17:15 안팎이다. (근거: 6절)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 13일에 확인했다. 일부는 검색 결과 요약으로 확인했고, 주장별 근거와 한계는 같은 폴더의 research-notes.md에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>사적 지정, 성벽 길이, 성문과 시설</td><td><a href="https://encykorea.aks.ac.kr/Article/E0064671">한국민족문화대백과사전 ‘수원 화성’</a></td></tr>
+        <tr><td>축성 연도, 설계, 개방·요금, 시설 설명</td><td><a href="https://www.suwon.go.kr/sw-www/sw-visitsuwon/sw-visitsuwon-01/sw-visitsuwon-01-01/sw-visitsuwon-01-01-01.jsp">수원시 수원관광 ‘수원화성 소개’</a> · <a href="https://www.suwon.go.kr/sw-www/sw-visitsuwon/sw-visitsuwon-02/sw-visitsuwon-02-03/sw-visitsuwon-02-03-03.jsp">화성 건축이야기 코스</a> · <a href="https://www.suwon.go.kr/sw-www/sw-visitsuwon/sw-visitsuwon-02/sw-visitsuwon-02-02/sw-visitsuwon-02-02-02/sw-visitsuwon-02-02-02-01.jsp">서장대 출발 코스</a></td></tr>
+        <tr><td>사도세자 이장, 비용, 복원 연표, 1795년 행차</td><td><a href="https://theme.archives.go.kr/next/koreaOfRecord/suwonHwaseong.do">국가기록원 ‘수원 화성’</a></td></tr>
+        <tr><td>의궤 편찬·간행·구성</td><td><a href="https://encykorea.aks.ac.kr/Article/E0064682">대백과 ‘화성성역의궤’</a></td></tr>
+        <tr><td>거중기와 『기중도설』</td><td><a href="https://encykorea.aks.ac.kr/Article/E0001891">대백과 ‘거중기’</a></td></tr>
+        <tr><td>서북공심돈 지정·구조</td><td><a href="https://dh.aks.ac.kr/~heritage/wiki/index.php/%EC%88%98%EC%9B%90_%ED%99%94%EC%84%B1_-_%EC%84%9C%EB%B6%81%EA%B3%B5%EC%8B%AC%EB%8F%88">한국학중앙연구원 HeritageWiki ‘서북공심돈’</a></td></tr>
+        <tr><td>화성행궁 건물·복원·요금</td><td><a href="https://www.suwon.go.kr/sw-www/sw-visitsuwon/sw-visitsuwon-01/sw-visitsuwon-01-02/sw-visitsuwon-01-02-01.jsp">수원시 ‘화성행궁 소개’</a> · <a href="https://www.suwon.go.kr/sw-www/sw-visitsuwon/sw-visitsuwon-02/sw-visitsuwon-02-02/sw-visitsuwon-02-02-01/sw-visitsuwon-02-02-01-01.jsp">행궁 출발 코스(화령전)</a></td></tr>
+        <tr><td>입장 마감, 통합관람권</td><td><a href="https://www.swcf.or.kr/?p=65">수원문화재단 관람안내</a></td></tr>
+        <tr><td>대형버스 주차</td><td><a href="https://www.swcf.or.kr/?p=69">수원문화재단 주차안내</a></td></tr>
+        <tr><td>화성어차</td><td><a href="https://www.suwon.go.kr/sw-www/sw-visitsuwon/sw-visitsuwon-02/sw-visitsuwon-02-04/sw-visitsuwon-02-04-01.jsp">수원시 ‘화성어차’</a></td></tr>
+        <tr><td>세계유산 등재와 복원 서술</td><td><a href="https://www.korea.kr/news/reporterView.do?newsId=148920861">대한민국 정책브리핑(korea.kr)</a></td></tr>
+        <tr><td>봉수 신호(평시 1개·전투 5개)</td><td><a href="http://news.suwon.go.kr/_Ext/news/viewPrint.php?reqIdx=130213518602508665">수원시 소식지 기사</a>(검색 결과 요약으로 확인)</td></tr>
+        <tr><td>일몰 시각(참고)</td><td><a href="https://www.oorth.com/astronomy/korea%2C-republic-of/suwon/2025-12-16">oorth.com 수원 2025-12-16</a> · <a href="https://www.timeanddate.com/astronomy/south-korea/suwon">timeanddate 수원</a>(2025년 값)</td></tr>
+        <tr><td>한양도성 비교 수치</td><td>같은 교육자료 묶음의 「낙산·한양도성」 편(seoul-sites/naksan.html)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">모두 Wikimedia Commons에서 받아 크기만 줄였다(자르지 않음). 원본 주소는 photo-sources.json에 있다.</p>
+  <div class="table-wrap sources">
+<table>
+<thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+<tbody>
+<tr><td>장안문</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Jangangmun_20240929_001.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>팔달문</td><td>Mobius6</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Paldalmun_20240929_001.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>화서문과 서북공심돈</td><td>Jpbarrass</td><td>퍼블릭 도메인</td><td><a href="https://commons.wikimedia.org/wiki/File:Hwaseomun_and_Seobuk_Gongsimdon_-_2008-11-23.JPG">Wikimedia Commons</a></td></tr>
+<tr><td>방화수류정과 용연</td><td>김병모</td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EB%B0%A9%ED%99%94%EC%88%98%EB%A5%98%EC%A0%95_Banghwa_Suryu_Pavilion,_Hwaseong_Fortress.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>화홍문</td><td>Bernard Gagnon</td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Hwahongmun_01.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>서장대</td><td>Jocelyndurrey</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:%EC%84%9C%EC%9E%A5%EB%8C%80_(1).JPG">Wikimedia Commons</a></td></tr>
+<tr><td>봉돈</td><td>Jpbarrass</td><td>퍼블릭 도메인</td><td><a href="https://commons.wikimedia.org/wiki/File:Bongdon_from_the_Wall_-_2008-11-23.JPG">Wikimedia Commons</a></td></tr>
+<tr><td>창룡문</td><td>Bernard Gagnon</td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Changnyongmun_(East_Gate)_01.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>신풍루</td><td>Jpbarrass</td><td>퍼블릭 도메인</td><td><a href="https://commons.wikimedia.org/wiki/File:2009-01-24_-_Sinpungnu.JPG">Wikimedia Commons</a></td></tr>
+<tr><td>봉수당</td><td>G41rn8</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Bongsudang_Hall_of_the_Hwaseong_Palace_IMG_2109.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>화성전도(의궤)</td><td>작자 미상</td><td>퍼블릭 도메인</td><td><a href="https://commons.wikimedia.org/wiki/File:Hwaseong_Jeondo.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>서북공심돈 도설(의궤)</td><td>작자 미상</td><td>퍼블릭 도메인</td><td><a href="https://commons.wikimedia.org/wiki/File:Uigwe-seobuk-gongsimdon.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>1910년대 초 장안문</td><td>작자 미상</td><td>퍼블릭 도메인</td><td><a href="https://commons.wikimedia.org/wiki/File:Janganmun_of_Hwaseong_Fortress_in_early_1910s.jpg">Wikimedia Commons</a></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<footer>관광가이드 교육자료 · 수원화성</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

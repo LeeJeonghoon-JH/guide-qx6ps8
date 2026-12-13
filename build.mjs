@@ -4,15 +4,24 @@
 // 화면 디자인 기준: design/mockup/codex/01~05 (2026-12-10 사용자가 고른 시안).
 // 원본 파일은 읽기만 한다. docs/ 는 매번 지우고 새로 만든다.
 //
-// 실행: node build.mjs   (이 폴더에서)
+// 실행: node build.mjs         (이 폴더에서) 전체판 → docs/
+//       node build.mjs seoul   서울판 → site-seoul/ (서울 관광지 자료 + 서울 일정에 함께 도는 경기권 몇 곳. 공부방·복습·출장 준비·실무 노트·진도·책갈피 없음. 화면은 관광지 하나)
 import { readFileSync, writeFileSync, rmSync, mkdirSync, copyFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = dirname(fileURLToPath(import.meta.url));
-const out = join(root, 'docs');
+// 판(variant): 인자가 없으면 전체판. 판 이름을 주면 그 지역 자료만 따로 굽는다.
+// extra: 지역이 달라도 판에 넣을 자료(서울 일정에 함께 도는 경기권 — 2026-12-13 협회 일정표의 DMZ·오두산·수원화성).
+const VARIANTS = { seoul: { out: 'site-seoul', area: '서울', extra: ['dmz', 'odusan', 'suwon-hwaseong'] } };
+const vname = process.argv[2] || '';
+if (vname && !VARIANTS[vname]) { console.error(`모르는 판: ${vname} (쓸 수 있는 것: ${Object.keys(VARIANTS).join(', ')})`); process.exit(1); }
+const V = VARIANTS[vname] || null;
+const out = join(root, V ? V.out : 'docs');
 const appSrc = join(root, 'app');
 const site = JSON.parse(readFileSync(join(root, 'materials.json'), 'utf8'));
+// 판에 넣을 자료: 그 지역 자료만. 다른 지역 장이 섞인 묶음(areas 에 다른 지역이 있는 것)은 뺀다.
+const materials = V ? site.materials.filter((m) => V.extra.includes(m.slug) || (m.area === V.area && Object.values(m.areas ?? {}).every((a) => a === V.area))) : site.materials;
 const pairs = JSON.parse(readFileSync(join(appSrc, 'pairs.json'), 'utf8'));
 
 const CHARSET = '<meta charset="utf-8">';
@@ -33,8 +42,9 @@ const ICON = {
   review: '<svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg>',
 };
 const TABS = [['home', '공부방', './'], ['places', '관광지', 'places/'], ['trip', '출장 준비', 'trip/'], ['review', '복습', 'review/']];
-const tabbar = (rel, cur) => `<nav class="g-tabs" aria-label="메뉴">${TABS.map(([k, label, href]) =>
-  `<a href="${rel}${href}"${k === cur ? ' aria-current="page"' : ''}>${ICON[k]}<span>${label}</span></a>`).join('')}</nav>`;
+// 판은 화면이 관광지 하나라 하단 탭을 두지 않는다.
+const tabbar = (rel, cur) => (V ? '' : `<nav class="g-tabs" aria-label="메뉴">${TABS.map(([k, label, href]) =>
+  `<a href="${rel}${href}"${k === cur ? ' aria-current="page"' : ''}>${ICON[k]}<span>${label}</span></a>`).join('')}</nav>`);
 const headTags = (rel) => `<meta name="g-root" content="${rel}">
 <link rel="stylesheet" href="${rel}app/app.css?v=${VER}">
 <script src="${rel}app/data.js?v=${VER}" defer></script>
@@ -172,7 +182,7 @@ function toPage(html, m, kind, place) {
   h = addIds(h);
 
   // 위 막대: 돌아갈 곳 · 제목 · 글자 크기
-  const back = kind === 'notes' ? ['../trip/', '출장 준비'] : ['../places/', '관광지'];
+  const back = kind === 'notes' ? ['../trip/', '출장 준비'] : [V ? '../' : '../places/', '관광지'];
   const top = `<header class="g-top"><a class="back" href="${back[0]}">${back[1]}</a><div class="t" id="g-top-title">${esc(m.title)}</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>\n`;
 
   // 9절 자료: 시안 12(Codex, 2026-12-11 사용자가 고름)의 첫 장 — 큰 사진 · 여는 질문 · 1분 핵심 ·
@@ -187,8 +197,8 @@ function toPage(html, m, kind, place) {
   <div class="g-card g-remember"><div class="k">1분 핵심</div>
     <ul>${p.remember.map((r) => `<li><details><summary>${esc(r.short)}</summary>${r.rest ? `<p>${esc(r.rest)}</p>` : ''}</details></li>`).join('')}</ul>
   </div>
-  <nav class="g-jump" aria-label="현장 바로가기">${jumps.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</nav>
-  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / ${p.secs.length}</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <nav class="g-jump" aria-label="현장 바로가기">${jumps.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</nav>${V ? '' : `
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / ${p.secs.length}</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>`}
   <ol class="g-secs">${p.secs.map((s, i) => `<li><a href="#${s.id}" data-g-sec="${s.id}"><span class="g-num">${i + 1}</span><span class="st">${esc(s.t.replace(/:.*$/, ''))}</span></a></li>`).join('')}</ol>
 </div>\n`;
     h = h.replace('<header class="masthead">', '<header class="masthead g-hidden">').replace('<nav class="toc"', '<nav class="toc g-hidden"');
@@ -220,6 +230,11 @@ function localRefs(html) {
   return [...refs];
 }
 
+// 자료 갈래: 서울 묶음(article) · 9절 틀 · 부산 틀(section) · 실무 노트(그 밖)
+const kindOf = (raw) => (/<article id=/.test(raw) ? 'seoul'
+  : /<section\b[^>]*\bid="s9"/.test(raw) && /<section\b[^>]*\bid="s1"[^>]*>\s*<h2[^>]*>(?:<span class="num">1<\/span>)?사진으로 여는 질문/.test(raw) ? 'nine'
+    : /<section id="s1">/.test(raw) ? 'sections' : 'notes');
+
 // ---------- 시작 ----------
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'app'), { recursive: true });
@@ -233,35 +248,32 @@ const notes = [];
 const foodGroups = {}; // '식사 노트 slug#묶음 id' → { t: 묶음 제목, r: [{ n: 식당, d: 확인일, k: 할랄|채식 }], er: [응급실] }
 let failed = false;
 
-for (const m of site.materials) {
+for (const m of materials) {
   const src = resolve(root, m.source);
   if (!existsSync(src)) { console.error(`없음: ${m.slug} ← ${m.source}`); failed = true; continue; }
   const srcDir = dirname(src);
   const dstDir = join(out, m.slug);
-  mkdirSync(dstDir, { recursive: true });
   const raw = addIds(readFileSync(src, 'utf8').replace(/^﻿/, ''));
   const areaOf = (id) => m.areas?.[id] ?? m.area;
   const at = (p) => (p ? `${m.slug}/${p}` : '');
 
-  let kind, mine = [];
+  const kind = kindOf(raw);
+  if (V && kind === 'notes') continue; // 판에는 관광지 자료만: 실무 노트(출장 준비 화면에서 여는 것)는 넣지 않는다
+  let mine = [];
   const pre = [];
-  if (/<article id=/.test(raw)) {
-    kind = 'seoul';
+  if (kind === 'seoul') {
     // 9절로 옮겨 따로 페이지(같은 slug의 자료)가 생긴 장은 묶음에서 뺀다(틀 문서 '전체 9절 통일').
     const own = new Set(site.materials.map((x) => x.slug));
     const all = parseArticles(raw);
     mine = all.filter((a) => !own.has(a.anchor)).map((a) => ({ ...a, id: a.anchor, doc: m.slug, area: areaOf(a.anchor), cover: at(a.cover) }));
     if (mine.length < all.length) pre.push(`따로 페이지가 있는 장 ${all.length - mine.length}곳 뺌`);
-  } else if (/<section\b[^>]*\bid="s9"/.test(raw) && /<section\b[^>]*\bid="s1"[^>]*>\s*<h2[^>]*>(?:<span class="num">1<\/span>)?사진으로 여는 질문/.test(raw)) {
-    kind = 'nine';
+  } else if (kind === 'nine') {
     const p = parseNine(raw);
     mine = [{ ...p, id: m.slug, doc: m.slug, title: m.title, area: m.area, tag: m.summary, cover: at(p.cover), heroRel: p.hero }];
-  } else if (/<section id="s1">/.test(raw)) {
-    kind = 'sections';
+  } else if (kind === 'sections') {
     const p = parseSections(raw);
     mine = [{ ...p, id: m.slug, doc: m.slug, title: m.title, area: m.area, tag: p.tag || m.summary, cover: at(p.cover) }];
   } else {
-    kind = 'notes';
     for (const n of raw.matchAll(/<h2 id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)) notes.push({ id: n[1], t: strip(n[2]), doc: m.slug, dt: m.title });
     // 식사 노트: 묶음(h2)마다 식당(이름·확인일 열이 있는 표)과 응급실('응급' 소제목 아래 병원 열)을 뽑아
     // 출장 준비 '출발 전 확인'에 쓴다. 해당 표가 없는 노트는 아무것도 안 생긴다.
@@ -289,6 +301,7 @@ for (const m of site.materials) {
 
   const place = mine[0] && kind === 'nine' ? { ...mine[0], hero: mine[0].heroRel } : null;
   const { html, did } = toPage(raw, m, kind, place);
+  mkdirSync(dstDir, { recursive: true });
   writeFileSync(join(dstDir, 'index.html'), html);
 
   const missing = [];
@@ -320,26 +333,33 @@ for (const m of site.materials) {
   });
 }
 
-for (const pr of pairs) for (const k of ['a', 'b']) if (!places.some((p) => p.id === pr[k])) { console.error(`짝 비교: 없는 장소 ${pr[k]}`); failed = true; }
+// 판에서는 두 장소가 다 들어 있는 짝·묶음만 남긴다(전체판은 없는 장소가 있으면 실패).
+const hasPlace = (id) => places.some((p) => p.id === id);
+if (!V) for (const pr of pairs) for (const k of ['a', 'b']) if (!hasPlace(pr[k])) { console.error(`짝 비교: 없는 장소 ${pr[k]}`); failed = true; }
+const pairsOut = V ? pairs.filter((pr) => hasPlace(pr.a) && hasPlace(pr.b)) : pairs;
+const built = new Set(rows.map((r) => r.slug));
 
 // 장소 ↔ 식사 노트(food-links.json): near = 묶음 제목에 이름이 있는 곳, region = 그 밖의 장소가 갈 지역 노트.
 const fl = existsSync(join(root, 'food-links.json')) ? JSON.parse(readFileSync(join(root, 'food-links.json'), 'utf8')) : { region: {}, near: {} };
-const food = { groups: foodGroups, near: {}, region: fl.region || {}, docs: {} };
+const food = { groups: foodGroups, near: {}, region: V ? Object.fromEntries(Object.entries(fl.region || {}).filter(([, doc]) => built.has(doc))) : fl.region || {}, docs: {} };
 for (const doc of Object.values(food.region)) {
   const mm = site.materials.find((x) => x.slug === doc);
   if (mm) food.docs[doc] = mm.title; else { console.error(`식사 노트 없음: ${doc}`); failed = true; }
 }
 for (const [g, ids] of Object.entries(fl.near || {})) {
-  if (!foodGroups[g]) { console.error(`식사 노트 묶음 없음: ${g}`); failed = true; continue; }
+  if (!foodGroups[g]) { if (!V) { console.error(`식사 노트 묶음 없음: ${g}`); failed = true; } continue; }
   for (const id of ids) {
-    if (!places.some((p) => p.id === id)) { console.error(`식사 노트 짝: 없는 장소 ${id}`); failed = true; } else food.near[id] = g;
+    if (hasPlace(id)) food.near[id] = g;
+    else if (!V) { console.error(`식사 노트 짝: 없는 장소 ${id}`); failed = true; }
   }
 }
 
-writeFileSync(join(out, 'app', 'data.js'), `window.GUIDE=${JSON.stringify({ title: site.title, built: ymd(new Date()), places, notes, pairs, food })};\n`);
+writeFileSync(join(out, 'app', 'data.js'), `window.GUIDE=${JSON.stringify({ title: site.title, built: ymd(new Date()), places, notes, pairs: pairsOut, food, ...(V ? { lite: true } : {}) })};\n`);
 
-// ---------- 앱 화면 4개 ----------
-const SCREENS = [
+// ---------- 앱 화면 4개(판은 관광지 하나) ----------
+const SCREENS = V ? [
+  ['places', '', '관광지'],
+] : [
   ['home', '', '공부방'],
   ['places', 'places/', '관광지'],
   ['trip', 'trip/', '출장 준비'],
@@ -367,6 +387,6 @@ ${tabbar(rel, key)}
 }
 
 console.table(rows);
-console.log(`장소 ${places.length}곳(9절 ${places.filter((p) => p.nine).length}) · 실무 노트 ${notes.length}개 · 영어 용어 ${places.reduce((s, p) => s + p.terms.length, 0)}개 · 짝 비교 ${pairs.length}개`);
+console.log(`장소 ${places.length}곳(9절 ${places.filter((p) => p.nine).length}) · 실무 노트 ${notes.length}개 · 영어 용어 ${places.reduce((s, p) => s + p.terms.length, 0)}개 · 짝 비교 ${pairsOut.length}개`);
 if (failed) { console.error('실패: 없는 원본 또는 없는 파일이 있음'); process.exit(1); }
-console.log(`완료: docs/ 에 앱 화면 4개 + 자료 ${rows.length}건`);
+console.log(`완료: ${V ? V.out : 'docs'}/ 에 앱 화면 ${SCREENS.length}개 + 자료 ${rows.length}건`);

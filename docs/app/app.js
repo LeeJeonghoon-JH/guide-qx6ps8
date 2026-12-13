@@ -3,6 +3,8 @@
 (() => {
   'use strict';
   const D = window.GUIDE || { places: [], notes: [], pairs: [] };
+  // 서울판처럼 관광지 자료만 보는 판(build.mjs 의 판): 이름 고르기·진도·책갈피가 없다.
+  const LITE = !!D.lite;
   const ROOT = document.querySelector('meta[name="g-root"]')?.content ?? '';
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -114,7 +116,7 @@
   const main = $('#g-main');
   const screen = main?.dataset.screen;
   // 네 화면 제목은 한 모양: 먹색 굵은 글자 + 왼쪽 청록 세로줄(시안 11·14·16·17)
-  const head = (title) => `<div class="g-head"><h1 class="g-title bar">${title}</h1><span>${user ? `<button class="g-who" type="button">${esc(user)} · 바꾸기</button>` : ''}<button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></span></div>`;
+  const head = (title) => `<div class="g-head"><h1 class="g-title bar">${title}</h1><span>${user && !LITE ? `<button class="g-who" type="button">${esc(user)} · 바꾸기</button>` : ''}<button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></span></div>`;
   const progOf = (p) => `${readOf(p).length}/${p.secs.length}`;
 
   function renderHome() {
@@ -210,7 +212,7 @@
 
   // 지역 탭 묶음(시안 08·09): 3칸씩 줄을 바꿔 놓고, 관광지 화면에서는 장소 수를 붙인다.
   const areaCount = (a) => D.places.filter((p) => p.area === a).length;
-  const areaTabs = (counts) => `<div class="g-areas" role="group" aria-label="지역">${AREAS.map((a) => `<button type="button" data-a="${esc(a)}"><span class="a">${esc(a)}</span>${counts ? ` <span class="n">${areaCount(a)}</span>` : ''}</button>`).join('')}</div>`;
+  const areaTabs = (counts) => (AREAS.length < 2 ? '' : `<div class="g-areas" role="group" aria-label="지역">${AREAS.map((a) => `<button type="button" data-a="${esc(a)}"><span class="a">${esc(a)}</span>${counts ? ` <span class="n">${areaCount(a)}</span>` : ''}</button>`).join('')}</div>`);
   let area = sessionStorage.getItem('g:area') || '서울';
   if (!AREAS.includes(area)) area = AREAS[0]; // 지역 이름이 바뀌기 전에 저장한 값
   let query = '';
@@ -228,7 +230,7 @@
       list.innerHTML = hit.length ? hit.map((p) => `<a class="g-card g-place" href="${placeHref(p)}">
           <img src="${url(p.cover)}" alt="" loading="lazy">
           <span class="b"><span class="t">${esc(p.title)}</span><span class="q">${esc(p.q || p.tag)}</span>
-          ${p.nine ? `<span class="p"><span class="g-bar"><i style="width:${(readOf(p).length / p.secs.length) * 100}%"></i></span>${progOf(p)}</span>`
+          ${LITE ? '' : p.nine ? `<span class="p"><span class="g-bar"><i style="width:${(readOf(p).length / p.secs.length) * 100}%"></i></span>${progOf(p)}</span>`
             : `<span class="p old">${progOf(p)} · 9절 정리 전</span>`}</span></a>`).join('')
         : '<p class="g-empty">찾는 장소가 없습니다.</p>';
       $$('.g-areas button', main).forEach((b) => b.setAttribute('aria-pressed', String(!q && b.dataset.a === area)));
@@ -687,6 +689,7 @@
       if (!f || !endEl) continue;
       endEl.insertAdjacentHTML('beforeend', `<div class="g-card g-food"><div class="k">${f.near ? '근처 식당·응급실' : '식당·응급실'}</div><a href="${f.href}">${esc(f.t)} ›</a><p>${f.near ? '채식·할랄 식당, 식당이 없을 때 편의점 대안, 가까운 응급실' : '이 장소 가까이로 확인된 묶음은 아직 없습니다. 지역 노트에서 동선에 맞는 곳을 찾아보세요.'}</p></div>`);
     }
+    if (LITE) return; // 공부 기능이 없는 판: 읽은 절 기록·책갈피를 붙이지 않는다
     // 절 시작 요소 목록(문서 순서)
     const secs = [];
     for (const p of mine) p.secs.forEach((s, i) => { const el = document.getElementById(s.id); if (el) secs.push({ p, s, el, i, last: i === p.secs.length - 1 }); });
@@ -772,6 +775,6 @@
   render();
   if (screen === 'trip') addEventListener('hashchange', () => { render(); scrollTo(0, 0); });
   if (document.documentElement.classList.contains('g-doc')) initDoc();
-  if (!user) pickUser(false);
+  if (!user && !LITE) pickUser(false); // 자료만 보는 판은 이름을 묻지 않는다
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register(url('sw.js')).catch(() => {});
 })();

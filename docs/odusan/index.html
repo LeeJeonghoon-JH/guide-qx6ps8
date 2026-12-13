@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="odusan">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxlejvx6">
+<script src="../app/data.js?v=mxlejvx6" defer></script>
+<script src="../app/app.js?v=mxlejvx6" defer></script>
+<title>오두산 통일전망대 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 오두산 자료는 DDP·포항 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">오두산 통일전망대 (파주)</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="odusan">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q">두 강이 만나는 이 산에 왜 통일전망대가 섰을까?</h1>
+  <div class="g-card g-remember"><div class="k">1분 핵심</div>
+    <ul><li><details><summary>1992년 9월 8일: 오두산 통일전망대가 개관했다.</summary><p>건립 목적은 분단 현실의 이해, 통일 의지 고양, 통일 교육 현장 활용이다.</p></details></li><li><details><summary>한강과 임진강: 오두산은 두 강이 합류하는 자리에 있다.</summary><p>합류한 아래 물길은 서해로 이어지고, 이 하구가 정전협정 제1조 5항의 한강하구 수역이다.</p></details></li><li><details><summary>396년: 광개토왕의 수군이 백제의 관미성을 함락했다고 전해진다.</summary><p>오두산성을 관미성으로 보는 견해가 있으나 확정된 것은 아니다.</p></details></li><li><details><summary>460m~3.2km: 전망대에서 북쪽 땅까지의 거리는 자료마다 다르다.</summary><p>단정하지 않고 “임진강 건너 개풍군 일대가 보인다”고 말한다.</p></details></li><li><details><summary>무료·월요일 휴관: 2024년 1월 1일부터 입장료가 없고 월요일에 쉰다.</summary><p>11~2월에는 10:00~17:00(입장 마감 16:30)에 연다.</p></details></li></ul>
+  </div>
+  <nav class="g-jump" aria-label="현장 바로가기"><a href="#s4">걸을 길</a><a href="#s5-3">3분 해설</a><a href="#s7">영어 용어</a></nav>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span><span class="st">사진으로 여는 질문</span></a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span><span class="st">지금 모습이 되기까지</span></a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span><span class="st">깊이 읽기</span></a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span><span class="st">걸을 길을 미리 그리기</span></a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span><span class="st">내 말로 해설하기</span></a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span><span class="st">내 일정에 넣기</span></a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span><span class="st">영어 용어</span></a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span><span class="st">스스로 점검</span></a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span><span class="st">근거와 더 읽기</span></a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 경기 파주</p>
+  <h1>오두산 통일전망대(烏頭山統一展望臺)<small>두 강이 만나는 산 위에서 강 건너 북쪽 땅을 보는 통일 교육 시설</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1920" height="1080" alt="전망대 쪽에서 북쪽으로 바라본 넓은 강과 건너편의 낮은 산줄기">
+    <figcaption>오두산 전망대 쪽에서 북쪽을 본 풍경(작가 설명 기준 ‘남쪽에서 북쪽으로’). 한강과 임진강이 합쳐진 넓은 물길이 서해 쪽으로 펼쳐진다.
+      <span class="credit">사진: Kys951 · Public domain · 2015</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 설명이 달라 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 정보다. 2026년 12월 13일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  <p class="col">먼저 볼 곳. 머리 사진 한가운데의 넓은 물이다. 왼쪽에서 한강이, 북쪽에서 임진강이 흘러와 한 물길이 되는 자리이고, 맞은편 낮은 산줄기는 강 건너의 땅이다. 눈에는 바로 닿는데 마음대로 건너갈 수 없는 거리라는 점을 먼저 느끼게 한 뒤 출발한다.</p>
+  <p class="col">이 장을 읽으면 합류 지점의 지리, 강 건너 북쪽 땅, 삼국시대 산성 터, 1992년의 건립 취지로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">오두산 통일전망대는 경기도 파주시 탄현면 오두산 정상(해발 약 118m)에 있다. 지하 1층, 지상 4층 건물에서 한강과 임진강이 만나는 모습과 임진강 건너 황해북도 개풍군 일대를 볼 수 있고, 건물 안에는 분단·통일 전시와 체험관이 있다. 임진각이나 도라전망대처럼 DMZ 투어에 묶이는 곳이 아니라, 입장권(무료)을 받아 들어가는 전망·교육 시설이다. 이번 일정에서는 오후 1시 30분에 도착해 1시간 안팎 머문다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>경기도 파주시 탄현면 필승로 369. 통일동산 서쪽 끝 오두산 정상</td></tr>
+        <tr><th scope="row">핵심 장소</th><td>3층 전망실, 4층 옥상 야외전망대, 1·2층 전시실, 광장(망배단·통일기원북·통일염원비·조만식 동상), 오두산성 터</td></tr>
+        <tr><th scope="row">핵심 주제</th><td>한강·임진강 합류, 한강하구 중립수역, 강 건너 개풍군, 오두산성과 관미성 추정, 통일 교육 시설의 성격</td></tr>
+        <tr><th scope="row">운영</th><td>무료(2024년 1월 1일부터), 월요일 휴관, 11~2월 10:00~17:00. 세부는 6절 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">이웃 편</th><td>임진각·제3땅굴·도라전망대·도라산역과 DMZ 일반은 「DMZ (파주)」 편, 강원 고성의 전망대는 「고성 통일전망대」 편에서 다룬다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <p class="col">전환점마다 ‘무엇이 · 왜 · 지금 남은 것’ 순서로 적었다. <span class="tag">줄기</span>가 붙은 줄이 해설의 뼈대다.</p>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">삼국시대~조선</th></tr>
+        <tr><td class="year">396년</td><td><strong>광개토왕 수군이 관미성을 함락했다고 전해진다</strong> <span class="tag">줄기</span> 전망대 안내문은 이 사건을 병신전쟁으로 소개한다. 백제의 북쪽 전초기지가 무너지면서 수도 하남 위례성이 위협을 받았다고 적는다. 오두산성이 그 관미성이라는 견해가 있어 <span class="tag">확인</span> 단정하지 않는다. 남은 것: 오두산성 터.</td></tr>
+        <tr><td class="year">삼국~조선</td><td>오두산성이 오랜 기간 고쳐 쓰였다. 출토 유물이 백제부터 조선시대까지 걸치기 때문이다. 남은 것: 성벽 일부. 한국전쟁 이후 대부분 유실·훼손되었다고 전망대 안내문은 적는다.</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">분단 이후</th></tr>
+        <tr><td class="year">1953년</td><td><strong>정전협정으로 한강하구가 따로 규정되었다.</strong> <span class="tag">줄기</span> 협정 제1조 5항이 한강하구를 정의하고 민간선박의 항행을 보장하는 취지라고 보도된다. 이후 이 물길은 오래 비어 있었다. 남은 것: 오두산 앞의 넓은 물길.</td></tr>
+        <tr><td class="year">1990~1991년</td><td>오두산성 발굴조사로 규모가 밝혀졌다(1990년 9월~1991년 11월). 1991년에 사적으로 지정되었다. 지정일은 8월 20일(전망대 안내)과 24일(대백과)로 갈린다 <span class="tag">확인</span>. 남은 것: 사적 ‘파주 오두산성’(옛 지정번호 제351호).</td></tr>
+        <tr><td class="year">1992년 9월 8일</td><td><strong>통일전망대가 개관했다.</strong> <span class="tag">줄기</span> 800만 실향민의 염원에서 출발해 분단의 현실을 알리고 통일 의지를 높이는 교육 시설로 세워졌다. 공사비는 122억 원. 남은 것: 지하 1층·지상 4층 건물.</td></tr>
+        <tr><td class="year">2016~2018년</td><td>전시관(지하 1층·1층·2층)이 2016년 9월 재개관했고, 2018년 9월에 어린이 전용 전망대가 열렸다. 체험·교육 쪽으로 무게가 옮겨 갔다. 남은 것: 지하 1층 어린이 체험관.</td></tr>
+        <tr><td class="year">2019년 3월 26일</td><td>누적 방문객 2,000만 명을 넘겼다(전망대 연혁).</td></tr>
+        <tr><td class="year">2022년</td><td>11월에 XR망원경 4대를 설치했다. 날씨와 상관없이 큰 화면으로 북쪽 모습을 본다는 설명이다. 같은 해 오두산성 내성 동벽 발굴에서 8세기를 중심 연대로 하는 통일신라 기와와 성벽 흔적이 확인되었다. 남은 것: 3·4층·야외의 XR망원경, 학계의 오두산성 재평가.</td></tr>
+        <tr><td class="year">2024년 1월 1일</td><td><strong>입장료가 전면 무료가 되었다.</strong> <span class="tag">줄기</span> 2025년 11월 15일 전망대 연혁은 “무료화 이후 한 해 방문객 50만 명 돌파”를 적는다. 남은 것: 무료 입장권 발급 방식.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 두 강이 만나는 자리와 한강하구 중립수역</h3>
+  <p class="col">전망대 인사말은 남쪽에서 흘러온 한강과 북쪽에서 흘러온 임진강이 합류하여 서해로 흘러드는 절경을 가장 먼저 내세운다. 야외전망대 안내에는 한강과 임진강 외에 합류 뒤의 물길인 조강(祖江), 임진강 건너 관산반도까지 한눈에 본다고 적혀 있다.</p>
+  <figure>
+    <img src="photos/confluence.jpg" width="1920" height="1440" loading="lazy" alt="오두산에서 내려다본 임진강과 한강이 만나는 물길과 갯벌">
+    <figcaption>오두산에서 본 임진강과 한강의 합류부(작가 제목 ‘Imjin River meets Han River’).
+      <span class="credit">사진: 螺钉 · CC BY-SA 3.0 · 2012</span></figcaption>
+  </figure>
+  <p class="col"><strong>한강하구는 법적으로 특수한 물길이다.</strong> 보도에 따르면 정전협정 제1조 5항이 한강하구를 정의하며 민간선박의 항행을 보장하는 취지다. 2007년 10·4선언에서 남북이 공동 이용에 합의했고, 2018년 군사합의 부속서는 약 70km 구간을 공동이용수역으로 정했다(남측은 김포반도 북동단~교동도 남서단). 2018년 11월 공동 수로조사가 있었고 2021년에는 민간선박의 시범 항행이 있었다. 다만 정전협정상 관할권을 가진 유엔사령부의 동의가 쟁점이었고 남북관계 교착으로 공동 이용은 더 나아가지 못했다고 보도된다. 현재 항행 허용 여부는 이 자료에서 확인하지 못했다 <span class="tag">확인 필요</span>. 수역의 정확한 경계(어디서 어디까지)는 자료마다 표기가 달라 쓰지 않는다.</p>
+  <figure>
+    <img src="photos/relief-model.jpg" width="1000" height="750" loading="lazy" alt="한강과 임진강이 합쳐지는 하구를 표현한 입체 지형 모형, 파란 물길 위에 빨간 화살표와 푸른 화살표가 놓여 있다">
+    <figcaption>전시된 하구 지형 모형. 물길이 어디서 만나 서해로 가는지 한눈에 보이는 자료다. 촬영은 2008년이라 지금의 전시 위치와 구성은 다를 수 있다 <span class="tag">확인 필요</span>.
+      <span class="credit">사진: InSapphoWeTrust · CC BY-SA 2.0 · 2008</span></figcaption>
+  </figure>
+
+  <h3 id="s3-2">주제 2. 강 건너 북쪽 땅과 거리</h3>
+  <p class="col">전망대 안내문은 임진강 건너 황해도 산천과 북한 주민의 모습을 볼 수 있다고 쓴다. 경인일보(2025년 10월 보도)는 4층 옥상에서 개풍군과 개성 송악산 방향이 보인다고 전한다. 날씨가 좋으면 북쪽으로 송악산, 남쪽으로 서울 롯데월드타워까지 보인다는 것이 공식 시설 안내다. 보이는 정도는 날씨와 시간에 크게 달라지므로 “반드시 보인다”고 약속하지 않는다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">거리 표현</th><th scope="col">출처</th><th scope="col">말하는 법</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">직선거리 460m</th><td>한국민족문화대백과 ‘오두산 전망대’. 휴전선 155마일 중 비무장지대 폭이 가장 좁은 곳이라고 설명</td><td>“자료에 따라 가장 가까운 곳은 460m로 소개됩니다.” <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">관산반도 약 3.2km</th><td>같은 항목. 임진강 건너 개풍군 관산반도까지의 거리</td><td>“관산반도까지는 3km대로 소개됩니다.” <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">약 2km</th><td>일부 안내 글(검색 요약으로만 확인, 원문 미열람)</td><td>쓰지 않는다 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="photos/gaepung-view.jpg" width="1023" height="724" loading="lazy" alt="안개 낀 날 갯벌 너머로 보이는 강 건너 마을과 낮은 산">
+      <figcaption>안개 낀 날의 강 건너 모습. 작가는 ‘황해북도 개풍군 매골리’라는 제목을 붙였다.
+        <span class="credit">사진: InSapphoWeTrust · CC BY-SA 2.0 · 2008</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/telescope-view.jpg" width="1920" height="1643" loading="lazy" alt="망원경 렌즈 안에 보이는 강 건너 마을과 산, 아래쪽에 다리 모양 구조물">
+      <figcaption>망원경에 눈을 대고 찍은 강 건너 마을(작가 제목 ‘North korean house caught from a telescope’).
+        <span class="credit">사진: Versions111 · CC0 · 2025</span></figcaption>
+    </figure>
+  </div>
+  <div class="note col">
+    <h4>해설 때 조심할 점</h4>
+    <p>강 건너 땅은 ‘북한 쪽’이라고 말하되, 마을의 이름·주민의 생활을 아는 것처럼 구체적으로 설명하지 않는다. 확인한 것은 지명 수준(개풍군, 관산반도, 송악산)까지다.</p>
+  </div>
+
+  <h3 id="s3-3">주제 3. 오두산성과 관미성 추정</h3>
+  <p class="col">오두산성은 한강과 임진강이 만나는 곳의 정상부를 감싼 산성이다. 한강 하류에서 내륙으로 들어가는 길목이어서 군사적 요충지로 설명된다. 전망대 안내문은 이 성을 광개토왕비문에 나오는 관미성으로 ‘보기도 한다’고 쓰고, 396년 광개토왕 수군의 함락을 설명한다. 한국민족문화대백과도 관미성 비정을 ‘견해’로 적으며, 김정호의 『대동지지』가 이곳을 관미성으로 기록했다는 점과 백제 축성법이 적용된 체성부는 아직 발견되지 않았다는 점을 함께 적는다.</p>
+  <figure>
+    <img src="photos/fortress.jpg" width="750" height="527" loading="lazy" alt="산비탈에 돌을 쌓아 올린 성벽의 흔적과 주변의 나무">
+    <figcaption>오두산성의 돌 쌓은 흔적(국가유산청 제공). 촬영 위치는 알 수 없다.
+      <span class="credit">사진: 국가유산청 · 공공누리 제1유형</span></figcaption>
+  </figure>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">항목</th><th scope="col">전망대 안내문</th><th scope="col">한국민족문화대백과</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">형식·규모</th><td>테뫼식 산성. 둘레 2,072척(627m)의 석성과 토성</td><td>포곡식 산성. 내성 둘레 1,281.2m, 외성 610.1m, 면적 74,430㎡ <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">지정</th><td>사적, 1991년 8월 20일</td><td>사적, 1991년 8월 24일 <span class="tag">확인</span></td></tr>
+        <tr><th scope="row">발굴</th><td>1990년 9월~1991년 11월 발굴로 규모 확인</td><td>1991·2006년 외성 동벽 발굴(석축 약 41m), 2022년 내성 동벽 발굴(영정주 초석, 8세기 중심 통일신라 기와)</td></tr>
+        <tr><th scope="row">시대</th><td>삼국시대~조선시대 계속 수축된 것으로 봄</td><td>백제·통일신라 건립으로 제시, 외성 동벽은 통일신라 축성</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">이름은 정확한 유래가 밝혀지지 않았다. 마을 어른들은 멀리서 보면 까마귀 머리를 닮아 오두산(烏頭山)이라 했다고 하고, 별칭으로 오도성산(烏島城山)·구조산(鳩鳥山, 비둘기산)이 전한다(전망대 안내문). 전망대 안내문은 향후 오두산성 관람 시설을 정비할 계획이라고 적는다. 지금 성벽을 걸어서 볼 수 있는 구간이 어디인지는 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s3-4">주제 4. 1992년 개관 배경과 통일 교육 시설이라는 성격</h3>
+  <p class="col">전망대는 1991년 착공해 1992년 9월 8일 개관했다(대백과는 1991년 기공). 건립 목적은 ‘평화통일의 염원하에 민족 분단의 실상 이해, 통일 의지 고양의 전시 공간 제공, 통일 교육의 체험 현장 활용’이다(공식 현황). 대백과는 800만 실향민의 염원과 6·25를 겪지 않은 세대가 통일의 필요성을 느끼게 하려는 목적을 덧붙인다. 그래서 전시는 정부의 통일정책, 역대 정부의 통일 노력, 분단의 아픔을 다룬다. 해설자는 이곳을 ‘경치 좋은 전망대’가 아니라 ‘통일 교육 시설’로 소개한다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">층·장소</th><th scope="col">있는 것(공식 시설 안내)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">지하 1층</th><td>어린이 체험관(VR ‘북한에서의 하루’ 등), 실내 쉼터, 어린이 전용 테라스 전망대</td></tr>
+        <tr><th scope="row">1층</th><td>분단 역사와 통일의 미래를 다루는 상설전시실, 연 2~3회 바뀌는 기획전시실</td></tr>
+        <tr><th scope="row">2층</th><td>‘그리운 내고향’(실향민이 그린 고향 그림 5,000여 점), 극장, 통일의 피아노(2015년 제작, DMZ 철조망을 현으로 사용)</td></tr>
+        <tr><th scope="row">3층</th><td>전망실(한·영·일·중 4개국어 설명 영상, 약 300석), XR망원경</td></tr>
+        <tr><th scope="row">4층</th><td>전망라운지(카페), 야외전망대(옥상, 망원경)</td></tr>
+        <tr><th scope="row">광장</th><td>20배율 망원경(무료), 통일기원북, 통일염원비, 고당 조만식 선생 동상, 망배단, 오두산성 안내</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">층수는 공식 누리집이 ‘지하 1층, 지상 4층’, 대백과가 ‘지하 1층, 지상 5층’으로 달리 적는다 <span class="tag">확인</span>. 이 자료는 공식 표기를 따른다. 망배단은 실향민이 설날·추석에 차례를 올리는 곳이고 평일에도 쓸 수 있다. 통일기원북은 1988년 서울올림픽 때 한강에 띄운 대형 북을 만든 장인이 같은 북을 기증한 것으로, 누구나 쳐 볼 수 있다(공식 안내).</p>
+  <div class="pair">
+    <figure>
+      <img src="photos/exhibit-drinks.jpg" width="1000" height="750" loading="lazy" alt="전시장 유리 안에 놓인 북한 상표의 병 음료와 캔">
+      <figcaption>북한 주민의 생활용품 전시(2008년 촬영). 지금은 전시 구성이 달라졌을 수 있다 <span class="tag">확인 필요</span>.
+        <span class="credit">사진: InSapphoWeTrust · CC BY-SA 2.0 · 2008</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/monument.jpg" width="761" height="538" loading="lazy" alt="강을 배경으로 새와 철조망을 오려 낸 회색 금속판 세 장으로 이루어진 조형물">
+      <figcaption>북한이탈주민의 날 기념 조형물 ‘Courage for Freedom’. 2024년에 세웠다.
+        <span class="credit">사진: 통일부 · 공공누리 제1유형 · 2024</span></figcaption>
+    </figure>
+  </div>
+
+  <h3 id="s3-5">주제 5. 임진각·도라전망대와 무엇이 다른가</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">비교</th><th scope="col">오두산 통일전망대</th><th scope="col">도라전망대 (DMZ 편)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">들어가는 법</th><td>무료 입장권을 받아 개별·단체로 입장. 15인승 이상은 단체 사전예약. 공식 안내는 ‘민간인통제구역 내’라고 쓰지만 신분 확인 절차는 안내에 없다 <span class="tag">확인 필요</span></td><td>민통선 안의 승인된 DMZ 평화관광 코스로만 들어간다. 신분 확인이 필수(DMZ 편)</td></tr>
+        <tr><th scope="row">보이는 것</th><td>한강·임진강 합류부, 임진강 건너 개풍군 일대</td><td>군사분계선 너머 개성 일대(DMZ 편)</td></tr>
+        <tr><th scope="row">성격</th><td>전시·VR·교육 시설과 전망을 한 건물에 묶은 통일 교육 시설</td><td>군 시설과 판문점·땅굴 등을 잇는 안보 관광 코스</td></tr>
+        <tr><th scope="row">이야기</th><td>두 강, 하구, 삼국시대 산성, 통일 교육</td><td>정전협정, 군사분계선, 땅굴</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">오늘 일정에서는 오전에 DMZ 투어로 땅 위의 경계를 보고, 오후에 오두산에서 ‘물 위의 경계’인 하구를 본다고 연결하면 두 곳이 겹치지 않는다. 정전협정과 DMZ 일반은 「DMZ (파주)」 편으로 넘기고 여기서는 한두 문장으로 끝낸다.</p>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">13:30 도착, 약 1시간 머무는 일정을 가정했다. 층 이동·영상 시간은 현장 사정에 따라 달라지므로 분 단위 시간표는 6절의 안으로 둔다. 지점 사이 이동 시간은 현장에서 확인한다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-1">① 하차 지점과 입구</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 전망대를 오가는 셔틀버스(전망대 이름이 붙어 있다), 매표·발권 구역.</li>
+    <li><strong>이어지는 이야기:</strong> 이 시설은 무료지만 입장권을 발급받고 들어간다. 단체버스는 주차장이 좁아 하차 후 대기 장소로 옮겨야 한다(6절).</li>
+    <li><strong>다음 자리로:</strong> “이제 전망실로 올라가 이 산이 왜 요충지였는지, 두 강이 어디서 만나는지 보겠습니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/shuttle.jpg" width="1920" height="1440" loading="lazy" alt="‘오두산통일전망대’ 글자가 붙은 흰색과 하늘색 셔틀버스">
+    <figcaption>오두산통일전망대 셔틀버스(2017). 현재 운행 방식은 확인이 필요하다 <span class="tag">확인 필요</span>.
+      <span class="credit">사진: hyolee2 · CC BY-SA 4.0 · 2017</span></figcaption>
+  </figure>
+
+  <h3 id="s4-2">② 3층 전망실: 설명 영상과 지형 모형</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 강 건너 지형·주요 시설·주민 생활을 설명하는 영상(한·영·일·중, 약 300석), XR망원경.</li>
+    <li><strong>이어지는 이야기:</strong> 하구의 지형, 정전협정 제1조 5항과 한강하구(3절 주제 1).</li>
+    <li><strong>다음 자리로:</strong> “그림으로 본 물길을 진짜 눈으로 확인하러 옥상으로 올라갑니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/relief-model.jpg" width="1000" height="750" loading="lazy" alt="한강과 임진강이 합쳐지는 하구의 입체 지형 모형">
+    <figcaption>하구 지형 모형(2008년 촬영, 전시 위치는 확인 필요).
+      <span class="credit">사진: InSapphoWeTrust · CC BY-SA 2.0 · 2008</span></figcaption>
+  </figure>
+
+  <h3 id="s4-3">③ 4층 옥상: 두 강이 만나는 자리</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 합류하는 물길, 갯벌, 멀리 자유로, 날이 좋으면 북쪽 송악산과 남쪽 서울의 높은 빌딩.</li>
+    <li><strong>이어지는 이야기:</strong> 한강·임진강·조강, 오두산이 요충지였던 까닭(3절 주제 1·3).</li>
+    <li><strong>다음 자리로:</strong> “이번에는 강 건너로 눈을 돌려 망원경으로 북쪽 땅을 보겠습니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/jayuro.jpg" width="1920" height="1080" loading="lazy" alt="산자락 사이로 이어지는 자유로와 멀리 보이는 강과 구름 낀 하늘">
+    <figcaption>오두산 전망대에서 북쪽으로 내려다본 자유로와 강(작가 설명 ‘Northbound as viewed from Odusan Observatory’).
+      <span class="credit">사진: Mfko · CC BY-SA 4.0 · 2015</span></figcaption>
+  </figure>
+
+  <h3 id="s4-4">④ 망원경 앞: 개풍군 일대</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 옥상 난간을 따라 늘어선 망원경과 전망 패널, 강 건너 산과 들, 마을.</li>
+    <li><strong>이어지는 이야기:</strong> 거리 표현 세 가지와 말하는 법(3절 주제 2). 흐린 날에는 XR망원경.</li>
+    <li><strong>다음 자리로:</strong> “보이기만 하고 갈 수 없는 땅에 대한 마음이 어떻게 전시가 되었는지 안으로 들어가 봅니다.”</li>
+  </ul>
+  <div class="pair">
+    <figure>
+      <img src="photos/telescopes-deck.jpg" width="1023" height="680" loading="lazy" alt="옥상 난간을 따라 늘어선 망원경 앞에서 강 건너를 보는 관람객들, 위에 걸린 전망 패널">
+      <figcaption>옥상의 망원경과 전망 패널.
+        <span class="credit">사진: Andrew and Annemarie · CC BY-SA 2.0 · Flickr</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/deck-overcast.jpg" width="1024" height="768" loading="lazy" alt="흐린 날 옥상 바닥과 난간에 줄지어 선 빨간 망원경">
+      <figcaption>흐린 날의 옥상. 시야가 막힌 날을 어떻게 풀지 6절에 적었다.
+        <span class="credit">사진: Kuruman · CC BY 2.0 · Flickr</span></figcaption>
+    </figure>
+  </div>
+
+  <h3 id="s4-5">⑤ 1·2층 전시실(선택)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> ‘그리운 내고향’ 그림, 통일의 피아노, 상설·기획전시. 기획전시는 바뀐다.</li>
+    <li><strong>이어지는 이야기:</strong> 1992년 건립 목적과 통일 교육 시설의 성격(3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “실향민들이 북쪽을 향해 절을 올리는 자리가 밖에 있습니다.”</li>
+  </ul>
+  <p class="col">이 지점의 사진은 3절 주제 4의 전시 사진(2008년 촬영)으로 갈음한다. 지금의 상설·기획 전시는 방문 직전에 확인한다 <span class="tag">확인 필요</span>.</p>
+
+  <h3 id="s4-6">⑥ 광장: 망배단·통일기원북·염원비·조만식 동상</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 망배단, 팔각정 안의 통일기원북, 통일염원비(두 기둥은 남과 북, 9개의 작은 기둥은 전국 9도), 조만식 선생 동상, 북한이탈주민의 날 조형물.</li>
+    <li><strong>이어지는 이야기:</strong> 실향민과 통일 염원(3절 주제 4). 조만식은 전망대 안내문이 일제강점기 독립운동가이자 해방 후 북에서 희생된 인물로 소개한다.</li>
+    <li><strong>다음 자리로:</strong> “이 터에는 전망대보다 1,600년 가까이 먼저 서 있던 성이 있었습니다.”</li>
+  </ul>
+  <p class="col">조만식 동상과 통일기원북은 쓸 수 있는 사진을 구하지 못했다. 위 조형물 사진은 3절 주제 4의 기념 조형물로 갈음한다.</p>
+
+  <h3 id="s4-7">⑦ 오두산성 터(안내)</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 광장의 오두산성 안내와 성벽의 돌 쌓은 흔적. 성벽을 직접 걸어 볼 수 있는지는 현장에서 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>이어지는 이야기:</strong> 396년 관미성, 사적 지정, 2022년 발굴(3절 주제 3).</li>
+    <li><strong>마무리:</strong> “고구려와 백제가 다투던 물길이, 지금은 하나 되기를 바라는 사람들이 바라보는 물길이 되었습니다.”</li>
+  </ul>
+  <p class="col">이 지점의 사진은 3절 주제 3의 성벽 흔적 사진으로 갈음한다.</p>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “두 강이 만나는 이 산에 왜 통일전망대가 섰을까?”에 1분 동안 소리 내어 답한 뒤 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>오두산은 한강과 임진강이 합류하는 곳의 높은 자리로, 삼국시대부터 산성이 있던 군사 요충지다. 분단 뒤에는 임진강 건너 북쪽 땅이 눈앞에 보이는 곳이 되었고, 800만 실향민의 염원과 통일 교육 필요에서 1992년 전망대가 세워졌다. 지금은 전망과 전시·체험으로 분단의 현실을 알리는 통일 교육 시설이다. (근거: 2절, 3절 주제 1~4)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“앞에 보이는 넓은 물은 남쪽에서 온 한강과 북쪽에서 온 임진강이 만나는 곳입니다. 강 건너는 북한 땅이에요. 1,600여 년 전에는 이 산에 고구려와 백제가 다툰 성이 있었다고 전해지고, 1992년에는 통일을 생각하자는 뜻으로 이 전망대가 문을 열었습니다. 한 시간 동안 물길, 강 건너 땅, 그리고 이곳에 담긴 사람들의 마음을 차례로 보겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“옥상에서 보면 물이 두 갈래로 오다가 한 줄기가 됩니다. 한강과 임진강이 만나 서해로 가는 길목이에요. 이런 길목은 예전부터 군사적으로 중요했습니다. 광개토왕의 수군이 백제의 관미성을 함락했다는 기록이 있고, 이 오두산성이 바로 그 관미성이라는 견해가 있습니다. 확정된 것은 아니에요. <span class="tag">줄일 때 생략</span> 2022년 발굴에서는 통일신라 때 성벽 흔적도 확인되었습니다.</p>
+    <p>1953년 정전협정은 이 하구를 따로 규정했습니다. 한강하구는 민간선박의 항행을 보장하는 특별한 수역이지만 실제로는 오랫동안 비어 있었습니다. <span class="tag">줄일 때 생략</span> 2018년 남북이 공동 수로조사를 했고 2021년에 민간선박의 시범 항행이 있었습니다.</p>
+    <p>강 건너가 북한의 개풍군 일대입니다. 얼마나 가깝냐고 물으시면, 자료에 따라 가장 가까운 곳이 460m라고도 하고 관산반도까지는 3km대라고도 해서 숫자는 하나로 말씀드리지 않습니다. 확실한 건 눈에는 보이는데 갈 수 없다는 점입니다. 전망대는 1992년 800만 실향민의 염원 속에 세워졌고, 지금은 전시와 체험으로 분단의 현실을 알리는 통일 교육 시설입니다. 광장의 망배단에서는 설날과 추석에 실향민들이 차례를 올립니다.”</p>
+  </div>
+
+  <h3 id="s5-4">자주 받는 질문</h3>
+  <details class="col">
+    <summary>“북한이 정말 보이나요? 사람도 보여요?”</summary>
+    <p>임진강 건너 개풍군 일대가 보인다고 안내한다. 공식 인사말은 북한 주민의 모습을 볼 수 있다고 쓰지만, 보이는 정도는 날씨와 시간에 따라 달라 약속하지 않는다. 흐린 날은 XR망원경을 안내한다. (근거: 3절 주제 2, 6절)</p>
+    <p><strong>꼬리 질문 “얼마나 가까워요?”</strong> 자료마다 460m, 관산반도까지 약 3.2km 등으로 다르다고 말하고 하나로 단정하지 않는다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>“여기도 DMZ인가요? 오전에 간 곳과 뭐가 달라요?”</summary>
+    <p>오전 코스는 육지의 군사분계선과 민통선 안으로 들어가는 승인 코스이고, 여기는 한강과 임진강이 만나는 강가의 전망·교육 시설이다. 전망대 자체가 DMZ 안이라고는 말하지 않는다. 공식 안내는 ‘민간인통제구역 내’라고 쓰고, 대백과는 이곳을 비무장지대 폭이 가장 좁은 곳으로 소개한다. (근거: 3절 주제 2·5)</p>
+    <p><strong>꼬리 질문 “그럼 신분증은 필요 없나요?”</strong> 공식 관람안내에 일반 입장의 신분증 요구는 적혀 있지 않지만 단체 예약 때 안내를 다시 확인한다 <span class="tag">확인 필요</span>.</p>
+  </details>
+  <details class="col">
+    <summary>“오두산이라는 이름은 무슨 뜻이에요?”</summary>
+    <p>까마귀 머리처럼 보여 오두(烏頭)라 했다는 마을 어른들의 말이 전해진다. 정확한 유래는 밝혀지지 않았다. (근거: 3절 주제 3)</p>
+    <p><strong>꼬리 질문 “다른 이름도 있나요?”</strong> 별칭으로 오도성산, 구조산(비둘기산)이 전한다.</p>
+  </details>
+  <details class="col">
+    <summary>“관미성이 여기가 맞나요?”</summary>
+    <p>그렇게 보는 견해가 있다. 전망대 안내문과 『대동지지』가 그렇게 기록하지만, 대백과는 백제 축성법이 적용된 성벽이 아직 발견되지 않았다고 적는다. 확정이라고 말하지 않는다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>“입장료는 얼마예요? 언제 쉬어요?”</summary>
+    <p>2024년 1월 1일부터 무료이고 월요일에 쉰다(월요일이 공휴일이면 다음 날). 같은 누리집의 입장료 쪽에 옛 요금표가 남아 있으니 방문 전에 전화(031-956-9600)로 확인한다. (근거: 6절)</p>
+  </details>
+  <p class="col">부산과 비교할 만한 곳은 이 장의 내용과 맞지 않아 쓰지 않는다. 비교가 필요하면 3절 주제 5의 도라전망대와 견준다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+  <p class="col">이번 일정은 단체 버스, 12월 중순 평일(수요일) 오후다. 09:00 임진각 도착 → 09:40 DMZ 투어 → 12:30 점심 → <strong>13:30 오두산 통일전망대(1시간 안팎)</strong> → 15:30 수원화성이다.</p>
+
+  <h3 id="s6-1">예정 시간 안(60분)과 20분 단축 안(40분)</h3>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">구간</th><th scope="col">60분 안</th><th scope="col">40분 안(생략할 이야기)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">13:30~13:40</th><td>하차, 입장권 발급, 집결 장소 안내(① 지점)</td><td>같음. 손님이 올라가는 사이 화장실·집결 시각만 안내</td></tr>
+        <tr><th scope="row">~13:50</th><td>3층 전망실, 설명 영상 일부(② 지점)</td><td>영상은 생략하고 지형 모형 앞 1분 설명</td></tr>
+        <tr><th scope="row">~14:10</th><td>4층 옥상: 합류부와 망원경(③·④ 지점)</td><td>10분으로 줄이되 이 지점은 빼지 않는다</td></tr>
+        <tr><th scope="row">~14:20</th><td>1·2층 전시실(⑤ 지점)</td><td>전시실 생략</td></tr>
+        <tr><th scope="row">~14:30</th><td>광장: 망배단·북·염원비(⑥·⑦ 지점)</td><td>망배단과 오두산성 이야기만 광장 입구에서 말로 처리</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">위 시간 배분은 이 자료가 짠 안이고, 영상 길이·층 이동 시간은 확인하지 못했다 <span class="tag">확인 필요</span>. 15:30 수원화성 도착을 맞추려면 14:30 무렵 출발해야 하는데, 오두산에서 수원화성까지의 이동 시간은 이 자료에서 확인하지 못했다 <span class="tag">확인 필요</span>. 출발 전 지도 앱으로 평일 오후 소요 시간을 보고 전망대 출발 시각을 정한다.</p>
+
+  <h3 id="s6-2">손님 관심사별로 고르는 법</h3>
+  <ul class="col">
+    <li><strong>역사에 관심:</strong> 3절 주제 3(관미성·오두산성)을 중심으로 ③ 옥상과 ⑦ 오두산성 터를 길게.</li>
+    <li><strong>분단·통일에 관심:</strong> 주제 2·4와 ⑥ 망배단. 실향민의 이야기는 담담하게 사실만.</li>
+    <li><strong>풍경·사진:</strong> ③ 옥상에 시간을 몰아 준다. 흐린 날이면 ② 전시실로 이동한다.</li>
+    <li><strong>외국인 손님:</strong> 3층 전망실의 설명 영상이 4개국어(한·영·일·중)다. 먼저 보여 준다.</li>
+  </ul>
+
+  <h3 id="s6-3">하차·대기·재집결, 안개·흐린 날 대안, 화장실</h3>
+  <ul class="col">
+    <li><strong>하차·대기:</strong> 공식 단체예약 안내는 15인승 이상 차량은 반드시 사전 단체예약을 하라고 하고, 단체버스는 주차장이 좁아 주차가 안 되니 승객을 내려 주고 통일동산주차장 같은 대기 장소로 옮기라고 적는다. 기사님에게 하차 위치와 재승차 시각을 미리 정해 둔다. 예약이 이미 되어 있는지 여행사에 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li><strong>재집결:</strong> 집결 장소는 1층 로비처럼 눈에 띄는 곳으로 정하되 현장에서 정한다. 재승차 시각을 입장 전에 두 번 말한다.</li>
+    <li><strong>안개·흐린 날:</strong> 3·4층과 야외의 XR망원경은 날씨와 상관없이 큰 화면으로 북쪽을 보여 준다고 안내한다(공식 시설 안내). 흐린 날은 3층 영상, 하구 지형 모형, 전시실 비중을 늘린다.</li>
+    <li><strong>겨울 옥상:</strong> 야외라 12월에는 춥다. 입장 전에 외투를 챙기라고 말한다(이 자료의 안).</li>
+    <li><strong>화장실·식사:</strong> 화장실이 있다는 것만 확인했고 위치는 확인하지 못했다 <span class="tag">확인 필요</span>. 4층에 카페(전망라운지)가 있고 음식물은 지정 장소(4층 전망라운지, 3층 전망실, 지하 1층 실내 쉼터, 야외)에서만 먹을 수 있다. 점심은 이미 먹은 뒤다.</li>
+  </ul>
+  <div class="note col">
+    <h4>주의</h4>
+    <p>전망대에서는 종교·정치 활동을 할 수 없다. 전시가 정부 통일정책 중심이므로 정치적 평가를 묻는 질문에는 사실 안내까지만 하고 해설자의 입장을 말하지 않는다.</p>
+  </div>
+
+  <h3 id="s6-4">운영 정보 확인표</h3>
+  <p class="col">공식 누리집(jmd.co.kr)을 2026년 12월 13일에 직접 열어 확인한 내용이다. 방문 직전에 031-956-9600(주간)으로 다시 확인한다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">관람 시간</th><td>3~10월 09:30~17:30(입장 마감 17:00), 11~2월 10:00~17:00(입장 마감 16:30). 어린이 체험관 10:00~16:30 · 공식 관람안내</td></tr>
+        <tr><th scope="row">휴관</th><td>매주 월요일(월요일이 공휴일이면 다음 날). 경인일보(2025년 10월)는 연중무휴라고 보도해 서로 다르다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">요금</th><td>무료(2024년 1월 1일부터). 같은 누리집의 입장료 쪽에는 어른 3,000원 등 옛 표가 남아 있다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">입장 절차</th><td>입장권 발급 후 입장(정책브리핑). 신분증 요구는 안내에서 찾지 못함 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">단체</th><td>15인승 이상 사전 단체예약 필수, 평일 시간당 300명(토·일·공휴일 150명), 같은 여행사 시간당 150명. 같은 쪽에 코로나 시기 문구가 남아 있다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">주차·셔틀</th><td>단체버스 주차 불가(하차 후 대기). 승용차는 토·일·공휴일 오후에 주차 대기 1시간 이상 가능. 셔틀 운행 시각·요금은 안내에서 못 찾음 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">수요일 프로그램</th><td>통일이야기 해설은 토·일 13:30·15:00만 운영하므로 수요일에는 없다</td></tr>
+        <tr><th scope="row">규정</th><td>안내견 외 반려동물 입장 불가, 건물 전체 금연, 바퀴 달린 신발·전동 킥보드 불가, 음주 상태 입장 제한</td></tr>
+        <tr><th scope="row">수원화성까지</th><td>이동 시간은 확인하지 못함 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <p class="col">공식 영문 표기를 모두 확인하지는 못했다. 한국관광공사 영문 사이트와 전망대 영문 누리집 표기를 먼저 따랐고 나머지는 방문 전에 대조한다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>오두산 통일전망대</td><td>Odusan Unification Observatory (공식 누리집 표기: Odusan Unification Tower)</td></tr>
+        <tr><td>한강 · 임진강</td><td>Han River · Imjin River</td></tr>
+        <tr><td>한강하구</td><td>Han River Estuary</td></tr>
+        <tr><td>한강하구 중립수역 · 공동이용수역</td><td>Han River Estuary neutral zone · joint-use zone (표기 확인 필요)</td></tr>
+        <tr><td>정전협정</td><td>Korean Armistice Agreement (1953)</td></tr>
+        <tr><td>민간인통제구역</td><td>Civilian Control Zone</td></tr>
+        <tr><td>오두산성</td><td>Odusanseong Fortress</td></tr>
+        <tr><td>관미성</td><td>Gwanmiseong Fortress (표기 확인 필요)</td></tr>
+        <tr><td>실향민</td><td>Displaced people (from North Korea)</td></tr>
+        <tr><td>망배단</td><td>Mangbaedan Altar</td></tr>
+        <tr><td>통일기원북</td><td>Wishing Drum for Unification</td></tr>
+        <tr><td>북한이탈주민</td><td>North Korean defectors (공식 사용 표기는 확인 필요)</td></tr>
+        <tr><td>XR망원경</td><td>XR telescope</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 오두산 통일전망대는 언제, 어떤 목적으로 세워졌나?</summary>
+    <p>1992년 9월 8일 개관. 분단의 실상 이해, 통일 의지 고양의 전시 공간 제공, 통일 교육 체험 현장 활용이 목적이다. (근거: 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>2. 오두산이 군사적으로 중요했던 까닭은?</summary>
+    <p>한강과 임진강이 합류하는 곳이고, 서해에서 두 강을 따라 내륙으로 들어가는 길목이기 때문이다. 오두산성을 관미성으로 보는 견해가 있다. (근거: 3절 주제 1·3)</p>
+  </details>
+  <details class="col">
+    <summary>3. 관미성 이야기를 확정처럼 말하면 안 되는 이유는?</summary>
+    <p>비정은 학계 일각의 견해이고, 백제 축성법이 적용된 체성부가 아직 발견되지 않았다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>4. 북쪽 땅까지의 거리를 어떻게 말하나?</summary>
+    <p>하나로 단정하지 않는다. 대백과는 가장 가까운 곳 460m, 관산반도까지 약 3.2km로 쓴다. “임진강 건너 개풍군 일대가 보인다”고 말한다. (근거: 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>5. 임진각·도라전망대와 입장 방식이 어떻게 다른가?</summary>
+    <p>도라전망대는 민통선 안의 승인된 DMZ 코스로 신분 확인을 거쳐 들어간다. 오두산은 무료 입장권을 받아 입장하는 전망·교육 시설이다. 단체버스는 사전 단체예약이 필요하다. (근거: 3절 주제 5, 6절)</p>
+  </details>
+  <details class="col">
+    <summary>6. 안개가 낀 날에는 무엇으로 북쪽을 보여 주나?</summary>
+    <p>3·4층과 야외의 XR망원경, 3층 설명 영상과 지형 모형, 1·2층 전시. 공식 안내는 XR망원경이 날씨와 상관없이 쓸 수 있다고 한다. (근거: 6절)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 13일에 확인했다. 공식 누리집은 직접 열어 읽었고 일부 기사는 검색 결과 요약으로만 확인했다. 주장별 근거와 한계는 같은 폴더의 research-notes.md에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>관람 시간·휴관·단체 안내·길 안내</td><td><a href="http://www.jmd.co.kr/information/info01.asp">오두산통일전망대 관람안내</a> · <a href="http://www.jmd.co.kr/news/reserv.asp">단체관람예약</a> · <a href="http://www.jmd.co.kr/introduce/introduce05.asp">오시는 길</a> · <a href="http://www.jmd.co.kr/information/info02.asp">입장료(옛 요금표 남음)</a></td></tr>
+        <tr><td>개관·건물 규모·연혁·건립 목적</td><td><a href="http://www.jmd.co.kr/introduce/introduce01.asp">인사말</a> · <a href="http://www.jmd.co.kr/introduce/introduce02.asp">전망대 현황</a></td></tr>
+        <tr><td>층별 시설·광장·오두산성 안내</td><td><a href="http://www.jmd.co.kr/facilities/facilities03.asp">2층</a> · <a href="http://www.jmd.co.kr/facilities/facilities04.asp">3층</a> · <a href="http://www.jmd.co.kr/facilities/facilities05.asp">4층</a> · <a href="http://www.jmd.co.kr/facilities/facilities07.asp">광장</a></td></tr>
+        <tr><td>높이·북한까지 거리·건립 배경</td><td><a href="https://encykorea.aks.ac.kr/Article/E0038180">한국민족문화대백과사전 ‘오두산 전망대’</a></td></tr>
+        <tr><td>오두산성 규모·지정·발굴</td><td><a href="https://encykorea.aks.ac.kr/Article/E0059611">대백과 ‘파주 오두산성’</a> · <a href="https://m.go.seoul.co.kr/news/2022/05/05/20220505009047">서울신문(2022)</a></td></tr>
+        <tr><td>한강하구 정전협정·공동이용·시범 항행</td><td><a href="https://www.ytn.co.kr/_ln/0101_202110170500525117">YTN(2021)</a> · <a href="https://www.newsis.com/view/NISX20201216_0001272964">뉴시스(2020)</a> · <a href="https://mnd.go.kr/mnd_book/DefenseWhitePaper/2018/suppl(eng)/files/basic-html/page48.html">2018 국방백서 부속</a></td></tr>
+        <tr><td>2025년 방문 모습·북쪽 조망</td><td><a href="https://www.kyeongin.com/article/1753024">경인일보(2025)</a></td></tr>
+        <tr><td>2026년 운영 안내·입장권 발급</td><td><a href="https://m.korea.kr/news/reporterView.do?newsId=148965502">정책브리핑</a></td></tr>
+        <tr><td>영문 표기</td><td><a href="https://english.visitkorea.or.kr/enu/ATR/SI_EN_3_1_1_1.jsp?cid=264489">한국관광공사 영문 사이트</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">Wikimedia Commons와 Flickr(Openverse로 검색)에서 받아 크기만 줄였다(자르지 않음). 원본 주소는 photo-sources.json에 있다. 건물 외관·조만식 동상·통일기원북 사진은 쓸 수 있는 것을 찾지 못했다.</p>
+  <div class="table-wrap sources">
+<table>
+<thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+<tbody>
+<tr><td>오두산에서 북쪽을 본 강</td><td>Kys951</td><td>Public domain</td><td><a href="https://commons.wikimedia.org/wiki/File:Odusan_Mt._Unification_Observatory.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>임진강과 한강의 합류부</td><td>螺钉</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Imjin_River_meets_Han_River.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>하구 지형 모형</td><td>InSapphoWeTrust</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></td><td><a href="https://www.flickr.com/photos/56619626@N05/5374119841">Flickr</a></td></tr>
+<tr><td>북쪽으로 내려다본 자유로와 강</td><td>Mfko</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Jayuro_as_viewed_from_Odusan_Observatory.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>안개 낀 날의 강 건너</td><td>InSapphoWeTrust</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></td><td><a href="https://www.flickr.com/photos/56619626@N05/5374119221">Flickr</a></td></tr>
+<tr><td>망원경으로 본 강 건너 마을</td><td>Versions111</td><td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:North_korean_house_caught_from_a_telescope.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>옥상의 망원경과 전망 패널</td><td>Andrew and Annemarie</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></td><td><a href="https://www.flickr.com/photos/13818951@N08/14843335622">Flickr</a></td></tr>
+<tr><td>흐린 날의 옥상</td><td>Kuruman</td><td><a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></td><td><a href="https://www.flickr.com/photos/56886057@N00/2890629686">Flickr</a></td></tr>
+<tr><td>북한 생활용품 전시</td><td>InSapphoWeTrust</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:North_Korean_beverage.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>북한이탈주민의 날 기념 조형물</td><td>Ministry of Unification</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Courage_for_Freedom_monument_erected_on_North_Korean_Defectors‘_Day_on_July_14,_2024.png">Wikimedia Commons</a></td></tr>
+<tr><td>오두산성 성벽 흔적</td><td>국가유산청</td><td><a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a></td><td><a href="https://commons.wikimedia.org/wiki/File:파주_오두산성.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>전망대 셔틀버스</td><td>hyolee2</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Odusan_Unification_tower_Shuttle_Bus_8587.JPG">Wikimedia Commons</a></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<footer>관광가이드 교육자료 · 오두산 통일전망대</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>

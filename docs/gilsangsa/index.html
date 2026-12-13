@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="g-doc" content="gilsangsa">
+<script>document.documentElement.classList.add("g-doc")</script>
+<meta name="g-root" content="../">
+<link rel="stylesheet" href="../app/app.css?v=mxlejvx6">
+<script src="../app/data.js?v=mxlejvx6" defer></script>
+<script src="../app/app.js?v=mxlejvx6" defer></script>
+<title>길상사 가이드 교육자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 길상사 자료는 포항·DDP 자료와 같은 틀. 배치: 은빛 바탕 위에 읽기용 한 단(약 44rem). 사진은 단보다 조금 넓게, 비교·목록은 표로. */
+:root {
+  --bg: #eceef2;
+  --paper: #ffffff;
+  --ink: #171a24;
+  --muted: #596070;
+  --line: #d2d6de;
+  --accent: #1b3fa8;
+  --accent-soft: #e4e9f7;
+  --note-bg: #fff4d6;
+  --note-line: #b98a00;
+  --era-joseon: #7a6540;
+  --era-colonial: #8a3d3d;
+  --era-korea: #1d6b58;
+  --font-head: "Gothic A1", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+    --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+    --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111319; --paper: #191c25; --ink: #e7e9ef; --muted: #9aa1b2; --line: #2f3442;
+  --accent: #93aaff; --accent-soft: #1e2641; --note-bg: #2e2710; --note-line: #d9ad2b;
+  --era-joseon: #c9b184; --era-colonial: #e09a9a; --era-korea: #7fcdb8;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+.col { max-width: 44rem; }
+
+/* 머리 */
+.masthead { display: flex; flex-direction: column; gap: 1.25rem; }
+.eyebrow {
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: 0.12em; color: var(--accent); margin: 0;
+}
+h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -0.02em;
+  margin: 0; text-wrap: balance;
+}
+h1 small { display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.5rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); margin: 0; }
+
+/* 차례 */
+.toc { border-block: 1px solid var(--line); padding-block: 1.25rem; }
+.toc h2 { font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.5rem; border: 0; padding: 0; display: block; }
+.toc ol { margin: 0; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; font-size: 0.9688rem; }
+.toc li { break-inside: avoid; padding-block: 0.1rem; }
+.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 본문 */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+h2 {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+  line-height: 1.3; margin: 0; text-wrap: balance;
+  display: flex; gap: 0.75rem; align-items: baseline;
+  border-top: 3px solid var(--ink); padding-top: 0.9rem;
+}
+h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.4;
+  margin: 0.75rem 0 0; text-wrap: balance;
+}
+h3 .han { font-weight: 600; color: var(--muted); font-size: 0.9em; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+strong { font-weight: 700; }
+.en { color: var(--muted); }
+
+/* 표 */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; line-height: 1.65; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-head); font-weight: 700; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+table.facts tbody th { width: 6.5rem; color: var(--muted); font-weight: 500; }
+table.compare tbody th { color: var(--muted); font-weight: 500; }
+table.terms td:last-child { color: var(--muted); }
+table.terms td:first-child { width: 42%; }
+
+/* 연표 */
+table.timeline td.year { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; width: 7rem; }
+table.timeline tr.era th {
+  font-family: var(--font-head); font-size: 0.8125rem; letter-spacing: 0.1em;
+  padding-top: 1.25rem; border-bottom: 2px solid currentColor;
+}
+tr.era.joseon th { color: var(--era-joseon); }
+tr.era.colonial th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+
+/* 숫자 */
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); order: 2; }
+.stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* 사진 */
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { display: block; width: 100%; height: auto; max-width: 100%; background: var(--bg); }
+figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink); }
+figcaption .credit { display: block; color: var(--muted); font-size: 0.78rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pair figure { margin: 0.5rem 0; min-width: 0; }
+
+/* 알림 상자 */
+.note {
+  background: var(--note-bg); border-left: 4px solid var(--note-line);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9688rem;
+}
+.note h4 { margin: 0; font-family: var(--font-head); font-size: 0.9688rem; }
+.added {
+  border: 1px dashed var(--muted); padding: 1.25rem; max-width: 46.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.added > h3:first-of-type { margin-top: 0; }
+.added-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+.tag {
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; color: var(--muted);
+  border: 1px solid var(--muted); padding: 0 0.35rem; margin-left: 0.4rem; white-space: nowrap;
+}
+figure.portrait { max-width: 20rem; }
+.terms-box {
+  background: var(--accent-soft); padding: 1rem 1.25rem; font-size: 0.9688rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+
+.sources { font-size: 0.875rem; }
+.sources table { font-size: 0.8438rem; }
+.sources a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { columns: 1; }
+  tbody th, thead th { white-space: normal; }
+  table.timeline td.year { width: 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; padding: 0; gap: 2rem; }
+  .col { max-width: none; }
+  figure, tr, .note, .terms-box { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .toc a, .sources a { color: inherit; border: 0; }
+}
+
+/* 범어사 연표 시대 색 (DDP 색 변수 재사용) */
+tr.era.silla th { color: var(--era-joseon); }
+tr.era.joseon th { color: var(--era-colonial); }
+tr.era.korea th { color: var(--era-korea); }
+</style>
+<header class="g-top"><a class="back" href="../places/">관광지</a><div class="t" id="g-top-title">길상사</div><button class="g-fsbtn" type="button" aria-label="글자 크기">가<small>가</small></button></header>
+
+
+<div class="page">
+<div class="sheet">
+
+<div class="g-cover" data-place="gilsangsa">
+  <div class="g-hero"><img src="photos/hero.jpg" alt=""></div>
+  <h1 class="g-q">요릿집 대원각은 어떻게 절이 되었을까?</h1>
+  <div class="g-card g-remember"><div class="k">1분 핵심</div>
+    <ul><li><details><summary>1997년 12월 14일: 길상사가 창건 법회를 열었다.</summary><p>같은 해 이름을 ‘맑고 향기롭게 근본도량 길상사’로 고쳐 등록했다(공식 연혁).</p></details></li><li><details><summary>김영한(길상화): 요정 대원각을 절로 시주한 사람이다.</summary><p>1916년에 태어나 1999년 11월 14일에 세상을 떠났다.</p></details></li><li><details><summary>법정 스님: 1976년 『무소유』를 낸 스님으로, 2010년 3월 11일 길상사에서 입적했다.</summary></details></li><li><details><summary>2000년: 가톨릭 신자 조각가 최종태가 만든 관음보살상을 모셨다.</summary><p>종교 화합의 뜻을 담았다.</p></details></li><li><details><summary>단청 없는 한옥: 극락전은 음식점 건물을 절로 쓰고 있어 일반 사찰과 달리 단청이 없다.</summary></details></li></ul>
+  </div>
+  <nav class="g-jump" aria-label="현장 바로가기"><a href="#s4">걸을 길</a><a href="#s5-3">3분 해설</a><a href="#s7">영어 용어</a></nav>
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / 9</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>
+  <ol class="g-secs"><li><a href="#s1" data-g-sec="s1"><span class="g-num">1</span><span class="st">사진으로 여는 질문</span></a></li><li><a href="#s2" data-g-sec="s2"><span class="g-num">2</span><span class="st">지금 모습이 되기까지</span></a></li><li><a href="#s3" data-g-sec="s3"><span class="g-num">3</span><span class="st">깊이 읽기</span></a></li><li><a href="#s4" data-g-sec="s4"><span class="g-num">4</span><span class="st">걸을 길을 미리 그리기</span></a></li><li><a href="#s5" data-g-sec="s5"><span class="g-num">5</span><span class="st">내 말로 해설하기</span></a></li><li><a href="#s6" data-g-sec="s6"><span class="g-num">6</span><span class="st">내 일정에 넣기</span></a></li><li><a href="#s7" data-g-sec="s7"><span class="g-num">7</span><span class="st">영어 용어</span></a></li><li><a href="#s8" data-g-sec="s8"><span class="g-num">8</span><span class="st">스스로 점검</span></a></li><li><a href="#s9" data-g-sec="s9"><span class="g-num">9</span><span class="st">근거와 더 읽기</span></a></li></ol>
+</div>
+<header class="masthead g-hidden">
+  <p class="eyebrow">관광가이드 교육자료 · 서울</p>
+  <h1>길상사(吉祥寺)<small>요릿집 대원각이 절이 되기까지, 김영한과 법정 스님, 종교 화합의 관음상</small></h1>
+  <figure>
+    <img src="photos/hero.jpg" width="1920" height="1280" alt="계곡 위 돌다리 곁에 선 단청 없는 한옥 전각">
+    <figcaption>계곡 가의 한옥 전각과 돌다리. 단청 없이 나무 빛 그대로인 한옥이 길상사 경내의 첫인상이다. 전각 이름은 원 사진 설명에 없다.
+      <span class="credit">사진: S h y numis · CC BY-SA 4.0 · 2022</span></figcaption>
+  </figure>
+</header>
+
+<nav class="toc g-hidden" aria-label="차례">
+  <h2 id="h2-1">차례</h2>
+  <ol>
+    <li><a href="#s1">사진으로 여는 질문</a></li>
+    <li><a href="#s2">지금 모습이 되기까지</a></li>
+    <li><a href="#s3">깊이 읽기</a></li>
+    <li><a href="#s4">걸을 길을 미리 그리기</a></li>
+    <li><a href="#s5">내 말로 해설하기</a></li>
+    <li><a href="#s6">내 일정에 넣기</a></li>
+    <li><a href="#s7">영어 용어</a></li>
+    <li><a href="#s8">스스로 점검</a></li>
+    <li><a href="#s9">근거와 더 읽기</a></li>
+  </ol>
+  <p class="added-label"><span class="tag">확인</span> 표시는 출처마다 숫자나 설명이 달라 단정하지 말아야 할 내용이고, <span class="tag">확인 필요</span>는 방문 전에 다시 확인할 정보다. 2026년 12월 13일 기준으로 썼다.</p>
+</nav>
+
+<section id="s1">
+  <h2 id="h2-2"><span class="num">1</span>사진으로 여는 질문</h2>
+  <p class="col">먼저 볼 곳. 머리 사진의 지붕이다. 절의 전각이라면 기둥과 처마 밑에 울긋불긋한 단청이 있을 법한데 이 한옥에는 없다. 나무와 흰 벽 그대로인 살림집 같은 모습이다. 이 건물들이 원래 무엇이었는지 생각하며 읽는다.</p>
+  <p class="col">이 장을 읽으면 김영한의 시주, 법정 스님의 수락, 1997년의 창건 과정으로 답할 수 있다. 답은 5절에서 직접 말해 본다.</p>
+
+  <h3 id="s1-1">개요</h3>
+  <p class="col">길상사는 서울 성북구 성북동의 산자락에 있는 대한불교조계종 사찰이다. 1997년 12월 14일에 창건 법회를 열었고, 터는 서울의 이름난 요정 가운데 하나였던 대원각이다. 대원각의 주인 김영한(법명 길상화)이 법정 스님의 『무소유』를 읽고 터와 건물을 시주했다. 도심에서 가까운 작은 절이지만 요정에서 절로 바뀐 이력, 시인 백석과의 인연, 법정 스님이 입적한 곳이라는 점, 가톨릭 신자 조각가가 만든 관음상이 있어 이야깃거리가 많다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">위치</th><td>서울특별시 성북구 선잠로5길 68(성북동)</td></tr>
+        <tr><th scope="row">종단</th><td>대한불교조계종. 송광사의 분원(말사)으로 등록</td></tr>
+        <tr><th scope="row">핵심 장소</th><td>일주문, 극락전, 관음보살상, 침묵의 집, 길상헌·길상화 공덕비, 진영각, 범종각</td></tr>
+        <tr><th scope="row">핵심 주제</th><td>요정의 사찰 전환, 김영한과 백석, 법정과 무소유, 종교 화합</td></tr>
+        <tr><th scope="row">이웃 편</th><td>한양도성·낙산은 「낙산·한양도성」 편, 광화문 일대는 「광화문광장」·「청계천」 편으로 넘긴다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+</section>
+
+<section id="s2">
+  <h2 id="h2-3"><span class="num">2</span>지금 모습이 되기까지</h2>
+  <div class="table-wrap col">
+    <table class="timeline">
+      <tbody>
+        <tr class="era silla"><th colspan="2" scope="colgroup">대원각과 시주</th></tr>
+        <tr><td class="year">1916</td><td>김영한 출생(공식 ‘공덕주 길상화’ 연표)</td></tr>
+        <tr><td class="year">1987</td><td>길상사 공식 연혁은 이해에 김영한이 『무소유』를 읽고 음식점 대원각을 청정한 도량으로 만들어 달라고 청했다고 적는다 <span class="tag">확인</span></td></tr>
+        <tr><td class="year">1995. 6. 13.</td><td>법정 스님이 뜻을 받아들임. 송광사 말사 ‘대법사’로 등록, 현문 스님이 주지로 취임</td></tr>
+        <tr class="era joseon"><th colspan="2" scope="colgroup">길상사의 시작</th></tr>
+        <tr><td class="year">1997</td><td>‘맑고 향기롭게 근본도량 길상사’로 개명 등록</td></tr>
+        <tr><td class="year">1997. 12. 14.</td><td>창건 법회. 초대 주지 청학 스님 취임, 김영한은 법정 스님에게 법명 ‘길상화’와 염주를 받음(공식 연표). 김수환 추기경이 개원 법회에 참석</td></tr>
+        <tr><td class="year">1998. 1.</td><td>재가자를 위한 시민 선원 ‘길상선원’ 개원</td></tr>
+        <tr><td class="year">1999. 11. 14.</td><td>김영한 타계. 유언에 따라 유골을 길상사 뒤쪽 언덕에 뿌림</td></tr>
+        <tr class="era korea"><th colspan="2" scope="colgroup">경내를 갖추고 법정을 보내다</th></tr>
+        <tr><td class="year">2000. 4.</td><td>최종태의 관음보살상 봉안</td></tr>
+        <tr><td class="year">2001. 11. 21.</td><td>길상화 공덕비 제막</td></tr>
+        <tr><td class="year">2005</td><td>지장전·범종각 낙성식(범종각은 2009년 조성 회향도 따로 기록)</td></tr>
+        <tr><td class="year">2010. 3. 11.</td><td>법정 스님 길상사에서 입적</td></tr>
+        <tr><td class="year">2013</td><td>진영각 개원(법정 스님의 유품 전시)</td></tr>
+        <tr><td class="year">2022</td><td>경내 환경 개선과 주차장 확장 공사(공식 연혁)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s2-1">요정 대원각</h3>
+  <p class="col"><strong>무엇이:</strong> 성북동의 대원각은 삼청각·청운각과 함께 3대 요정으로 꼽혔다. 요정은 기생과 음식을 앞세운 고급 술집 겸 요릿집이다. <strong>왜:</strong> 주인 김영한은 조선권번에서 소리와 춤을 익힌 기생 출신으로, 한식당을 키워 대원각을 이루었다고 공식 소개는 적는다. <strong>지금 남은 것:</strong> 한옥 건물들, 대문이었던 일주문, 가장 오래된 건물 길상헌. <strong>해설의 줄기.</strong></p>
+
+  <h3 id="s2-2">시주에서 창건까지</h3>
+  <p class="col"><strong>무엇이:</strong> 김영한이 터 7천여 평과 건물 40여 동을 법정 스님에게 시주했다고 보도된다. 법정은 오래 사양하다 받아들였다. <strong>왜:</strong> 김영한이 『무소유』에 감명을 받아 이 터를 맑은 도량으로 만들고자 했다. <strong>지금 남은 것:</strong> 길상사라는 이름과 길상화라는 법명. 길상은 ‘상서롭고 복되다’는 뜻의 불교 말이다. <strong>해설의 줄기.</strong></p>
+
+  <h3 id="s2-3">법정 스님을 보낸 뒤</h3>
+  <p class="col"><strong>무엇이:</strong> 2010년 법정 스님이 길상사에서 입적하자 절은 ‘무소유’를 찾는 이들의 순례지가 되었다. <strong>왜:</strong> 스님이 마지막까지 머문 곳이기 때문이다. <strong>지금 남은 것:</strong> 입적한 한옥에 마련한 진영각(2013년 개원), 해마다 이어지는 추모 법회.</p>
+</section>
+
+<section id="s3">
+  <h2 id="h2-4"><span class="num">3</span>깊이 읽기</h2>
+
+  <h3 id="s3-1">주제 1. 요정이 절이 된 과정</h3>
+  <p class="col">길상사는 건물을 새로 지어 세운 절이 아니라, 있던 요릿집을 거의 그대로 이어 쓴 절이다. 시주의 규모는 서울시 자료가 ‘1,000억 원대’로 적고, 다른 보도는 대지 약 7천 평과 40여 동으로 적는다. 시기와 수치는 자료마다 조금씩 다르다.</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th scope="col">자료</th><th scope="col">시주 요청 · 수락 · 창건</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">길상사 공식 연혁</th><td>1987년 요청 → 1995년 법정이 받아들이고 6월 13일 ‘대법사’ 등록 → 1997년 길상사로 개명 등록, 12월 14일 창건 법회</td></tr>
+        <tr><th scope="row">서울시 미디어허브</th><td>1987년 시주 청함 → 법정이 수년간 거절하다 1995년 수락 → 1997년 개산 법회</td></tr>
+        <tr><th scope="row">검색으로 본 기사·위키류</th><td>요청 시기를 1985년으로 쓰는 자료도 있다 <span class="tag">확인</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note col">
+    <h4>말할 때</h4>
+    <p>“1987년에 처음 청했고, 법정 스님이 1995년에 받아들였으며, 1997년 12월 14일에 길상사로 문을 열었습니다.” 공식 연혁의 순서를 따른다. 정확한 시주 시점은 자료마다 달라 단정하지 않는다 <span class="tag">확인</span>. 일부에서 제기된 다른 출처설(대원각의 재원에 관한 주장)은 당사자들이 모두 세상을 떠나 확인할 수 없으므로 해설에 넣지 않는다.</p>
+  </div>
+  <figure>
+    <img src="photos/hanok-flowers.jpg" width="1920" height="1280" loading="lazy" alt="숲 사이 한옥 전각과 앞에 핀 붉은 꽃무릇">
+    <figcaption>꽃무릇이 핀 길상사의 한옥 전각. 요릿집이던 때의 한옥 구조를 그대로 쓰는 건물이 많다(전각 이름은 원 설명에 없음).
+      <span class="credit">사진: S h y numis · CC BY-SA 4.0 · 2022</span></figcaption>
+  </figure>
+
+  <h3 id="s3-2">주제 2. 김영한(자야)과 시인 백석</h3>
+  <p class="col">길상사 공식 소개는 김영한이 16세 무렵 조선권번에 들어가 ‘진향’이라는 이름으로 기생 생활을 시작했고, 시인 백석과의 인연으로 ‘자야(子夜)’라는 이름을 얻었다고 적는다. 영어 위키백과는 백석이 1936년 조선일보를 떠나 함경남도 함흥의 영생고보 영어 교사로 갔고, 거기서 기생 진향을 만나 ‘자야’라 불렀다고 쓴다. 1938년 백석이 함께 만주로 가자고 청했으나 그녀가 거절하고 서울로 갔다고 한다 <span class="tag">확인</span>. 같은 해 백석이 쓴 시가 「나와 나타샤와 흰 당나귀」다.</p>
+  <p class="col">김영한은 1953년 중앙대학교 영문학과를 졸업하고 수필을 썼다. 『내 사랑 백석』 같은 회고 산문을 남겼다. 백석은 해방 뒤 고향 정주로 돌아갔고 이후 북한에 남았다. 영어 위키백과는 그가 1996년 1월 7일 세상을 떠났다고 적는다 <span class="tag">확인</span>(오랫동안 1963년경 사망으로 알려졌다는 설명이 같은 글에 있다). 경내 공덕비 앞에는 백석의 시를 적은 안내판이 있다.</p>
+  <figure>
+    <img src="photos/poem-book.jpg" width="1920" height="1080" loading="lazy" alt="전시 유리장 안에 펼친 백석 시집, 흰 당나귀 그림이 있는 시 페이지">
+    <figcaption>백석 시집 전시. 가운데 쪽은 「나와 나타샤와 흰 당나귀」를 그림과 함께 옮긴 것으로 보인다. 길상사와는 직접 관련 없는 전시 사진이다.
+      <span class="credit">사진: 웬디러비 · CC BY-SA 3.0 · 2019</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>말할 때</h4>
+    <p>사랑 이야기로만 흐르지 않게 한다. 김영한이 전 재산을 내놓은 일을 불교에서 말하는 ‘무주상보시’(대가나 생색 없이 베풂)로 읽는 것이 공식 소개의 시각이다. 두 사람의 관계를 세부까지 단정하지 않고, 출처가 갈리는 대목은 “그렇게 전해집니다”로 말한다.</p>
+  </div>
+
+  <h3 id="s3-3">주제 3. 법정 스님, 무소유, 진영각</h3>
+  <p class="col">법정은 1932년 10월 18일 전남 해남에서 태어나 1956년 효봉 스님 아래 출가했다. 1975년 송광사 뒷산 불일암으로 옮겨 수행하며 글을 썼고 1976년 산문집 『무소유』를 냈다. 1993년 ‘맑고 향기롭게’ 운동을 시작했다. 스님은 무소유를 “아무것도 갖지 않는 것이 아니라 불필요한 것을 갖지 않는 것”이라 설명했다고 공식 소개는 전한다. 2010년 3월 11일 길상사에서 입적했다.</p>
+  <p class="col">진영각은 경내 가장 위쪽에 있는 한옥으로, 법정 스님이 입적한 곳이다. 지금은 스님의 영정, 유품, 친필 원고 등을 전시한다. 서울시 미디어허브 자료는 실내 촬영을 허용하지 않는다고 적는다 <span class="tag">확인 필요</span>. 마루에 앉으면 도심 소음이 잦아든다는 소개가 있다.</p>
+  <figure>
+    <img src="photos/jinyeong.jpg" width="680" height="680" loading="lazy" alt="眞影閣 현판이 걸린 단층 한옥과 마루 앞에 놓인 신발들">
+    <figcaption>진영각. 현판에 ‘眞影閣’이라 쓰여 있다. 마루 앞에 신을 벗어 두고 들어간다.
+      <span class="credit">사진: Sim1992 · CC BY-SA 3.0 · 2014</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>확인이 필요한 것</h4>
+    <p>법정 스님의 유골 위치에 대해 공식 ‘둘러보기’ 글 안에 극락전 오른편 담장 아래라는 설명과 화단에 뿌렸다는 설명이 함께 있다. 해설에서는 위치를 말하지 않고 “진영각이 스님이 머물다 떠난 곳”이라고만 한다 <span class="tag">확인</span>.</p>
+  </div>
+
+  <h3 id="s3-4">주제 4. 최종태의 관음보살상과 종교 화합</h3>
+  <p class="col">경내의 관음보살상은 가톨릭 신자인 조각가 최종태(1932년생)가 2000년에 만든 화강암 상이다. 서울신문 2007년 칼럼은 높이 180cm이고 법정 스님의 발원과 권유로 만들었다고 적는다. 서울시 자료는 법정 스님과 김수환 추기경의 종교 화합 노력에 화답한 작품이라 소개한다. 김수환 추기경은 1997년 개원 법회에 참석했다(코리아타임스). 얼굴 표정에 슬픔이 어려 있고, 가슴에 정병을 안은 자세, 수녀복에 가까운 겉옷, 장식 없는 네모난 대좌가 전통 불상과 다르다는 평이 같은 칼럼에 있다. 그래서 성모상 같다는 말을 자주 듣는다.</p>
+  <figure class="portrait">
+    <img src="photos/guanyin.jpg" width="600" height="899" loading="lazy" alt="높은 관을 쓰고 두 손을 모은 가늘고 긴 화강암 보살상">
+    <figcaption>길상사 경내의 석조 보살상. 최종태 작 관음보살상으로 보이나 원 게시물에 상 이름은 없다 <span class="tag">확인 필요</span>.
+      <span class="credit">사진: Jirka Matousek · CC BY 2.0 · 원 게시일 확인 못 함</span></figcaption>
+  </figure>
+  <div class="note col">
+    <h4>말할 때</h4>
+    <p>“이 보살상은 가톨릭 신자인 조각가가 만들었습니다.”까지는 사실이다. “마리아를 닮게 만들었다”는 작가의 말로 확인하지 못했으므로 “성모상을 떠올리는 분이 많습니다”로 말한다. 서울시 자료는 국보 금동미륵보살반가사유상의 인상이 느껴진다고 쓰지만, 서울신문 칼럼은 세부는 거의 닮지 않았다고 평한다 <span class="tag">확인</span>.</p>
+  </div>
+  <p class="col">길상사는 이웃 가톨릭 성당·교회와 함께 2008년부터 해마다 바자회를 열고, 서로의 큰 명절에 현수막을 걸어 축하한다고 코리아타임스가 전한다.</p>
+
+  <h3 id="s3-5">주제 5. 요정 건물을 고쳐 쓴 절</h3>
+  <div class="table-wrap col">
+  <table class="compare">
+    <thead><tr><th scope="col">곳</th><th scope="col">공식 소개의 설명</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">일주문</th><td>대원각 시절의 대문을 그대로 쓴 문. 2000년 보수</td></tr>
+      <tr><th scope="row">극락전</th><td>본법당. 아미타불을 모심. 서울시 자료는 음식점 건물을 그대로 써서 단청이 없다고 적음. 2015년 확장·보수</td></tr>
+      <tr><th scope="row">길상헌</th><td>길상화가 머물던 곳(대원각 시절 ‘자야오당’). 길상사에서 가장 오래된 건물, 지금 주지 스님의 처소</td></tr>
+      <tr><th scope="row">침묵의 집</th><td>누구에게나 열린 명상 공간</td></tr>
+      <tr><th scope="row">설법전·지장전·범종각</th><td>2005~2009년 사이 새로 짓거나 조성. 설법전은 2008년 신축 낙성</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <figure>
+    <img src="photos/gate.jpg" width="600" height="400" loading="lazy" alt="이중 지붕을 얹은 문 앞의 넓은 마당과 양옆의 낮은 건물">
+    <figcaption>입구의 문채. 길상사 일주문 일대로 보이나 원 게시물에 건물 이름은 없다 <span class="tag">확인 필요</span>.
+      <span class="credit">사진: Jirka Matousek · CC BY 2.0 · 원 게시일 확인 못 함</span></figcaption>
+  </figure>
+  <div class="pair">
+    <figure>
+      <img src="photos/hall-inside.jpg" width="600" height="541" loading="lazy" alt="금빛 불상 셋을 모신 불단과 앞에 앉은 스님들, 천장에 매단 연등 이름표">
+      <figcaption>법당 내부. 불단과 천장의 이름표가 보인다. 어느 전각인지 원 설명에 없다.
+        <span class="credit">사진: Jirka Matousek · CC BY 2.0</span></figcaption>
+    </figure>
+    <figure>
+      <img src="photos/bell.jpg" width="850" height="1280" loading="lazy" alt="붉은 기둥과 단청 처마의 정자 모양 범종각과 가운데 매달린 종">
+      <figcaption>범종각. 김영한이 바란 ‘맑고 장엄한 범종 소리’를 이어 받은 곳이다.
+        <span class="credit">사진: Changhee Han · CC BY 3.0 · 2013 이전</span></figcaption>
+    </figure>
+  </div>
+  <div class="note col">
+    <h4>범종 소리</h4>
+    <p>공식 소개는 김영한의 생전 바람을 “저의 소원은 저곳에서 맑고 장엄한 범종 소리가 울려 퍼지는 것”이라고 전한다. 범종각 낙성식은 2005년, 조성 회향은 2009년으로 연혁에 따로 나온다 <span class="tag">확인</span>.</p>
+  </div>
+</section>
+
+<section id="s4">
+  <h2 id="h2-5"><span class="num">4</span>걸을 길을 미리 그리기</h2>
+  <p class="col">일주문에서 시작해 극락전과 관음보살상, 계곡과 침묵의 집, 길상헌과 공덕비, 맨 위의 진영각 순서로 올라가고 내려오며 범종각을 본다고 가정했다. 지점의 실제 위치와 순서는 현장 안내도로 확인한다 <span class="tag">확인 필요</span>. 일정은 약 1시간~1시간 30분이다.</p>
+
+  <h3 id="s4-1">① 일주문과 종무실 앞</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 이중 지붕의 문과 안쪽 마당, 문 안 왼쪽의 종무실.</li>
+    <li><strong>이어지는 이야기:</strong> 이 문이 대원각의 대문이었다(3절 주제 5). 여기서 질문을 던진다.</li>
+    <li><strong>다음 자리로:</strong> “문을 지나 법당으로 가 보겠습니다. 지붕 밑을 눈여겨보세요. 색이 없습니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/hillside.jpg" width="600" height="400" loading="lazy" alt="소나무 사이로 보이는 전각의 기와지붕과 멀리 도심의 산자락">
+    <figcaption>소나무 숲 사이로 내려다본 지붕. 성북동 산자락에 얹힌 절이다.
+      <span class="credit">사진: Jirka Matousek · CC BY 2.0 · 원 게시일 확인 못 함</span></figcaption>
+  </figure>
+
+  <h3 id="s4-2">② 극락전</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 단청 없는 한옥 지붕, 아미타불을 모신 법당.</li>
+    <li><strong>이어지는 이야기:</strong> 음식점 건물을 절로 쓴 모습(3절 주제 5). 법당에 들어가기 전 신발을 벗는다.</li>
+    <li><strong>다음 자리로:</strong> “이 절에서 가장 눈에 띄는 조각상이 있습니다. 이 상은 가톨릭 신자가 만들었습니다.”</li>
+  </ul>
+
+  <h3 id="s4-3">③ 관음보살상</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 가늘고 긴 화강암 상, 높은 관, 슬픈 듯한 얼굴.</li>
+    <li><strong>이어지는 이야기:</strong> 최종태, 2000년, 법정 스님과 김수환 추기경(3절 주제 4).</li>
+    <li><strong>다음 자리로:</strong> “숲 쪽으로 내려가면 물소리가 납니다.”</li>
+  </ul>
+
+  <h3 id="s4-4">④ 계곡과 침묵의 집</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 바위 사이 작은 폭포, 돌다리, 말없이 앉아 쉬는 사람들.</li>
+    <li><strong>이어지는 이야기:</strong> 누구나 쓰는 명상 공간인 침묵의 집. 경내는 조용히 다니는 곳이다.</li>
+    <li><strong>다음 자리로:</strong> “이 터에서 사람 이야기를 하나 하겠습니다.”</li>
+  </ul>
+  <figure>
+    <img src="photos/valley.jpg" width="1920" height="1280" loading="lazy" alt="바위 사이로 흐르는 작은 폭포와 곁에 선 흰 석상">
+    <figcaption>계곡의 작은 폭포와 석상. 길상사는 산자락 계곡을 안고 있다.
+      <span class="credit">사진: S h y numis · CC BY-SA 4.0 · 2022</span></figcaption>
+  </figure>
+
+  <h3 id="s4-5">⑤ 길상헌과 길상화 공덕비</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 길상사에서 가장 오래된 건물 길상헌, 길상헌 뒤쪽의 공덕비(2001년 제막)와 백석의 시 안내판.</li>
+    <li><strong>이어지는 이야기:</strong> 김영한과 백석, 무주상보시(3절 주제 1·2).</li>
+    <li><strong>다음 자리로:</strong> “이 절을 열게 한 책의 저자가 마지막에 머문 곳으로 올라갑니다.”</li>
+  </ul>
+  <p class="col">공덕비와 길상헌은 쓸 수 있는 사진을 구하지 못했다.</p>
+
+  <h3 id="s4-6">⑥ 진영각</h3>
+  <ul class="col">
+    <li><strong>보이는 것:</strong> 단층 한옥, 마루, 스님의 사진과 유품.</li>
+    <li><strong>이어지는 이야기:</strong> 『무소유』, 2010년 입적, 2013년 진영각 개원(3절 주제 3). 실내 촬영 제한이 있을 수 있다.</li>
+    <li><strong>마무리:</strong> “요릿집이었던 곳이 ‘갖지 않는 삶’을 이야기하는 절이 되었습니다.”</li>
+  </ul>
+  <p class="col">범종각(②·③ 사이 또는 내려오는 길)은 시간이 되면 들른다. 길상사 한 곳만으로 일정이 짧으면 성북동의 심우장(한용운이 살던 집)이나 수연산방(작가 이태준의 옛집이 찻집으로 쓰이는 곳)을 같이 묶을 수 있다. 개방 여부와 시간은 모두 확인하지 못했다 <span class="tag">확인 필요</span>.</p>
+</section>
+
+<section id="s5">
+  <h2 id="h2-6"><span class="num">5</span>내 말로 해설하기</h2>
+
+  <h3 id="s5-1">먼저 본문을 가리고 답해 보기</h3>
+  <p class="col">1절의 질문 “요릿집 대원각은 어떻게 절이 되었을까?”에 1분 동안 소리 내어 답한 뒤 맞춰 본다.</p>
+  <details class="col">
+    <summary>답의 요점</summary>
+    <p>대원각을 키운 김영한이 법정 스님의 『무소유』를 읽고 터와 건물을 시주하겠다고 청했다. 법정은 오래 사양하다 1995년 받아들였고, 1997년 12월 14일 길상사로 창건 법회를 열었다. 건물은 새로 짓지 않고 한옥을 이어 썼다. (근거: 2절, 3절 주제 1)</p>
+  </details>
+
+  <h3 id="s5-2">30초 도입</h3>
+  <div class="terms-box col">
+    <p>“이 절 지붕을 보세요. 단청이 없죠? 여기는 원래 서울의 이름난 요릿집 대원각이었습니다. 주인이던 김영한 선생이 법정 스님의 책 『무소유』를 읽고 이 땅을 시주했고, 1997년에 길상사로 다시 태어났습니다. 오늘은 그 사연과 종교를 넘어 마음을 모은 조각상, 법정 스님이 머문 마지막 방까지 걸어 보겠습니다.”</p>
+  </div>
+
+  <h3 id="s5-3">약 3분 해설</h3>
+  <p class="col"><span class="tag">줄일 때 생략</span> 표시 문장은 빼도 이야기가 이어진다.</p>
+  <div class="terms-box col">
+    <p>“대원각은 삼청각, 청운각과 함께 서울 3대 요정으로 꼽히던 곳입니다. 주인 김영한 선생은 젊어서 소리와 춤을 익힌 기생이었고, 요릿집을 크게 일궜습니다. <span class="tag">줄일 때 생략</span> 시인 백석과의 인연으로 ‘자야’라는 이름을 얻었다고 전해집니다.</p>
+    <p>그분이 법정 스님의 『무소유』를 읽고, 1987년부터 이 터를 절로 써 달라고 청했습니다. 스님은 오래 사양하다가 1995년에 받아들였고, 1997년 12월 14일 길상사가 문을 열었습니다. 개원 법회에는 김수환 추기경도 참석했습니다. <span class="tag">줄일 때 생략</span> 김영한 선생은 ‘길상화’라는 법명을 받았고 1999년에 세상을 떠났습니다.</p>
+    <p>저 관음보살상은 가톨릭 신자인 조각가 최종태가 2000년에 만들었습니다. 얼굴에 슬픔이 어린 듯해서 성모상을 떠올리는 분도 많습니다. <span class="tag">줄일 때 생략</span> 종교 사이의 벽을 낮추려 한 뜻이 담긴 작품입니다.</p>
+    <p>맨 위 진영각은 법정 스님이 2010년 3월 11일 입적한 곳입니다. 스님은 ‘아무것도 갖지 않는 것이 아니라 불필요한 것을 갖지 않는 것’이 무소유라고 했습니다. 요릿집이 이런 절이 된 것이 이 절의 가장 큰 이야기입니다.”</p>
+  </div>
+
+  <h3 id="s5-4">현장에서 한마디</h3>
+  <div class="terms-box col">
+    <p><strong>일주문 앞에서</strong></p>
+    <p>“이 문이 요릿집 시절의 대문이었다고 합니다. 문 안은 이제 조용히 걷는 곳입니다.”</p>
+  </div>
+  <div class="terms-box col">
+    <p><strong>진영각 앞에서</strong></p>
+    <p>“스님이 머물다 떠난 방입니다. 마루에 잠깐 앉아도 도심 소음이 줄어듭니다.”</p>
+  </div>
+
+  <h3 id="s5-5">자주 받는 질문과 꼬리 질문</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">질문</th><th scope="col">답</th><th scope="col">꼬리 질문 → 답(근거)</th></tr></thead>
+      <tbody>
+        <tr><td>왜 이 절에는 단청이 없나요?</td><td>음식점이던 한옥 건물을 절로 써서 그렇습니다.</td><td>다른 절도 그런가? → 일반 사찰은 대개 단청을 올리지만 이곳은 예외로 소개된다(3절 주제 5). 범종각처럼 새로 지은 곳에는 단청이 있다.</td></tr>
+        <tr><td>요정이 뭔가요?</td><td>기생과 음식을 앞세운 고급 요릿집입니다. 대원각은 3대 요정의 하나로 꼽혔습니다.</td><td>왜 절이 되었나? → 주인 김영한이 『무소유』에 감명받아 시주(2절).</td></tr>
+        <tr><td>법정 스님이 누구예요?</td><td>『무소유』를 쓴 스님이고 2010년 이 절에서 입적했습니다.</td><td>무소유는 뭔가? → 아무것도 갖지 않는 게 아니라 불필요한 것을 갖지 않는 것(3절 주제 3).</td></tr>
+        <tr><td>관음보살상이 마리아상 같은데요?</td><td>가톨릭 신자 조각가가 만들어 그렇게 보는 분이 많습니다.</td><td>일부러 그렇게 만들었나? → 작가의 말로는 확인하지 못했다. 종교 화합의 뜻은 법정과 김수환 추기경 교류의 맥락에서 소개된다(3절 주제 4) <span class="tag">확인</span>.</td></tr>
+        <tr><td>김영한은 얼마를 시주했나요?</td><td>1,000억 원대로 보도됩니다. 7천여 평 대지와 40여 동 건물로 쓰는 자료도 있습니다.</td><td>정확한가? → 자료마다 표현이 달라 “1,000억 원대로 보도됐다”로 말한다 <span class="tag">확인</span>.</td></tr>
+        <tr><td>백석은 어떤 시인인가요?</td><td>1912년 평안북도 정주에서 태어나 「나와 나타샤와 흰 당나귀」를 쓴 시인입니다.</td><td>그 뒤는? → 해방 뒤 북한에 남았다. 사망 연도는 자료에 따라 달라 확인이 필요하다 <span class="tag">확인</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">부산 비교는 범어사처럼 큰 산사와 대비하면 ‘도심의 작은 절, 요정에서 바뀐 절’이라는 점이 눈에 띈다. 부산 편으로 넘긴다.</p>
+</section>
+
+<section id="s6">
+  <h2 id="h2-7"><span class="num">6</span>내 일정에 넣기</h2>
+
+  <h3 id="s6-1">이 일정에서의 위치</h3>
+  <p class="col">12월 중순 평일 오전. 09:00 DDP 집결 → 흥인지문·한양도성박물관·성곽길 초입 → <strong>11:00 길상사(약 1시간~1시간 30분)</strong> → 12:30 청계천·광화문 쪽으로 이동하는 일정이다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">성곽길 초입에서</th><td>길상사 공식 안내의 대중교통은 지하철 4호선 한성대입구역 6번 출구에서 마을버스 성북02번으로 9번째 정류장(길상사)이다. 성곽길 초입에서 이어지는 동선이라면 한성대입구역을 기점으로 본다. 이동 시간은 지도로 확인한다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">그 밖의 대중교통</th><td>성북03번 마을버스, 1111·1112·2112번 버스로 ‘성북구 미술관’ 또는 ‘쌍다리앞’에서 내려 큰길을 따라 걸어 약 10분(공식). 노선은 바뀔 수 있다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">전세버스·차</th><td>공식 안내는 삼청동 방면 경복궁 앞 동십자각에서 삼청터널을 지나 약 4km라 적는다. 길상사로 가는 길이 성북동 길(선잠로5길)이라 좁을 수 있다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">단체 버스 하차·주차</th><td>단체 버스를 어디에 내리고 대기할 수 있는지 확인하지 못했다. 공식 ‘오시는 길’에 주차·개방 시간이 없다. 2022년 주차장 확장 공사 기록이 있다. 길상사 종무소(02-3672-5945)에 문의 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">다음 장소로</th><td>광화문·청계천 쪽은 공식 안내 기준 경복궁 앞 동십자각과 약 4km이다(삼청터널 경유). 점심 장소가 정해져 있으면 이동 시간을 여유 있게 잡는다 <span class="tag">확인 필요</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-2">예정 시간과 20분 단축</h3>
+  <p class="col">11:00~12:15(75분)을 가정했다(지점별 시간은 가정).</p>
+  <div class="table-wrap col">
+    <table class="compare">
+      <thead><tr><th></th><th scope="col">예정(가정) 75분</th><th scope="col">20분 단축(55분)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">보여 줄 지점</th><td>①→②→③→④→⑤→⑥ 전부, 범종각</td><td>①→②→③→⑥(진영각). ④⑤와 범종각은 지나가며 한마디</td></tr>
+        <tr><th scope="row">생략할 이야기</th><td>(없음)</td><td>백석과 자야 대목, 시주 수치·자료 차이, 단체 종무 설명</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-3">손님 관심사별 고르는 법</h3>
+  <div class="table-wrap col">
+    <table>
+      <thead><tr><th scope="col">관심사</th><th scope="col">오래 머물 곳</th><th scope="col">꺼낼 이야기</th></tr></thead>
+      <tbody>
+        <tr><td>불교·명상</td><td>② 극락전, ④ 침묵의 집, ⑥ 진영각</td><td>무소유, 법정 스님</td></tr>
+        <tr><td>문학·사랑 이야기</td><td>⑤ 공덕비</td><td>김영한과 백석, 「나와 나타샤와 흰 당나귀」</td></tr>
+        <tr><td>종교 간 대화·가톨릭 손님</td><td>③ 관음보살상</td><td>최종태, 김수환 추기경</td></tr>
+        <tr><td>건축·한옥</td><td>① 일주문, ② 극락전</td><td>요정 한옥을 이어 쓴 절</td></tr>
+        <tr><td>사진·가을 단풍</td><td>④ 계곡, 한옥 전각</td><td>(겨울에는 낙엽 진 풍경)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s6-4">하차·대기·재집결·우천·편의</h3>
+  <ul class="col">
+    <li>재집결 장소는 일주문 안 마당이나 종무실 앞처럼 눈에 띄는 곳으로 정한다.</li>
+    <li>경내는 산자락의 계단·언덕길이 있다. 12월 아침에는 서리나 눈으로 미끄러울 수 있다. 걷기 힘든 손님은 극락전 주변까지만 안내한다.</li>
+    <li>법당과 진영각은 신을 벗고 들어간다. 큰 소리로 말하지 않는다. 진영각 안에서는 촬영 제한이 있을 수 있다 <span class="tag">확인 필요</span>.</li>
+    <li>화장실 위치는 확인하지 못했다. 종무실에 문의하거나 답사로 확인한다 <span class="tag">확인 필요</span>.</li>
+    <li>점심 공양은 서울시 자료에 12:00~12:50, 1,000원으로 소개되어 있다(문서 작성 연도가 오래되었다). 우리 일정은 점심 전에 떠나므로 이용하지 않는다 <span class="tag">확인 필요</span>.</li>
+    <li>공식 누리집은 2026년 12월 13일(일)에 창건 29주년 기념법회를 한다고 알리고 있었다. 평일 방문이라도 법회·행사가 있는 날은 경내가 붐빌 수 있으니, 방문 전 종무소(02-3672-5945)에 단체 방문을 알리고 행사 일정을 확인한다 <span class="tag">확인 필요</span>.</li>
+  </ul>
+
+  <h3 id="s6-5">운영 정보</h3>
+  <p class="col">확인일은 모두 2026년 12월 13일이다.</p>
+  <div class="table-wrap col">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">개방 시간</th><td>서울시 미디어허브 글은 동절기 06:30~19:00, 하절기 06:30~20:00이라 안내한다(글의 작성 연도 확인 못 함). 한국관광공사 정보를 옮긴 사이트는 09:00~18:00, 연중무휴로 적는다. 공식 누리집에 개방 시간이 없다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">입장료</th><td>공식 안내에서 확인하지 못했다 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">침묵의 집</th><td>2010년 글은 10:00~17:00로 안내. 현재 시간은 확인 못 함 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">주차</th><td>가능하다는 안내가 있고 한 자료는 10분당 1,000원으로 적는다. 최신 요금과 단체 버스 주차 여부는 확인 못 함 <span class="tag">확인 필요</span></td></tr>
+        <tr><th scope="row">문의</th><td>종무소 02-3672-5945, 길상사 누리집 gilsangsa.or.kr</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 id="h2-8"><span class="num">7</span>영어 용어</h2>
+  <p class="col">공식 영문 표기를 모두 확인하지는 못했다. 방문 전 한국관광공사 영문 사이트와 대조한다 <span class="tag">확인 필요</span>.</p>
+  <div class="table-wrap col">
+    <table class="terms">
+      <tbody>
+        <tr><td>길상사</td><td>Gilsangsa Temple (Gilsang Temple in the Korea Times)</td></tr>
+        <tr><td>대원각</td><td>Daewongak (a former upscale Korean restaurant, yojeong)</td></tr>
+        <tr><td>요정</td><td>Yojeong (upscale restaurant with female entertainers, gisaeng)</td></tr>
+        <tr><td>대한불교조계종 · 송광사</td><td>Jogye Order of Korean Buddhism · Songgwangsa Temple</td></tr>
+        <tr><td>극락전</td><td>Geungnakjeon Hall (Hall of Paradise)</td></tr>
+        <tr><td>관음보살상</td><td>Gwaneum (Avalokiteshvara/Guanyin) statue</td></tr>
+        <tr><td>침묵의 집</td><td>Silent House</td></tr>
+        <tr><td>진영각</td><td>Jinyeong-gak, Portrait Hall of Monk Beopjeong</td></tr>
+        <tr><td>범종각</td><td>Beomjong-gak (bell pavilion)</td></tr>
+        <tr><td>무소유</td><td>Musoyu (non-possession)</td></tr>
+        <tr><td>법정 스님</td><td>Venerable Beopjeong</td></tr>
+        <tr><td>김수환 추기경</td><td>Cardinal Stephen Kim Sou-hwan</td></tr>
+        <tr><td>무주상보시</td><td>Giving without attachment (alms without expecting reward)</td></tr>
+        <tr><td>단청</td><td>Dancheong (traditional multicolored paint on wooden buildings)</td></tr>
+        <tr><td>일주문</td><td>Iljumun (one-pillar gate; temple entrance gate)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2 id="h2-9"><span class="num">8</span>스스로 점검</h2>
+  <p class="col">자료를 덮고 소리 내어 답한 뒤 펼쳐 본다.</p>
+  <details class="col">
+    <summary>1. 길상사의 시주에서 창건까지 순서를 연도로 말하면?</summary>
+    <p>공식 연혁은 1987년 김영한이 요청, 1995년 법정 스님이 받아들여 ‘대법사’로 등록, 1997년 길상사로 개명 등록하고 12월 14일 창건 법회다. 요청 시기를 1985년으로 쓴 자료도 있어 단정하지 않는다. (근거: 2절, 3절 주제 1)</p>
+  </details>
+  <details class="col">
+    <summary>2. 길상사에서 단청이 없는 건물이 많은 까닭은?</summary>
+    <p>요릿집 대원각의 한옥을 거의 그대로 이어 썼기 때문이다. 극락전은 음식점 건물을 쓴다고 소개된다. (근거: 3절 주제 5)</p>
+  </details>
+  <details class="col">
+    <summary>3. 김영한은 어떤 사람이고, 왜 길상화라 불리나?</summary>
+    <p>조선권번 출신으로 대원각을 키운 사람이다. 1997년 12월 14일 법정 스님에게 법명 ‘길상화’를 받았고 1999년 11월 14일 세상을 떠났다. (근거: 2절, 3절 주제 2)</p>
+  </details>
+  <details class="col">
+    <summary>4. 무소유를 한 문장으로 설명하면?</summary>
+    <p>아무것도 갖지 않는 것이 아니라 불필요한 것을 갖지 않는 것이다. 법정 스님은 1976년 『무소유』를 냈다. (근거: 3절 주제 3)</p>
+  </details>
+  <details class="col">
+    <summary>5. 관음보살상을 만든 사람과 뜻은?</summary>
+    <p>가톨릭 신자 조각가 최종태가 2000년에 만들었고, 법정 스님과 김수환 추기경이 이어 온 종교 화합의 뜻에 화답한다는 설명이 붙는다. (근거: 3절 주제 4)</p>
+  </details>
+  <details class="col">
+    <summary>6. 법정 스님은 언제 어디서 입적했나? 지금 그곳은?</summary>
+    <p>2010년 3월 11일 길상사에서 입적했다. 입적한 한옥이 진영각이 되어 2013년 개원했다. (근거: 2절, 3절 주제 3)</p>
+  </details>
+</section>
+
+<section id="s9">
+  <h2 id="h2-10"><span class="num">9</span>근거와 더 읽기</h2>
+  <h3 id="s9-1">참고 자료</h3>
+  <p class="col">2026년 12월 13일에 확인했다. 일부는 검색 결과 요약으로 확인했고, 주장별 근거와 한계는 같은 폴더의 research-notes.md에 있다.</p>
+  <div class="table-wrap sources">
+    <table>
+      <thead><tr><th scope="col">내용</th><th scope="col">자료</th></tr></thead>
+      <tbody>
+        <tr><td>연혁(1987~2026), 창건 법회 12월 14일, 대법사 등록</td><td><a href="https://www.gilsangsa.or.kr/content/page14">길상사 누리집 ‘연혁’</a></td></tr>
+        <tr><td>김영한(길상화) 연표, 법명·염주, 타계</td><td><a href="https://www.gilsangsa.or.kr/content/page13">길상사 누리집 ‘공덕주 길상화’</a></td></tr>
+        <tr><td>법정 스님 연보, 입적, 무소유 설명</td><td><a href="https://www.gilsangsa.or.kr/content/page12">길상사 누리집 ‘법정스님’</a></td></tr>
+        <tr><td>경내 시설(극락전·길상헌·공덕비·진영각 등)</td><td><a href="https://www.gilsangsa.or.kr/content/page15">길상사 누리집 ‘둘러보기’</a></td></tr>
+        <tr><td>주소, 대중교통, 자가용 안내</td><td><a href="https://www.gilsangsa.or.kr/content/page17">길상사 누리집 ‘오시는 길’</a></td></tr>
+        <tr><td>3대 요정, 시주 규모, 극락전 단청, 진영각·관음상</td><td><a href="https://mediahub.seoul.go.kr/archives/1504197">서울시 미디어허브 ‘무소유가 만든 절, 길상사’</a></td></tr>
+        <tr><td>관음보살상 작가·높이·형태</td><td><a href="https://m.seoul.co.kr/news/2007/10/25/20071025023017">서울신문(2007) 서동철 칼럼</a></td></tr>
+        <tr><td>종교 화합 행사, 개원 법회의 추기경</td><td><a href="https://www.koreatimes.co.kr/amp/lifestyle/travel-food/20220519/small-seoul-temple-becomes-beacon-for-religious-harmony">The Korea Times(2022)</a></td></tr>
+        <tr><td>개방 시간, 점심 공양, 침묵의 집 소개</td><td><a href="https://mediahub.seoul.go.kr/archives/2013365">서울시 미디어허브</a> · <a href="https://mediahub.seoul.go.kr/archives/176180">같은 곳(침묵의 집, 2010)</a></td></tr>
+        <tr><td>백석 생몰·함흥·「나와 나타샤와 흰 당나귀」</td><td><a href="https://en.wikipedia.org/wiki/Baek_Seok">영어 위키백과 ‘Baek Seok’</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="s9-2">사진 출처</h3>
+  <p class="col">Wikimedia Commons와 Flickr(Openverse 검색)에서 받아 크기만 줄였다(자르지 않음). Flickr 사진은 서비스가 주는 폭 600 이미지라 작다. 원본 주소는 photo-sources.json에 있다.</p>
+  <div class="table-wrap sources">
+<table>
+<thead><tr><th scope="col">사진</th><th scope="col">촬영 · 제공</th><th scope="col">이용 조건</th><th scope="col">원본</th></tr></thead>
+<tbody>
+<tr><td>머리 사진: 계곡 가의 한옥</td><td>S h y numis</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:길상사(吉祥寺,_Gilsangsa_Temple)_091122_1.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>꽃무릇과 한옥 전각</td><td>S h y numis</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:길상사(吉祥寺,_Gilsangsa_Temple)_091122_4.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>계곡의 폭포와 석상</td><td>S h y numis</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:길상사(吉祥寺,_Gilsangsa_Temple)_091122_5.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>진영각</td><td>Sim1992</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Monk_Beopjeong_Jinyeong-gak.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>범종각</td><td>Changhee Han</td><td><a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Temple_(48708716).jpeg">Wikimedia Commons</a></td></tr>
+<tr><td>백석 시집 전시</td><td>웬디러비</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:백석_시집.jpg">Wikimedia Commons</a></td></tr>
+<tr><td>입구의 문채</td><td>Jirka Matousek</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://www.flickr.com/photos/28415633@N00/8387403704">Flickr</a></td></tr>
+<tr><td>법당 내부</td><td>Jirka Matousek</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://www.flickr.com/photos/28415633@N00/8386300055">Flickr</a></td></tr>
+<tr><td>석조 보살상</td><td>Jirka Matousek</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://www.flickr.com/photos/28415633@N00/8386266709">Flickr</a></td></tr>
+<tr><td>소나무 사이로 본 지붕</td><td>Jirka Matousek</td><td><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></td><td><a href="https://www.flickr.com/photos/28415633@N00/8387360074">Flickr</a></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<footer>관광가이드 교육자료 · 길상사</footer>
+
+</div>
+</div>
+
+<nav class="g-tabs" aria-label="메뉴"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></svg><span>공부방</span></a><a href="../places/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle class="hole" cx="12" cy="9.5" r="2.6"/></svg><span>관광지</span></a><a href="../trip/"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/></svg><span>출장 준비</span></a><a href="../review/"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>복습</span></a></nav>
