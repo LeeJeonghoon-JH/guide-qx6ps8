@@ -106,6 +106,24 @@ button { font: inherit; color: inherit; }
 .g-areas.rv button[data-rarea=""] { border-color: var(--g-teal); }
 .g-areas.rv button[aria-pressed="true"] { background: var(--g-teal); color: #fff; }
 
+/* 접는 지역 고르기(시안 18·19): 고른 지역만 한 줄, 누르면 지역 버튼이 펼쳐진다 */
+.g-pick { border: 1px solid #d9cdbd; background: var(--g-card); border-radius: 18px; padding: 8px; margin: 14px 0; }
+.g-pick .row { display: flex; align-items: center; gap: 14px; padding-left: 12px; }
+.g-pick .l { font-weight: 600; font-size: 1.0625rem; flex: none; }
+.g-pick .bar { width: 1px; height: 28px; background: #d9cdbd; flex: none; }
+.g-pick-btn { flex: 1; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 50px; padding: 0 18px 0 22px; border: 0; border-radius: 999px; background: var(--g-teal); color: #fff; font: inherit; font-size: 1.125rem; font-weight: 600; cursor: pointer; }
+.g-pick-btn .chev { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.15s; }
+.g-pick-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.g-pick .g-areas { display: none; margin: 10px 2px 2px; }
+.g-pick[data-open="true"] .g-areas { display: grid; }
+.g-pick.rv { border: 0; background: none; padding: 0; margin: 14px 0 0; }
+.g-pick.rv .g-areas { margin: 10px 0 2px; }
+.g-again { margin: 6px 0 0; }
+.g-again button { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; border: 0; background: none; padding: 0 2px; font: inherit; font-size: 1.125rem; font-weight: 700; color: var(--g-teal); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1.5px; cursor: pointer; }
+.g-again button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.g-again.on { color: var(--g-muted); font-size: 0.9375rem; }
+.g-again.on button { font-size: 0.9375rem; min-height: 40px; }
+
 /* ---------- 공부방 ---------- */
 .g-resume { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 14px; padding: 12px; margin-top: 12px; align-items: center; }
 .g-resume img { width: 100%; aspect-ratio: 1.15; object-fit: cover; border-radius: 10px; display: block; background: var(--g-track); }
@@ -332,16 +350,23 @@ html.g-app body.g-day { padding-bottom: 24px; }
 }
 
 /* ---------- 복습 ---------- */
-.g-flash { margin-top: 14px; min-height: 19rem; padding: 22px 22px 18px; display: flex; flex-direction: column; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
-.g-flash .k { display: flex; align-items: center; gap: 8px; color: var(--g-teal); font-weight: 700; font-size: 1.0625rem; }
+.g-flash { margin-top: 6px; min-height: 14rem; padding: 16px 22px 18px; display: flex; flex-direction: column; }
+.g-flash .k { display: flex; align-items: center; gap: 10px; color: var(--g-ink); font-weight: 700; font-size: 1.0625rem; }
+.g-flash .ask { text-align: center; color: var(--g-muted); font-size: 1.0625rem; margin: 0 0 14px; }
+.g-flash [data-show] { width: 100%; min-height: 54px; font-size: 1.1875rem; }
+.g-flash.is-back { min-height: 10rem; }
+.g-flash + .g-two { margin-top: 14px; }
+.g-again-n + .g-count { margin: 6px 0 8px; }
+.g-again-n { text-align: center; font-size: 0.875rem; margin: 8px 0 0; }
+.g-known { text-align: center; margin: -6px 0 0; }
 .g-flash .k .g-ribbon { width: 18px; height: 22px; }
-.g-flash .f { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px 0; font-weight: 900; line-height: 1.3; font-size: 1.5rem; word-break: keep-all; }
+.g-flash .f { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px 0; font-weight: 900; line-height: 1.3; font-size: 1.5rem; word-break: keep-all; }
 .g-flash .f.big { font-size: 3.25rem; }
 .g-flash .f.mid { font-size: 2.125rem; }
 .g-flash .back { font-weight: 600; font-size: 1.1875rem; color: var(--g-ink); }
-.g-flash .back .en { font-size: 1.75rem; font-weight: 700; display: block; }
+.g-flash .back .en { font-size: 2rem; font-weight: 700; display: block; line-height: 1.25; margin-bottom: 6px; }
 .g-flash .hint { text-align: center; color: var(--g-muted); font-size: 0.9375rem; }
-.g-count { text-align: center; font-size: 1.25rem; margin: 16px 0 12px; font-variant-numeric: tabular-nums; }
+.g-count { text-align: center; font-size: 1.25rem; margin: 10px 0 12px; font-variant-numeric: tabular-nums; }
 .g-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .g-two .g-btn { border-radius: 12px; min-height: 56px; font-size: 1.1875rem; }
 .g-pair { margin-top: 22px; padding: 18px 20px; display: block; text-decoration: none; color: inherit; }

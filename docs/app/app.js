@@ -51,7 +51,7 @@
   let user = ls.get('g:user', null);
   // 코스는 여러 개(기본 코스·비 올 때 …)를 courses에 두고 ci번째를 지금 코스로 쓴다. 예전 한 개짜리 course는 '기본 코스'가 된다.
   const newCourse = (name = '기본 코스') => ({ name, start: '', where: '', date: '', items: [], cut: '' });
-  const blank = () => ({ prog: {}, last: null, marks: [], known: {}, courses: [newCourse()], ci: 0 });
+  const blank = () => ({ prog: {}, last: null, marks: [], known: {}, again: {}, courses: [newCourse()], ci: 0 });
   const withCourses = (raw) => {
     const d = { ...blank(), ...raw };
     if (!Array.isArray(raw.courses) || !raw.courses.length) d.courses = [{ ...newCourse(), ...(isObj(raw.course) ? raw.course : {}) }];
@@ -178,7 +178,7 @@
     toast('파일로 저장했습니다');
   }
   const okShape = (d) => isObj(d) && (d.prog == null || isObj(d.prog)) && (d.marks == null || Array.isArray(d.marks))
-    && (d.known == null || isObj(d.known)) && (d.course == null || (isObj(d.course) && Array.isArray(d.course.items)))
+    && (d.known == null || isObj(d.known)) && (d.again == null || isObj(d.again)) && (d.course == null || (isObj(d.course) && Array.isArray(d.course.items)))
     && (d.courses == null || (Array.isArray(d.courses) && d.courses.every((c) => isObj(c) && Array.isArray(c.items))));
   function importData(file) {
     const r = new FileReader();
@@ -216,10 +216,14 @@
   let area = sessionStorage.getItem('g:area') || '서울';
   if (!AREAS.includes(area)) area = AREAS[0]; // 지역 이름이 바뀌기 전에 저장한 값
   let query = '';
+  // 접는 지역 고르기(시안 18·19): 고른 지역만 한 줄로 보이고, 누르면 지역 버튼이 펼쳐진다.
+  const CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  const pickBtn = (label, open) => `<button class="g-pick-btn" type="button" aria-expanded="${open}" data-pick><span class="v">${label}</span>${CHEV}</button>`;
+  let areaOpen = false;
   function renderPlaces() {
     main.innerHTML = `${head('관광지')}
       <label class="g-search">${SEARCH_SVG}<input type="search" placeholder="장소·용어 검색" value="${esc(query)}" aria-label="장소·용어 검색"></label>
-      ${areaTabs(true)}
+      ${AREAS.length < 2 ? '' : `<div class="g-pick" data-open="${areaOpen}"><div class="row"><span class="l">지역</span><span class="bar"></span>${pickBtn('', areaOpen)}</div>${areaTabs(true)}</div>`}
       <div class="g-places"></div>`;
     const list = $('.g-places', main);
     const draw = () => {
@@ -234,9 +238,13 @@
             : `<span class="p old">${progOf(p)} · 9절 정리 전</span>`}</span></a>`).join('')
         : '<p class="g-empty">찾는 장소가 없습니다.</p>';
       $$('.g-areas button', main).forEach((b) => b.setAttribute('aria-pressed', String(!q && b.dataset.a === area)));
+      const pb = $('[data-pick]', main);
+      if (pb) $('.v', pb).textContent = q ? `검색 ${hit.length}` : `${area} ${areaCount(area)}`;
     };
+    const setOpen = (o) => { areaOpen = o; const box = $('.g-pick', main); box.dataset.open = String(o); $('[data-pick]', box).setAttribute('aria-expanded', String(o)); };
+    $('[data-pick]', main)?.addEventListener('click', () => setOpen(!areaOpen));
     $$('.g-areas button', main).forEach((b) => b.addEventListener('click', () => {
-      area = b.dataset.a; sessionStorage.setItem('g:area', area); query = ''; $('input', main).value = ''; draw();
+      area = b.dataset.a; sessionStorage.setItem('g:area', area); query = ''; $('input', main).value = ''; setOpen(false); draw();
     }));
     $('input', main).addEventListener('input', (e) => { query = e.target.value; draw(); });
     draw();
@@ -596,6 +604,7 @@
   let only = '';
   let rarea = '', rq = ''; // 복습 범위: 전체가 기본, 지역으로 좁히거나 장소 이름으로 찾아 한 곳만
   let pos = 0, flipped = false;
+  let rOpen = false, ragain = false; // 지역 펼침, 다시 볼 카드만 보기
   const inScope = (p) => (only ? p.id === only : !rarea || p.area === rarea);
   function deck() {
     const cards = [];
@@ -610,6 +619,7 @@
       if (!inScope(a) && !inScope(b)) return;
       cards.push({ id: `p:${i}`, p: a, k: `짝 비교 · ${a.title}${gwa(a.title)} ${b.title}`, front: pr.q, pair: [a, b], size: '' });
     });
+    if (ragain) return cards.filter((c) => data.again[c.id]);
     // 아직 모르는 카드가 앞에 온다.
     return cards.filter((c) => !data.known[c.id]).concat(cards.filter((c) => data.known[c.id]));
   }
@@ -628,34 +638,44 @@
       const ps = withItems.filter((p) => (!rarea || p.area === rarea) && (!q || nameHit(p, q)));
       return ps.length ? ps.map((p) => `<button type="button" aria-pressed="${p.id === only}" data-only="${p.id}">${esc(p.title)}</button>`).join('') : '<span class="g-sub">찾는 장소가 없습니다.</span>';
     };
+    const ask = { recall: '소리 내어 답해 볼까요?', remember: '빈칸을 채워 볼까요?', terms: '영어로 뭐라고 할까요?', pairs: '두 곳이 어떻게 다른가요?' }[mode];
+    const againN = (ragain ? cards : deck()).filter((x) => data.again[x.id]).length;
+    const inAgain = c && !!data.again[c.id];
+    const pickLabel = only ? placeById[only].title : rarea || '전체';
     main.innerHTML = `${head('복습')}
       <div class="g-seg" role="group" aria-label="복습 갈래">${modes.map(([k, l]) => `<button type="button" aria-pressed="${k === mode}" data-mode="${k}">${l}</button>`).join('')}</div>
-      <div class="g-areas rv${gridK(areasW.length + 1)}" role="group" aria-label="지역">${[['', '전체'], ...areasW.map((a) => [a, a])].map(([a, t]) => `<button type="button" aria-pressed="${a === rarea && (!!a || !only)}" data-rarea="${esc(a)}">${esc(t).replace('·', '·<wbr>')}</button>`).join('')}</div>
+      <div class="g-pick rv" data-open="${rOpen}">${pickBtn(esc(pickLabel), rOpen)}
+      <div class="g-areas rv${gridK(areasW.length + 1)}" role="group" aria-label="지역">${[['', '전체'], ...areasW.map((a) => [a, a])].map(([a, t]) => `<button type="button" aria-pressed="${a === rarea && (!!a || !only)}" data-rarea="${esc(a)}">${esc(t).replace('·', '·<wbr>')}</button>`).join('')}</div></div>
       <label class="g-search sm">${SEARCH_SVG}<input type="search" value="${esc(rq)}" placeholder="장소 이름으로 좁히기" aria-label="장소 이름으로 좁히기"></label>
       <div class="g-filter" data-places>${placeChips()}</div>
-      ${c ? `<div class="g-card g-flash" role="button" tabindex="0" aria-label="눌러서 뒤집기">
+      ${ragain ? `<p class="g-again on">다시 볼 카드 ${cards.length}장만 보는 중 · <button type="button" data-again-off>모든 카드로</button></p>`
+        : againN ? `<p class="g-again"><button type="button" data-again-on>다시 볼 카드 ${againN}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></p>` : ''}
+      ${c ? `<div class="g-card g-flash${flipped ? ' is-back' : ''}">
           <div class="k">${RIBBON}${esc(c.k)}</div>
-          ${!flipped ? `<div class="f ${c.size}">${esc(c.front)}</div>`
+          ${!flipped ? `<div class="f ${c.size}">${esc(c.front)}</div><p class="ask">${ask}</p>
+              <button class="g-btn square" type="button" data-show>정답 보기</button>`
             : c.pair ? `<div class="f back"><span>먼저 소리 내어 답한 뒤, 두 장을 펼쳐 비교해 보세요.<br><br>${c.pair.map((p) => `<a href="${placeHref(p)}">${esc(p.title)} 펼치기 ›</a>`).join('<br>')}</span></div>`
             : `<div class="f back">${c.en ? `<span><span class="en">${esc(c.back)}</span>${esc(c.front)}</span>` : `<span>${esc(c.back)}</span>`}</div>`}
-          <div class="hint">${flipped ? '다시 누르면 앞면' : '눌러서 뒤집기'}</div>
         </div>
+        ${flipped ? `<div class="g-two"><button class="g-btn line" type="button" data-again>다시 볼 카드로</button><button class="g-btn" type="button" data-know>알아요</button></div>
+        <p class="g-sub g-again-n">${inAgain ? `다시 볼 카드 ${againN}장에 들어 있음` : `다시 볼 카드 ${againN} → ${againN + 1}`}</p>` : ''}
         <div class="g-count">${pos + 1} / ${cards.length}</div>
-        <div class="g-two"><button class="g-btn line" type="button" data-again>다시 볼래요</button><button class="g-btn" type="button" data-know>알아요</button></div>
-        <p class="g-sub" style="text-align:center;margin-top:10px">외운 카드 ${known}장${known ? ' · <button class="g-who" type="button" data-reset>처음부터</button>' : ''}</p>`
+        ${flipped ? `<p class="g-sub g-known">외운 카드 ${known}장${known ? ' · <button class="g-who" type="button" data-reset>처음부터</button>' : ''}</p>` : ''}`
+        : ragain ? '<p class="g-empty">다시 볼 카드가 없습니다.</p>'
         : '<p class="g-empty">이 갈래에는 아직 카드가 없습니다. 9절로 정리된 자료부터 회상 질문·외울 것이 생깁니다.</p>'}
       ${pairTeaser ? `<button class="g-card g-pair" type="button" data-mode="pairs" style="width:100%;text-align:left;cursor:pointer"><div class="k">${RIBBON}짝 비교</div><div class="q">${esc(pairTeaser.q)}</div></button>` : ''}`;
     $$('[data-mode]', main).forEach((b) => b.addEventListener('click', () => { mode = b.dataset.mode; sessionStorage.setItem('g:mode', mode); only = ''; pos = 0; flipped = false; renderReview(); }));
-    $$('[data-rarea]', main).forEach((b) => b.addEventListener('click', () => { rarea = b.dataset.rarea; only = ''; pos = 0; flipped = false; renderReview(); }));
+    $$('[data-rarea]', main).forEach((b) => b.addEventListener('click', () => { rarea = b.dataset.rarea; rOpen = false; only = ''; pos = 0; flipped = false; renderReview(); }));
     const bindChips = () => $$('[data-only]', main).forEach((b) => b.addEventListener('click', () => { only = only === b.dataset.only ? '' : b.dataset.only; pos = 0; flipped = false; renderReview(); }));
     bindChips();
     $('.g-search input', main).addEventListener('input', (e) => { rq = e.target.value; $('[data-places]', main).innerHTML = placeChips(); bindChips(); });
-    const flip = () => { flipped = !flipped; renderReview(); };
-    const card = $('.g-flash', main);
-    card?.addEventListener('click', (e) => { if (!e.target.closest('a')) flip(); });
-    card?.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
-    $('[data-know]', main)?.addEventListener('click', () => { data.known[c.id] = 1; save(); flipped = false; renderReview(); });
-    $('[data-again]', main)?.addEventListener('click', () => { delete data.known[c.id]; save(); pos = (pos + 1) % Math.max(cards.length, 1); flipped = false; renderReview(); });
+    $('[data-pick]', main).addEventListener('click', () => { rOpen = !rOpen; renderReview(); });
+    $('[data-show]', main)?.addEventListener('click', () => { flipped = true; renderReview(); });
+    $('[data-again-on]', main)?.addEventListener('click', () => { ragain = true; pos = 0; flipped = false; renderReview(); });
+    $('[data-again-off]', main)?.addEventListener('click', () => { ragain = false; pos = 0; flipped = false; renderReview(); });
+    // 알아요: 외운 카드로 옮기고 다시 볼 카드에서 뺀다. 다시 볼 카드로: 모음에 넣고 다음 카드로.
+    $('[data-know]', main)?.addEventListener('click', () => { data.known[c.id] = 1; delete data.again[c.id]; save(); flipped = false; renderReview(); });
+    $('[data-again]', main)?.addEventListener('click', () => { data.again[c.id] = 1; delete data.known[c.id]; save(); pos = (pos + 1) % Math.max(cards.length, 1); flipped = false; renderReview(); });
     $('[data-reset]', main)?.addEventListener('click', () => { for (const x of cards) delete data.known[x.id]; save(); pos = 0; flipped = false; renderReview(); });
   }
 
