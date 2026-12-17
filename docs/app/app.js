@@ -152,9 +152,9 @@
         if (!p) return '';
         return `<div class="g-card g-markcard" style="display:flex"><a class="g-markrow" href="${url(`${p.doc}/#${m.hid}`)}">${RIBBON}<span><span class="t" style="display:block">${esc(p.title)} · ${esc(m.title)}</span>${m.memo ? `<span class="m" style="display:block">— ${esc(m.memo)}</span>` : ''}</span></a><button class="x" type="button" data-del="${esc(m.hid)}" aria-label="표시 지우기">×</button></div>`;
       }).join('') : '<p class="g-empty">자료를 읽다가 소제목 오른쪽 책갈피를 누르면 여기에 모입니다.</p>'}</div>
-      <h2 class="g-h2">백업</h2>
+      <details class="g-backupbox"><summary class="g-h2">백업 · 기록 옮기기</summary>
       <p class="g-sub">휴대폰을 바꾸기 전에 내 기록(진도·책갈피·메모·코스·복습)을 파일로 저장해 두세요. 파일은 이 휴대폰에만 저장되고 홈페이지에는 올라가지 않습니다.</p>
-      <div class="g-two g-backup"><button class="g-btn line" type="button" data-export>내보내기</button><button class="g-btn line" type="button" data-import>불러오기</button></div>
+      <div class="g-two g-backup"><button class="g-btn line" type="button" data-export>내보내기</button><button class="g-btn line" type="button" data-import>불러오기</button></div></details>
       <input type="file" accept=".json,application/json" data-file hidden>`;
     $$('[data-del]', main).forEach((b) => b.addEventListener('click', () => {
       data.marks = data.marks.filter((m) => m.hid !== b.dataset.del); save(); render();
@@ -223,8 +223,9 @@
   function renderPlaces() {
     main.innerHTML = `${head('관광지')}
       <label class="g-search">${SEARCH_SVG}<input type="search" placeholder="장소·용어 검색" value="${esc(query)}" aria-label="장소·용어 검색"></label>
-      ${AREAS.length < 2 ? '' : `<div class="g-pick" data-open="${areaOpen}"><div class="row"><span class="l">지역</span><span class="bar"></span>${pickBtn('', areaOpen)}</div>${areaTabs(true)}</div>`}
-      <div class="g-places"></div>`;
+      ${AREAS.length < 2 ? '' : LITE ? `<div class="g-pick" data-open="${areaOpen}"><div class="row"><span class="l">지역</span><span class="bar"></span>${pickBtn('', areaOpen)}</div>${areaTabs(true)}</div>`
+        : areaTabs(true).replace('class="g-areas"', 'class="g-areas g-chiprow"')}
+      <div class="g-places${LITE ? '' : ' g-grid'}"></div>`;
     const list = $('.g-places', main);
     const draw = () => {
       const q = query.trim().toLowerCase();
@@ -241,7 +242,7 @@
       const pb = $('[data-pick]', main);
       if (pb) $('.v', pb).textContent = q ? `검색 ${hit.length}` : `${area} ${areaCount(area)}`;
     };
-    const setOpen = (o) => { areaOpen = o; const box = $('.g-pick', main); box.dataset.open = String(o); $('[data-pick]', box).setAttribute('aria-expanded', String(o)); };
+    const setOpen = (o) => { areaOpen = o; const box = $('.g-pick', main); if (!box) return; box.dataset.open = String(o); $('[data-pick]', box).setAttribute('aria-expanded', String(o)); };
     $('[data-pick]', main)?.addEventListener('click', () => setOpen(!areaOpen));
     $$('.g-areas button', main).forEach((b) => b.addEventListener('click', () => {
       area = b.dataset.a; sessionStorage.setItem('g:area', area); query = ''; $('input', main).value = ''; setOpen(false); draw();
@@ -393,6 +394,7 @@
     el.classList.toggle('bad', have !== ids.length);
   }
 
+  let tripSeg = sessionStorage.getItem('g:seg') || 'course';
   function renderTrip() {
     document.body.classList.remove('g-day');
     const c = curCourse();
@@ -400,6 +402,8 @@
     const n = c.items.length;
     main.innerHTML = `<div class="g-trip">${head('출장 준비')}
       <div class="g-ctabs" role="group" aria-label="코스">${data.courses.map((x, k) => `<button type="button" aria-pressed="${k === data.ci}" data-ci="${k}">${esc(x.name)}</button>`).join('')}<button type="button" data-dup>+ 복제</button></div>
+      <div class="g-seg" role="tablist">${[['course', '내 코스'], ['notes', '실무 체크·노트']].map(([k, t]) => `<button type="button" role="tab" data-seg="${k}" aria-selected="${tripSeg === k}">${t}</button>`).join('')}</div>
+      <div class="g-pane" data-pane="course"${tripSeg === 'course' ? '' : ' hidden'}>
       <h2 class="g-h2">내 코스 · <button class="g-where${c.where ? '' : ' empty'}" type="button" data-where>${esc(c.where || areasOf(c) || '어디로?')}</button></h2>
       ${n ? `<p class="g-csub">${esc(summaryOf(c, pl))}</p>` : ''}
       <label class="g-start"><b>출발</b><input type="time" data-start value="${esc(c.start)}" aria-label="출발 시각"></label>
@@ -425,11 +429,17 @@
       <div class="g-card g-off"><div class="top"><h3>현장에서 열기</h3>${canSave && n ? `<button class="g-btn square" type="button" data-save>${c.saved ? '다시 저장' : '이 코스 미리 저장'}</button>` : ''}</div>
         <p>${esc(offText(c))}</p><p class="ok" data-offok hidden></p></div>
       ${n ? '<a class="g-btn square g-dayopen" href="#day">하루 한 장 보기 ›</a>' : ''}
+      </div><div class="g-pane" data-pane="notes"${tripSeg === 'notes' ? '' : ' hidden'}>
       ${departCheck(c)}
       <h2 class="g-h2">실무 노트</h2>
       ${[...new Set(D.notes.map((x) => x.doc))].map((doc) => { const ns = D.notes.filter((x) => x.doc === doc);
-        return `<h3 class="g-h3">${esc(ns[0].dt || '')}</h3><ul class="g-links">${ns.map((x) => `<li><a href="${url(`${x.doc}/#${x.id}`)}">${esc(x.t)}${/휴무/.test(x.t) ? '<span class="g-chip">방문일 확인</span>' : ''}</a></li>`).join('')}</ul>`; }).join('')}</div>`;
+        return `<details class="g-notegrp"><summary class="g-h3">${esc(ns[0].dt || '')} <span class="c">${ns.length}</span></summary><ul class="g-links">${ns.map((x) => `<li><a href="${url(`${x.doc}/#${x.id}`)}">${esc(x.t)}${/휴무/.test(x.t) ? '<span class="g-chip">방문일 확인</span>' : ''}</a></li>`).join('')}</ul></details>`; }).join('')}</div></div>`;
     const redraw = () => { save(); renderTrip(); };
+    $$('[data-seg]', main).forEach((b) => b.addEventListener('click', () => {
+      tripSeg = b.dataset.seg; sessionStorage.setItem('g:seg', tripSeg);
+      $$('[data-seg]', main).forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+      $$('[data-pane]', main).forEach((x) => { x.hidden = x.dataset.pane !== tripSeg; });
+    }));
     checkOffline(c, $('[data-offok]', main));
 
     // 코스 탭: 다른 코스로 바꾸기, 지금 코스를 한 번 더 누르면 이름 바꾸기·지우기
@@ -722,9 +732,10 @@
         const bar = $('[data-g-readbar]'); if (bar && p.nine) bar.style.width = `${(r.length / p.secs.length) * 100}%`;
       }
     };
-    let ticking = false, lastTitle = '';
+    let ticking = false, lastTitle = '', PG = false;
     const check = () => {
       ticking = false;
+      if (PG) return;
       if (!user) return;
       const vh = innerHeight;
       let cur = null, changed = false;
@@ -783,6 +794,180 @@
       });
       h.append(b);
     }
+
+    // ---------- 한 화면 넘김(2026-12-17 사용자 "스크롤보다 화면에 딱 맞게", Codex 시안 C·D) ----------
+    // 첫 장은 사진·질문·9절 타일만. 절을 고르면 위 절 칩 · 가운데 카드 · 아래 넘김 막대로 바뀌고,
+    // 절 본문은 화면 높이에 맞춰 카드로 잘라 좌우로 넘긴다(소제목마다 새 카드, 넘치면 '이어서' 카드).
+    PG = pagerInit(mine[0]);
+  }
+
+  function pagerInit(p) {
+    const sh = $('.sheet'), cover = sh && $('.g-cover', sh);
+    if (!sh || !cover) return false;
+    const orig = $$(':scope > section[id^="s"]', sh);
+    if (!orig.length) return false;
+    const root = document.documentElement;
+    root.classList.add('g-pg');
+    const groups = orig.map((s) => ({ id: s.id, nodes: [...s.children] }));
+    const foot = $(':scope > footer', sh);
+    if (foot) groups[groups.length - 1].nodes.push(foot);
+    orig.forEach((s) => s.remove());
+    const secInfo = Object.fromEntries(p.secs.map((s, i) => [s.id, { i, t: s.t.replace(/:.*$/, '') }]));
+    const findNode = (id) => groups.find((g) => g.id === id || g.nodes.some((n) => n.id === id || n.querySelector?.('#' + CSS.escape(id))));
+
+    // 첫 장: 1분 핵심은 단추로(누르면 아래에서 올라오는 판), 9절 차례는 3x3 타일
+    const rem = $('.g-remember', cover);
+    const jump = $('.g-jump', cover);
+    if (rem && jump) {
+      rem.hidden = true;
+      jump.insertAdjacentHTML('afterbegin', '<a href="#" data-rem>1분 핵심</a>');
+      $('[data-rem]', jump).addEventListener('click', (e) => {
+        e.preventDefault();
+        const items = $$('li', rem).map((li) => { const s = $('summary', li)?.textContent || li.textContent; const r = $('details > p', li)?.textContent || ''; return '<li><b>' + esc(s) + '</b>' + (r ? '<br>' + esc(r) : '') + '</li>'; }).join('');
+        sheet('<h2>1분 핵심</h2><ul class="g-remlist">' + items + '</ul><div class="acts"><button class="g-btn" type="button" data-x>닫기</button></div>', (el, close) => $('[data-x]', el).addEventListener('click', close));
+      });
+    }
+
+    const chips = document.createElement('nav');
+    chips.className = 'g-pg-chips';
+    chips.setAttribute('aria-label', '절');
+    chips.innerHTML = '<a href="#" data-toc>차례</a>' + groups.map((g) => '<a href="#' + g.id + '" data-c="' + g.id + '"><b>' + ((secInfo[g.id]?.i ?? 0) + 1) + '</b>' + esc(secInfo[g.id]?.t || '') + '</a>').join('');
+    const bar = document.createElement('div');
+    bar.className = 'g-pg-bar';
+    bar.innerHTML = '<button type="button" data-prev aria-label="앞 장">‹</button><span class="dots"></span><span class="n"></span><button type="button" data-next aria-label="다음 장">›</button>';
+    sh.before(chips);
+    sh.after(bar);
+
+    let cards = [], cur = 0, dirty = true;
+    const reading = () => root.classList.contains('g-pg-read');
+    const size = () => {
+      const tabs = $('.g-tabs');
+      const h = innerHeight - sh.getBoundingClientRect().top - bar.offsetHeight - (tabs ? tabs.offsetHeight : 0);
+      sh.style.setProperty('--pg-h', Math.max(240, Math.floor(h)) + 'px');
+    };
+    const plain = (h) => { const c = h.cloneNode(true); c.querySelectorAll('button').forEach((b) => b.remove()); return c.textContent.trim(); };
+    const isHead = (n) => n && (/^H[2-4]$/.test(n.tagName) || n.classList?.contains('g-pg-cont'));
+    function build() {
+      const keep = cards[cur]?.first;
+      cards.forEach((c) => c.el.remove());
+      cards = [];
+      size();
+      const H = sh.clientHeight;
+      for (const g of groups) {
+        let card = null, label = '';
+        const open = (cont) => {
+          const el = document.createElement('section');
+          el.className = 'g-pg-card';
+          el.dataset.sec = g.id;
+          if (!cards.some((c) => c.sec === g.id)) el.id = g.id;
+          if (cont && label) el.insertAdjacentHTML('beforeend', '<p class="g-pg-cont">' + esc(label) + ' · 이어서</p>');
+          sh.append(el);
+          card = { el, sec: g.id, first: null, n: 0 };
+          cards.push(card);
+        };
+        const queue = [...g.nodes];
+        let forceNew = false;
+        const over = () => card.el.scrollHeight > H + 1;
+        while (queue.length) {
+          const node = queue.shift();
+          if (!card || forceNew) { open(forceNew); forceNew = false; }
+          else if (node.tagName === 'H3' && card.n && !(card.n === 1 && isHead(card.el.lastElementChild))) open(false);
+          card.el.append(node);
+          card.n++;
+          if (!card.first) card.first = node;
+          if (/^H[23]$/.test(node.tagName)) label = plain(node);
+          if (!over()) continue;
+          if (card.n > 1) {
+            // 넘치면 새 카드로. 바로 앞이 제목뿐이면 제목도 같이 넘긴다.
+            const carry = [node];
+            let prev = node.previousElementSibling;
+            while (prev && isHead(prev) && !prev.classList.contains('g-pg-cont') && carry.length < card.n) { carry.unshift(prev); prev = prev.previousElementSibling; }
+            if (carry.length < card.n) {
+              carry.forEach((x) => x.remove());
+              card.n -= carry.length;
+              open(true);
+              carry.forEach((x) => { card.el.append(x); card.n++; if (!card.first) card.first = x; });
+              if (!over()) continue;
+            }
+          }
+          // 한 덩이가 화면보다 길면(긴 목록·사진 두 장·용어 상자) 안의 항목을 나눠 다음 카드로 넘긴다.
+          if (!/^(UL|OL|DIV|BLOCKQUOTE|DL)$/.test(node.tagName) || node.children.length < 2) continue;
+          const rest = node.cloneNode(false);
+          rest.removeAttribute('id');
+          while (over() && node.children.length > 1) rest.prepend(node.lastElementChild);
+          if (node.tagName === 'OL') rest.start = (node.start || 1) + node.children.length;
+          if (rest.children.length) { queue.unshift(rest); forceNew = true; }
+        }
+      }
+      dirty = false;
+      const k = keep ? cards.findIndex((c) => c.el.contains(keep)) : -1;
+      cur = -1;
+      go(k < 0 ? 0 : k, false);
+    }
+    const go = (i, smooth = true) => {
+      i = Math.max(0, Math.min(cards.length - 1, i));
+      sh.scrollTo({ left: i * sh.clientWidth, behavior: smooth ? 'smooth' : 'instant' });
+      if (!smooth) setCur(i);
+    };
+    function setCur(i) {
+      if (i === cur || !cards[i]) return;
+      cur = i;
+      const c = cards[i], same = cards.filter((x) => x.sec === c.sec), k = same.indexOf(c);
+      $$('[data-c]', chips).forEach((a) => {
+        const on = a.dataset.c === c.sec;
+        a.setAttribute('aria-current', String(on));
+        if (on) chips.scrollTo({ left: a.offsetLeft - chips.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' });
+      });
+      $('.dots', bar).innerHTML = same.length > 1 && same.length <= 12 ? same.map((_, j) => '<i' + (j === k ? ' class="on"' : '') + '></i>').join('') : '';
+      $('.n', bar).textContent = (secInfo[c.sec] ? secInfo[c.sec].i + 1 + '절 ' : '') + (k + 1) + '/' + same.length;
+      $('[data-prev]', bar).disabled = i === 0;
+      $('[data-next]', bar).disabled = i === cards.length - 1;
+      if (location.hash.slice(1) !== c.sec && reading()) history.replaceState(null, '', '#' + c.sec);
+      if (user && !LITE) {
+        let changed = false;
+        if (data.last?.sec !== c.sec) { data.last = { place: p.id, sec: c.sec }; changed = true; }
+        const pr = (data.prog[p.id] ||= { read: [] });
+        if (k === same.length - 1 && !pr.read.includes(c.sec)) { pr.read.push(c.sec); changed = true; }
+        if (changed) { pr.t = Date.now(); save(); paintRead(); }
+      }
+    }
+    const paintRead = () => {
+      const r = readOf(p);
+      $$('[data-g-sec], [data-c]', document).forEach((a) => a.classList.toggle('done', r.includes(a.dataset.gSec || a.dataset.c)));
+      const n = $('[data-g-read]'); if (n) n.textContent = r.length;
+      const b = $('[data-g-readbar]'); if (b) b.style.width = (r.length / p.secs.length) * 100 + '%';
+    };
+    let tick = false;
+    sh.addEventListener('scroll', () => {
+      if (tick) return;
+      tick = true;
+      requestAnimationFrame(() => { tick = false; setCur(Math.round(sh.scrollLeft / sh.clientWidth)); });
+    }, { passive: true });
+    $('[data-prev]', bar).addEventListener('click', () => go(cur - 1));
+    $('[data-next]', bar).addEventListener('click', () => go(cur + 1));
+    addEventListener('keydown', (e) => {
+      if (!reading() || e.target.closest?.('input, textarea')) return;
+      if (e.key === 'ArrowRight') go(cur + 1);
+      if (e.key === 'ArrowLeft') go(cur - 1);
+    });
+    function show() {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const g = id && findNode(id);
+      if (!g) { root.classList.remove('g-pg-read'); scrollTo(0, 0); paintRead(); return; }
+      root.classList.add('g-pg-read');
+      scrollTo(0, 0);
+      if (dirty) build(); else size();
+      const el = document.getElementById(id);
+      const k = cards.findIndex((c) => c.el === el || c.el.contains(el));
+      go(k < 0 ? 0 : k, false);
+    }
+    addEventListener('hashchange', show);
+    let rt = 0;
+    const relayout = () => { clearTimeout(rt); rt = setTimeout(() => { if (reading()) build(); else dirty = true; }, 150); };
+    addEventListener('resize', relayout);
+    new MutationObserver(relayout).observe(root, { attributes: true, attributeFilter: ['data-fs'] });
+    show();
+    return true;
   }
 
   function render() {
