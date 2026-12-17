@@ -142,6 +142,7 @@
           <div class="s"><span class="g-num">${li}</span><span>${esc((lsec || lp.secs[0])?.t || '')}</span></div>
           <span class="g-btn">${last ? '이어서 읽기' : '읽기 시작'}</span></div>
       </a>
+      <a class="g-card g-hanja" href="https://hanja-guide.pages.dev/?tab=today" target="_blank" rel="noopener"><span class="k">오늘의 한자</span><span class="t">절·관광 현판 한자 10자</span><span class="go" aria-hidden="true">›</span></a>
       <h2 class="g-h2">관광지별 진도</h2>
       ${going.length ? progList(going) : `<p class="g-empty">${done.length ? '읽던 곳을 모두 다 읽었습니다.' : '아직 읽은 곳이 없습니다. 관광지에서 골라 읽기 시작하면 여기에 쌓입니다.'}</p>`}
       ${done.length ? `<details class="g-done"><summary>다 읽은 곳 ${done.length}</summary>${progList(done)}</details>` : ''}

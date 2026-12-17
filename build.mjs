@@ -23,6 +23,10 @@ const site = JSON.parse(readFileSync(join(root, 'materials.json'), 'utf8'));
 // 판에 넣을 자료: 그 지역 자료만. 다른 지역 장이 섞인 묶음(areas 에 다른 지역이 있는 것)은 뺀다.
 const materials = V ? site.materials.filter((m) => V.extra.includes(m.slug) || (m.area === V.area && Object.values(m.areas ?? {}).every((a) => a === V.area))) : site.materials;
 const pairs = JSON.parse(readFileSync(join(appSrc, 'pairs.json'), 'utf8'));
+// 가이드 한자(https://hanja-guide.pages.dev, 별도 사이트·로그인)에 있는 관광지만 「이 곳 한자」 링크를 건다. 목록이 없으면 링크 없이 굽는다.
+const HANJA_URL = 'https://hanja-guide.pages.dev/';
+const hanjaList = join(root, '..', '..', 'HanjaGuide', 'public', 'data', 'places.json');
+const hanjaSlugs = existsSync(hanjaList) ? new Set(JSON.parse(readFileSync(hanjaList, 'utf8')).map((x) => x.slug)) : (console.warn('가이드 한자 목록 없음: 「이 곳 한자」 링크 없이 굽는다'), new Set());
 
 const CHARSET = '<meta charset="utf-8">';
 const VIEWPORT = '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">';
@@ -198,7 +202,7 @@ function toPage(html, m, kind, place) {
     <ul>${p.remember.map((r) => `<li><details><summary>${esc(r.short)}</summary>${r.rest ? `<p>${esc(r.rest)}</p>` : ''}</details></li>`).join('')}</ul>
   </div>
   <nav class="g-jump" aria-label="현장 바로가기">${jumps.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</nav>${V ? '' : `
-  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / ${p.secs.length}</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span></div>`}
+  <div class="g-readline"><span>읽음 <b data-g-read>0</b> / ${p.secs.length}</span><span class="g-bar"><i data-g-readbar style="width:0"></i></span>${hanjaSlugs.has(m.slug) ? `<a class="g-hanjalink" href="${esc(HANJA_URL + '?place=' + encodeURIComponent(m.slug))}" target="_blank" rel="noopener">이 곳 한자 ›</a>` : ''}</div>`}
   <ol class="g-secs">${p.secs.map((s, i) => `<li><a href="#${s.id}" data-g-sec="${s.id}"><span class="g-num">${i + 1}</span><span class="st">${esc(s.t.replace(/:.*$/, ''))}</span></a></li>`).join('')}</ol>
 </div>\n`;
     h = h.replace('<header class="masthead">', '<header class="masthead g-hidden">').replace('<nav class="toc"', '<nav class="toc g-hidden"');
